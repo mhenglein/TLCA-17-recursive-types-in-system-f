@@ -32,3 +32,6 @@ import FrontierResearch
 #print axioms FrontierResearch.independent_controls
 #print axioms FrontierResearch.numeral_rows
 #print axioms FrontierResearch.strict_restriction
+#print axioms FrontierResearch.instance_bound
+#print axioms FrontierResearch.instance_controls
+#print axioms FrontierResearch.mixed_binder_changes

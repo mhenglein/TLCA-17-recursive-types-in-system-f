@@ -1,3 +1,4 @@
+import FrontierResearch.Instances.Controls
 import FrontierResearch.Six.Missing
 import FrontierResearch.Fibre.Bound
 import FrontierResearch.Truth.Recursor
@@ -208,5 +209,30 @@ theorem strict_restriction {n c d} :
     ¬ Six.holds (Six.tests Square.three True) Six.exampleType Six.env (Six.diag Six.remote) :=
   ⟨Six.closedType Six.exampleClosed,independent_argument Six.examplePrefix Six.exampleClosed,
     Six.remoteClosed,Six.passesLess,Six.failsMore⟩
+
+/-- Every finite carrier is covered. The condition is on type applications
+inside the two programs only. Each instantiation is a variable or a fixed
+type from us with each bound variable used at a single polarity. -/
+theorem instance_bound {n t c d us} (hc : Instances.uses us 0 c) (hd : Instances.uses us 0 d) :
+    ¬ Embeds n (P t) t c d :=
+  Instances.exclude hc hd
+
+theorem instance_controls {n t} (h : Ty.ok n t) (us : List Ty) :
+    (Embeds n t (P t) (K t) (Instances.readAt t) ∧
+      Instances.uses [Instances.unitTest] 0 (K t) ∧
+      Instances.uses [Instances.unitTest] 0 (Instances.readAt t)) ∧
+    Instances.accepts us 2 (.var 1) ∧
+    Instances.accepts [P (.var 0)] 1 (P (.var 1)) ∧
+    ¬ Instances.accepts us 1 (.arr (.var 0) (.var 0)) ∧
+    ¬ Instances.accepts us 0 I :=
+  ⟨Instances.reverse h,Instances.scope us⟩
+
+theorem mixed_binder_changes :
+    Square.good Instances.probe ∧
+    Square.holds (Instances.table Instances.first) I Instances.start Instances.probe ∧
+    ¬ Square.holds (Instances.table (Instances.tests [Instances.endo])) I
+      Instances.start Instances.probe :=
+  ⟨Fibre.goodTwo (Instances.askClosed _) (Instances.askClosed _),
+    Instances.before,Instances.after⟩
 
 end FrontierResearch
