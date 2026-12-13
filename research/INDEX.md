@@ -98,6 +98,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-W
   - Next: Test the map to the carrier and the recursive call together.
 
+- [A024: Test the map and the recursive call by an auxiliary cast](../research/approaches/A024.md) (abandoned)
+  - Owner: 17-X
+  - Next: Track the first identity test in the one-use step before any cast contracts.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
