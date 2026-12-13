@@ -30,41 +30,12 @@ theorem box (p : A → Prop) (q : B → Prop) :
   refine ⟨[q,fun _ => False],fun x => ?_⟩
   by_cases a : p x <;> simp [a]
 
-/-- All conjunctions of predicates from a finite list. -/
-def intersections : List (B → Prop) → List (B → Prop)
-  | [] => [fun _ => True]
-  | p :: ps => intersections ps ++ (intersections ps).map (fun q b => p b ∧ q b)
-
-theorem member {l : List (B → Prop)} (q : A → B → Prop)
-    (h : ∀ a, q a ∈ l) : (fun y => ∀ a, q a y) ∈ intersections l := by
-  induction l generalizing A with
-  | nil =>
-    have e (i : A) : False := List.not_mem_nil (h i)
-    exact List.mem_singleton.mpr (funext fun _ => propext
-      ⟨fun _ => trivial,fun _ i => False.elim (e i)⟩)
-  | cons p l ih =>
-    simp only [intersections,List.mem_append]
-    by_cases hit : ∃ i, q i = p
-    · obtain ⟨j,e⟩ := hit
-      let J := {i : A // q i ≠ p}
-      have m (i : J) : q i.val ∈ l := (List.mem_cons.mp (h i.val)).resolve_left i.property
-      refine Or.inr (List.mem_map.mpr ⟨_,ih (fun i : J => q i.val) m,?_⟩)
-      funext y; apply propext
-      constructor
-      · intro a i
-        by_cases t : q i = p
-        · rw [t]; exact a.1
-        · exact a.2 ⟨i,t⟩
-      · exact fun b => ⟨e ▸ b j,fun i => b i.val⟩
-    · exact Or.inl (ih q (fun i => (List.mem_cons.mp (h i)).resolve_left
-        (fun e => hit ⟨i,e⟩)))
-
 /-- Both choices are independent. No bound on C or E is needed. -/
 theorem FiniteRows.quantify {R : A × C → B × E → Prop} (r : FiniteRows R) :
     FiniteRows (fun a b => ∀ c e, R (a,c) (b,e)) := by
   obtain ⟨l,h⟩ := r
-  refine ⟨intersections (l.map (fun p b => ∀ e, p (b,e))),fun a => ?_⟩
-  exact member (fun c b => ∀ e, R (a,c) (b,e))
+  refine ⟨meets (l.map (fun p b => ∀ e, p (b,e))),fun a => ?_⟩
+  exact inter (fun c b => ∀ e, R (a,c) (b,e))
     (fun c => List.mem_map.mpr ⟨_,h (a,c),rfl⟩)
 
 theorem allList (l : List C) (R : C → A → B → Prop)

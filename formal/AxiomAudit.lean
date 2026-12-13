@@ -39,3 +39,7 @@ import FrontierResearch
 #print axioms FrontierResearch.recursor_instance_required
 #print axioms FrontierResearch.recursor_instance_control
 #print axioms FrontierResearch.open_rule_typed
+#print axioms FrontierResearch.map_site_required
+#print axioms FrontierResearch.recursor_site_required
+#print axioms FrontierResearch.receiver_controls
+#print axioms FrontierResearch.pair_family_finite

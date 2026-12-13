@@ -36,21 +36,4 @@ theorem complete (ok : TableOK l) (t : Ty) {ρ : Assignment} (s : ∀ j, ready (
     ready (interp (allow m l) t ρ) :=
   ⟨smallType _ ok t (fun j => (s j).1), high ok t s⟩
 
-theorem diff (m l) (t : Ty) : ¬ holds (allow m l) t Instances.start (two hi bot) := by
-  induction t with
-  | var => exact fun h => h.elim (fun z => different z.1) (fun z => different z.2.symm)
-  | arr _ _ _ ih =>
-    intro h
-    have e : act (two hi bot) (diag bot) = two hi bot := by
-      funext j; cases j <;> first | exact hiAp cb | exact apBot _
-    exact ih (e ▸ h _ (fun _ => cb) (basic _ _ _))
-  | all _ ih =>
-    intro h
-    have a := h 0 least ⟨by unfold three; decide,.inr (.stop _ _)⟩
-    have e : act (two hi bot) (diag (codes.get 0)) = two hi bot := by
-      funext j; cases j <;> first | exact hiAp (codes.valid 0) | exact apBot _
-    have id : extendAt 0 least Instances.start = Instances.start := by funext i; cases i <;> rfl
-    rw [e,id] at a
-    exact ih a
-
 end F17.Rectangles

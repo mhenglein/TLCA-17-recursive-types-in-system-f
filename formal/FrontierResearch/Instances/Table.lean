@@ -99,8 +99,8 @@ theorem readyType {l} (w : TableOK l) (t : Ty) {ρ} (r : ∀ i, ready (ρ i)) :
       funext fun _ => hiAp (codes.valid _)]
     exact (sub _ p.2).2
 
-theorem separates {l} (w : TableOK l) (t : Ty) :
-    ¬ holds (table l) t start (two hi bot) := by
+theorem separates {W : Policy} (w : W 0 least) (t : Ty) :
+    ¬ holds W t start (two hi bot) := by
   induction t with
   | var => exact fun h => h.elim (fun z => different z.1) (fun z => different z.2.symm)
   | arr _ _ _ ih =>
@@ -110,7 +110,7 @@ theorem separates {l} (w : TableOK l) (t : Ty) :
     exact ih (e ▸ h _ (fun _ => cb) (basic _ _ _))
   | all _ ih =>
     intro h
-    have m := h 0 least ⟨by unfold three; decide,w.low⟩
+    have m := h 0 least w
     have e : act (two hi bot) (diag (codes.get 0)) = two hi bot := by
       funext j; cases j <;> first | exact hiAp (codes.valid 0) | exact apBot _
     have a : extendAt 0 least start = start := by funext i; cases i <;> rfl

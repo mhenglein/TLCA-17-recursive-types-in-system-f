@@ -12,11 +12,11 @@ abbrev Rel := D → Pred
 def Few (R : Rel) := ∃ l : List Pred, ∀ x, R x ∈ l
 
 /-- All intersections of subfamilies, including the empty intersection. -/
-def meets : List Pred → List Pred
+def meets {B : Type} : List (B → Prop) → List (B → Prop)
   | [] => [fun _ => True]
   | p :: l => meets l ++ (meets l).map (fun q y => p y ∧ q y)
 
-theorem inter {I : Type} {l : List Pred} (p : I → Pred) (h : ∀ i, p i ∈ l) :
+theorem inter {I B : Type} {l : List (B → Prop)} (p : I → B → Prop) (h : ∀ i, p i ∈ l) :
     (fun y => ∀ i, p i y) ∈ meets l := by
   induction l generalizing I with
   | nil =>

@@ -1,3 +1,4 @@
+import FrontierResearch.Rectangles.Bound
 import FrontierResearch.Algebra.Typing
 import FrontierResearch.Algebra.Controls
 import FrontierResearch.Instances.Controls
@@ -269,5 +270,33 @@ theorem open_rule_typed {t c r n} (ht : Ty.ok n t)
     Has (n+1) (Algebra.context u)
       (app (app (app (inst (var 1) u) (inst ident u)) (Algebra.foldAt r)) (var 0)) (.var 0) :=
   Algebra.bothTyped ht hc hr
+
+/-- For every carrier there must be an application where both the
+actual argument and the receiving binder fail the tests of C017. -/
+theorem map_site_required {n t c d} (h : Embeds n (P t) t c d) :
+    Rectangles.bad 0 n [] c ∨ Rectangles.bad 0 n [] d :=
+  Rectangles.maps h
+
+theorem recursor_site_required {n t c r}
+    (hc : Has n [] c (.arr (P t) t)) (hr : Has n [] r (RType t))
+    (h : Algebra.Law t c r) :
+    Rectangles.bad 0 n [] c ∨ Rectangles.bad 0 n [] r :=
+  Rectangles.programs hc hr h
+
+theorem receiver_controls :
+    (Has 0 [] Rectangles.localArrow (.all (.arr I (.arr Instances.endo Instances.endo))) ∧
+      Algebra.exception 0 Rectangles.localArrow ∧ ¬ Rectangles.bad 0 0 [] Rectangles.localArrow) ∧
+    Rectangles.receiver 2 (.arr (.var 0) (.arr (.var 0) (.var 0))) ∧
+    Rectangles.receiver 1 (.all (.arr (.var 1) (.arr (.arr (.var 1) (.var 0)) (.var 1)))) ∧
+    (∀ m, ¬ Rectangles.receiver m Six.numeral) ∧
+    ¬ Square.holds (Rectangles.allow 1 Instances.first) I Instances.start Instances.probe :=
+  ⟨Rectangles.localControl, Rectangles.twoInputs, Rectangles.inside, Rectangles.church,
+    Rectangles.detects⟩
+
+/-- The number of extra pairs is bounded. The choices of their
+values range independently over the entire model. -/
+theorem pair_family_finite {l} (ok : Instances.TableOK l) (m : Nat) (t : Ty) :
+    Instances.ready (Square.interp (Rectangles.allow m l) t Instances.start) :=
+  Rectangles.complete ok t (fun _ => Instances.readyLeast)
 
 end FrontierResearch

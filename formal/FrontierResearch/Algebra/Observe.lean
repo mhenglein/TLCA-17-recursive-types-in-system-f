@@ -22,10 +22,10 @@ theorem moreEval (k a) {x} (g : good x) :
 theorem actGood {x} (gx : good x) (a) : good (act x a) :=
   fun j => closedAp (gx j) _
 
-/-- No counterexample is lost by restricting results to entries of l. -/
-theorem observe {l σ} (env : ∀ i, σ i ∈ l) {t y} (gy : good y)
-    (all : ∀ q ∈ l, ∀ k, good k → test (table l) t σ q k → q.holds (act k y)) :
-    holds (table l) t σ y := by
+/-- No counterexample is lost by testing results at tag zero. -/
+theorem observe {W σ} (w : Tests W) (env : ∀ i, W 0 (σ i)) {t y} (gy : good y)
+    (all : ∀ q, W 0 q → ∀ k, good k → test W t σ q k → q.holds (act k y)) :
+    holds W t σ y := by
   induction t generalizing σ y with
   | var i =>
     have g : good (diag identity) := fun _ => closedAbs finId (fun _ h => h)
@@ -43,16 +43,16 @@ theorem observe {l σ} (env : ∀ i, σ i ∈ l) {t y} (gy : good y)
     rw [moreEval k x gz]
     exact h _ (actGood gz _) (f x gx r)
   | all b ih =>
-    intro i c w
+    intro i c wi
     apply ih (σ := extendAt 0 c σ) _ (actGood gy _)
     · intro q m k g h
       rw [← moreEval k _ gy]
       apply all q m _ (moreGood g _)
       intro z gz f
       rw [moreEval k _ gz]
-      exact h _ (actGood gz _) (f i c w)
+      exact h _ (actGood gz _) (f i c wi)
     · intro j; cases j with
-      | zero => exact w.2
+      | zero => exact w.zero i c wi
       | succ j => exact env j
 
 end F17.Algebra
