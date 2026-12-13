@@ -28,3 +28,6 @@ import FrontierResearch
 #print axioms FrontierResearch.finite_body
 #print axioms FrontierResearch.finite_answer
 #print axioms FrontierResearch.finite_controls
+#print axioms FrontierResearch.independent_argument
+#print axioms FrontierResearch.independent_controls
+#print axioms FrontierResearch.numeral_rows

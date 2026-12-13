@@ -1,3 +1,4 @@
+import FrontierResearch.Six.Infinite
 import FrontierResearch.Fibre.Bound
 import FrontierResearch.Truth.Recursor
 import FrontierResearch.Chain.Compose
@@ -177,5 +178,26 @@ theorem finite_controls {n c d} :
     intro p
     exact (Truth.poly _ _).mp p id
   · simp [Returning.eligible,Returning.vary,Returning.endsAt,Fibre.callback,Fibre.inner,P,Ty.liftAt]
+
+/-- The input has its own binder. The type below it can have any arrow order. -/
+theorem independent_argument {n s c d} (p : Six.Simple s) :
+    ¬ Embeds n (P (Six.carrier s)) (Six.carrier s) c d :=
+  Six.exclude p
+
+theorem independent_controls {n c d} :
+    (Six.carrier Six.numeral).ok 0 ∧
+    ¬ Embeds n (P (Six.carrier Six.numeral)) (Six.carrier Six.numeral) c d ∧
+    ¬ Six.holds (Six.tests Square.three True) (P (Six.carrier Six.numeral)) Six.env Six.probe ∧
+    (∀ q, q ≤ 1 → Six.holds (Six.tests (Six.without q) True)
+      (P (Six.carrier Six.numeral)) Six.env Six.probe) :=
+  ⟨Six.closedType Six.simpleNat,independent_argument Six.simpleNat,Six.fails _,
+    fun _ _ => Six.safe _ (by unfold Six.without; omega)⟩
+
+theorem numeral_rows :
+    (∀ n, Pure.Model.Closed (Numerals.numeral n)) ∧
+    (∀ i j, Numerals.R (Numerals.numeral i) (Numerals.numeral j) ↔ i = j) ∧
+    ¬ Fibre.Few Numerals.R :=
+  ⟨Numerals.countClosed,fun _ _ => ⟨Numerals.distinguish,fun e => e ▸ Numerals.self _⟩,
+    Numerals.infiniteRows⟩
 
 end FrontierResearch
