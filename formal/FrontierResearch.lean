@@ -1,3 +1,4 @@
+import FrontierResearch.Stream.Church
 import FrontierResearch.MIterator.Example
 import FrontierResearch.Height.Head
 import FrontierResearch.Halving.Bound
@@ -404,5 +405,36 @@ theorem step_direction_limit :
     holds (policy False) testStep σ (guardAt 2 sample) ∧
     ¬ holds MIterator.full testStep σ (guardAt 2 sample) :=
   wrongDirection
+
+open F17.Stream in
+theorem case_embedding {n m z s h} (q : Case n m z s h) :
+    Embeds 0 (P (box n)) (box m) (code n m z s) (decode n m h) :=
+  Stream.split q
+
+open F17.Stream in
+theorem case_test {n z s h} (q : Case n n z s h) :
+    Embeds 0 (P (box n)) (box n) (code n n z s) (decode n n h) ∧
+    (∀ σ, ¬ Truth.means (box n) σ) :=
+  ⟨Stream.split q, falseBox n⟩
+
+open F17.Stream F17.Stream.Example in
+theorem case_control :
+    I ≠ M ∧ Has 0 [] ident I ∧ Case I M z s h ∧
+    Has 0 [] (lam I (E O)) (Stream.seq I) ∧ Has 0 [] (lam M (E O)) (Stream.seq M) ∧
+    Embeds 0 (P (box I)) (box M) (code I M z s) (decode I M h) :=
+  ⟨by decide,.gen (.lam (Nat.zero_lt_succ _) (.var rfl)),caseData,constant okI,
+    constant okM,Stream.split caseData⟩
+
+open F17.Stream Pure.Model Tags in
+theorem case_successor {n m z s h} (q : Case n m z s h) :
+    (∀ x y, Closed x → Closed y → ap (Raw.value s) x = ap (Raw.value s) y → x = y) ∧
+    ¬ Square.subsetD (ap (Raw.value s) bot) (Raw.value z) ∧
+    ap (Raw.value s) bot ≠ bot :=
+  ⟨fun _ _ => Raw.inject q,Raw.separate q,Raw.live q⟩
+
+open F17.Stream.Church in
+theorem church_successor_control :
+    Has 0 [] next (.arr N N) ∧ ∀ z h, ¬ Stream.Case N N z next h :=
+  ⟨typed,fun _ _ => impossible⟩
 
 end FrontierResearch

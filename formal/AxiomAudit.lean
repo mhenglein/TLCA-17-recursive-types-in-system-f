@@ -57,3 +57,8 @@ import FrontierResearch
 #print axioms FrontierResearch.mendler_iterator_control
 #print axioms FrontierResearch.inverse_image_limit
 #print axioms FrontierResearch.step_direction_limit
+#print axioms FrontierResearch.case_embedding
+#print axioms FrontierResearch.case_test
+#print axioms FrontierResearch.case_control
+#print axioms FrontierResearch.case_successor
+#print axioms FrontierResearch.church_successor_control
