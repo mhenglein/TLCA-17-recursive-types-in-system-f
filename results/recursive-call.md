@@ -98,6 +98,8 @@ dc974e720bfda28fc7337b6579aaf4cd9dc87217a8e5e101630df0da124ec9bf  formal/audit.j
 
 Initial checks of the #71 argument failed because D resolved to a decoder instead of the semantic domain, a tower induction included extra assumptions, and rewrites skipped intermediate applications. I qualified the domain, proved closure separately and exposed the terms before rewriting. The failed *mathematical* proposal is separate. [C065](../research/claims/C065.md) refutes passing for some list in the original policy. The [new proof](../research/claims/C066.md) checks a different policy.
 
+The ordinary reproduction at [1850724](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/18507246fc48ea2e4ff933fffd8e6172c50b67ec) used a clean source copy with 888 tracked inputs. All 35 infrastructure tests and 380 example checks passed. Formal was `NOT_RUN` in this ordinary receipt. The formal audit above used the identical Lean files. Receipt SHA-256 was `4644449c625de7404ee8bd7e2698c0713f619763eee28b289e6eafad6cdc2351`. The [integration record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) gives the final public revision and CI links.
+
 ### Additional files outside the root
 
 From `formal/` after the main build, run

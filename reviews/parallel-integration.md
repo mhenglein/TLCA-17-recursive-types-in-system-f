@@ -11,7 +11,7 @@ The [public #70 checkpoint](https://github.com/mhenglein/TLCA-17-recursive-types
 | Owner and scope | Released revision and result | Gap |
 | --- | --- | --- |
 | 17-AV #71 | [e50d7ef](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/e50d7efcc2288745fcff1b63e09682224fe8bddb) gives [C065](../research/claims/C065.md). A fixed typed constructor escapes all original lists. | This closes the proposal that each constructor has a successful fixed list. No positive recursor follows. |
-| 17-AV #72 | [b609a54](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b609a54e4ce1b8b157ad0e06bc87dd046f58bdc1) gives [C066](../research/claims/C066.md). The new tests rule out the same constructor and two paths of any finite depths. | 17-AV owns the next test where q is actually used to transport the supplied package before the call at A. The stronger target split stays with 17-FS. |
+| 17-AV #72 | [b609a54](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b609a54e4ce1b8b157ad0e06bc87dd046f58bdc1) gives [C066](../research/claims/C066.md). The new tests rule out the same constructor and two paths of any finite depths. | 17-AV owns [#73](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/73) where q is actually used to transport the supplied package before the call at A. The stronger target split stays with 17-FS. |
 
 ## Current handoffs
 
