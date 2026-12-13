@@ -34,12 +34,13 @@ The equalities use distinct variables a:E, f:N→E and n:N. The programs z,s,h a
 s n[B] u l = l[V] R₀ D₀ y₀ .                                   (1)
 ```
 
-Here V is any type in B, with R₀:V→B, D₀:V→W and y₀:V in the displayed context. This includes direct J at V=N with y₀=n and `R₀ = Q[B] n u l`, `D₀ = d[B] n u l` for any closed
+Here V is any type in B, with R₀:V→B, D₀:V→W and y₀:V in the displayed context. The type V may be B itself or contain B at arbitrary depth. This includes direct J at V=N with y₀=n and `R₀ = Q[B] n u l`, `D₀ = d[B] n u l` for any closed
 
 ```text
 Q : ∀A.N→A→K(A)→N→A           d : ∀A.N→A→K(A)→N→W .
 ```
-In particular no inspection of the head of Q is necessary.
+
+The proof also covers a call that discards the child or invokes l more than once.
 
 For the deduction about both equations, the only other possible heads at B are n and u. For n use [notChild](../../formal/FrontierResearch/ChildTransform/Head.lean), which needs both laws. For u use notBase in the same file. The identity successor and `h a f t = f t` show why arbitrary successors need both laws. For the [natural-number operator G](../../sources/stream.md), full open recursion with both maps would give precisely these two cases by taking the result E. The conclusion is specific to this N. It does not decide [Problem 17](../../research/problem.md).
 
@@ -59,7 +60,25 @@ A unary choice is an ambient type with a set of its terms. A binary choice is a 
 
 Each test specifies some neutral terms called inert. Inertness is preserved by further eliminations. All choices contain the inert terms, or all pairs with inert left term. We may restrict choices at specified **atomic** types. At a compound type allow every choice containing the required inert terms, using the left type for this condition in binary tests. This applies even if the compound type contains a restricted atom.
 
-These interpretations respect typing. First, each interpreted type contains the required inert elements by induction on the type. At arrows and universals this uses stability under eliminations. The interpretation of a type expression with a type substituted is the interpretation of the body under the extended assignment, by induction on the body with fresh binders. The interpreted argument is an allowed choice. For a variable this holds by assignment, and for an arrow or universal by the inert property. Induction on typing now gives membership for substituted terms given admitted variables. Application and type application use their defining tests, and both abstractions use extension of the assignment and β. All types and terms substituted for free variables are supplied simultaneously. The induction uses a finite derivation even when its arrow test ranges over arguments of larger finite support. No conversion is inferred from agreement on closed inputs.
+### Assignments and substitution
+
+Distinguish the finite **source** context of a typing derivation from the ambient context of a test. Use fresh copies of the source names if necessary. Write a choice as (D,H). An assignment ρ sends source type names to whole choices. Its first projection θ sends them to ambient types. It does **not** assign a unique set to each ambient type. For a source type B, the interpretation has underlying type Bθ and a set written ⟦B⟧ρ. In particular
+
+```text
+q ∈ ⟦∀α.B⟧ρ    iff    q[D] ∈ ⟦B⟧(ρ, α ↦ (D,H)) for every allowed (D,H).
+```
+
+Thus two different source names may map to the same D with different sets. Extending ρ by a fresh name leaves interpretations of earlier types unchanged. This follows by induction on types, renaming the universal binder in the binder case. All tests use the same ambient universe of well-typed terms, even at a type with **no** allowed choice. Removing choices changes what universals test. It does not delete ambient variables or prohibit their use in arguments. The binary construction replaces the first projection by two type substitutions and the set by a relation.
+
+These interpretations respect typing. First, each interpreted type contains the required inert elements by induction on the type. At arrows and universals this uses stability under eliminations. For a type C in the source context we have
+
+```text
+⟦B[C/α]⟧ρ = ⟦B⟧(ρ, α ↦ (Cθ, ⟦C⟧ρ)).
+```
+
+For a variable this is lookup. At arrows use both induction hypotheses with the same ambient input terms. At a universal take a fresh binder, extend by each allowed choice, and use the induction hypothesis. The preceding weakening property keeps the interpretation of C fixed. The underlying types agree by capture-avoiding type substitution. The interpreted argument is an allowed choice. For a variable this holds by assignment, and for an arrow or universal by the inert property.
+
+Induction on typing now gives membership for substituted terms given admitted variables. For a source term variable of type B substitute any ambient member of ⟦B⟧ρ. Application uses the arrow test. Type application uses the displayed identity. For a term abstraction extend the term substitution by the tested argument and use β. For a type abstraction extend ρ by the tested choice. The bound type name is fresh for the source term context, so its earlier variable comparisons still hold by weakening. Use type β on the instantiated abstraction. All types and terms substituted for free variables are supplied simultaneously. The induction uses a finite derivation even when its arrow test ranges over arguments of larger finite support. No conversion is inferred from agreement on closed inputs.
 
 ## 2. Force the n answer
 
@@ -141,14 +160,22 @@ Suppose Y differs from X. Use a third unary test with the **same inert terms**.
 
 Now k passes K at T. Equality of a k application with g would require first instance X. The child n passes N because at A it cannot give g, and elsewhere its results are inert. At the total set both n and k pass automatically. The variable f passes N→E even on n, since its final instance either gives an inert term or is at Z with the total set. The variables a,p,wⱼ pass by inertness and b belongs to T. Each xⱼ with j distinct from i passes at the total choice for Xⱼ. Thus **L passes K at T** by typing. Use the identity on its free variables, taking the total set at each Xⱼ in its support. The removed X is absent from L.
 
+For reference, the tests have the following choices. Here “all” in the X column means every set containing the inert terms. Every compound type keeps all such choices throughout.
+
+| Test | At A | At Z | At X | Result |
+| --- | --- | --- | --- | --- |
+| Full | S and all Sⱼ | U | All | n fails, so s n fails |
+| Reduced | All Sⱼ | U | All | n and s n pass |
+| Third | T and the total set | Total | None | L passes at T |
+
 In this third test every ambient word passes W. Use the same open word analysis as above, stripping j heads and treating the seed by membership. The heads a,p,wⱼ are inert. A head n after its first type argument is inert unless the instance is A. In that case the result after the two terms has atomic type A and cannot equal g. A head f must have reached its final type instance to produce the fresh word result. It is inert unless that instance becomes Z, where all terms pass. This exhausts the heads.
 
-If Y differs from A and Z, the original choice H is still allowed, so R,D,y contradict the membership of L at T. The two exceptional types require a further check.
+If Y differs from A and Z, the original choice H is still allowed, so R,D,y contradict the membership of L at T. For clarity, if Y=Xⱼ for j distinct from i, the free source copy of Xⱼ can still have the total set. It is the **bound** hidden type of K that is being tested at (Xⱼ,H). These are independent slots in the assignment of section 1. Even when R,D,y contain x or w, they are ambient arguments. We apply typing to L alone. The three premises about the arguments are checked directly, without assigning a choice to the removed X. The two exceptional types require a further check.
 
-* At Y=A we have H=Sⱼ for some j. If y differs from g, use T, which still contains y. If y=g, **use the total set at A**. This second case is possible when j differs from i. In either case the only possible newly admitted inputs are t and some gⱼ distinct from g. Indeed g was already admitted in the second case.
+* At Y=A we have H=Sⱼ for some j. If y differs from g, use T, which still contains y. If y=g, **use the total set at A**. This second case is possible when j differs from i. In the first case the change may **lose** g, but y remains. In the second case H already contained g. In both cases each newly admitted input is t or a gⱼ distinct from g. It suffices to preserve y and verify the argument conditions on the replacement set.
 * At Y=Z replace H by the total set. The only newly admitted input is e.
 
-In either case y still qualifies. Each new input is neutral at the atom Y. If the long normal body of R ignores its argument, use R y ≠ g. Otherwise substituting the new input leaves an occurrence of that input, since substitution at an atom cannot create a β-redex. None of t, e or the distinct gⱼ occurs in the long form of g. Thus R still avoids g. The word observation above handles D on the enlarged set. Again L would have to avoid g. This contradiction proves Y=X. In particular we have
+In either case y still qualifies. Each new input is neutral at the atom Y. If the long normal body of R ignores its argument, use R y ≠ g. Otherwise substituting the new input leaves an occurrence of that input, since substitution at an atom cannot create a β-redex. None of t, e or the distinct gⱼ occurs in the long form of g. Thus R still avoids g. The word observation above handles D on the replacement set. Again L would have to avoid g. This contradiction proves Y=X. In particular we have
 
 ```text
 L[X] R D y = g              R y ≠ g .                            (3)
@@ -183,7 +210,9 @@ Use a binary test whose inert left terms have heads a,p,f,xⱼ,wⱼ or begin wit
 
 Elsewhere allow all choices containing the inert pairs. Under the first A choice the variables of L relate to their replacements. In particular k,k_F qualify because no result headed by k is b or t. For n,c, a left instance different from A is inert. At A,A the only case with a condition is `n[A] u l = t`. Then u=b, so the related right base must be b, exactly the output of c. The other A choice is total.
 
-For the reader, take a second assignment in the same test. Keep the identity on the left. On the right send A to N, b to c and k to the handler constantly c. Keep the other replacements, taking total relations into N on the other atoms. All variables correspond, now using A,N. Denote this specialization by a bar. By typing, D₀ and y₀ are related to their barred versions. Use the following choice at V,N for the application of L. Relate an input r:V to every right input exactly when r is related to barred y₀ in the interpretation of V under the second assignment. This contains the inert pairs. If V is compound this is allowed. If V is A it is exactly the total relation at A,N. These are all possibilities since V uses only A.
+For the reader, take a second assignment in the same test. Keep the identity on the left. On the right send A to N, b to c and k to the handler constantly c. On the entire finite support of V,R₀,D₀,y₀ send Z and every Xⱼ to N with the total relation. Send each xⱼ to c and each wⱼ to nil. Keep p and use the same replacements for a,f,n as in L′. All variables correspond, now using A,N. In particular the output of k faces only a total relation. This closes every free name except p on the right. Denote this specialization by a bar. By typing, D₀ and y₀ are related to their barred versions.
+
+Use the following choice at V,N for the application of L. Relate an input r:V to every right input exactly when r is related to barred y₀ in the interpretation of V under the second assignment. For any inert r the interpreted V relates it to every right term of the specialized type, hence to barred y₀. The proposed choice therefore contains every pair with inert left term. If V is compound this is allowed. If V is A the interpreted V is total, so the proposed choice is exactly the allowed total relation at A,N. These are all possibilities since V uses only A.
 
 This relates y₀ to c and R₀ to the constant b. Every admitted r gives D₀ r related at W to the same word `z₀ = (bar D₀) (bar y₀)`. The type W is closed, so the comparison is independent of the assignment. Thus the reader corresponds to the constant z₀. Apply the first comparison of L to these inputs. Equation (2) forces the first equality of (4).
 
@@ -191,21 +220,21 @@ This relates y₀ to c and R₀ to the constant b. Every admitted r gives D₀ r
 
 Retain w on the right and add infinitely many fresh atoms B to both contexts. For each B add the same fresh variables j₀,j₁:B→B and infinitely many eₘ:B on both sides. Each term uses only finitely many of these names.
 
-In this binary test take as inert on the left the heads a,p,f,n, all xⱼ and wⱼ for j distinct from i, and applications of w whose first instance is outside the fresh B family. Include further eliminations. At A,A use the relation imposing only that left g forces right F w. Outside the following two exceptions allow every choice containing the inert pairs.
+In this binary test take as inert on the left the heads a,p,f,n, the heads xⱼ,wⱼ only for j distinct from i, and applications of w whose first instance is outside the fresh B family. Include further eliminations. At A,A use the relation imposing only that left g forces right F w. Outside the following two exceptions allow every choice containing the inert pairs.
 
 1. At each left B allow only the same B on the right. Require that a left expression of any of the forms
    ```text
    eₘ       j₀ eₘ       j₁ eₘ       w[B] j₀ j₁ e₀
    ```
-   has the identical right expression. There is no other condition. The j functions and seeds relate to themselves. For example, if j₀ applied to an input gives a listed expression, the input must be eₘ and the right input is the same. Moreover w relates to itself at W. At a left instance B the only listed result it can produce forces the two left functions to be j₀,j₁ and the left seed to be e₀. The right functions agree with the corresponding j on every eₘ. Choose a seed fresh for the right function and use abstraction and η to get equality. Other instances of w are inert.
+   has the identical right expression. There is no other condition. The j functions and seeds relate to themselves. For example, if j₀ applied to an input gives a listed expression, the input must be eₘ and the right input is the same. Moreover w relates to itself at W. At a left instance B the only listed result it can produce forces the two left functions to be j₀,j₁ and the left seed to be e₀. For either index d in {0,1}, write h for the function related on the right to j_d. The pair (eₘ,eₘ) is admitted for each m. Thus (j_d eₘ,h eₘ) is related, which forces h eₘ = j_d eₘ. Take m fresh for h. Abstract over eₘ and use η to obtain h = j_d. With the forced seed e₀, the right result is the same listed word application. At left instances outside the family the w application is inert.
 
 2. At left X allow only right N, relating an input r to every right term precisely if R r ≠ g. This relates y to c by (3). It contains the inert pairs even in the enlarged context. If R ignores its argument, use R y ≠ g. Otherwise substitution of a neutral at the atom X keeps the occurrence. The only subterm of g at type X is the bare x, which is not inert.
 
-An important consequence is that **any** right word related to the left word w must be w. Choose a B and its variables fresh for that right word. Test with j₀,j₁,e₀ and use the displayed comparison. Abstract over the three arguments and B and use η. A single B fixed in advance would not justify this step.
+An important consequence is that **any** right word related to the left word w must be w. For a proposed right word q choose B and its variables fresh for q. Apply the two words at this B to the three self-related inputs. The last listed form forces `q[B] j₀ j₁ e₀ = w[B] j₀ j₁ e₀`. The local variables j₀,j₁,e₀ may be abstracted and then B may be generalized because no remaining free term variable uses B. Remove unused available names by restricting to the finite context of the expressions. The two η rules give q = w. A single B fixed in advance would not justify this step.
 
-The substitutions from L to L′ are related. For k,k_F the only case to check is when the left result equals g. Its spine forces the left hidden type X, the constant b call, the constant w reader and the argument x. Apply the related readers to the related arguments. The resulting right word must be w by the previous paragraph. The right answer is therefore F w. All other variables of L qualify by inertness or by the A,A choice. No comparison of x with c is needed for L.
+The substitutions from L to L′ are related. For k,k_F the only case to check is when the left result equals g. Its spine forces the left hidden type X, the constant b call, the constant w reader and the argument x. In this branch of the test for k we are already given related inputs. In particular x is related to the supplied right argument. Apply the related readers to this pair. The resulting right word must be w by the previous paragraph. The right answer is therefore F w. All other variables of L qualify by inertness or by the A,A choice. If x has no related right term, this branch of the test for k cannot occur. For the actual invocation of L, only y must be related to c. The free names of L exclude x.
 
-R relates to the constant b by definition of the X,N relation. For D temporarily add the total choice at X,N. Use the identity on the left and the same specialization as for the barred terms on the right, except keep w. In particular x now relates to c by the **added** choice, A maps to N with the total relation and k maps to the handler constantly c. By typing of D, for **every** left input r:X the word D r is related to the fixed word `v = (bar D) c` in context p,w. Remove the added choice. The comparison at W persists because each retained instance still tests just the same arrows over the assigned relation. Thus D relates to the constant v in the original binary test.
+R relates to the constant b by definition of the X,N relation. For D temporarily allow **both** the original restricted choice at X,N and a second, total choice there. Keep every other choice unchanged. Use the identity on the left and the same specialization as for the barred terms on the right on the whole finite support of D, except keep w. The fresh B family was added after D was fixed, so no such B needs specialization. In particular x now relates to c by the **added** choice, A maps to N with the total relation and k maps to the handler constantly c. By typing of D, for **every** left input r:X the word D r is related to the fixed word `v = (bar D) c` in context p,w. Discard just the added choice. The comparison at W persists because universal quantification over the enlarged collection already tested every original choice, including the restricted relation at X,N. The body of W has only arrows and the bound variable. At each retained choice the test on that body is unchanged. This argument uses no monotonicity of an arrow in its domain relation. Thus D relates to the constant v in the original binary test.
 
 Apply the comparison of L to R,D,y and the two constants and c. Equation (3) forces the second equality in (4). Both equalities use the identical L′ and have no auxiliary test names free.
 
@@ -218,7 +247,7 @@ push w  = v
 H b F r = L′[N] (λ_:N.b) (λ_:N.r) c .
 ```
 
-The two equalities in (4) give `H b F z₀ = b` and `H b F (push w) = F w` on variables. This contradicts [noWordCases](../../formal/FrontierResearch/ChildTransform/Point.lean) at the single extra variable p. No closed inhabitant of P(O) is required. This proves the exclusion in (1) and hence the two-law result for every successor at this N.
+Here H is obtained by abstracting b,F,r after simultaneous substitution of W for A. The term push abstracts w in v. The two equalities in (4) give `H b F z₀ = b` and `H b F (push w) = F w` on variables. This contradicts [noWordCases](../../formal/FrontierResearch/ChildTransform/Point.lean) at the single extra variable p. No closed inhabitant of P(O) is required. This proves the exclusion in (1) and hence the two-law result for every successor at this N.
 
 ## 6. Attempts and checks
 
@@ -239,10 +268,10 @@ Thus the direct call really does start with l. To reconstruct the child, run the
 * For the positive control take V = ∀B.B→B→(W→B)→B, with the three injections for the two stops and a word. Both open cases pass. This maps N into a **different** carrier.
 * At W use nil and R nil as stops and L w as the data code. Test the first letter, then use a pair fold to drop it. The open zero equation and three closed children pass. A variable child fails, as does a leaf with an open reader word. The pair fold leaves a residual fold on that word. The comparison of the entire restored handler with k also fails.
 * Replacing the outer hidden type by A or A→A, with the call ignoring that hidden input and using n, gives the same outcomes. The identity successor outside (1) passes just the successor equation.
-* A typed attempt at the full G computation with both maps fails on the variable and on each injection. The [earlier implementation](../../experiments/child-transform/check.py) now receives the new direct successor and reconstruction. As before, an open G input heads the left side while the step heads the right side.
+* A typed attempt at the full G computation with both maps fails on the variable and on each injection. The [earlier implementation](../../experiments/child-transform/check.py) receives the new direct successor and reconstruction. As before, an open G input heads the left side while the step heads the right side.
 * A word can reach e at Z. Thus the argument restoring S does **not** show that every word passes every test. Another word reaches the head n but fails to supply the required k through an endomorphism at A.
 
-The initial attempt to force Y=X used only T at A in the third test. It wrongly assumed y would still be admitted at Y=A. When j differs from i, gᵢ itself belongs to Sⱼ and is absent from T. The last four comparisons exhibit this possibility for the input conditions. For the other excluded answer they use nil in place of the second word variable, with distinct first type argument. Section 3 handles this case with the total set, checked in `locate`. This example concerns the input conditions alone. It does not provide a handler giving (3).
+The initial draft used only T at A in the third test to force Y=X. It wrongly assumed y would still be admitted at Y=A. When j differs from i, gᵢ itself belongs to Sⱼ and is absent from T. The last four comparisons exhibit this possibility for the input conditions. For the other excluded answer they use nil in place of the second word variable, with distinct first type argument. Section 3 handles this case with the total set, checked in `locate`. This example concerns the input conditions alone. It does not provide a handler giving (3).
 
 ### Executable evidence
 
@@ -305,5 +334,9 @@ The one-worker scoped build and fresh replay passed. I read the definitions, the
 | Standard output | `fdecaf59f78edb14f45f7c9177405a37dc9a66f7a6160e4c6f38ec650339b7c9` |
 
 The hashes of both prior evaluators and the earlier runner are in the [previous record](README.md). This branch does not register another experiment, add shared imports or revise the article. See [issue 53](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/53) for the final revision and receipt.
+
+### Checks on the argument
+
+Internal read-only reviews of the draft queried the exceptional hidden type A, the use of two assignments at a single atom, and the transfer of the word reader. Sections 1 and 3 now separate source names from ambient arguments and cover the total choice at A. Section 4 keeps the original X,N test when adding the total test and spells out the fresh-seed argument. The written proof still needs integration review.
 
 **Next question.** Replace W in N by a Church type with a higher-order argument. For which such readers can one restore the missing choice S without letting a reader return `n[A] b k`? That property was essential in section 2.
