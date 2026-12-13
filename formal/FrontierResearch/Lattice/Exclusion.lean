@@ -8,10 +8,10 @@ noncomputable section
 def A := Ty.var 0
 def carrier := Ty.arr (.arr (P A) A) A
 
-theorem box (W p) : holds W carrier answers p ↔
+theorem box (W p) : holds (anyAt W) carrier answers p ↔
     ∀ k, good k → callback W k → balance (act p k) := by
-  have e (k) : holds W (.arr (P A) A) answers k ↔ callback W k := by
-    simp only [holds,poly]
+  have e (k) : holds (anyAt W) (.arr (P A) A) answers k ↔ callback W k := by
+    simp only [holds,polyAny]
     rfl
   unfold carrier
   rw [holds]
@@ -25,7 +25,7 @@ theorem clean : good arg := by
   all_goals exact cb
 theorem hidden : related (part 1) arg := by
   intro i hi x hx
-  have t := (spike 1).2 i (by unfold part at hi; unfold full; omega) _ (hx .a)
+  have t := (spike (W := full) 1).2 i (by unfold part at hi; unfold full; omega) _ (hx .a)
   have z : delta 1 i = 0 := by unfold part at hi; unfold delta; split <;> omega
   rw [z] at t
   have b (j) : bit (obs bot i (x j)) = 0 := by simp [obs]
@@ -58,8 +58,8 @@ theorem onAt {u k} (hu : good u) (hk : good k) :
   rw [eval (gf _) (codes.valid 1),e,sendTo,eval (constFin _) (hu j),eval (cf _) (hk j)]
   rfl
 
-theorem little (n) : holds (part n) (P carrier) answers witness := by
-  rw [poly]
+theorem little (n) : holds (anyAt (part n)) (P carrier) answers witness := by
+  rw [polyAny]
   intro i hi u hu
   by_cases e : i = 1
   · subst i
@@ -80,8 +80,8 @@ theorem reads {p} (hp : good p) :
     act (diag (absD look)) p = atTag p 2 (diag bot) :=
   funext fun j => eval lf (hp j)
 
-theorem fails : ¬ holds full (P carrier) answers witness := by
-  rw [poly]
+theorem fails : ¬ holds (anyAt full) (P carrier) answers witness := by
+  rw [polyAny]
   intro h
   have pass : callback full (diag (absD look)) := by
     intro p hp r
@@ -89,7 +89,7 @@ theorem fails : ¬ holds full (P carrier) answers witness := by
     exact r 2 (by unfold full; omega) _ (fun _ => cb)
   have b := (box _ _).mp (h 1 (by unfold full; omega) (diag bot) (fun _ => cb)) _ cl pass
   rw [onAt (u := diag bot) (fun _ => cb) cl,reads clean] at b
-  have t := (spike 1).2 2 (by unfold full; omega) bot cb
+  have t := (spike (W := full) 1).2 2 (by unfold full; omega) bot cb
   have z : bit (obs bot 2 bot) = 0 := by simp [obs]
   simp only [balance,atTag,arg,row,diag,t,z] at b
   exact Nat.one_ne_zero b
@@ -101,9 +101,9 @@ theorem exclude {n c d} (h : Embeds n (P carrier) carrier c d) : False := by
   have g : Valid ξ := fun _ => cb
   have r (j) : Valid (ρ j) := fun _ => cw j
   have program {m t} (a : Has n [] m t) {W : World} (w : W 0) :
-      holds W t answers (run m) :=
-    typing a w g r (fun _ => ⟨0,w,rfl⟩) (by intro i b e; simp at e)
-  have pass : holds full carrier answers (act (run c) witness) := by
+      holds (anyAt W) t answers (run m) :=
+    typing a (W := anyAt W) (fun _ => w) g r (fun _ => ⟨0,w,rfl⟩) (by intro i b e; simp at e)
+  have pass : holds (anyAt full) carrier answers (act (run c) witness) := by
     rw [box]
     intro k hk p
     have z (i) :=
@@ -113,7 +113,7 @@ theorem exclude {n c d} (h : Embeds n (P carrier) carrier c d) : False := by
     (fun j => closedAp (closedVal c g (r j)) _) pass
   have e : act (run d) (act (run c) witness) = witness :=
     funext fun j => sound h.left g (r j)
-  change holds full (P carrier) answers (act (run d) (act (run c) witness)) at out
+  change holds (anyAt full) (P carrier) answers (act (run d) (act (run c) witness)) at out
   rw [e] at out
   exact fails out
 

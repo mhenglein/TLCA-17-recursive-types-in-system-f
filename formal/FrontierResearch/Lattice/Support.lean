@@ -7,12 +7,12 @@ noncomputable section
 
 /-- For a private selection, the lower test is the spike and the
     upper test is its complement on the two private tags. -/
-structure Tests (i : Nat) (lo hi : D) (f g : Nat → Nat) : Prop where
-  valid : full i
-  lower : chart lo f
-  upper : chart hi g
+structure Tests (U : World) (i : Nat) (lo hi : D) (f g : Nat → Nat) : Prop where
+  valid : U i
+  lower : chart U lo f
+  upper : chart U hi g
   force : ∀ p, Closed p → bit (obs p i bot) = 1 → subsetD lo p
-  cover : ∀ j, full j → j ≠ 0 → j ≠ i → g j = 1
+  cover : ∀ j, U j → j ≠ 0 → j ≠ i → g j = 1
 
 theorem demand {p : D} (hp : Closed p) {i} (e : bit (obs p i bot) = 1)
     {a : Tok} (h : ∀ v, codes.get i v → Covers (dom a) v)
@@ -24,7 +24,7 @@ theorem demand {p : D} (hp : Closed p) {i} (e : bit (obs p i bot) = 1)
   exact fun _ le => hp le u
 
 theorem privateTests (n m : Nat) (e : n + m = 1) :
-    Tests (n+1) (pulse n) (pulse m) (delta n) (delta m) := by
+    Tests full (n+1) (pulse n) (pulse m) (delta n) (delta m) := by
   refine ⟨by unfold full; omega,spike n,spike m,?_,?_⟩
   · intro p hp b
     exact demand hp b (a := .arr [token n] (.arr [] .ground))
@@ -34,7 +34,7 @@ theorem privateTests (n m : Nat) (e : n + m = 1) :
     simp only [delta]; split <;> omega
 
 theorem defaultTests :
-    Tests 0 (point .ground) bothTags (fun _ => 1) (fun i => delta 0 i + delta 1 i) := by
+    Tests full 0 (point .ground) bothTags (fun _ => 1) (fun i => delta 0 i + delta 1 i) := by
   refine ⟨by unfold full; omega,high,paired,?_,?_⟩
   · intro p hp b
     exact demand hp b (a := .ground) (fun _ t => False.elim t)
@@ -43,9 +43,11 @@ theorem defaultTests :
     unfold full at hj
     simp only [delta]; split <;> split <;> omega
 
-theorem enlarge {i lo hi f g} (t : Tests i lo hi f g) {p}
+variable {U : World}
+
+theorem enlarge {i lo hi f g} (t : Tests U i lo hi f g) {p}
     (hp : Closed p) (e : ∀ u, Closed u → bit (obs p i u) = 0) :
-    chart (joinD p hi) g := by
+    chart U (joinD p hi) g := by
   refine ⟨cj hp t.upper.1,?_⟩
   intro j hj u hu
   rw [obsJoin,t.upper.2 j hj u hu]
@@ -64,7 +66,7 @@ theorem enlarge {i lo hi f g} (t : Tests i lo hi f g) {p}
   · rw [t.cover j hj n m]
     have := bound (obs p j u); omega
 
-theorem preserve {k} (h : callback full k) {i lo hi f g} (t : Tests i lo hi f g)
+theorem preserve {k} (h : callback U k) {i lo hi f g} (t : Tests U i lo hi f g)
     (s : cut k lo hi) {W : World} (w : W i) : callback W k := by
   intro p hp r
   have loEq (j) : score k j lo = score k j (point .ground) := by

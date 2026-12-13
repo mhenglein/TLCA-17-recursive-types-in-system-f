@@ -7,9 +7,11 @@ noncomputable section
 
 def score (k : Row) (j : Slot) (p : D) := bit (ap (k j) p)
 
-theorem table {k} (h : callback full k) {w x y z f g l m}
-    (hw : chart w f) (hx : chart x g) (hy : chart y l) (hz : chart z m)
-    (e : ∀ i, full i → f i + g i = l i + m i) :
+variable {W : World}
+
+theorem table {k} (h : callback W k) {w x y z f g l m}
+    (hw : chart W w f) (hx : chart W x g) (hy : chart W y l) (hz : chart W z m)
+    (e : ∀ i, W i → f i + g i = l i + m i) :
     score k .a w + score k .b x = score k .c y + score k .d z := by
   apply h (row w x y z)
   · intro j; cases j
@@ -23,8 +25,8 @@ theorem table {k} (h : callback full k) {w x y z f g l m}
     exact e i hi
 
 /-- Equal profiles give equal changes from the bottom response. -/
-theorem transfer {k} (h : callback full k) {p q f}
-    (hp : chart p f) (hq : chart q f) (j) :
+theorem transfer {k} (h : callback W k) {p q f}
+    (hp : chart W p f) (hq : chart W q f) (j) :
     score k j p + score k .a bot = score k j bot + score k .a q := by
   have b := table h flat flat flat flat (fun _ _ => rfl)
   have w := table h hq flat hq flat (fun _ _ => rfl)
@@ -43,7 +45,7 @@ theorem belowHigh (p) : subsetD p (point .ground) := fun a _ => greatest a
 def cut (k : Row) (lo hi : D) :=
   score k .a lo = score k .a (point .ground) ∧ score k .a hi = score k .a bot
 
-theorem selectTag {k} (h : callback full k) :
+theorem selectTag {k} (h : callback W k) :
     cut k (pulse 0) (pulse 1) ∨ cut k (pulse 1) (pulse 0) ∨
       cut k (point .ground) bothTags := by
   have t := table h (spike 0) (spike 1) paired flat (fun i _ => (Nat.add_zero _).symm)

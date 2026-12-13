@@ -25,16 +25,23 @@ def related (W : World) (p : Row) :=
 def callback (W : World) (k : Row) :=
   ∀ p, good p → related W p → balance (act k p)
 
-theorem poly (W t σ p) :
-    holds W (P t) σ p ↔ ∀ i, W i → ∀ x, good x → holds W t σ (atTag p i x) := by
+def total : Can := ⟨fun _ => True,trivial⟩
+
+theorem poly {M : Policy} (W : World) (all : ∀ i, W i → M i total)
+    (only : ∀ i c, M i c → W i) (t σ p) :
+    holds M (P t) σ p ↔ ∀ i, W i → ∀ x, good x → holds M t σ (atTag p i x) := by
   constructor
   · intro h i hi x hx
-    have r := h i hi ⟨fun _ => True,trivial⟩ x hx trivial
+    have r := h i total (all i hi) x hx trivial
     rw [weaken] at r
     exact r
-  · intro h i hi c x hx _
+  · intro h i c hi x hx _
     rw [weaken]
-    exact h i hi x hx
+    exact h i (only i c hi) x hx
+
+theorem polyAny (W t σ p) :
+    holds (anyAt W) (P t) σ p ↔ ∀ i, W i → ∀ x, good x → holds (anyAt W) t σ (atTag p i x) :=
+  poly W (fun _ h => h) (fun _ _ h => h) t σ p
 
 theorem stable {p W} (h : related W p) {i} (hi : W i) (j) (u) (hu : Closed u) :
     bit (obs (p j) i u) = bit (obs (p j) i bot) := by
@@ -65,12 +72,14 @@ def joinD (p q : D) : D := fun a => p a ∨ q a
 theorem cj {p q} (h : Closed p) (g : Closed q) : Closed (joinD p q) :=
   fun _ _ e m => Or.imp (h e) (g e) m
 
-def chart (p : D) (f : Nat → Nat) :=
-  Closed p ∧ ∀ i, full i → ∀ u, Closed u → bit (obs p i u) = f i
+def chart (W : World) (p : D) (f : Nat → Nat) :=
+  Closed p ∧ ∀ i, W i → ∀ u, Closed u → bit (obs p i u) = f i
 def delta (n i : Nat) : Nat := if i = n+1 then 1 else 0
-theorem flat : chart bot (fun _ => 0) :=
+variable {W : World}
+
+theorem flat : chart W bot (fun _ => 0) :=
   ⟨cb,by intros; simp [obs]⟩
-theorem high : chart (point .ground) (fun _ => 1) := by
+theorem high : chart W (point .ground) (fun _ => 1) := by
   have e : point .ground = point (.arr [] .ground) := by
     funext b; apply propext
     exact ⟨fun h => Ent.trans (Ent.arrow (a := .arr [] .ground) (b := .ground) (by simp [dom]) Ent.refl) h,
@@ -81,7 +90,7 @@ theorem high : chart (point .ground) (fun _ => 1) := by
   intro i _ u hu
   rw [obs,g _ (codes.valid i),g _ hu,bt]
 
-theorem spike (n) : chart (pulse n) (delta n) := by
+theorem spike (n) : chart W (pulse n) (delta n) := by
   refine ⟨cp _,?_⟩
   intro i _ u hu
   by_cases e : i = n+1
@@ -113,10 +122,10 @@ theorem obsJoin (p q i u) :
     by_cases g : ap (ap q (codes.get i)) u .ground <;> simp [bit,joinD,h,g]
 
 def bothTags := joinD (pulse 0) (pulse 1)
-theorem paired : chart bothTags (fun i => delta 0 i + delta 1 i) := by
+theorem paired : chart W bothTags (fun i => delta 0 i + delta 1 i) := by
   refine ⟨cj (cp _) (cp _),?_⟩
   intro i hi u hu
-  rw [bothTags,obsJoin,(spike 0).2 i hi u hu,(spike 1).2 i hi u hu]
+  rw [bothTags,obsJoin,(spike (W := W) 0).2 i hi u hu,(spike (W := W) 1).2 i hi u hu]
   simp only [delta]; split <;> split <;> omega
 
 end

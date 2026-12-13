@@ -1,4 +1,4 @@
-import FrontierResearch.Lattice.Exclusion
+import FrontierResearch.Binder.Bound
 import FrontierResearch.Worlds.Callback
 import FrontierResearch.Tags.Boundary
 import FrontierResearch.Mendler
@@ -80,8 +80,17 @@ theorem square_bound {n c d} :
   Square.exclude
 
 theorem square_controls :
-    (∀ i, Square.holds (Square.part i) (P Square.carrier) Square.answers Square.witness) ∧
-    ¬ Square.holds Square.full (P Square.carrier) Square.answers Square.witness :=
+    (∀ i, Square.holds (Square.anyAt (Square.part i)) (P Square.carrier) Square.answers Square.witness) ∧
+    ¬ Square.holds (Square.anyAt Square.full) (P Square.carrier) Square.answers Square.witness :=
   ⟨Square.little,Square.fails⟩
+
+theorem bound_callback {n c d} :
+    ¬ Embeds n (P (.all (Stages.box (P (.var 0))))) (.all (Stages.box (P (.var 0)))) c d :=
+  Square.noBoundBox
+
+theorem bound_controls :
+    Square.holds (Square.tests Square.three False) (P Square.boundBox) Square.answers Square.probe ∧
+    ¬ Square.holds (Square.tests Square.three True) (P Square.boundBox) Square.answers Square.probe :=
+  ⟨Square.safe (fun _ e => False.elim e),Square.unsafeFull⟩
 
 end FrontierResearch
