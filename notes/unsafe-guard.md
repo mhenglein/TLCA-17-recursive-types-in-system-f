@@ -223,3 +223,39 @@ shows a token forbidden in the chosen B predicate. The tags, candidates, argumen
 Replace the check on d in k* by requiring each d[A] a [B] h vᵢ to show its specified token. Exactly the same argument types this semantic input because d must preserve the specified B test whenever vᵢ belongs to the Z predicate. The actual read passes every observation by monotonicity: k₀(A,B) is above bottom. Thus the same equation y = grow(y) refutes membership. In fact the argument works whenever the observations already succeed with k₀(A,B) in the last slot.
 
 This obstruction concerns a class of guards and a chosen typed constructor. It gives no recursor satisfying the open equation. It does not cover a guard whose separation requires a different passing K argument and disappears at k₀. The full removal of the polarity restriction remains open. A next test is to distinguish such a K argument from every input the typed reader can supply.
+
+### Even arbitrary K observations can obstruct the spare-tag transfer
+
+Here is a separate semantic limit for the last, stronger J. It closes a loophole for the transfer method, without assuming that a typed reader can supply every K input. Let L be the large policy and Sᵢ a nonempty finite family of small policies. All have a common free tag R. Assume for each i the following data.
+
+- A closed probe vᵢ passes N in Sᵢ.
+- In L it has a failing test at tags Aᵢ,Bᵢ with allowed candidates Pᵢ,Qᵢ respectively. The closed inputs aᵢ,hᵢ,kᵢ pass Pᵢ, Qᵢ→Qᵢ and K(Pᵢ,Qᵢ) in L. The output vᵢ[Aᵢ] aᵢ [Bᵢ] hᵢ kᵢ shows some token tᵢ absent from every member of Qᵢ. There is no restriction on kᵢ beyond passing.
+- Every Sᵢ candidate at Aᵢ is contained in Pᵢ and every Sᵢ candidate at Bᵢ is contained in Qᵢ, on closed values.
+
+The last condition is a restriction on the attempted repair. It holds, for example, when both observed tags are private with full color sets in the large observation and only subpalettes permitted at those tags in the small policy. It need not hold at a free observed tag.
+
+**Conclusion.** There is a single main spine test with both tags R and all inputs passing in L whose K input fails in *every* Sᵢ at that same assignment. Thus choosing a spare index after seeing all the inputs cannot prove transfer here.
+
+First, for each i construct a closed function fᵢ of the first four K slots (Z tag, endomorphism, seed, reader) which passes
+
+    T = ∀Z.(Z→Z)→Z→J(Z)→Z
+
+in L and fails it in Sᵢ. The type T is used only as a semantic test. It is not added to the carrier.
+
+**Case 1.** If kᵢ fails K(Pᵢ,Qᵢ) in Sᵢ, fix closed witnesses x ∈ Pᵢ and b ∈ Qᵢ from that failure at its last two argument positions. Put fᵢ[t] s z d = kᵢ[t] s z d x b. The same fixed x,b are legal for the large test. The failing prefix witnesses the small failure. Here Pᵢ,Qᵢ are just an assignment to free variables in K. They need not be allowed as small choices at Aᵢ,Bᵢ.
+
+**Case 2.** Otherwise kᵢ passes K(Pᵢ,Qᵢ) in Sᵢ. At Z tag R with candidate {bottom,vᵢ}, the following semantic d passes J(Z) in Sᵢ. On tags Aᵢ,Bᵢ return
+
+    d[Aᵢ] a [Bᵢ] h n = n[Aᵢ] a [Bᵢ] h kᵢ
+
+and return bottom on all other tag pairs. Use positive key gates as above. For n = bottom this returns bottom. For n = vᵢ, use small membership of vᵢ at the actual candidates chosen there. The fixed kᵢ still passes because X,D occur only negatively in K, as its last two domains. Equivalently, the smaller candidates only reduce the inputs on which kᵢ is tested. This is the only use of the containment condition.
+
+Define fᵢ[t] s z d' to return H when d'[Aᵢ] aᵢ [Bᵢ] hᵢ z shows tᵢ, and bottom otherwise. At every passing large prefix the seed z is in the chosen Z candidate, so the reader output belongs to Qᵢ and the gate cannot fire. In Sᵢ take R, {bottom,vᵢ}, identity endomorphism, seed vᵢ and the d just constructed. Then the test fires. H is outside {bottom,vᵢ} because vᵢ passes N in Sᵢ whereas H fails N by testing both main binders at R with {bottom} and all term inputs bottom. This proves the small failure.
+
+Finally choose distinct codes uᵢ with incomparable keys. In one main test take X at R with candidate {bottom} ∪ {uᵢ}, D at R with {bottom}, x and h both bottom. For the last input k use
+
+    k[t] s z d x' b = union of fᵢ[t] s z d over keys of uᵢ seen in x'.
+
+This is a closed semantic abstraction. The union is finite and each token is justified by a key and one output token. At a passing x' at most one branch contributes. Thus k passes in L without assuming any candidate is closed under unions. In each Sᵢ use the failing prefix of fᵢ with x' = uᵢ and b = bottom to refute k. The inner x' is supplied when testing membership of the function k, independently of the outer x. Both main tags were free throughout.
+
+This is a failure of the universal input-transfer assertion. It does not show a typed constructor fails at this new combined input. The previous typed counterexample and this semantic obstruction have different scopes. To go beyond both one could allow incomparable small candidates at the observed tags or prove membership directly without transferring arbitrary K inputs.
