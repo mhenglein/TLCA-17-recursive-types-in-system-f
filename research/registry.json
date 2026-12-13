@@ -806,6 +806,52 @@
       "reviews": [
         "reviews/cast.md"
       ]
+    },
+    {
+      "id": "A025",
+      "title": "Eliminate the unknown relation at a Mendler iterator step",
+      "status": "completed",
+      "path": "research/approaches/A025.md",
+      "owner": "17-Y",
+      "next_step": "Separate the role of the hidden variable from the sign of its enclosing binder.",
+      "depends_on": [
+        "C002",
+        "C013",
+        "C017",
+        "C018"
+      ],
+      "evidence": [
+        "notes/miterator.md",
+        "formal/FrontierResearch/MIterator/Shape.lean",
+        "formal/FrontierResearch/MIterator/Inverse.lean",
+        "formal/FrontierResearch/MIterator/Default.lean",
+        "formal/FrontierResearch/MIterator/Limits.lean"
+      ],
+      "reviews": [
+        "reviews/miterator.md"
+      ]
+    },
+    {
+      "id": "C020",
+      "title": "The Mendler iterator carrier for P and a class of nested steps admit no embedding of P(T)",
+      "status": "established",
+      "path": "research/claims/C020.md",
+      "owner": "17-Y",
+      "next_step": "Restrict the remaining infinite tests to actual outputs of the proposed encoder.",
+      "depends_on": [
+        "A025"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MIterator/Count.lean",
+        "formal/FrontierResearch/MIterator/Bound.lean",
+        "formal/FrontierResearch/MIterator/Example.lean",
+        "formal/FrontierResearch/Fibre/Window.lean",
+        "formal/FrontierResearch.lean",
+        "results/miterator.md"
+      ],
+      "reviews": [
+        "reviews/miterator.md"
+      ]
     }
   ]
 }

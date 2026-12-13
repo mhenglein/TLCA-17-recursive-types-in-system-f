@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -1105,4 +1105,128 @@ contradicting Section 2 after erasure.
 \lean{Height/Chain}{fixed}, \lean{Height/Bound}{obstruction},
 \lean{Height/Iterator}{control}, \lean{Height/Head}{head} and
 \lean{Height/Head}{notLaw} give the chain and both controls.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{19 \quad No left inverse at the Mendler iterator}
+Consider the familiar Mendler iterator at $P$, written in explicit System F.
+Put
+\[
+ K(A)=\forall X.(X\To A)\To P(X)\To A,\qquad
+ M=\forall A.K(A)\To A.
+\]
+It has a constructor $W:P(M)\To M$ and iterator $J:\forall A.K(A)\To M\To A$.
+Define them by
+\[
+ J[A]\,k\,t=t[A]\,k,\qquad
+ W\,p[A]\,k=k[M]\,(\lambda t:M.\,t[A]\,k)\,p .
+\]
+Both sides of $J[A]\,k\,(W\,p)=k[M]\,(J[A]\,k)\,p$ reduce to the same
+term. This is the base-kind instance of
+\href{https://www2.tcs.ifi.lmu.de/~abel/tcs04.pdf\#page=27}{Abel, Matthes and Uustalu,
+Section 3.6, Lemma 1}. The step gets the same $p$ and the exact recursive
+call. Section 1 also requires a map $X\To M$. Could other programs
+at $M$ give a constructor with a left inverse?
+
+\textbf{Theorem 14.} No term-closed System F maps $C:P(T)\To T$ and
+$D:T\To P(T)$ satisfy $D(C\,x)=x$ on a variable if
+\[
+ T=\forall A.\,(\forall X.(X\To A)\To F(X,A)\To A)\To A
+\]
+and $F(X,A)$ is a Section 6 body positive in $X$, with arbitrary uses of $A$.
+Free parameters and arbitrary instantiations are allowed. This covers $M$
+via $F(X,A)=P(X)$. It also covers $F(X,A)=(X\To A)\To A$, where the path to $X$ crosses two arrow domains.
+The embedding under test still has input type $P(T)$.
+
+\textbf{More generally,} let $T=\forall A.U$ with the spine of $U$ ending at $A$.
+Start $U$ positive. Allow variables, arrows and $P$ at either sign,
+reversing the sign on entering an arrow domain. At any negative position
+also allow a binder
+\[
+                   \forall X.(X\To B)\To V
+\]
+where $B$ is independent of $X$ and $X$ occurs only negatively in $V$,
+counted from $V$. Continue the rules in $B$ positively and $V$ negatively.
+In the displayed family take $B=A$, $V=F(X,A)\To A$.
+
+\textbf{Proof.} Return to the two policies of Section 6. For every fixed
+assignment the baseline implies the full test at positive positions, and
+the full test implies the baseline at negative positions. Induct on the
+rules. Arrow domains reverse the direction. At $P$ either policy tries
+all inputs at each tag. At the new binder a full test already includes
+each baseline choice for $X$. A baseline function $X\To B$ passes in full
+by induction on $B$. The full output then passes at baseline by induction
+on $V$.
+
+A special binder cannot lie on the positive result spine. Along this
+spine a total answer still makes the test total. At the bit answer the
+constant replies $H,H$ pass and $H,\bot$ fail. Induct back from $A$.
+For failure supply bottom at arrows, tag 0 and bottom at $P$. For success
+the replies ignore every argument.
+
+\small
+\lean{MIterator/Shape}{Shape} and \lean{MIterator/Shape}{transfer}
+set the signs. \lean{MIterator/Example}{sides} and \lean{MIterator/Example}{equation}
+check the open iteration computation.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{20 \quad The largest relation the functions respect}
+\textbf{Counting.} For every type in either sign of Section 19, take
+\emph{any} parameter space and assign each variable any uniform binary
+family as in Section 15, lifted to four places by ignoring the last two.
+The full test is again such a lift, uniform in the same parameters.
+We prove this by induction using the three row operations of Section 15.
+Lemma 3 itself has a different quantifier policy.
+
+At a variable use its assignment. At arrows use the implication and
+independent quantification of Section 15. Every closed input pair extends
+by repetition. At $P$ take independent closed inputs at each tag by
+Section 6. Conjoin the four tests. In each case the last two places
+remain irrelevant.
+
+Consider $\forall X.(X\To B)\To V$. At tags 1, 2 and 3 extend the
+assignment by the total test, and at 3 also try bit agreement. These
+are uniform lifts. Apply induction on $B,V$ and the arrow rule.
+At 0 \emph{all} four-place candidates are allowed, including ones that
+are not lifts. Application to the tag gives the same value $f[0]$ for
+every choice. Only the test depends on the candidate.
+
+Write $Q$ for the binary test on $B$, independent of $X$. Fix a closed
+tuple of input functions with first two entries $r,s$. For a candidate
+$L$ they pass $X\To B$ exactly when, on all closed tuples,
+\[
+ L(x,y,z,w)\ \Longrightarrow\ Q(r\,x,s\,y).
+\]
+This requires $Q(r\,\bot,s\,\bot)$ since $L$ contains the bottom tuple.
+If this fails there is no obligation. On \emph{all} raw tuples put
+\[
+  L_{r,s}(x,y,z,w)=(x=y=\bot)\ \lor\ Q(r\,x,s\,y).
+\]
+This always gives a candidate. When the bottom test succeeds the first
+disjunct is redundant. The functions then pass at $L_{r,s}$, and it
+contains every eligible $L$ on closed tuples.
+
+It suffices to test the output at $V$ with $L_{r,s}$. Indeed $X$ is
+negative in $V$. Inclusion on closed tuples preserves a positive test
+of a closed tuple and reflects a negative test of any tuple. Induct on
+the type. At the variable use inclusion. At arrows inputs are closed
+and closed functions give closed outputs. At universals use the same
+closed tag and candidate in both tests.
+
+Add $r$ to the left parameter and $s$ to the right. Old assignments
+ignore them. The new assignment $L_{r,s}$ is a uniform lift by separate
+application on each side and union with one Cartesian product. Apply
+induction on $V$ with these parameters. The implication from the bottom
+test to this output test is uniform and ignores the last two places.
+Quantify independently over closed $r,s$ and conjoin all tag tests.
+
+Finally take the constant bit assignment. On baseline pairs the only
+outstanding test is the extra bit choice at 3 by Section 19. Its finite
+rows contradict Section 7 using the constant replies above. \hfill$\square$
+
+\small
+\lean{MIterator/Inverse}{eliminate}, \lean{MIterator/Default}{arbitrary},
+\lean{MIterator/Count}{count}, \lean{MIterator/Bound}{exclude} and
+\lean{MIterator/Limits}{wrongDirection} check the proof and a limit.
 \end{document}

@@ -102,6 +102,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-X
   - Next: Track the first identity test in the one-use step before any cast contracts.
 
+- [A025: Eliminate the unknown relation at a Mendler iterator step](../research/approaches/A025.md) (completed)
+  - Owner: 17-Y
+  - Next: Separate the role of the hidden variable from the sign of its enclosing binder.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -175,6 +179,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C019: Every value passing the carrier test admits only well-founded constructor descent](../research/claims/C019.md) (established)
   - Owner: 17-W
   - Next: Recover the information lost when the step ignores the original predecessor.
+
+- [C020: The Mendler iterator carrier for P and a class of nested steps admit no embedding of P(T)](../research/claims/C020.md) (established)
+  - Owner: 17-Y
+  - Next: Restrict the remaining infinite tests to actual outputs of the proposed encoder.
 
 ## Experiments
 
