@@ -1,3 +1,4 @@
+import FrontierResearch.Positions.Bound
 import FrontierResearch.Stream.Church
 import FrontierResearch.MIterator.Example
 import FrontierResearch.Height.Head
@@ -436,5 +437,21 @@ open F17.Stream.Church in
 theorem church_successor_control :
     Has 0 [] next (.arr N N) ∧ ∀ z h, ¬ Stream.Case N N z next h :=
   ⟨typed,fun _ _ => impossible⟩
+
+theorem no_body_case {t} (p : Fibre.Body t) (a : Returning.endsAt 0 t = true) :
+    ∀ z s h, ¬ Stream.Case (.all t) (.all t) z s h :=
+  fun _ _ _ => Positions.impossible p a
+
+open F17.Stream.Church in
+theorem no_church_case : ∀ z s h, ¬ Stream.Case N N z s h :=
+  fun _ _ _ => Positions.Control.noChurch
+
+open F17.Stream F17.Stream.Church F17.Positions.Control in
+theorem case_laws_separately :
+    Has 0 [] zero N ∧ Has 0 [] idN (.arr N N) ∧
+    Has 0 [] left (selector N N) ∧ Has 0 [] right (selector N N) ∧
+    Conv (app (app (app left (var 0)) (var 1)) zero) (var 0) ∧
+    Conv (app (app (app right (var 0)) (var 2)) (app idN (var 1))) (app (var 2) (var 1)) :=
+  oneAtATime
 
 end FrontierResearch

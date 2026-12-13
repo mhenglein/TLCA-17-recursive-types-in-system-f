@@ -62,3 +62,6 @@ import FrontierResearch
 #print axioms FrontierResearch.case_control
 #print axioms FrontierResearch.case_successor
 #print axioms FrontierResearch.church_successor_control
+#print axioms FrontierResearch.no_body_case
+#print axioms FrontierResearch.no_church_case
+#print axioms FrontierResearch.case_laws_separately
