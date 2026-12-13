@@ -4,7 +4,9 @@
 
 Ordinary argument for review. No Lean or integration claim.
 
-**Latest result.** The [mixed-input argument](#mixed-input-reduction-to-open-cases-on-n) reduces the requested retraction to open cases for every closed N. This excludes the mixed carrier when N meets C022, C023 or C024, including the Church numeral example. The general case remains open.
+**Latest result.** With the fixed open o:O, the case equations fail for [arbitrary nesting of independent constructor fields](#several-fields-and-arbitrarily-many-layers). A [second descent](#descent-through-answer-dependent-simple-inputs) handles mixed simple inputs of arbitrary order. The [uncovered case](#remaining-question) involves a type quantified inside the handler. No general exclusion is claimed.
+
+**Earlier result.** The [mixed-input argument](#mixed-input-reduction-to-open-cases-on-n) reduces the requested retraction to open cases for every closed N. This excludes the mixed carrier when N meets C022, C023 or C024, including the Church numeral example. The general case remains open.
 
 **Earlier result.** The [quantified-answer proof](#quantified-answer-why-a-switch-cannot-complete-the-open-equation) rules out the retraction at T = ∀R.((P(N→R)→R)→R) for every closed N, and at the stated multiple-callback grammar. The proof uses the single-call reduction and the missing-head test below. The intermediate limits record where each earlier argument stopped. Arbitrary finite T remains open.
 
@@ -316,3 +318,221 @@ The endomorphism really can expose a missing head. There is even a converse cons
 Here R is in scope in a and back. At h = a[B,b,k] the call to back at Z takes the g branch, which ignores its input and calls k. Under k the same package at S n takes the q branch. Both η rules recover q, hence back returns k on arbitrary inputs. The outer call gives x[B] b [R] k. This is conditional: the extracted cases above use o and do not supply these stronger premises. Even without such cases, taking a(p) = p[B] b m (λs:r.k p) with any available m:N refutes the old inference that an outer p head prevents all k heads. With p = ΛV.λv:V.λn:N.λg:r→r.g u for u:r it gives k p. It does not recover an arbitrary q.
 
 The proof uses no bound on Church iterations or on type instances. It uses exactly one endomorphism at the end of each package and independence of N from the answer and V. A second endomorphism can branch the chain, and a dependent input would obstruct the separate renamings. No result here settles arbitrary T or the full source problem.
+
+## Open cases with o:O: removing a continuation layer
+
+13 December 2026 · continuation from 929074e · ordinary argument for review.
+
+Write Case(N) here for terms Z:N, S:N→N and J:O→(N→O)→N→O in the single fixed context o:O, where O = ∀A.A. Require both equations
+
+    J c l Z     =βη c
+    J c l (S n) =βη l n
+
+on independent variables c:O, l:N→O and n:N. No assumption on o is added to conversion. This is the auxiliary version derived above, distinct from the closed Lean structure.
+
+**Result.** Let K(M) = ∀A.(M→A)→A for closed M. Suppose each universal in M returns its own variable: from the binder, follow arrow results and enter universal bodies to the final variable, which must be bound by that binder. Check this at every sign. Then
+
+    Case(K(M)) implies Case(M).
+
+In particular for any simple S(B) made from B by arrows, **no** Case(Kᵈ(∀B.S(B))) exists at any finite depth d, including zero. Apply the implication repeatedly, then the auxiliary prenex exclusion above. The case d = 1 is also covered by the ordinary extension of [C024](../research/claims/C024.md). For example d = 2 over the Church type is beyond those three prior shape tests. The implication is syntactic, with unrestricted instances.
+
+Here is a more general statement. Fix a nonempty finite list of constructors. Constructor i takes a finite list of closed payload types Mᵢ₁,...,Mᵢdᵢ, possibly empty. For fresh A put
+
+    Hᵢ(A) = Mᵢ₁ → ... → Mᵢdᵢ → A
+    N = ∀A. H₁(A) → ... → Hq(A) → A
+    injᵢ(t₁,...,t_dᵢ) = ΛA.λh₁...h_q.hᵢ t₁ ... t_dᵢ .
+
+Assume every universal in every payload returns its own variable. If Case(N) holds, **some constructor's tuple of payloads admits the two case equations** with o. For a tuple the zero and step each return one term per field, and the step, case operation and success branch take their fields as separate arguments. Thus for unary or nullary constructors one can descend to a single strictly smaller payload. This excludes arbitrary finite nesting of such sums with unary or nullary constructors over closed returning leaves already excluded above. It also gives new mixed-input exclusions by the preceding reduction. No translation into a product encoding is assumed.
+
+### Why one fixed answer barrier is insufficient
+
+The head of J c l m [X] for a fresh X must be m, since replacing m must give two different free heads. It is tempting to put a fresh-atom barrier around this one call and then test the returned n at a new answer atom inside l's argument. But the latter argument can contain another invocation of m after the new type binder. The outer call alone need not supply the data. We instead hide the answer separately at **every** invocation, including any copies created during reduction.
+
+Normalize and expand the two inputs at N. Z must have head h_j after introductions, and S n must have head h_i. An o or n head would survive the first decoder call, contradicting the required c or l head. Write the payloads of S n as terms t_b(A,h,n) of the closed types Mᵢb. They may use all handlers, the answer type, o and n arbitrarily. Use the analogous notation for Z. We will show that the same open equations hold with each payload replaced by
+
+    t_b(O, (λfields.o) for each handler, n).
+
+A nullary handler here is o. The point is to replace the parameters **inside the payloads only**, retaining the call to the real h_i. The result has the form injᵢ(T(n)) with T(n) independent of A and the handlers, and similarly injⱼ(T₀) for zero.
+
+### Hiding an answer at every invocation
+
+Use auxiliary type expressions box(A) with no eliminator and with substitution acting inside the box. Introduce an auxiliary term form wrapᵢ(A,h,t₁,...,t_dᵢ) of type box(A) for h:Hᵢ(A) and t_b:Mᵢb. It has no computation rule. For each handler use
+
+    proxyᵢ(A,h) = λfields.wrapᵢ(A,h,fields) : Hᵢ(box(A)).
+
+Inside each payload replace A by box(A) and each handler by its proxy. This is well typed because the payload types are closed. Outside the payload the constructor still calls its actual handler. There are two translations of this auxiliary syntax into System F.
+
+* Reveal box(A) as A and wrap as h applied to all its fields, recursively translating subterms. The proxy becomes η-equal to h, so the original equation is recovered.
+* Forget box(A) to O and wrap to o, ignoring its arguments. The proxy becomes the constant handler in the desired replacement.
+
+Both translations commute with substitution by renaming binders apart from o and the ambient variables. This includes type substitution into a box. Use only term and type β to normalize in the auxiliary syntax. Every β step translates on revelation into at least one ordinary β step, since the handler and all fields are retained, including in the nullary case. Thus normalization terminates. Forgetting can drop steps but preserves conversion. Boxes are type constructors in this proof, not tags that can be inspected by the programs.
+
+### Reading an open variable after revelation
+
+We need the following observation. Take an auxiliary term at a box-free type L with all universals returning their own variables. If revealing it gives a variable y:L up to βη, then forgetting it does too. Require y an ordinary variable with that same box-free declared type in the auxiliary context. Other variables may have arbitrary types.
+
+Test the term on the fresh variables of the spine of L down to an atom. Normalize by auxiliary β. At this atom the head cannot be a wrap because box(A) is neither an atom nor an arrow nor a universal. The head is an ordinary variable. Revelation leaves it and its elimination spine intact, with any new redexes confined to arguments. Comparison at the atom forces head y and the same number and order of eliminations. There is at most one type binder along the spine: two would have to bind the same last occurrence. If present, its type operand in the auxiliary term must be the fresh answer atom. Indeed it returns that operand after exactly the indicated eliminations, and the actual auxiliary result is the atom itself. A boxed operand would return a box. All term operands are therefore at the same box-free types as the fresh inputs. Each reveals to the corresponding variable up to η by comparison of the two normal spines. Repeat on these strictly smaller domain subtrees, with surrounding spine binders instantiated at fresh atoms. The returning condition persists. At a bare variable there is nothing further to test. After forgetting, reassemble by both η rules. This proves the observation even when a wrap contains arbitrary higher-order arguments.
+
+Apply this to J c l on the two modified inputs at a fresh X. At the result atom X the head is again ordinary. Revelation must give c[X] or l n [X]. Both c and l return their type operand, so in either case that operand is exactly X before revelation. In the latter case the argument to l is at the box-free type N and reveals to n. The observation applies because N itself is returning throughout. Hence forgetting gives c[X] and l n [X]. Abstract X and contract type η. This proves the two simultaneous replacements, with no assumption on how many calls the decoder makes.
+
+### Passing to a proper tuple
+
+Let i be the successor constructor. Write T(n) for the resulting tuple. If the zero constructor is also i, use the following tuple operations with branch b taking the i-fields to O.
+
+    zero        = T₀
+    step(v)     = T(injᵢ(v))
+    choose c b u = J c (λn:N.n[O] handlers) (injᵢ(u))
+
+where handler i is b and all other handlers return o. The zero equation follows from the modified zero equation. The step equation first returns injᵢ(v) at these handlers and thus b v.
+
+If zero has a different constructor j, keep the same step. Use zero = T(injⱼ(dummy)) with each dummy field of type D supplied by o[D]. Use the same choose with handler j returning c and handler i still b. Both equations now follow from the modified successor equation. All terms are independent of c and b except for choose. An empty tuple is impossible because the same expression would have to return c and the independent b:O. For one field these operations are precisely Case(Mᵢ₁). This proves the stated descent.
+
+### Attempts to falsify the transfer
+
+* The replacement is not literal equality at the payload term. For a closed payload M = ∀B.(∀Y.Y→B)→B, one can return ΛB.λk.k[A] (h (o[M])) at a single handler h:M→A. Replacing A,h changes that normal form. The proof compares only the two open results, under the returning hypothesis.
+* Without the returning condition, the reading observation fails. Take M = ∀Y.∀X.X and v:M. The auxiliary term ΛY.ΛX.v[box(Y)][X] has type M and reveals to v up to η. Forgetting gives ΛY.ΛX.v[O][X], different on the open variable. Even requiring binders to be used is insufficient. For M = ∀Y.Y→∀X.X, v:M, take ΛY.λy:Y.ΛX.v[box(Y)] (wrap₁(Y,y))[X] with a nullary wrapper. This reveals to v but forgets to a term using v[O] o. These refute the unrestricted observation, not the conjectured impossibility.
+* The proof uses closed payloads. In ∀A.((A→A)→A)→A the handler input depends on A. A payload constructed at box(A) would have type box(A)→box(A) and cannot be passed to the actual handler at A by this rule. That specific prenex example is independently excluded. More than one payload in a constructor also gives a tuple obligation, not automatically a case on one component.
+
+The general question with o:O remains open here. The exact residual issues include terms that store the answer in a non-returning universal and payloads that depend on the answer. No assumption that every case program factors through a smaller closed type has been made.
+
+## Several fields and arbitrarily many layers
+
+**Theorem for a recursive grammar.** Use the same open o:O. Start with any closed ∀B.S(B) with S a simple arrow type over B. Close this collection under the finite constructor formation above, with any nonempty finite list of constructors and any finite number of earlier types as fields of each constructor. All fields are independent of the answer of the constructor type. Every universal returns its own variable. No finite tuple of types in this grammar has the two case equations. In particular the result applies to one N, and hence excludes the mixed T built from that N. This includes trees of types with repeated or different fields, not recursive types in the object language.
+
+For example let C be Church numerals and D = ∀A.A→(C→C→A)→A. Then N = ∀A.(D→A)→(C→D→A)→A is covered. All quantifiers of C,D,N are genuine System F binders. No data-generation hypothesis restricts the open n.
+
+### Removing one constructor field of a tuple
+
+Write a tuple as a list of types N₁,...,N_m. The putative programs have zeros Zᵢ:Nᵢ, components Sᵢ taking the entire tuple to Nᵢ, and J taking c:O, l:N₁→...→N_m→O and the tuple to O. Their equations are
+
+    J c l Z       =βη c
+    J c l (S x)   =βη l x₁ ... x_m
+
+with separate arguments throughout. For m = 0 they contradict independence of c,l. Fix a derivation tree of the grammar for each field. Call the initial types leaves and the other types sums. Use induction on the total number of nodes of these trees, counting repeated subtrees separately.
+
+Suppose a sum component Sᵢ x in long form, after its introductions, starts at one of its own handlers, say constructor b. Apply the box argument to that component only. The whole right side l x₁ ... x_m [X] is preserved by applying the reading observation at each N_j. Hence Sᵢ x may be replaced by inj_b(T(x)) with payloads independent of its introduced answer and handlers. If Zᵢ starts at a handler, the same argument gives a fixed injection for it. The only other possible head of Zᵢ is o. In that case replace Zᵢ by inj_b of dummy fields. To see that this preserves the zero equation, normalize J at fresh X with that one component replaced by a variable. If its head were the variable, supplying Zᵢ would give head o, impossible. Any other head persists, so it is c and its only operand is X. Thus any replacement works.
+
+Replace field i in the tuple by the fields of constructor b. Write E(v) for reinserting the injection there, leaving all other components unchanged. On input v take S(E(v)) with the injection at i stripped off, retaining its payloads as separate fields. The new case operation reinserts the injection, then uses J with a branch that takes x and calls xᵢ at O. Handler b passes all the other x fields and its own payloads, in the new order, to the requested success branch. All other handlers return c. If zero uses b, strip it off the zero tuple as well. If zero uses another constructor, use as new zero the stripped S(x*) for a tuple x* having that different constructor at i and dummy values elsewhere. Substitution into the two equations verifies both cases as in the one-field calculation. At least the sum node itself disappears, so induction rules this out.
+
+### The remaining heads
+
+We can therefore assume every sum component after introductions has head o or some input x_j. No such assumption is made on leaf outputs. We give the rest of the argument in the repository's raw model. Here are the exact parts of the existing tests used below.
+
+1. Use [Positions](../formal/FrontierResearch/Positions/Relation.lean) with two tags, bottom and greatest. At bottom allow every binary candidate containing the bottom pair. At greatest the reduced policy allows total, and the full policy also allows comparison of emptiness (the bit). Use F for the full relation at a type. Apply typing to each program with o fixed at bottom, as in the auxiliary marker argument. The open laws hold on arbitrary closed model values. A closed value here is closed under token entailment.
+2. For a value v, let read(v) apply it to greatest and let cut(v) be mask(read(v)) from [Mask](../formal/FrontierResearch/Positions/Mask.lean). The cut returns bottom at bottom and retains the reading at greatest. Call a value quiet when its application to bottom is bottom. At any of these outer types **any two quiet values pass the reduced relation**: the bottom test sees bottom on both sides and the total test at greatest ends in total. At the full relation only the comparison at greatest with the bit remains for quiet values. Cutting both sides preserves F. Quiet need not mean equal to one's cut.
+3. At a leaf, the full comparison of the readings with B assigned the bit has finitely many distinct rows by [the arrow count](../formal/FrontierResearch/Positions/Body.lean). Group self-related leaf outputs by that row. Equal rows and self-relation give comparison in both directions. For outputs of S on any two quiet input tuples the reduced comparison already holds by typing. Therefore equal leaf rows give full comparison of the **uncut** leaf outputs as well: the body is simple and its test at any assignment does not change between policies. This is the [combine argument](../formal/FrontierResearch/Positions/Mask.lean). We do not apply that argument to the bodies of sums.
+
+For any quiet inputs, **each sum output is quiet**. A head o yields bottom. Otherwise evaluate at bottom for its outer type binder. Its head x_j must first take a type operand, because every input type begins with a universal. In the outer body there is only one type variable, now given tag bottom. Every compound operand also has tag bottom in this model. Hence the head call gives bottom and so do all further eliminations. This statement is about the entire residual function after the outer binder: apply to arbitrary closed arguments for the remaining arrows and use model η. Moreover if x_j itself is bottom then the whole output is bottom even before cutting, for every outer tag. Both facts allow arbitrary subterms in the arguments.
+
+### Reflection with no finiteness requirement on a sum
+
+For quiet tuples x,y, if S(x),S(y) pass F componentwise, then x,y pass F componentwise. Otherwise pick a failing input field i. It fails at the greatest tag with the bit. Follow the arrow tests of its body down to the final B, choosing a pair of closed related inputs at each failure. There is no intervening universal on that spine. This gives two finite argument lists u,v. On **every** F-related pair at field i, reading at greatest and applying u,v respectively yields equal emptiness bits. On xᵢ,yᵢ the bits differ.
+
+Use two raw success branches ignoring all fields but i, returning the mask of that final answer on their respective side. They pass the function test into O: the default tag sees bottom, total is automatic and the private bit is exactly the stated comparison. The finite application lists, masks and ignored inputs define closed model functions by the [finite application and mask lemmas](../formal/FrontierResearch/Positions/Reflect.lean), with one argument abstraction per field. Use bottom for c. Typing of J on S(x),S(y) and the raw successor equation now give an F-related pair at O. Reading at greatest with the bit contradicts the chosen difference. This proves reflection without counting any rows at the argument types in u,v.
+
+### Finite comparison covers
+
+Draw an edge j → i for each sum output i with head x_j. No edges enter leaves or o-headed sums. Every vertex has at most one incoming edge. A cycle consists solely of sums. If all its fields are bottom, they remain bottom under S, by the head calculation. In what follows keep the cycle fields bottom. This restriction is needed only on the orbit and on the test tuples used to build covers.
+
+For each noncycle field i, cover the quiet F-self-related values at that field by finitely many classes within which every ordered pair passes F. This does not require transitivity of F. For leaves take the rows of the readings as above. For sums work from the sinks back in the graph after removing cycles. A noncycle vertex cannot have an edge into a cycle since every cycle vertex already has an incoming edge.
+
+To construct the cover at i, vary only xᵢ over those values and put bottom at all other fields. Apply S. Every leaf output has one of finitely many reading rows. Every sum output without an edge from i is bottom, even if it mentions xᵢ in a subterm. Each sum output with an edge from i is quiet and self-related by the head calculation and typing, and has an already constructed class. Record these finitely many entries as a profile, choosing the first class in any finite enumeration if necessary. Equal profiles give full comparison of the uncut outputs: use point 3 for the leaves and the existing covers for sums. Reflection now gives the desired comparison at i. This completes the induction. In particular it never assumes that an arbitrary function space over an independently quantified argument has finitely many rows.
+
+### The impossible orbit
+
+Start at the all-bottom tuple and repeatedly apply S then cut every component. All stages are quiet and self-related, and cycle fields remain bottom. By the finite covers some two stages are F-related. A comparison of two positive stages gives a full comparison of the uncut successors: for leaves use reduced typing and combine, and for sums the uncut values were already quiet and cutting did not change their readings. Reflection therefore descends to a comparison of the all-bottom tuple with a positive stage.
+
+This last comparison is impossible. First S(bottom) cannot be all bottom. If it were, it would be below Z componentwise. With c bottom and l constantly greatest, monotonicity of J and the two raw equations would give greatest below bottom. All sum outputs on bottom are bottom, so some leaf output is nonempty. It stays nonempty on any input by monotonicity. Reading a nonempty value at greatest is nonempty by [detection](../formal/FrontierResearch/Positions/Relation.lean), and cutting preserves the reading. Supply greatest at every remaining arrow input of the simple leaf body. Each such pair of greatest values is related with B assigned the bit, by induction on arrows. Repeated detection gives a nonempty result against bottom, contradicting full comparison. If there are no leaves the contradiction already occurs at S(bottom).
+
+This finishes the ordinary proof for the recursive grammar. It does not assert that all closed types have this grammar. For example in ∀A.((M→(A→A)→A)→A) with M a closed continuation the handler has an answer-dependent field and the whole body is not simple. The box replacement for independent payloads does not typecheck there.
+
+## Descent through answer-dependent simple inputs
+
+A different descent works for a mixed operation, without the returning condition on its closed input. For any closed M take a finite list D₁(R),...,D_d(R) of simple types over R, meaning just R and arrows, of arbitrary order. Use either row
+
+    Q(R) = ∀V.V → M → D₁(R) → ... → D_d(R) → R
+    Q(R) =         M → D₁(R) → ... → D_d(R) → R
+    H(R) = Q(R) → R
+    N    = ∀R.H(R) → R .
+
+**Claim.** Case(N) implies Case(M) with the same allowance o:O. For d = 0 even the premise is impossible. Thus the preceding exclusions can be surrounded by any finite number of these layers. In particular the mixed type of the earlier question can itself serve as the next position type. This result is for a single handler taking one package. It is not an induction over arbitrary System F types.
+
+### Forcing one stack from the case equation
+
+By the head comparison used for sums, S n at its abstract answer must start with the bound handler. This conclusion uses both case equations to force J to start at its data input. Give the success branch the term
+
+    λn:N.ΛA.n[A] (k[A])     with k:∀A.H(A) fresh.
+
+At a fresh r the successor equation returns n[r] (k[r]). Use the single-call head trace, unfolding the input S n at each head call and colouring n. Only one n survives in the short result. Keep its invocation and put o[N] for n in every other invocation. This gives
+
+    (S n)[W] a L =βη n[r] (k[r])
+
+with a,L independent of n. The fixed c can first be replaced by o. The decoder context is now just o,k and r. This use of the head trace does not assume the syntactic argument of l came entirely from the first invocation.
+
+Use the mixed U,D calculation from the earlier proof. In the package map keep the independent inputs unchanged. Replace each supplied g:Dᵢ(W) by its transport to Dᵢ(G). At R use D in that direction and U in the other. At an arrow abstract the new input, transport it in reverse, apply the given function, and transport the result forward in the required direction. The translation still reduces to identity by both η rules. To check the integer count, regard the W side as level zero and the G side as level one. In an expression mapping from side a to side b placed at level b, the supplied expression occurs once at level a, and each new bound variable occurs at its binder level. At an atom this is the count change of U or D. At an arrow the new parameter is bound at b, and its reverse map occurs at a in the application, putting its variable back at b. This proves the count invariant by induction. As before the surviving n must reach G with an instance translating to r. Here n has only the one outer type operand. Hence W = r.
+
+Normalize a(p) with p:Q(r). Its head must be p, since o and k would persist. Now put n := ΛA.λh:H(A).h (j[A]) with fresh j:∀A.Q(A). Isolate the expansion contributing the unique k, replacing other k colours by a fresh k'. This gives
+
+    a(Pj) =βη k[r] (j[r])
+
+for Pj:Q(r) independent of k. These isolations allow unreduced terms inside arguments and earlier invocations inside later ones.
+
+### Reaching the package even with several choices
+
+Write U,t for the initial type and value inputs when present. Omit this pair throughout for the second grammar. At the first row of a(p) the actual call after substitution is Pj[U₀] t₀ m₀ f₁ ... f_d. The same candidates as in the mixed proof apply. In particular the independent inputs always pass at the ordinary interpretations. At r first exclude all k heads. With fixed dummy simple inputs returning a protected u:r, the row cannot have head k. With its actual simple inputs it does. Thus d is nonzero, and with fresh variables in the simple slots, the normal head must be one of them. Replacing all by constant functions returning c:r gives
+
+    Pj[U₀] t₀' Z (const c) ... (const c) =βη c.
+
+Here const at an atom is the value itself. As before rename j separately in the first two inputs to leave them independent of j.
+
+Next exclude just k[r] (j[r]) at r. A failing p row must have a failing simple input. Apply that input to passing arguments down to the atom and continue inside its long body. At a head which is a previously bound simple variable (now assigned a passing value), some simple argument must again fail. Each move enters a proper argument subtree of the original long form of a(p), skipping its introductions. Thus the path ends. A head o passes. At a k head equality to the excluded term forces precisely k[r] M' with M' becoming j[r]. In particular a compound answer with further eliminations is not a match. We now have M' with p := Pj and earlier simple variables supplied by actual terms. Those terms might contain j, so independence needs proof.
+
+Apply the resulting package to fresh V,v:V when present, n:M and the list gᵢ:Dᵢ(r). The unique surviving j cannot come from any of the supplied simple terms. To see this, take their long forms before insertion. A j under an ambient free head cannot escape that neutral application. In the rest of a simple term follow applications of locally bound simple variables. Their arguments are simple too. A reached j is already applied down to r, with its full package spine and possibly extra eliminations. All local term binders on the way to that head are simple and there are no local type binders. Its type operands cannot include the later fresh V. This suffices for the first grammar.
+
+For the second grammar the same head would already carry its M argument. This argument can depend on the local simple variables, but cannot become the later fresh n:M by substituting for them. In detail, put the argument in long form and compare with the η-expansion of n. At each domain subtree of this comparison the required result atom comes from the binders of the closed M, distinct from r. A local simple variable can head a fully applied expression only at r. Any other head persists under substitution for the simple variables. In particular at the root it would already have to be n, which was fresh. This excludes the proposed source of j. These arguments concern the copy supplying the final head, regardless of duplication.
+
+Consequently we can rename j in all supplied simple terms to j' without affecting the short result. Abstracting p gives Y(Pj) =βη j[r] with Y independent of j, by η. Isolate the call returning j, just as in (4). We have
+
+    Pj[U] t m f₁ ... f_d =βη j[r][V] v n g₁ ... g_d           (*)
+
+where the inputs on the left are independent of j and may depend on n and all gᵢ. The fᵢ here denote this new call's inputs.
+
+### Why all simple slots can be made constant at once
+
+It would not suffice to show that at least one input is used. We show that each long fᵢ after its introductions has head some g_b. Separate r on the Pj and f sides together, renaming it to a fresh G there, leaving U,t,m alone. As before use new names for any changed free variables and keep j itself. In particular the f side has variables g'_b:D_b(G). The M type is unchanged. Sending the names back reflects normalization. Thus the result still has the displayed j spine, now at G, and its simple arguments are g'_b up to η. Indeed the unrenamed g_b on the U,t,m side have types over r and cannot occupy those slots. There is no other preimage of the same variable name. This separation is essential because m could use the original g_b inside an impredicative program.
+
+Here are details of the projection to simple terms used in the argument. At simple types over G take β-normal long forms. Retain introductions and heads from the chosen simple variables and the simple variables bound in this traversal, recursively projecting their simple arguments. At result G send any other neutral head to a fixed constant star:G, with one exception described next. All unchosen ambient variables remain free and inert during the projection.
+
+For each requested slot b, introduce fresh simple arguments y for the complete spine of D_b(G). In the projection for b, at a head of exactly the form
+
+    j[G][V'] v' n' w₁ ... w_d : G
+
+project w_b recursively and apply it to y. Omit the V',v' pair when absent. Treat every other j spine as an ordinary discarded head. Bind the y outside the result. This is a simple expression of type D_b(G). In particular the test for this exception uses only the head, its type operand and spine length, never a term equality test on its inputs.
+
+Projection commutes up to simple βη with substitution of j-free simple terms for chosen simple variables, using the projection without the exception on those terms. One verification is by hereditary substitution on normal forms. On a retained head different from the substituted variable, recurse on its arguments. An inert head remains inert and a matching j keeps its spine since its head cannot reduce and the substitution is term-only. At the substituted head, first process the arguments and then apply the replacement lambda to them. These new cuts are on the strict domain subtypes of the head type. Repeat with projection using the exception also on arguments passed into that lambda. Its original body has no j, but a substituted argument may have one. This more general induction allows replacements with j as well, projecting both sides with the same exception and keeping y fresh throughout. Induct lexicographically on the cut type size and the traversed term. No cut created here has a universal type or a non-simple domain. The same description permits a binder of the retained simple language to be opened with a fresh name. Discarded subtrees need no recursive test because their heads are fixed. This proves the commutation needed for simultaneous substitution by using distinct fresh placeholders.
+
+In the separated left side of (*) put fresh simple placeholders Fᵢ instead of the fᵢ. Its projection for b depends on F and star but not g': the g' occur only in the replaced fᵢ. Use g' as retained variables when projecting those inputs. The projection of the right side gives g'_b by η. Thus the tuple of projections of the fᵢ has a left inverse on the tuple of simple variables g'. All other neutral heads in the fᵢ were discarded. Interpret G by two elements, star by one fixed element and simple arrows by all functions. The tuple map is an injection from a finite set to itself, hence onto.
+
+A projected fᵢ headed after introductions by star is not onto. Neither is one headed by a local parameter: at a fixed list of arguments with that parameter constantly zero, the answer is always zero, excluding the constant-one output. Thus each projected head, and hence each actual head, is a g'_b. Renaming back proves the assertion. No finite semantics of System F was used.
+
+Now substitute constants returning c for all g_b in (*). Every fᵢ becomes the required constant up to βη. The head j and the argument n remain. In t,m only, replace the new c by a fresh dummy u:r. This preserves the head and n: identifying u with c reflects normalization, and neither occurs in the required n. The other returned operands are immaterial. Hence we have the same two constant-input tests as before. When the V input is present, use the earlier fresh-type comparison to set both initial pairs to I,id. Rename the answer on the Pj side alone, discharge auxiliary variables with o, and abstract X as before. In j_l simply ignore all the simple arguments and return (l n)[A]. This gives Case(M).
+
+### Boundaries of this descent
+
+A function occupying a single slot need not be the identity. For instance on (R→R→R) the transformation interchanging the two arguments is its own inverse. The finite projection uses only what is needed for simultaneous constant replacement. Replacing simple arguments by arbitrary types in this argument would allow new polymorphic cuts. For instance a supplied variable at ∀X.X can return the later fresh answer atom and the argument excluding simple heads no longer applies. The following tuple variant deals with several independent payloads. The position type in the last example of the preceding section is now covered when its M is covered here. No general conversion of a finite closed type into this grammar is proved.
+
+### Several closed inputs in a package
+
+Replace M by a nonempty list of closed types M₁,...,M_s as consecutive arguments of Q. The conclusion becomes the tuple case equations from the preceding section. Here are the changes.
+
+* The package map passes all those arguments unchanged. Each passes its ordinary interpretation independently. In the failing row the zero tuple consists of all those inputs with the same separate renaming of j.
+* In the recovery test use fresh n₁,...,n_s. Without V the first closed argument suffices to exclude the simple parameters as the origin of j. Each other argument is independently compared to its own fresh variable. The simple projection discards all these operands and has the same output slots. Changing the constants and fixing the V input preserve every nᵢ by the same separate head comparisons.
+* The step tuple consists of the s recovered input expressions, each abstracted over the whole list of nᵢ. The polymorphic probe returns (l n₁ ... n_s)[A]. Separate renaming of the answer still typechecks, since each Mᵢ is closed. This yields both open equations for the tuple. Consequently the tuple exclusion applies whenever all the Mᵢ belong to the recursive constructor grammar.
+
+### Remaining question
+
+For example put
+
+    N* = ∀A.((∀B.(B→A)→(A→B)→B→A)→A)→A .
+
+This is outside the displayed grammars. In the package of N* the locally bound B occurs in function types interacting with the answer A in both directions. Treating B as another fixed closed field would lose the type application chosen by the caller. Treating B→A and A→B as simple types over A would identify two independent atoms. Neither the box replacement nor the projection proof here licenses that step. This is a boundary of the argument, not a witness for the case operation. The remaining question is whether one can retain the choice of B in the return of the open variable while still forcing the necessary response to the zero branch.
