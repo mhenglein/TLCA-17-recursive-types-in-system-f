@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. The appendix includes a closed type beyond this bound. The general question remains open.
+[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 6 excludes the closed family $\forall A.\,(P^n(A)\To A)\To A$ for every $n$. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -110,7 +110,7 @@ Excluding a pair here would rule out a universal definition. Finding one here wo
 \lean{Split}{selfEmbedding} constructs the pair.
 \lean{Split}{cancelOuter} and \lean{Split}{collapse} give the forbidden equation.
 \lean{Erase}{collision} performs the untyped substitution.
-Lean uses a \lean{Model}{filter model} to separate variables. See the \href{\repo/blob/main/formal/README.md}{check instructions}.
+Lean uses a \lean{Model}{filter model} to separate variables. The \href{\repo/blob/main/formal/FrontierResearch.lean}{combined theorem} applies the exclusions directly to the step.
 
 \medskip
 [1] H. Geuvers, \href{https://www.cs.ru.nl/~herman/PUBS/BRABasInf_RecTyp.pdf}{Inductive and Coinductive Types with Iteration and Recursion} (1992), pp.~20--21, giving Mendler's 1987 rules.
@@ -424,4 +424,72 @@ the contradiction. \hfill$\square$
 \small
 \lean{Lattice/Relation}{allowed}, \lean{Binder/Three}{retain} and
 \lean{Binder/Bound}{noBoundBox} prove the key steps.
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\small
+\sub{8 \quad Arbitrarily many calls}
+\textbf{Theorem 6.} For every natural number $n$, Theorem 5 extends to
+$T_n=\forall A.\,(P^n(A)\To A)\To A$, where $P^0(A)=A$.
+
+\textbf{Proof.} Keep the pairs of Section 7, allowing all positive integers
+as private tags with the total relation. Only tag 3 has the extra balance
+choice. For fixed $A$, repeating the observation about the inner binder
+$n$ times shows that $P^n(A)$ tests all words of $n$ tags with independent
+term inputs at each position. At balance for $A$, varying one coordinate's
+term inputs cannot change its bit. The bit therefore depends only on the
+word. Call a value a representative only if its bit is independent of all
+term inputs on every word. For $n=0$ there is one empty word.
+
+Order words by allowing zeros to be replaced by any tags. A profile is an
+upward closed set of words, such as the words where an input's bit is 1.
+The spike for a word requests each listed private token, nothing at zeros,
+ignores term inputs and ends at $o$. It observes exactly the words above
+it. A profile is realised by the union of its spikes, since application
+preserves unions in the function position. Conversely, observing a bit on
+bottom term inputs forces inclusion of that word's spike by successive
+applications of the arrow rule.
+
+Fix a full related callback row. As in Section 6 its change from the bottom
+response is a common bit $\delta(U)$ for any representative of profile $U$.
+Indeed, put two such representatives on opposite sides with bottom elsewhere.
+The input bits balance even for different term inputs. Subtract the baseline
+as before. The two input profiles $U,V$ balance against their intersection and union.
+Subtracting the equation for the bottom row gives
+\[
+ \delta(U)+\delta(V)=\delta(U\cap V)+\delta(U\cup V).
+\]
+In particular, profiles with change 1 are closed under intersection.
+For each $q=4,\ldots,n+4$ take the words mentioning $q$. These $n+1$
+profiles have empty intersection, which has change zero. Choose a tag $q$
+whose profile $E$ has change zero.
+
+Drop $q$. Consider any row passing this smaller input test. In each
+coordinate let $x$ be the value, $r_q(v)$ the word $v$ with every $q$
+replaced by 0, and $L(v)$ the bit of $x$ at $r_q(v)$ on bottom inputs.
+This is upward closed by monotonicity. Its spike representative $s_L$
+lies below $x$. Indeed $r_q(v)\le v$, so a positive observation at
+$r_q(v)$ forces the spike of $v$.
+The four lower profiles balance on every word by the common replacement.
+
+Use $s_L\subseteq x\subseteq x\cup s_E$. The upper value represents
+$L\cup E$. On words mentioning $q$ it always gives 1. Elsewhere it has
+the original bit, independent of term inputs by the smaller test.
+Since $s_{L\cap E}\subseteq s_E$, monotonicity gives
+$\delta(L\cap E)=0$. The equation yields $\delta(L\cup E)=\delta(L)$.
+Hence the callback's bit on the original value lies between two equal bits.
+It preserves balance on this smaller test. Retain all pairs at the
+remaining tags, including both choices at 3.
+
+At $P(T_n)$ require tag 4, ignore its term input and require answer tag 3.
+Give the callback the spike for $(5,\ldots,n+4)$ in the first coordinate,
+bottom in the others. Failed guards give bottom. Dropping $q$ disables the
+guard or hides the spike. Without the extra choice at 3 the answer is
+unrestricted. Thus the encoder passes all the tests needed as in Section 7.
+In the full test, evaluation at the listed word on bottom inputs is a
+related callback but gives $1000$. When $n=0$ the spike is $[o]$, the
+callback is identity and dropping 4 disables the guard. Decoding
+contradicts conversion. \hfill$\square$
+
+\lean{Tuples/Events}{unused}, \lean{Tuples/Remove}{remove} and
+\lean{Tuples/Bound}{exclude} check this proof.
 \end{document}

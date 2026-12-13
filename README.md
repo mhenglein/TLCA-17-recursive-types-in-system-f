@@ -28,7 +28,8 @@ Start at T, follow each arrow to its result and enter each quantifier. This path
 | ((∀B. B → A) → A) → A | Excluded | The four-input test uses the free parameter A. |
 | ∀A. ((∀B. B → A) → A) → A | Excluded | The proof pairs a tag with its allowed relations. |
 | ∀A. ((∀B. B → B) → A) → A | Excluded | The inner quantifier returns its own variable. |
-| ∀A. ((P(P(A)) → A) → A) | Open here | Two nested calls can observe a pair of tags. |
+| ∀A. ((P(P(A)) → A) → A) | Excluded | The word argument covers any finite number of calls. |
+| ∀A. ((P(A → A) → A) → A) | Open here | A callback may compose the returned functions. |
 
 The [proof of the bound](formal/FrontierResearch/Returning/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/returning.md).
 
@@ -37,6 +38,8 @@ A [counterexample to the earlier counting argument](research/claims/C004.md) exp
 The [four-input test](research/claims/C006.md) handles the fourth row. Give each answer a bit and require the first two bits to have the same sum as the last two. A callback that respects this rule can observe at most one type tag in the test.
 
 The [bound answer proof](research/claims/C007.md) handles the fifth row. At a fixed A, testing ∀B. B → A only requires access to all possible term inputs at each tag. The sixth row instead follows from the new count.
+
+The [word argument](research/claims/C009.md) rules out ∀A. ((Pⁿ(A) → A) → A) for every finite n. A sequence of n calls cannot mention n + 1 different tags. The proof turns this count into a tag that the callback can omit. The [combined Lean theorem](formal/FrontierResearch.lean) applies these exclusions to one open Mendler computation.
 
 A second [necessary condition](research/claims/C001.md) says that a representation would yield two maps on T whose composite is the identity in only one order. Ruling out that behavior for every T remains a conjecture.
 
