@@ -84,6 +84,8 @@ bf0a5ccc04dc5296af9867bf8a9a8d90b98def749f90e5668f869a9f11f2c04e  formal/AxiomAu
 
 The first attempt to rewrite the bottom value used N where the goal displayed `form (H a)`. Changing the displayed type by definitional equality before the rewrite fixed the check. No extra equality premise was added. The [proof](../formal/FrontierResearch/SharedIteration/Quantified.lean) does not assume the ordinary simulation of #62.
 
+The ordinary reproduction command at [67d4807](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/67d4807b017d4bc9c37438521bd3f023cb276957) recorded 874 inputs. All 35 infrastructure tests and the four groups of 380 checks in total passed. Formal was `NOT_RUN` in the ordinary receipt and checked separately above. Receipt SHA-256 was `a03ac4576cf98382838f9e36f62e858319db75bc10b5224dc600ca0ce47f3f7f`. The article files and the original research question were unchanged. [Issue 64](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) records the final public readback and separate clean build on GitHub.
+
 ### Additional files outside the root
 
 From `formal/` after the main build, run
