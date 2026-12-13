@@ -1403,6 +1403,106 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_uniform",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_moving",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_typing",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_comparison",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_budget",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_common",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_missing",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_identity",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_exclusion",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_inhabited",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_coverage",
+      "allowed_axioms": [
+        "propext"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.arrays_mixed",
+      "allowed_axioms": []
     }
   ]
 }

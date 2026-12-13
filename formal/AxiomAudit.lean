@@ -157,3 +157,15 @@ import FrontierResearch
 #print axioms FrontierResearch.growth_exclusion
 #print axioms FrontierResearch.growth_inhabited
 #print axioms FrontierResearch.growth_quantified
+#print axioms FrontierResearch.arrays_uniform
+#print axioms FrontierResearch.arrays_moving
+#print axioms FrontierResearch.arrays_typing
+#print axioms FrontierResearch.arrays_comparison
+#print axioms FrontierResearch.arrays_budget
+#print axioms FrontierResearch.arrays_common
+#print axioms FrontierResearch.arrays_missing
+#print axioms FrontierResearch.arrays_identity
+#print axioms FrontierResearch.arrays_exclusion
+#print axioms FrontierResearch.arrays_inhabited
+#print axioms FrontierResearch.arrays_coverage
+#print axioms FrontierResearch.arrays_mixed

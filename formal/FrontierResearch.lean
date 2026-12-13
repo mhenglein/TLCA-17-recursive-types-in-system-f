@@ -1,3 +1,4 @@
+import FrontierResearch.Arrays.Control
 import FrontierResearch.Growth.Control
 import FrontierResearch.Rows.Unary
 import FrontierResearch.Finite.Exclusion
@@ -1081,5 +1082,76 @@ theorem growth_quantified {W : Policy} (a : ∀ t, W t top) :
     good enumerate ∧ (∀ n, holds W poly (fun _ => full) n enumerate) ∧
     ∀ b n, ¬ holds W poly (fun _ => band b) n enumerate :=
   boundary a
+
+open F17.Arrays in
+theorem arrays_uniform {A : Nat → Type} {p : ∀ m, A m → Nat → Prop}
+    (h : ∀ m x a b, a ≤ b → p m x a → p m x b) (d : ∀ m, A m)
+    (v : ∀ f : (∀ m, A m), ∃ c, Soon (fun m => p m (f m) c)) :
+    ∃ c, Soon (fun m => ∀ x, p m x c) :=
+  uniform h d v
+
+open F17.Arrays in
+theorem arrays_moving :
+    (∀ i : Nat, Soon (fun m => i ≠ m)) ∧ ¬ Soon (fun m => ∀ i : Nat, i ≠ m) :=
+  moving
+
+open F17.Arrays in
+theorem arrays_typing {n W m t} (o : Ty.ok 0 n) (u : Ready n W) (p : Has 0 [] m t) :
+    holds W t initial start (diag (Diagonal.raw n (F17.Finite.mark n m))) :=
+  typed o u p
+
+open F17.Arrays in
+theorem arrays_comparison (p : F17.Growth.Form) {b n x} (c : good x) :
+    accepts (band b) p n x ↔ accepts full p n x ∧ limits (plus b n.sets) (extract p x) :=
+  compareAt p c
+
+open F17.Arrays in
+theorem arrays_budget {W k p n f} (a : Alphabet W k) (h : passes W full p n f) :
+    ∃ b, Rate (depth p) b ∧ fits k b p f :=
+  budget a h
+
+open F17.Arrays in
+theorem arrays_common {k W U n l fs} (a : Alphabet W k) (d : Alphabet U k)
+    (h : All W full n l fs) :
+    ∃ b : Lists, Rate (most l) b ∧ ∀ t : Lists, (∀ m, b m ⊆ t m) → All U (band t) n l fs :=
+  common a d h
+
+open F17.Arrays in
+theorem arrays_missing {W k l σ n b f} (a : Alphabet W k) (v : ∀ m, (k m).Nodup)
+    (e : Rate (most l) b)
+    (h : holds W (.all (body l)) (extendAt 0 (band b) σ) n f) :
+    Soon (fun m => ∃ s ∈ requests l k m, ¬ F17.Rows.ask (paths l) (f (m,none)) s (Diagonal.key s)) :=
+  missing a v e h
+
+open F17.Arrays in
+theorem arrays_identity (l m) : (F17.Arrays.observe l m).test F17.Joins.identity :=
+  success l m
+
+open F17.Arrays in
+theorem arrays_exclusion {l c r a f} (p : Has 0 [] c (.arr a (N l)))
+    (z : Has 0 [] r (Interaction.recursion (N l) f)) : ¬ Algebra.Law (N l) c r :=
+  noRule p z
+
+open F17.Arrays in
+theorem arrays_inhabited (l) :
+    (∃ c r, Has 0 [] c (.arr (N l) (N l)) ∧ Has 0 [] r (Interaction.recursion (N l) (.var 0))) ∧
+    (∀ c r, Has 0 [] c (.arr (N l) (N l)) → Has 0 [] r (Interaction.recursion (N l) (.var 0)) →
+      ¬ Algebra.Law (N l) c r) :=
+  inhabited l
+
+open F17.Arrays in
+theorem arrays_coverage :
+    (∀ l : List F17.Growth.Form, N (l.map ofSimple) = F17.Growth.N l) ∧
+    (∀ l : List F17.Rows.Path, N (l.map ofFirst) = F17.Rows.N l) :=
+  ⟨extendsSimple,extendsFirst⟩
+
+open F17.Arrays in
+theorem arrays_mixed :
+    N pair = .all (.arr (.all (.arr
+      (.all (.arr (.arr (.arr (.var 0) (.var 0)) (.var 0))
+        (.arr (.all (.arr (.var 0) (.var 1))) (.arr (.var 1) (.var 0)))))
+      (.arr (.arr (.var 0) (.var 1)) (.arr (.var 0) (.var 1))))) (.var 0)) ∧
+    most pair = 1 :=
+  mixed
 
 end FrontierResearch
