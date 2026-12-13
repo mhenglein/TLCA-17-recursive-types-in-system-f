@@ -19,6 +19,8 @@ The [#71 and #72 public checkpoint](https://github.com/mhenglein/TLCA-17-recursi
 
 The [#73 checkpoint](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64#issuecomment-7682283865) verified [1e1ccc5](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/1e1ccc598963dd525d26a0c8304f0745c6deabc0). At the next check the only remaining branch outside main was #74. The [combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/55443fc76b1509adca3244862fc647338f697154) adds four statements. The [readings](recursive-call.md#fresh-field-readings) and [checks](../results/recursive-call.md#fresh-type-at-the-iterator-field) separate the Lean result from the proposed ordinary argument. The [inventory](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) records the main revision.
 
+The [#74 proof on main](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/11d5151edcb6d4dfbfefc4813c3a4b7f4da8302a) passed [318 axiom checks and kernel replay](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/actions/runs/49178485128) and [research CI](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/actions/runs/49178485170). The [follow-up reading](recursive-call.md#challenge-and-repair) leaves the extraction under review. 17-AV retains that question on #74. The formal theorem concerns a modified input. No worker has to repeat the pairing test or assume that theorem applies to all constructors.
+
 ## Current handoffs
 
 | Owner and scope | Released and integrated in the combined proof | Independent check and next gap |
