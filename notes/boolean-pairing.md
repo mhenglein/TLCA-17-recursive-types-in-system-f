@@ -153,3 +153,12 @@ step law and other source operators. A universal negative for these
 pairs with T→0 would suffice under the stated interpretation.
 
 [Verification commands and review](../reviews/boolean-pairing/checks.md)
+
+## Follow-up route from 3854e58
+
+Test all three programs together. In the raw model, iterate pairing to
+generate a sequence of values distinguishable by finite projection paths.
+Compare a baseline policy, under which the sequence is mutually related,
+with a stronger policy, under which only equal indices are related. Try
+to force a finite set of distinct rows on that baseline set. Independently
+test the actual instantiations in all three programs by finite tables.
