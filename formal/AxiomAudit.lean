@@ -10,3 +10,5 @@ import FrontierResearch
 #print axioms FrontierResearch.boundary_controls
 #print axioms FrontierResearch.mendler_bound
 #print axioms FrontierResearch.support_counterexample
+#print axioms FrontierResearch.callback_bound
+#print axioms FrontierResearch.callback_controls

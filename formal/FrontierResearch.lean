@@ -1,3 +1,4 @@
+import FrontierResearch.Worlds.Callback
 import FrontierResearch.Tags.Boundary
 import FrontierResearch.Mendler
 import FrontierResearch.Tags.Bound
@@ -63,5 +64,14 @@ theorem support_counterexample :
     count carrier = 0 ∧ Pure.Model.Closed (absD feed) ∧
     holds codes onlyZero carrier initial (absD feed) ∧
     ¬ holds codes allTags carrier initial (absD feed) := counterexample
+
+theorem callback_bound {n k c d} (negative : Stages.polarity false 0 k) :
+    ¬ Embeds n (P (Stages.box k)) (Stages.box k) c d :=
+  Stages.exclude negative
+
+theorem callback_controls :
+    (∀ n c d, ¬ Embeds n (P carrier) carrier c d) ∧
+    ¬ Stages.polarity false 0 (P (.var 0)) :=
+  ⟨fun _ _ _ => Stages.noCallback,Stages.limit⟩
 
 end FrontierResearch
