@@ -161,6 +161,33 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.tuple_bound",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.tuple_controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.mendler_restrictions",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

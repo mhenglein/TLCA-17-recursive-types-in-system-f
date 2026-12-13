@@ -18,3 +18,6 @@ import FrontierResearch
 #print axioms FrontierResearch.bound_controls
 #print axioms FrontierResearch.returning_bound
 #print axioms FrontierResearch.returning_controls
+#print axioms FrontierResearch.tuple_bound
+#print axioms FrontierResearch.tuple_controls
+#print axioms FrontierResearch.mendler_restrictions

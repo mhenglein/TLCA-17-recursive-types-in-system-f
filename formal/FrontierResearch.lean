@@ -1,3 +1,4 @@
+import FrontierResearch.Tuples.Bound
 import FrontierResearch.Returning.Bound
 import FrontierResearch.Binder.Bound
 import FrontierResearch.Worlds.Callback
@@ -107,5 +108,31 @@ theorem returning_controls :
     Returning.cost (P (.all (Stages.box I))) = 1 := by
   simp [Returning.eligible,Returning.vary,Returning.endsAt,Returning.cost,
     Square.boundBox,Square.carrier,Square.A,Stages.box,I,P,Ty.liftAt]
+
+theorem tuple_bound {m n c d} :
+    ¬ Embeds m (P (Words.carrier n)) (Words.carrier n) c d :=
+  Words.exclude
+
+theorem tuple_controls (n) :
+    Square.holds (Square.tests Words.all False) (P (Words.carrier n)) Square.answers (Words.probe n) ∧
+    ¬ Square.holds (Square.tests Words.all True) (P (Words.carrier n)) Square.answers (Words.probe n) ∧
+    Words.carrier 1 = Square.boundBox ∧ Words.below [0,4,4] [5,4,4] ∧
+    ¬ Words.below [4,5] [5,4] :=
+  ⟨Words.safe (fun _ e => False.elim e),Words.unsafeFull n,rfl,
+    by simp [Words.below],by simp [Words.below]⟩
+
+theorem mendler_restrictions {m t r c} (ht : Ty.ok m t)
+    (hr : Has m [] r (RType t)) (hc : Has m [] c (.arr (P t) t))
+    (law : Conv
+      (app (app (inst r (P t)) (mendlerStep t)) (app c (var 0)))
+      (app (app (app (inst (mendlerStep t) t) (inst ident t))
+        (app (inst r (P t)) (mendlerStep t))) (var 0))) :
+    ¬ Returning.eligible t ∧ (∀ n, t ≠ Words.carrier n) ∧
+    (∀ k, Stages.polarity false 0 k → t ≠ Stages.box k) ∧ t ≠ Square.carrier := by
+  have h := mendler_embedding ht hr hc law
+  refine ⟨fun p => returning_bound p h,?_,?_,?_⟩
+  · intro n e; subst t; exact tuple_bound h
+  · intro k p e; subst t; exact callback_bound p h
+  · intro e; subst t; exact Square.exclude h
 
 end FrontierResearch

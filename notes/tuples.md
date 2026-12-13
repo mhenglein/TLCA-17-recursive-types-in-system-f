@@ -1,0 +1,19 @@
+# One omitted tag in a test on words
+
+13 December 2026 · session 17-K · base 0c307f5 after a1b43fc · end-to-end proof outline
+
+Use the policy of A009. Give all tags the total relation, the default tag every candidate, and a dedicated private answer tag the additional balance relation. Use n+1 other private tags, called ordinary tags below. Keep the answer tag distinct from them all.
+
+At the balanced answer, related arguments p of type Pⁿ(A) give four bits adding to the same sum on each side. This holds on every word of n allowed tags and every independent choice of term inputs. Induct using the total relation at the next tag. Thus for each word each coordinate bit is independent of all term inputs, by varying that coordinate alone. This includes the empty word when n = 0.
+
+Order words of the same length by replacing some default tags with private ones. A profile is an upward closed set of words. A closed value with term-independent responses determines a profile by monotonicity. Conversely a profile has a canonical representative obtained by taking the union of the principal spikes for its words. A spike asks for the listed private tokens, asks for nothing at default positions, ignores term inputs and ends in the ground token. Its response is exactly the upward closure of that word. Unions are closed and application preserves them in the function position.
+
+For a callback row preserving balance let Δ(U) denote the change of its output bit from the response to bottom on a representative of U. Using equal profiles on opposite sides and bottom in the unused entries proves independence of the representative and the coordinate. This change is zero or one. For profiles U,V the inputs with profiles U,V and their intersection and union balance. Hence Δ(U)+Δ(V)=Δ(U∩V)+Δ(U∪V). In particular if two changes are one the change on their intersection must be one.
+
+For each ordinary tag q let E(q) be the profile of words mentioning q. The n+1 events have empty intersection since a word of length n cannot list n+1 distinct tags. Therefore some E(q) gives zero change. No enumeration of callbacks or fixed bound on n is required.
+
+Drop q. For a row p passing only this smaller test, in each coordinate take a lower value made from the spikes of those words avoiding q that have bit one at bottom term inputs. Each spike lies below the original by the arrow rule, since each observed private request is entailed by its token and all term requests are empty. The lower value agrees on the smaller world. On the full world its profile L tests the original bit at the word obtained by replacing q by default. This follows by monotonicity and maximality of that replacement among smaller words avoiding q. Thus the four lower profiles balance everywhere.
+
+An upper value is the original value joined with the representative of E(q). Its profile is L∪E(q) and it dominates the original even on previously untested inputs. The change equation with Δ(E(q))=0 implies Δ(L∪E(q))=Δ(L) by monotonicity. The callback's output on the original is between two equal bits. The lower row already balances, so the same callback passes in the smaller world.
+
+Finally at P(T) demand the first ordinary tag and then the dedicated answer tag. Pass the callback the spike for the ordered word listing all remaining n ordinary tags in the first coordinate and bottom elsewhere. Any omitted ordinary tag hides the guard or the spike. Full evaluation at the listed word and bottom gives 1000. Without the special answer relation the witness passes. As in A009, the tests of Pⁿ(A) for a fixed answer are unchanged when that relation is added since total is available at every tag. Apply the encoder in both kinds of reduced tests, promote its output, then apply the decoder in the full one. Open conversion contradicts the failed test.
