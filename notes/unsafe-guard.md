@@ -52,3 +52,79 @@ Consequently **no increasing-union-closed predicate can lie between {wₙ | n �
 - Restricting every free candidate to increasing-union-closed sets loses accessibility itself. More generally a chain-closed result containing bottom and preserved by G contains b, so it cannot reject every fixed point of G.
 
 The proof rules out this closure requirement even for a chain of typed outputs. It does not rule out exact predicates without it, a requirement containing only one chosen w, or a different self-child test. No uniform exclusion follows. The next question is whether approximation can recover only values whose cuts all pass, without taking limits of arbitrary increasing chains. Such a proof must distinguish the union above from the approximants it actually uses.
+
+## Follow-up on 13 December 2026 - exactness fails even without limits
+
+Here is a stronger obstruction and a separate chosen-constructor theorem. Keep the model and the original quantifiers above. For the obstruction let
+
+    N = ∀X.X→∀D.(D→D)→K(X,D)→D
+
+for any System F type K with free variables among X,D. Allow accessibility at some fresh tag R. Suppose the **only** allowed candidate at N is Q, equal to J(N) on closed values. The argument also works with several allowed candidates if all agree with J(N) there. Require at least one such candidate. Other tags are unrestricted in the sense that the proof makes no further assumptions on their policies.
+
+Construct the closed semantic value f by nested semantic abstraction over t,x,s,h,k with body
+
+    if t contains key(N) then h (x[code(N)] x [s] h k) else bottom.
+
+Here brackets in the body denote semantic application to the displayed value. This is a positive gate on each output token, not a test for absence. The gate needs one token of t. The remaining expression uses projections, constants and finitely many applications, including duplication of x. Finite supports combine by finite union as in [finAp](../formal/FrontierResearch/Tags/Meaning.lean). The output is closed on closed inputs, so repeated closedAbs and eval give a closed value with the displayed behavior. This is a semantic witness, not a typed System F term.
+
+At exact tags other than N the output is bottom by [hit](../formal/FrontierResearch/Diagonal/Code.lean). At N take any closed x passing Q. Then x passes J(N), so x[N] x passes the remaining universal at this same choice of Q. For any allowed D candidate A, passing h and passing k at K(Q,A), the inner result belongs to A. Applying h preserves A. Thus f passes J(N), hence Q. Now f[N] f [R] G bottom is accessible, and by evaluation equals its own growth. This contradicts noFix. Bottom passes K regardless of variance. No chain or closure condition was used.
+
+The obstruction also applies to K(X,D) = D, where the suffix is the numeral type. It relies on testing the same semantic x as a carrier and an argument. If the guard instead permits predicates containing a chosen w, one cannot infer that an arbitrary such x passes J(N). The next proof exploits that distinction.
+
+## Chosen membership from a direct spine argument
+
+**Ordinary theorem.** Let N be finite and closed. Follow universal bodies and arrow results to the final variable. Call this path the spine. Assume
+
+1. N has no proper subtree closed on its own.
+2. Some arrow domain on the spine is a single variable X bound earlier on the spine.
+3. At every universal ∀B.S off the spine occurring positively in N, every occurrence it binds is positive in S, counting from the root of S. Absence is allowed. Negative universals have no restriction.
+
+Then for every closed typed constructor c the policy below admits w = c bottom in J(N). For every closed typed r of the required type, the open law fails. Neither program has an instantiation restriction. The proof also works for an independent constructor input since only bottom is supplied. The sign in condition 3 is **positive in S**. Compare the negative sign in [C032](../research/claims/C032.md).
+
+### Policies and probes
+
+Let m count all spine universals. Choose m+1 distinct private closed tags i, different from N and wider than every type argument in c and r, of the form ∀Z.Z→…→Z as in [Supply](../formal/FrontierResearch/Probes/Supply.lean). Each has no detached closed proper subtree. A nonvariable type argument becoming such a tag by closed substitution would have to be literal. Indeed every replaced free occurrence below the root inserts a detached closed proper subtree, even under binders. Width excludes the literal. The same reasoning for N allows only a literal N or a variable. This is where condition 1 enters.
+
+Write H for the greatest value. Fix a closed nonempty e different from H, for example code(I), with observation a = key(I). It lacks ground since ground entails every token and distinct type keys are incomparable. For each private i take the semantic probe vᵢ which abstracts the spine inputs and returns H just when the tag supplied at the selected X binder contains key(i) and the selected direct X argument contains a. Otherwise it returns bottom. These are nested abstractions of a two-token gate, closed and finitely supported as above. The tag and the argument refer to fixed positions, with binders renamed apart.
+
+In the large policy at N allow all candidates containing w or at least one vᵢ. At every other tag allow all candidates. Small policy i keeps that identical guard at N and replaces the tests at i by the sole candidate {bottom}. All other tests stay unchanged. The definition uses the raw denotation w, with no membership premise.
+
+In small policy i, vᵢ passes N. At the selected binder either the tag misses key(i), or the selected argument must be bottom. Thus every complete passing spine returns bottom. Consequently the actual interpretation of literal N is allowed by the guard in this small policy, independently of w. At a variable the assigned candidate is already allowed, at private tags compound matches are impossible, and all remaining compound tags are free. The ordinary [typing induction](../formal/FrontierResearch/Diagonal/Typing.lean) with actual interpretations therefore types c in this policy. Applying to bottom puts w in every small interpretation of N.
+
+### Transfer of this membership
+
+Fix any full spine test in the large policy, including **all** m tag choices, candidates and passing closed term arguments. Pick i unused by these m choices. For the displayed family both X and D can select private tags, so use three, not two. The spine candidates remain legal in small policy i.
+
+For fixed common variable assignments, prove by structural induction off the spine that at positive positions small membership implies large membership, and at negative positions large membership implies small membership. Variables agree. At arrows use the reversed implication on inputs and the forward one on outputs. At negative universals every small test is already a large test, so apply induction at the same candidate. At positive universals common tests work identically. For a missing large test at i with candidate A, first use the small test at i with {bottom}. Apply induction to its body at that same assignment. In the large interpretation enlarge {bottom} to A using condition 3 and [variance](../formal/FrontierResearch/Diagonal/Receiver.lean). The tag code never changes. The induction permits arbitrary shared assignments, even ones that would not be legal choices at the outer binders.
+
+Every spine domain is negative, so all supplied arguments pass in the chosen small test. Its final candidate and semantic output are unchanged. This proves w passes the large interpretation. Choosing i before fixing the whole spine would leave a gap. Internal quantifiers need no bound on their number of tests.
+
+### Recursor and open conversion
+
+Now literal N is allowed by w itself. The same compound check types r in the large policy. Take R distinct from all private tags and N, with accessibility as result candidate. For each i define a fixed observation of a value y by applying y along the spine. At the selected binder use tag i and candidate {bottom,e}. At every other spine binder use R and {bottom}. Supply e at the selected argument and bottom at all other term inputs. These are passing tests. Observe ground at the end. The final candidate is either {bottom,e} or {bottom}, so no passing y at N shows ground. But vᵢ shows it.
+
+Use the [finite step](../formal/FrontierResearch/Probes/Step.lean) with the following changed observations. Fire when the step tag contains key(N) and for every i the observation above succeeds on j vᵢ. Return grow(u w) on firing and bottom otherwise, ignoring the layer. Each observation uses finitely many fixed applications and one token, so the same finite-support and closedness argument applies. At a passing step input, firing forces tag N. Its domain predicate cannot contain any vᵢ since j maps that predicate into J(N). It must contain w, so u w is accessible and the step passes.
+
+Thus r[R] step w is accessible. Interpret the raw open βη equation with p = bottom and this step as g, exactly as in [Call.self](../formal/FrontierResearch/Probes/Call.lean). The identity shows every requested observation, and the literal carrier code fires. The accessible result equals its own growth, a contradiction.
+
+### Extension to a function argument
+
+Condition 2 can be weakened. Some spine domain U need only **end** at an X bound earlier on the main spine. Follow arrow results and universal bodies within U to read its end. To observe its supplied value, apply it down this inner spine with bottom at each arrow and a fixed free tag R with {bottom} at each universal. In small policy i at X tag i the result must be bottom. Replace the direct token test by the same test on this result. Conversely in the large observation with X candidate {bottom,e}, supply at U the constant nested abstraction returning e after all its inner inputs. It passes U for every choice of those inputs since the result is the outer X. This changes neither the main spine count nor transfer. Fixed applications preserve finite dependence. For example replacing the first X domain in the shared control below by X→X removes the direct variable domain and preserves the other hypotheses. This extension concerns membership and exclusion only.
+
+### Shared control and boundary
+
+Take the displayed N with
+
+    K(X,D) = ∀Z.(Z→Z)→Z→(∀B.Z→B)→X→D→Z.
+
+Every proper subtree has an external variable when detached. In particular X remains free in the suffix beginning at ∀D. The negative Z binder is unsafe because of Z→Z. The positive B binder returns B and uses it only positively. The outer X is a direct argument. Thus exactness is impossible here, yet chosen membership holds for every c. At F(X)=X take c = id and, ignoring the step, use
+
+    r = ΛY.λg:Step(Y).λp:N.
+          p[I] i₀ [Y] (λy:Y.y)
+            (ΛZ.λs:Z→Z.λz:Z.λb:∀B.Z→B.λx:I.λd:Y.z)
+
+where i₀ denotes the inhabitant ΛA.λa:A.a of I, not the function I→I. Both program types are inhabited. The theorem excludes all pairs. With K = D instead, the detached numeral suffix violates condition 1, so only the exactness obstruction above applies here.
+
+To test the sign restriction, replace ∀B.Z→B by ∀B.B→B. At private i use a function returning H on observation a and bottom otherwise. It preserves {bottom} and fails on {bottom,e}. Gate it to tag i and return bottom at other tags. This passes the small universal and fails the large one. The example also introduces a detached subtree. To isolate the sign alone use ∀B.B→Z→B with the same function ignoring Z, testing Z at bottom. This retains condition 1 and still invalidates the transfer implication.
+
+These are ordinary arguments pending independent review. No uniform result follows for arbitrary N. The direct argument, polarity and detached-subtree conditions are additional restrictions only on the chosen-membership theorem. The next gap is a mixed positive binder without the small-to-large implication, or a carrier with no spine domain ending at an outer variable.
