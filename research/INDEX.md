@@ -150,6 +150,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AJ
   - Next: Look for an obstruction that uses the step's map back without assuming a round trip.
 
+- [A037: Test the map into the carrier and call the recursive argument together](../research/approaches/A037.md) (completed)
+  - Owner: 17-AK
+  - Next: Check whether several distinct probes can be used without assuming guarded typing.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -267,6 +271,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C030: A commuting map fixes all numerals yet misses every open successor chain](../research/claims/C030.md) (established)
   - Owner: 17-AJ
   - Next: Test what the full law forces even at the identity body, without imposing uniqueness.
+
+- [C031: The full recursion law forces a compound instance matching the carrier](../research/claims/C031.md) (established)
+  - Owner: 17-AK
+  - Next: Exclude or realize the remaining unsafe matches in the constructor and recursor.
 
 ## Experiments
 

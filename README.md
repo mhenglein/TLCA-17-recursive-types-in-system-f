@@ -92,6 +92,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 24](research/claims/C030.md) starts with any proposed implementation of the full recursion rule at G. Turning a number into the usual iterator and running it back gives two on input two. On two successors of a variable, the result must differ from the input. The rule does not require that round trip to work on a variable.
 
+[Theorem 25](research/claims/C031.md) applies to the full recursion rule for every body, including X itself. One of the programs must supply a compound type that can become the exact carrier by closed substitution. The binder receiving it must use its variable negatively inside one of its arguments. In the recursor, a literal copy of the carrier does not count. [Two examples](output/pdf/one-test.pdf#page=45) show why the proof stops here.
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result

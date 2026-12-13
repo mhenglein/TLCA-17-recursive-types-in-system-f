@@ -1334,6 +1334,60 @@
       "reviews": [
         "reviews/interaction.md"
       ]
+    },
+    {
+      "id": "A037",
+      "title": "Test the map into the carrier and call the recursive argument together",
+      "status": "completed",
+      "path": "research/approaches/A037.md",
+      "owner": "17-AK",
+      "next_step": "Check whether several distinct probes can be used without assuming guarded typing.",
+      "depends_on": [
+        "A024",
+        "C019",
+        "C030"
+      ],
+      "evidence": [
+        "notes/diagonal.md",
+        "sources/diagonal.md",
+        "formal/FrontierResearch/Diagonal/Code.lean",
+        "formal/FrontierResearch/Diagonal/Match.lean",
+        "formal/FrontierResearch/Diagonal/Sub.lean",
+        "formal/FrontierResearch/Diagonal/Sound.lean",
+        "formal/FrontierResearch/Diagonal/Policy.lean",
+        "formal/FrontierResearch/Diagonal/Receiver.lean",
+        "formal/FrontierResearch/Diagonal/Typing.lean"
+      ],
+      "reviews": [
+        "reviews/diagonal.md"
+      ]
+    },
+    {
+      "id": "C031",
+      "title": "The full recursion law forces a compound instance matching the carrier",
+      "status": "established",
+      "path": "research/claims/C031.md",
+      "owner": "17-AK",
+      "next_step": "Exclude or realize the remaining unsafe matches in the constructor and recursor.",
+      "depends_on": [
+        "A037"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Diagonal/Sites.lean",
+        "formal/FrontierResearch/Diagonal/Test.lean",
+        "formal/FrontierResearch/Diagonal/Loop.lean",
+        "formal/FrontierResearch/Diagonal/Transfer.lean",
+        "formal/FrontierResearch/Diagonal/Carrier.lean",
+        "formal/FrontierResearch/Diagonal/Example.lean",
+        "formal/FrontierResearch/Diagonal/Iterator.lean",
+        "formal/FrontierResearch/Diagonal/Failure.lean",
+        "formal/FrontierResearch/Diagonal/Pattern.lean",
+        "formal/FrontierResearch.lean",
+        "results/diagonal.md"
+      ],
+      "reviews": [
+        "reviews/diagonal.md"
+      ]
     }
   ]
 }

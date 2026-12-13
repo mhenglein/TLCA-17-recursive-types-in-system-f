@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorem 25 forces a specific type application in the constructor or recursor. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -2506,4 +2506,268 @@ $m=o(s^k x)$ gives $a\,m=w(s^k x)$, proving the last inequality. \hfill$\square$
 \lean{Interaction/Miss}{outside}, \lean{Interaction/Action}{recovers},
 \lean{Interaction/Closed}{stable}, \lean{Interaction/Exclude}{missed},
 \lean{Interaction/Commute}{failsAt}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{42 \quad Where a program must supply the whole carrier}
+Fix a closed System F type $N$. Take a System F expression
+$F(X)$ with at most $X$ free and closed programs
+\[
+ \begin{split}
+ c &: F(N)\To N, \qquad r:\forall Y.\,K(Y)\To N\To Y,\\
+ K(Y)&=\forall X.\,(X\To N)\To(X\To Y)\To F(X)\To Y .
+ \end{split}
+\]
+For a fresh type $Y$ and variables $g:K(Y),p:F(N)$ assume
+\[
+       r[Y]\,g\,(c\,p)=_{\beta\eta}g[N]\,\id_N\,(r[Y]\,g)\,p .
+\]
+Mendler [4, Fig.~3.1] requires positivity. This test does not need it.
+
+As in Section 4, start positive, flip sign on entering an arrow
+domain and keep the sign for results and universal bodies. The sign
+at a binder is its sign from the root of $N$. A type is positive
+(negative) in a variable if all its free occurrences have that sign.
+
+At a type application $t[A]$, read the type $\forall X.B$ of $t$ in
+its local context. Call the binder \emph{safe} if in each arrow domain
+along the spine of $B$, all occurrences bound by this binder are positive
+\emph{within that domain}, starting positive again at its root. Thus $\forall X.X\To X$ is safe, as is
+$\forall X.(D\To X)\To D\To X$ for $D$ fresh. The binder of
+$\forall X.(X\To D)\To D$ is unsafe.
+
+\textbf{Theorem 25.} At least one program must have a type application at
+an unsafe binder with these properties.
+\begin{itemize}
+\item $A$ is an arrow or universal type. Simultaneous substitution of
+closed types for its free variables can make it exactly $N$.
+\item In $r$ this must be a proper match, meaning $A\ne N$ before
+substitution. In $c$ a literal occurrence of $N$ also counts.
+\end{itemize}
+Call such an application a match for its program. Free variables of $A$
+are counted locally, including enclosing type parameters of the program.
+Use one closed tree per variable throughout $A$, avoiding capture.
+Literal equality ignores bound names. A proper closed subtree is a
+non-root subtree with no free variables when detached.
+
+The conclusion applies afresh to any convertible pair with the required
+types. If (i) all negative universal binders of $N$ are safe, then $r$ itself
+needs a proper match. If (ii) $N$ has no proper closed subtree, then $c$
+needs a literal match and some negative binder of $N$ must be unsafe.
+
+\textbf{Example.} Take the Church numeral type or $U=\forall D.(\forall X.(D\To X)\To D\To X)\To D$.
+Both satisfy (i) and (ii). Each proper subtree uses an outer
+variable and the only negative binder displayed is safe.
+A required proper match would contradict (ii). At $F(X)=X$
+both program types for $U$ have inhabitants. Take
+\[
+  c\,p[D]\,k=k[D]\,\id_D\,(p[D]\,k),\qquad
+  r[Y]\,g\,n=n[Y]\,(\Lambda X.\lambda f:Y\To X.\lambda y:Y.\,f\,y).
+\]
+Here $p[D]\,k:D$, $k[D]$ takes $\id_D$ and that result, and the
+argument to $n[Y]$ has type $\forall X.(Y\To X)\To Y\To X$.
+The program $r$ ignores $g$, whereas the right side of the law calls it.
+$U$ itself is false propositionally. Choose $D$ false and use application
+for the premise.
+
+\small
+\lean{Diagonal/Loop}{necessary}, \lean{Diagonal/Carrier}{replace},
+\lean{Diagonal/Transfer}{restricted}, \lean{Diagonal/Example}{types},
+\lean{Diagonal/Example}{church}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{43 \quad Giving each closed type its own tag}
+Keep the values of Section 4. Change how type arguments are read.
+Use its incomparable tokens $q_i$ and put $(a,b)_*=\{a\}\Rightarrow b$.
+Use indices starting at zero for the nearest binder. Encode type trees by
+\[
+ k(i)=(q_0,q_i)_*,\quad
+ k(A\To B)=(q_1,(k(A),k(B))_*)_*,\quad
+ k(\forall.B)=(q_2,k(B))_* .
+\]
+If either key entails the other, the trees coincide.
+Indeed inversion gives entailment of the first parts in reverse order
+and of the second parts in forward order. The markers force the same
+constructor. Induction in both orders proves the assertion. Write
+$\widehat T=[k(T)]$.
+
+\textbf{Raw substitution.} At a variable take the entire assigned value.
+At a compound type take all consequences of the keys of its matches.
+Match arrows and universals structurally. Below $d$ binders a variable
+$i<d$ matches only the same index. An index $i\ge d$ can match any
+closed tree $T$ for which the value assigned to $i-d$ contains $k(T)$.
+Different occurrences may choose independently. Every observation
+uses just finitely many facts, by following a single matching tree.
+
+A closed $T$ matches a type at depth zero exactly when its key lies
+in that type's tag. This follows for compounds by key separation and
+for variables by definition. Hence substituting $A$ for a free variable
+gives the same matches as assigning its tag. At the substituted occurrence
+below $d$ binders the raised $A$ matches exactly what $A$ matches at
+depth zero. Its free indices increase by $d$, its internal binders stay
+local, and no match captures an intervening binder. Other indices skip
+the removed slot. Arrows combine the two matches and universals increase
+the depth. This proves substitution, including at a lone variable where
+both sides return the entire tag. Weakening skips the added slot by the
+same index calculation. The argument of Section 4 now gives soundness of
+both sorts of $\beta$ and $\eta$ for arbitrary raw environments.
+
+\textbf{Typing.} Assign each type variable a closed type $T$ and a
+candidate, using $\widehat T$ as tag. For every open $A$ and assignment $\sigma$ of closed
+types to its free variables, the exact substitution formula is
+\[
+   \operatorname{tag}(A,\widehat\sigma)=\widehat{A\sigma},
+   \qquad \widehat\sigma(i)=\widehat{\sigma(i)} .
+\]
+Indeed below $d$ binders a match must leave $i<d$ alone. At $i\ge d$
+it must be the tree $\sigma(i-d)$ by key separation, and that tree is
+allowed since it is closed. The two children of an arrow are forced by
+induction. At a universal the same argument applies with $d+1$. Thus
+the only match is the indicated substitution, and it exists. At a lone
+variable the formula holds directly.
+
+Initially allow every candidate at every closed type. The typing proof of Section 4
+works unchanged since the candidate of the supplied type is allowed.
+For any fixed policy on tag and candidate pairs, interpreting
+$B[A/X]$ equals interpreting $B$ with $X$ assigned the candidate of
+$A$. At $X$ this is the assignment itself and other variables are
+unchanged. Arrow tests coincide by induction on both children.
+Rename a bound variable fresh for $A,X$ before extending by each
+permitted pair. That extension leaves the interpretation of $A$
+unchanged, so the induction hypothesis on the body applies.
+
+\small
+\lean{Diagonal/Code}{apart}, \lean{Diagonal/Code}{packed},
+\lean{Diagonal/Sub}{subMatch}, \lean{Diagonal/Sound}{sound},
+\lean{Diagonal/Policy}{substitute}, \lean{Diagonal/Typing}{normal}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{44 \quad Using the map and the call together}
+Put $w=c\,\bot$ in the new model and $H=[o]$. Ordinary typing gives
+$w$ at $N$. Change just the tests at $\widehat N$. Permit a candidate
+$S$ there if and only if $w\in S$ or $H\in S$. Write $N'$ for the
+interpretation under this restriction. In either interpretation $H$
+fails $N$. Supply $\bot$ at arrows and at every binder use the same
+closed type $L\ne N$ and candidate $\{\bot\}$. This leaves $H$ at
+the final variable. In particular $w\ne H$.
+
+\textbf{First suppose} $w\in N'$ and $r$ passes its restricted type.
+Use the accessible trees of Section 17 as the candidate for $Y$, at
+$\widehat L$. This pair is permitted since $L\ne N$.
+Tree membership is a predicate on raw values containing $\bot$.
+Its projections and child relation are fixed operations on values,
+independent of the interpretation of type applications. For branches
+retain all the indices of Section 17 with $z_0=\bot$ and
+$z_{i+1}=[q_i]$.
+Write $b(x)=\operatorname{node}(\lambda^* v.\lambda^* z.\,x)$.
+Every child of $b(x)$ is contained in $x$, which itself is a child.
+Hence $b(x)$ is accessible if $x$ is. Use the following raw step
+\[
+ g[t]\,j\,u\,p=
+ \begin{cases}
+  b(u\,w) & k(N)\in t\ \text{and}\ o\in j\,H,\\
+  \bot & \text{otherwise}.
+ \end{cases}
+\]
+This needs only positive finite observations. It denotes a value by
+Section 4. Suppose both tests succeed. By key separation
+$t=\widehat N$ among the allowed tags. Since $o\in j\,H$ and this
+value is closed under entailment, $j\,H=H$. Hence a passing
+$j:S\To N'$ rules out $H\in S$.
+Thus $w\in S$ and a passing $u$ returns an accessible $u\,w$.
+If either test fails, $\bot$ passes. This works for every allowed
+pair $(t,S)$ and every input passing $F(X)$, since $p$ is ignored.
+So $R\,w$ is accessible for $R=r[\widehat L]\,g$.
+Apply raw soundness to the open equation at $p=\bot$.
+The tag is $\widehat N$ and the actual identity sends $H$ to $H$.
+Hence $R\,w=b(R\,w)$, making an accessible tree its own child.
+
+\textbf{Justifying the tests.} At a safe binder we can supply any
+candidate $S$, even at $\widehat N$. Run both allowed tests at
+$S\cup\{w\}$ and $S\cup\{H\}$. Use identical subsequent arguments.
+They still pass since each domain is positive in the variable.
+To see this, prove inclusion in the same direction for positive types
+and in reverse for negative ones. At the chosen variable use inclusion,
+at others equality. For an arrow take a passing input on the target
+side. Domain induction transfers it to the source side. Apply the
+function and transfer its output by result induction. Rename shadowing
+binders. At a universal take each allowed pair on both sides and apply
+body induction. The chosen variable's candidate does not affect which
+pairs are allowed.
+
+More precisely, for safe $\forall X.B$, a passing $f$ satisfies
+$f\,\widehat T$ at the restricted interpretation of $B$ with $X$
+assigned \emph{any} $S$ and $T$ closed. Only the pair for $X$ is
+released. Inner binders still use the restricted policy.
+
+To finish, induct down the spine. At each arrow the argument passes both
+larger tests by this inclusion. At each universal continue at the same
+arbitrary pair in both. The final value is identical since evaluation
+sees only tags. If the binder owns the final variable, intersect the
+two memberships to get $S$, using $w\ne H$. Otherwise the final
+candidate was unchanged.
+
+\small
+\lean{Diagonal/Test}{noFix}, \lean{Diagonal/Loop}{available},
+\lean{Diagonal/Loop}{loops}, \lean{Diagonal/Receiver}{allowedAt}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{45 \quad Closing the argument and testing its limits}
+Assume $c$ has no match. Restricted typing follows
+by induction. At an instantiation use the preceding argument for a safe
+binder. Otherwise a variable has its assigned candidate, and a compound
+cannot supply the tag $\widehat N$. This proves $w\in N'$ by supplying
+$\bot$. Now if $r$ lacks the match, its typing follows
+too. The extra possibility $A=N$ has candidate $N'$ containing $w$.
+This gives the contradiction of Section 44. Convertible replacements
+have identical raw values, so the same argument works for them.
+
+If every negative binder of $N$ is safe, ordinary membership already
+implies restricted membership at $N$. Prove this direction at positive
+positions and the converse at negative ones, with the same assignments
+at all free variables. At a variable both sides use that assignment.
+At a positive arrow a restricted input passes ordinarily by negative
+induction. Its ordinary output passes the restriction by positive
+induction. At a negative arrow transfer an ordinary input to restricted
+and the restricted output back to ordinary. At a positive universal
+each restricted pair is an ordinary one. Apply positive induction in the
+extended assignment. At a negative universal take any ordinary pair.
+Safety and Section 44 give restricted body membership at that pair.
+Negative induction converts it to ordinary membership. In particular
+$w\in N'$ without a condition on $c$. Thus $r$ needs a proper match.
+Suppose a compound $A\ne N$ becomes $N$ under closed substitution.
+Then $A$ has a free variable since substitution fixes a closed tree.
+Its occurrence lies below the root. The path to it is unchanged
+and the inserted tree remains closed, even beneath binders. This
+gives a proper closed subtree of $N$. Without one only a literal
+match in $c$ is left, proving Theorem 25. \hfill$\square$
+
+\textbf{Why not assume $w\in N'$?} Take the iterator
+$M=\forall D.(\forall X.(X\To D)\To X\To D)\To D$ and
+$c\,p[D]\,h=h[M]\,(\lambda x:M.\,x[D]\,h)\,p$.
+Here $w$ passes ordinary typing. Test it at $\widehat L$ with accessible
+trees and $h[t]\,u\,p=g[t]\,u\,u\,p$ from Section 44 with $N=M$.
+This handler passes. On success $u\,H=H$, which is its own child and
+therefore inaccessible. Thus $H\notin S$ and $w\in S$ as before.
+At $w$ the supplied $u$ takes $H$ to $H$ and $w$ to $w[\widehat L]\,h$.
+That result is its own child. Hence $w$ fails the restricted test.
+
+\textbf{Why count proper matches?} Let $I=\forall D.D\To D$,
+$N=I\To I$, $c\,p=\id_I$, and give $Z$ tag $\widehat I$ and candidate
+$\{\bot\}$. Then $w$ passes $N'$. The type $I\To Z$ has tag $\widehat N$.
+For $f:\forall X.(X\To Z)\To Z$ let $f[t]\,u$ return $H$ if $t$ contains
+$k(N)$ and both $u\,w,u\,H$ contain $o$. Return $\bot$ otherwise.
+This passes since on a hit at least one result must be $\bot$.
+Yet after instantiation at $I\To Z$, supply $u\,x=x\,i\,\bot\,H$
+with $i$ the polymorphic identity. Passing $x$ gives $x\,i=\bot$,
+but $u\,w=u\,H=H$. So this legal application fails the restricted test.
+Neither failure gives programs satisfying the law.
+
+\small
+\lean{Diagonal/Sites}{permit}, \lean{Diagonal/Transfer}{change},
+\lean{Diagonal/Carrier}{unique}, \lean{Diagonal/Failure}{control},
+\lean{Diagonal/Pattern}{breaks}.
 \end{document}

@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Exact type arguments](diagonal.md) compares the premise of Theorem 25 with the open recursion rule and with results on casts.
 - [Existence and uniqueness](interaction.md) distinguishes Theorem 24 from induction and initiality and checks the assumptions on primitive recursion.
 - [The iterator and the hidden type](hidden.md) identifies the representation in Proposition 3 and compares Theorem 23 with typed destruction in Cedille.
 - [Finite layers and pairing](tower.md) compares the categorical pairing method and earlier iteration encodings with the open equations in Theorem 22.

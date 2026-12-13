@@ -146,3 +146,11 @@ The theorem `no_scott_rule` applies the earlier carrier exclusions, using the sa
 [Read](FrontierResearch/Interaction/Read.lean) and [Observe](FrontierResearch/Interaction/Observe.lean) give the two maps. [Closed](FrontierResearch/Interaction/Closed.lean) builds the candidate testing all predecessor depths. [Exclude](FrontierResearch/Interaction/Exclude.lean) rules out all open successor chains and both inverse laws. See `recursion_misses` and `recursion_inverses`.
 
 [Commute](FrontierResearch/Interaction/Commute.lean), [Data](FrontierResearch/Interaction/Data.lean) and [Control](FrontierResearch/Interaction/Control.lean) check conversion on constructors, disagreement on variables, agreement on numerals and examples without the recursion hypothesis. See `recursion_nonunique`, `recursion_data`, `recursion_generated` and `recursion_controls`.
+
+## Testing the exact carrier
+
+[Code](FrontierResearch/Diagonal/Code.lean) interprets compound type arguments by entire type trees. [Sub](FrontierResearch/Diagonal/Sub.lean) and [Sound](FrontierResearch/Diagonal/Sound.lean) validate raw substitution and all four conversion rules. [Receiver](FrontierResearch/Diagonal/Receiver.lean) recovers arbitrary predicates at safe binders. [Sites](FrontierResearch/Diagonal/Sites.lean) tests the actual type application in context.
+
+[Loop](FrontierResearch/Diagonal/Loop.lean) tests the map into N and calls the recursive argument. [Transfer](FrontierResearch/Diagonal/Transfer.lean) and [Carrier](FrontierResearch/Diagonal/Carrier.lean) give exclusions based on the carrier alone. See `diagonal_necessary`, `diagonal_replace`, `diagonal_recursor`, `diagonal_carrier` and `diagonal_impossible`.
+
+[Example](FrontierResearch/Diagonal/Example.lean), [Failure](FrontierResearch/Diagonal/Failure.lean) and [Pattern](FrontierResearch/Diagonal/Pattern.lean) check two inhabited program types with no law, a failed transfer for the iterator and a failed instantiation at a proper pattern. See `diagonal_example`, `diagonal_iterator`, `diagonal_pattern` and `diagonal_application`.
