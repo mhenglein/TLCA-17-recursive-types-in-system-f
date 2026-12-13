@@ -1,0 +1,10 @@
+'F17.Paths.Descent.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.Descent.noBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.Descent.admitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.Descent.noRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.Descent.noQuantified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.Descent.outside' depends on axioms: [propext]
+'F17.Paths.Descent.embeddings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.Descent.birth' depends on axioms: [propext]
+'F17.Paths.Descent.copies' does not depend on any axioms
+'F17.Paths.Descent.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
