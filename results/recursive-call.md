@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-13 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d020dc814bde0716f0f48f8675939705d582e36e) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+13 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/714e787e78cb7bae4c8663d476e28d0326a8fa4b) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C063](../research/claims/C063.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C064](../research/claims/C064.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -58,7 +58,7 @@ lake env lean AxiomAudit.lean
 lake env leanchecker --fresh FrontierResearch
 ```
 
-All **300** distinct names had exactly their [listed axiom sets](../formal/audit.json). The counts were 2 empty, 12 with propext alone, 30 with propext and Quot.sound and 256 with propext, Classical.choice and Quot.sound. The extra control uses propext and Quot.sound. The separation and agreement-at-bottom extension use all three. The full fresh replay passed. The checkout stayed clean. GitHub's clean build is checked separately in [#64](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
+At that revision all **300** distinct names had exactly their [listed axiom sets](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/d020dc814bde0716f0f48f8675939705d582e36e/formal/audit.json). The counts were 2 empty, 12 with propext alone, 30 with propext and Quot.sound and 256 with propext, Classical.choice and Quot.sound. The extra control uses propext and Quot.sound. The separation and agreement-at-bottom extension use all three. The full fresh replay passed. The checkout stayed clean. GitHub's clean build is checked separately in [#64](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
 
 ```text
 1c8622ac71be2027ae1bad678e0a315e77c48264b6c6fd40d706bb1ca2155135  formal/FrontierResearch.lean
@@ -72,6 +72,18 @@ The initial test used `sel` for a selector indexed by a number in a namespace wh
 
 At [061c397](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/061c39706878201ac0fa95b87554225c183c6208), the ordinary reproduction command verified 870 tracked inputs in a clean copy. The 35 infrastructure tests and four groups of 43, 84, 63 and 190 checks passed. The ordinary receipt reports formal as `NOT_RUN`. The three formal hashes above cover this same proof. Receipt SHA-256 was `d6362c7ce5d312c4188546a5884bfda47add9d5c4f5fbfb6d34bdddce16a5971`. The [main record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) gives the public commit, GitHub checks and readback after adding the review. Neither paper changed.
 
+### Quantified reader with two observations
+
+The [quantified module](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/93e30efc10fbdbbe2784c75c06b64ea3ebccaab9) and [four public statements](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/714e787e78cb7bae4c8663d476e28d0326a8fa4b) extend that checked tree. The latter is the proof revision for [C064](../research/claims/C064.md). I repeated the four commands above in the same clean source clone with one thread and reused the existing build outputs. The build completed with 460 jobs. The exact audit passed for **304** names. The dependency counts were 2 empty, 12 with propext alone, 31 with propext and Quot.sound and 259 with propext, Classical.choice and Quot.sound. The control contributes to the two-axiom count. The finite test, constructor condition and joint result contribute to the three-axiom count. Fresh kernel replay with all imports passed. There were no local edits.
+
+```text
+6900d1764483a81c4443b451559959aad0b9cdeb927bb820488a4bb8eaa18eb9  formal/FrontierResearch.lean
+bf0a5ccc04dc5296af9867bf8a9a8d90b98def749f90e5668f869a9f11f2c04e  formal/AxiomAudit.lean
+8f9f1dd4714bc0f79e71e4bbb8f57c22ccadf58b7143a8c68e896e9bffb26fb5  formal/audit.json
+```
+
+The first attempt to rewrite the bottom value used N where the goal displayed `form (H a)`. Changing the displayed type by definitional equality before the rewrite fixed the check. No extra equality premise was added. The [proof](../formal/FrontierResearch/SharedIteration/Quantified.lean) does not assume the ordinary simulation of #62.
+
 ### Additional files outside the root
 
 From `formal/` after the main build, run
@@ -81,7 +93,7 @@ LEAN_NUM_THREADS=1 lake env lean ../experiments/selector-reader/Reader62.lean
 LEAN_NUM_THREADS=1 lake env lean --root=../results/child-transform ../results/child-transform/ReaderCases.lean
 ```
 
-I checked both scripts in the combined tree after adding #61 to the seven released snapshots. The #61 test reported eleven axiom sets. The #58 test elaborated and a separate `lake env leanchecker ReaderCases` passed on its compiled output with its output directory added to LEAN_PATH. This last invocation was a normal kernel check. [The worker's record](child-transform/reader-family.md#joint-check-of-the-positive-result) separately describes its fresh run. These scripts and their imported sources did not change when adding #68, the final #56 files or #69. They remain separate from the root count.
+I checked both scripts in the combined tree after adding #61 to the seven released snapshots. The #61 test reported eleven axiom sets. The #58 test elaborated and a separate `lake env leanchecker ReaderCases` passed on its compiled output with its output directory added to LEAN_PATH. This last invocation was a normal kernel check. [The worker's record](child-transform/reader-family.md#joint-check-of-the-positive-result) separately describes its fresh run. These scripts and their imported sources did not change when adding #68, the final #56 files, #69 or #70. They remain separate from the root count.
 
 The [new experiment](../experiments/records/E004.md) returned 190 expected results, 6,239 contractions and 177,046 visits. The limits are fixed in the program. A passed comparison of sample terms cannot establish an exclusion for every possible program.
 

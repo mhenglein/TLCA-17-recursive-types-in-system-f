@@ -276,7 +276,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A068: Test the first map of the shared Boolean iterator](../research/approaches/A068.md) (completed)
   - Owner: 17-AV
-  - Next: Test several child observations whose types can depend on the child.
+  - Next: See C064 for two views through a different quantified constructor. The arbitrary constructor remains open.
+
+- [A069: Test more than one view of a quantified child](../research/approaches/A069.md) (completed)
+  - Owner: 17-AV
+  - Next: Can an arbitrary constructor at Joint.N evade every fixed finite family of observations?
 
 ## Claims
 
@@ -526,7 +530,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C063: One Boolean constructor supports recovery and iteration but fails full recursion](../research/claims/C063.md) (established)
   - Owner: 17-AV
-  - Next: Test several child observations whose types can depend on the child.
+  - Next: See C064 for two views through a different quantified constructor. The arbitrary constructor remains open.
+
+- [C064: A finite identity test and two exclusions at the joint quantified reader](../research/claims/C064.md) (established)
+  - Owner: 17-AV
+  - Next: Can an arbitrary constructor at Joint.N evade every fixed finite family of observations?
 
 ## Experiments
 

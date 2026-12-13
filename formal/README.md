@@ -10,7 +10,7 @@ The checker builds the Lean library, compares named declarations to [the exact a
 
 ## Latest recursive-call tests
 
-The [root](FrontierResearch.lean) includes 29 results under `FrontierResearch.StageTests`. The [combined checks](../results/recursive-call.md) cover the target split, conditional trace, fixed outer head, mixed carriers, actual stages, [two probes against the joint iterator](FrontierResearch/SharedIteration/Probes.lean), selector reader, fixed arity and shared-input transfer. See the [scope table](../reviews/recursive-call.md). The [open examples at N(S)](../results/child-transform/ReaderCases.lean) and [reader compatibility tests](../experiments/selector-reader/Reader62.lean) are separate scripts.
+The [root](FrontierResearch.lean) includes 33 results under `FrontierResearch.StageTests`. The [combined checks](../results/recursive-call.md) cover the target split, conditional trace, fixed outer head, mixed carriers, actual stages, [two probes against the joint iterator](FrontierResearch/SharedIteration/Probes.lean), [finite tests of the quantified reader](FrontierResearch/SharedIteration/Quantified.lean), selector reader, fixed arity and shared-input transfer. See the [scope table](../reviews/recursive-call.md). The [open examples at N(S)](../results/child-transform/ReaderCases.lean) and [reader compatibility tests](../experiments/selector-reader/Reader62.lean) are separate scripts.
 
 ## Read the statement first
 

@@ -2785,7 +2785,7 @@
       "status": "completed",
       "path": "research/approaches/A068.md",
       "owner": "17-AV",
-      "next_step": "Test several child observations whose types can depend on the child.",
+      "next_step": "See C064 for two views through a different quantified constructor. The arbitrary constructor remains open.",
       "depends_on": [
         "C060",
         "C062"
@@ -2803,12 +2803,48 @@
       "status": "established",
       "path": "research/claims/C063.md",
       "owner": "17-AV",
-      "next_step": "Test several child observations whose types can depend on the child.",
+      "next_step": "See C064 for two views through a different quantified constructor. The arbitrary constructor remains open.",
       "depends_on": [
         "A068"
       ],
       "evidence": [
         "formal/FrontierResearch/SharedIteration/Probes.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A069",
+      "title": "Test more than one view of a quantified child",
+      "status": "completed",
+      "path": "research/approaches/A069.md",
+      "owner": "17-AV",
+      "next_step": "Can an arbitrary constructor at Joint.N evade every fixed finite family of observations?",
+      "depends_on": [
+        "C059",
+        "C063"
+      ],
+      "evidence": [
+        "notes/quantified-probes.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C064",
+      "title": "A finite identity test and two exclusions at the joint quantified reader",
+      "status": "established",
+      "path": "research/claims/C064.md",
+      "owner": "17-AV",
+      "next_step": "Can an arbitrary constructor at Joint.N evade every fixed finite family of observations?",
+      "depends_on": [
+        "A069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SharedIteration/Quantified.lean",
         "results/recursive-call.md"
       ],
       "reviews": [
