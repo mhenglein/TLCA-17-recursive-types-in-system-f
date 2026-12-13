@@ -582,6 +582,42 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.no_spine_case",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.no_prenex_case",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.interleaved_case_control",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.marker_control",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

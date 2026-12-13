@@ -40,7 +40,7 @@ theorem tell {x y} (r : bit.rel x y) : R O (mask x) (mask y) := by
   intro i c e
   cases i with
   | false =>
-    rw [codeAt,off,off]
+    simp only [two,codeAt,off]
     exact c.base
   | true =>
     rcases e with h|rfl|⟨_,rfl⟩

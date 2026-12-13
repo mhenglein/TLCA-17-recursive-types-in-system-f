@@ -65,3 +65,7 @@ import FrontierResearch
 #print axioms FrontierResearch.no_body_case
 #print axioms FrontierResearch.no_church_case
 #print axioms FrontierResearch.case_laws_separately
+#print axioms FrontierResearch.no_spine_case
+#print axioms FrontierResearch.no_prenex_case
+#print axioms FrontierResearch.interleaved_case_control
+#print axioms FrontierResearch.marker_control

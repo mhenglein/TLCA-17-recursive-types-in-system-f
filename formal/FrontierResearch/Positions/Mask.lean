@@ -42,7 +42,7 @@ theorem safe {t} (a : Returning.endsAt 0 t = true) (x y) :
   intro i c e
   cases i with
   | false =>
-    rw [codeAt,off,off]
+    simp only [two,codeAt,off]
     exact basic _ _ _
   | true =>
     rcases e with e|rfl|bad
@@ -59,7 +59,8 @@ theorem combine {t x y} (p : Body t) (a : holds False (.all t) σ x y)
     (r : R t (read x) (read y)) : R (.all t) x y := by
   intro i c e
   by_cases b : i = false ∨ c = total
-  · rw [← same p]
+  · change holds True t (insertAt 0 c σ) _ _
+    rw [← same p]
     exact a i c (b.imp_right Or.inl)
   · rcases e with h|h|⟨_,rfl⟩
     · exact False.elim (b (Or.inl h))

@@ -1,3 +1,4 @@
+import FrontierResearch.Markers.Example
 import FrontierResearch.Positions.Bound
 import FrontierResearch.Stream.Church
 import FrontierResearch.MIterator.Example
@@ -453,5 +454,27 @@ theorem case_laws_separately :
     Conv (app (app (app left (var 0)) (var 1)) zero) (var 0) ∧
     Conv (app (app (app right (var 0)) (var 2)) (app idN (var 1))) (app (var 2) (var 1)) :=
   oneAtATime
+
+theorem no_spine_case {n} (p : Markers.Shape n) :
+    ∀ z s h, ¬ Stream.Case n n z s h :=
+  fun _ _ _ => Markers.impossible p
+
+theorem no_prenex_case {n} (p : Six.Prenex n) :
+    ∀ z s h, ¬ Stream.Case n n z s h :=
+  no_spine_case (Markers.prenex p)
+
+open F17.Markers F17.Markers.Example in
+theorem interleaved_case_control :
+    Has 0 [] keepA (.all body) ∧ ¬ Fibre.Body body ∧ Shape (.all body) ∧
+    (∀ z s h, ¬ Stream.Case (.all body) (.all body) z s h) ∧
+    ¬ Shape (.all (.arr Stream.Church.N (.var 0))) :=
+  ⟨inhabit,outside,shape,no_spine_case shape,nested⟩
+
+open F17.Markers.Example F17.Positions F17.Tags in
+theorem marker_control :
+    Has 0 [] (gen (gen (lam (.var 1) (var 0)))) vacuous ∧
+    (∀ z s h, ¬ Stream.Case vacuous vacuous z s h) ∧
+    checkTwo 1 2 = big ∧ checkTwo 2 1 = big ∧ checkTwo 1 1 = bot ∧ checkTwo 0 2 = bot :=
+  ⟨useVac.1,no_prenex_case useVac.2,masks⟩
 
 end FrontierResearch

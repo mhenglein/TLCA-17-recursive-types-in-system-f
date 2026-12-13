@@ -12,14 +12,14 @@ abbrev R (t) := holds True t σ
 theorem poly (e t ρ x y) : holds e (P t) ρ x y ↔
     ∀ i u v, Closed u → Closed v →
       holds e t ρ (ap (ap x (codeAt i)) u) (ap (ap y (codeAt i)) v) := by
-  simp only [P,holds,weaken]
+  simp only [P,holds,check,weaken]
   exact ⟨fun a i u v cu cv => a i total (Or.inr (Or.inl rfl)) u v cu cv trivial,
     fun a i _ _ u v cu cv _ => a i u v cu cv⟩
 
 theorem same {t} (h : Body t) (ρ) : holds False t ρ = holds True t ρ := by
   induction h with
   | var => rfl
-  | arr _ _ ha hb => simp only [holds,ha,hb]
+  | arr _ _ ha hb => simp only [holds,check] at ha hb ⊢; rw [ha,hb]
   | poly _ ih => funext x y; simp only [poly,ih]
 
 def ask (i : Bool) (p : Pred) : Pred := fun g =>
