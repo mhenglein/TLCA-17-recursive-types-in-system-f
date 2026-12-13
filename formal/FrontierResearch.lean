@@ -1,3 +1,5 @@
+import FrontierResearch.FiniteSelectors.Control
+import FrontierResearch.ChildTransform.DirectCall
 import FrontierResearch.MixedSelectors.Inhabited
 import FrontierResearch.ChildTransform.Head
 import FrontierResearch.NegChoices.Control
@@ -1470,5 +1472,110 @@ theorem mixed_option {c r} (p : Has 0 [] c (.arr (Scott.G M) M))
   MixedSelectors.Inhabited.exclusion p v
 
 end MixedSelectors
+
+section DirectCall
+open F17.ChildTransform F17.ChildTransform.DirectCall F17.PositiveEncoding
+
+theorem direct_typed {q d : Tm} (hq : Has 0 [] q (param (.var 0)))
+    (hd : Has 0 [] d (param W)) : Has 0 [] (step q d) (.arr N N) :=
+  DirectCall.stepTyped hq hd
+
+theorem direct_body {q d : Tm} (hq : Has 0 [] q (param (.var 0)))
+    (hd : Has 0 [] d (param W)) :
+    Conv (ChildTransform.body (step q d))
+      (app (app (app (inst (var 0) N) (useAt q 0)) (useAt d 0)) (var 2)) :=
+  DirectCall.stepBody hq hd
+
+theorem direct_remaining {s h z} (p : F17.Stream.Case N N z s h) :
+    (¬ Conv (ChildTransform.body s) (var 1)) ∧
+      ∀ m, ChildHead m → ¬ Conv (ChildTransform.body s) m :=
+  DirectCall.remaining p
+
+/- The three tests are conditional on normal forms and typing transfers.
+   The two binary comparisons in the application to W are proved on paper. -/
+theorem direct_handler {m : Tests.Model} {sn : m.child}
+    (p : m.Facts) (tr : m.Transfers sn) (outer : m.Outer sn) :
+    ∃ l i, m.fresh i l ∧
+      (∃ V r d y, m.applyK l V r d y = m.t) ∧ m.second i l :=
+  Tests.Model.sameHandler p tr outer
+
+theorem direct_control :
+    ∃ (m : Tests.Model) (sn : m.child), m.Facts ∧ m.Transfers sn ∧ m.Outer sn :=
+  Tests.Control.inhabited
+
+end DirectCall
+
+section FiniteSelectors
+open F17.FiniteSelectors F17.Diagonal F17.ProperSubtree
+
+theorem selectors_recovery (J n s) : MixedSelectors.Recovers n (cut J n s) :=
+  FiniteSelectors.recover J n s
+
+theorem selectors_fixed (J s f) : L J s f ↔ F J (L J) (L J) s f :=
+  FiniteSelectors.fixedPoint J s f
+
+theorem selectors_both {J n w} (d : FiniteSelectors.free J n) (e : w ≠ Fibre.hi)
+    (s) {f} (h : Pure.Model.Closed f) :
+    (holds (policy J) (sel s) Tags.initial f ↔ holds (add (policy J) n w) (sel s) Tags.initial f) ∧
+    (holds (policy J) (sel s) Tags.initial f →
+      SelectorUnions.Increasing (fun m => cut J m s f) ∧
+      SelectorUnions.limit (fun m => cut J m s f) = f ∧
+      ∀ m, holds (policy J) (sel s) Tags.initial (cut J m s f) ∧
+        holds (add (policy J) n w) (sel s) Tags.initial (cut J m s f)) :=
+  FiniteSelectors.recoveryBoth d e s h
+
+theorem selectors_policies {J n c a} (o : Ty.ok 0 n) (d : FiniteSelectors.free J n)
+    (g : check true n) (z : covers (scope J) true n) (p : Has 0 [] c (.arr a n)) :
+    accepts (policy J) (policy J) ∧
+    holds (add (policy J) n (start n c)) n Tags.initial (start n c) ∧
+    accepts (add (policy J) n (start n c)) (add (policy J) n (start n c)) :=
+  FiniteSelectors.policies o d g z p
+
+theorem selectors_given {J n c r a f} (o : Ty.ok 0 n) (g : check true n)
+    (z : covers (scope J) true n) (p : Has 0 [] c (.arr a n))
+    (v : Has 0 [] r (Interaction.recursion n f)) : ¬ Algebra.Law n c r :=
+  FiniteSelectors.finiteNoRule o g z p v
+
+theorem selectors_exclusion {n c r a f} (o : Ty.ok 0 n) (g : check true n)
+    (z : covers selectors true n) (p : Has 0 [] c (.arr a n))
+    (v : Has 0 [] r (Interaction.recursion n f)) : ¬ Algebra.Law n c r :=
+  FiniteSelectors.noRule o g z p v
+
+open F17.FiniteSelectors.Carrier in
+theorem selectors_signs (J) (s : Scope) : covers s true (M J) ↔
+    (∀ j ∈ J, s true (sel j)) ∧ (∀ j ∈ J, s false (sel j)) :=
+  FiniteSelectors.Carrier.signs J s
+
+open F17.FiniteSelectors.Carrier F17.FiniteSelectors.Programs in
+theorem selectors_inhabited (J) :
+    Has 0 [] (seed J) (M J) ∧ Has 0 [] (codeM J) (.arr (Scott.G (M J)) (M J)) ∧
+    Has 0 [] (readM J) (Interaction.recursion (M J) (Scott.G (.var 0))) :=
+  FiniteSelectors.Programs.inhabited J
+
+open F17.FiniteSelectors.Carrier F17.FiniteSelectors.Programs in
+theorem selectors_constructor (J) :
+    Conv (app (codeM J) (Scott.inZero (M J))) (seed J) ∧
+    Conv (app (codeM J) (app (Scott.inSucc (M J)) (var 0))) (var 0) :=
+  FiniteSelectors.Programs.codeActs J
+
+open F17.FiniteSelectors.Carrier in
+theorem selectors_option (J) {c r} (p : Has 0 [] c (.arr (Scott.G (M J)) (M J)))
+    (v : Has 0 [] r (Scott.recTy (M J))) : ¬ Algebra.Law (M J) c r :=
+  FiniteSelectors.Programs.excluded J p v
+
+open F17.FiniteSelectors.Carrier F17.FiniteSelectors.Control in
+theorem selectors_guarded {c a} (p : Has 0 [] c (.arr a (M sample))) :
+    SiteAt (policy sample) ∧ SiteAt (add (policy sample) (M sample) (start (M sample) c)) :=
+  FiniteSelectors.Control.checkedSite p
+
+open F17.FiniteSelectors.Boundary in
+theorem selectors_cross (J) :
+    ((Q J 0).holds pulse ↔ 3 ∈ J) ∧ ¬ ProperSubtree.Both.Q.holds pulse :=
+  FiniteSelectors.Boundary.cross J
+
+theorem selectors_stale : ¬ accepts FiniteSelectors.Control.stale FiniteSelectors.Control.stale :=
+  FiniteSelectors.Control.staleFailure
+
+end FiniteSelectors
 
 end FrontierResearch

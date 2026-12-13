@@ -218,3 +218,9 @@ The [probe](FrontierResearch/Growth/Probe.lean) gives `growth_probe` and `growth
 ## Changing a call
 
 [Theorem 39](../research/claims/C042.md) is an ordinary proof. The six exports from `changed_typed` through `changed_zero` cover the indicated family, base and child heads of the successor and case operations in an extra term context. In [Point](FrontierResearch/ChildTransform/Point.lean) the answer is the carrier itself. [Head](FrontierResearch/ChildTransform/Head.lean) uses the original answer E. The paper supplies the head analysis of Q, decoding and the relational comparisons connecting these results. There is no Lean theorem of the entire transfer here.
+
+## Finite arities and one fixed reader
+
+[Theorem 40](../research/claims/C045.md) is checked by [FiniteSelectors.noRule](FrontierResearch/FiniteSelectors/Law.lean), exported as `FrontierResearch.selectors_exclusion`. The finite list comes from the type. [Recovery](FrontierResearch/FiniteSelectors/Recovery.lean) proves the fixed point, [Programs](FrontierResearch/FiniteSelectors/Programs.lean) supplies inhabited controls, and [Control](FrontierResearch/FiniteSelectors/Control.lean) tests an actual instance and two incompatible choices at zero. The [verification](../results/selectors.md) covers the root and all imports.
+
+For [Theorem 41](../research/claims/C044.md), [DirectCall](FrontierResearch/ChildTransform/DirectCall.lean) checks the direct program and body and two exclusions. `FrontierResearch.direct_handler` assumes `Facts`, `Transfers` and `Outer`. It extracts two answers of one handler. `direct_control` witnesses the abstract assumptions. [Point](FrontierResearch/ChildTransform/Point.lean) excludes the word cases at answer W with any extra term context. No declaration combines these into the full paper theorem. See the [remaining mathematical steps](../results/direct.md).
