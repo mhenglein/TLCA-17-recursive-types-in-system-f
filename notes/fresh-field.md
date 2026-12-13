@@ -1,0 +1,125 @@
+# A fresh type for each use of the live iterator field
+
+13 December 2026 · [Issue 74](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/74) · [Terms](../formal/FrontierResearch/FreshField/Term.lean) · [Semantic obstruction](../formal/FrontierResearch/FreshField/Trace.lean)
+
+**Claim under review.** No closed R of the required type satisfies the full open equation with the [fixed live constructor C](live-package.md). This is an ordinary argument. Lean checks the two concrete instantiations of the constructor and rules out a specified sequence in the model. It does **not** derive the sequence from the equation. The argument below proposes that missing implication for this one constructor.
+
+The idea comes from the two readings and the fresh-type diagonal in [#55](open-residual.md) and the decoder analysis of [#62](finite-specialisation.md). Here the changed field has a specific shape. Each time it is called, record the chosen outer type A. A child can be inspected even at a later fresh type D. The answer of that inspection has to leave through A. This is where the live construction differs from a step that can call a true identity on the child.
+
+## Programs and target
+
+Use these types in explicit System F.
+
+    P X = ∀Z.Z→X                            K B = ∀X.(X→B)→P X→B
+    L B = P B→(K B→B)→B                     Q A = ∀B.(B→A)→(A→B)→L B→A
+    H A = Q A→A                              N   = ∀A.H A→A
+    S Y = ∀X.(X→N)→(X→Y)→P X→Y              R   : ∀Y.S Y→N→Y.
+
+Let Y be a fresh type variable, s:S Y and p:P N independent variables. Abbreviate R[Y] s by r. With the [#73 program](../formal/FrontierResearch/LivePackage/Term.lean), the proposed equation is
+
+    r (C p) =βη s[N] id_N r p.
+
+The only part of C p that will change is the iterator field. In the following formulas the outer variables are A, h:H A, B, f:B→A, g:A→B and l:L B.
+
+    (C p)[A] h = h (ΛB.λf g l.f (l reader (λk:K B.k[N] j p)))
+    j n = l (ΛZ.λz:Z.g (h (request n))) (λk':K B.g (n[A] h))
+    (request n)[E] a b l' = a (n[E] (λq:Q E.b (h (carry q))))
+    (carry q)[F] u v l'' = a (q[F] (b ∘ u) (v ∘ a) l'').
+
+The first field reader is exactly [Joint.keep](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean). It uses p unchanged. In j, n occurs only at the two displayed calls.
+
+## What conversion will tell us
+
+We use strong β normalization of typed System F and confluence of **untyped** βη, as in [Selinger, Lectures on the Lambda Calculus](https://www.mathstat.dal.ca/~selinger/papers/lambdanotes.pdf), Theorems 8.3 and 4.2, checked 13 December 2026. The latter application avoids assuming that every intermediate expression of the repository's [raw conversion](../formal/FrontierResearch/SystemF.lean) is well typed.
+
+Erase ordinary abstraction annotations, but retain type arguments. Encode distinct type variables as distinct term variables disjoint from ordinary variables. Encode U→V by arr U V and ∀X.U by all (λX.U), recursively, with fresh free heads arr and all. Encode type abstraction by λ and type application by ordinary application to the type code. This translation commutes with both substitutions, by induction with fresh binders. Each generating β or η step maps to its untyped counterpart. Write ≃ for convertibility of these codes.
+
+Two convertible expressions with free variable heads have the same head, number of arguments and pairwise convertible arguments. Confluence gives a common reduct and every step on such an application is inside an argument. This comparison also shows that convertible type codes have identical types up to renaming. For universals, apply the compared abstractions to the same fresh variable and use induction on the bodies. In particular, once a free head has an extra elimination it cannot lose it by η.
+
+## An auxiliary evaluator with two readings
+
+Introduce auxiliary syntax only for following a head computation. In C p replace k[N] j p by an instruction
+
+    Supply(A,h,B,g,l,k) : B.
+
+Write c for the modified C p. This instruction carries the displayed arguments and refers to the fixed free p. Read it as k[N] j p in the first reading. In the second, fix O = other N, the independent closed type in [the structural model](../formal/FrontierResearch/Diagonal/Policy.lean). Take fresh ordinary variables d₀:O→N and v₀:P O. Read the instruction as
+
+    k[O] (λx:O.j (d₀ x)) v₀.
+
+Thus c reads as C p and the shadow constructor on p respectively. Take every macro expansion literally as the application of a typed abstraction to its arguments. This convention keeps administrative β steps. In particular the first reading of Supply can use the expression
+
+    (ΛZ.λd:Z→N.λv:P Z.k[Z] (λx:Z.j (d x)) v)[N] id_N p.
+
+The fresh names below are auxiliary. They never assert a System F conversion that replaces the actual N by a fresh type.
+
+Evaluate only at the head. Contract ordinary term and type β redexes along the left side of applications and type applications. Never enter a binder or an argument. When the exposed head is an instruction, keep all pending eliminations and use the following rules.
+
+1. **Supply.** Create a new type variable Zᵢ and free vᵢ:P Zᵢ. Record Aᵢ = A at this moment. Introduce a private operation
+
+       routeᵢ : ∀E.(E→Aᵢ)→Zᵢ→H E→Aᵢ.
+
+   Return k[Zᵢ] jᵢ vᵢ. In jᵢ replace the domain N by Zᵢ. Replace n[A] h by routeᵢ[A] id n h. Replace a (n[E] t) by routeᵢ[E] a n t, with t = λq.b (h (carry q)). Nothing else changes. The private operation occurs only fully applied.
+
+2. **Route.** At routeᵢ[E] a n t introduce a fresh free variable y:E. Record i, E, n and t with this y, and return a y. No reduction rule unfolds y in the auxiliary evaluator.
+
+Use a distinct name at each activation, including when an unevaluated expression has been copied. Copying an already created operation or variable preserves its old name and entry. Records are in the current free context and mention only earlier names. In particular Aᵢ is fixed when Supply is exposed. Since evaluation never enters a binder, later substitutions for local bound variables cannot change it.
+
+In the first reading replace each Zᵢ by N and vᵢ by p. In the second replace them by O and v₀. Expand routeᵢ as the typed term ΛE.λa n t.a (n[E] t) in the first reading and insert d₀ before n in the second, giving a ((d₀ n)[E] t). A recorded y reads as n[E] t or (d₀ n)[E] t respectively, recursively reading the saved arguments. The old entries are unchanged when the context grows.
+
+Both readings preserve typing. They commute with ordinary substitution because the records contain only free variables fixed outside the contracted binder. In a Supply step the two routes inside jᵢ expand to the indicated uses of n or d₀ n, with one identity on the direct branch. On either side administrative β reduction gives the same program. A Route step expands to a single use of its recorded answer inside a. Thus every step preserves conversion in each reading. This remains true for all **later** steps if the reading leaves a particular recorded y as a free variable from the instant just after its allocation. In this case later entries mentioning y are expanded with that same exception.
+
+### Termination of each head computation
+
+For a forward simulation, choose the *first* expansion of Supply to use routes from the outset. Use k[N] j′ p, where j′ has the two fully applied route abstractions just described, with N as domain. Put this body under a typed abstraction applied to the displayed Supply arguments. Its β reduct is the original k[N] j p. Contract only the outer administrative redexes when simulating Supply. The result is exactly the first expansion of k[Zᵢ] jᵢ vᵢ. Likewise the three term β steps and one type β step of a route give a y with y expanded. Ordinary β steps translate directly. Each auxiliary head step now translates to one or more forward β steps in typed System F, so every individual head computation terminates. We use this first expansion throughout the proof below.
+
+## Tracking an atomic argument
+
+In the main computation the ordinary free variables are p and s. For a diagnostic calculation only, also allow x:Zⱼ, a fresh type variable D and b:H D. All these names are distinct from the generated vᵢ and y variables. All type variables Zᵢ, D and Y are distinct.
+
+**Lemma.** For an auxiliary term n:Zᵢ in either context, the first reading reduces to a neutral term headed by p or, in a diagnostic, x. If the head is x with no eliminations then i=j.
+
+Reduce n at the head. An atomic result cannot be an abstraction. Instructions at the head are always supplied their full arguments by construction. Ordinary β substitution and adding pending eliminations preserve that fact. A head p or vₖ reads with head p. The step s can return only Y when saturated. The diagnostic b can return only D. Neither can return Zᵢ. The variable x can appear at the head only without eliminations, in which case Zᵢ=Zⱼ.
+
+The remaining possible head is an earlier y, possibly with pending eliminations. In the first reading its expansion starts with n′[E] t for a saved n′:Zₖ. By induction n′ reads with a neutral head. Thus this path retains at least the two eliminations [E] and t. For the induction order use the maximal β reduction length of the first expansion, then its size. The length exists by finite branching and strong normalization. Actual head steps decrease the first component. At an already exposed y the expansion of n′ is a proper subterm, with no larger maximal length. This also handles a chain of variables saved from one another. The case of an input vₖ[F] u is covered by the vₖ case, regardless of u.
+
+## Which type reaches the step?
+
+Let e:Y have first reading ≃ r (C p) and use the main context. The open equation gives first reading ≃ s[N] id_N r p. The head calculation therefore ends at
+
+    s[T] f u q.
+
+Indeed p and vᵢ read with head p, and any exposed y also reads with head p by the lemma. The type of s fixes the number of eliminations. The free-head comparison gives T in the first reading equal to N, the first reading of f equivalent to id_N, and that of u equivalent to r, all comparisons using ≃. Since N is closed and finite, a compound T containing any free Zᵢ would have a copy of N as a proper subtree after substitution. It could not equal N. The only possibilities are literal N and one of the generated Zⱼ.
+
+Suppose T = Zⱼ. In a separate copy of the history, choose x:Zⱼ, D fresh after the entire head calculation, and b:H D. Diagnose
+
+    (f x)[D] b : D.
+
+Only its **first reading** is compared with x[D] b. There x has type N. In the auxiliary syntax x has type Zⱼ and f x has type N. The head in the first reading must be x with exactly the two displayed eliminations.
+
+The auxiliary head cannot be x at result D, and none of p, s, vᵢ or b can give that reading. Thus it is a y created by a Route step. Its recorded n:Zᵢ reads with head x and no eliminations by the lemma and the argument count. There are no further eliminations on y. Consequently i=j and the first type argument E reads as D, hence E is literally D. No older record can mention this fresh D.
+
+At the instant of that Route step in the diagnostic, the new term therefore had the form
+
+    Ctx[a y] : D,      a : D→Aⱼ,
+
+where Ctx is the remaining stack with a hole of type Aⱼ. It may be empty. The new y was absent from a and Ctx. Leave precisely this y free in the first reading **from that instant on**. The subsequent head calculation ending at y still translates to forward β steps by the expansion rule. It gives Ctx[a y] →* y in the ordinary typed calculus with that exception. This uses no change of a branch decision, since y was a neutral variable in the evaluator all along.
+
+Write W for the first reading of Aⱼ. This type was fixed before D. The displayed reduction gives typed maps a:D→W and c′ = λw:W.Ctx[w] : W→D with c′(a y) →* y for fresh y. Other free variables may have types depending on D. Substitute D := W→W throughout, including in their types. With z = λw:W.(c′ w) w the term z (a z) reduces in a positive number of β steps to (c′ (a z)) (a z) and then back to z (a z). This contradicts strong normalization.
+
+It follows that the step has **literal N** in the auxiliary syntax.
+
+## Following the recursive argument
+
+Start with e₀ = r c where c is the modified C p above. After obtaining s[N] f u q, discard the diagnostic copy of the history. Set the next expression to u c, retaining the main history. This is well typed since u:N→Y. Its first reading is again ≃ r (C p) by congruence. Each iteration maintains the same main context extended only by the stated records.
+
+Use the second reading in the [structural interpretation](../formal/FrontierResearch/Diagonal/Sound.lean). Interpret Y by the code for O. Give p, d₀ and v₀ bottom. Give s the [step](../formal/FrontierResearch/FreshField/Trace.lean) that on tag N returns grow of the recursive map applied to w, ignoring the other two arguments. Here w is the second reading of c. It is fixed across all iterations. The second readings have no other free term variables. The expansion of each history entry eliminates its fresh names.
+
+Let zᵢ be the interpreted second reading of eᵢ. The initial value is `Fresh.root R`. Soundness for the finite reductions at every stage and the literal tag N give
+
+    zᵢ = grow(zᵢ₊₁).
+
+This contradicts `Fresh.noTrace`. To see why its hypothesis on the initial value holds, abstract the field type, the map d, v and p as in `Fresh.param`. Every type application inside this program is at a type variable. Thus it passes the policy requiring membership of w whenever the chosen type is N. Instantiate the outside variable at O ≠ N, with bottom inputs. This proves that w itself passes. Rigidity of N now admits arbitrary instantiations for the typed recursor. The empty-list observation always succeeds. The [accessibility argument](../formal/FrontierResearch/Joins/Criterion.lean) makes the initial value accessible, excluding an infinite chain of its children.
+
+## Extent of the claim
+
+This uses an arbitrary closed recursor at **one fixed constructor**. It does not establish the general simulation proposed in #55, the sufficient target split in #62 or an exclusion at every constructor of N. The operating rules for Supply, Route, the two readings, head inversion and the resulting sequence are ordinary reasoning. The [Lean check](../formal/FrontierResearch/FreshField/Term.lean) restores the exact original constructor at the ordinary inputs and checks the shadow typing. [Trace.lean](../formal/FrontierResearch/FreshField/Trace.lean) proves admission, the step behavior and impossibility of the sequence.
