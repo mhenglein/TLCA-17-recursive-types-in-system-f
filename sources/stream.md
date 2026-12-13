@@ -17,7 +17,7 @@ I checked both page images and the search results for combinations of Scott nume
 
 ## Why this question arises for Mendler's own rule
 
-This is an ordinary specialization of the [1987 rules](mendler.md), independent of the interpretation of time costs in the later accounts. Take the strictly positive G above. Suppose its closed constructor C and recursor R at a closed type N preserve the displayed computation on open inputs, in particular at result E. For any result type E take a:E and f:N→E. Define
+This is an ordinary specialization of the [1987 rules](mendler.md), independent of the interpretation of time costs in the later accounts. Take G above. Its occurrence of X lies in two arrow domains and so is positive. The 1987 formation rule allows this. Suppose its closed constructor C and recursor R at a closed type N preserve the displayed computation on open inputs, in particular at result E. For any result type E take a:E and f:N→E. Define
 
 ```text
 z   = C (ΛA. λu:A. λv:N→A. u)
@@ -25,6 +25,6 @@ s n = C (ΛA. λu:A. λv:N→A. v n)
 h = λa:E. λf:N→E. R[E] (ΛX. λj:X→N. λr:X→E. λp:G(X). p[E] a (λw:X. f (j w))) .
 ```
 
-The step uses the map back to N, ignoring the recursive call. At z it selects a. At s n it returns f (id n), which reduces to f n on an open variable. This applies to E = P(O)→O with O = ∀X.X. Thus a definition covering G also has to pass this case test. Alternatively, given a retraction for G with D(C b) =βη b on a variable, use h a f n = D n [E] a f. The full-language quantifiers and the [1999 source limitation](README.md) are unchanged.
+The step uses the map back to N, ignoring the recursive call. At z it selects a. At s n it returns f (id n), which reduces to f n on an open variable. This applies to E = P(O)→O with O = ∀X.X. Thus any implementation of this constructor and recursor preserving the open computation at G has to pass the case test. Alternatively, given a retraction for G with D(C b) =βη b on a variable, use h a f n = D n [E] a f. The [1999 formulation](icfp99.md) also gives this R rule. This local test leaves the full-language quantifiers open.
 
 [Theorem 15](../research/claims/C021.md) starts with the case equations. Its Lean proof covers the implication from those equations to the retraction for P. The specialization from G above is an ordinary derivation. The theorem needs no conversion for arbitrary case data in the reverse direction.

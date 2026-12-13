@@ -30,4 +30,4 @@ out (Ω[B] a b) → a[ν] id_ν (Ω[B] a) b
 
 At A(X) = ∀B. B → X, the first rule is exactly the source of the [step type](../formal/FrontierResearch/Mendler.lean) and [open rule](../formal/FrontierResearch/Algebra/Law.lean). The latter uses a fresh result variable and term variables for a and b. The [typing check](../formal/FrontierResearch/Algebra/Typing.lean) covers both terms in this context. The proof uses only the least fixed point and agrees with [Geuvers, Definition 5.3](geuvers.md).
 
-This verifies the source rule in a first-author text from 1987. It does not verify the full LICS paper or define the later notion of a compositional interpretation. In particular the exact clauses of Spławski and Urzyczyn 1999 still require a direct source check.
+This verifies the source rule in a first-author text from 1987. It does not verify the full LICS paper or define the later notion of a compositional interpretation. A [later direct check of the 1999 text](icfp99.md) gives the operator translations and their limits.
