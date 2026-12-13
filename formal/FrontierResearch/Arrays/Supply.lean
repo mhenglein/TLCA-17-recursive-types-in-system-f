@@ -34,6 +34,13 @@ theorem supplies (p W n) {f : Slot → D → D} (h : ∀ j, positive (f j))
       funext fun j => eval (constFin _) (c j)
     rw [e]
     exact ih m h v
+  | neg t p ih =>
+    intro m _ x c _
+    have e : act (fun j => pack (path (.neg t p)) (f j)) x =
+        fun j => pack (path p) (f j) :=
+      funext fun j => eval (constFin _) (c j)
+    rw [e]
+    exact ih m h v
   | poly p ih =>
     intro m _ t _ _ _ k _ x c _
     have e : act (act (fun j => pack (path (.poly p)) (f j)) (markTag t)) x =

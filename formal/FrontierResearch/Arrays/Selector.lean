@@ -15,6 +15,7 @@ theorem reads {k W q n p f s} (a : Alphabet W k) (h : passes W q p n f)
   induction p generalizing s f with
   | stop => exact h
   | arg t p ih => exact ih (h n (stay _) _ goodBot (empty q t n)) v
+  | neg t p ih => exact ih (h n (stay _) _ goodBot (NegChoices.emptyTest W q t.val n)) v
   | poly p ih =>
     obtain ⟨t,u,b,g,rfl⟩ := splitWord (d := depth p) v
     exact ih (h n (stay _) t (a.valid _ b) _ (a.total _ b) n (stay _)

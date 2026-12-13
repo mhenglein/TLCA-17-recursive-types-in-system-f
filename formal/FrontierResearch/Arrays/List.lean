@@ -35,13 +35,13 @@ theorem manyTest (W l σ n z) :
     intro r a fs v
     exact h r (move e a) (f::fs) ⟨c,laterPath a u,v⟩
 
-theorem fewer {W U : Policy} (a : ∀ t q, U t q → W t q) {n b l fs}
+theorem fewer {W U k} (a : Alphabet W k) (d : Alphabet U k) {n b l fs}
     (h : All W b n l fs) : All U b n l fs := by
   induction l generalizing fs with
   | nil => cases fs <;> exact h
   | cons p l ih => cases fs with
     | nil => contradiction
-    | cons f fs => exact ⟨h.1,restrict a h.2.1,ih h.2.2⟩
+    | cons f fs => exact ⟨h.1,restrict a d h.2.1,ih h.2.2⟩
 
 theorem common {k W U n l fs} (a : Alphabet W k) (d : Alphabet U k)
     (h : All W full n l fs) :

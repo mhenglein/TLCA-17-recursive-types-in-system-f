@@ -1,4 +1,5 @@
 import FrontierResearch.NegChoices.Matching
+import FrontierResearch.NegChoices.Single
 
 /-! The input to the negative control is polymorphic. An auxiliary
 function can ask separately about every letter in its finite copy. -/
@@ -9,14 +10,6 @@ open Tags.Boundary (finId)
 open Diagonal (code)
 open Probes (spike)
 open Fibre (hi)
-
-theorem finiteList {X : D} {p : Ty → D → Prop} (v : ∀ i, FiniteAt X (p i))
-    (l : List Ty) : FiniteAt X (fun y => ∀ i ∈ l, p i y) := by
-  induction l with
-  | nil => exact fun _ => ⟨[],by simp [Fits],by simp⟩
-  | cons i l ih =>
-    simp only [List.forall_mem_cons]
-    exact both (v i) ih
 
 def each (l : List Ty) (g : D) : D := fun _ => ∀ i ∈ l, ap g (spike i) .ground
 def one (l : List Ty) (h : D) : D := fun _ => ∃ i ∈ l, ap (ap h (code i)) hi .ground
