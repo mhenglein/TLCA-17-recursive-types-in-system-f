@@ -2,7 +2,7 @@
 
 13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · scoped Lean checks, pending independent review
 
-**Latest result.** A [closed constructor](#follow-up-a-closed-constructor-fails-transfer) defeats the one-letter probe. The [two-letter replacement](#two-letters-restore-constructor-transfer-for-h₀-alone) passes the small test and fails the large one. Lean now checks [general constructor transfer and the full open-law exclusion](#checked-constructor-transfer-and-open-law-exclusion) for H₀ alone. The checked proof uses a second relation and induction on typing.
+**Latest result.** A [closed constructor](#follow-up-a-closed-constructor-fails-transfer) defeats the one-letter probe. The [two-letter replacement](#two-letters-restore-constructor-transfer-for-h₀-alone) passes the small test and fails the large one. Lean now checks [general constructor transfer and the full open-law exclusion](#checked-constructor-transfer-and-open-law-exclusion) for H₀ alone. The checked proof uses a second relation and induction on typing. The [mixed-list follow-up](#lifting-the-inputs-of-48) gives an ordinary proof for a subclass of #48, a sharp limit on this lift and a typed counterexample to the padded probe for the unrestricted list.
 
 ## Target and route
 
@@ -467,3 +467,149 @@ done
 ```
 
 Read back the imported statements in a separate `lean -j1 --stdin` session. The axiom reports for `liftH`, `nested`, `probePass`, `fundamental`, `transferJ`, `liftV`, `constructorPasses`, `noRule` and `directional` list only `propext`, `Classical.choice` and `Quot.sound`. For `inhabited` they list only `propext` and `Quot.sound`. A fresh dependency build, independent kernel replay, shared imports and audit remain with the lead. Review should check the carrier and source-law match first, then the directions of transfer in `liftH` and `liftV`.
+
+## Lifting the inputs of #48
+
+13 December 2026 · continuation from 3e818e2852ab4cf1c0ea52aba4a08119291ee064 · ordinary proofs with selected Lean checks below
+
+**The direct extension fails already for the list H₀, B→B→B.** The binary input can take union. It breaks the lift, and with H₀ a closed typed constructor can exploit it. The obstruction is to this proof of transfer. It supplies no recursor equation.
+
+There is a positive result for arbitrary lists with a restriction at positive positions. It includes the first two inputs of [the #48 control](../formal/FrontierResearch/NegChoices/Control.lean). Count an ordinary argument as one position and the whole block ∀Z.Z→ as one position. Count along the result spine down to B. Start each H positive. Switch sign on entering an ordinary arrow domain. The Z argument of a block is just the bound variable. The following are equivalent for a #48 input.
+
+1. Every positive spine has length at most one.
+2. Every closed ordinary passing row lifts at that input in the query relation below, for all stages and ordinary answer candidates.
+
+Here a closed row means closed in the model at each slot. It need not be definable. For the reverse direction a single candidate, full Q, suffices. The equivalence concerns this specific relation with one letter in each upper bound. It places no necessary condition on general System F solutions.
+
+### Falsification by input shape
+
+The unrestricted grammar in [#48](negchoices.md) is
+
+```text
+R ::= B | M → R
+M ::= B | R → M | ∀Z.Z → M
+H ::= B | M → H | ∀Z.Z → H
+```
+
+A simple domain in Arrays.Path is also an M. Read ordinary arrows on one result spine as a list. The following tests examine all ways of building a positive spine. The proofs work with alphabets of distinct legal tags growing as m+4, including O, N and both private tags. Replace N throughout by the actual list carrier.
+
+| Positive spine | Test | Result |
+| --- | --- | --- |
+| B | The given row itself bounds its lift. | Pass |
+| ∀Z.Z→B | Bound the term by greatest, preserving the single chosen letter. | Pass |
+| M→B | Reconstruct an ordinary passing upper at M, then apply the row twice, to the actual argument and its upper. | Pass if all positive subspines in M pass |
+| At least two ordinary arguments | Extract a B from each of two arguments and take union. | Fail |
+| At least two choice blocks | Paint both chosen letters and take union. | Fail |
+| An ordinary argument and a choice block, in either order | Union the extracted B with the painted letter. | Fail |
+| Failure inside an ordinary domain | Supply the failing positive row to a test in that domain. | Fail |
+
+For example G = S→B and H₀→B both pass. In the latter H₀ occurs negatively and has the #48 form R→B with R = G. The third control ∀Z.Z→G fails by the mixed row of the table. Its lift failure alone does not settle constructor transfer for that particular three-input control.
+
+**Proof of failure.** Use Q. At fresh projections 0 and 1 let the two rows paint the indices ℓ(0)→vv and ℓ(1)→vv, respectively. Each family is sound, live and its own smooth single-letter bound. Their union is live by stability of Q. Suppose a live bound depends only on coordinate k. Fix a passing bottom environment and the all-N table. Vary just one of 0 or 1 different from k. Pointwise domination puts every letter key in the fixed upper main value in every copy. Eventual linkage then needs at least m+4 active auxiliaries in copy m, contradicting the fixed support bound. This uses one live table throughout the count. [Branching.lean](../formal/FrontierResearch/OffSpine/Branching.lean) checks `ordinary`, `fails` and `noLift` for binary union.
+
+For any two positions, ignore the rest. To extract a B from M, supply bottom at every ordinary argument, O with total at every choice and bottom at the corresponding term. This passes by elimination at the current stage. To insert a B into M, return it constantly through all introductions. Thus at a selected ordinary argument supply the constant family returning its designated paint. At a selected choice instantiate with that projection and unrestricted predicate, and give bottom. Use the operation [letters](../formal/FrontierResearch/OffSpine/Constructor.lean) at the choice, so the painting works on every legal moving sequence. All these operations have closed outputs by model abstraction, application and finite positive dependence. In particular the test row itself is constant in the symbolic variables. Its ordinary answer is a union of two Q rows at the final stage. Its auxiliary answer is the impossible union above.
+
+To propagate failure outwards, suppose a positive R in a negative M fails. The row r witnessing failure passes ordinarily. We have sound passing symbolic arguments under which r returns the bad union. Make the surrounding positive row consume M by applying it to r at that position, with bottom and O elsewhere as above. At the M position supply a symbolic function that takes this R argument, runs it on the recorded symbolic arguments and returns that B, ignoring all other inputs. It passes because its R argument must pass in the auxiliary relation. Its support in the environments is finite and its applications to closed values are closed. On the actual r it returns the same bad union. Repeat over each intervening pair of domains. This proves necessity including the negative choices on the way down. No arbitrary row has been assumed to be a source program.
+
+### Extending the query environment
+
+The permitted part of the grammar can be written as follows, with fresh Z in every block.
+
+```text
+R ::= B | M → B
+M ::= B | R → M | ∀Z.Z → M
+H ::= R | ∀Z.Z → B
+```
+
+Take any finite list of such H and one or more H₀ in any order. Use the displayed J,V,N from the previous proof, now with this entire list before X in J. Designate one H₀ for the selector. Keep the pair probes with this selector ignoring the other arguments. Keep the degree-zero bands, or degree one when the largest #48 spine depth is one. Both leave a pair missing eventually at every band and stage. The legal tag and N options are unchanged apart from the new N and probes. No restriction is imposed on F, either program or the types used for instantiation.
+
+Keep [Tests](../formal/FrontierResearch/OffSpine/Tests.lean), changing what e supplies. Reserve infinitely many distinct indices for each R occurring in the grammar and for S. This is possible by enumeration. A passing environment at stage n supplies closed ordinary rows passing their assigned types at n with answer q. Use the ordinary large policy. All these memberships persist. S membership is equivalent to lookup at every legal sequence on every closed term row, by total and persistence. The same elimination of the newly bound variable works at every ∀Z.Z→M. It never occurs in M. The constant bottom environment still passes. Domination still quantifies over all closed environments without membership restrictions. Soundness of actual families still concerns all raw environments.
+
+Call a family live at type T if every evaluation at a later stage in a passing environment and legal letter table passes the ordinary T test there. At B keep the same predicate of actual liveness and a live upper, closed on valid environments, smooth in e, depending on at most one letter coordinate and dominating on every valid e and arbitrary ℓ. The bound need not be sound on invalid environments. All arguments to the auxiliary arrows are sound as before.
+
+Prove these statements together by structural induction.
+
+* At R, a sound family agreeing on valid environments with a closed, smooth, letter-independent live family lifts. In particular this covers a fixed ordinary row and a fresh R projection. Use the cleaned projection as actual and the raw one as upper.
+* At M, a sound auxiliary passing family f is live and has an upper with the four B properties just stated, live at M.
+
+At B both statements are immediate. At R = M→B take an arbitrary sound passing argument at a future stage. By induction it and its upper pass ordinarily at all evaluations. Apply the actual function to the actual argument and its letter-independent representative to the upper. This proves both live tests separately. Monotonicity, closure and finite positive dependence give the remaining properties. Only the argument bound can contribute a letter.
+
+At M = R→M′ choose a fresh R index k beyond f's support and apply f to the cleaned projection there. The first induction statement makes that projection admissible. Apply the second induction statement at M′. For actual liveness at an arbitrary future application, replace e(k) by the supplied passing R row, leaving f fixed. For the upper abstract the child upper over e(k), as in [bind](../formal/FrontierResearch/OffSpine/Input.lean). The same replacement and model β give liveness. Smoothness gives closure of this abstraction on valid environments and smoothness in the remaining variables. It introduces no new letter. For domination insert each closed domain hull at k and use η, exactly as in `bindBound`. These hulls need not pass R.
+
+At M = ∀Z.Z→M′ take a fresh letter k beyond f's support. The projection at k permits the unrestricted predicate. For actual liveness, take any future ordinary test, replace ℓ(k) by its moving tag and use the lifted closed term argument at that stage. Apply induction at M′. The family f stays fixed. For the upper, use the projection and greatest term at the original stage. Let U be the resulting child upper. For slot j in copy m put
+
+```text
+U_a = U(j,e,ℓ[k := a])
+V(t) = intersection of U_a over a in K_m with t ≤ code(a)
+upper(j,e,ℓ) = λt.λz.V(t)
+```
+
+An empty intersection is greatest. At a legal code just the matching a remains, by key separation. Hence the upper passes on every legal sequence at every later stage by liveness of U. For any raw closed t and z and each a retained in the intersection, monotonicity bounds f t z by f (code a) greatest, hence by U_a. Model η twice gives domination. For one output token the test is a finite conjunction. For each a it asks for the token in U_a or a token of t outside code(a). These are positive finite witnesses even though the intersection was written using inclusion. Closure holds by intersection. The construction preserves smoothness and dependence on at most one external letter. [Rebuild.lean](../formal/FrontierResearch/OffSpine/Rebuild.lean) checks the raw reconstruction, including the multiple-code and no-code cases. Simply recognizing the legal keys would leave raw partial arguments untreated.
+
+This completes the mutual induction. The remaining H = S case uses the proof of [argPass](../formal/FrontierResearch/OffSpine/Input.lean) with the supplied S row in place of the environment lookup. The unrestricted term argument can be increased to greatest in the upper. For H₀ use the original `liftH` proof, choosing a fresh index reserved for S. Changing a single environment entry in these proofs preserves all other assigned memberships. This proves sufficiency.
+
+### Consequence for mixed lists that pass
+
+The designated selector at C accepts all list arguments and x, then returns h (λs.s[C] 0) using only the designated H₀ row h. It is closed and passes by the same two applications as `selPass`, with persistence through the unused inputs. In the large separating handler call z at the private tag and full Q with [feed](../formal/FrontierResearch/OffSpine/Pairs.lean) in the designated place, bottom in all others and bottom at X. The two computations still give paint([A,C]) at every requested pair. A small band still misses a moving pair by the same count. Nested probes still use two coordinates beyond the reader's support. Replacing those coordinates does not alter e or any of its type assignments. The upper on the child still has a single letter. Thus the proof of `nested` and `probePass` applies.
+
+At the outer query move to the answer world exactly once. At the successive future stages lift each actual closed list argument using the preceding induction or `liftH`, then apply z to the lifted X argument. Extract at the bottom environment and the constant N table. This proves the list version of `transferJ`. No use of the auxiliary relation on an arbitrary X value has been added. `transferK`, `liftV` and the typing induction are unchanged. The universal test for literal N still follows from its own probe. For rigidity each input subtree contains its free answer B, including under the fresh choices. The partial application ∀Z.Z→M is open in B, and its domain Z on its own is open too. J has X free and V has D free. All other proper subtrees of N are open by the displayed grammar. Hence the closed carrier has no proper closed subtree.
+
+We obtain constructor membership at bottom for every policy row and stage. As in [the checked argument](#open-law-and-negative-controls), take the distinguished row to repeat this constructor value, type the recursor in the ordinary large policy, use both separating observations and apply transport and the accessible-tree contradiction. Therefore for **each such mixed list**, every closed c : a→N and every closed r : Interaction.recursion N f fail Algebra.Law N c r. This is an ordinary proof including all source bodies and raw open βη. The Lean theorem at 3e818e2 still has its original, single-H₀ scope.
+
+### A typed failure for the padded probes
+
+Set the list to H₀ followed by U(B) = B→B→B. Write J₂,V₂,N₂ for these types. Keep degree zero. Let W be the large policy for N₂ with the padded probes and the marked constructor at bottom as distinguished row. For each private tag t the small policy removes just full Q at t. Use the following closed source constructor at F(X)=X.
+
+```text
+R(B,h,b) = ΛA.λz:J₂(A).λu:A→B.λa:A.
+             h (λs:S(B). b (s[A] a) (z[B] (λg:S(B)→B. g s) b a))
+Z        = ΛB.λh:H₀(B).λb:U(B).λx:N₂. x[B] R(B,h,b)
+c        = λp:N₂.ΛD.λv:V₂(D). v[N₂] Z (λx:N₂. x[D] v) p
+```
+
+[Branching.mixedTyped](../formal/FrontierResearch/OffSpine/Branching.lean) verifies the explicit typing. The argument to z is well typed because g s has type B. The two terms given to b have type B. Marking keeps the variable instances and the literal N₂. In particular z can ask the designated H₀ to run a reader on s. The globally repeated value w is the marked c at bottom. Each small policy admits its N₂ predicate using its own probe. The band proof only needs the passing padded selector, and the other private tag misses. The typing theorem therefore puts diag(w) in both small N₂ tests at every stage.
+
+For large failure we need a passing H₀ input h that can respond to both endpoints. At each word i=[a,c], use the following two tests. Let s(a,i) be the S value returning code(i) on tag a, otherwise bottom, ignoring the term. Let u(a) return greatest instead of code(i). In main h(g) contains the union of code(i) over words i for which both g(s(a,i)) and g(s(c,i)) contain key i. At auxiliary i return greatest if both g(u(a)) and g(u(c)) contain ground. Return bottom otherwise. All pairs of type trees are allowed in this definition, even beyond the local alphabet. A contributing word and the two tests give a finite positive witness for each output token. There is no test for failure in the model. Repeated letters are allowed.
+
+To verify H₀ at Q take an arbitrary passing reader g at any stage.
+
+* Main omits ground. For linkage choose any failing endpoint and word in each bad copy. Put s(a,i) in main and u(a) only at auxiliary i, with bottom elsewhere, using arbitrary choices in good copies. This row passes S for every moving tag and term input. At a match there is a single linked answer. Otherwise the entire answer is bottom. Eventual linkage of g on this one row rules out bad copies arbitrarily late.
+* For a fixed endpoint function f on words, choose one successful representative per endpoint in each copy whenever possible. Success at slot i means g there returns ground on u(f(i)). Give g bottom in main and u(f(i)) only at the chosen slots. At each moving tag at most one auxiliary answers. This row passes S. Therefore the successful representatives have a common eventual constant bound. Mapping that support through f bounds every successful endpoint, including those from unselected slots. Do this separately for the left and right functions. Their combined endpoint set has bounded length. Its square covers all successful ordered pairs, including repetitions. A bound per fixed letter would not suffice.
+
+[Endpoints.lean](../formal/FrontierResearch/OffSpine/Endpoints.lean) checks this argument for arbitrary f and g. [TwoEnds.lean](../formal/FrontierResearch/OffSpine/TwoEnds.lean) checks H₀ membership at full for every policy and stage, including closure, both linkage tests and the answer calculation. This uses the same moving-letter stress as [Boundary.concrete](../formal/FrontierResearch/NegChoices/Boundary.lean). It does not promote full H₀ inputs into bands.
+
+Now choose b to be union and h as just constructed. At each private t evaluate Z[t] h b P_t in main. The padded selector ignores b and a and sends the second letter C to the reader. Thus for every first letter A and second letter C,
+
+```text
+R(t,h,b)[A] sel_C 0 0
+  = h (λs. b (s[A] 0) (sel_C[t] (λg. g s) b 0))
+  = h (λs. union (s[A] 0) (s[C] 0)).
+```
+
+On s(A,[A,C]) the first summand supplies the key. On s(C,[A,C]) the second supplies it. Hence h supplies the requested key. The answer may include the reversed word and other keys. The probe asks only for inclusion. Consequently both private probes give ground in every main copy.
+
+For the final large test take D at O with eventual accessible trees. In the usual observation step test the N₂ tag and, for both t, ground in z[t] h b P_t. The step passes V₂. If the X candidate contains diag(w) at start, the continuation on w is eventually accessible. At constant N₂ the remaining option contains one probe, so z on that probe with these passing inputs must eventually omit ground. Other constants miss the tag and nonconstant tests have total. The step ignores its last argument. But evaluating w on this step at O gives exactly the step at N₂, Z, the continuation λx.x[O] step and bottom. Both probes succeed, so the main result equals its own one-child extension in each copy. This violates accessibility by [noFix](../formal/FrontierResearch/Diagonal/Test.lean). The test works from every starting stage. This refutes constructor transfer for these mixed probes, even with the same closed value in every copy and slot. No definability of the test step, h or b is required.
+
+### Positive control from #62
+
+Read [Reader.lean](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/202f630ccd23d90bad70c5cc34a4f724388ec625/formal/FrontierResearch/FiniteSpecialisation/Reader.lean) and [Separation.lean](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/202f630ccd23d90bad70c5cc34a4f724388ec625/formal/FrontierResearch/FiniteSpecialisation/Separation.lean) at 202f630ccd23d90bad70c5cc34a4f724388ec625. Both reader types have open recovery D(C z) =βη z at their respective carriers. In the Boolean case let T be that carrier and take
+
+```text
+P x y = C (λb:Bool. b[T] x y)
+L t   = D t true
+R t   = D t false.
+```
+
+Substitution into open recovery and β give L(P x y) =βη x and R(P x y) =βη y with x,y free. The same P works for both. This confirms shared open pairing there. It needs no assertion about the possible values of an open Boolean. The other reader has type ∀Z.Z→T and the substitution just used is specific to the Boolean reader.
+
+The extra hypothesis in the #56 exclusion is the **full open equation for one typed recursor**, at fresh Y, arbitrary step g and open p. Transport and the identity observation use exactly the same recursive call again as the child. Recovery and the two projection equations do not provide it. [C045](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/202f630ccd23d90bad70c5cc34a4f724388ec625/research/claims/C045.md) excludes the rule at both #62 carriers. Neither the #56 proof nor its mixed extension imposes a finite interpretation on T or disallows compound instances depending on a local type variable. The auxiliary lift applies only at the indicated input types. It supplies no general transfer for all semantic values or an obstruction to open pairing.
+
+### Status and next question
+
+Scoped Lean 4.33.1, one thread, same dependency setup as the previous check. From formal with the same LEAN_PATH and LEAN_NUM_THREADS, ran the previous per-module compile command for Branching, Endpoints, TwoEnds and Rebuild, then imported TwoEnds and Rebuild in a fresh stdin readback. Checked the type and term definitions and the exported statements. Axiom readback gave
+
+* `mixedTyped` uses propext.
+* `ordinary`, `twoGood`, `answersBoth` and `rebuildOne` use propext and Quot.sound.
+* `noLift`, `pairBudget`, `twoPass`, `rebuildAt`, `rebuildBound` and `rebuildSmooth` use propext, Classical.choice and Quot.sound.
+
+The grammar equivalence, the extended environment induction, the list exclusion and the assembled mixed constructor separation are ordinary proofs awaiting review. No fresh full build, kernel replay or integration was run here. The #62 comparison was read-only. The unrestricted mixed-list exclusion is still open. Can a private candidate which rejects union still lift H₀ and handle the choices of #48? Such a change would need a new proof of the separating observations and of closure at all the other inputs.
