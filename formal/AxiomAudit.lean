@@ -303,3 +303,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.joint_heads
 #print axioms FrontierResearch.StageTests.joint_control
 #print axioms FrontierResearch.StageTests.joint_separation
+#print axioms FrontierResearch.StageTests.open_query_reader
+#print axioms FrontierResearch.StageTests.open_query_escape
+#print axioms FrontierResearch.StageTests.handler_test
+#print axioms FrontierResearch.StageTests.handler_paths
+#print axioms FrontierResearch.StageTests.open_query_limit
+#print axioms FrontierResearch.StageTests.two_requests

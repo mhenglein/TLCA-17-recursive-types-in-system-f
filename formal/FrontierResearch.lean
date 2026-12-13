@@ -1,3 +1,4 @@
+import FrontierResearch.HandlerProbes.Exclusion
 import FrontierResearch.SharedIteration.Quantified
 import FrontierResearch.SharedIteration.Probes
 import FrontierResearch.OffSpine.Plans
@@ -1969,5 +1970,51 @@ theorem joint_separation :
     ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N Joint.make r ∧ ¬ Algebra.Law N Probes.second r :=
   ⟨Probes.typed2,types.2.1,types.2.2,Probes.open2.1,Probes.open2.2.1,Probes.open2.2.2,
     Probes.split2,Probes.iterate2,fun _ r => ⟨Probes.noJoint r,Probes.noSecond r⟩⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem open_query_reader :
+    Has 0 [] OpenQueries.ctor (.arr (Joint.P N) N) ∧ Has 0 [] decode (.arr N (Joint.P N)) ∧
+    Has 0 [] runI (.all (.arr (Joint.K a) (.arr N a))) ∧
+    Has 0 [Joint.P N] OpenQueries.read (Joint.P N) ∧
+    Has 1 [Joint.P N,Joint.K a] OpenQueries.fold a ∧ Has 1 [Joint.P N,Joint.K a] rhs a ∧
+    Conv OpenQueries.read (var 0) ∧ Conv OpenQueries.fold rhs :=
+  ⟨OpenQueries.typed,types.2.1,types.2.2,OpenQueries.openTypes.1,
+    OpenQueries.openTypes.2.1,OpenQueries.openTypes.2.2,OpenQueries.recover,OpenQueries.iterate⟩
+
+open FiniteSpecialisation.Joint in
+theorem open_query_escape :
+    Diagonal.holds Diagonal.full N Tags.initial OpenQueries.w ∧
+    ∀ l, OpenQueries.good l →
+      ¬ Diagonal.holds (FiniteWatch.V N l OpenQueries.w) N Tags.initial OpenQueries.w :=
+  OpenQueries.control.2.2.2.2.2
+
+open FiniteSpecialisation.Joint in
+theorem handler_test {l c r f} (a : OpenQueries.good l)
+    (hr : Has 0 [] r (Interaction.recursion N f)) (law : Algebra.Law N c r) :
+    ¬ Diagonal.holds (Active.W l (Diagonal.start N c)) N Tags.initial (Diagonal.start N c) :=
+  Active.necessary a hr law
+
+open FiniteSpecialisation.Joint in
+theorem handler_paths {m s c r f} (hm : Active.Path 2 1 6 m) (hs : Active.Path 1 1 6 s)
+    (eq : Diagonal.start N c = Diagonal.start N (Active.block m s))
+    (hr : Has 0 [] r (Interaction.recursion N f)) : ¬ Algebra.Law N c r :=
+  Active.sameStart hm hs eq hr
+
+open FiniteSpecialisation.Joint in
+theorem open_query_limit :
+    OpenQueries.good Active.tests ∧
+    Diagonal.holds (Active.W Active.tests OpenQueries.w) N Tags.initial OpenQueries.w ∧
+    Has 0 [] Probes.control (RType N) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N OpenQueries.ctor r :=
+  ⟨Active.allowed,Active.passes Active.pathFirst Active.pathLast _,Probes.inhabited,
+    fun _ => Active.noRule⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem two_requests :
+    Has 0 [] Active.deeper (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] Active.read2 (Joint.P N) ∧ Has 1 [Joint.P N,Joint.K a] Active.fold2 a ∧
+    Conv Active.read2 (var 0) ∧ Conv Active.fold2 rhs ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N Active.deeper r :=
+  Active.deeperControl
 
 end FrontierResearch.StageTests
