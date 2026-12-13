@@ -2,6 +2,8 @@
 
 **The proposed test succeeds.** [The short article](../output/pdf/open-retractions.pdf) gives two closed witnesses, disproves three retraction conjectures and explains the missing recursive call. See [open cases](../research/claims/C046.md), [mutual retractions](../research/claims/C047.md), [reader recovery](../research/claims/C048.md) and [pairing](../research/claims/C049.md). Earlier exclusions below apply only to their stated classes.
 
+**Later notes.** [One constructor supports open pairing and iteration](../notes/shared-iteration.md), while a [stronger split](../research/claims/C059.md) would give the full rule. See [all assumptions](../reviews/recursive-call.md) and the [verification record](../results/recursive-call.md).
+
 [Read the working paper](../output/pdf/one-test.pdf) · [Closed components](../research/claims/C039.md) · [Child readers](../research/claims/C040.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
 
 [Theorem 40](../research/claims/C045.md) allows any finite set of selector arities, including zero. [Theorem 41](../research/claims/C044.md) rules out both case equations together at one fixed word carrier. The [proof inventory](../results/selectors.md) and [coverage limits](../results/direct.md) distinguish their formal status.

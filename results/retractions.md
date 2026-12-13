@@ -2,6 +2,8 @@
 
 13 December 2026 · [proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/f1aac283006f16cfee9333d69a78fe5b363fbfde) · [review](../reviews/retractions.md) · [release record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
+This is the record for [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Later proof and experiment checks](recursive-call.md) are separate.
+
 ## What was checked
 
 The combined proof includes the [pinned handoffs](../reviews/parallel-integration.md), [C046](../research/claims/C046.md) through [C053](../research/claims/C053.md) at their stated scopes, and all earlier root imports. The [short paper](../paper/open-retractions.tex) separates ordinary results from the checked instances. Partial coverage includes the general prefix calculation, the assembly argument for shared inputs and the syntactic proposals. There is no theorem deciding TLCA 17.

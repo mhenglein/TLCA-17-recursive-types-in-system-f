@@ -8,6 +8,10 @@ Use Lean 4.33.1 with Lake and leanchecker, Git and Python 3.11 or later. No Math
 
 The checker builds the Lean library, compares named declarations to [the exact axiom inventory](audit.json) and invokes Lean’s kernel checker for the whole module tree. The last command replays the root and all imports with `leanchecker --fresh`. For a clean checkout with repository, experiment and formal receipts, use `python3 scripts/reproduce.py --formal --output /tmp/TLCA-17-fresh-receipt` with an unused output name outside the checkout.
 
+## Latest recursive-call tests
+
+The [root](FrontierResearch.lean) includes 26 results under `FrontierResearch.StageTests`. The [combined checks](../results/recursive-call.md) cover the target split, conditional trace, fixed outer head, mixed carriers, actual stages, selector reader, fixed arity and shared-input transfer. See the [scope table](../reviews/recursive-call.md). The [open examples at N(S)](../results/child-transform/ReaderCases.lean) and [reader compatibility tests](../experiments/selector-reader/Reader62.lean) are separate scripts.
+
 ## Read the statement first
 
 Start with `FrontierResearch.Retractions` in the [public declarations](FrontierResearch.lean).

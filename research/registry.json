@@ -2273,7 +2273,7 @@
       "status": "established",
       "path": "research/claims/C049.md",
       "owner": "17-AV",
-      "next_step": "Derive a restriction on repeated stages from the actual recursive slot.",
+      "next_step": "See C062 for an actual iterator whose stages have no passing bound.",
       "depends_on": [
         "A054",
         "C048"
@@ -2317,7 +2317,7 @@
       "status": "established",
       "path": "research/claims/C050.md",
       "owner": "17-open-residual",
-      "next_step": "Determine whether allowing other constructors changes the result.",
+      "next_step": "See C055 for the trace obstacle at this carrier. Justify the trace or refute the proposed simulation.",
       "depends_on": [
         "A055"
       ],
@@ -2354,7 +2354,7 @@
       "status": "established",
       "path": "research/claims/C051.md",
       "owner": "17-selector-arrows",
-      "next_step": "Test a binder whose input is I→Z.",
+      "next_step": "C058 handles a separate reader. Test allowing that reader together with closed arrows.",
       "depends_on": [
         "A056"
       ],
@@ -2391,7 +2391,7 @@
       "status": "established",
       "path": "research/claims/C052.md",
       "owner": "17-off-spine",
-      "next_step": "Test mixed inputs without assuming transfer for all semantic values.",
+      "next_step": "C056 covers one additional operation and records the limits of the mixed policy.",
       "depends_on": [
         "A057"
       ],
@@ -2431,7 +2431,7 @@
       "status": "established",
       "path": "research/claims/C053.md",
       "owner": "17-unsafe-guard",
-      "next_step": "Check the separate endomorphism extension and the whole carrier proof.",
+      "next_step": "See C054 for transfer with a shared endomorphism. Check the remaining carrier argument.",
       "depends_on": [
         "A058"
       ],
@@ -2444,6 +2444,360 @@
       ],
       "reviews": [
         "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "A059",
+      "title": "Drop one position after both arguments stabilize",
+      "status": "completed",
+      "path": "research/approaches/A059.md",
+      "owner": "17-unsafe-guard",
+      "next_step": "Test the first additional input ∀U.(U→B)→U. The same transfer fails there.",
+      "depends_on": [
+        "C053"
+      ],
+      "evidence": [
+        "notes/unsafe-guard-endo.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C054",
+      "title": "Transfer a reader with a shared endomorphism",
+      "status": "established",
+      "path": "research/claims/C054.md",
+      "owner": "17-unsafe-guard",
+      "next_step": "Test the first additional input ∀U.(U→B)→U. The same transfer fails there.",
+      "depends_on": [
+        "A059"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/UnsafeGuard/Endo.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A060",
+      "title": "Trace a type supplied by a constructor",
+      "status": "completed",
+      "path": "research/approaches/A060.md",
+      "owner": "17-open-residual",
+      "next_step": "Prove or refute the passage from every open computation to the trace, preserving aliases.",
+      "depends_on": [
+        "C050"
+      ],
+      "evidence": [
+        "notes/open-residual.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C055",
+      "title": "A changed constructor cannot sustain the stated trace",
+      "status": "established",
+      "path": "research/claims/C055.md",
+      "owner": "17-open-residual",
+      "next_step": "Prove or refute the passage from every open computation to the trace, preserving aliases.",
+      "depends_on": [
+        "A060"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpenResidual/Shadow.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A061",
+      "title": "Let the capacity depend on one fixed arity",
+      "status": "completed",
+      "path": "research/approaches/A061.md",
+      "owner": "17-off-spine",
+      "next_step": "Test a capacity growing with the copy. Fixed capacities encounter the mixed-list example.",
+      "depends_on": [
+        "C052"
+      ],
+      "evidence": [
+        "notes/off-spine.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C056",
+      "title": "H₀ and one operation of any fixed arity at least two",
+      "status": "established",
+      "path": "research/claims/C056.md",
+      "owner": "17-off-spine",
+      "next_step": "Test a capacity growing with the copy. Fixed capacities encounter the mixed-list example.",
+      "depends_on": [
+        "A061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OffSpine/ArityLaw.lean",
+        "formal/FrontierResearch/OffSpine/Plans.lean",
+        "formal/FrontierResearch/OffSpine/Mixed.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A062",
+      "title": "Change the reader type while keeping the position fixed",
+      "status": "completed",
+      "path": "research/approaches/A062.md",
+      "owner": "17-reader-family",
+      "next_step": "Decide the full recursion law at N(S), keeping the type and open arguments fixed.",
+      "depends_on": [
+        "C044",
+        "C048"
+      ],
+      "evidence": [
+        "results/child-transform/reader-family.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C057",
+      "title": "Both open cases can hold at one N(S)",
+      "status": "established",
+      "path": "research/claims/C057.md",
+      "owner": "17-reader-family",
+      "next_step": "Decide the full recursion law at N(S), keeping the type and open arguments fixed.",
+      "depends_on": [
+        "A062"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ChildTransform/ReaderFamily.lean",
+        "results/child-transform/ReaderCases.lean",
+        "experiments/records/E004.md",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A063",
+      "title": "Admit a closed reader at either sign",
+      "status": "completed",
+      "path": "research/approaches/A063.md",
+      "owner": "17-selector-reader",
+      "next_step": "Test what replaces the greatest input if I is changed to a two-way selector.",
+      "depends_on": [
+        "C051"
+      ],
+      "evidence": [
+        "notes/selector-reader.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C058",
+      "title": "The full rule fails with I and ∀Z.(I→Z)→Z under safety",
+      "status": "established",
+      "path": "research/claims/C058.md",
+      "owner": "17-selector-reader",
+      "next_step": "Test what replaces the greatest input if I is changed to a two-way selector.",
+      "depends_on": [
+        "A063"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SelectorReader/Law.lean",
+        "experiments/selector-reader/Reader62.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A064",
+      "title": "Require a split on an arbitrary continuation",
+      "status": "completed",
+      "path": "research/approaches/A064.md",
+      "owner": "17-FS",
+      "next_step": "Find or exclude the split on arbitrary t at an unrestricted U. The reader split is weaker.",
+      "depends_on": [
+        "C048",
+        "C050"
+      ],
+      "evidence": [
+        "notes/finite-specialisation.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C059",
+      "title": "A sufficient split gives the full rule at its target",
+      "status": "established",
+      "path": "research/claims/C059.md",
+      "owner": "17-FS",
+      "next_step": "Find or exclude the split on arbitrary t at an unrestricted U. The reader split is weaker.",
+      "depends_on": [
+        "A064",
+        "C061"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FiniteSpecialisation/AtTarget.lean",
+        "formal/FrontierResearch/FiniteSpecialisation/Joint.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A065",
+      "title": "Test the exact site of a constructor match",
+      "status": "completed",
+      "path": "research/approaches/A065.md",
+      "owner": "Boolean reader owner",
+      "next_step": "Cover other heads without presuming their continuation selects one fixed answer.",
+      "depends_on": [
+        "C045",
+        "C049"
+      ],
+      "evidence": [
+        "notes/boolean-pairing-unsafe.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C060",
+      "title": "A necessary constructor site and a fixed outer application",
+      "status": "established",
+      "path": "research/claims/C060.md",
+      "owner": "Boolean reader owner",
+      "next_step": "Cover other heads without presuming their continuation selects one fixed answer.",
+      "depends_on": [
+        "A065"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BooleanPairing/Unsafe/Constructor.lean",
+        "formal/FrontierResearch/BooleanPairing/Head/Law.lean",
+        "notes/boolean-pairing-head.md",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A066",
+      "title": "Test finite refinement at mixed occurrences",
+      "status": "completed",
+      "path": "research/approaches/A066.md",
+      "owner": "matching owner",
+      "next_step": "Use a property requiring the map back. Sharing and a true iterator already permit unbounded stages.",
+      "depends_on": [
+        "C019",
+        "C050"
+      ],
+      "evidence": [
+        "notes/polymorphic-matching-mixed.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C061",
+      "title": "Finite refinement excludes both readers",
+      "status": "established",
+      "path": "research/claims/C061.md",
+      "owner": "matching owner",
+      "next_step": "Use a property requiring the map back. Sharing and a true iterator already permit unbounded stages.",
+      "depends_on": [
+        "A066"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PolymorphicMatching/Mixed.lean",
+        "formal/FrontierResearch/PolymorphicMatching/MixedBoundary.lean",
+        "formal/FrontierResearch/PolymorphicMatching/Descent.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A067",
+      "title": "Use a real constructor for the diagonal test",
+      "status": "completed",
+      "path": "research/approaches/A067.md",
+      "owner": "17-AV",
+      "next_step": "Test the missing X→N field at the same constructor and with a fresh step.",
+      "depends_on": [
+        "C059",
+        "C061",
+        "C049"
+      ],
+      "evidence": [
+        "notes/shared-iteration.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C062",
+      "title": "A shared Boolean constructor can have unbounded actual stages",
+      "status": "established",
+      "path": "research/claims/C062.md",
+      "owner": "17-AV",
+      "next_step": "Test the missing X→N field at the same constructor and with a fresh step.",
+      "depends_on": [
+        "A067"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SharedIteration/Towers.lean",
+        "formal/FrontierResearch/SharedIteration/Example.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "E004",
+      "title": "Open reader cases and changed-carrier controls",
+      "status": "completed",
+      "path": "experiments/records/E004.md",
+      "owner": "17-reader-family",
+      "next_step": "Keep these checks as controls for proposals at N(S).",
+      "depends_on": [
+        "A062",
+        "E003"
+      ],
+      "evidence": [
+        "experiments/manifest.json",
+        "experiments/child-transform/reader_family.py",
+        "results/child-transform/reader-family.md",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
       ]
     }
   ]

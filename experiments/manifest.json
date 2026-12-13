@@ -27,6 +27,15 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E004",
+      "command": [
+        "{python}",
+        "experiments/child-transform/reader_family.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }

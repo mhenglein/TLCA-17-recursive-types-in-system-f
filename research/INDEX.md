@@ -238,6 +238,42 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-unsafe-guard
   - Next: Check the separate endomorphism extension and the whole carrier proof.
 
+- [A059: Drop one position after both arguments stabilize](../research/approaches/A059.md) (completed)
+  - Owner: 17-unsafe-guard
+  - Next: Test the first additional input ∀U.(U→B)→U. The same transfer fails there.
+
+- [A060: Trace a type supplied by a constructor](../research/approaches/A060.md) (completed)
+  - Owner: 17-open-residual
+  - Next: Prove or refute the passage from every open computation to the trace, preserving aliases.
+
+- [A061: Let the capacity depend on one fixed arity](../research/approaches/A061.md) (completed)
+  - Owner: 17-off-spine
+  - Next: Test a capacity growing with the copy. Fixed capacities encounter the mixed-list example.
+
+- [A062: Change the reader type while keeping the position fixed](../research/approaches/A062.md) (completed)
+  - Owner: 17-reader-family
+  - Next: Decide the full recursion law at N(S), keeping the type and open arguments fixed.
+
+- [A063: Admit a closed reader at either sign](../research/approaches/A063.md) (completed)
+  - Owner: 17-selector-reader
+  - Next: Test what replaces the greatest input if I is changed to a two-way selector.
+
+- [A064: Require a split on an arbitrary continuation](../research/approaches/A064.md) (completed)
+  - Owner: 17-FS
+  - Next: Find or exclude the split on arbitrary t at an unrestricted U. The reader split is weaker.
+
+- [A065: Test the exact site of a constructor match](../research/approaches/A065.md) (completed)
+  - Owner: Boolean reader owner
+  - Next: Cover other heads without presuming their continuation selects one fixed answer.
+
+- [A066: Test finite refinement at mixed occurrences](../research/approaches/A066.md) (completed)
+  - Owner: matching owner
+  - Next: Use a property requiring the map back. Sharing and a true iterator already permit unbounded stages.
+
+- [A067: Use a real constructor for the diagonal test](../research/approaches/A067.md) (completed)
+  - Owner: 17-AV
+  - Next: Test the missing X→N field at the same constructor and with a fresh step.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -430,23 +466,59 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C049: One open pairing at every depth, even with a map to the empty type](../research/claims/C049.md) (established)
   - Owner: 17-AV
-  - Next: Derive a restriction on repeated stages from the actual recursive slot.
+  - Next: See C062 for an actual iterator whose stages have no passing bound.
 
 - [C050: The recursive call at one fixed observation and the final-variable test](../research/claims/C050.md) (established)
   - Owner: 17-open-residual
-  - Next: Determine whether allowing other constructors changes the result.
+  - Next: See C055 for the trace obstacle at this carrier. Justify the trace or refute the proposed simulation.
 
 - [C051: Closed selector arrows at both signs under the negative safety test](../research/claims/C051.md) (established)
   - Owner: 17-selector-arrows
-  - Next: Test a binder whose input is I→Z.
+  - Next: C058 handles a separate reader. Test allowing that reader together with closed arrows.
 
 - [C052: The fixed H₀ input excludes the full open recursion law](../research/claims/C052.md) (established)
   - Owner: 17-off-spine
-  - Next: Test mixed inputs without assuming transfer for all semantic values.
+  - Next: C056 covers one additional operation and records the limits of the mixed policy.
 
 - [C053: Four-copy policy transfer for a shared value and function](../research/claims/C053.md) (established)
   - Owner: 17-unsafe-guard
-  - Next: Check the separate endomorphism extension and the whole carrier proof.
+  - Next: See C054 for transfer with a shared endomorphism. Check the remaining carrier argument.
+
+- [C054: Transfer a reader with a shared endomorphism](../research/claims/C054.md) (established)
+  - Owner: 17-unsafe-guard
+  - Next: Test the first additional input ∀U.(U→B)→U. The same transfer fails there.
+
+- [C055: A changed constructor cannot sustain the stated trace](../research/claims/C055.md) (established)
+  - Owner: 17-open-residual
+  - Next: Prove or refute the passage from every open computation to the trace, preserving aliases.
+
+- [C056: H₀ and one operation of any fixed arity at least two](../research/claims/C056.md) (established)
+  - Owner: 17-off-spine
+  - Next: Test a capacity growing with the copy. Fixed capacities encounter the mixed-list example.
+
+- [C057: Both open cases can hold at one N(S)](../research/claims/C057.md) (established)
+  - Owner: 17-reader-family
+  - Next: Decide the full recursion law at N(S), keeping the type and open arguments fixed.
+
+- [C058: The full rule fails with I and ∀Z.(I→Z)→Z under safety](../research/claims/C058.md) (established)
+  - Owner: 17-selector-reader
+  - Next: Test what replaces the greatest input if I is changed to a two-way selector.
+
+- [C059: A sufficient split gives the full rule at its target](../research/claims/C059.md) (established)
+  - Owner: 17-FS
+  - Next: Find or exclude the split on arbitrary t at an unrestricted U. The reader split is weaker.
+
+- [C060: A necessary constructor site and a fixed outer application](../research/claims/C060.md) (established)
+  - Owner: Boolean reader owner
+  - Next: Cover other heads without presuming their continuation selects one fixed answer.
+
+- [C061: Finite refinement excludes both readers](../research/claims/C061.md) (established)
+  - Owner: matching owner
+  - Next: Use a property requiring the map back. Sharing and a true iterator already permit unbounded stages.
+
+- [C062: A shared Boolean constructor can have unbounded actual stages](../research/claims/C062.md) (established)
+  - Owner: 17-AV
+  - Next: Test the missing X→N field at the same constructor and with a fresh step.
 
 ## Experiments
 
@@ -461,6 +533,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E003: Test the direct handler on open arguments](../experiments/records/E003.md) (completed)
   - Owner: 17-direct-call
   - Next: Retain failures on the variable child and successes at a changed type as controls.
+
+- [E004: Open reader cases and changed-carrier controls](../experiments/records/E004.md) (completed)
+  - Owner: 17-reader-family
+  - Next: Keep these checks as controls for proposals at N(S).
 
 ## Questions
 

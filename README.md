@@ -10,6 +10,7 @@
 
 - [Régnier and Urzyczyn](https://arxiv.org/pdf/cs/0212005#page=3) proposed testing P(X) = ∀B.B→X. We can store an arbitrary P(T) in a finite T and recover the original open variable. [The two types cannot be isomorphic](research/claims/C047.md). The examples refute Conjectures 1.1, 5.4 and 5.5 under [their definitions](sources/retractions.md).
 - [Open case analysis](research/claims/C046.md) returns the predecessor itself. A [Boolean reader](research/claims/C048.md) gives [one pairing operation](research/claims/C049.md) at every depth. Even the version with a map to the empty type fails the full recursion law.
+- [A later construction](notes/shared-iteration.md) supports open pairing and iteration with one constructor. Its repeated applications have no common admissible bound in the tested models. [Lean proof](formal/FrontierResearch/SharedIteration/Towers.lean) · [Checks](results/recursive-call.md).
 - The step must receive the identity map, the original input **and the same recursive call**. We still need one uniform construction for every positive body, or an obstruction for every representation of one body. See [the gap](STATE.md#remaining-gap) and [parallel work](reviews/parallel-integration.md).
 
 [Urzyczyn’s 1999 question](research/problem.md) concerns the recursive rule of [Mendler](sources/mendler.md). [Geuvers and Spławski’s inductive encoding](https://tlca.di.unito.it/opltlca/problem17.pdf) and [Spławski and Urzyczyn’s β-only impossibility result for Fold and Unfold](sources/icfp99.md) leave the βη question open. [Theorem 40](output/pdf/one-test.pdf#page=80) excludes a class of carriers with [safe negative binders](research/claims/C031.md) and [selectors of any arity](research/claims/C045.md). [Theorem 41](output/pdf/one-test.pdf#page=82) concerns [one word carrier](research/claims/C044.md) and has [partial Lean coverage](results/direct.md).
@@ -18,9 +19,9 @@
 
 ## Check the result
 
-From a clean checkout with Lean 4.33.1, Git and Python 3.11 or later, run `LEAN_NUM_THREADS=1 ./formal/check.sh`. It checks the [axiom inventory](formal/audit.json) and replays the proof in the kernel. See the [Lean guide](formal/README.md) and [verification record](results/retractions.md).
+From a clean checkout with Lean 4.33.1, Git and Python 3.11 or later, run `LEAN_NUM_THREADS=1 ./formal/check.sh`. It checks the [axiom inventory](formal/audit.json) and replays the proof in the kernel. See the [Lean guide](formal/README.md) and [current verification record](results/recursive-call.md).
 
-Run `python3.12 scripts/check.py --experiments` for the repository checks and three groups of examples with [43](experiments/records/E001.md), [84](experiments/records/E002.md) and [63](experiments/records/E003.md) checks.
+Run `python3.12 scripts/check.py --experiments` for the repository checks and four groups of examples with [43](experiments/records/E001.md), [84](experiments/records/E002.md), [63](experiments/records/E003.md) and [190](experiments/records/E004.md) checks.
 
 ## Build the working paper
 
