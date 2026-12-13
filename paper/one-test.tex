@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. Theorems 16--18 exclude case operations on prenex types and some nested types. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 exclude prenex types and some nested types for the Scott operator. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -1343,8 +1343,8 @@ With a closed carrier $N$ and constructor $C_G$, put $z=C_G\,(\Lambda A.\lambda 
 and $s\,n=C_G\,(\Lambda A.\lambda u\,v.v\,n)$, where $u:A$ and $v:N\To A$.
 Set $h=\lambda a:E.\lambda f:N\To E.\,R_G[E]\,g$ with local step
 $g[X]\,j\,r\,p=p[E]\,a\,(\lambda w:X.f\,(j\,w))$.
-At either constructor $j$ becomes the identity. The open rule and $\beta$ give both equations. This \href{\repo/blob/main/sources/stream.md}{ordinary specialization}
-precedes the Lean theorem. The embedding alone supplies no general recursor.
+At either constructor $j$ becomes the identity. The open rule and $\beta$ give both equations. This \href{\repo/blob/main/sources/stream.md}{direct specialization}
+uses $E$. Section 30 checks a stronger instance in Lean.
 
 \small
 \lean{Stream/Example}{caseData}, \lean{Stream/Raw}{inject},
@@ -1760,4 +1760,74 @@ $x_{j-i}$ give opposite emptiness bits by Section 27. \hfill$\square$
 \small
 \lean{Continuation/Observe}{recover}, \lean{Continuation/Reflect}{paired},
 \lean{Continuation/Reflect}{undo} and \lean{Continuation/Bound}{impossible}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{30 \quad Recovering an arbitrary Scott argument}
+Write $G(X)=\forall A.A\To(X\To A)\To A$ as in Section 22.
+Two arrow domains make $X$ positive. Let $N$ be any closed System F type.
+
+\textbf{Theorem 19.} Suppose closed terms $c:G(N)\To N$ and
+\[
+ r:\forall Y.(\forall X.(X\To N)\To(X\To Y)\To G(X)\To Y)\To N\To Y
+\]
+satisfy the following equation for fresh $x:G(N)$ and the step $g$
+given below,
+\[
+ r[G(N)]\,g\,(c\,x)=_{\beta\eta}
+ g[N]\,\id_N\,(r[G(N)]\,g)\,x .
+\]
+Then $G(N)$ and $N$ are mutual retracts. Also $N$ has a successor
+with a left inverse and zero outside its $\beta\eta$-image. No type
+in Theorems 16--18 can serve as $N$.
+
+\textbf{Proof.} Take $Y=G(N)$. Use the step of type
+$\forall X.(X\To N)\To(X\To G(N))\To G(X)\To G(N)$
+and decoder $d:N\To G(N)$ given by
+\[
+ \begin{aligned}
+ g[X]\,j\,u\,p &= \Lambda A.\lambda a:A.\lambda f:N\To A.
+                  \ p[A]\,a\,(\lambda w:X.f(j\,w)),\\
+ d &= r[G(N)]\,g .
+ \end{aligned}
+\]
+The hypothesis gives the first equality. Hence
+\[
+ d(c\,x)=g[N]\,\id_N\,d\,x
+   =_{\beta}\Lambda A.\lambda a\,f.x[A]\,a\,(\lambda w.f\,w)
+   =_{\eta} x .
+\]
+Contract at $w,f,a$ and $A$. The proof uses the map back to $N$ and
+ignores the recursive call. This is the identity lifting calculation
+of [2, Lemma 4(a)] for $G$, which contains no further fixed point.
+
+Let $b[A]\,a\,f=a$, $(l\,n)[A]\,a\,f=f\,n$. Put $z=c\,b$ and
+$s\,n=c(l\,n)$. Substitution gives $d\,z=b$ and $d(s\,n)=l\,n$.
+For $O=\forall X.X$ and $E=P(O)\To O$, $h\,a\,f\,t=d\,t[E]\,a\,f$ gives both
+equations of Section 27. This proves the carrier exclusions. For the other embedding take
+$l:N\To G(N)$ and $e:G(N)\To N$ with $e\,x=x[N]\,z\,\id_N$.
+Then $e(l\,n)=n$. This pair need not be $d,c$. The mutual-retraction
+conjecture in \href{https://tlca.di.unito.it/opltlca/problem21.pdf}{Problem 21}
+would give an isomorphism. We do not assume it.
+
+Put $p\,t=e(d\,t)$. Then $p(s\,n)=n$ on a variable and $p\,z=z$. No $s\,t$ can be $z$.
+Otherwise monotonicity in the raw model gives
+$s\,\bot\subseteq s\,t=z$, contrary to Section 22. So $s(p\,z)\ne z$.
+In every binary typing policy as in Sections 25--26, even with
+different left and right tags, a pair passes at $N$ if and only if its successors
+pass. Use typing of $s$ forwards, and typing of $p$ followed by the
+open equation backwards. \hfill$\square$
+
+\textbf{Why check the variable?} For every $N$, $q\,x=x[G(N)]\,b\,l$
+fixes $b$ and every $l\,n$ by $\beta$, even for a variable $n$. Yet
+$q\,x\ne x$ on a variable. Assign $x$ the raw identity. The tag of
+$G(N)$ is bottom, so $q\,x$ is bottom. The identity itself returns
+$H$ on $H$. This refutes that open equation without ruling out every
+other way of recovering $x$.
+
+\small
+\lean{Scott/Rule}{embedding}, \lean{Scott/Case}{casesAtE},
+\lean{Scott/Predecessor}{reverse},
+\lean{Scott/Predecessor}{proper}, \lean{Scott/Predecessor}{reflect}
+and \lean{Scott/Control}{twoForms}.
 \end{document}

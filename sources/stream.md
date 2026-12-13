@@ -28,3 +28,11 @@ h = λa:E. λf:N→E. R[E] (ΛX. λj:X→N. λr:X→E. λp:G(X). p[E] a (λw:X. 
 The step uses the map back to N, ignoring the recursive call. At z it selects a. At s n it returns f (id n), which reduces to f n on an open variable. This applies to E = P(O)→O with O = ∀X.X. Thus any implementation of this constructor and recursor preserving the open computation at G has to pass the case test. Alternatively, given a retraction for G with D(C b) =βη b on a variable, use h a f n = D n [E] a f. The [1999 formulation](icfp99.md) also gives this R rule. This local test leaves the full-language quantifiers open.
 
 [Theorem 15](../research/claims/C021.md) starts with the case equations. Its Lean proof covers the implication from those equations to the retraction for P. The specialization from G above is an ordinary derivation. The theorem needs no conversion for arbitrary case data in the reverse direction.
+
+## One stronger instance at G(N)
+
+13 December 2026 · [issue 31](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/31) · [Theorem 19](../research/claims/C025.md)
+
+The [formal proof](../formal/FrontierResearch/Scott/Rule.lean) uses the result G(N) itself. Given j:X→N, u:X→G(N) and p:G(X), the step returns ΛA.λa:A.λf:N→A.p[A] a (λw:X.f(j w)). At j = id the identity lifting cancels. This is the calculation of [Spławski and Urzyczyn, p. 5, Lemma 4(a)](icfp99.md) on a body with no inner fixed point. The expression here keeps the same carrier by using its map X→N directly. The derivation then uses the resulting decoder at E and N. It does not assume the reverse equation at G.
+
+The last paragraph of [TLCA 21, p. 1](https://tlca.di.unito.it/opltlca/problem21.pdf) concerns the conjecture that two retractions imply existence of an isomorphism. The second construction takes any closed z:N as its default. The exported lemma chooses z = c b. Thus this projection depends on c through z and does not use d. The resulting successor and predecessor separately test [Régnier and Urzyczyn, Conjecture 5.5](https://arxiv.org/pdf/cs/0212005#page=15). Distinguish this from their Conjecture 5.4, which allows a term environment. See [source details](README.md). Neither conjecture is a theorem invoked by the Lean proof.

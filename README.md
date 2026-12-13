@@ -80,6 +80,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 18](research/claims/C024.md) covers ∀A.(M→A)→A when M = ∀B.S(B) and S uses only B and arrows. Take M to be the Church numerals. A callback can read any numeral, so counting every possible observation fails. Instead, the proof compares just four observations for each step, then uses the case equation to recover the predecessor.
 
+[Theorem 19](research/claims/C025.md) connects these three exclusions to one open Mendler computation for G(X) = ∀A.A→(X→A)→A. A decoder must recover any variable of type G(N). At result type N it gives a predecessor p with p (s n) = n, while no s n can be zero. It also forces embeddings both ways between N and G(N). Whether mutual retractions always imply isomorphism is the separate [conjecture mentioned in Problem 21](https://tlca.di.unito.it/opltlca/problem21.pdf).
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result

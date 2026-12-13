@@ -1052,6 +1052,50 @@
       "reviews": [
         "reviews/continuation.md"
       ]
+    },
+    {
+      "id": "A031",
+      "title": "Test one open recursor computation on the full Scott argument",
+      "status": "completed",
+      "path": "research/approaches/A031.md",
+      "owner": "17-AE",
+      "next_step": "Find an invariant of isomorphism and test how much of it is retained by a one-sided retraction.",
+      "depends_on": [
+        "C002",
+        "C021",
+        "C022",
+        "C023",
+        "C024"
+      ],
+      "evidence": [
+        "notes/scott.md",
+        "sources/stream.md",
+        "formal/FrontierResearch/Scott/Rule.lean"
+      ],
+      "reviews": [
+        "reviews/scott.md"
+      ]
+    },
+    {
+      "id": "C025",
+      "title": "One Scott computation forces mutual retractions and a proper self-retraction",
+      "status": "established",
+      "path": "research/claims/C025.md",
+      "owner": "17-AE",
+      "next_step": "Exclude G(N) as a retract of arbitrary closed N, or prove another general obstruction for the original equation.",
+      "depends_on": [
+        "A031"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Scott/Case.lean",
+        "formal/FrontierResearch/Scott/Predecessor.lean",
+        "formal/FrontierResearch/Scott/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/scott.md"
+      ],
+      "reviews": [
+        "reviews/scott.md"
+      ]
     }
   ]
 }

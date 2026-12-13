@@ -15,7 +15,7 @@ The checker builds the Lean library, compares named declarations to [the exact a
 - The carrier bound uses a different interpretation of type application. [Meaning](FrontierResearch/Tags/Meaning.lean) passes an extra tag. [Conversion](FrontierResearch/Tags/Conversion.lean) validates βη under arbitrary closed values. [Typing](FrontierResearch/Tags/Typing.lean) interprets all quantified instantiations. [Spine](FrontierResearch/Tags/Spine.lean) bounds the support of failure. [Witness](FrontierResearch/Tags/Witness.lean) needs one more tag. [Bound](FrontierResearch/Tags/Bound.lean) combines the results.
 - [Public declarations](FrontierResearch.lean) include inhabited identity and reverse embeddings, a capture check and negative controls. The proof of separation uses a filter model instead of invoking confluence. The standard Lean axioms listed in the inventory pertain to the metatheory. There are no admitted object-language rules.
 
-The main embedding test uses the strictly positive P. The later case test also follows from the positive operator G by an [ordinary derivation](../sources/stream.md). The Lean results there begin with two open equations. The negative results leave arbitrary carriers and unrestricted programs together open.
+The main embedding test uses the strictly positive P. The later case test also follows from the positive operator G by an [ordinary derivation](../sources/stream.md). The case proofs start with two open equations. The [Scott calculation](FrontierResearch/Scott/Rule.lean) now derives those equations from a separate instance at G(N). The negative results leave arbitrary carriers and unrestricted programs together open.
 
 ## A nested callback
 
@@ -108,3 +108,9 @@ The main embedding test uses the strictly positive P. The later case test also f
 [Setup](FrontierResearch/Continuation/Setup.lean) defines the type ∀A.(M→A)→A, the tests and the operation that stores one response. [Response](FrontierResearch/Continuation/Response.lean) derives nonemptiness. [Graph](FrontierResearch/Continuation/Graph.lean) compares any callback with the identity. [Inner](FrontierResearch/Continuation/Inner.lean) analyzes M = ∀B.S(B) when S has only arrows and B. [Observe](FrontierResearch/Continuation/Observe.lean) uses token and argument tests. [Reflect](FrontierResearch/Continuation/Reflect.lean) recovers comparisons through the case branch and [Bound](FrontierResearch/Continuation/Bound.lean) counts four rows per successor. See `no_continuation_case`.
 
 [Example](FrontierResearch/Continuation/Example.lean) uses Church M. The result `wrapped_church_control` includes a typed closed term and membership checks against both earlier grammars. The result `infinite_continuation_tests` verifies infinite row counts at M and at the whole type for these very tests.
+
+## From one open rule to the Scott tests
+
+[Rule](FrontierResearch/Scott/Rule.lean) checks G(X) = ∀A.A→(X→A)→A and the result choice G(N). The constructor must retain any variable of type G(N). [Case](FrontierResearch/Scott/Case.lean) obtains the two equations at E and [Predecessor](FrontierResearch/Scott/Predecessor.lean) uses N as result, constructs the reverse retraction and proves reflection under binary policies. See `scott_from_mendler`, `scott_mutual`, `scott_predecessor` and `scott_reflects`.
+
+The theorem `no_scott_rule` applies the earlier carrier exclusions, using the same closed N for both positions. [Control](FrontierResearch/Scott/Control.lean) checks an inhabited example with different position types and an operation that fixes both constructors but fails on a variable. See `scott_controls`.

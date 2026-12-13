@@ -126,6 +126,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AD
   - Next: Determine whether mixed default and private observations can be controlled without bounding all rows of a quantified argument.
 
+- [A031: Test one open recursor computation on the full Scott argument](../research/approaches/A031.md) (completed)
+  - Owner: 17-AE
+  - Next: Find an invariant of isomorphism and test how much of it is retained by a one-sided retraction.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -219,6 +223,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C024: No open case operations on continuations with an independently quantified simple argument](../research/claims/C024.md) (established)
   - Owner: 17-AD
   - Next: Seek an obstruction at arbitrary closed N, using the information that the full Mendler rule adds to the two equations.
+
+- [C025: One Scott computation forces mutual retractions and a proper self-retraction](../research/claims/C025.md) (established)
+  - Owner: 17-AE
+  - Next: Exclude G(N) as a retract of arbitrary closed N, or prove another general obstruction for the original equation.
 
 ## Experiments
 
