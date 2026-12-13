@@ -618,6 +618,33 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.no_continuation_case",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.wrapped_church_control",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.infinite_continuation_tests",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

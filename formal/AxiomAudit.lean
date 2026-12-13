@@ -69,3 +69,6 @@ import FrontierResearch
 #print axioms FrontierResearch.no_prenex_case
 #print axioms FrontierResearch.interleaved_case_control
 #print axioms FrontierResearch.marker_control
+#print axioms FrontierResearch.no_continuation_case
+#print axioms FrontierResearch.wrapped_church_control
+#print axioms FrontierResearch.infinite_continuation_tests

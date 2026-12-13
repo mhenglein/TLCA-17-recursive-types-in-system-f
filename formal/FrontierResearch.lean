@@ -1,3 +1,4 @@
+import FrontierResearch.Continuation.Example
 import FrontierResearch.Markers.Example
 import FrontierResearch.Positions.Bound
 import FrontierResearch.Stream.Church
@@ -476,5 +477,21 @@ theorem marker_control :
     (∀ z s h, ¬ Stream.Case vacuous vacuous z s h) ∧
     checkTwo 1 2 = big ∧ checkTwo 2 1 = big ∧ checkTwo 1 1 = bot ∧ checkTwo 0 2 = bot :=
   ⟨useVac.1,no_prenex_case useVac.2,masks⟩
+
+/-- N = ∀A.(M → A) → A for any closed M = ∀B.S(B) with S simple. -/
+theorem no_continuation_case {b} (p : Six.Simple b) (o : Ty.ok 1 b) :
+    ∀ z s h, ¬ Stream.Case (Continuation.wrap (.all b)) (Continuation.wrap (.all b)) z s h :=
+  fun _ _ _ q => Continuation.impossible p q o
+
+open F17.Continuation.Example in
+theorem wrapped_church_control :
+    N = Ty.all body ∧ Has 0 [] startAtZero N ∧ ¬ Fibre.Body body ∧ ¬ Markers.Shape N ∧
+    (∀ z s h, ¬ Stream.Case N N z s h) :=
+  ⟨rfl,inhabit,outside.1,outside.2,no_continuation_case simple goodBody⟩
+
+open F17.Continuation.Example in
+theorem infinite_continuation_tests :
+    ¬ Fibre.Few (Continuation.R M) ∧ ¬ Fibre.Few (Continuation.R N) :=
+  ⟨infiniteInner,infiniteOuter⟩
 
 end FrontierResearch
