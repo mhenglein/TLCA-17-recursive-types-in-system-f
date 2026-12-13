@@ -1,5 +1,15 @@
 # Research plan
 
+## Working paper and verification
+
+For this and every subsequent paper update, publish the [editable LaTeX](../paper/one-test.tex) with all local dependencies and its [compiled PDF](../output/pdf/one-test.pdf) together on public main. Keep direct links and the [build command](../README.md#build-the-working-paper) in the README. Maintain the existing layout, credit earlier work and identify what Lean checks. Distinguish established results from conjectures, counterexamples to methods and open cases.
+
+Use a bounded clean-source build, inspect the rendered pages and links, and verify the exact public source, PDF, branch and commit on GitHub. Record the evidence before marking publication complete. Apply this to every current paper, even when the problem remains open. [Issue 40](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/40) records the initial check.
+
+## Current question
+
+[A039](approaches/A039.md) excludes the mixed carrier of Theorem 27. Replacing a direct input B by the family P(B) defeats transfer again. Can a model distinguish only finitely many type arguments while allowing arbitrary instantiation? Compare a reply that depends on the type alone with one that also depends on another argument of the handler. A general obstruction must still cover every finite carrier for one permitted operator. Keep the [original question](problem.md) fixed.
+
 1. [A001](approaches/A001.md) checks provenance and the translation contract. A complete prior resolution takes precedence. Distinguish a later author's account from direct inspection.
 2. First derive a test using only P(X) = ∀B. B → X. Look for a direct witness against any proposed invariant. In particular unrestricted syntactic depth already fails by Example 5.1.
 3. Show exactly which missing implication a self-retraction principle would supply. Seek a proof for this one composite before attempting the general conjecture. Full impredicative instantiation and both η rules must survive the proof.
