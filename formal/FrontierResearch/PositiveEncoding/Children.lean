@@ -28,11 +28,12 @@ theorem upperSelf : R N upper upper := by
       exact Iff.rfl
 
 structure Cap where
-  d : D
-  valid : Closed d
-  self : R (.arr N W) d d
+  query : D → D
+  finite : Tags.Fin query
+  agree : ∀ {k l}, Closed k → Closed l → KAt bit k l → bit.rel (query k) (query l)
+  single : ∀ {i j}, query (handler i) ≠ bot → query (handler j) ≠ bot → i = j
 
-def on (m : Cap) (k : D) := send k bot big m.d upper ≠ bot
+def on (m : Cap) (k : D) := m.query k ≠ bot
 def yes (k : D) (i : Nat) := send k bot bot Continuation.ident (word i) ≠ bot
 def answerAt (m : Cap) (i : Nat) (k : D) : D := fun _ => on m k ∨ yes k i
 def child (m i) := mask (absD (fun _ => absD (answerAt m i)))
@@ -53,7 +54,7 @@ variable (m : Cap)
 
 theorem answerFin (i) : Tags.Fin (answerAt m i) := by
   rintro k a (u|u)
-  · obtain ⟨us,p,q⟩ := nonemptyFin (sendFin big m.d upper) k u
+  · obtain ⟨us,p,q⟩ := nonemptyFin m.finite k u
     exact ⟨us,p,fun _ h => Or.inl (q _ h)⟩
   · obtain ⟨us,p,q⟩ := nonemptyFin (sendFin bot Continuation.ident (word i)) k u
     exact ⟨us,p,fun _ h => Or.inr (q _ h)⟩
@@ -74,22 +75,8 @@ theorem loud (i) {b k} (a : Closed b) (c : Closed k) (u : on m k) :
   rw [childAt _ _ a c]
   exact funext fun _ => propext ⟨fun _ => trivial,fun _ => Or.inl u⟩
 
-theorem agreeOn {k l} (r : KAt bit k l) : on m k ↔ on m l := by
-  let c := interp (two True) N σ
-  have dr : holds True (.arr (.var 0) W) (insertAt 0 c (insertAt 0 bit σ)) m.d m.d := by
-    intro x y cx cy hh
-    change holds True W _ _ _
-    rw [constant wOK,constant wOK]
-    exact m.self x y cx cy hh
-  have br : holds True (.arr (.var 0) (.var 1)) (insertAt 0 c (insertAt 0 bit σ)) big big := by
-    intro x y _ _ _
-    change bit.rel (ap big x) (ap big y)
-    rw [bigAp,bigAp]
-    exact Iff.rfl
-  have e : bit.rel (send k bot big m.d upper) (send l bot big m.d upper) :=
-    r false c (Or.inl rfl) _ _ bigClosed bigClosed br _ _ m.valid m.valid dr
-      _ _ upperClosed upperClosed upperSelf
-  exact not_congr e
+theorem agreeOn {k l} (ck : Closed k) (cl : Closed l) (r : KAt bit k l) : on m k ↔ on m l :=
+  not_congr (m.agree ck cl r)
 
 theorem agreeYes {k l} (r : KAt bit k l) (i) : yes k i ↔ yes l i := by
   let c := interp (two True) W σ
@@ -119,7 +106,7 @@ theorem childSelf (i) : R N (child m i) (child m i) := by
     · exact trivial
     · change bit.rel (ap (ap (read (child m i)) b) k) (ap (ap (read (child m i)) b') l)
       have e : answerAt m i k = answerAt m i l := funext fun _ => propext
-        (or_congr (agreeOn m r) (agreeYes r i))
+        (or_congr (agreeOn m ck cl r) (agreeYes r i))
       rw [childAt _ _ cb₁ ck,childAt _ _ cb₂ cl,e]
       exact Iff.rfl
 
@@ -128,20 +115,9 @@ theorem handlerYes (i j) : yes (handler i) j ↔ i = j := by
     accepts,inspectWord]
   exact ⟨fun h => (Nat.succ.inj (Tags.unique h)).symm,fun e => by subst j; exact Ent.refl⟩
 
-theorem oneHit {i j} (a : on m (handler i)) (b : on m (handler j)) : i = j := by
-  have hit (n) : on m (handler n) ↔ accepts n (ap m.d upper) :=
-    accepted _ cb bigClosed m.valid upperClosed
-  have x := (hit _).mp a
-  have y := (hit _).mp b
-  unfold accepts at x y
-  rcases simpleInspect (m.self _ _ upperClosed upperClosed upperSelf) with e|⟨n,e⟩
-  · rw [e] at x; contradiction
-  · rw [e] at x y
-    exact Nat.succ.inj ((Tags.unique x).symm.trans (Tags.unique y))
-
 theorem ignores {i j} (lt : i < j) : ∃ a, ¬ on m (handler a) ∧ (a = i ∨ a = j) := by
   by_cases p : on m (handler i)
-  · exact ⟨j,fun q => Nat.ne_of_lt lt (oneHit m p q),Or.inr rfl⟩
+  · exact ⟨j,fun q => Nat.ne_of_lt lt (m.single p q),Or.inr rfl⟩
   · exact ⟨i,p,Or.inl rfl⟩
 
 theorem separated {i j a} (lt : i < j) (u : ¬ on m (handler a)) (choice : a = i ∨ a = j) :

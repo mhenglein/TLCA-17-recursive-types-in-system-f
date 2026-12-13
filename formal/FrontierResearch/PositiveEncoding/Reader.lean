@@ -63,7 +63,8 @@ theorem noPacked {b p d h} (body : Fibre.Body b) (closedQ : Ty.ok 0 (.all b))
     (a : Has 0 [] p (package (.all b))) (v : Has 0 [] d (reader (.all b))) :
     ¬ Next (packed p d) h := by
   intro next
-  let m : Cap := ⟨bot,cb,basic True (.arr N W) σ⟩
+  let m : Cap := ⟨fun _ => bot,Tags.constFin _,fun _ _ _ => Iff.rfl,
+    fun p _ => False.elim (p rfl)⟩
   obtain ⟨i,j,lt,row⟩ := repeated m body v
   apply reflectChild m next lt
   rw [packedAt m a v,packedAt m a v]

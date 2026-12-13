@@ -51,30 +51,60 @@ theorem subAp {f g x y} (u : subsetD f g) (v : subsetD x y) :
     subsetD (ap f x) (ap g y) := by
   rintro a ⟨us,h,k⟩
   exact ⟨us,u _ h,fun t m => v _ (k t m)⟩
+
 def ceiling {e} (v : Has 0 [] e (reader W)) : Cap where
-  d := ap (Raw.value e) upper
-  valid := closedAp (closedVal _ Raw.valid Raw.valid) _
-  self := program v True _ _ upperClosed upperClosed upperSelf
+  query k := send k bot big (ap (Raw.value e) upper) upper
+  finite := sendFin _ _ _
+  agree := by
+    intro k l _ _ r
+    let d := ap (Raw.value e) upper
+    have cd : Closed d := closedAp (closedVal _ Raw.valid Raw.valid) _
+    have dd : R (.arr N W) d d := program v True _ _ upperClosed upperClosed upperSelf
+    let c := interp (two True) N σ
+    have dr : holds True (.arr (.var 0) W) (insertAt 0 c (insertAt 0 bit σ)) d d := by
+      intro x y cx cy hh
+      change holds True W _ _ _
+      rw [constant wOK,constant wOK]
+      exact dd x y cx cy hh
+    have br : holds True (.arr (.var 0) (.var 1)) (insertAt 0 c (insertAt 0 bit σ)) big big := by
+      intro x y _ _ _
+      change bit.rel (ap big x) (ap big y)
+      rw [bigAp,bigAp]
+      exact Iff.rfl
+    exact r false c (Or.inl rfl) _ _ bigClosed bigClosed br _ _ cd cd dr
+      _ _ upperClosed upperClosed upperSelf
+  single := by
+    intro i j a b
+    let d := ap (Raw.value e) upper
+    have cd : Closed d := closedAp (closedVal _ Raw.valid Raw.valid) _
+    have dd : R (.arr N W) d d := program v True _ _ upperClosed upperClosed upperSelf
+    have x := (accepted i cb bigClosed cd upperClosed).mp a
+    have y := (accepted j cb bigClosed cd upperClosed).mp b
+    unfold accepts at x y
+    rcases simpleInspect (dd _ _ upperClosed upperClosed upperSelf) with u|⟨n,u⟩
+    · rw [u] at x; contradiction
+    · rw [u] at x y
+      exact Nat.succ.inj ((Tags.unique x).symm.trans (Tags.unique y))
 
 /-- When the upper query is empty, monotonicity forces the successor
 query to be empty regardless of the recursive call. -/
 theorem quiet {e} (v : Has 0 [] e (reader W)) (i) {k} (h : ¬ on (ceiling v) k) (r) :
     send k bot r (atChild (ceiling v) e i) (child (ceiling v) i) = bot := by
-  have d : subsetD (atChild (ceiling v) e i) (ceiling v).d :=
+  have d : subsetD (atChild (ceiling v) e i) (ap (Raw.value e) upper) :=
     subAp (fun _ a => a) (childBelow _ _)
   have sub : subsetD (send k bot r (atChild (ceiling v) e i) (child (ceiling v) i))
-      (send k bot big (ceiling v).d upper) :=
+      (send k bot big (ap (Raw.value e) upper) upper) :=
     subAp (subAp (subAp (fun _ a => a) (fun _ _ => trivial)) d) (childBelow _ _)
-  have eq : send k bot big (ceiling v).d upper = bot := Classical.byContradiction h
+  have eq : send k bot big (ap (Raw.value e) upper) upper = bot := Classical.byContradiction h
   rw [eq] at sub
   exact funext fun _ => propext ⟨sub _,False.elim⟩
 
-theorem viaCall (m : Cap) {e i j} (pairs : twins m W e i j) {k l c tag b b' t t'}
-    (r : KAt c k l) (calls : c.rel t t')
+theorem viaCall (m : Cap) {q : Ty} {e i j} (ok : q.ok 0) (pairs : twins m q e i j)
+    {k l u v c tag b b' t t'} (r : holds True (channel q) (insertAt 0 c σ) u v) (calls : c.rel t t')
     (x : ap (recur tag b k) (child m i) = t)
     (y : ap (recur tag b' l) (child m j) = t') :
-    c.rel (send k bot (recur tag b k) (atChild m e i) (child m i))
-      (send l bot (recur tag b' l) (atChild m e j) (child m j)) := by
+    c.rel (send u bot (recur tag b k) (atChild m e i) (child m i))
+      (send v bot (recur tag b' l) (atChild m e j) (child m j)) := by
   let a := Hidden.rect (child m i) (child m j)
   have f : holds True (.arr (.var 0) (.var 1)) (insertAt 0 a (insertAt 0 c σ))
       (recur tag b k) (recur tag b' l) := by
@@ -83,11 +113,11 @@ theorem viaCall (m : Cap) {e i j} (pairs : twins m W e i j) {k l c tag b b' t t'
     rcases show a.rel u v from rel with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
     · rw [recurBot,recurBot]; exact c.base
     · rw [x,y]; exact calls
-  have d : holds True (.arr (.var 0) W) (insertAt 0 a (insertAt 0 c σ))
+  have d : holds True (.arr (.var 0) q) (insertAt 0 a (insertAt 0 c σ))
       (atChild m e i) (atChild m e j) := by
     intro u v cu cv rel
-    change holds True W _ _ _
-    rw [constant wOK,constant wOK]
+    change holds True q _ _ _
+    rw [constant ok,constant ok]
     exact pairs _ _ cu cv rel
   exact r false a (Or.inl rfl) _ _ (recurClosed _ _ _) (recurClosed _ _ _) f
     _ _ (atClosed m e i) (atClosed m e j) d _ _ (childClosed m i) (childClosed m j)
@@ -103,7 +133,7 @@ theorem noLive {e h} (v : Has 0 [] e (reader W)) : ¬ Next (live e) h := by
   rw [liveAt m v i (validCode tag) cb₁ ck,liveAt m v j (validCode tag) cb₂ cl]
   cases tag with
   | false =>
-    apply viaCall m twin r c.base
+    apply viaCall m wOK twin r c.base
     · rw [recur,eval (recurFin _ _ _) (childClosed _ _),codeAt,child,off,Tags.apBot,Tags.apBot]
     · rw [recur,eval (recurFin _ _ _) (childClosed _ _),codeAt,child,off,Tags.apBot,Tags.apBot]
   | true =>
@@ -111,13 +141,13 @@ theorem noLive {e h} (v : Has 0 [] e (reader W)) : ¬ Next (live e) h := by
     · contradiction
     · exact trivial
     · by_cases sig : on m k
-      · apply viaCall m twin r (show bit.rel big big from Iff.rfl)
+      · apply viaCall m wOK twin r (show bit.rel big big from Iff.rfl)
         · rw [recur,eval (recurFin _ _ _) (childClosed _ _)]
           exact loud m i cb₁ ck sig
         · rw [recur,eval (recurFin _ _ _) (childClosed _ _)]
-          exact loud m j cb₂ cl ((agreeOn m r).mp sig)
+          exact loud m j cb₂ cl ((agreeOn m ck cl r).mp sig)
       · have offL := quiet v i sig (recur big b k)
-        have offR := quiet v j (mt (agreeOn m r).mpr sig) (recur big b' l)
+        have offR := quiet v j (mt (agreeOn m ck cl r).mpr sig) (recur big b' l)
         exact iff_of_true offL offR
 
 theorem noCase {z e h} (v : Has 0 [] e (reader W)) :

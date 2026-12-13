@@ -11,14 +11,15 @@ open Tags.Boundary (finId)
 def endo := Ty.arr (.var 0) (.var 0)
 def wordBody := Ty.arr endo (.arr endo endo)
 def W := Ty.all wordBody
-def K := Ty.all (.arr (.arr (.var 0) (.var 1))
-  (.arr (.arr (.var 0) W) (.arr (.var 0) (.var 1))))
+def channel (q : Ty) := Ty.all (.arr (.arr (.var 0) (.var 1))
+  (.arr (.arr (.var 0) q) (.arr (.var 0) (.var 1))))
+def K := channel W
 def N := Ty.all (.arr (.var 0) (.arr K (.var 0)))
 
 theorem wordBodyOK : Fibre.Body wordBody :=
   .arr (.arr (.var 0) (.var 0)) (.arr (.arr (.var 0) (.var 0)) (.arr (.var 0) (.var 0)))
 theorem wOK : W.ok 0 := by simp [W,wordBody,endo,Ty.ok]
-theorem nOK : N.ok 0 := by simp [N,K,W,wordBody,endo,Ty.ok]
+theorem nOK : N.ok 0 := by simp [N,K,channel,W,wordBody,endo,Ty.ok]
 
 theorem constant {a} (v : Ty.ok 0 a) (c : Can) (ρ) :
     holds True a (insertAt 0 c ρ) = holds True a ρ := by
@@ -54,6 +55,17 @@ theorem inspectEq {x y} (h : R W x y) : inspect x = inspect y := by
 
 def simple (x : D) := x = bot ∨ ∃ n, x = point (token n)
 
+theorem simpleStep {x} (p : simple x) : simple (ap Numerals.step x) := by
+  rcases p with rfl | ⟨n,rfl⟩
+  · left
+    rw [Numerals.step,eval Numerals.shiftFin cb]
+    rfl
+  · right
+    refine ⟨n+1,?_⟩
+    have e := Numerals.advances (n+1)
+    rw [Numerals.loop,Numerals.advances n] at e
+    exact e
+
 /-- Inspecting a self-related word cannot certify two different lengths.
 The default tag admits the candidate of single codes and bottom. -/
 theorem simpleInspect {w} (h : R W w w) : simple (inspect w) := by
@@ -66,15 +78,7 @@ theorem simpleInspect {w} (h : R W w w) : simple (inspect w) := by
   have b : Fibre.arrow c.rel c.rel Numerals.step Numerals.step := by
     intro x y _ _ p
     change simple (ap Numerals.step x)
-    rcases show simple x from p with rfl | ⟨n,rfl⟩
-    · left
-      rw [Numerals.step,eval Numerals.shiftFin cb]
-      rfl
-    · right
-      refine ⟨n+1,?_⟩
-      have e := Numerals.advances (n+1)
-      rw [Numerals.loop,Numerals.advances n] at e
-      exact e
+    exact simpleStep p
   exact h false c (Or.inl rfl) _ _ resetClosed resetClosed a
     _ _ Numerals.stepClosed Numerals.stepClosed b start start (cp _) (cp _)
     (show simple (point (token 0)) from Or.inr ⟨0,rfl⟩)
