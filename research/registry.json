@@ -610,6 +610,49 @@
       "reviews": [
         "reviews/instances.md"
       ]
+    },
+    {
+      "id": "A020",
+      "title": "Observe the step at a fresh result variable",
+      "status": "completed",
+      "path": "research/approaches/A020.md",
+      "owner": "17-T",
+      "next_step": "Study the tests needed by the binder at the application site.",
+      "depends_on": [
+        "C002",
+        "C015"
+      ],
+      "evidence": [
+        "notes/algebra.md",
+        "formal/FrontierResearch/Algebra/Law.lean",
+        "formal/FrontierResearch/Algebra/Observe.lean",
+        "formal/FrontierResearch/Algebra/Step.lean"
+      ],
+      "reviews": [
+        "reviews/algebra.md"
+      ]
+    },
+    {
+      "id": "C016",
+      "title": "Force a type application in the constructor or recursor",
+      "status": "established",
+      "path": "research/claims/C016.md",
+      "owner": "17-T",
+      "next_step": "Remove the restriction on the two programs without losing reflection.",
+      "depends_on": [
+        "A020"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Algebra/Bound.lean",
+        "formal/FrontierResearch/Algebra/Collect.lean",
+        "formal/FrontierResearch/Algebra/Typing.lean",
+        "formal/FrontierResearch/Algebra/Controls.lean",
+        "formal/FrontierResearch.lean",
+        "results/algebra.md"
+      ],
+      "reviews": [
+        "reviews/algebra.md"
+      ]
     }
   ]
 }

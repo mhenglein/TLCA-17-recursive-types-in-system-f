@@ -2,7 +2,7 @@
 
 [Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
-**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. [Theorem 9](research/claims/C015.md) applies to every finite carrier if the two programs use only the type arguments described below. The unrestricted problem remains open.
+**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. [Theorem 9](research/claims/C015.md) applies to every finite carrier if the two maps use only the type arguments described below. [Theorem 10](research/claims/C016.md) gives the same restriction directly on the constructor and recursor. The unrestricted problem remains open.
 
 ## What does the test ask?
 
@@ -54,6 +54,8 @@ In a type application such as `f[U]`, U is the type argument. [Theorem 9](resear
 
 - It refers to a type variable introduced by a surrounding type abstraction in the program. For example, `ΛB. ... f[B → B] ...` does this.
 - It has a quantifier whose bound variable occurs both positively and negatively. The fixed instance `∀B. B → B` does this.
+
+The same condition holds for the [original constructor and recursor](research/claims/C016.md). This matters because building D from the recursor introduces a new type application at P(T). The [direct test](notes/algebra.md) uses only the equation with a fresh result type and a variable for the step.
 
 The [proof](notes/polar.md) chooses finitely many tests from the two programs. A [checked counterexample](formal/FrontierResearch/Instances/Controls.lean) shows where a direct extension fails. The presence of one of these type arguments does not establish an embedding.
 

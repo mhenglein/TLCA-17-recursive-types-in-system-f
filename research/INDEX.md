@@ -82,6 +82,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-S
   - Next: Test how to admit a binder of both signs.
 
+- [A020: Observe the step at a fresh result variable](../research/approaches/A020.md) (completed)
+  - Owner: 17-T
+  - Next: Study the tests needed by the binder at the application site.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -139,6 +143,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C015: Exclude every carrier for a restricted set of type applications](../research/claims/C015.md) (established)
   - Owner: 17-S
   - Next: Study what the receiving quantifier requires of an instance.
+
+- [C016: Force a type application in the constructor or recursor](../research/claims/C016.md) (established)
+  - Owner: 17-T
+  - Next: Remove the restriction on the two programs without losing reflection.
 
 ## Experiments
 

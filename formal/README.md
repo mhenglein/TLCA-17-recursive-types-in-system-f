@@ -60,3 +60,9 @@ The proofs concern one strictly positive scheme. Each negative result restricts 
 [Program](FrontierResearch/Instances/Program.lean) defines `uses us k m`. The list us contains the fixed instances to use under k layers of type abstraction. A variable always qualifies. A compound must come from this list after weakening, and its binders must each have a single sign. Type annotations on term abstractions need no such test.
 
 [Table](FrontierResearch/Instances/Table.lean) proves finiteness at arbitrary types for each finite table of the given kind. [Variance](FrontierResearch/Instances/Variance.lean) proves stability at the selected instances. [Bound](FrontierResearch/Instances/Bound.lean) uses just the open left inverse. [Controls](FrontierResearch/Instances/Controls.lean) checks an inhabited reverse pair, index shifts, and a mixed binder whose relation really changes. The public statements are `instance_bound`, `instance_controls` and `mixed_binder_changes`.
+
+## The open computation at a fresh result type
+
+[Law](FrontierResearch/Algebra/Law.lean) shifts the terms under a fresh type variable Y and two term variables g and x. [Typing](FrontierResearch/Algebra/Typing.lean) checks both sides at Y. [Observe](FrontierResearch/Algebra/Observe.lean) reduces a failed test to the final type variable. [Step](FrontierResearch/Algebra/Step.lean) uses that test in the step supplied to R. [Bound](FrontierResearch/Algebra/Bound.lean) proves that related codes give related inputs without requiring T or P(T) as an entry in the list.
+
+[Collect](FrontierResearch/Algebra/Collect.lean) extracts the shared list from either pair of programs. [Controls](FrontierResearch/Algebra/Controls.lean) exhibits terms of the required types at ∀B. B and excludes the open computation for this pair. The public declarations are `map_instance_required`, `recursor_instance_required`, `recursor_instance_control` and `open_rule_typed`.

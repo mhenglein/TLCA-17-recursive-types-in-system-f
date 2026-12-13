@@ -601,42 +601,40 @@ There is no restriction on $T$, term annotations or conversion steps.
 Evaluating at this type and its identity on $Z$ gives the reverse embedding
 of Section 2. The instance $I=\forall B.B\To B$ fails the sign test.
 
-\textbf{Proof.} Use pairs as in Section 6. At each of the four tags use
-the same finite list of relations with finitely many rows, each containing
-$M=\{(\bot,\bot),(H,H)\}$. Include $M$ itself and the total relation.
-Assign free variables tag 0 and $M$.
+\textbf{Proof.} Interpret a universal by testing its body for every pair
+of a tag $i=0,1,2,3$ ($0=\bot$) and a relation from a common finite list $L$. Write
+$[U]_{L,\rho}$ for the resulting binary relation on values at type $U$.
+Use the arrow and variable clauses of Section 6. Put
+$M=\{(\bot,\bot),(H,H)\}$, write $\top$ for the total relation, and
+give \emph{every} free parameter tag 0 and relation $M$ in $\rho_0$.
 
-Every type has finitely many rows under any assignment from the list.
-At arrows use Section 6. At a universal record, for each tag and list
-entry, the body row of the value applied to that tag. There are only
-finitely many such tuples. Both constant values relate to themselves
-at every type since they ignore their inputs. At the initial assignment
-$H$ never relates to $\bot$. Supply bottoms at arrows and choose $M$ at binders.
+Collect all compound arguments $U$ from the two programs in a finite set $E$,
+undoing shifts under surrounding type abstractions. The fixedness hypothesis
+makes this possible. First take $L_0=\{M,\top\}$, then set
+\[
+                L=L_0\cup\{[U]_{L_0,\rho_0}:U\in E\}.
+\]
+By the two lemmas in Section 13, all entries have finitely many rows and
+contain $M$. Also $[U]_{L,\rho_0}=[U]_{L_0,\rho_0}$ for each $U\in E$.
+The relation stays the same under local binders since $U$ cannot mention them.
+Thus each compound instance has its tag 0 and relation in the test. Each
+variable instance uses its assigned pair. This justifies the typing
+argument of Section 6 for $C,D$. Only the original programs need this list.
+Section 4 interprets conversion independently, even if a reduction creates
+unlisted instances.
 
-At fixed assignments the relation of a permitted fixed type is independent
-of the list. Increasing a variable's relation enlarges the interpretation
-for positive occurrences only and shrinks it for negative occurrences only.
-Induct for both signs. Arrow domains reverse the directions and a universal
-tests the same assignments on both sides. Thus at each tag $M$ suffices at
-a positive binder, the total relation at a negative one. Apply this recursively.
-Collect the programs' fixed arguments, undoing the shifts under surrounding
-type abstractions. Compute their relations with just the two extremes.
-Add these relations to the list. They retain their meanings, also under
-local binders by weakening.
+Let $S=[T]_{L,\rho_0}$. By Section 13 this relation has finitely many rows,
+$S(H,H)$ holds and $S(H,\bot)$ fails. For $i=1,2$ let $X_i(v)$ return $v$
+at tag $i$ and bottom elsewhere, ignoring the term input. Use the single-token
+guard of Section 7. Put $e_i(v)=C\,X_i(v)$ in the model. If $S(v,v)$, then
+$X_i(v)$ relates to itself at $P(T)$, so $S(e_i(v),e_i(v))$ by typing $C$.
 
-Thus the typing argument in Section 6 applies to $C,D$. Substitution of
-a type's relation follows by induction on the body, renaming at binders.
-Only the two original programs need the list. Section 4 interprets raw
-conversion independently, even if reduction creates unlisted instances.
-
-Write $S$ for the relation at the whole $T$ in this single test. For $i=1,2$
-let $X_i(v)$ return $v$ at tag $i$ and bottom elsewhere, ignoring the term
-input (the guard of Section 7). Put $e_i(v)=C\,X_i(v)$. By typing $C$,
-self-related $v$ give self-related codes. If $S(e_i(v),e_j(w))$, typing $D$
-and the equation give related inputs. Test at tag $i$ on bottoms to get
-$S(v,w)$ if $i=j$, and $S(v,\bot)$ otherwise. So $v_0=e_2(H)$ and
-$v_{n+1}=e_1(v_n)$ are self-related, but relating an earlier to a later term
-would give $S(H,\bot)$ by descent. Their rows differ, a contradiction. \hfill$\square$
+If $S(e_i(v),e_j(w))$, typing $D$ and the open equation give related inputs.
+Test at tag $i$ on bottoms to get $S(v,w)$ if $i=j$, and $S(v,\bot)$ otherwise.
+Put $v_0=e_2(H)$ and $v_{n+1}=e_1(v_n)$. All are self-related.
+For $i<j$, $S(v_i,v_j)$ would imply $S(v_0,v_{j-i})$ by $i$ applications
+of the first case, then $S(H,\bot)$ by the second. The rows differ on
+$v_j$. This contradicts finiteness. \hfill$\square$
 
 \small
 \textbf{Why the sign matters.} At $I$ compare two values ignoring the tag,
@@ -671,8 +669,8 @@ both signs. The instances written in the equation do not count.
              C\,p=p[W]\,\id_Z,\qquad R[Y]\,g\,z=z[Y].
 \]
 Both programs have the required types. They use only $W$ and $Y$ as type
-arguments. Hence they cannot satisfy the equation, even though $Z$ has no
-closed inhabitants. The equation tests an open input.
+arguments. Hence they cannot satisfy the equation, even at this empty type.
+The equation tests an open input.
 
 \textbf{Proof.} Suppose all arguments in $C,R$ pass the restriction.
 Form the list of Section 11 for these two programs. For any pair of inputs
@@ -681,35 +679,109 @@ related at $P(T)$. Operations on pairs below act on each side separately.
 
 If the inputs fail, choose a tag $i$ and a pair $b$ of term inputs so that
 $x[i]\,b$ fails at $T$. Here $[i]$ denotes semantic application to a tag.
-The total relation is available at every tag, so $b$ can be arbitrary
-in a test of $P(T)$.
+The witnessing relation for $B$ is contained in $\top$. We can use
+$\top$ at the same tag since $B$ is fresh for $T$. Thus this test is valid
+on these same inputs for every $P(X)$ with $X$ in place of $T$.
 
-Follow this failure down the spine of $T$. At an arrow retain a related
-pair of arguments witnessing failure. At a universal retain the tag and
-relation witnessing it. The last variable has a relation $Q$ in the list.
-The recorded applications give a pair of functions $k$ taking every
-related pair at $T$ into $Q$, but sending $x[i]\,b$ outside $Q$.
-Indeed, start with identity at the last variable and precompose with
-application to each retained argument or tag in reverse order.
-Section 4 supplies these functions in the model.
+\textbf{Observation.} Induct on the type of a failed pair $z$ under an
+assignment from the list. We construct $Q\in L$ and two functions $k_1,k_2$
+that take every related pair into $Q$ but send $z$ outside $Q$.
+At a variable use its relation and two identities.
+At an arrow pick related arguments $a_1,a_2$ witnessing failure.
+Apply induction to the failed outputs, obtaining $Q,h_1,h_2$. Set
+$k_s(v)=h_s(v\,a_s)$ for $s=1,2$. Related functions give related outputs
+on those same arguments, whereas $z$ gives the failed outputs.
+At a universal choose a witnessing tag and relation, extend the assignment,
+and repeat this construction with that tag for both arguments.
+These functions exist by Section 4. Apply this to $z=x[i]\,b$.
 
-Assign $Y$ tag 0 and relation $Q$. Give $g$ the pair of semantic values
+Assign $Y$ tag 0 and relation $Q$. Give $g$ the semantic values
 \[
-              g[X]\,j\,r\,p=k\bigl(j\,(p[i]\,b)\bigr).
+              g_s[X]\,j\,r\,p=k_s\bigl(j\,(p[i]\,b_s)\bigr)
+              \qquad (s=1,2).
 \]
-This passes $G(Y)$ for every allowed $X$. Related $p$ give related
-outputs at $X$ by the total test at tag $i$, and $j$ takes them to $T$.
-The step ignores $r$ and the tag of $X$.
+They pass $G(Y)$ for every allowed $X$. Related $p$ give related
+outputs at $X$ by the total test at tag $i$, and related $j$ take them to $T$.
 
-Typing $R$ with these steps and the related codes puts the left side
-in $Q$. Raw conversion gives the same values on the right. The supplied
-map is identity, so the right side is $k(x[i]\,b)$, a contradiction.
-We never need the relation at $T$ to be a list entry. This proves reflection,
-so the same sequence as in Section 11 finishes the proof. \hfill$\square$
+Typing $R$ puts the left side in $Q$. The open equation holds on each side
+in the raw model of Section 4 for arbitrary values of $g,x$, including these
+semantic steps. Even if $[T]_{L,\rho_0}$ is unlisted, $g_s$ ignores the tag
+of $T$ and the recursive call. The supplied map is identity. Thus the right
+side gives $k_s(z_s)$, outside $Q$ as a pair, a contradiction.
+This proves reflection, so the sequence in Section 11 finishes the proof. \hfill$\square$
 
 \small
 \lean{Algebra/Law}{Law}, \lean{Algebra/Typing}{bothTyped},
 \lean{Algebra/Observe}{observe}, \lean{Algebra/Step}{related},
 \lean{Algebra/Bound}{reflect}, \lean{Algebra/Collect}{programs}
 and \lean{Algebra/Controls}{control} check the proof and example.
+
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{13 \quad Why the finite list works}
+Use $[U]_{L,\rho}$ as in Section 11. Call a list admissible if it is finite,
+includes $M,\top$ and each entry contains $M$ and has finitely many rows.
+The list $L_0$ is admissible. Its entries have at most three rows.
+A row at $x$ of a relation $S$ is the predicate $y\mapsto S(x,y)$.
+
+\textbf{Lemma 1.} For every System F type $U$, every admissible list $L$ and
+every assignment $\rho$ of entries of $L$, the relation $[U]_{L,\rho}$ has
+finitely many rows and contains $M$. Under $\rho_0$ it excludes $(H,\bot)$.
+
+\textbf{Proof.} Induct on $U$. Variables use their entries directly.
+At an arrow write $A,D$ for the two relations on the domain and result.
+Fix the left function $f$. For each value $x$, take $p=A(x,-)$ and
+$q=D(f\,x,-)$. Both come from fixed finite sets by induction.
+The row at $f$ is the conjunction over the pairs $(p,q)$ that occur of
+\[
+                   g\longmapsto \forall y.\ p(y)\Rightarrow q(g\,y).
+\]
+There are finitely many subsets of the set of pairs. At a universal,
+fix $f$. For each tag $i$ and each entry $Q$, record the row of the
+body at $f[i]$ with the bound variable assigned $Q$. The tuple determines
+the row at $f$ by testing $g[i]$ against each corresponding predicate.
+There are finitely many positions and finitely many choices at each position.
+
+At arrows and universals both $\bot$ and $H$ ignore every input, so the
+induction hypothesis on the result or body gives the two diagonal pairs.
+At $\rho_0$, separation follows by giving an arrow the related inputs
+$(\bot,\bot)$, or by testing a universal at tag 0 and $M$, which keeps
+the assignment constant. Both give the forbidden pair one step down.
+\hfill$\square$
+
+\textbf{Lemma 2.} Suppose each binder of $U$ uses its variable at most at
+one sign. For any two admissible lists and the same assignment to free
+variables, the relations at $U$ are equal.
+
+\textbf{Proof.} First fix the list. Replacing one variable's relation by
+a larger one enlarges the interpretation if all its occurrences are
+positive, and shrinks it if all are negative. Induct simultaneously.
+At that variable use inclusion, and at other variables equality.
+At an arrow the domain reverses inclusion and the result preserves it.
+At a binder rename to avoid capture and use the same test pairs before and
+after the change.
+
+Now induct on $U$ comparing the lists. Variables agree, and both parts of
+an arrow agree separately. At a universal, for each tag within either list
+the test at $M$ implies all others for a positive variable, and that at
+$\top$ implies all others for a negative one. Choose either if absent.
+This extreme itself occurs in both lists. The body has the same relation
+for that assignment by induction. Thus the entire tests agree. \hfill$\square$
+
+\textbf{Typing lemma.} For any admissible $L$, a typed program sends
+related environments to related results if every type argument at its
+application site has an allowed tag and relation under all local extensions
+of the initial assignment. Induct on typing. Variables use the environment,
+term application uses the arrow test and the two abstractions extend the
+environment by the tested inputs. Type application selects the allowed
+pair for its argument and uses substitution as follows.
+
+At a type application the interpretation of a substituted body is the body
+relation with the variable assigned the supplied type's relation.
+Induct on the body. At a variable this is lookup, at an arrow substitute on
+both sides, and at a fresh binder extend by each tag and entry as before.
+The fresh variable does not occur in the supplied type, so this extension
+leaves its interpretation unchanged. See \lean{Lattice/Relation}{substitute},
+\lean{Instances/Program}{outer} and \lean{Instances/Variance}{vary}.
 \end{document}
