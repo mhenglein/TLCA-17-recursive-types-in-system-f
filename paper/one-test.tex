@@ -22,9 +22,9 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. We spell out a necessary consequence. The question remains open here.
+[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). Arbitrary nested quantifiers remain open.
 
-\textbf{Theorem.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
+\textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
 the open computation rule by $\beta\eta$ conversion. Then there are two
 such terms $S,L:T\To T$ with
@@ -106,7 +106,7 @@ principle [3, Conj.~5.5] would suffice. No such principle is assumed here.
 Excluding a pair here would rule out a universal definition. Finding one here would still leave other operators to check.
 
 \small
-\textbf{Proof guide.} \lean{SystemF}{Conv} defines conversion.
+\textbf{Proof guide.} \lean{SystemF}{Conv} defines raw conversion. \lean{Mendler}{mendler\_embedding} checks the step.
 \lean{Split}{selfEmbedding} constructs the pair.
 \lean{Split}{cancelOuter} and \lean{Split}{collapse} give the forbidden equation.
 \lean{Erase}{collision} performs the untyped substitution.
@@ -118,4 +118,106 @@ Lean uses a \lean{Model}{filter model} to separate variables. See the \href{\rep
 [2] Z. Sp\l awski and P. Urzyczyn, \href{https://doi.org/10.1145/317636.317789}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See also the \href{\repo/blob/main/sources/README.md}{source audit}.
 
 [3] L. R\'egnier and P. Urzyczyn, \href{https://arxiv.org/abs/cs/0212005}{Retractions of Types with Many Atoms}, corrected version (2002), pp.~1--3, 13--15.
+\normalsize
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad A RESTRICTED IMPOSSIBILITY RESULT}}
+\sub{4 \quad Counting type arguments}
+
+Start at $T$. At an arrow move to its result. At a universal binder move
+to its body. Stop at a variable. Call this path the \emph{spine}. An occurrence
+is positive if its path from the root enters an even number of arrow domains.
+Otherwise it is negative.
+
+\textbf{Theorem 2.} If every universal binder outside the spine of $T$ is
+negative, no System F maps $C:P(T)\To T$ and $D:T\To P(T)$
+with no free term variables satisfy $D(C\,x)=x$ on a variable. Their internal instantiations are unrestricted.
+
+For example, $T=\forall A.\,(\forall B.\,B\To B)\To A$ has one spine binder.
+The other binder is negative. A test of $P(T)$ can request two distinct
+type arguments. Each spine test of $T$ can request only one. The point of the
+proof is to make this count valid even when programs use their arguments
+repeatedly.
+
+\textbf{A model.} We use finite observations to interpret the raw syntax.
+A token is $o$ or $U\Rightarrow a$, where $U$ is a finite list of tokens.
+Read $o$ also as $[]\Rightarrow o$. Write $a\preceq b$ if $a$ entails $b$.
+Take the least preorder with the arrow rule
+\[
+ (U\Rightarrow a)\preceq(V\Rightarrow b)
+ \quad\text{if}\quad a\preceq b\quad\text{and}\quad
+ \forall u\in U\ \exists v\in V.\ v\preceq u .
+\]
+Here either side may be the unfolded $o$. The converse follows by induction
+on the derivation, composing the witnesses at transitivity.
+Write $[U]$ for all consequences of members of $U$, and $[a]$ for a singleton
+closure. Values are sets closed under entailment. Put $\bot=\varnothing$.
+Application and abstraction are
+\[
+ F\,X=\{a:\exists U\subseteq X.\ (U\Rightarrow a)\in F\},\qquad
+ \lambda^* f=\{U\Rightarrow a:a\in f([U])\},
+\]
+where $U$ ranges over finite lists, and abstraction tests $o$ by its unfolding.
+In particular $[U\Rightarrow a]\,X$ equals $[a]$ if $U\subseteq X$ and
+$\bot$ otherwise. Also $[o]\,X=[o]$.
+
+Interpret a type argument by its assigned value (its \emph{tag}) if it is a
+variable, and by $\bot$ otherwise. Interpret both sorts of application and
+abstraction by the operations above. Ignore term annotations. Every observation
+of a term depends on finitely many membership facts about its inputs. For
+application combine the facts for the function and its finite list of requests.
+For abstraction test the body at the fixed input $[U]$. The variable and
+constant cases are immediate. This proves monotonicity too. The arrow rule
+now gives closure for abstraction, and its inversion gives closure for application.
+
+Finite dependence gives $(\lambda^* f)\,X=f(X)$ by taking $U$ large enough
+for each observation. The reverse inclusion from the finite test follows by
+monotonicity. The arrow rule gives $\lambda^*(X\mapsto F\,X)=F$ since
+$U\subseteq[V]$ is exactly the domain condition. Tag assignment commutes
+with substitution because a compound type stays compound. Structural
+induction on terms gives both substitution laws. Thus both $\beta$ and
+both $\eta$ rules preserve meaning under arbitrary value assignments.
+
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad WHY THE EXTRA ARGUMENT MATTERS}}
+
+\textbf{Typing.} Fix allowed tags $W$ including $\bot$. A candidate is any set
+of values containing $\bot$. Assign each type variable a candidate and,
+independently, a tag in $W$. Interpret variables by their candidates, arrows
+by functions taking members to members, and $\forall A.B$ by those $F$ for
+which $F\,w$ belongs to the interpretation of $B$ for every $w\in W$ and
+every candidate assigned to $A$. All interpretations contain $\bot$.
+They depend on the candidates and $W$, independently of the variable tags.
+
+A typed term maps satisfying environments to members. Induct on typing.
+The term rules follow from application and abstraction. Type abstraction
+extends both assignments. For instantiation use the tag of the supplied type
+and its whole candidate. Substitution for candidates follows by induction on
+types. This includes impredicative instances.
+
+\textbf{The extra test.} Let $n$ count the spine binders of $T$. Form
+$q_i$ by prefixing $i$ empty arrows to $[o]_{\rm list}\Rightarrow o$, where
+$[o]_{\rm list}$ is a one-element list. These tokens are pairwise incomparable.
+Inversion at the two differing positions would require the empty list to
+supply a singleton. Take $W$ to contain $\bot$ and the tags $[q_i]$ for
+$i\ge0$. Assign all free type variables the bottom tag and candidate $\{\bot\}$.
+
+Build $x$ as the closure of one token along the spine of $P(T)$. At each
+arrow request nothing. At successive universals request one token each,
+$q_n,q_{n-1},\ldots,q_0$. End in $o$. In a set of tags missing a required tag,
+every complete test ends at $\bot$, so $x$ passes. Over $W$, choose all the
+matching tags, bottom term arguments and candidates $\{\bot\}$. The result
+$[o]$ fails the final variable test.
+
+Now $C\,x$ passes at $T$ over every subset containing $\bot$ and at most
+$n$ other tags. Any failed test over $W$ would still fail on the subset of its
+spine tags and $\bot$. Indeed each supplied argument has a domain type with
+only positive universals. Membership there persists under shrinking. This
+follows by simultaneous induction with the negative case, which reverses
+inclusion. Arrows swap directions in their domains, and a positive universal
+has fewer tests. Thus $C\,x$ passes over $W$. Typing $D$ forces $D(C\,x)$
+to pass, contradicting equality to $x$. \hfill$\square$
+
+\small
+\lean{Tags/Bound}{noEmbedding} proves Theorem 2. For $(I\To A)\To A$,
+the binder in $I$ is positive off the spine. The argument does not cover it.
 \end{document}
