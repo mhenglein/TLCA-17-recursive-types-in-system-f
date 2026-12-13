@@ -507,3 +507,128 @@ print(counts)
 The output was `[162, 5, 4]`. Among 167 monotone tables preserving P, 162 sent both maxima to nonzero values and five sent at least one to zero. Four met (∗). The lower and upper contradictions were checked for every one of those four. The ordinary proof uses the full inclusion order, independently of this projection.
 
 The preserved pair is chosen for **one** endomorphism. Extra direct seeds do not affect it. With two independent endomorphisms the pairs need not agree, so this does not establish that extension or the general problem.
+
+## Two independent endomorphisms - equality on pairs of coordinates
+
+13 December 2026 · [issue 54](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/54) · ordinary proof pending independent review.
+
+### Result
+
+Take
+
+    J(Z)   = ∀A.A→∀B.(B→B)→(B→B)→B→Z→B
+    K(X,D) = ∀Z.(Z→Z)→Z→J(Z)→X→D→Z
+    N      = ∀X.X→∀D.(D→D)→K(X,D)→D.
+
+For every closed typed constructor c, the diagonal triple of w = c bottom passes the large interpretation of N below. Hence no closed typed c,r satisfy the [full open Mendler law](../research/claims/C031.md) at this carrier for any source body F. The equation uses raw term and type βη, with unrestricted explicit System F instantiation. The same proof allows **any finite list of independent B→B arguments and direct B seeds** between ∀B and Z→B, in any order. Membership only needs a closed constructor input type.
+
+The change is to use three copies of the semantic model. Instead of finding two enlargements separately for each function, require equality in positions 1,2 in one enlargement and 1,3 in the other. Every function preserving full equality preserves both of these weaker equalities. At the end we need accessibility in just one position.
+
+### Why the old one-copy implication fails
+
+Here only, use P,P₀,P₁,L,U, the keys, and test (∗) from the extra-seed proof. At the old small policy i, consider a semantic reader d[A] a [B] h g b z. Require key(i) in the B tag, α₀ in the seed b, (∗) for h, and β₀ in g H. When these requirements hold, emit u₀. Additionally emit all of p₀ if they hold and g H shows either α key. Take the union of the emissions, empty if silent. These are finite positive tests with closed outputs.
+
+The possible replies 0,u₀,p₀ all pass P₀ and L. At P₁, (∗) is impossible as in the preceding reader counterexample. At U, the input H is legal, so if g H shows β₀ it lies above a maximum and shows an α key. Any active reply is then p₀. Thus d passes the old small reader test. At the large test with B tag i and candidate P, use seed p₀ and the earlier function b(x) satisfying (∗) as h. Let g return u₀ if its input shows both α keys and 0 otherwise. It maps P to 0 and H to u₀. Take the other term inputs bottom. The reply is u₀ outside P. This refutes the old transfer implication, not membership under a different policy.
+
+### Three-copy interpretation and site check
+
+Use triples of closed values, application in each coordinate separately, and a **single** closed type tag at each quantifier, supplied by its structural code in all three coordinates. Write δx = (x,x,x) and 0 for bottom. A candidate is any predicate on triples containing δ0. An arrow tests all closed input triples in its domain. A universal tests every allowed tag and candidate. These are the clauses of [Rows.Relation](../formal/FrontierResearch/Rows/Relation.lean) with three indices. All interpretations contain δ0 by induction. No closure under projections, unions or increasing limits is required.
+
+For precision, use the original programs with the unmodified structural codes of [Diagonal](../formal/FrontierResearch/Diagonal/Code.lean). The following typing argument combines the pointwise term induction of [Rows.Typing](../formal/FrontierResearch/Rows/Typing.lean) with the actual instance check of [Diagonal.Typing](../formal/FrontierResearch/Diagonal/Typing.lean). It does not use the finite tag replacement of Rows.Typing.
+
+- Assign a common closed tag and an allowed triple predicate to each type variable. Assign each term variable a triple passing its type. Evaluate independently in the three resulting environments. Variables and applications follow directly. At a term abstraction extend the environments by the three entries of the same test triple. At a type abstraction extend all type environments by the same tag and use the same candidate assignment. The freshness rule keeps term assumptions valid. Evaluation of both abstractions follows coordinatewise from eval.
+- At a type application, the actual interpreted predicate of the argument must be allowed at its filled tag. The type substitution identity for triples follows by induction on the body, extending the same assignment at a universal and using the same arrow tests on both sides. The filled tag computation is unchanged.
+- Choose four distinct private tags i₀,i₁,i₂,T from [Supply](../formal/FrontierResearch/Probes/Supply.lean), wider than N, the free result tag R = other N, and every syntactic type argument of the two fixed programs. Each private tag and N has no detached closed proper subtree. In particular the two quantified suffixes of J still depend on Z, K depends on X,D and the D suffix depends on X. A compound filling to a private tag or N must be literal, since substituting any used free variable would insert a detached closed proper subtree even below a binder. Width excludes the private literals. Variables already have allowed predicates. All remaining tags except N are free. Thus it suffices to admit the actual interpretation of literal N. Since N is closed it is independent of the assignment.
+
+For a closed program the resulting value is its diagonal triple. Soundness of the open equation is ordinary [raw soundness](../formal/FrontierResearch/Diagonal/Sound.lean) in each coordinate. In particular this construction never tests equality of coordinates inside an individual semantic program.
+
+### Policies and the common pair
+
+Choose two distinct closed type codes e₀,e₁ with respective keys a₀,a₁. Put C = {0,e₀,e₁}. Within C only eⱼ shows aⱼ. Define
+
+    Δ    = {δx | x ∈ C}
+    E₁₂  = {(x,x,y) | x,y ∈ C}
+    E₁₃  = {(x,y,x) | x,y ∈ C}
+    M    = {δ0}.
+
+The two incomparable enlargements intersect in Δ. If a triple h maps Δ to Δ, on each x in C its three functions return the same element of C. Thus there is one map C→C describing all three restrictions. Acting on any triple in C³ preserves any pair of equal positions. In particular h maps E₁₂ to E₁₂ and E₁₃ to E₁₃. This argument applies independently to **both** endomorphisms without any commutation or agreement between them.
+
+The large policy allows the following candidates. Small policy i removes only Δ at the indicated i.
+
+| Common tag | Allowed predicates |
+| --- | --- |
+| Each i among i₀,i₁,i₂ | Δ, E₁₂, E₁₃ |
+| T | Δ alone |
+| N | Every candidate containing δw or some δvᵢ |
+| All others | All candidates |
+
+Here w is the raw constructor denotation applied to 0. The following vᵢ is a single semantic function used in each coordinate. At t,x,s,h,k in that order, it returns H precisely when all these observations hold, and 0 otherwise.
+
+    t shows key(i),
+    k[T] 0 0 0 e₀ 0 shows a₀,   k[T] 0 0 0 e₁ 0 shows a₁.
+
+It ignores x, s and h. The handler arguments preceding eⱼ are the zero endomorphism, zero seed and zero reader. The last argument is zero at D. Each gate is a finite conjunction of positive token tests at fixed closed inputs. Repeated [finAp, closedAbs and eval](../formal/FrontierResearch/Tags/Meaning.lean) give closed abstractions as before.
+
+### The probe and constructor pass the small tests
+
+Test δvᵢ in small policy i. Unless X has tag i all entries are zero. Otherwise X has predicate E₁₂ or E₁₃. The D test is arbitrary. For a passing handler triple k, define the three functions
+
+    fⱼ(y) = kⱼ[T] 0 0 0 y 0       (j = 1,2,3).
+
+Together they send the X predicate into Δ, since at T the output predicate is fixed and all the other inputs are bottom triples. In particular each fⱼ takes values in C on C, and all three functions agree there, by testing diagonal inputs.
+
+If even one probe fired, its fⱼ would fix e₀ and e₁ by the key tests. By agreement all three would fix both values. In E₁₂ test (e₀,e₀,e₁), and in E₁₃ test (e₀,e₁,e₀). Its image would be that same nonconstant triple, contradicting Δ. Therefore all three probes are silent. The result δ0 belongs to every D predicate.
+
+This proves that the actual small interpretation of N is allowed via δvᵢ. The site check now types c in each small policy. Supplying δ0 gives δw in all three small interpretations, without a premise about w.
+
+### Transfer with two endomorphisms
+
+Fix any Z predicate. Given a small reader and a large reader test, if the A candidate is the missing Δ, use E₁₂ instead. The input a remains valid and A does not occur again. If the B candidate is missing, test at both E₁₂ and E₁₃. By the common-pair calculation **each** supplied endomorphism preserves **both** predicates, and the seed belongs to both. The same reply therefore belongs to their intersection Δ. Available choices need no change. Even if A and B have the same tag the predicates are chosen independently. This proves small-to-large membership at J.
+
+For fixed X,D predicates a large K input consequently passes in the small policy. Every small Z choice is available in the large one, the reader passes there by transfer, and the other input tests are unchanged. Given a large N spine test choose i different from both its X and D tags. All its inputs pass in small policy i. Small membership of δw proves the result in the unchanged D predicate. This supplies the missing large membership and allows typing r.
+
+### Separation without communication between coordinates
+
+At X tag i with Δ and free D tag R with M, supply δ0 for x,h. Use the diagonal of the closed handler
+
+    k*[t] s z d x y = x if t shows key(T), and 0 otherwise.
+
+It passes since at T it sends Δ to Δ and elsewhere gives bottom. For one semantic value y write Oᵢ(y) for the ground observation on y[i] 0 [R] 0 k*. No triple passing N can satisfy Oᵢ even at its first position, since the test output belongs to M. But Oᵢ(vᵢ) holds, since k* returns each eⱼ on the corresponding input.
+
+At R choose the candidate of triples with **an accessible first entry**, using [Diagonal.answer](../formal/FrontierResearch/Diagonal/Test.lean) as in [Rows.Criterion](../formal/FrontierResearch/Rows/Criterion.lean). Use the same closed step in each coordinate. It takes the hidden tag t, map j, recursive function u and layer. It ignores the layer and returns grow(u w) if t shows key(N) and Oᵢ(j vᵢ) holds for each i. Otherwise it returns 0. This is the finite positive step of [Joins.Observe](../formal/FrontierResearch/Joins/Observe.lean), with the local observations just defined.
+
+If the first coordinate is silent, its 0 is accessible. Otherwise the common tag is N. For each i the triple j applied to δvᵢ satisfies Oᵢ at its first position. Thus δvᵢ cannot belong to the hidden candidate because j maps that candidate into N. The guard forces δw into it. Hence u applied to δw has an accessible first entry. That entry stays accessible under grow. No coordinate reads another one.
+
+Thus r[R] step w has an accessible first entry in its diagonal triple. In the open law take p = 0 and g = step at R. Identity fires every observation. In each coordinate [the raw computation](../formal/FrontierResearch/Joins/Criterion.lean) identifies that result with its own growth. At the accessible entry this contradicts noFix. This proves the exclusion.
+
+### Finite check and scope
+
+Python 3.9.6, no randomness or dependencies, parent a3c2de7. This control enumerates all triples of functions C→C, represented by their three outputs, and the cases where the first coordinate meets both key tests. It checks the common-pair implication and the obstruction at each mixed tuple. The proof above separately justifies the restriction to C and the accessibility argument.
+
+```python
+from itertools import product
+C = range(3)                  # 0, e0, e1
+triples = list(product(C, repeat=3))
+diag = {x for x in triples if x[0] == x[1] == x[2]}
+pairs = [{x for x in triples if x[0] == x[j]} for j in (1,2)]
+assert pairs[0] & pairs[1] == diag
+def preserves(f, X, Y):
+    return all(tuple(g[t] for g,t in zip(f,x)) in Y for x in X)
+def fires(g):
+    return g[1] == 1 and g[2] == 2
+count = marked = 0
+for f in product(triples, repeat=3):  # each component is a table on C
+    if not preserves(f,diag,diag):
+        continue
+    count += 1
+    assert all(preserves(f,X,X) for X in pairs)
+    if fires(f[0]):
+        assert all(map(fires,f))
+        marked += 1
+        assert not any(preserves(f,X,diag) for X in pairs)
+print(count,marked)
+```
+
+Output was `27 3`. Of 19,683 triples of tables, 27 preserve Δ. Three of those meet both key tests in the first coordinate, hence in all coordinates. None of the three sends either enlargement into Δ.
+
+No uniform exclusion for arbitrary N follows. The common-pair step uses the precise reader input types. The handler test also uses an X input and an independently fixed output predicate. The triple argument is an ordinary proof. It has not been formalized here.
