@@ -293,3 +293,6 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.fixed_arity
 #print axioms FrontierResearch.StageTests.arity_control
 #print axioms FrontierResearch.StageTests.steady_transfer
+#print axioms FrontierResearch.StageTests.mixed_mask
+#print axioms FrontierResearch.StageTests.command_typing
+#print axioms FrontierResearch.StageTests.sample_ports

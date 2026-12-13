@@ -1,3 +1,4 @@
+import FrontierResearch.OffSpine.Plans
 import FrontierResearch.BooleanPairing.Head.Law
 import FrontierResearch.ChildTransform.ReaderFamily
 import FrontierResearch.FiniteSpecialisation.AtTarget
@@ -1900,5 +1901,20 @@ theorem steady_transfer {D T : Type} (ap : D → D → D) (code : T → D)
     {W V : Policy T D} (p : lifts W V) {z : Test D} {j : Vec D}
     (sj : steady j) (ok : reader ap code V z j) : reader ap code W z j :=
   readerTransfer ap code p sj ok
+
+open F17.OffSpine F17.OffSpine.Arity F17.OffSpine.Arity.Mixed F17.Arrays F17.OffSpine.Transfer in
+theorem mixed_mask (d y i σ n) :
+    ¬rel (tests d y i) type (ext 0 (Answer d (cap d)) σ) (some (cap d)) n (lift row) :=
+  noLift d y i σ n
+
+open F17.OffSpine.Routing in
+theorem command_typing (n) : Has 0 [] (build n) (.arr carrier carrier) :=
+  typed n
+
+open F17.OffSpine.Routing in
+theorem sample_ports {xs : List Word} (len : 2 ≤ xs.length) (nd : xs.Nodup) :
+    ∃ j : Word → Port, ∀ t, OffSpine.Arity.Small xs.length
+      (fun i => ∃ w ∈ xs, i = index w ∧ coord w (j w) = t) :=
+  sample len nd
 
 end FrontierResearch.StageTests
