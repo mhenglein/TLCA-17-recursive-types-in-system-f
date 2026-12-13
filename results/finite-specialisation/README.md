@@ -64,3 +64,23 @@ Weak depth stays 64. These depths bound proof search only. The model
 descent has no fuel bound. No shared audit or aggregate changes.
 
 Fresh replay of Descent and Relative completed without diagnostics.
+
+## Target carrier
+
+Base 6a2ee43508b8efb9034c9812212174e270dfe8fb. Source revision
+a68bc5d097479dcd749002a0ca5370b3f8e9727c. Python 3.12 clean reproduction
+PASS using scripts/reproduce.py with output /tmp/fs62-target-a68bc5d.
+From formal on the pinned Lean toolchain run
+
+```sh
+lake build FrontierResearch.FiniteSpecialisation.AtTarget
+lake env lean ../results/finite-specialisation/TargetAudit.lean
+lake env leanchecker --fresh FrontierResearch.FiniteSpecialisation.AtTarget
+```
+
+Scoped build and exact audit PASS. Each of rt, ct, law, exclude and
+readers reports precisely propext, Classical.choice and Quot.sound.
+The proof uses explicit conversions with no search fuel. The full
+shared aggregate was not run.
+
+Fresh kernel replay of AtTarget PASS (exit 0).

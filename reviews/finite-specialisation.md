@@ -77,3 +77,23 @@ independent sign-off.
 The relative equation was checked separately at free U. It supplies
 no witness for the extra retraction. In particular interpreting d as
 a decoder just for reader inputs would change the type of its domain.
+
+## Target carrier review
+
+Independent read-only review of the target argument agreed on the
+mutual-retract criterion and the separate iterated examples. Two
+corrections to the review sketch are important. For f:B→C the action
+is T(B)→T(C), since the supplied step consumes maps to C. It is the
+handler transformation that runs backwards. Also the two initial
+carriers differ. Neither reader theorem alone gives both retracts at
+a common carrier. The proof in the note uses separate towers.
+
+Author readback at a68bc5d. The run wrapper uses d only, with y:U.
+The new make applies e to a package that instantiates k at U and
+passes the actual R, not an independent function variable. law uses
+Conv.replace on the inverse at the package and checks the exact
+Algebra.Law syntax. The closed typing proofs justify weakening and
+substitution under the two fresh assumptions. The Lean applications
+exclude the C045 class and both local carriers. The mutual closure and
+iteration proof are ordinary arguments. No arbitrary-carrier conclusion
+follows from inspecting these examples.
