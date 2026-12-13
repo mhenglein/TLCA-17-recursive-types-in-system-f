@@ -1,6 +1,6 @@
 # Existence, uniqueness and the original recursion equation
 
-13 December 2026 · [issue 36](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/36) · [Theorem 24](../output/pdf/one-test.pdf#page=39)
+13 December 2026 · [issue 36](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/36) · [Theorem 24](../output/pdf/one-test.pdf#page=34)
 
 ## Which equation?
 

@@ -13,6 +13,8 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Negative choices](negchoices.md) distinguishes the three polarity tests.
+- [Two-input selector](selector-unions.md) compares increasing and arbitrary unions and credits Pitts.
 - [Closed components](components.md) compares the invariant predicate proof with Pitts’s method.
 - [Case analysis with an abstract child](packages.md) distinguishes the word reader tests from the source rule.
 - [The mixed test](arrays.md) separates the finite alphabets in the model from the unrestricted instances in the equation.

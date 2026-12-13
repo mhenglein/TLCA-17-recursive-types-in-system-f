@@ -4,7 +4,7 @@
 
 ## First reader
 
-A fresh reader used [the original question](https://tlca.di.unito.it/opltlca/problem17.pdf) and the [paper](../output/pdf/one-test.pdf#page=39) without opening Lean. The reader recovered the types, the recurrence and the numeral equations. The main objection was to the phrase testing t at K(N) with candidate U. The closed N and an arbitrary candidate for a variable are different. The raw interpretations of the two applications agree because both tags are empty.
+A fresh reader used [the original question](https://tlca.di.unito.it/opltlca/problem17.pdf) and the [paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/16c2a590cd00712be5ff7ba2929eb71906632008/output/pdf/one-test.pdf#page=39) without opening Lean. The reader recovered the types, the recurrence and the numeral equations. The main objection was to the phrase testing t at K(N) with candidate U. The closed N and an arbitrary candidate for a variable are different. The raw interpretations of the two applications agree because both tags are empty.
 
 Section 41 now specifies the test at K with its free variable assigned U. It tests p and m separately at that candidate and explains why the raw result is exactly m[N] t. The reader also requested the fresh variables in the rule, the reason arbitrary raw substitutions are legal, the two colliding raw values, inclusion of depth zero, a precise spare position and the scope of the inequality notation. Sections 39-41 now spell these out. The [formal candidate argument](../formal/FrontierResearch/Interaction/Closed.lean) already uses the two tests separately.
 

@@ -1,8 +1,8 @@
 # Four tags and the scope of the negative result
 
-13 December 2026 · [issue 41](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/41) · [Theorem 30](../output/pdf/one-test.pdf#page=52)
+13 December 2026 · [issue 41](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/41) · [Theorem 30](../output/pdf/one-test.pdf#page=44)
 
-The problem is [TLCA 17](https://tlca.di.unito.it/opltlca/problem17.pdf), submitted by Paweł Urzyczyn in 1999. Use [Mendler, Cornell thesis 87-870, pp. 26–28, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5 and Proposition 5](icfp99.md) for the two functions in the step and the identity in the open equation. As in [Section 42](../output/pdf/one-test.pdf#page=42) the proof uses a fresh result type variable Y and an arbitrary step. It tests all finite depths d of one family of **carriers**. It does not require a compiler to choose a member of this family. The [P operator of Régnier and Urzyczyn, p. 3](https://arxiv.org/pdf/cs/0212005#page=3) occurs here inside the candidate carrier. Even with the source operator X the question about every finite carrier is separate.
+The problem is [TLCA 17](https://tlca.di.unito.it/opltlca/problem17.pdf), submitted by Paweł Urzyczyn in 1999. Use [Mendler, Cornell thesis 87-870, pp. 26–28, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5 and Proposition 5](icfp99.md) for the two functions in the step and the identity in the open equation. As in [Section 42](../output/pdf/one-test.pdf#page=36) the proof uses a fresh result type variable Y and an arbitrary step. It tests all finite depths d of one family of **carriers**. It does not require a compiler to choose a member of this family. The [P operator of Régnier and Urzyczyn, p. 3](https://arxiv.org/pdf/cs/0212005#page=3) occurs here inside the candidate carrier. Even with the source operator X the question about every finite carrier is separate.
 
 ## Prior work and chronology
 

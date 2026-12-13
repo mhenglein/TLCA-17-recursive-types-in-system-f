@@ -19,6 +19,6 @@ The new exports use exactly propext, Classical.choice and Quot.sound, except `hi
 - `hidden_shapes` verifies the Scott and P instances, including inhabitation for G and the conflict with the computation of [C025](../research/claims/C025.md).
 - `hidden_controls` gives a typed decoder at every constant shape. At identity it checks failure of the usual constructor and success with a different one.
 
-Tectonic rendered [38 pages](../output/pdf/one-test.pdf#page=37) without warnings. Pages 1, 37 and 38 were inspected visually. The 163 internal PDF link annotations and nine new Lean references resolve in the tree. The ten other targets are unchanged from the [prior check](tower.md).
+Tectonic rendered [38 pages](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/37d3a116f54137d05030cf1a623b0b7676435642/output/pdf/one-test.pdf#page=37) without warnings. Pages 1, 37 and 38 were inspected visually. The 163 internal PDF link annotations and nine new Lean references resolve in the tree. The ten other targets are unchanged from the [prior check](tower.md).
 
 Manuscript SHA-256 `f0076ff08880352c88a74776542250c59f4368cf9d00bf521c9927686d253580`. PDF SHA-256 `28a21072472b1847f6d557d698df058d687aaa5ef49c978bd6cdfbf74461291d`.

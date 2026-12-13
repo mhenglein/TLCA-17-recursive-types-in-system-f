@@ -1,6 +1,6 @@
 # Higher-order tests and the original recursive rule
 
-13 December 2026 · [issue 44](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/44) · [Theorem 32](../output/pdf/one-test.pdf#page=60)
+13 December 2026 · [issue 44](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/44) · [Theorem 32](../output/pdf/one-test.pdf#page=50)
 
 ## What the theorem tests
 

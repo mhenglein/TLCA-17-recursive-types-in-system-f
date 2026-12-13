@@ -1,6 +1,6 @@
 # Closed components and invariant predicates
 
-13 December 2026 · [issue 46](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/46) · [Theorem 34](../output/pdf/one-test.pdf#page=70)
+13 December 2026 · [issue 46](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/46) · [Theorem 34](../output/pdf/one-test.pdf#page=57)
 
 [Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) asks about recursive types. Theorem 34 uses the recursion rule of [Mendler 1987, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5](icfp99.md). It retains the identity and recursive call on an open input at a fresh result type. The extra conditions concern the representation N, including its own subtree occurrences. The source positivity condition is on a different type, the operator body F(X). See the [earlier rule comparison](diagonal.md). A one-sided retraction alone would not supply these hypotheses.
 

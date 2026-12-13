@@ -1,6 +1,6 @@
 # Finite layers and the pair construction
 
-13 December 2026 · [issue 34](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/34) · [Theorem 22](../output/pdf/one-test.pdf#page=35)
+13 December 2026 · [issue 34](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/34) · [Theorem 22](../output/pdf/one-test.pdf#page=30)
 
 **What we use from earlier work.** [Mendler, 1987](mendler.md), §3.1.1, pp. 26-28, admits the positive operator G(X)=∀A.A→(X→A)→A. The path to X crosses two arrow domains. [Spławski and Urzyczyn, 1999](icfp99.md), §§2.3-2.6, pp. 3-5 in the checked copy, distinguish iteration at a mapped argument from recursion with access to the predecessor. Their covariant and contravariant liftings in the cases for variables, arrows and ∀ give the structural operation used here. Lemma 4(a,b) gives the identity law in the two variances for non-interleaved fixed points. Our paper only uses the structural argument on ordinary System F bodies with no inner fixed point. Composition follows by the same simultaneous induction, reversing order at negative sign. We do not attribute a separate composition theorem to that lemma. The β depth bound in Theorem 16 on p. 11 does not impose our rank bound with η.
 

@@ -1,6 +1,6 @@
 # Review of the reader and call
 
-13 December 2026 · [issue 47](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/47) · [C040](../research/claims/C040.md) · [Theorem 35](../output/pdf/one-test.pdf#page=76)
+13 December 2026 · [issue 47](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/47) · [C040](../research/claims/C040.md) · [Theorem 35](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/deff940ad87dfbfa9c63485da4499af9533a0584/output/pdf/one-test.pdf#page=76)
 
 Two independent internal Codex readers worked read-only. Their source reviews are distinct from the [kernel replay](../results/packages.md). The [first reader](components.md) started with the original question and paper before opening Lean.
 

@@ -4,7 +4,7 @@
 
 ## First reader
 
-A fresh reader opened the [original question](https://tlca.di.unito.it/opltlca/problem17.pdf) and [paper](../output/pdf/one-test.pdf#page=42) before any Lean. The reader reconstructed the typed premise, exact tags, restricted candidates and the step producing an accessible tree that is its own child. The conclusion recovered was a necessary condition. The reader kept the remaining programs open.
+A fresh reader opened the [original question](https://tlca.di.unito.it/opltlca/problem17.pdf) and [paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/f46116274f28554d3fdbe629e917dc6d91f0f924/output/pdf/one-test.pdf#page=42) before any Lean. The reader reconstructed the typed premise, exact tags, restricted candidates and the step producing an accessible tree that is its own child. The conclusion recovered was a necessary condition. The reader kept the remaining programs open.
 
 The first reading flagged a possible unconditional inference that j H = H. That needs success of the test on j. Section 44 now makes the assumption explicit and uses closure under entailment. [The formal inference](../formal/FrontierResearch/Diagonal/Loop.lean) already takes both observations as premises. The reader also asked for precise definitions of the application and subtree tests, the closed substitution formula, a complete variance argument with shadowing and final variable, the transfer between policies, justification of reusing the tree predicate and the typing calculation for U. Sections 42–45 now give these arguments.
 

@@ -18,8 +18,8 @@ At [2b3a306](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/co
 | --- | --- |
 | [Public declarations](../formal/FrontierResearch.lean) | `420d6509e825e3095b0a40e9f54dee21334e4f81637164dcbbd40092a25b263d` |
 | [Audit](../formal/audit.json) | `8e59e20bdeef0245584b9fbbeef6971d7f657c79141b919f61783c44c59ec289` |
-| [Editable LaTeX](../paper/one-test.tex) | `e65002f470f56f4457fd26097a21f3095e18d865788e31477aa390f16ca5fdfc` |
-| [Working paper](../output/pdf/one-test.pdf#page=52) | `fbc6055d80509e925b47d752a515221b121f1690e260bb9e69bd5a7349b2e6ea` |
+| [Editable LaTeX](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/9cdb67f3dc7033e2d40e4f37ff0eefdd93f40727/paper/one-test.tex) | `e65002f470f56f4457fd26097a21f3095e18d865788e31477aa390f16ca5fdfc` |
+| [Working paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/9cdb67f3dc7033e2d40e4f37ff0eefdd93f40727/output/pdf/one-test.pdf#page=52) | `fbc6055d80509e925b47d752a515221b121f1690e260bb9e69bd5a7349b2e6ea` |
 
 ## Paper and scope
 

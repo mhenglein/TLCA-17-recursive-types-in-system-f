@@ -16,6 +16,6 @@ The six new exports each use propext, Classical.choice and Quot.sound, with no a
 - `scott_mutual` uses a different pair of maps to go the other way between the types.
 - `scott_controls` bundles the unequal-type example with a function fixing both constructors yet failing on a variable.
 
-Tectonic produced a [30-page paper](../output/pdf/one-test.pdf#page=30) without warnings. Pages 1, 22 and 30 were inspected visually. All 119 internal URL annotations and six new declaration references resolve in this tree. Nine external targets are unchanged from the [last check](continuation.md). The additional [TLCA 21 PDF](https://tlca.di.unito.it/opltlca/problem21.pdf) was opened and checked on p. 1. The documentation revision leaves the formal inputs unchanged.
+Tectonic produced a [30-page paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/81c998deae54d9c0382dbdb2c66ecbd30b845de2/output/pdf/one-test.pdf#page=30) without warnings. Pages 1, 22 and 30 were inspected visually. All 119 internal URL annotations and six new declaration references resolve in this tree. Nine external targets are unchanged from the [last check](continuation.md). The additional [TLCA 21 PDF](https://tlca.di.unito.it/opltlca/problem21.pdf) was opened and checked on p. 1. The documentation revision leaves the formal inputs unchanged.
 
 Manuscript SHA-256 `27e12140d06d93dd8307d3f1ebdbfab0df42a900bed2ad677ff6d55ace4f5368`. PDF SHA-256 `9be488bad3bc72df2e7694f72435525f2e6f47148a378a1d7d2dd05f58520e43`.

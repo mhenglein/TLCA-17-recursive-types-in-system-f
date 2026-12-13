@@ -6,7 +6,7 @@
 
 A fresh Codex reader worked from [Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) and the paper alone, before opening any Lean, records or reviews. The first reading of the draft (LaTeX SHA-256 `dd5b397f07888c4ae5aa199aaaeb813a9b8b8b42d397d45437ca985a05f0392f`) reconstructed the limited carrier family, the transformation, the comparison in both directions, the two smaller tests, separation of the probes and the successor contradiction. The reader found no direct counterexample but asked for seven clarifications before accepting the paper proof.
 
-1. [Section 62](../output/pdf/one-test.pdf#page=62) now separates the starting stage n, the choice at m≥n and the final stage r≥m. All earlier arguments still pass at r. The offset can depend on the actual list, and the X input stays fixed.
+1. [Section 62](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/9922be9ac05b340ff8559b8bf552e9c704a7da6e/output/pdf/one-test.pdf#page=62) now separates the starting stage n, the choice at m≥n and the final stage r≥m. All earlier arguments still pass at r. The offset can depend on the actual list, and the X input stays fixed.
 2. Section 63 verifies the countable union for a fixed option and stage. Every token in the main coordinate comes from one summand, and no summand has activity past the bound.
 3. Sections 63 and 64 specify diagonal tags of closed types. Key separation identifies each tag exactly. Arbitrary values remain available for raw conversion.
 4. Section 60 now explains how the whole annotation or argument transforms in the variable and compound cases, and how type and term lifting handle both binders. Section 52 supplies the argument excluding new occurrences of the literal N after substitution.

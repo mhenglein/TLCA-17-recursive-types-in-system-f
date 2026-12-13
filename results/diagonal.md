@@ -16,6 +16,6 @@ A fresh local `git clone --no-local` at [ad12361](https://github.com/mhenglein/T
 - `diagonal_iterator` exhibits the failure of unrestricted transfer for w, with a typed constructor, a required site, no proper closed subtree and a failed safety check.
 - `diagonal_pattern` verifies both the successful match and a mismatch under a binder. The actual w passes at N. `diagonal_application` checks the application in context, a passing receiver and failure of the result at the substituted type.
 
-Tectonic rendered the [45-page paper](../output/pdf/one-test.pdf#page=42) without warnings. I checked pages 1 and 42–45 visually. All 199 internal PDF links and 20 added Lean references resolve. The other ten PDF targets are unchanged from the [previous check](interaction.md).
+Tectonic rendered the [45-page paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/f46116274f28554d3fdbe629e917dc6d91f0f924/output/pdf/one-test.pdf#page=42) without warnings. I checked pages 1 and 42–45 visually. All 199 internal PDF links and 20 added Lean references resolve. The other ten PDF targets are unchanged from the [previous check](interaction.md).
 
 Manuscript SHA-256 `98a3242b62791b612fe35e3ae7062adc57d7e14879794aa61457dc28f06dbd8c`. PDF SHA-256 `74c5c309e4478e37df6b75d01fec0a6f49f11529c2d9cbf043a7d9bc29d92701`.

@@ -1,6 +1,6 @@
 # Functions of the answer and the scope of the test
 
-13 December 2026 · [issue 42](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/42) · [Theorem 31](../output/pdf/one-test.pdf#page=56)
+13 December 2026 · [issue 42](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/42) · [Theorem 31](../output/pdf/one-test.pdf#page=47)
 
 [Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) asks about **recursive** types. The construction for inductive types is a distinct result. [Mendler, Cornell thesis 87-870, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5, pp. 4–5](icfp99.md) give the two maps in the step, one back to the carrier and one for recursion. See [the precise judgment](diagonal.md). The question concerns a compositional definition on every allowed type operator and an equation on open inputs. We test only a necessary consequence, with an arbitrary step and a fresh result variable. We allow both β and both η equations. No principle comparing programs on closed arguments is used.
 

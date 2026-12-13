@@ -1,6 +1,6 @@
 # Review of closed components
 
-13 December 2026 · [issue 46](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/46) · [C039](../research/claims/C039.md) · [Theorem 34](../output/pdf/one-test.pdf#page=70)
+13 December 2026 · [issue 46](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/46) · [C039](../research/claims/C039.md) · [Theorem 34](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/deff940ad87dfbfa9c63485da4499af9533a0584/output/pdf/one-test.pdf#page=70)
 
 These are independent internal Codex readings. The readers had no write access. They did not run the shared build. [Verification](../results/components.md) records the separate kernel check.
 

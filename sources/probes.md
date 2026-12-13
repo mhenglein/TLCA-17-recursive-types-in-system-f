@@ -1,6 +1,6 @@
 # Which part of iteration remains after changing both programs?
 
-13 December 2026 · [issue 38](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/38) · [Theorems 26 and 27](../output/pdf/one-test.pdf#page=46)
+13 December 2026 · [issue 38](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/38) · [Theorems 26 and 27](../output/pdf/one-test.pdf#page=39)
 
 [Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) distinguishes the 1991 induction result from the 1987 recursion question. Use the least fixed point and the open R equation from [Mendler, §3.1.1, pp. 26–28](mendler.md). The identity body X meets the positivity condition, as does P(X) = ∀B.B→X. The tests here only need finite System F expressions. They impose no bound on impredicative instantiation.
 

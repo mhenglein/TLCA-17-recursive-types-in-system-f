@@ -1,6 +1,6 @@
 # Exact type arguments in the open recursion equation
 
-13 December 2026 · [issue 37](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/37) · [Theorem 25](../output/pdf/one-test.pdf#page=42)
+13 December 2026 · [issue 37](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/37) · [Theorem 25](../output/pdf/one-test.pdf#page=36)
 
 ## Which quantifiers matter?
 

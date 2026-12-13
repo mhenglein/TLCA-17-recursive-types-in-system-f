@@ -9,4 +9,4 @@ A fresh clean `git clone --no-local` of the proof passed `LEAN_NUM_THREADS=2 ./f
 | [Public statements](../formal/FrontierResearch.lean) | `0c5731eb5d66af4bfd1b8210744945990a52106661d93f4584ddfb33fa764e6a` |
 | [Axiom list](../formal/audit.json) | `559fdfee98fa6f099e474591a4e7879e656881636570e3777e7b33978ebe33e3` |
 
-Tectonic rendered [the paper](../output/pdf/one-test.pdf) with 11 pages. The first and last pages changed. Poppler found 38 link annotations, with all 33 links to files on main resolving in the checkout. The external sources and the pinned prior PDF are the same as in [the previous report](six.md). The 1999 paper's exact translation clauses remain unchecked.
+Tectonic rendered [the paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/f455c8a4bc1122785de410abe7b14a7bf6cb0ba8/output/pdf/one-test.pdf) with 11 pages. The first and last pages changed. Poppler found 38 link annotations, with all 33 links to files on main resolving in the checkout. The external sources and the pinned prior PDF are the same as in [the previous report](six.md). The 1999 paper's exact translation clauses remain unchecked.

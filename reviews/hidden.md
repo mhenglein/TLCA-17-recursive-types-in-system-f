@@ -4,7 +4,7 @@
 
 ## First reader
 
-A fresh agent read the [original](https://tlca.di.unito.it/opltlca/problem17.pdf), problem, state and [manuscript](../output/pdf/one-test.pdf#page=37) without opening any Lean, proof notes or reviews. The reader reconstructed both parts of the comparison. Equality at A and the two greatest steps distinguish the children. For the successors one can add the pair of distinct children at the hidden type only when the left step does not contain the ground token. Otherwise the smaller relation suffices since the greatest step ignores every argument. At the tag for M, j preserves both choices.
+A fresh agent read the [original](https://tlca.di.unito.it/opltlca/problem17.pdf), problem, state and [manuscript](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/37d3a116f54137d05030cf1a623b0b7676435642/output/pdf/one-test.pdf#page=37) without opening any Lean, proof notes or reviews. The reader reconstructed both parts of the comparison. Equality at A and the two greatest steps distinguish the children. For the successors one can add the pair of distinct children at the hidden type only when the left step does not contain the ground token. Otherwise the smaller relation suffices since the greatest step ignores every argument. At the tag for M, j preserves both choices.
 
 The reader confirmed the revised projection and bottom test on page 37. Page 38 now specifies membership of the step pair in the relation, why the ground token suffices, the equal outputs on the left and why the alternate identity constructor fails the required iteration law. These are clarifications to the same proof.
 

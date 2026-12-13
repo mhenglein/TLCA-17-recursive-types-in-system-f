@@ -17,6 +17,6 @@ Each of the five new exports uses exactly propext, Classical.choice and Quot.sou
 - `pack_reverse` excludes even a reverse embedding under the shape restriction of [C003](../research/claims/C003.md).
 - `pack_boundary` checks the selection equations on all numerals and the failure on a variable at the empty answer.
 
-Tectonic produced a [34-page paper](../output/pdf/one-test.pdf#page=33) without warnings. Pages 1, 33 and 34 were inspected visually. All 140 internal URL annotations and ten new Lean references resolve in this tree. The ten external targets are unchanged from the [previous check](axes.md). The documentation revision leaves all formal inputs unchanged.
+Tectonic produced a [34-page paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/5be909141bab7eaebea0f7b9117f870cd3857b34/output/pdf/one-test.pdf#page=33) without warnings. Pages 1, 33 and 34 were inspected visually. All 140 internal URL annotations and ten new Lean references resolve in this tree. The ten external targets are unchanged from the [previous check](axes.md). The documentation revision leaves all formal inputs unchanged.
 
 Manuscript SHA-256 `aaec521add62cc7b8e73dd64387e7e94beee75484b3261a8e46c38a8f7cd91fd`. PDF SHA-256 `7c7a25e4c7bb0a29211c700daba6b1fce88d347c3ab3a24e2a7a53a0dc219640`.

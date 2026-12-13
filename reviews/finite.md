@@ -1,6 +1,6 @@
 # Independent review of Theorem 30
 
-13 December 2026 · [issue 41](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/41) · [paper](../output/pdf/one-test.pdf#page=52) · [proof at 2b3a306](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/2b3a30611c96e5840511b4677df662570c178585)
+13 December 2026 · [issue 41](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/41) · [paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/9cdb67f3dc7033e2d40e4f37ff0eefdd93f40727/output/pdf/one-test.pdf#page=52) · [proof at 2b3a306](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/2b3a30611c96e5840511b4677df662570c178585)
 
 ## First reading before Lean
 

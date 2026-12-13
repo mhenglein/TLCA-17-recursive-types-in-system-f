@@ -176,15 +176,27 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A043: Vary every type choice across finite alphabets](../research/approaches/A043.md) (completed)
   - Owner: 17-AS
-  - Next: Test whether a quantified domain can be handled without losing the degree-zero estimate.
+  - Next: Use C038 for quantified negative domains. Test the remaining positive choice.
+
+- [A044: Isolate one failing auxiliary position per copy](../research/approaches/A044.md) (completed)
+  - Owner: 17-AT
+  - Next: Test whether actual programs obey a stronger bound at the first off-spine positive choice.
 
 - [A045: Recover actual type instances containing closed components](../research/approaches/A045.md) (completed)
   - Owner: 17-subtree
-  - Next: Try increasing unions at the selector with two inputs.
+  - Next: Use C041 for the single selector component. Test mixed components.
 
 - [A046: Give the hidden child a reader and a live call](../research/approaches/A046.md) (completed)
   - Owner: 17-construct
   - Next: Allow a transformation of the handler depending on the child.
+
+- [A047: Publish and compare the complete conventional article](../research/approaches/A047.md) (completed)
+  - Owner: 17-AV
+  - Next: Rebuild and compare the LaTeX and PDF at each subsequent paper update.
+
+- [A048: Recover a two-input selector by increasing unions](../research/approaches/A048.md) (completed)
+  - Owner: 17-selector-unions
+  - Next: Find a simultaneous predicate for the identity and selector tags.
 
 ## Claims
 
@@ -332,13 +344,21 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AS
   - Next: Seek an obstruction independent of the grammar of ordinary domains and the surrounding representation.
 
+- [C038: Negative choices in arbitrary ordinary domains](../research/claims/C038.md) (established)
+  - Owner: 17-AT
+  - Next: Separate failure of admission on semantic inputs from what a program can supply.
+
 - [C039: Three tests for carriers with closed components](../research/claims/C039.md) (established)
   - Owner: 17-subtree
-  - Next: Seek a uniform solution for an arbitrary finite family of component tags.
+  - Next: Compare multiple closed components at both signs beyond the single-component selectors.
 
 - [C040: Three exclusions for a child with a separate reader](../research/claims/C040.md) (established)
   - Owner: 17-construct
   - Next: Test whether one can remove the given factorization at the fixed word position type.
+
+- [C041: The two-input selector as a closed component at either sign](../research/claims/C041.md) (established)
+  - Owner: 17-selector-unions
+  - Next: Test both signs of more than one closed component.
 
 ## Experiments
 

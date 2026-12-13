@@ -15,7 +15,7 @@ All three exports use exactly propext, Classical.choice and Quot.sound.
 - `wrapped_church_control` checks a closed term at the example, both syntax exclusions and the theorem there.
 - `infinite_continuation_tests` checks the failure of the global finite count for both full tests in this example. It reuses the [raw numeral shift](../formal/FrontierResearch/Six/Infinite.lean) and checks membership in the present binary relations separately.
 
-Tectonic rendered the [29-page paper](../output/pdf/one-test.pdf#page=27) without warnings. Pages 1 and 27-29 were inspected visually. The PDF has 122 URL annotations. All 113 internal paths resolve in this tree and all 12 new declaration references point to named theorems. The remaining nine targets match the [previous external link check](markers.md) exactly. The integration edits do not change any formal input.
+Tectonic rendered the [29-page paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/dcd16bb37f12fad360ec468574bec9f0baaec5c7/output/pdf/one-test.pdf#page=27) without warnings. Pages 1 and 27-29 were inspected visually. The PDF has 122 URL annotations. All 113 internal paths resolve in this tree and all 12 new declaration references point to named theorems. The remaining nine targets match the [previous external link check](markers.md) exactly. The integration edits do not change any formal input.
 
 Manuscript SHA-256 `a6df4e4eb69f900defb58b5a69bfbf393edb032250b0767ee212ca4f51c619ab`. PDF SHA-256 `9d6b79292a32c2899e38650bc0b77458c20e599eedce657cbdf2917362bf7a9a`.
 

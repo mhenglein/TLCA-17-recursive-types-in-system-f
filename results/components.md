@@ -25,7 +25,7 @@ I used the [README command](../README.md#build-the-working-paper) with Tectonic 
 | --- | --- |
 | [Lean exports](../formal/FrontierResearch.lean) | `9c509e3581344da6b0a46eac76fd14e4ec570c6d10ed3c8144129348c941237b` |
 | [Axiom inventory](../formal/audit.json) | `da0b14a3f14d81f86e6efe7e8ff33f2959d0513d0a0b4bd27ca065e94f32e4d4` |
-| [LaTeX](../paper/one-test.tex) | `2f3480688895ce8de253f5af251eb5e96dbf3c67da9506ef291b178a9b298bdb` |
-| [PDF](../output/pdf/one-test.pdf) | `f0455fc473872224d49a2fc709d14be60b19e98cc759e8c04cf0b34b2b439985` |
+| [LaTeX](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/deff940ad87dfbfa9c63485da4499af9533a0584/paper/one-test.tex) | `2f3480688895ce8de253f5af251eb5e96dbf3c67da9506ef291b178a9b298bdb` |
+| [PDF](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/deff940ad87dfbfa9c63485da4499af9533a0584/output/pdf/one-test.pdf) | `f0455fc473872224d49a2fc709d14be60b19e98cc759e8c04cf0b34b2b439985` |
 
 The [issue record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/46) tracks public verification and the exact integration revision. The result uses all hypotheses of C039 and does not decide TLCA 17.

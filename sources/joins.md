@@ -1,8 +1,8 @@
 # An input that supplies a family of answers
 
-13 December 2026 · [issue 39](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/39) · [Theorems 28 and 29](../output/pdf/one-test.pdf#page=49)
+13 December 2026 · [issue 39](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/39) · [Theorems 28 and 29](../output/pdf/one-test.pdf#page=42)
 
-[Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) asks for recursion in Mendler's sense. The open law and types in [Section 42](../output/pdf/one-test.pdf#page=42) use [Mendler 1987, pp. 26–28, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5, pp. 4–5 of the checked copy](icfp99.md). Compare the iterator of their Proposition 3. No restriction on System F type applications is part of the input to the exclusion. The conclusion concerning an unsafe type application is about any proposed programs.
+[Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) asks for recursion in Mendler's sense. The open law and types in [Section 42](../output/pdf/one-test.pdf#page=36) use [Mendler 1987, pp. 26–28, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5, pp. 4–5 of the checked copy](icfp99.md). Compare the iterator of their Proposition 3. No restriction on System F type applications is part of the input to the exclusion. The conclusion concerning an unsafe type application is about any proposed programs.
 
 In [Régnier and Urzyczyn, p. 3](https://arxiv.org/pdf/cs/0212005#page=3), P(A) = ∀Z.Z→A occurs as the proposed body of a fixed point. In Theorem 29 it plays a different role. The source body used to check that the program types have inhabitants is just X. The candidate carrier takes a family P(B) as an argument inside another universal. That change allows one typed program to forward different responses at arbitrarily many requested types. The counterexample only concerns the test.
 

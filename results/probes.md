@@ -15,6 +15,6 @@ A fresh `git clone --no-local` of [d07d750](https://github.com/mhenglein/TLCA-17
 - `probes_mixed` checks the shape and propositional value of the mixed carrier, both program types and failure of the large test for every finite list of closed types different from the carrier.
 - `probes_no_transfer` checks distinctness, every smaller test and failed transfer for the same typed constructor at every positive length. The length is a universal natural variable. No bounded search.
 
-Tectonic rendered the [48-page paper](../output/pdf/one-test.pdf#page=46) without warnings. I checked pages 1 and 46–48 visually. All 216 internal PDF links and 17 new Lean references resolve. The ten external PDF targets are unchanged from the [previous check](diagonal.md).
+Tectonic rendered the [48-page paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/79e3019b6e2ef21da3011fed1d7e4c519bee35a4/output/pdf/one-test.pdf#page=46) without warnings. I checked pages 1 and 46–48 visually. All 216 internal PDF links and 17 new Lean references resolve. The ten external PDF targets are unchanged from the [previous check](diagonal.md).
 
 Manuscript SHA-256 `1bb442e7e1ce19e654b3d3e29632916ab66c4b0801ad19d44f89e41bd7c99c5b`. PDF SHA-256 `95d1fb8318397766a16869b5cc0bedc5a5455c94b2fc683c8c044ecba220a80c`.

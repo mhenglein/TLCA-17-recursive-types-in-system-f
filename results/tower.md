@@ -18,6 +18,6 @@ Each new export uses exactly propext, Classical.choice and Quot.sound.
 - `tower_loss` shows the first projection cannot reconstruct a variable at the iterator.
 - `tower_no_decoder` rules out all left inverses for this G constructor and any closed leaf type.
 
-Tectonic produced a [36-page paper](../output/pdf/one-test.pdf#page=35) without warnings. Pages 1, 35 and 36 were inspected visually. All 152 internal PDF annotations and eleven new Lean references resolve in this tree. The ten external targets are unchanged from the [previous check](packing.md). The documentation revision leaves all formal inputs unchanged.
+Tectonic produced a [36-page paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/22642dc0f7f1e5e435b7e458347df27c3dd5f2e2/output/pdf/one-test.pdf#page=35) without warnings. Pages 1, 35 and 36 were inspected visually. All 152 internal PDF annotations and eleven new Lean references resolve in this tree. The ten external targets are unchanged from the [previous check](packing.md). The documentation revision leaves all formal inputs unchanged.
 
 Manuscript SHA-256 `742751a0f3f732582a7069e3b2f2856c4861a0b5cde799c888015d7cb419a354`. PDF SHA-256 `7486e185c3c8026e5d0714d69c7e0ffaf3881c77ededd5a51a48524cd0003b12`.

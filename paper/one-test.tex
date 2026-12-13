@@ -1,30 +1,41 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=28mm,top=25mm,bottom=25mm]{geometry}
-\usepackage{amsmath,amssymb,xcolor}
-\definecolor{lake}{RGB}{0,83,109}
-\usepackage[colorlinks=true,urlcolor=lake,pdftitle={One test for Mendler recursion in System F}]{hyperref}
+% Standalone article. No external bibliography, styles or figures are needed.
+% With Tectonic 0.17.0 in this directory, rebuild with
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode one-test.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={One test for Mendler recursion in System F}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem*{auxlemma}{Lemma}
+\newtheorem*{corollary}{Corollary}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
 \newcommand{\lean}[2]{\href{\repo/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
-\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{lake}#1}\par\smallskip}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\To}{\rightarrow}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
 \raggedbottom
+\title{One test for Mendler recursion in System F}
+\author{}
+\date{TLCA 17 \quad Working paper \quad 13 December 2026}
+
 \begin{document}
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad WORKING PAPER \quad / \quad 13 DECEMBER 2026}}
-\par\medskip
-{\LARGE\bfseries One test for Mendler recursion in System F}\par
-\medskip
+\maketitle
+\begin{abstract}
 Can a finite type $T$ store any polymorphic function of type
-\[
+\begin{equation}\label{eq:operator}
                          P(T)=\forall B.\,B\To T
-\]
+\end{equation}
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. The question remains open.
+\cite[p.~3]{regnier}. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. Theorem 36 admits negative type choices in ordinary inputs. Theorem 37 permits a two-input selector at either sign. The question remains open.
+\end{abstract}
 
-\textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
+\begin{theorem}\label{theorem:1}
+For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
 the open computation rule by $\beta\eta$ conversion. Then there are two
 such terms $S,L:T\To T$ with
@@ -33,21 +44,24 @@ such terms $S,L:T\To T$ with
 \]
 for a variable $y:T$. In fact, $S$ packs a constant function and $L$ reads
 a function and tests it at the polymorphic identity.
+\end{theorem}
 
 We use pure explicit System F without extra constants or axioms. Equality means conversion with term and
 type $\beta$ and $\eta$. Instantiation allows quantified types. The type $T$ may have free type parameters.
 All displayed binders are fresh. Arrows associate to the right.
 
-\sub{1 \quad Getting the function back}
+\section{Getting the function back}\label{sec:1}
+
+\begin{proof}[Proof of Theorem 1]
 Write $C:P(T)\To T$ for the constructor. For a result type $A$, the
-Mendler recursor [4, Fig.~3.1] takes a step of type
+Mendler recursor \cite[Fig.~3.1]{mendler} takes a step of type
 \[
  G(A)=\forall X.\,(X\To T)\To(X\To A)\To P(X)\To A .
 \]
 Its type is $R:\forall A.\,G(A)\To T\To A$. Its equation is
-\[
+\begin{equation}\label{eq:rule-P}
  R[A]\,g\,(C\,x)=g[T]\,\id_T\,(R[A]\,g)\,x .
-\]
+\end{equation}
 A step can use both a map from $X$ to the carrier and a recursive call.
 Take $A=P(T)$ and ignore the recursive call. Choose
 \[
@@ -60,14 +74,13 @@ Then $D=R[P(T)]\,g:T\To P(T)$ satisfies
          =\Lambda B.\,x[B]=x.
 \]
 The last two steps use term $\eta$ and type $\eta$, respectively.
-In [2], Corollary 17 excludes Fold and Unfold by $\beta$ alone.
+In \cite{splawski}, Corollary 17 excludes Fold and Unfold by $\beta$ alone.
 Proposition 5 uses $\beta\eta$ to connect them to $R$. Our direct step
 needs just the computation above. The general $\beta\eta$ obstruction
 is their Conjecture 18.
 
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad ONE TEST FOR MENDLER RECURSION}}
-\sub{2 \quad A test that loses information}
+\section{A test that loses information}\label{sec:2}
+
 Let $I=\forall A.\,A\To A$ and $i=\Lambda A.\,\lambda a:A.\,a$.
 In the other direction we already have two maps
 \[
@@ -91,7 +104,8 @@ impossible for distinct variables by confluence of untyped $\beta\eta$
 reduction. The last substitution takes place entirely in the untyped calculus.
 It does not require an inhabitant of $T$.
 
-\sub{3 \quad Composing the maps}
+\section{Composing the maps}\label{sec:3}
+
 Set $S=C\circ K$ and $L=E\circ D$. Then
 $L\circ S=E\circ D\circ C\circ K=E\circ K=\id_T$.
 If $S\circ L=\id_T$, composing on the left with $D$ and on the right
@@ -100,32 +114,15 @@ with $C$ would give
  K\circ E=(D\circ C)\circ K\circ E\circ(D\circ C)
           =D\circ(S\circ L)\circ C=D\circ C=\id_{P(T)} .
 \]
-Section 2 rules this out. \hfill$\square$
+Section 2 rules this out.
+\end{proof}
 
 \textbf{What is missing?} We need to exclude this particular pair for
 every finite $T$, or find a way past the test. The general self-retraction
-principle [3, Conj.~5.5] would suffice. No such principle is assumed here.
+principle \cite[Conj.~5.5]{regnier} would suffice. No such principle is assumed here.
 Excluding a pair here would rule out a universal definition. Finding one here would still leave other operators to check.
 
-\small
-\textbf{Proof guide.} \lean{SystemF}{Conv} defines raw conversion. \lean{Mendler}{mendler\_embedding} checks the step.
-\lean{Split}{selfEmbedding} constructs the pair.
-\lean{Split}{cancelOuter} and \lean{Split}{collapse} give the forbidden equation.
-\lean{Erase}{collision} performs the untyped substitution.
-Lean uses a \lean{Model}{filter model} to separate variables. The \href{\repo/blob/main/formal/FrontierResearch.lean}{combined theorem} applies the exclusions directly to the step.
-
-\medskip
-[1] H. Geuvers, \href{https://www.cs.ru.nl/~herman/PUBS/BRABasInf_RecTyp.pdf}{Inductive and Coinductive Types with Iteration and Recursion} (1992), pp.~20--21, giving Mendler's 1987 rules.
-
-[2] Z. Sp\l awski and P. Urzyczyn, \href{https://github.com/mietek/et-lang/blob/e43a5a8f8e4a242319d9dc3f3a62d19bbcb863cb/doc/pdf/splawski-1999.pdf}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See \href{\repo/blob/main/sources/icfp99.md}{source notes on pp.~4--5, 11}.
-
-[3] L. R\'egnier and P. Urzyczyn, \href{https://arxiv.org/abs/cs/0212005}{Retractions of Types with Many Atoms}, corrected version (2002), pp.~1--3, 13--15.
-
-[4] P. F. Mendler, \href{https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf\#page=40}{Inductive Definition in Type Theory}, Cornell thesis 87-870 (1987), pp.~26--28, rules 1--6 and Fig.~3.1. See also [1, Def.~5.3].
-\normalsize
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad A RESTRICTED IMPOSSIBILITY RESULT}}
-\sub{4 \quad Counting type arguments}
+\section{Counting type arguments}\label{sec:4}
 
 Start at $T$. At an arrow move to its result. At a universal binder move
 to its body. Stop at a variable. Call this path the \emph{spine}. An occurrence
@@ -137,15 +134,18 @@ Say this binder \emph{returns its own variable} if it binds that final occurrenc
 Thus $\forall B.\forall D.D\To B$ returns $B$ at the outer binder,
 but $\forall B.\forall D.B\To D$ does not.
 
-\textbf{Theorem 2.} Suppose every positive universal off the spine of $T$
+\begin{theorem}\label{theorem:2}
+Suppose every positive universal off the spine of $T$
 returns its own variable. No System F maps $C:P(T)\To T$ and
 $D:T\To P(T)$ with no free term variables satisfy $D(C\,x)=x$ on a variable.
 Internal instantiations are unrestricted. Free type parameters are allowed.
+\end{theorem}
 
 For example, $T=\forall A.\,((\forall B.B\To B)\To A)\To A$ qualifies.
 Its inner binder is positive off the spine and returns $B$. Replacing
 $B\To B$ by $B\To A$ breaks the condition. Section 6 treats that case.
 
+\begin{proof}[Proof of Theorem 2]
 \textbf{A model.} We use finite observations to interpret the raw syntax.
 A token is $o$ or $U\Rightarrow a$, where $U$ is a finite list of tokens.
 Read $o$ also as $[]\Rightarrow o$. Write $a\preceq b$ if $a$ entails $b$.
@@ -185,9 +185,7 @@ with substitution because a compound type stays compound. Structural
 induction on terms gives both substitution laws. Thus both $\beta$ and
 both $\eta$ rules preserve meaning under arbitrary value assignments.
 
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad WHY THE EXTRA ARGUMENT MATTERS}}
-
+\label{sec:4b}
 \textbf{Typing.} A candidate is any set of values containing $\bot$. Assign
 each type variable an allowed pair of tag and candidate. Tag $\bot$ admits
 every candidate. Each other allowed tag admits only the total candidate,
@@ -233,18 +231,16 @@ The final variable is free or bound by an uncounted binder. Hence $[o]$ fails.
 
 Thus $C\,x$ passes at $T$ over every set of at most $n$ private tags and
 $\bot$, hence over all tags by persistence of failure. Typing $D$ contradicts
-equality to $x$. \hfill$\square$
+equality to $x$.
+\end{proof}
 
-\small
 \lean{Returning/Bound}{exclude} uses four identical copies of the witness
 and the row version of typing in Section 6. The argument above works on a
 single copy as well.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{5 \quad A second test for callbacks}
 
-\normalsize Consider a test allowing every candidate at every tag.
+\section{A second test for callbacks}\label{sec:5}
+
+ Consider a test allowing every candidate at every tag.
 For $T=(I\To A)\To A$ with free $A$, the zero-tag bound then fails.
 Give $A$ the singleton candidate $\{\bot\}$. Take $p=[\{q_0\}\Rightarrow(\varnothing\Rightarrow o)]$. With only the default tag it passes $I$. Hence the
 semantic function $F(k)=k\,p$ passes $T$. With all tags,
@@ -254,11 +250,14 @@ tags available to record this failure. This is a
 \lean{Tags/Boundary}{semantic counterexample}. It says nothing about
 whether an encoder could produce $F$.
 
-\textbf{Theorem 3.} No embedding as in Theorem 2 exists for
+\begin{theorem}\label{theorem:3}
+No embedding as in Theorem 2 exists for
 $T=(K\To A)\To A$ if $A$ is a free type parameter and every free
 occurrence of $A$ in $K$ is negative. This includes $K=I$ by absence.
+\end{theorem}
 
-\textbf{Proof.} Give each type variable two candidates, first and late.
+\begin{proof}
+Give each type variable two candidates, first and late.
 The late test uses all tags, all candidates at each tag and the late assignments.
 The early test requires both the late test and a local test as follows.
 \begin{itemize}
@@ -288,15 +287,14 @@ This follows by induction for both signs, comparing the same candidates
 under each binder. So every ordinary $k:K\To A$ passes early. Late its
 answer is unrestricted, and locally it sends early arguments to $\bot$.
 Thus $C\,x$ passes the ordinary full test at $T$. Applying $D$ contradicts
-the failure of $x$ there. \hfill$\square$
+the failure of $x$ there.
+\end{proof}
 
-\small
 \lean{Worlds/Early}{typing} and \lean{Worlds/Callback}{exclude} check this proof.
 The case $K=P(A)$ has positive $A$ and remains outside both tests.
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{6 \quad One finite observation}
-\normalsize
+
+\section{One finite observation}\label{sec:6}
+
 Call $F$ a \emph{body} if it is generated by the grammar
 \[
                    F ::= A \mid F\To F \mid P(F)
@@ -304,8 +302,12 @@ Call $F$ a \emph{body} if it is generated by the grammar
 where $A$ ranges over type variables. Arrows can have arbitrary order.
 Each $P$ binds a fresh variable, which appears only as its input type.
 
-\textbf{Theorem 7.} There is no embedding with the hypotheses of Theorem 2 on $C,D$ if $T$ is a
+% Results 4--6 are the special cases recorded in Section 7.
+\setcounter{theorem}{6}
+\begin{theorem}\label{theorem:7}
+There is no embedding with the hypotheses of Theorem 2 on $C,D$ if $T$ is a
 body, or if $T=\forall A.F$ and the spine of the body $F$ ends at $A$.
+\end{theorem}
 
 \textbf{Example.} Consider $T=\forall A.\,(P((A\To A)\To A)\To A)\To A$.
 It fails the condition of Theorem 2, since the positive binder inside $P$
@@ -313,7 +315,8 @@ returns $A$. It is false under the interpretation in Section 8. At $A$
 false, use the identity to turn $(A\To A)\To A$ into $A$. Yet Theorem 7
 excludes even a one-sided embedding at this $T$.
 
-\textbf{Proof.} Use the model of Section 4. Compare pairs of values.
+\begin{proof}
+Use the model of Section 4. Compare pairs of values.
 A candidate is now any relation containing $(\bot,\bot)$. An arrow relates
 $f,g$ if they give related outputs on all related inputs. At a universal,
 apply both sides to the same tag and test the result for each allowed
@@ -349,9 +352,8 @@ row for $f$ applied to that tag and $x$. The corresponding test requires
 the output of $g$ at the same tag to pass that row on every input.
 This argument bounds neither the number of values nor the number of calls.
 
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{7 \quad Forcing infinitely many different rows}
+\section{Forcing infinitely many different rows}\label{sec:7}
+
 Write $H=[o]$. In $R=R_F$, both $\bot$ and $H$ relate to themselves, but
 $H$ does not relate to $\bot$. Induct on $F$, using that both values ignore
 every argument. For separation, supply bottoms at arrows and tag 0 and
@@ -396,9 +398,9 @@ read the responses. We obtain $R(v,w)$ if $i=j$, and $R(v,\bot)$ otherwise.
 Put $v_0=e_2(H)$ and $v_{n+1}=e_1(v_n)$. Each value relates to itself.
 The zeroth cannot relate to a successor, since that would give $R(H,\bot)$.
 Related successors give related predecessors. Thus for $i<j$ the rows
-at $v_i,v_j$ differ on $v_j$, contradicting finiteness. \hfill$\square$
+at $v_i,v_j$ differ on $v_j$, contradicting finiteness.
+\end{proof}
 
-\small
 \lean{Fibre/Rows}{fewArrow}, \lean{Fibre/Body}{Body.finite},
 \lean{Fibre/Window}{Body.masked}, \lean{Fibre/Encode}{reflect} and
 \lean{Fibre/Bound}{separate} check the main steps.
@@ -407,10 +409,7 @@ $(P(A)\To A)\To A$, its closure over $A$, and
 $\forall A.\,(P^n(A)\To A)\To A$ for $n\ge0$. Their
 \href{\repo/blob/f803538eb3e8b9a8b6259727d021fe0c8ee5c96f/output/pdf/one-test.pdf}{separate proofs} use a balance test on four bits.
 
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\normalsize
-\sub{8 \quad A test using only the recursor type}
+\section{A test using only the recursor type}\label{sec:8}
 
 Interpret type variables as propositions, arrows as implication, and
 universals as quantification over propositions. A typing derivation with
@@ -420,14 +419,18 @@ without changing the hypotheses. For instantiation substitute the whole
 proposition of the supplied type. This commutes with interpretation by
 induction on types, including under a fresh binder.
 
-\textbf{Lemma.} If $R$ in Section 1 exists, $T$ is false under every
+\begin{auxlemma}
+If $R$ in Section 1 exists, $T$ is false under every
 assignment. In particular, $T$ has no term-closed inhabitant.
+\end{auxlemma}
 
-\textbf{Proof.} $P(X)$ implies $X$ by taking $B$ true, and follows from
+\begin{proof}
+$P(X)$ implies $X$ by taking $B$ true, and follows from
 $X$ by ignoring the argument. Choose false as the result proposition of $R$.
 The step $G(\mathrm{false})$ holds. Given $X\To T$, $X\To\mathrm{false}$
 and $P(X)$, extract $X$ from the last premise and apply the second.
-Thus $R$ implies $T\To\mathrm{false}$. \hfill$\square$
+Thus $R$ implies $T\To\mathrm{false}$.
+\end{proof}
 
 \textbf{Example.} Take $K=P(A\To A)$ and
 $T=\forall A.\,(K\To A)\To A$. In fact $T$ has the inhabitant
@@ -440,7 +443,7 @@ $P^n(A)\To A$ is true even for $n=0$, while the result $A$ is false. Those carri
 The \lean{Truth/Recursor}{typing} and \lean{Truth/Recursor}{impossible}
 lemmas check this elementary consequence. It uses the recursor type. Theorem 7 also excludes the one-sided embedding for this carrier.
 
-\sub{Why composition needs care}
+\subsection*{Why composition needs care}
 For $P^n(A)$ each word ends at $A$. Here a call returns $A\To A$, so its
 result can act on another reply. For four bits satisfying $a+b=c+d$,
 a callback receiving $p:P(A\To A)$ can compose the endomorphisms
@@ -456,17 +459,18 @@ first bit and the later steps preserve it. Arbitrarily long lists of distinct
 private tags thus defeat any fixed bound for arbitrary semantic callbacks
 at this type. The \lean{Chain/Compose}{requiresAll} lemma concerns model
 values. It makes no assertion that such a callback is a System F program.
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{9 \quad An argument with its own quantifiers}
 
-\textbf{Theorem 8.} Let $N$ be any closed prenex type, a string of universal
+\section{An argument with its own quantifiers}\label{sec:9}
+
+\begin{theorem}\label{theorem:8}
+Let $N$ be any closed prenex type, a string of universal
 binders followed by a type built from variables and arrows. For
 \[
        K(A)=P(N\To A), \qquad T=\forall A.\,(K(A)\To A)\To A ,
 \]
 no term-closed maps $C:P(T)\To T$ and $D:T\To P(T)$ satisfy the open equation $D(C\,x)=x$.
 There is no bound on the length of the prefix or the order of its body.
+\end{theorem}
 
 \textbf{Example.} Take $N=\forall B.\,(B\To B)\To B\To B$.
 Here the row count of Section 6 is genuinely infinite at $N$.
@@ -477,7 +481,8 @@ One step maps $[q_i]$ to $[q_{i+1}]$, since it prefixes an empty arrow.
 The results can agree only for equal exponents.
 The \lean{Six/Infinite}{infiniteRows} control checks this argument.
 
-\textbf{Proof.} Use the four tags of Section 6 but six coordinates
+\begin{proof}
+Use the four tags of Section 6 but six coordinates
 $a,b,c,d,e,f$. Each candidate contains the all-bottom row.
 Every tag allows total and also $Q$, which demands exact equality among
 $b,c,d,e,f$ and ignores $a$. Call those five positions protected.
@@ -513,14 +518,11 @@ Thus the protected responses to this tag tuple are identical. Replacing
 an entry leaves every candidate test at this tuple unchanged. Repeat for
 each tag tuple.
 
-\small
 \lean{Six/Argument}{Prenex.restrict} and \lean{Six/Argument}{Prenex.copy}
 check these properties. \lean{Six/Missing}{failsMore} checks the strict example.
-\normalsize
-\newpage
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{10 \quad Removing one tag from a callback}
-\normalsize
+
+\section{Removing one tag from a callback}\label{sec:10}
+
 Fix $S$ for $A$. Write $K=K(A)$ and let $U$ be the full relation on $N$.
 A row $p$ passes at $K$ if on each available tag, arbitrary term inputs
 and any $U$-row it returns balanced bits. This uses total at each tag.
@@ -579,16 +581,16 @@ At $S$ apply the code to the given callback in the policy omitting its $q$.
 Thus the code passes in full. After $D$ we recover the probe by the open
 equation. At tags 1 and 3 choose total and $S$, respectively.
 Six copies of $p\mapsto p[2]\,\bot\,\bot$ form a related callback since
-$U$ contains the bottom row. They give $100000$, a contradiction. \hfill$\square$
+$U$ contains the bottom row. They give $100000$, a contradiction.
+\end{proof}
 
-\small
 \lean{Six/Drop}{dropTag}, \lean{Six/Carrier}{promote} and
 \lean{Six/Bound}{exclude} prove the last steps.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{11 \quad A restriction on the two programs}
-\textbf{Theorem 9.} Let $T$ be any finite System F type. There are no
+
+\section{A restriction on the two programs}\label{sec:11}
+
+\begin{theorem}\label{theorem:9}
+Let $T$ be any finite System F type. There are no
 term-closed $C:P(T)\To T$ and $D:T\To P(T)$ with $D(C\,x)=x$ on
 a variable if every type argument in the programs is either
 \begin{itemize}
@@ -600,12 +602,14 @@ A fixed type may use the programs' free type parameters, but no variable
 bound by a surrounding $\Lambda$ in the term. Count signs from each
 binder's body as in Section 4. Different binders may have different signs.
 There is no restriction on $T$, term annotations or conversion steps.
+\end{theorem}
 
 \textbf{Example.} Put $Z=\forall B.B$. The instance $Z\To Z$ qualifies.
 Evaluating at this type and its identity on $Z$ gives the reverse embedding
 of Section 2. The instance $I=\forall B.B\To B$ fails the sign test.
 
-\textbf{Proof.} Interpret a universal by testing its body for every pair
+\begin{proof}
+Interpret a universal by testing its body for every pair
 of a tag $i=0,1,2,3$ ($0=\bot$) and a relation from a common finite list $L$. Write
 $[U]_{L,\rho}$ for the resulting binary relation on values at type $U$.
 Use the arrow and variable clauses of Section 6. Put
@@ -640,9 +644,9 @@ Test at tag $i$ on bottoms to get $S(v,w)$ if $i=j$, and $S(v,\bot)$ otherwise.
 Put $v_0=e_2(H)$ and $v_{n+1}=e_1(v_n)$. All are self-related.
 For $i<j$, $S(v_i,v_j)$ would imply $S(v_0,v_{j-i})$ by $i$ applications
 of the first case, then $S(H,\bot)$ by the second. The rows differ on
-$v_j$. This contradicts finiteness. \hfill$\square$
+$v_j$. This contradicts finiteness.
+\end{proof}
 
-\small
 \textbf{Why the sign matters.} At $I$ compare two values ignoring the tag,
 sending $x$ to $x\,\bot$ and $y$ to $y\,H$. They pass the two extremes. Add
 $M\To M$, the relation at $A\To A$ for $A$ assigned $M$. The identity relates to
@@ -652,15 +656,14 @@ itself but the outputs $\bot,H$ fail $M\To M$ on bottoms.
 \lean{Instances/Program}{typing}, \lean{Instances/Bound}{exclude},
 \lean{Algebra/Collect}{maps} and \lean{Instances/Controls}{after} check these steps.
 
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{12 \quad Testing the original recursor}
+\section{Testing the original recursor}\label{sec:12}
+
 The decoder in Section 1 applies $R$ at $P(T)$. If $T$ contains a mixed-sign
 binder, this application alone violates the restriction of Theorem 9.
 Can we detect a violation in the original programs?
 
-\textbf{Theorem 10.} Let $T$ be any finite System F type. Suppose term-closed
+\begin{theorem}\label{theorem:10}
+Let $T$ be any finite System F type. Suppose term-closed
 $C:P(T)\To T$ and $R:\forall Y.\,G(Y)\To T\To Y$ satisfy
 \[
                  R[Y]\,g\,(C\,x)=g[T]\,\id_T\,(R[Y]\,g)\,x
@@ -669,6 +672,7 @@ by $\beta\eta$ conversion with $Y$ fresh and $g:G(Y)$ and $x:P(T)$ free.
 Then some compound type argument in $C$ or $R$ uses a type variable bound
 by a surrounding $\Lambda$ or contains a binder whose variable occurs with
 both signs. The instances written in the equation do not count.
+\end{theorem}
 
 \textbf{Example.} Put $T=Z=\forall B.B$ and $W=Z\To Z$. Take
 \[
@@ -678,7 +682,8 @@ Both programs have the required types. They use only $W$ and $Y$ as type
 arguments. Hence they cannot satisfy the equation, even at this empty type.
 The equation tests an open input.
 
-\textbf{Proof.} Suppose all arguments in $C,R$ pass the restriction.
+\begin{proof}
+Suppose all arguments in $C,R$ pass the restriction.
 Form the list of Section 11 for these two programs. For any pair of inputs
 $x$ to $C$ we show that if the codes are related at $T$, the inputs are
 related at $P(T)$. Operations on pairs below act on each side separately.
@@ -714,28 +719,29 @@ in the raw model of Section 4 for arbitrary values of $g,x$, including these
 semantic steps. Even if $[T]_{L,\rho_0}$ is unlisted, $g_s$ ignores the tag
 of $T$ and the recursive call. The supplied map is identity. Thus the right
 side gives $k_s(z_s)$, outside $Q$ as a pair, a contradiction.
-This proves reflection, so the sequence in Section 11 finishes the proof. \hfill$\square$
+This proves reflection, so the sequence in Section 11 finishes the proof.
+\end{proof}
 
-\small
 \lean{Algebra/Law}{Law}, \lean{Algebra/Typing}{bothTyped},
 \lean{Algebra/Observe}{observe}, \lean{Algebra/Step}{related},
 \lean{Algebra/Bound}{reflect}, \lean{Algebra/Collect}{programs}
 and \lean{Algebra/Controls}{control} check the proof and example.
 
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{13 \quad Why the finite list works}
+\section{Why the finite list works}\label{sec:13}
+
 Use $[U]_{L,\rho}$ as in Section 11. Call a list admissible if it is finite,
 includes $M,\top$ and each entry contains $M$ and has finitely many rows.
 The list $L_0$ is admissible. Its entries have at most three rows.
 A row at $x$ of a relation $S$ is the predicate $y\mapsto S(x,y)$.
 
-\textbf{Lemma 1.} For every System F type $U$, every admissible list $L$ and
+\begin{lemma}\label{lemma:1}
+For every System F type $U$, every admissible list $L$ and
 every assignment $\rho$ of entries of $L$, the relation $[U]_{L,\rho}$ has
 finitely many rows and contains $M$. Under $\rho_0$ it excludes $(H,\bot)$.
+\end{lemma}
 
-\textbf{Proof.} Induct on $U$. Variables use their entries directly.
+\begin{proof}
+Induct on $U$. Variables use their entries directly.
 At an arrow write $A,D$ for the two relations on the domain and result.
 Fix the left function $f$. For each value $x$, take $p=A(x,-)$ and
 $q=D(f\,x,-)$. Both come from fixed finite sets by induction.
@@ -754,13 +760,16 @@ induction hypothesis on the result or body gives the two diagonal pairs.
 At $\rho_0$, separation follows by giving an arrow the related inputs
 $(\bot,\bot)$, or by testing a universal at tag 0 and $M$, which keeps
 the assignment constant. Both give the forbidden pair one step down.
-\hfill$\square$
+\end{proof}
 
-\textbf{Lemma 2.} Suppose each binder of $U$ uses its variable at most at
+\begin{lemma}\label{lemma:2}
+Suppose each binder of $U$ uses its variable at most at
 one sign. For any two admissible lists and the same assignment to free
 variables, the relations at $U$ are equal.
+\end{lemma}
 
-\textbf{Proof.} First fix the list. Replacing one variable's relation by
+\begin{proof}
+First fix the list. Replacing one variable's relation by
 a larger one enlarges the interpretation if all its occurrences are
 positive, and shrinks it if all are negative. Induct simultaneously.
 At that variable use inclusion, and at other variables equality.
@@ -773,7 +782,8 @@ an arrow agree separately. At a universal, for each tag within either list
 the test at $M$ implies all others for a positive variable, and that at
 $\top$ implies all others for a negative one. Choose either if absent.
 This extreme itself occurs in both lists. The body has the same relation
-for that assignment by induction. Thus the entire tests agree. \hfill$\square$
+for that assignment by induction. Thus the entire tests agree.
+\end{proof}
 
 \textbf{Typing lemma.} For any admissible $L$, a typed program sends
 related environments to related results if every type argument at its
@@ -790,10 +800,9 @@ both sides, and at a fresh binder extend by each tag and entry as before.
 The fresh variable does not occur in the supplied type, so this extension
 leaves its interpretation unchanged. See \lean{Lattice/Relation}{substitute},
 \lean{Instances/Program}{outer} and \lean{Instances/Variance}{vary}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{14 \quad Testing the receiving quantifier}
+
+\section{Testing the receiving quantifier}\label{sec:14}
+
 In $\Lambda A.\lambda f:I.\,f[A\To A]$ the argument is local. But to
 preserve $Q\supseteq M$ on a pair $(x,y)\in Q$, it suffices for the two
 values of $f$ to preserve $M\cup\{(x,y)\}$. Can we afford all these tests?
@@ -806,7 +815,8 @@ must be $B$ itself (a direct input) or contain $B$ only under an odd
 number of arrow domains counted within it. Absence is allowed. For example $B\To B\To B$ qualifies,
 as does any body positive in $B$.
 
-\textbf{Theorem 11.} In either pair of programs of Theorems 9 and 10
+\begin{theorem}\label{theorem:11}
+In either pair of programs of Theorems 9 and 10
 satisfying the respective open equation, there is a type application
 $f[U]$ failing all three tests below. Use the type $\forall B.V$ of $f$
 at the application, in its own context.
@@ -816,8 +826,10 @@ at the application, in its own context.
 \item $U$ is fixed as in Section 11 and every binder in $U$ meets the condition.
 \item The outer binder of $\forall B.V$ meets the condition. Here $U$ is arbitrary.
 \end{enumerate}
+\end{theorem}
 
-\textbf{Proof.} Suppose all sites pass at least one test.
+\begin{proof}
+Suppose all sites pass at least one test.
 Select one such test per site. For each binder used by test 2 or 3,
 count the direct inputs on its entire path, including below intervening
 universals. Take $m$ to be the maximum of these finitely many counts
@@ -849,16 +861,14 @@ Apply the binder argument to that relation at tag 0 and use substitution.
 No list entry for $U$ is needed. Variables use their assigned tests.
 Thus typing, separation and the proofs of Sections 11 and 12 apply.
 Each final variable's relation is available at tag 0.
-\hfill$\square$
+\end{proof}
 
-\small
 \lean{Rectangles/Spine}{atReceiver}, \lean{Rectangles/Stable}{compare},
 \lean{Rectangles/Typing}{instantiate} and \lean{Rectangles/Bound}{programs}
 check the binder argument and transfer.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{15 \quad Counting rows with parameters}
+
+\section{Counting rows with parameters}\label{sec:15}
+
 The family added in Section 14 can be infinite. Knowing each entry
 separately has finitely many rows would be insufficient. For example,
 all the relations requiring $x=a$ to imply $y=a$ have at most two
@@ -873,11 +883,14 @@ Cartesian products. Group left inputs by their rows and pair each group
 with the right inputs accepted by that row. Conversely a left input
 selects a subset of the finitely many products.
 
-\textbf{Lemma 3.} Fix $m$ and an admissible list as in Section 14.
+\begin{lemma}\label{lemma:3}
+Fix $m$ and an admissible list as in Section 14.
 If each variable is assigned a uniform family of binary relations, the
 interpretation of every type is uniform in the same parameters.
+\end{lemma}
 
-\textbf{Proof.} We need three operations on relations with finitely many rows.
+\begin{proof}
+We need three operations on relations with finitely many rows.
 \begin{itemize}
 \setlength{\itemsep}{2pt}
 \item Change each input by an arbitrary function of that side alone.
@@ -909,7 +922,8 @@ these parameters. The new variable has relation
 Every such candidate contains $M$. Repetitions are harmless and
 $k=0$ adds nothing. Each new disjunct is a Cartesian product, so the
 body test is uniform by induction. Quantify over both lists independently
-and conjoin over finitely many lengths, fixed entries and tags. This proves the lemma. \hfill$\square$
+and conjoin over finitely many lengths, fixed entries and tags. This proves the lemma.
+\end{proof}
 
 Take constant assignments for Section 14. Diagonals and separation
 follow as in Lemma 1. For the next section lift \emph{only} binary
@@ -920,14 +934,12 @@ by repetition, and each related tuple projects to a related pair by
 induction. Apply induction to the results. At universals extend by the
 same tag and corresponding candidate, then apply induction.
 
-\small
 \lean{Rectangles/Rows}{FiniteRows.quantify}, \lean{Rectangles/Uniform}{Uniform.arrow},
 \lean{Rectangles/Extra}{extraTests} and \lean{Rectangles/All}{uniformType}
 give the uniform count.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{16 \quad A single closed instance defeats this count}
+
+\section{A single closed instance defeats this count}\label{sec:16}
+
 At $N=\forall B.(B\To B)\To B\To B$, the first domain $B\To B$ fails the
 binder condition. As a fixed argument, $P(N)$ also fails. Consider
 \[
@@ -936,7 +948,8 @@ binder condition. As a fixed argument, $P(N)$ also fails. Consider
 \]
 This is well typed in System F. We ask whether it preserves the relations.
 
-\textbf{Theorem 12.} Use the raw model of Section 4. A candidate is a set
+\begin{theorem}\label{theorem:12}
+Use the raw model of Section 4. A candidate is a set
 of four-tuples containing $(\bot,\bot,\bot,\bot)$. In Section 6's arrow
 test apply four functions to four related inputs coordinatewise. At a
 universal apply one tag to all four and require the body test for every
@@ -949,13 +962,15 @@ If four copies of $J$ pass their type, then on the Church numerals
                    S(\bar i,\bar j)\quad\Longleftrightarrow\quad i=j.
 \]
 In particular $S$ has infinitely many rows.
+\end{theorem}
 
 \textbf{Corollary for lifted families only.} If the choices are the lifts
 of $\mathcal{F}_m(L)$ at the four tags of Section 14, $J$ fails for every
 $m,L$. Indeed $S$ is then the binary relation at $N$ by Section 15,
 so Lemma 3 gives finitely many rows.
 
-\textbf{Proof of Theorem 12.} Each numeral ignores its tag and iterates its first argument
+\begin{proof}[Proof of Theorem 12]
+Each numeral ignores its tag and iterates its first argument
 on the second. Iterating related functions preserves related inputs, so
 $S(\bar i,\bar i)$ holds. To separate 0 from 1 in either order use $(0,M)$,
 the constant $H$ function and the initial value $\bot$ on each side.
@@ -986,23 +1001,23 @@ test for $J$ to this tuple, four copies of $F$ and four copies of $z$.
 The compound type argument has tag 0. Reading both outputs gives related
 floors and related ceilings. Induct on $\max(i,j)$. Above 1 both maxima
 decrease, so the floors agree and the ceilings agree. Adding them gives
-$i=j$. Distinct numerals therefore have different rows. \hfill$\square$
+$i=j$. Distinct numerals therefore have different rows.
+\end{proof}
 
-\small
 \lean{Halving/Pack}{packed}, \lean{Halving/Step}{stepRel},
 \lean{Halving/Descent}{pairHalves} and \lean{Halving/Bound}{exactOnCounts}
 check this limit on the method. It leaves unrestricted programs open.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{17 \quad Descent through an arbitrary constructor}
+
+\section{Descent through an arbitrary constructor}\label{sec:17}
+
 Section 1 ignored recursion. Now ignore the map $X\To T$. Use Section 4's
 model and typing with arbitrary closed tags $z_i$ ($z_0=\bot$) and any
 set $W$ of indices containing 0. At each $i\in W$ allow every predicate
 containing $\bot$ as a unary candidate. Give free parameters any allowed
 tags and candidates. Passing $T$ means satisfying its type test.
 
-\textbf{Theorem 13.} Assume the types and open law of Theorem 10 at any
+\begin{theorem}\label{theorem:13}
+Assume the types and open law of Theorem 10 at any
 finite $T$, with unrestricted instantiation. Use $C,R$ also for the semantic
 values. Write $v\prec u$ ($v$ is a predecessor of $u$) if
 \[
@@ -1012,8 +1027,10 @@ for some entailment-closed $p,b$ and $i\in W$. Every closed $u$ passing
 $T$ is accessible for $\prec$. Thus no infinite descent starts there. We
 allow arbitrary token subsets as predecessors, even ones that are not
 closed. Neither $p$ nor $v$ needs to pass a type test.
+\end{theorem}
 
-\textbf{Proof.} Accessible sets form the least class containing each set
+\begin{proof}
+Accessible sets form the least class containing each set
 whose immediate predecessors are all in the class. We use induction on this
 rule. Read calls as trees with $\operatorname{node}(f)=\langle [o],f\rangle$
 as in Section 16. The projections apply a tree to $[q_0]$ or $[q_1]$ of
@@ -1044,21 +1061,23 @@ including this $g$. The open equation gives for every closed $p$
        F(C\,p)=\operatorname{node}(\lambda^* a.\lambda^* b.\,F(p[a]\,b)).
 \]
 Thus $v\prec u$ makes $F(v)$ a child of $F(u)$ by monotonicity on both
-inclusions. Induct on the accessibility of $F(u)$. \hfill$\square$
+inclusions. Induct on the accessibility of $F(u)$.
+\end{proof}
 
-\small
 \lean{Height/Tree}{edge}, \lean{Height/Node}{step},
 \lean{Height/Transfer}{expose} and \lean{Height/Transfer}{accessible}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{18 \quad The chain and the iterator control}
-\textbf{Corollary.} Under the same assumptions set $u_0=\bot$ and
+
+\section{The chain and the iterator control}\label{sec:18}
+
+\begin{corollary}
+Under the same assumptions set $u_0=\bot$ and
 $u_{n+1}=C(K\,u_n)$, where $K$ returns its input at every tag and argument.
 The $u_n$ all pass $T$. They increase strictly under inclusion and have
 no closed upper bound passing $T$. In particular $C\,\bot\ne\bot$.
+\end{corollary}
 
-\textbf{Proof.} Use typing and induction for membership. We have
+\begin{proof}
+Use typing and induction for membership. We have
 $\bot\subseteq u_1$. Each inclusion $u_n\subseteq u_{n+1}$ gives the next
 by monotonicity of $K$ then $C$. If $C(K\,v)\subseteq v$ for closed $v$, then $v\prec v$
 by taking $p=K\,v$, index 0 and input $\bot$. The same witness makes
@@ -1072,7 +1091,8 @@ guaranteed by the presence of finitely many tokens of $v$.
 They all occur at one stage since the
 chain increases. The output token therefore occurs at the next stage.
 Thus $C(K\,v)\subseteq v$, and Theorem 13 excludes every passing closed
-upper bound. We never infer that the union passes. \hfill$\square$
+upper bound. We never infer that the union passes.
+\end{proof}
 
 \textbf{Example.} Descent by itself leaves a real gap. Take
 \[
@@ -1103,14 +1123,12 @@ not have type $G(Y)$. It projects the last arguments, giving $K(C_0\,x)=x$.
 Apply both sides at $I$ to two distinct variables. The left outputs coincide,
 contradicting Section 2 after erasure.
 
-\small
 \lean{Height/Chain}{fixed}, \lean{Height/Bound}{obstruction},
 \lean{Height/Iterator}{control}, \lean{Height/Head}{head} and
 \lean{Height/Head}{notLaw} give the chain and both controls.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{19 \quad No left inverse at the Mendler iterator}
+
+\section{No left inverse at the Mendler iterator}\label{sec:19}
+
 Consider the familiar Mendler iterator at $P$, written in explicit System F.
 Put
 \[
@@ -1130,7 +1148,8 @@ Section 3.6, Lemma 1}. The step gets the same $p$ and the exact recursive
 call. Section 1 also requires a map $X\To M$. Could other programs
 at $M$ give a constructor with a left inverse?
 
-\textbf{Theorem 14.} No term-closed System F maps $C:P(T)\To T$ and
+\begin{theorem}\label{theorem:14}
+No term-closed System F maps $C:P(T)\To T$ and
 $D:T\To P(T)$ satisfy $D(C\,x)=x$ on a variable if
 \[
  T=\forall A.\,(\forall X.(X\To A)\To F(X,A)\To A)\To A
@@ -1140,7 +1159,7 @@ Free parameters and arbitrary instantiations are allowed. This covers $M$
 via $F(X,A)=P(X)$. It also covers $F(X,A)=(X\To A)\To A$, where the path to $X$ crosses two arrow domains.
 The embedding under test still has input type $P(T)$.
 
-\textbf{More generally,} let $T=\forall A.U$ with the spine of $U$ ending at $A$.
+\textup{\textbf{More generally,}} let $T=\forall A.U$ with the spine of $U$ ending at $A$.
 Start $U$ positive. Allow variables, arrows and $P$ at either sign,
 reversing the sign on entering an arrow domain. At any negative position
 also allow a binder
@@ -1150,8 +1169,10 @@ also allow a binder
 where $B$ is independent of $X$ and $X$ occurs only negatively in $V$,
 counted from $V$. Continue the rules in $B$ positively and $V$ negatively.
 In the displayed family take $B=A$, $V=F(X,A)\To A$.
+\end{theorem}
 
-\textbf{Proof.} Return to the two policies of Section 6. For every fixed
+\begin{proof}
+Return to the two policies of Section 6. For every fixed
 assignment the baseline implies the full test at positive positions, and
 the full test implies the baseline at negative positions. Induct on the
 rules. Arrow domains reverse the direction. At $P$ either policy tries
@@ -1166,14 +1187,12 @@ constant replies $H,H$ pass and $H,\bot$ fail. Induct back from $A$.
 For failure supply bottom at arrows, tag 0 and bottom at $P$. For success
 the replies ignore every argument.
 
-\small
 \lean{MIterator/Shape}{Shape} and \lean{MIterator/Shape}{transfer}
 set the signs. \lean{MIterator/Example}{sides} and \lean{MIterator/Example}{equation}
 check the open iteration computation.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{20 \quad The largest relation the functions respect}
+
+\section{The largest relation the functions respect}\label{sec:20}
+
 \textbf{Counting.} For every type in either sign of Section 19, take
 \emph{any} parameter space and assign each variable any uniform binary
 family as in Section 15, lifted to four places by ignoring the last two.
@@ -1225,16 +1244,15 @@ Quantify independently over closed $r,s$ and conjoin all tag tests.
 
 Finally take the constant bit assignment. On baseline pairs the only
 outstanding test is the extra bit choice at 3 by Section 19. Its finite
-rows contradict Section 7 using the constant replies above. \hfill$\square$
+rows contradict Section 7 using the constant replies above.
+\end{proof}
 
-\small
 \lean{MIterator/Inverse}{eliminate}, \lean{MIterator/Default}{arbitrary},
 \lean{MIterator/Count}{count}, \lean{MIterator/Bound}{exclude} and
 \lean{MIterator/Limits}{wrongDirection} check the proof and a limit.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{21 \quad A single case rule would suffice for the test}
+
+\section{A single case rule would suffice for the test}\label{sec:21}
+
 To present $x:P(T)$ with a type $B$ and a value $b:B$, put the pair
 at the front of a sequence. Its first entry selects the call $x[B]\,b$.
 The remaining entries go to the result of that call. This construction
@@ -1251,7 +1269,8 @@ or induction on $N$ is assumed. There are constant sequences, since
 $[I,i]^*$ is available from Section 2. Each $T_N$ is false in Section 8,
 since $N\To E$ is true and $O$ is false.
 
-\textbf{Theorem 15.} Let $N,M$ be closed System F types. Suppose closed
+\begin{theorem}\label{theorem:15}
+Let $N,M$ be closed System F types. Suppose closed
 System F terms
 \[
  z:M,\qquad s:N\To M,\qquad h:E\To(N\To E)\To M\To E
@@ -1263,8 +1282,10 @@ by $\beta\eta$ conversion,
 \]
 Then $P(T_N)$ embeds into $T_M$. In particular $M=N$ would give the
 proposed embedding of $P(T_N)$ into $T_N$.
+\end{theorem}
 
-\textbf{Proof.} Write $x:P(T_N)$, $t:M\To E$ and $y:T_M$. Define
+\begin{proof}
+Write $x:P(T_N)$, $t:M\To E$ and $y:T_M$. Define
 \[
 \begin{aligned}
  C\,x\,t &= t\,z\,(\Lambda X.\lambda u:X.\,
@@ -1283,16 +1304,15 @@ the required types. Put $t=h\,[B,b]^*\,f$. On an open input,
 \end{aligned}
 \]
 These steps use the two equations in order. Abstract and contract at
-$f,b,B$ by term and type $\eta$ to get $D(C\,x)=x$. \hfill$\square$
+$f,b,B$ by term and type $\eta$ to get $D(C\,x)=x$.
+\end{proof}
 
-\small
 \lean{Stream/Case}{Case}, \lean{Stream/Programs}{codeTyped},
 \lean{Stream/Programs}{decodeTyped} and \lean{Stream/Split}{split}
 check the implication. The hypothesis at $M=N$ remains open.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{22 \quad Where the case construction works and fails}
+
+\section{Where the case construction works and fails}\label{sec:22}
+
 \textbf{Two types of positions.} Take $N=I$ and
 $M=\forall A.A\To(I\To A)\To A$. The usual sum operations give
 \[
@@ -1346,27 +1366,28 @@ $g[X]\,j\,r\,p=p[E]\,a\,(\lambda w:X.f\,(j\,w))$.
 At either constructor $j$ becomes the identity. The open rule and $\beta$ give both equations. This \href{\repo/blob/main/sources/stream.md}{direct specialization}
 uses $E$. Section 30 checks a stronger instance in Lean.
 
-\small
 \lean{Stream/Example}{caseData}, \lean{Stream/Raw}{inject},
 \lean{Stream/Raw}{separate} and \lean{Stream/Church}{impossible} check
 the example and both necessary conditions.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{23 \quad Could a different successor work?}
+
+\section{Could a different successor work?}\label{sec:23}
+
 At the Church numeral type, no choice of programs works. The argument
 even allows case analysis to return just the one type $E$ of Section 21.
 
-\textbf{Theorem 16.} Let $N=\forall A.U$ be closed, where $U$ is a body
+\begin{theorem}\label{theorem:16}
+Let $N=\forall A.U$ be closed, where $U$ is a body
 as in Section 6 with spine ending at $A$. No closed $z,s,h$ satisfy
 Theorem 15 with $M=N$.
+\end{theorem}
 
 For example, take $U=(A\To A)\To A\To A$. Each law can hold by itself.
 Take Church zero and $s=\id_N$. Use $h\,a\,f\,n=a$ for the first law
 and $h\,a\,f\,n=f\,n$ for the second. The difficulty is to implement
 both with a single $h$.
 
-\textbf{Proof.} We will apply $s$ repeatedly to specially chosen inputs.
+\begin{proof}
+We will apply $s$ repeatedly to specially chosen inputs.
 Even the first step must give a nonempty result by Section 22. The second
 case law will let us undo each step, forcing infinitely many distinctions
 where only finitely many are available.
@@ -1407,14 +1428,12 @@ the baseline at $N$, the full test thus reduces to its one extra choice,
                                 R_U(r(x),r(y)).
 \]
 
-\small
 \lean{Positions/Relation}{typing}, \lean{Positions/Body}{few},
 \lean{Positions/Mask}{safe} and \lean{Positions/Mask}{combine}
 check these tests.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{24 \quad Recovering observations of the predecessor}
+
+\section{Recovering observations of the predecessor}\label{sec:24}
+
 Put $R=R_U$ and $d(v)=r(s\,(m(v)))$ in the raw model. Since
 $s\,\bot\ne\bot$ and application is monotone, $d(v)\ne\bot$ for all $v$.
 If $R(v,w)$ then $m(v),m(w)$ pass the full test at $N$. Typing of $s$
@@ -1458,26 +1477,27 @@ induction since $H$ ignores its arguments. At $P$ use $H$ twice, as tag
 and input. Bottom stays bottom. The result is empty by induction, so
 apply detection once at an arrow and twice at $P$ to get $x=\bot$. Set $v_0=\bot$, $v_{i+1}=d(v_i)$. Each $v_i$ relates to itself.
 Two equal rows at $i<j$ would give $R(v_i,v_j)$, hence $R(\bot,v_{j-i})$,
-contradicting nonemptiness. Finitely many rows force a repeat. \hfill$\square$
+contradicting nonemptiness. Finitely many rows force a repeat.
+\end{proof}
 
-\small
 \lean{Positions/Body}{observe}, \lean{Positions/Reflect}{reflect},
 \lean{Positions/Bound}{impossible} and \lean{Positions/Bound}{oneAtATime}
 check the proof and controls. The count has no general justification
 for other quantifiers inside $U$.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{25 \quad Testing several binders together}
+
+\section{Testing several binders together}\label{sec:25}
+
 For $\forall A.\forall B.A\To A$ the second binder is unused. Still, supply
 two different tags. We will test both orders, keeping the answers to
 $12$ and $21$ while discarding the answers to $11$ and $02$. Tracking
 which tags were used lets us count just the tests that matter.
 
-\textbf{Theorem 17.} Follow the spine of a closed type $N$. At each arrow
+\begin{theorem}\label{theorem:17}
+Follow the spine of a closed type $N$. At each arrow
 $V\To W$ on it, require $V$ to be a body as in Section 6 and all its
 quantifiers to be positive \emph{within $V$}. No closed programs satisfy
 the equations of Theorem 15 with $M=N$.
+\end{theorem}
 
 This includes every prenex type. Arrows and binders may alternate.
 For example, the type
@@ -1487,7 +1507,8 @@ For example, the type
 has a closed inhabitant returning the first term argument. The binder
 for $B$ lies below an arrow and is outside the grammar of Theorem 16.
 
-\textbf{Proof.} Let $k$ be the number of spine binders. Closedness implies
+\begin{proof}
+Let $k$ be the number of spine binders. Closedness implies
 $k\ge1$ since some binder supplies the final variable. Use the binary
 relations of Section 23. At tag $0=\bot$ admit every candidate. For $1\le i\le k$ write $i$ for the private tag $[q_{i-1}]$ of Section 4.
 At these tags admit only the emptiness relation
@@ -1520,14 +1541,12 @@ is $Q$. Intersect these $k+1$ arrow tests after application to each tag.
 On the spine each binder intersects just $k$ tests. This argument would
 fail for a fresh variable also used in the result.
 
-\small
 \lean{Markers/Shape}{Shape}, \lean{Markers/Shape}{prenex},
 \lean{Markers/Count}{finite}, \lean{Markers/Trace}{trace} and
 \lean{Markers/Transfer}{upgrade} check this reduction.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{26 \quad Keeping exactly the complete observations}
+
+\section{Keeping exactly the complete observations}\label{sec:26}
+
 \textbf{The mask.} Each detector $d_i(V)$ is a raw model value, defined
 along the spine of $V$. At a variable it is $\bot$. At an arrow it ignores
 the argument and returns the tail detector. At a binder it does the same,
@@ -1578,23 +1597,23 @@ Hence related successors give related predecessors. Finiteness forces
 equal $J$ rows at $i<j$. Since $F$ implies $J$, self-relation at $j$
 gives $J(v_i,v_j)$. The reduced policies handle all remaining tests
 by Section 25, so $F(v_i,v_j)$. Descent gives $F(\bot,v_{j-i})$,
-contradicting nonemptiness. \hfill$\square$
+contradicting nonemptiness.
+\end{proof}
 
-\small
 \lean{Markers/Cut}{maskCall}, \lean{Markers/Live}{live},
 \lean{Markers/Reflect}{undo}, \lean{Markers/Bound}{impossible}
 and \lean{Markers/Example}{masks} check the argument.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{27 \quad An argument with infinitely many observations}
+
+\section{An argument with infinitely many observations}\label{sec:27}
+
 Take the Church numerals $M=\forall B.(B\To B)\To B\To B$. At
 $N=\forall A.(M\To A)\To A$ one can send a numeral $n$ to a callback
 by $\Lambda A.\lambda k.k\,n$. One can even get $n$ back by using the
 identity. This last equation says nothing about an \emph{arbitrary}
 input of type $N$. We cannot replace that input by a sender.
 
-\textbf{Theorem 18.} Let $M=\forall B.S(B)$ with $S$ built from $B$ and
+\begin{theorem}\label{theorem:18}
+Let $M=\forall B.S(B)$ with $S$ built from $B$ and
 arrows. Put $N=\forall A.(M\To A)\To A$. No closed System F programs
 $z:N$, $s:N\To N$ and $h:E\To(N\To E)\To N\To E$ satisfy both open
 equations
@@ -1604,8 +1623,10 @@ equations
 by $\beta\eta$ conversion, with $E=P(O)\To O$ and $O=\forall X.X$.
 For Theorem 15 both position types here are $N$. The sequence type
 $(N\To E)\To O$ there plays no role in this proof.
+\end{theorem}
 
-\textbf{Proof.} Work in the raw model of Section 4. As in Section 25,
+\begin{proof}
+Work in the raw model of Section 4. As in Section 25,
 use two tags $0=\bot$, $1=[q_0]$, all candidates at $0$ and only
 agreement of emptiness $Q$ at $1$. Write $R_T$ for this binary relation
 at $T$, and $x[t]$ for application to tag $t$. Throughout, model values
@@ -1640,13 +1661,8 @@ at $(\bot,\bot)$ and $Q$ at $(H,t)$. Use $H,H$ as callbacks, which
 return $H,H$ on all arguments. The left answer is nonempty by Section 22
 and two applications to $H$. Hence the right answer is nonempty too.
 
-\small
-\lean{Continuation/Response}{response}, \lean{Continuation/Inner}{rebuild},
-\lean{Continuation/Example}{infiniteInner} and \lean{Continuation/Example}{infiniteOuter}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{28 \quad Comparing calls with the identity callback}
+\section{Comparing calls with the identity callback}\label{sec:28}
+
 Call $x$ uniform if it passes the diagonal test at $N$ for all binary
 and six-place policies on these two tags with all candidates at $0$.
 At $1$ allow any collection. The constant bottom tuple passes every
@@ -1700,13 +1716,8 @@ $R_M(u,v)$ we may replace $u[j],v[j]$ by $m_t(x)[j],m_t(y)[j]$,
 respectively, for $j=0,1$. Hence $R_M(u,v)$. Choosing $k,l$ related
 into any allowed candidate gives the required relation on $k\,u,l\,v$.
 
-\small
-\lean{Continuation/Graph}{fixed}, \lean{Continuation/Graph}{represent},
-\lean{Continuation/Inner}{sampleSelf} and \lean{Continuation/Observe}{assemble}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{29 \quad Four rows suffice}
+\section{Four rows suffice}\label{sec:29}
+
 Write $V\sim W$ when $Q(V\,k,W\,l)$ for all callbacks $k,l$ carrying
 $R_M$ into $Q$. There are two ways to use this comparison.
 
@@ -1755,19 +1766,16 @@ themselves successors, $s\,x_r$ and $s\,x_l$. Apply Recover to the inputs $x_r,x
 Section 28 gives $R_N(x_{r+1},x_{l+1})$, including every default
 candidate. Apply this step $i$ times to obtain $R_N(x_1,x_{j-i+1})$.
 Reflect once more at $1$ with $H,H$. Bottom and the positive stage
-$x_{j-i}$ give opposite emptiness bits by Section 27. \hfill$\square$
+$x_{j-i}$ give opposite emptiness bits by Section 27.
+\end{proof}
 
-\small
-\lean{Continuation/Observe}{recover}, \lean{Continuation/Reflect}{paired},
-\lean{Continuation/Reflect}{undo} and \lean{Continuation/Bound}{impossible}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{30 \quad Recovering an arbitrary Scott argument}
+\section{Recovering an arbitrary Scott argument}\label{sec:30}
+
 Write $G(X)=\forall A.A\To(X\To A)\To A$ as in Section 22.
 Two arrow domains make $X$ positive. Let $N$ be any closed System F type.
 
-\textbf{Theorem 19.} Suppose closed terms $c:G(N)\To N$ and
+\begin{theorem}\label{theorem:19}
+Suppose closed terms $c:G(N)\To N$ and
 \[
  r:\forall Y.(\forall X.(X\To N)\To(X\To Y)\To G(X)\To Y)\To N\To Y
 \]
@@ -1780,8 +1788,10 @@ given below,
 Then $G(N)$ and $N$ are mutual retracts. Also $N$ has a successor
 with a left inverse and zero outside its $\beta\eta$-image. No type
 in Theorems 16--18 can serve as $N$.
+\end{theorem}
 
-\textbf{Proof.} Take $Y=G(N)$. Use the step of type
+\begin{proof}
+Take $Y=G(N)$. Use the step of type
 $\forall X.(X\To N)\To(X\To G(N))\To G(X)\To G(N)$
 and decoder $d:N\To G(N)$ given by
 \[
@@ -1799,7 +1809,7 @@ The hypothesis gives the first equality. Hence
 \]
 Contract at $w,f,a$ and $A$. The proof uses the map back to $N$ and
 ignores the recursive call. This is the identity lifting calculation
-of [2, Lemma 4(a)] for $G$, which contains no further fixed point.
+of \cite[Lemma 4(a)]{splawski} for $G$, which contains no further fixed point.
 
 Let $b[A]\,a\,f=a$, $(l\,n)[A]\,a\,f=f\,n$. Put $z=c\,b$ and
 $s\,n=c(l\,n)$. Substitution gives $d\,z=b$ and $d(s\,n)=l\,n$.
@@ -1816,7 +1826,8 @@ $s\,\bot\subseteq s\,t=z$, contrary to Section 22. So $s(p\,z)\ne z$.
 In every binary typing policy as in Sections 25--26, even with
 different left and right tags, a pair passes at $N$ if and only if its successors
 pass. Use typing of $s$ forwards, and typing of $p$ followed by the
-open equation backwards. \hfill$\square$
+open equation backwards.
+\end{proof}
 
 \textbf{Why check the variable?} For every $N$, $q\,x=x[G(N)]\,b\,l$
 fixes $b$ and every $l\,n$ by $\beta$, even for a variable $n$. Yet
@@ -1825,29 +1836,25 @@ $G(N)$ is bottom, so $q\,x$ is bottom. The identity itself returns
 $H$ on $H$. This refutes that open equation without ruling out every
 other way of recovering $x$.
 
-\small
-\lean{Scott/Rule}{embedding}, \lean{Scott/Case}{casesAtE},
-\lean{Scott/Predecessor}{reverse},
-\lean{Scott/Predecessor}{proper}, \lean{Scott/Predecessor}{reflect}
-and \lean{Scott/Control}{twoForms}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{31 \quad How many type arguments can an isomorphism move?}
+\section{How many type arguments can an isomorphism move?}\label{sec:31}
+
 Follow the result of each arrow and the body of each universal until a
 variable is reached. Number these argument positions from zero. Write $b(A)$
 for the number of universal positions. Count even unused binders. Ignore all positions inside arrow domains.
 
-\textbf{Theorem 20.} Let $c:A\To B$ and $d:B\To A$ have no free term
+\begin{theorem}\label{theorem:20}
+Let $c:A\To B$ and $d:B\To A$ have no free term
 variables. Allow free type parameters and arbitrary instantiation.
 If $d(c\,x)=_{\beta\eta} x$ and $c(d\,y)=_{\beta\eta}y$ on variables,
 then $b(A)=b(B)$. In particular $P(T)$ and $T$ are never isomorphic.
+\end{theorem}
 
 This follows from the known classification of Bruce and Longo
 (\href{\repo/blob/main/sources/isomorphism.md}{Di Cosmo, Tables 1--2}).
 The following direct proof identifies what a single retraction would have to do.
 
-\textbf{Proof.} Use Section 4 with every type parameter tagged by $\bot$.
+\begin{proof}
+Use Section 4 with every type parameter tagged by $\bot$.
 Candidates play no role in evaluating a term. We will keep these same tags throughout.
 The open equations give mutually inverse maps $f,g$ on \emph{all} token sets closed under entailment,
 even those that fail the typing tests. Both maps are monotone,
@@ -1894,13 +1901,8 @@ prime below it is $Q_i$. Indeed the previous paragraph puts every token
 of such a prime in $E_i$. Conversely $E_i$ has precisely this property.
 So $f$ permutes the $Q_i$ and carries the $E_i$ by the same permutation.
 
-\small
-\lean{Axes/Tokens}{split}, \lean{Axes/Prime}{supported},
-\lean{Axes/Prime}{maximal} and \lean{Axes/Order}{Iso.paired}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{32 \quad A test for a universal binder}
+\section{A test for a universal binder}\label{sec:32}
+
 Continue the proof of Theorem 20. Use only tag $\bot$, allowing every
 candidate containing $\bot$ there. Give all free type variables the
 candidate $L=\{\bot,Q_0\}$. Thus an arrow tests all passing arguments,
@@ -1938,7 +1940,8 @@ $q_0$ alone at zero, which $Q_0$ excludes since $q_0$ does not entail $o$.
 
 Typing of $c$ now sends each universal position of $A$ to one of $B$.
 The permutation gives distinct positions. Typing of $d$ gives the reverse
-inequality. Finally $b(P(T))=1+b(T)$, as required. \hfill$\square$
+inequality. Finally $b(P(T))=1+b(T)$, as required.
+\end{proof}
 
 \textbf{Where the proof stops.} With just $d(c\,x)=x$ the map $f$ is
 still injective. If it sends each $E_i$ of a universal position of $A$
@@ -1961,23 +1964,18 @@ and admits raw $\beta\eta$ conversion, so the exclusion also covers typed conver
 We have not proved the
 implication, even in this special case.
 
-\small
-\lean{Axes/Probe}{detects}, \lean{Axes/Count}{positions},
-\lean{Axes/Programs}{invariant}, \lean{Axes/Programs}{localBridge}
-and \lean{Axes/Example}{strict}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{33 \quad One fixed type stores arbitrarily many arguments}
+\section{One fixed type stores arbitrarily many arguments}\label{sec:33}
+
 Can a bound on \emph{all} target binders replace the count in Theorem 20
 when only one inverse equation holds? After Proposition 5.3, R\'egnier
-and Urzyczyn [3, p.~15] suggest an injection of bound variables. Count
+and Urzyczyn \cite[p.~15]{regnier} suggest an injection of bound variables. Count
 distinct universal binders after renaming them apart. The following
 example rules out that reading, even if we count only source binders
 on the result path. The \href{\repo/blob/main/sources/packing.md}{source note}
 also gives a shorter count failure by adapting their Example 5.1.
 
-\textbf{Theorem 21.} Fix any closed System F type $R$. Set
+\begin{theorem}\label{theorem:21}
+Fix any closed System F type $R$. Set
 \[
  \begin{aligned}
  N&=\forall X.(X\To X)\To X\To X, & W_0&=R, & W_{m+1}&=P(W_m),\\
@@ -1988,6 +1986,7 @@ For each $m\ge0$ there are closed $c_m:W_m\To U$ and $d_m:U\To W_m$
 with $d_m(c_m\,x)=_{\beta\eta}x$ on a variable. Only the programs and
 the source vary with $m$. If $R$ has $r$ universal binders, $W_m$ has
 $r+m$ and $U$ has $3r+2$.
+\end{theorem}
 
 \textbf{Example.} An entry can apply an argument of type $P(R)$
 to one type and one value. At $m=2$, write $\bar i$ for the Church numeral
@@ -2008,7 +2007,8 @@ twelve variable occurrences. The target has five binders and eleven
 variable occurrences. Thus either count can decrease. In fact both
 source counts are unbounded for this fixed target.
 
-\textbf{Proof.} The formula for the counts follows by unfolding $U$, which
+\begin{proof}
+The formula for the counts follows by unfolding $U$, which
 contains three copies of $R$, a fresh binder in $P(R)$ and one binder in $N$.
 Let $s^+(n)=s\,(\mathsf{next}\,n)$, using the usual Church successor
 $\mathsf{next}\,n=\Lambda X.\lambda f\,z.f(n[X]\,f\,z)$. We need a way
@@ -2023,13 +2023,8 @@ Then $F_s\langle v,i\rangle=\langle s\,i,\mathsf{next}\,i\rangle$.
 Induction on $i$ gives $h\,e\,s\,\bar0=e$ and
 $h\,e\,s\,\overline{i+1}=s\,\bar i$ by reduction, with $e,s$ arbitrary.
 
-\small
-\lean{Packing/Word}{count}, \lean{Packing/Selector}{pushHas},
-\lean{Packing/Compute}{fold} and \lean{Packing/Compute}{atNum}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{34 \quad Recovery on an open input}
+\section{Recovery on an open input}\label{sec:34}
+
 For $b:B$ write $e_{B,b}=\lambda p:P(R).p[B]\,b$. Fix
 $s_*=\lambda n:N.e_{I,\id}$, where $\id:I$ is the polymorphic identity.
 Construct the terms by induction, with fresh $B,b$ at every step.
@@ -2073,7 +2068,8 @@ The third uses finite agreement inside $c_m$, term $\eta$, and the
 induction hypothesis at $u$ by substitution. Abstract over $b$ and $B$,
 then contract term and type $\eta$ to obtain the open equation. The two
 binders are fresh for $x$ and its closed type. The earlier $\eta$ at $s$
-is valid since $s$ is fresh for $c_m\,u$. \hfill$\square$
+is valid since $s$ is fresh for $c_m\,u$.
+\end{proof}
 
 \textbf{Limits.} For $R=I$, $U$ cannot embed back into any $W_m$.
 Composing with $c_{m+1}$ and the corresponding decoders would embed
@@ -2085,20 +2081,15 @@ equation $h\,e\,s\,(\mathsf{next}\,n)=s\,n$ fails for a variable $n$,
 by the Church successor test of Section 22. The proof above never
 replaces a sequence by another at an arbitrary use.
 
-\small
-\lean{Packing/Agree}{tailPush}, \lean{Packing/Encode}{respects},
-\lean{Packing/Split}{embedding}, \lean{Packing/Control}{exampleTen},
-\lean{Packing/Control}{openFails} and \lean{Packing/Control}{noReverse}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{35 \quad All finite layers fit into one type}
+\section{All finite layers fit into one type}\label{sec:35}
+
 A fresh dependency at every layer does not rescue a natural-number count.
 For example, let $G(X)=\forall A.A\To(X\To A)\To A$. Each step adds two
 arrow domains on a path to $X$. Yet all $G^m(I)$ embed in one fixed type.
 Here $I=\forall A.A\To A$ and each layer is inhabited.
 
-\textbf{Theorem 22.} Let $F(X)$ be a System F type expression closed except
+\begin{theorem}\label{theorem:22}
+Let $F(X)$ be a System F type expression closed except
 possibly for $X$. Suppose a closed term
 $M:\forall A B.(A\To B)\To F(A)\To F(B)$ preserves identities and
 composition by $\beta\eta$ for closed types and closed maps. Write $M f$
@@ -2112,8 +2103,10 @@ and $d_m:U_R\To F^m(R)$ with $d_m(c_m\,x)=_{\beta\eta}x$ on a variable,
 for each $m\ge0$. For every $F$ equipped with such an $M$,
 no function from closed types to natural numbers can be nondecreasing
 under all embeddings and strictly increasing from $T$ to $F(T)$ for every $T$.
+\end{theorem}
 
-\textbf{Proof.} Write $U=U_R$. Use the ordinary Church iterator with leaves
+\begin{proof}
+Write $U=U_R$. Use the ordinary Church iterator with leaves
 and the familiar pair construction for primitive recursion
 (\href{\repo/blob/main/sources/tower.md}{sources and scope}).
 For $l:R\To X$, $a:F(X)\To X$ set $H_{X,l,a}=\lambda u:U.u[X]\,l\,a$.
@@ -2155,14 +2148,8 @@ For a quantifier the intermediate abstraction cancels by type $\beta$.
 This paper argument concerns bodies with no inner fixed point.
 Lean takes the laws as premises and checks them explicitly for $G$.
 
-\small
-\lean{Tower/Action}{Action}, \lean{Tower/Pair}{leftPair},
-\lean{Tower/Rules}{atNode}, \lean{Tower/State}{viewHas},
-\lean{Tower/Laws}{outNode}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{36 \quad What the finite decoders miss}
+\section{What the finite decoders miss}\label{sec:36}
+
 We prove $b(c_m\,x)=c_m\,x$ and $d_m(c_m\,x)=x$ together in context $x:F^m(R)$. Lean uses raw conversion. The two sides have type $U$ in the first equation and $F^m(R)$ in the second, by the displayed typings.
 At zero both statements follow by folding a leaf. For the step, the two
 induction hypotheses give $b\circ c_m=c_m$ and $d_m\circ c_m=\id$ by
@@ -2178,7 +2165,8 @@ This uses no equation between $e$ and $p$.
 A seed always exists. Put $O=\forall X.X$, $R=U_O$, $p=B_O:F(R)\To R$ using the constructor for leaf type $O$. Fold it at $F(R)$ with leaves $\lambda u:O.u[F(R)]$ and step
 $M p:F(F(R))\To F(R)$ to obtain $e$. A rank $\rho$ as in Theorem 22
 would give $m\le\rho(F^m(R))\le\rho(U_R)$ for every $m$.
-Take $m=\rho(U_R)+1$. \hfill$\square$
+Take $m=\rho(U_R)+1$.
+\end{proof}
 
 \textbf{Example.} For $G$, take $M f\,t=\Lambda A.\lambda u\,k.t[A]\,u\,
 (\lambda x.k(f\,x))$. At the identity, reduce $f\,x$ and contract four
@@ -2210,14 +2198,8 @@ Assign it the model identity. The type argument $J$ has tag $\bot$,
 so $u[J]$ denotes $\bot$ and all subsequent applications, including
 projection, still give $\bot$. The identity differs from $\bot$ on $[o]$.
 
-\small
-\lean{Tower/Layers}{simultaneous}, \lean{Tower/Rank}{noRank},
-\lean{Tower/Option}{action}, \lean{Tower/Control}{exampleDepth},
-\lean{Tower/Branch}{noDecoder}, \lean{Tower/Control}{notIdentity}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{37 \quad A child stored at a hidden type}
+\section{A child stored at a hidden type}\label{sec:37}
+
 The constructor in Section 36 loses information even in the raw model.
 The usual Mendler iterator keeps its input intact. We now show why a
 typed program still cannot read that input back for a class of operators.
@@ -2235,7 +2217,8 @@ The iteration equation $(C\,p)[A]\,k=k[M]\,h_{A,k}\,p$ is immediate.
 Conversely, for any closed constructor with this equation at fresh $A,k,p$,
 abstract over all three, then use term and type $\eta$ to recover $C$.
 
-\textbf{Theorem 23.} For any closed $j:\forall X.X\To F(X)$, no closed
+\begin{theorem}\label{theorem:23}
+For any closed $j:\forall X.X\To F(X)$, no closed
 $D:M\To M$ has
 \[
                     D(C(j[M]\,u))=_{\beta\eta}u
@@ -2243,6 +2226,7 @@ $D:M\To M$ has
 on a variable $u:M$. If $j[M]$ has a closed typed left inverse, then no
 closed $d:M\To F(M)$ has $d(C\,p)=_{\beta\eta}p$ on a variable. Otherwise
 postcompose $d$ with the left inverse to get $D$.
+\end{theorem}
 
 \textbf{Example.} For $G(X)=\forall A.A\To(X\To A)\To A$, take
 $j[X]\,x=\Lambda B.\lambda a\,f.f\,x$. Its left inverse at $M$ sends
@@ -2274,14 +2258,10 @@ For comparison, Firsov, Blair and Stump's
 uses an induction principle for a refined type. Its step has a map out of the hidden type that acts as the identity after erasure.
 Here the recursive call supplied to $k:K(A)$ has type $X\To A$. The step gets no separate identity witness.
 
-\small
-\lean{Hidden/Iterator}{computation}, \lean{Hidden/Choice}{determined},
-\lean{Hidden/Raw}{rawLaw}, \lean{Hidden/Control}{rawTest}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{38 \quad Two inputs that a typed decoder cannot separate}
-\textbf{Proof of Theorem 23.} In the model of Section 4, use only
+\section{Two inputs that a typed decoder cannot separate}\label{sec:38}
+
+\begin{proof}[Proof of Theorem 23]
+In the model of Section 4, use only
 $\bot$ as type tag. Interpret a type variable by any binary relation
 on values containing $(\bot,\bot)$. Relate functions when they take
 related inputs to related outputs. At $\forall X$ apply both sides
@@ -2330,27 +2310,23 @@ $k\,\bot\,h_k\,(J\,x)=k\,\bot\,h_k\,(J\,\bot)=\top$.
 
 Thus a typed $D$ would send related inputs to related outputs at $M$.
 The open equation would give the unrelated pair $x,\bot$ by raw
-soundness. \hfill$\square$
+soundness.
+\end{proof}
 
 For $F(X)=X$, take $j$ to be the identity. This $C$ has no decoder
 even though the identity on $M$ works as another constructor with a
 left inverse. It fails the stated iteration law. For closed constant $F$
 the raw projection in Section 37 is well typed and works for $C$.
 
-\small
-\lean{Hidden/Test}{different}, \lean{Hidden/Hide}{hidden},
-\lean{Hidden/Bound}{noPredecessor}, \lean{Hidden/Example}{idExample},
-\lean{Hidden/Control}{constant}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{39 \quad A round trip that fixes every numeral}
+\section{A round trip that fixes every numeral}\label{sec:39}
+
 Suppose we can do Mendler recursion. We can turn a number into an
 iterator and run the iterator to get a number. Start with the numeral
 two and the result is two. Start with two successors of a variable and
 the result must differ from that term.
 
-\textbf{Theorem 24.} Let $G(X)=\forall B.B\To(X\To B)\To B$.
+\begin{theorem}\label{theorem:24}
+Let $G(X)=\forall B.B\To(X\To B)\To B$.
 Suppose $N$ is any closed System F type and closed programs
 $c:G(N)\To N$ and
 \[
@@ -2376,7 +2352,8 @@ $K(A)=\forall X.(X\To A)\To G(X)\To A$ as in Section 37. Define
 Here $h$ ignores $j:X\To N$. In the first line $u:X\To M$, in
 the third $u:X\To N$.
 
-1. Both $\id_N$ and $w$ satisfy $f(c\,p)=c\,(G f\,p)$ on a variable.
+\begin{enumerate}
+\item Both $\id_N$ and $w$ satisfy $f(c\,p)=c\,(G f\,p)$ on a variable.
 For all $i\ge0$,
 \[
         w(s^i z)=s^i z,\qquad w(s^i x)\ne s^i x\quad (x:N\ \text{fresh}).
@@ -2385,23 +2362,21 @@ Thus even the maps from this algebra to itself that commute with the
 constructor need not be unique. Indeed, uniqueness is impossible under
 the stated assumption.
 
-2. For \emph{any} $m:M$ in context $x:N$, even with extra parameters
+\item For \emph{any} $m:M$ in context $x:N$, even with extra parameters
 and term assumptions, $a\,m\ne s^i x$. The choice of $m$ may depend
 on $i$. In particular $a$ has no closed right inverse. It also has no
 closed left inverse.
+\end{enumerate}
+\end{theorem}
 
 The program equations and separations in this statement concern $\beta\eta$ conversion. The
 \href{\repo/blob/main/sources/interaction.md}{source rule}
 does not require uniqueness. Theorem 24 is conditional.
 
-\small
-\lean{Interaction/Rule}{sides}, \lean{Interaction/Rule}{specializeAt},
-\lean{Interaction/Read}{readHas}, \lean{Interaction/Observe}{obsHas}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{40 \quad What the recursive call forces}
-\textbf{Proof.} On a variable $p:G(N)$ the open rule gives
+\section{What the recursive call forces}\label{sec:40}
+
+\begin{proof}
+On a variable $p:G(N)$ the open rule gives
 \[
  o(c\,p)=\Lambda A.\lambda k:K(A).\,k[N]\,(\lambda x:N.(o\,x)[A]\,k)\,p .
 \]
@@ -2444,14 +2419,8 @@ This tree is its own child, taking both arguments empty. Impossible.
 In particular even an identity constructor on a closed constant type,
 which has an inverse, cannot have this recursion rule.
 
-\small
-\lean{Interaction/Commute}{commutes}, \lean{Interaction/Data}{numeral},
-\lean{Interaction/Control}{onShape}, \lean{Interaction/Exclude}{noBack},
-\lean{Interaction/Live}{live}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{41 \quad What no reading of the iterator can return}
+\section{What no reading of the iterator can return}\label{sec:41}
+
 By Section 30 the full law gives $d:N\To G(N)$ with $d(c\,p)=p$
 on a variable. Use $D\,y=(d\,y)[N]\,z\,\id_N$. In the raw model,
 \[
@@ -2500,29 +2469,24 @@ bottom, which passes every remaining test.
 Assign $v$ to $x$ and bottom to any other variables and type tags.
 Typing gives a passing $m$. If $a\,m=s^k x$ by conversion, then
 $D^k(a\,m)=v$, contrary to membership in $U$. Taking
-$m=o(s^k x)$ gives $a\,m=w(s^k x)$, proving the last inequality. \hfill$\square$
+$m=o(s^k x)$ gives $a\,m=w(s^k x)$, proving the last inequality.
+\end{proof}
 
-\small
-\lean{Interaction/Miss}{outside}, \lean{Interaction/Action}{recovers},
-\lean{Interaction/Closed}{stable}, \lean{Interaction/Exclude}{missed},
-\lean{Interaction/Commute}{failsAt}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{42 \quad Where a program must supply the whole carrier}
+\section{Where a program must supply the whole carrier}\label{sec:42}
+
 Fix a closed System F type $N$. Take a System F expression
 $F(X)$ with at most $X$ free and closed programs
-\[
- \begin{split}
+\begin{equation}\label{eq:programs}
+ \begin{aligned}
  c &: F(N)\To N, \qquad r:\forall Y.\,K(Y)\To N\To Y,\\
  K(Y)&=\forall X.\,(X\To N)\To(X\To Y)\To F(X)\To Y .
- \end{split}
-\]
+ \end{aligned}
+\end{equation}
 For a fresh type $Y$ and variables $g:K(Y),p:F(N)$ assume
-\[
+\begin{equation}\label{eq:rule}
        r[Y]\,g\,(c\,p)=_{\beta\eta}g[N]\,\id_N\,(r[Y]\,g)\,p .
-\]
-Mendler [4, Fig.~3.1] requires positivity. This test does not need it.
+\end{equation}
+Mendler \cite[Fig.~3.1]{mendler} requires positivity. This test does not need it.
 
 As in Section 4, start positive, flip sign on entering an arrow
 domain and keep the sign for results and universal bodies. The sign
@@ -2536,7 +2500,8 @@ along the spine of $B$, all occurrences bound by this binder are positive
 $\forall X.(D\To X)\To D\To X$ for $D$ fresh. The binder of
 $\forall X.(X\To D)\To D$ is unsafe.
 
-\textbf{Theorem 25.} At least one program must have a type application at
+\begin{theorem}\label{theorem:25}
+At least one program must have a type application at
 an unsafe binder with these properties.
 \begin{itemize}
 \item $A$ is an arrow or universal type. Simultaneous substitution of
@@ -2549,6 +2514,7 @@ are counted locally, including enclosing type parameters of the program.
 Use one closed tree per variable throughout $A$, avoiding capture.
 Literal equality ignores bound names. A proper closed subtree is a
 non-root subtree with no free variables when detached.
+\end{theorem}
 
 The conclusion applies afresh to any convertible pair with the required
 types. If (i) all negative universal binders of $N$ are safe, then $r$ itself
@@ -2560,24 +2526,19 @@ Both satisfy (i) and (ii). Each proper subtree uses an outer
 variable and the only negative binder displayed is safe.
 A required proper match would contradict (ii). At $F(X)=X$
 both program types for $U$ have inhabitants. Take
-\[
+\begin{equation}\label{eq:example}
   c\,p[D]\,k=k[D]\,\id_D\,(p[D]\,k),\qquad
   r[Y]\,g\,n=n[Y]\,(\Lambda X.\lambda f:Y\To X.\lambda y:Y.\,f\,y).
-\]
+\end{equation}
 Here $p[D]\,k:D$, $k[D]$ takes $\id_D$ and that result, and the
 argument to $n[Y]$ has type $\forall X.(Y\To X)\To Y\To X$.
 The program $r$ ignores $g$, whereas the right side of the law calls it.
 $U$ itself is false propositionally. Choose $D$ false and use application
 for the premise.
 
-\small
-\lean{Diagonal/Loop}{necessary}, \lean{Diagonal/Carrier}{replace},
-\lean{Diagonal/Transfer}{restricted}, \lean{Diagonal/Example}{types},
-\lean{Diagonal/Example}{church}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{43 \quad Giving each closed type its own tag}
+\section{Giving each closed type its own tag}\label{sec:43}
+
+\begin{proof}[Proof of Theorem 25]
 Keep the values of Section 4. Change how type arguments are read.
 Use its incomparable tokens $q_i$ and put $(a,b)_*=\{a\}\Rightarrow b$.
 Use indices starting at zero for the nearest binder. Encode type trees by
@@ -2637,14 +2598,8 @@ Rename a bound variable fresh for $A,X$ before extending by each
 permitted pair. That extension leaves the interpretation of $A$
 unchanged, so the induction hypothesis on the body applies.
 
-\small
-\lean{Diagonal/Code}{apart}, \lean{Diagonal/Code}{packed},
-\lean{Diagonal/Sub}{subMatch}, \lean{Diagonal/Sound}{sound},
-\lean{Diagonal/Policy}{substitute}, \lean{Diagonal/Typing}{normal}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{44 \quad Using the map and the call together}
+\section{Using the map and the call together}\label{sec:44}
+
 Put $w=c\,\bot$ in the new model and $H=[o]$. Ordinary typing gives
 $w$ at $N$. Change just the tests at $\widehat N$. Permit a candidate
 $S$ there if and only if $w\in S$ or $H\in S$. Write $N'$ for the
@@ -2709,13 +2664,8 @@ sees only tags. If the binder owns the final variable, intersect the
 two memberships to get $S$, using $w\ne H$. Otherwise the final
 candidate was unchanged.
 
-\small
-\lean{Diagonal/Test}{noFix}, \lean{Diagonal/Loop}{available},
-\lean{Diagonal/Loop}{loops}, \lean{Diagonal/Receiver}{allowedAt}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{45 \quad Closing the argument and testing its limits}
+\section{Closing the argument and testing its limits}\label{sec:45}
+
 Assume $c$ has no match. Restricted typing follows
 by induction. At an instantiation use the preceding argument for a safe
 binder. Otherwise a variable has its assigned candidate, and a compound
@@ -2743,7 +2693,8 @@ Then $A$ has a free variable since substitution fixes a closed tree.
 Its occurrence lies below the root. The path to it is unchanged
 and the inserted tree remains closed, even beneath binders. This
 gives a proper closed subtree of $N$. Without one only a literal
-match in $c$ is left, proving Theorem 25. \hfill$\square$
+match in $c$ is left, proving Theorem 25.
+\end{proof}
 
 \textbf{Why not assume $w\in N'$?} Take the iterator
 $M=\forall D.(\forall X.(X\To D)\To X\To D)\To D$ and
@@ -2766,27 +2717,23 @@ with $i$ the polymorphic identity. Passing $x$ gives $x\,i=\bot$,
 but $u\,w=u\,H=H$. So this legal application fails the restricted test.
 Neither failure gives programs satisfying the law.
 
-\small
-\lean{Diagonal/Sites}{permit}, \lean{Diagonal/Transfer}{change},
-\lean{Diagonal/Carrier}{unique}, \lean{Diagonal/Failure}{control},
-\lean{Diagonal/Pattern}{breaks}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{46 \quad Testing the map at several hidden types}
+\section{Testing the map at several hidden types}\label{sec:46}
+
 Keep the types and open equation of Section 42. The body $F$ sets the types of $p$ and $g$. It does not occur in the two raw terms. Under the following carrier assumptions we can drop the restriction on the constructor.
 
-\textbf{Theorem 26.} Let $N=\forall D.B$ be closed with the spine of
+\begin{theorem}\label{theorem:26}
+Let $N=\forall D.B$ be closed with the spine of
 $B$ ending at the displayed $D$. Suppose every positive universal
 \emph{off} the spine of $N$ uses its own variable only negatively
 in its body. This allows vacuous binders. Then $r$ must have a proper
 match at an unsafe binder as in Theorem 25. In particular, if no proper
 subtree of $N$ is closed, no such pair $c,r$ exists.
+\end{theorem}
 
 For example, both types below are excluded, for \emph{all} choices of the
 two programs and for any body $F$ in the open equation.
 \[
- M_E=\forall D.(\forall X.(X\To D)\To E(X)\To D)\To D,\qquad
+ M_E=\forall D.(\forall X.(X\To D)\To E(X)\To D)\To D,\quad
  E(X)=X\quad\text{or}\quad E(X)=\forall B.B\To X.
 \]
 The $X$ binder is negative. The extra binder in the second type is positive
@@ -2797,6 +2744,7 @@ The recursor type also has an inhabitant. Apply $n[Y]$ to
 $\Lambda X.\lambda u:X\To Y.\lambda x:X.\,u\,x$, ignoring $g$.
 The two types alone cannot detect the obstruction.
 
+\begin{proof}[Proof of Theorem 26]
 \textbf{Fresh tests.} Put $w=c\,\bot$. If $N$ has $s$ universal
 binders along its spine, choose a list $L$ of $s+1$ distinct types
 $T_i=\forall Z.Z\To\cdots\To Z$ with different numbers of arguments.
@@ -2814,14 +2762,8 @@ fails at $N$. Apply it at $\widehat{T_i}$ with candidate $\{\bot\}$,
 then use bottom arguments and the same pair at inner binders.
 The result is $H$ at the final variable.
 
-\small
-\lean{Probes/Supply}{fresh}, \lean{Probes/Values}{onTag},
-\lean{Probes/Values}{offTag}, \lean{Probes/Values}{excludes},
-\lean{Probes/Bound}{iterator}, \lean{Probes/Bound}{word}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{47 \quad Why the constructor passes the large test}
+\section{Why the constructor passes the large test}\label{sec:47}
+
 For each $i$ use a smaller test. Keep every rule of the large test
 but allow only the total candidate at $\widehat{T_i}$. Then $v_i$
 passes \emph{every} compound $A$ that can become $N$ by a closed
@@ -2870,25 +2812,20 @@ These are finitely many positive observations. On success no $v_i$
 can belong to the hidden candidate since $j\,v_i$ fails $N$ on the
 test of Section 46. Thus the call on $w$ is justified. The actual
 identity passes every test. Calling the recursor on $w$ therefore gives
-an accessible tree that is its own child, as in Section 44. \hfill$\square$
+an accessible tree that is its own child, as in Section 44.
+\end{proof}
 
-\small
-\lean{Probes/Constructor}{one}, \lean{Probes/Transfer}{support},
-\lean{Probes/Recursor}{recursorPasses}, \lean{Probes/Call}{accessible},
-\lean{Probes/Call}{self}, \lean{Probes/Bound}{necessary}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{48 \quad One constructor can query every test type}
+\section{One constructor can query every test type}\label{sec:48}
+
 The transfer in Section 47 can fail for a \emph{typed constructor},
 even with arbitrarily many private tests. This concerns the proof
 method alone. Add just one argument to the iterator for $X$.
 \[
- \begin{split}
+ \begin{aligned}
  J(X)&=\forall B.B\To X\To B,\\
  V(D)&=\forall X.J(X)\To(X\To D)\To X\To D,\qquad
  N=\forall D.(V(D)\To D) .
- \end{split}
+ \end{aligned}
 \]
 Here $V(D)$ is an argument type \emph{inside the proposed carrier}.
 The source step $K(Y)$ of Section 42 still has the input $X\To N$.
@@ -2899,17 +2836,20 @@ use application to inhabit $V(D)$. Even the recursor type for $F(X)=X$
 is inhabited. Given a type $Y$ and $g:K(Y),n:N$, ignore $g$ and apply $n[Y]$ to
 $\Lambda X.\lambda z:J(X).\lambda u:X\To Y.\lambda x:X.\,u\,x$.
 
-\textbf{Theorem 27.} For each $m\ge1$ choose $m$ distinct fresh types
+\begin{theorem}\label{theorem:27}
+For each $m\ge1$ choose $m$ distinct fresh types
 by the width condition of Section 46. The same program $c:N\To N$ below has $w=c\,\bot$
 passing every smaller test and failing the large test. The failure holds
 for any finite list of closed types different from $N$.
 \[
- \begin{split}
+ \begin{aligned}
  d_B(b)[Z]\,z\,u\,p&=b,\qquad
  q[B]\,b\,x=x[B]\,(d_B(b)),\\
  c\,p[D]\,k&=k[N]\,q\,(\lambda x:N.\,x[D]\,k)\,p .
- \end{split}
+ \end{aligned}
 \]
+\end{theorem}
+\begin{proof}[Proof of Theorem 27]
 Here $x:N$, so $x[B]:V(B)\To B$ takes $d_B(b):V(B)$.
 Thus $q:J(N)$ and $c$ is typed. The small tests
 pass by the first two paragraphs of Section 47, which need no
@@ -2940,21 +2880,17 @@ Expand $c$ at bottom to obtain
 \]
 The second equality uses the successful observations on $q$.
 Thus the result is its own child and fails accessibility.
-This disproves transfer alone. See Section 49. \hfill$\square$
+This disproves transfer alone. See Section 49.
+\end{proof}
 
-\small
-\lean{Probes/Mixed}{typed}, \lean{Probes/Handler}{passes},
-\lean{Probes/Failure}{consult}, \lean{Probes/Failure}{fails},
-\lean{Probes/Control}{arbitrary}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{49 \quad One handler, several answers}
+\section{One handler, several answers}\label{sec:49}
+
 No pair of programs works at the type of Section 48. The key is to
 ask a single handler for several different answers. The constant
 handler used there can supply only one.
 
-\textbf{Theorem 28.} Keep the types and open equation of Section 42.
+\begin{theorem}\label{theorem:28}
+Keep the types and open equation of Section 42.
 Suppose the carrier has the form
 \[
              N=\forall D.(V(D)\To D),\qquad V(D)=\forall X.U
@@ -2968,6 +2904,7 @@ has only negative occurrences of $B$ within that domain.
 \end{itemize}
 Then $r$ needs a proper match at an unsafe binder. In particular,
 no pair $c,r$ works if $N$ has no proper closed subtree.
+\end{theorem}
 
 In Section 48, count two arrow domains from $N$ to $\forall B$.
 The first is $V(D)$ and the second is $J(X)$. Thus the binder of
@@ -2976,7 +2913,8 @@ check is $B\To X\To B$. Its domains are $B$ and $X$. The latter contains no $B$.
 Thus the second condition holds. This excludes all programs there,
 even though both types have inhabitants for $F(X)=X$.
 
-\textbf{Proof.} Choose a list $L$ of $m$ distinct closed types, with
+\begin{proof}
+Choose a list $L$ of $m$ distinct closed types, with
 $m>0$ larger than the number of arrows on each such spine of $S$.
 Three suffice for the example. Independently choose two private types
 $T_1,T_2$ as in Section 46, now using \emph{both} programs for the
@@ -2996,14 +2934,8 @@ At $\widehat N$ require a candidate containing $w$ or either probe
 defined next. At every other tag allow all candidates. The smaller
 test for $i$ removes just $Q$ at $\widehat{T_i}$.
 
-\small
-\lean{Joins/Names}{proper}, \lean{Joins/Palette}{absentKey},
-\lean{Joins/Palette}{low}, \lean{Joins/Constructor}{big},
-\lean{Joins/Transfer}{small}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{50 \quad Removing one answer at a time}
+\section{Removing one answer at a time}\label{sec:50}
+
 To read a handler $f$ at a type $a$, start with $f[\widehat a]$.
 Follow the spine of $U$ with bottom at each term input and the tag of
 $\forall Z.Z$ at every further type input. Write $f_a$ for the result.
@@ -3047,14 +2979,8 @@ Since $w$ passes there, $w[t]\,f\in C$. This conclusion uses the very
 same $C$ in the large test. As $(t,C)$ and $f$ were arbitrary, $w$
 passes at $N$ in the large test.
 
-\small
-\lean{Joins/Probe}{accepts}, \lean{Joins/Pattern}{shape},
-\lean{Joins/Palette}{failure}, \lean{Joins/Transfer}{move},
-\lean{Joins/Constructor}{constructorPasses}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{51 \quad What the map back must preserve}
+\section{What the map back must preserve}\label{sec:51}
+
 Take the handler $e$ that returns its first type tag after ignoring
 all later arguments. It passes at $D=Q$. Each
 $v_i[\widehat{T_i}]\,e$ contains $o$. Hence neither probe passes $N$
@@ -3071,24 +2997,28 @@ Use the step of Section 47 with the new test
 The identity passes. On success neither probe belongs to the hidden
 candidate, since $j$ would have to take it to a passing member of $N$.
 Thus the recursive call on $w$ is justified. The open equation
-gives an accessible tree equal to its own child. \hfill$\square$
+gives an accessible tree equal to its own child.
+\end{proof}
 
-\textbf{Theorem 29.} Replace just the direct $B$ input of Section 48
+\begin{theorem}\label{theorem:29}
+Replace just the direct $B$ input of Section 48
 by $P(B)$. Thus $J(X)=\forall B.P(B)\To X\To B$ and
 $V(D)=\forall X.J(X)\To(X\To D)\To X\To D$. At
 $N=\forall D.(V(D)\To D)$ there is one typed
 $c:N\To N$ such that for each $m>0$ there is a list $L$ of $m$
 distinct closed types for which $w=c\,\bot$ passes both smaller tests
 and fails the large test.
+\end{theorem}
 
-\textbf{Proof.} Use the constructor of Section 48 with
+\begin{proof}
+Use the constructor of Section 48 with
 \[
   q[B]\,f\,x=x[B]\,(d_B(f)),\qquad d_B(f)[Z]\,z\,u\,p=f[Z]\,p .
 \]
 Here $x:N$ and $x[B]:V(B)\To B$. For $f:P(B)$ the displayed function $d_B(f)$ has type $V(B)$, hence $q:J(N)$.
 Take $L$ to consist of $\forall Z.Z\To\cdots\To Z$ with one through
 $m$ arrows. The two private types still use the strict width bound.
-The small-test proof on page 50 only needs each entry to be closed.
+The small-test proof in Section 50 only needs each entry to be closed.
 For the large test
 take $a[Z]\,p=\widehat Z$ semantically, which passes $P(B)$ at $B=Q$.
 Use the handler $h$ of Section 48 with its tests on $z$ replaced by
@@ -3099,23 +3029,17 @@ It passes for the same reason, now using $Q$ at $T_i$.
 If the hidden candidate included $v_i$, the observed value would have
 to belong to $Q$. Yet $q$ passes both observations since $d_B(a)$
 returns the required tag at every entry in $L$. Put
-$R_h(x)=x[\widehat{L_0}]\,h$. As on page 48, expand the constructor.
+$R_h(x)=x[\widehat{L_0}]\,h$. As in Section 48, expand the constructor.
 \[
  R_h(w)=h[\widehat N]\,q\,R_h\,\bot=b(R_h(w)).
 \]
-Transfer fails. See Section 52 for a different test. \hfill$\square$
+Transfer fails. See Section 52 for a different test.
+\end{proof}
 
-\small
-\lean{Joins/Spine}{echoPasses}, \lean{Joins/Recursor}{recursorPasses},
-\lean{Joins/Criterion}{criterion}, \lean{Joins/Bound}{necessary},
-\lean{Joins/Bound}{mixed}, \lean{Joins/Relay}{typed},
-\lean{Joins/Lookup}{forwarded}, \lean{Joins/Failure}{fails}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{52 \quad Four type tags suffice for iterated families}
+\section{Four type tags suffice for iterated families}\label{sec:52}
 
-\textbf{Theorem 30.} For every natural number $d$ put $P^0(B)=B$,
+\begin{theorem}\label{theorem:30}
+For every natural number $d$ put $P^0(B)=B$,
 $P^{d+1}(B)=\forall Z.Z\To P^d(B)$ with $Z$ fresh, and
 \[
 \begin{aligned}
@@ -3129,13 +3053,15 @@ programs $c,r$ of the types in Section 42 at $N=N_d$ satisfy its
 open equation by term and type $\beta\eta$ conversion. At $d=1$ this rules out all pairs at the very
 type where Theorem 29 defeats transfer. Both program types have
 inhabitants for $F(X)=X$ there. At $d=0$ we recover the example of Section 49.
+\end{theorem}
 
 \textbf{Idea.} Let type arguments have just four distinguishable tags.
 One family can then give at most $4^d$ distinct codes. A handler has
 one extra choice and can give $4^{d+1}$. The number of available types
 in the syntax is unrestricted.
 
-\textbf{Proof.} First transform raw terms. Keep type variables and the
+\begin{proof}
+First transform raw terms. Keep type variables and the
 literal $N$. Replace every other compound type argument or annotation
 as a whole by $O=\forall Z.Z$. Write $m^*$ for the result.
 No proper subtree of $N$ is closed on its own. Each suffix of the family
@@ -3155,14 +3081,7 @@ $\beta$ and both $\eta$ rules survive. The transformed open equation
 holds for $c^*,r^*$ if the original holds, since $N$ and the identity
 in the equation are fixed.
 
-\small
-\lean{Finite/Family}{shape}, \lean{Finite/Tag}{reflects},
-\lean{Finite/Tag}{put}, \lean{Finite/Conversion}{conversion},
-\lean{Finite/Conversion}{transport}, \lean{Finite/Exclusion}{relay}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{53 \quad One family at a time}
+\section{One family at a time}\label{sec:53}
 
 Use the values and keys of Section 43. Test the original types with
 tags $\widehat A$ only for $A$ in the following set.
@@ -3205,14 +3124,7 @@ among the results of this $f$. Hence $f$ still passes with $B$ assigned
 $Q_b$. This choice can depend on $f$. For instance at $d=1$ there are
 sixteen codes to choose from and each family uses at most four of them.
 
-\small
-\lean{Finite/Typing}{allowed}, \lean{Finite/Typing}{typing},
-\lean{Finite/Words}{missing}, \lean{Finite/Family}{atWord},
-\lean{Finite/Count}{remove}, \lean{Finite/Count}{spare}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{54 \quad How the handler uses the extra choice}
+\section{How the handler uses the extra choice}\label{sec:54}
 
 Write $f(s)$ for reading $f$ along $s$ with bottom term inputs.
 For each $s$ of length $d$ define a semantic argument
@@ -3258,14 +3170,7 @@ $Q_b\subseteq Q$. This proves the implication. The handler's remaining
 input tests are unchanged. Thus $w$ passes at $N$ in the large test
 using the retained outer pair and handler. This permits typing $r^*$.
 
-\small
-\lean{Finite/Handler}{selectPasses}, \lean{Finite/Probe}{probePasses},
-\lean{Finite/Transfer}{liftQuery}, \lean{Finite/Transfer}{transfer},
-\lean{Finite/Policy}{constructorPasses}, \lean{Finite/Policy}{available}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{55 \quad A handler giving every requested answer}
+\section{A handler giving every requested answer}\label{sec:55}
 
 For each $i$ construct one semantic handler at $D=Q$ in the large
 test. Write $p_A$ for the family that reads $d$ tags and returns
@@ -3304,24 +3209,18 @@ At the fresh result variable $Y$ use tag $O$ and the accessible-tree
 candidate of Section 44. This pair is allowed. For the resulting step
 $g$ put $R=r^*[\widehat O]\,g$. Then $R(w)$ is accessible by typing.
 The transformed open equation at bottom gives $R(w)=b(R(w))$, where
-$b$ makes its input a child. This contradicts accessibility. \hfill$\square$
+$b$ makes its input a child. This contradicts accessibility.
+\end{proof}
 
 This proof uses the exact shape of $J_d$. Also the transformation
 of Section 52 can fail at a proper closed subtree. For $N=O\To O$
 and $A=X\To X$, substituting $O$ before transforming gives $N$.
 Transforming first gives $O$. Arbitrary carriers remain open.
 
-\small
-\lean{Finite/Pack}{joinCode}, \lean{Finite/Pack}{packRead},
-\lean{Finite/Handler}{handlerPasses}, \lean{Finite/Handler}{answers},
-\lean{Finite/Probe}{unseen}, \lean{Finite/Exclusion}{noRule},
-\lean{Finite/Tag}{collision}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{56 \quad Several functions of the answer}
+\section{Several functions of the answer}\label{sec:56}
 
-\textbf{Theorem 31.} Fix a finite list $L=(H_1,\ldots,H_k)$, possibly
+\begin{theorem}\label{theorem:31}
+Fix a finite list $L=(H_1,\ldots,H_k)$, possibly
 empty. Each $H_j$ has the following form, with a fresh $Z$ at each use.
 \[
  \mathcal H ::= B \mid B\To \mathcal H \mid \forall Z.Z\To \mathcal H .
@@ -3344,6 +3243,7 @@ $L$. Use the identity constructor and the reader
 \]
 where $g$ has the step type from Section 42. This pair ignores the step.
 The exclusion covers every pair, including ones that use it.
+\end{theorem}
 
 \textbf{Why change the test?} Theorem 30 covers $L=(P^d(B))$.
 With $L=(B\To B)$ one function alone can defeat the deletion in
@@ -3372,16 +3272,10 @@ Both substitutions and both $\beta$ and $\eta$ laws hold coordinate
 by coordinate by Section 43, even on raw terms. We only synchronize
 the type arguments when testing typing.
 
-\small
-\lean{Rows/Path}{family}, \lean{Rows/Path}{shape},
-\lean{Rows/Control}{inhabited}, \lean{Rows/Unary}{noUnary},
-\lean{Rows/Exclusion}{noRule}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{57 \quad A bound that survives ordinary arguments}
+\section{A bound that survives ordinary arguments}\label{sec:57}
 
-\textbf{Proof.} As in Sections 52--53 transform raw terms at $N$.
+\begin{proof}
+As in Sections 52--53 transform raw terms at $N$.
 Each $H_j$ and each of its tails still contains $B$. The same inspection
 as before shows there is no proper closed subtree. Use $K$ consisting
 of $N,O$ and $k+2$ private tags $\forall Z.Z\To\cdots\To Z$ with
@@ -3424,13 +3318,7 @@ at most $m^e$ of them. Fix an unrecorded $i$. Now use any actual inputs
 for $B=Q_i$. They are valid for $B=Q$, so the output belongs to $Q$.
 Compare residual functions at coordinate $i$ by induction along the path. Initially they coincide. A $B$ argument from $Q_i$ is bottom there. After each tag, a $Z$ argument lies below $H$. Applying both sides to the same tag or to these ordered inputs preserves inclusion by monotonicity. At the leaf the actual output is therefore empty there. Thus $f$ passes for $B=Q_i$.
 
-\small
-\lean{Rows/Relation}{substitute}, \lean{Rows/Typing}{typing},
-\lean{Rows/Palette}{omitOne}, \lean{Rows/Count}{count}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{58 \quad One deletion for all inputs}
+\section{One deletion for all inputs}\label{sec:58}
 
 Let $d$ be the largest of the $e$'s, or zero for an empty list.
 For any fixed tuple of $k$ passing arguments the union of their
@@ -3483,13 +3371,7 @@ The result belongs to $Q_i\subseteq Q$. The term values do not depend
 on which relation tests them. Thus $w$ passes the large test at $N$,
 permitting the typing argument for $r^*$.
 
-\small
-\lean{Rows/Transfer}{liftQuery}, \lean{Rows/Gather}{spare}, \lean{Rows/Select}{selectPasses},
-\lean{Rows/Probe}{probePasses}, \lean{Rows/Policy}{ready}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{59 \quad The extra choice still separates the probes}
+\section{The extra choice still separates the probes}\label{sec:59}
 
 \textbf{Separation.} For each private $T$ use the following handler at
 $(T,Q)$. For $k>0$ put
@@ -3539,7 +3421,8 @@ guard. Hence it contains $w$, and the call gives an accessible value.
 Section 44 gives accessibility of its node. On failure bottom passes.
 Thus $R=r^*[\widehat O]\,g$ sends $w$ to a tuple with accessible main
 value $y$. Apply the transformed equation at bottom. Its identity
-map passes every observation, so $y=b(y)$, a contradiction. \hfill$\square$
+map passes every observation, so $y=b(y)$, a contradiction.
+\end{proof}
 
 \textbf{Limit.} For $(B\To B)\To B$, return $H$ on the main coordinate
 if the given function sends any code to a value containing the ground
@@ -3547,15 +3430,10 @@ token. Otherwise return bottom. Keep all other coordinates bottom.
 Each success has a finite witness. On a function preserving $Q$, the test fails since each $R_b$ is allowed and no main output contains $o$. The resulting bottom tuple passes. The functional fails at every $Q_i$. Take a function returning $H$ only on detecting key $k(i)$ in the main coordinate. It returns bottom on every allowed input, yet triggers the test at $\widehat i$. These are semantic tests. No higher-order
 implementation or general exclusion follows.
 
-\small
-\lean{Rows/Handler}{handlerPasses}, \lean{Rows/Handler}{answers},
-\lean{Rows/Criterion}{accessible}, \lean{Rows/Boundary}{boundary}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{60 \quad Functions of any simple order}
+\section{Functions of any simple order}\label{sec:60}
 
-\textbf{Theorem 32.} Keep the finite list, possibly empty, and the
+\begin{theorem}\label{theorem:32}
+Keep the finite list, possibly empty, and the
 conclusion of Theorem 31. Change the grammar to
 \[
  H ::= B\mid H\To H.
@@ -3572,6 +3450,7 @@ no closed pair of Section 42's types satisfies its open equation, for
 any $F(X)$. At $F(X)=X$ the inhabitants in Section 56 still work.
 The new case $H_1=(B\To B)\To B$ defeats deletion in Section 59.
 The new grammar omits the quantifiers inside the $H_j$.
+\end{theorem}
 
 \textbf{Idea.} If a test permanently removes an answer, a function
 can behave arbitrarily on that answer. Instead let a stage $n$ bound
@@ -3579,6 +3458,7 @@ the answers currently available. Every answer will become available.
 We prove that one application to a fixed input detects how large a
 bound a function needs, at every finite order.
 
+\begin{proof}[Proof of Theorem 32]
 \textbf{Typing at a stage.} Use the model of Sections 4 and 43 in
 a main coordinate $*$ and auxiliary coordinates $i\in\mathbb N$.
 All operations act separately in each coordinate as in Section 56.
@@ -3619,14 +3499,7 @@ and every other compound uses $O$. Substitution of interpretations
 follows by induction on the type, keeping the same future stages in
 both clauses.
 
-\small
-\lean{Growth/List}{shape}, \lean{Growth/Relation}{later},
-\lean{Growth/Relation}{substitute}, \lean{Growth/Typing}{typing},
-\lean{Growth/Control}{inhabited}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{61 \quad One fixed input at each function type}
+\section{One fixed input at each function type}\label{sec:61}
 
 Write $q_i$ for Section 4's incomparable tokens. Call a tuple $x$
 \emph{linked} if $q_i\in x_*$ implies $o\in x_i$ for each $i$.
@@ -3675,13 +3548,7 @@ Then $f\,x\subseteq f\,M_S\subseteq M_T$ by monotonicity and induction
 at $T$. Section 4's $\eta$ law gives the function inclusion, by
 testing on each $[U]$. No typing assumption on $f$ or $x$ is needed.
 
-\small
-\lean{Growth/Bands}{bandStable}, \lean{Growth/Peak}{peakGood},
-\lean{Growth/Peak}{tests}, \lean{Growth/Order}{strict}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{62 \quad Exactly when a function passes}
+\section{Exactly when a function passes}\label{sec:62}
 
 For every tuple $f$ of values, simple $H$ and $n,b\in\mathbb N$,
 \[
@@ -3736,14 +3603,7 @@ its tag. A large-test handler at $V(D)$ passes the smaller test.
 Every pair for $X$ there remains allowed and each $J(X)$ input
 transfers as above. The $X\To D$, $X$ and $D$ tests are unchanged.
 
-\small
-\lean{Growth/Comparison}{compareAt}, \lean{Growth/List}{common},
-\lean{Growth/List}{manyTest}, \lean{Growth/Transfer}{liftQuery},
-\lean{Growth/Transfer}{transfer}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{63 \quad A different answer at every type}
+\section{A different answer at every type}\label{sec:63}
 
 Let $C_i$ be $\forall Z.Z\To\cdots\To Z$ with $i+2$ arrows.
 Let $R_i$ have main value $[q_i]$, every token at auxiliary coordinate
@@ -3801,14 +3661,7 @@ at $N$ in both smaller tests. Section 62 transfers $w$ to the large
 test. Only now do we know that the large test admits its own
 interpretation at $N$. Hence Section 60 applies to $r$.
 
-\small
-\lean{Growth/Reply}{handlerPasses}, \lean{Growth/Probe}{probePasses},
-\lean{Growth/Probe}{succeeds}, \lean{Growth/Probe}{finiteSeen},
-\lean{Growth/Policy}{constructorPasses}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{64 \quad Each successor needs only a finite test}
+\section{Each successor needs only a finite test}\label{sec:64}
 
 At the fresh $Y$ take tag $O$ and the constant candidate requiring
 only finitely many $q_d$ in the main value. We want a step whose
@@ -3855,7 +3708,7 @@ The first summand gives $q_0\in y$. The identity passes both probe
 tests at every $d$. If $q_d\in y=R_*\,w_*$, the union includes
 $[q_{d+1}]$ by the guard at $d$ itself. Reflexivity gives
 $q_{d+1}\in[q_{d+1}]$. Thus every $q_d$ occurs, contradicting finiteness.
-\hfill$\square$
+\end{proof}
 
 \textbf{Limit.} At $H=\forall Z.Z\To B$ use Section 63's handler with
 just one ignored term input. At each tag it gives bottom or one $R_i$.
@@ -3866,16 +3719,10 @@ test. This is a semantic counterexample to the transfer argument.
 Section 56 still covers that particular quantified type. A list mixing
 it with $(B\To B)\To B$ lies outside both grammars.
 
-\small
-\lean{Growth/Step}{advanceFin}, \lean{Growth/Exclusion}{typedCall},
-\lean{Growth/Self}{self}, \lean{Growth/Self}{unbounded},
-\lean{Growth/Exclusion}{noRule}, \lean{Growth/Control}{boundary}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{65 \quad Type choices and higher-order functions together}
+\section{Type choices and higher-order functions together}\label{sec:65}
 
-\textbf{Theorem 33.} Choose any finite list $L=(H_1,\ldots,H_k)$
+\begin{theorem}\label{theorem:33}
+Choose any finite list $L=(H_1,\ldots,H_k)$
 from the following grammar. Take $Z$ fresh at each occurrence.
 \[
  S ::= B\mid S\To S,\qquad H ::= B\mid S\To H\mid \forall Z.Z\To H .
@@ -3895,6 +3742,7 @@ $F(X)=X$, by the programs of Section 56. This includes the empty
 list. Only the carrier is restricted. For Theorem 31 take
 each $S=B$. For Theorem 32, follow the result spine of each simple
 type, putting each domain in an $S$ slot.
+\end{theorem}
 
 \textbf{The first mixed case.} Take $L=((B\To B)\To B,\forall Z.Z\To B)$.
 Deleting an answer fails for the first input by Section 59. One fixed
@@ -3906,6 +3754,7 @@ $Ca$ coordinates. A handler can supply $a^2$ distinct answers. For
 example, a bound of $7a$ at $a=8$ would miss at least eight of the
 64 answers. We only require the bound for sufficiently large $a$.
 
+\begin{proof}[Proof of Theorem 33]
 \textbf{Copies.} Work in all copies $m=0,1,\ldots$ simultaneously.
 In copy $m$ use Section 56's tuples, with main coordinate $*$ and
 one extra coordinate for every type tree. Set $a_m=m+4$. As tags
@@ -3919,14 +3768,7 @@ word of length $e$ in copy $m$ is an arrow chain of $e$ letters from
 that alphabet, ending at $O$. Thus there are $a_m^e$ words and each
 has a distinct key. A word need not itself be an allowed tag.
 
-\small
-\lean{Arrays/Path}{shape}, \lean{Arrays/Policy}{distinct},
-\lean{Arrays/Control}{extendsFirst}, \lean{Arrays/Control}{extendsSimple},
-\lean{Arrays/Control}{mixed}, \lean{Arrays/Control}{inhabited}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{66 \quad Two kinds of bound}
+\section{Two kinds of bound}\label{sec:66}
 
 Say a property holds \emph{eventually} if it holds in every copy
 past some finite threshold. A budget $b$ of degree $e$ gives a
@@ -3977,13 +3819,7 @@ Backward, at each later stage, beyond both exceptional prefixes use
 the key bound of Section 61 at every coordinate outside the offset
 and that stage. The full simple test remains independent of stage.
 
-\small
-\lean{Arrays/Relation}{substitute}, \lean{Arrays/Typing}{typing},
-\lean{Arrays/Bands}{bandStable}, \lean{Arrays/Comparison}{compareAt}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{67 \quad From a bound per sequence to one bound for all}
+\section{From a bound per sequence to one bound for all}\label{sec:67}
 
 Let $e$ be the number of universals on the spine of $H$. For each
 word $s$ of length $e$ in copy $m$, test a full input $f$ at $H$ as
@@ -4033,14 +3869,7 @@ the term slot. The remaining applications are monotone. The larger
 test is empty there since $n_m\subseteq r_m$. The exceptional prefix
 works for all suffixes, as needed for induction.
 
-\small
-\lean{Arrays/Measure}{measured}, \lean{Arrays/Uniform}{uniform},
-\lean{Arrays/Uniform}{moving}, \lean{Arrays/Bound}{budget},
-\lean{Arrays/Admission}{admitInputs}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{68 \quad The missing word may vary in every copy}
+\section{The missing word may vary in every copy}\label{sec:68}
 
 Let $d$ be the maximum depth $e$ of the list, zero for an empty
 list. At each constant reserved tag allow $Q$, all $Q_b$ of degree
@@ -4094,14 +3923,7 @@ their suffixes. The resulting tuple passes $Q_b(n)$. Eventually the
 chosen key must be absent, by the link to its auxiliary coordinate.
 So the probe returns bottom eventually, enough for $Q_b(n)$.
 
-\small
-\lean{Arrays/List}{common}, \lean{Arrays/Transfer}{transfer},
-\lean{Arrays/Selector}{selectPasses}, \lean{Arrays/Probe}{missing},
-\lean{Arrays/Probe}{witnessPasses}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{69 \quad One successful copy suffices}
+\section{One successful copy suffices}\label{sec:69}
 
 \textbf{The full handler.} At constant $(T,Q)$ use Section 59's
 $h_T$ in each copy. Given the first letter $A$ and query $z$, apply
@@ -4149,18 +3971,13 @@ eventually accessible main result. Interpret the transformed open
 equation at bottom in any such copy. Raw application makes sense
 on all values. The identity fixes both probes even though the large
 test rejects them at $N$. Both guards therefore succeed. The result
-equals a node with itself as child, contradicting accessibility. \hfill$\square$
+equals a node with itself as child, contradicting accessibility.
+\end{proof}
 
-\small
-\lean{Arrays/Handler}{handlerPasses}, \lean{Arrays/Handler}{unseen},
-\lean{Arrays/Policy}{constructorPasses}, \lean{Arrays/Exclusion}{splitTest},
-\lean{Arrays/Exclusion}{accessible}, \lean{Arrays/Exclusion}{noRule}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{70 \quad Closed parts of the representation}
+\section{Closed parts of the representation}\label{sec:70}
 
-\textbf{Theorem 34.} Let $N$ be a finite closed System F type.
+\begin{theorem}\label{theorem:34}
+Let $N$ be a finite closed System F type.
 Require every negative universal in $N$ to be safe in the sense of
 Section 42. This is a syntactic test on $N$ itself. Start positive,
 reverse sign at arrow domains and preserve it elsewhere. At each
@@ -4184,6 +4001,7 @@ constructor and recursor at $N$ with the types of Section 42 satisfy
 the open $\beta\eta$ computation. In particular we allow every
 impredicative instance in the two programs. The last two tests are
 separate. Neither requires an occurrence of the indicated component.
+\end{theorem}
 
 \textbf{Example.} Set $T(A)=I\To A\To A$ and $P(U)=\forall B.B\To U$.
 Consider
@@ -4211,19 +4029,9 @@ representation $Y$ and the appropriate handler
 \]
 The theorem concerns all programs of these types.
 
-\small
-\lean{ProperSubtree/Positive}{positiveNoRule},
-\lean{ProperSubtree/Both}{noRule},
-\lean{ProperSubtree/Identity}{noRule},
-\lean{ProperSubtree/Example}{site},
-\lean{ProperSubtree/Example}{inhabited},
-\lean{ProperSubtree/Control}{mixedTest},
-\lean{ProperSubtree/Control}{inhabited}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{71 \quad What a hole in a type must preserve}
+\section{What a hole in a type must preserve}\label{sec:71}
 
+\begin{proof}[Proof of Theorem 34]
 Use the structural type codes of Section 43. A policy $W$ gives
 the candidates allowed at each closed tag. Every candidate contains
 bottom. Interpret a closed type $K$ as $[K]_W$. At a type variable
@@ -4266,16 +4074,7 @@ by assignment. For a compound filling to $N$, the comparison above
 puts $w$ in its actual candidate. We still owe the hole conditions
 and admissibility at component tags before and after adding the guard.
 
-\small
-\lean{ProperSubtree/Patterns}{inserted},
-\lean{ProperSubtree/Patterns}{compareFill},
-\lean{ProperSubtree/Policy}{move},
-\lean{ProperSubtree/Policy}{Ready.constructorPasses},
-\lean{ProperSubtree/Policy}{Ready.complete}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{72 \quad Choosing the candidates at component tags}
+\section{Choosing the candidates at component tags}\label{sec:72}
 
 \textbf{Positive components.} List all component types in $L$.
 No entry can be $N$, by size. For a family of candidates $Q_K$
@@ -4320,16 +4119,7 @@ $q\supseteq Q$ is equivalent to testing $Q$ alone, since $Q$ itself
 is among the choices. Other tags keep all pairs. For $K=I$ the
 input of the identity type also depends on $q$. We solve this next.
 
-\small
-\lean{ProperSubtree/Bounds}{equilibrium},
-\lean{ProperSubtree/Positive}{Components.guarded},
-\lean{ProperSubtree/Positive}{Components.repair},
-\lean{ProperSubtree/Exact}{noRule},
-\lean{ProperSubtree/Both}{original}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{73 \quad The identity component occurs at both signs}
+\section{The identity component occurs at both signs}\label{sec:73}
 
 Write $f[t]x$ for application to the code of the closed type $t$ and
 then to $x$. Define $\Phi(A,B)$ to consist of values $f$ satisfying
@@ -4376,16 +4166,7 @@ now gives another pair, proving $L\subseteq U$. To use $L$ for $Q$
 it suffices to prove the reverse inclusion on \emph{closed} values,
 since the first argument of $\Phi$ is tested only on those values.
 
-\small
-\lean{ProperSubtree/Interval}{preserved},
-\lean{ProperSubtree/Interval}{pair},
-\lean{ProperSubtree/Interval}{improved},
-\lean{ProperSubtree/Interval}{stableU},
-\lean{ProperSubtree/Interval}{inside}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{74 \quad Recovering one token at a time}
+\section{Recovering one token at a time}\label{sec:74}
 
 Define $d_0 f$ to be greatest if $f$ contains ground, and bottom
 otherwise. Define $d_{n+1} f$ by two semantic abstractions over
@@ -4430,17 +4211,7 @@ same questions of $g$. Only closed $x$ are quantified in their
 input clause. Hence $L=\Phi(U,L)=\Phi(L,L)$ without inferring
 $U=L$ on arbitrary sets of tokens.
 
-\small
-\lean{ProperSubtree/Approx}{closedCut},
-\lean{ProperSubtree/Approx}{smaller},
-\lean{ProperSubtree/Approx}{recover},
-\lean{ProperSubtree/Identity}{approximation},
-\lean{ProperSubtree/Identity}{coincide},
-\lean{ProperSubtree/Identity}{fixedPoint}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{75 \quad Completing the test and finding its boundary}
+\section{Completing the test and finding its boundary}\label{sec:75}
 
 \textbf{Instantiation lemma.} For $S=W$ and then $S=V$, assign
 each free type variable an $S$-allowed pair. Every type $A$ gives
@@ -4483,7 +4254,8 @@ belongs to the hidden candidate and the recursive call on $w$ gives
 an accessible child. On failure bottom passes. The resulting value
 $r[t]\,g\,w$ is therefore accessible. Raw soundness of the open
 equation at $p=\bot$ makes it its own child, since the actual identity
-succeeds. This contradiction proves Theorem 34. \hfill$\square$
+succeeds. This contradiction proves Theorem 34.
+\end{proof}
 
 \textbf{Two checks.} Keeping just one special tag $O\To O$ would
 classify $O$ and $I$ together, but substitution into $X\To X$
@@ -4503,22 +4275,11 @@ candidate, so the arbitrary-union proof of Section 73 cannot be
 reused as it stands. This leaves open whether a different closure
 condition would suffice.
 
-\small
-\lean{Diagonal/Typing}{typing},
-\lean{Diagonal/Policy}{substitute},
-\lean{ProperSubtree/Law}{accessible},
-\lean{ProperSubtree/Law}{equation},\\
-\lean{ProperSubtree/Recognition}{substitute},
-\lean{ProperSubtree/Control}{finiteControl},
-\lean{ProperSubtree/Control}{application},
-\lean{ProperSubtree/Selector}{boundary}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{76 \quad Can a reader recover the original child?}
+\section{Can a reader recover the original child?}\label{sec:76}
 
 The next result concerns the separate case equations of Theorem 15.
 Recall $O=\forall X.X$, $P(X)=\forall B.B\To X$, $E=P(O)\To O$.
+
 Use closed System F programs and require open conversion
 \[
  h\,a\,f\,z=a,\qquad h\,a\,f\,(s\,n)=f\,n
@@ -4538,7 +4299,8 @@ for a reading at a separate type. Let $Q$ be any closed $\forall B.U$
 with $U$ built from variables, arrows and $P$. Let $d:N\To N\To Q$
 be any closed System F term. This lets the reader depend on the actual child.
 
-\textbf{Theorem 35.} The following three ways of giving the handler
+\begin{theorem}\label{theorem:35}
+The following three ways of giving the handler
 a child fail, with the indicated equations.
 \begin{enumerate}
 \item For $p:\forall X.(X\To Q)\To X\To N$, define
@@ -4559,23 +4321,15 @@ The arguments have precisely those types. Abstracting the result
 of type $A$ over $k:J(W,A)$, $b$ and $A$ gives $s\,n:N(W)$.
 Only the intermediate handler takes a reader into $Q$.
 \end{enumerate}
+\end{theorem}
 Both laws matter in the last claim. Take $Q=W$, a constant
 empty-word reader and $p[A]\,b\,k[X]\,r\,u\,x=r\,x$.
 Then $s$ is the identity by $\beta\eta$ and $h\,a\,f\,t=f\,t$
 gives the successor equation alone.
 
-\small
-\lean{PositiveEncoding/Children}{Next},
-\lean{PositiveEncoding/Reader}{noPacked},
-\lean{PositiveEncoding/Live}{liveTyped},
-\lean{PositiveEncoding/Live}{noLive},
-\lean{PositiveEncoding/Relay}{relayTyped},
-\lean{PositiveEncoding/Relay}{noRelay}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{77 \quad A family of distinguishable children}
+\section{A family of distinguishable children}\label{sec:77}
 
+\begin{proof}[Proof of Theorem 35]
 Use Section 23's binary tests with tags $\bot,H$, empty and greatest.
 At $\bot$ allow all relations containing $(\bot,\bot)$. At $H$
 allow total and, in the full test only, agreement of emptiness.
@@ -4618,16 +4372,7 @@ respects the full test at $N\To E$ by private testing of $u$.
 Raw conversion gives related $f(x_i),f(x_j)$. Applying to bottom
 and testing at $H$ contradicts their different emptiness.
 
-\small
-\lean{PositiveEncoding/Words}{inspectEq},
-\lean{PositiveEncoding/Words}{simpleInspect},
-\lean{PositiveEncoding/Words}{handlerSelf},
-\lean{PositiveEncoding/Children}{childSelf},
-\lean{PositiveEncoding/Children}{reflectChild}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{78 \quad Two readings suffice for the contradiction}
+\section{Two readings suffice for the contradiction}\label{sec:78}
 
 For each $i$ inspect the pair
 \[
@@ -4680,16 +4425,7 @@ the children and bottom on bottom. They again respect the two-pair
 relation, and applying the handlers gives agreement of emptiness.
 This contradicts Section 77.
 
-\small
-\lean{PositiveEncoding/Reader}{repeated},
-\lean{PositiveEncoding/Live}{recurBot},
-\lean{PositiveEncoding/Live}{quiet},
-\lean{PositiveEncoding/Live}{viaCall},
-\lean{PositiveEncoding/Live}{noCase}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{79 \quad Any successful successor signals at most once}
+\section{Any successful successor signals at most once}\label{sec:79}
 
 For part 3 choose $C(k)=(s\,T)[H]\,H\,k$. It respects private
 comparisons by typing of $s$. We prove that for \emph{any} $s$
@@ -4744,18 +4480,10 @@ Now repeat Section 78 using this $C$. When it is empty the actual
 answer is empty by monotonicity in child and base. Otherwise use
 the same related calls and readers with the related handlers
 $p[A]\,b\,k$ supplied by typing. The default and total cases are
-unchanged. This proves part 3. \hfill$\square$
+unchanged. This proves part 3.
+\end{proof}
 
-\small
-\lean{PositiveEncoding/Signal}{typing},
-\lean{PositiveEncoding/Signal}{readWords},
-\lean{PositiveEncoding/Signal}{handlersPass},
-\lean{PositiveEncoding/Signal}{atMostOne},
-\lean{PositiveEncoding/Relay}{silence}.
-\newpage
-\normalsize
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
-\sub{80 \quad Changing the handler inside the call}
+\section{Changing the handler inside the call}\label{sec:80}
 
 \textbf{A working change of type.} This last calculation is an
 ordinary argument with executable examples. Take closed reader
@@ -4806,8 +4534,734 @@ they would give the forbidden case operation of Theorem 16 by
 $h'\,a\,f\,v=(b\,v)[E]\,a\,(f\,(d\,v))$. Whether other changes
 work at one type remains open.
 
-\small
 \href{\repo/blob/main/notes/positive-encoding.md}{Full calculation},
 \href{\repo/blob/main/experiments/positive_encoding/check.py}{program checks},
 \href{\repo/blob/main/experiments/records/E001.md}{scope and limits}.
+
+\section{One failing position per copy}\label{sec:81}
+
+A choice of a type inside an ordinary argument seems to require
+testing every letter separately. For negative choices we can test one
+failure per copy instead. All the choices in different copies belong to
+a single permitted sequence.
+
+\begin{theorem}\label{theorem:36}
+Keep $J,V,N$ of Theorem 33. For every body $F(X)$ with at most $X$
+free, no closed programs with the types in \eqref{eq:programs} satisfy
+\eqref{eq:rule} at $N$. Both types have inhabitants for $F(X)=X$.
+Allow any finite list of $H$, including the empty list, from the grammar
+\begin{equation}\label{eq:negative}
+\begin{aligned}
+ R &::= B\mid M\To R,\\
+ M &::= B\mid R\To M\mid \forall Z.Z\To M,\\
+ H &::= B\mid M\To H\mid \forall Z.Z\To H .
+\end{aligned}
+\end{equation}
+Every $Z$ is fresh. Thus every positive universal in $H$ lies on its
+result spine. Negative universals may occur under any odd number of
+arrow domains.
+\end{theorem}
+
+For example, let $S=\forall Z.Z\To B$, $G=S\To B$ and $H_0=G\To B$.
+The list $G,H_0\To B,\forall Z.Z\To G$ has maximum spine depth one.
+The choices in the first two entries have one and three enclosing domains, respectively.
+The intermediate $H_0$ itself is outside the grammar. Section 83
+explains this distinction.
+
+\begin{proof}[Proof of Theorem 36]
+Use the alphabets, stages, full predicate $Q$ and bands $Q_b$ of
+Sections 65--66. At stage $n$, call $i$ \emph{outside} in copy $m$ if
+$i\notin b_m\cup n_m$. A bound outside means that one threshold
+works for all such $i$ in all subsequent copies. Use closed tuples
+throughout, meaning closed under token entailment at every position.
+This matters. The singleton containing just ground has empty
+application on every input but is not below bottom. It is not closed.
+
+Each policy admits total at every legal sequence of letters, and no
+illegal sequence. Testing $\forall Z.Z\To U$ therefore amounts to testing
+every such sequence and every closed term input, allowing later stages.
+Indeed take total in one direction and forget the argument's membership
+in the other. Freshness makes the suffix independent of $Z$. By
+induction this removes any dependence on further policy choices for
+$R,M,H$. At $Q$ the tests are also independent of stage, by induction
+from the stage-independent base. This justifies changing policies even
+inside arrow domains.
+
+\paragraph{A fixed input and an answer.}
+Write $P_M$ for a tuple at $M$ and $E_R(x)$ for the tuple extracted from
+$x$ at $R$. Here $P_M$ is a semantic input. Write $C_M(a)$ for the
+constant returning $a$ after the whole spine of $M$, counting two
+arguments for a universal and its following term slot. Saturation
+$\sigma$ leaves the main value alone and replaces each nonempty
+auxiliary value by the greatest value $\top$. Set
+\[
+\begin{aligned}
+ P_B&=\bot, & E_B(x)&=x,\\
+ P_{R\To M}(x)&=P_M\cup C_M(\sigma(E_R(x))),&
+ E_{M\To R}(x)&=E_R(x\,P_M).
+\end{aligned}
+\]
+At $\forall Z.Z\To M$, return $P_M$ after the two applications,
+except that at a raw tag below no legal code in this copy return
+$\top$. To detect this exception, ask for one token outside each of
+the finitely many codes. This is positive evidence even when the tag
+is not a code. Take semantic abstractions of the displayed operations.
+They preserve closedness and have finite positive dependence by
+Section 4, since saturation needs only one token for nonemptiness.
+
+At either $Q$ or $Q_b$, $P_M$ passes at every stage and $E_R$ sends
+passing inputs to passing answers. Prove both by induction. The arrow
+cases use the two displayed equations, closure under finite unions
+and saturation, and the constant function rule. The universal case
+uses only legal letters. Also, a tuple empty except possibly at one
+auxiliary position per copy passes every such type at $Q$. This is
+a degree-zero bound with no main obligations. Every application
+preserves this form.
+
+\section{Comparing the full test and a band}\label{sec:82}
+
+We prove the following implications simultaneously at every stage $n$.
+\begin{enumerate}
+\item At $R$, if $x$ passes in full and $E_R(x)$ is eventually empty
+outside, then $x$ passes in the band.
+\item At $M$, if $f$ passes in the band, then $f$ passes in full and
+eventually $f_i\subseteq P_{M,i}$ at every outside position $i$.
+Here we suppress the copy index.
+\end{enumerate}
+
+Both follow at $B$ from the definition. At $M\To R$, a band input $y$
+at any later stage passes in full by the second implication and is
+bounded outside by $P_M$. Therefore $x\,y$ passes in full, with
+extraction eventually bounded outside by $E_R(x\,P_M)$. This last
+extraction is eventually empty there. Outside positions can only
+decrease at later stages. Apply the first implication to the result.
+
+At $R\To M$, given a full input $y$ at a later stage, enlarge that
+stage by the degree-zero budget for $E_R(y)$ in $Q$. The first
+implication admits $y$ in the band there. Apply $f$ and use the
+second implication for the result, then stage independence at $Q$.
+
+For the pointwise bound, suppose arbitrarily late copies have a failing
+outside position $i$. By semantic $\eta$, in each such copy choose
+one such $i$ and a closed $y$ with
+$f_i\,y\not\subseteq P_{R\To M,i}\,y$. The extracted $E_R(y)$ there
+must be empty, since otherwise saturation makes the constant greatest.
+Put $y$ at that position, and bottom at every other position,
+including in copies without a failure. The chosen $y$ need not pass
+any test by itself. It is the \emph{tuple} that passes $R$ in full.
+Indeed, after any applications its main entry stays empty and the
+one chosen coordinate per copy supports every output. Section 66
+allows arbitrary contents there, even ground. This proves the base
+test with budget one and hence every arrow and universal test by
+induction. Its extraction is empty also at the chosen coordinate
+by construction. The first implication now admits this tuple in the
+band at $n$. Apply $f$ to it. The second implication for
+the result bounds it by $P_M$ outside, eventually. This contradicts
+every sufficiently late chosen failure.
+
+At $\forall Z.Z\To M$, full membership follows by applying the
+induction hypothesis at each legal sequence and closed argument.
+A pointwise failure gives, by two uses of $\eta$, a raw tag and a term
+argument witnessing it. The tag must be below some legal code, by the
+exception in the definition of $P$. Increase the tag to that code and
+the argument to $\top$. Monotonicity preserves failure since the
+comparison value stays $P_M$. Choose one such letter per failing
+copy and any legal letter otherwise. Applying $f$ to this sequence
+and the greatest tuple gives the same contradiction as before.
+
+\paragraph{Completing the exclusion.}
+In Section 67, use $P_M$ at every ordinary slot. For each sequence
+of words the result passes $Q$, so that section's uniform count gives
+an offset of degree equal to the number of spine choices. The same
+offset admits the full input in the band. Indeed, induct down the
+spine. At an ordinary slot the supplied band argument passes in full
+and is eventually bounded outside by $P_M$. At a type slot choose
+the actual letter sequence, and bound the following term argument
+by $\top$. Monotonicity gives the required silence for each remaining
+word in both cases. At the end use $Q_b$ directly.
+
+Thus Section 68 still transfers the query, using the common alphabet
+at retained pairs. Its selectors supply bottom at the new slots.
+The handler of Section 69 ignores them. Neither operation needs a
+larger offset. Every ordinary domain still depends on $B$ and has
+no closed subtree, by induction using freshness. Hence the typing,
+transfer at $N$ and final application of the open equation in Sections
+66--69 are unchanged. They force an accessible node to be its own
+child. The reader of Section 56 ignores the step and works for every
+list. This proves both assertions.
+\end{proof}
+
+\section{Failure at the intervening positive choice}\label{sec:83}
+
+\begin{lemma}\label{lemma:4}
+For $H_0=((\forall Z.Z\To B)\To B)\To B$ there is one closed semantic
+tuple passing in full at every stage but failing every band at every
+stage, even with no rate bound on the offset. The two policies need
+only share the distinct letters of Section 65 and satisfy the total
+and legality conditions of Section 81.
+\end{lemma}
+
+\begin{proof}
+In copy $m$, for each legal letter $A$ let $h_A$ return $\top$ if
+the supplied tag contains the key of $A$, bottom otherwise. It ignores
+the term input. At a legal code it responds exactly at $A$. Use
+bottom in all main positions of our tuple $f$. At each auxiliary
+position set $f_i(g)=\top$ if $g\,h_A$ contains ground for every
+legal $A$, and bottom otherwise. This is a finite positive test within
+the copy.
+
+Fix a full tuple $g:G$ at any later stage. In each copy assign
+different legal letters to different successful positions until
+one set runs out. Put $h_A$ at a position assigned $A$ and bottom
+elsewhere. The tuple passes $S$ in full. Any sequence of letters
+activates at most one position per copy. Consequently $g$ applied
+to this tuple has a common eventual degree-zero bound. It has ground
+at every assigned position. Since $a_m=m+4$ grows beyond the bound,
+eventually the letters did not run out. All successes are then
+covered. Thus $f\,g$ passes $Q$.
+
+Fix now an offset and stage. In each copy choose one position $i$
+outside both finite sets. There let $g_i(h)$ return $\top$ if $h$
+responds with ground at some legal letter and greatest term input.
+Use bottom otherwise and everywhere else. This $g$ passes $G$ in
+the band. Indeed for a band input at any later stage choose a
+witnessing letter wherever possible, any letter otherwise. Test that
+input at this one sequence with total and greatest argument. Its band
+condition forces eventual silence of $g\,h$ outside at the later stage.
+The full condition follows from the single position. But every $h_A$
+succeeds at $i$, so $f\,g$ violates the band at the original stage.
+\end{proof}
+
+This refutes unrestricted admission for these predicates. The witness
+need not be the denotation of a program. Whether the actual inputs
+can be controlled by a different argument remains open.
+
+\section{A two-input selector at both signs}\label{sec:84}
+
+The counterexample at the end of Section 75 used the union of
+two incomparable projections. We can recover every token without
+taking such a union.
+
+\begin{theorem}\label{theorem:37}
+Let $K=\forall Z.Z\To Z\To Z$. Let $N$ be any finite closed System F
+type with every negative universal safe as in Section 42. Suppose
+each proper subtree closed on its own is $K$. It may occur repeatedly
+and at either sign. For any System F body $F(X)$ with at most $X$ free,
+no closed programs of the types in \eqref{eq:programs} at $N$ satisfy
+the open $\beta\eta$ equation \eqref{eq:rule}.
+\end{theorem}
+
+For example, take
+\[
+ T(A)=K\To(K\To A\To A)\To A,\qquad
+ N=\forall A.(P(T(A))\To A)\To A .
+\]
+The two occurrences of $K$ have opposite signs. The negative $K$
+is safe because both domains are just $Z$. All other proper subtrees
+depend on a surrounding variable. At $F(X)=X$ take the identity as
+constructor, and at $F(X)=P(X)$ take $E$ of Section 2. In either case
+an inhabitant of the recursor type ignores the step. With $i:I$ as
+before and $l=\Lambda Z.\lambda x:Z.\lambda y:Z.x$, use
+\[
+ r[Y]\,g\,n=n[Y]\,(\lambda p:P(T(Y)).\,p[I]\,i\,l\,(\lambda k:K.\lambda a:Y.a)).
+\]
+Indeed $p[I]\,i:T(Y)$. The obstruction concerns the equation, even
+when both types are inhabited.
+
+\begin{proof}
+We adapt the pair of predicates from Section 73, with its connection to
+Pitts's invariant relations. Here closure under increasing unions suffices.
+
+For token predicates $A,B$, put $f\in\Phi(A,B)$ precisely when
+\begin{align*}
+ f[\widehat t]\,x\,y&\in\{\bot,x,y\}
+  &&\text{for closed types $t\ne K$ and closed $x,y$,}\\
+ f[\widehat K]\,x\,y&\in B
+  &&\text{for closed $x,y$ in $A$.}
+\end{align*}
+At a free tag the first line is equivalent to preservation of
+every candidate. Test with $\{\bot,x,y\}$ for necessity. Conversely
+every candidate containing the two inputs contains these three
+possible outputs. As before, the first predicate occurs negatively
+and the second positively.
+
+Call a predicate \emph{chain closed} if it contains bottom and is
+closed under unions of increasing sequences indexed by the natural
+numbers. If $B$ is chain closed, so is $\Phi(A,B)$. At fixed arguments
+application is monotone and commutes with unions in the function.
+At $K$ apply the assumption on $B$. At any other tag the increasing
+outputs belong to a finite set. Choose one index for each output
+that occurs. Their maximum attains the union. This index may
+depend on both inputs.
+
+Take all pairs $(A,B)$ satisfying
+\[
+ A\text{ is chain closed},\qquad \Phi(B,A)\subseteq A,\qquad
+ B\subseteq\Phi(A,B).
+\]
+Intersect the first coordinates to obtain $L$ and unite the second
+coordinates to obtain $U$. This is a pair. Indeed for each pair,
+$\Phi(U,L)\subseteq\Phi(B,A)\subseteq A$ and
+$B\subseteq\Phi(A,B)\subseteq\Phi(L,U)$. Intersections preserve
+chain closure. By the same variance, $(\Phi(U,L),\Phi(L,U))$
+is a pair, using chain closure of its first coordinate. Extremality
+gives the opposite inclusions. Hence
+\begin{equation}\label{eq:coupled}
+ L=\Phi(U,L),\qquad U=\Phi(L,U).
+\end{equation}
+Let $C$ be the intersection of all chain closed supersets of $U$.
+Then $\Phi(C,L)\subseteq L$. Also $\Phi(L,C)$ is chain closed and
+contains $U$, so $C\subseteq\Phi(L,C)$. Thus $(L,C)$ is a pair and
+$C\subseteq U$. It follows that $U$ is chain closed. Now $(U,L)$
+is a pair by \eqref{eq:coupled}, giving $L\subseteq U$.
+
+\section{Recovering both inputs at one depth}\label{sec:85}
+
+Let $d_0(f)$ be greatest if $f$ contains ground, bottom otherwise.
+For the next depth take the semantic abstraction over $t,x,y$ of
+\begin{equation}\label{eq:selector}
+ \left\{\begin{array}{ll}
+ f\,t\,x\,y & \text{if some $k(i)\in t$ has $i\ne K$,}\\
+ \bot & \text{otherwise}
+ \end{array}\right\}
+ \ \cup\ d_n\bigl(f\,t\,(d_n x)\,(d_n y)\bigr).
+\end{equation}
+This defines $d_{n+1}(f)$ even on partial tags containing several keys.
+A successful first test needs one key. The second term has finite
+positive dependence by composition and induction. Thus each cut is
+monotone and preserves closedness, and each abstraction evaluates
+on closed arguments.
+
+For closed $f$, $d_n(f)\subseteq f$. At zero, ground entails
+every token. At a successor, cut the two closed arguments and the
+output using the induction hypothesis. Monotonicity bounds the second
+term by $f\,t\,x\,y$. Three uses of semantic $\eta$ give the claim.
+At an exact code other than $\widehat K$ the successor therefore
+returns the whole result. At $\widehat K$ only the second term survives.
+
+The cuts increase. Ground persists by induction since a closed value
+containing ground gives ground on every input. This proves
+$d_0(f)\subseteq d_1(f)$. At the next step the first term is unchanged.
+Increase the outer depth in the second term at fixed inputs by induction,
+then increase both inner depths by induction and monotonicity.
+
+For a token $a=u\Rightarrow b$ write $\operatorname{dom} a=u$
+and $\operatorname{cod} a=b$. For ground $o$ take $[]$ and $o$,
+respectively. Set $|o|=|[]|=1$ and
+$|u\Rightarrow b|=1+|u|+|b|$, with $|a::u|=1+|a|+|u|$ for lists.
+Thus $|\operatorname{cod} a|\le |a|$, and every requirement in
+$\operatorname{dom} a$ is strictly smaller than $a$. If $a\in g$
+and $g$ is closed, supplying all requirements of $a$ yields
+$\operatorname{cod} a$ by Section 4, also when $a=o$.
+
+We show $a\in d_n(f)$ for every closed $f$ and $a\in f$ with
+$|a|\le n$, by induction on $n$. At zero there is no token.
+At $n+1$ ground persists as above. For $a=u\Rightarrow b$ put
+$c=\operatorname{cod} b$, $e=\operatorname{cod} c$ and
+$x=[\operatorname{dom} b]$, $y=[\operatorname{dom} c]$.
+Then $|e|\le |c|\le |b|\le n$. By induction $d_n(x)$ and $d_n(y)$
+still contain every listed requirement of $b$ and $c$, respectively.
+Thus $f\,[u]$ contains $b$, application to $d_n(x)$ gives $c$,
+and application to $d_n(y)$ gives $e$. By induction on this closed
+output the outer cut retains $e$. Unfold the three abstractions in
+\eqref{eq:selector} at $[u],x,y$ to recover $a$. The convention
+for ground covers observations ending before all three applications.
+Consequently $\bigcup_n d_n(f)=f$.
+
+For closed $f\in U$, all $d_n(f)$ belong to $L$. Testing at
+$O=\forall Z.Z$ on two bottoms rules out ground, so $d_0(f)=\bot$.
+For the induction step use $L=\Phi(U,L)$. The free tests are unchanged.
+At $K$ take closed $x,y\in U$. Their cuts belong to $L$ by induction.
+The result of $f$ there is closed and in $U$ by \eqref{eq:coupled}.
+Its cut belongs to $L$ by the same induction. Chain closure and
+recovery now give $f\in L$. Since $\Phi$ tests its first predicate
+only on closed inputs, $L=\Phi(L,L)$ on \emph{all} values.
+
+\paragraph{Application to the rule.}
+Require exactly $L$ at $K$ and allow every candidate elsewhere.
+The fixed point says that $K$ has literal interpretation $L$. The
+projections of Section 75 still pass, while their union still fails.
+No chain closure is required of candidates at the other tags.
+
+If $N=K$, there is no closed proper subtree and Section 45 applies.
+Otherwise type $c$ and set $w=c\,\bot$ as in Section 71. At $N$
+require membership of $w$ or of the greatest value. These differ.
+For clarity, at $N$ test the same two inputs against the candidates
+$\{\bot,x,y,w\}$ and $\{\bot,x,y,H\}$, where $H$ is greatest.
+Both are allowed. Since $w\ne H$, their intersection is precisely
+$\{\bot,x,y\}$, even if either extra value is already present.
+This recovers the free test at $N$. All other tests are unchanged.
+Thus the same literal interpretation and cuts work in both policies,
+as in Section 72.
+
+A compound instance filling to $K$ must be literal since $K$ has
+no proper closed subtree. A variable uses its assignment.
+For a pattern filling to $N$, the equality at $K$ gives both required
+inclusions at every proper hole. Hence Sections 71 and 75 transfer
+$w$ at $N$ and admit every actual type instance, including open
+patterns under binders. Type $r$ in the restricted policy. Use the
+accessible trees at a fresh result tag. Section 75's step tests
+whether the map back to $N$ sends the greatest value to itself.
+A passing map cannot do this on a domain containing that value.
+At $N$ the domain must then contain $w$, so the recursive call on
+$w$ supplies an accessible child. With $p=\bot$ in the open law
+the actual identity passes the test. The result is its own child,
+which contradicts accessibility.
+\end{proof}
+
+Theorems 36 and 37 use the full open rule. Neither excludes all
+one-sided retractions. The last construction still leaves mixed
+components such as $I$ and $K$ and arbitrary unsafe binders open.
+
+\section{Lean verification}\label{sec:verification}
+
+The proof uses Lean 4.33.1 with its standard library. The
+\href{\repo/blob/main/formal/FrontierResearch.lean}{public declarations}
+state each result with its assumptions. Run \texttt{./formal/check.sh}
+from a clean checkout. This builds the modules, checks the exact
+\href{\repo/blob/main/formal/audit.json}{axiom list} for each public declaration
+and replays the root and its imports in a fresh kernel. The only axioms
+appearing in the inventory are propositional extensionality, classical
+choice and soundness of quotients. They belong to the metatheory.
+They add no equations to System F.
+
+The formalization starts with explicit syntax. It checks the stated
+necessary conditions and exclusions, including the particular open laws
+given as hypotheses. It does not assume a translation of the source
+calculus. The passage from a proposed compositional definition to those
+hypotheses is mathematical. The calculation in Section 80 and its finite
+program examples are separate. Neither the examples nor the Lean
+proofs decide the unrestricted problem.
+
+\subsection*{Guide to the declarations}
+Each entry links to the module containing the named declaration.
+Sections 4--26 also have links in the text.
+
+\begingroup\raggedright
+\paragraph{Sections 1--3.} \lean{SystemF}{Conv} defines raw conversion. \lean{Mendler}{mendler\_embedding} checks the step.
+\lean{Split}{selfEmbedding} constructs the pair.
+\lean{Split}{cancelOuter} and \lean{Split}{collapse} give the forbidden equation.
+\lean{Erase}{collision} performs the untyped substitution.
+Lean uses a \lean{Model}{filter model} to separate variables. The \href{\repo/blob/main/formal/FrontierResearch.lean}{combined theorem} applies the exclusions directly to the step.
+
+\paragraph{Section 27.} An argument with infinitely many observations.
+\lean{Continuation/Response}{response}, \lean{Continuation/Inner}{rebuild},
+\lean{Continuation/Example}{infiniteInner} and \lean{Continuation/Example}{infiniteOuter}.
+
+\paragraph{Section 28.} Comparing calls with the identity callback.
+\lean{Continuation/Graph}{fixed}, \lean{Continuation/Graph}{represent},
+\lean{Continuation/Inner}{sampleSelf} and \lean{Continuation/Observe}{assemble}.
+
+\paragraph{Section 29.} Four rows suffice.
+\lean{Continuation/Observe}{recover}, \lean{Continuation/Reflect}{paired},
+\lean{Continuation/Reflect}{undo} and \lean{Continuation/Bound}{impossible}.
+
+\paragraph{Section 30.} Recovering an arbitrary Scott argument.
+\lean{Scott/Rule}{embedding}, \lean{Scott/Case}{casesAtE},
+\lean{Scott/Predecessor}{reverse},
+\lean{Scott/Predecessor}{proper}, \lean{Scott/Predecessor}{reflect}
+and \lean{Scott/Control}{twoForms}.
+
+\paragraph{Section 31.} How many type arguments can an isomorphism move?
+\lean{Axes/Tokens}{split}, \lean{Axes/Prime}{supported},
+\lean{Axes/Prime}{maximal} and \lean{Axes/Order}{Iso.paired}.
+
+\paragraph{Section 32.} A test for a universal binder.
+\lean{Axes/Probe}{detects}, \lean{Axes/Count}{positions},
+\lean{Axes/Programs}{invariant}, \lean{Axes/Programs}{localBridge}
+and \lean{Axes/Example}{strict}.
+
+\paragraph{Section 33.} One fixed type stores arbitrarily many arguments.
+\lean{Packing/Word}{count}, \lean{Packing/Selector}{pushHas},
+\lean{Packing/Compute}{fold} and \lean{Packing/Compute}{atNum}.
+
+\paragraph{Section 34.} Recovery on an open input.
+\lean{Packing/Agree}{tailPush}, \lean{Packing/Encode}{respects},
+\lean{Packing/Split}{embedding}, \lean{Packing/Control}{exampleTen},
+\lean{Packing/Control}{openFails} and \lean{Packing/Control}{noReverse}.
+
+\paragraph{Section 35.} All finite layers fit into one type.
+\lean{Tower/Action}{Action}, \lean{Tower/Pair}{leftPair},
+\lean{Tower/Rules}{atNode}, \lean{Tower/State}{viewHas},
+\lean{Tower/Laws}{outNode}.
+
+\paragraph{Section 36.} What the finite decoders miss.
+\lean{Tower/Layers}{simultaneous}, \lean{Tower/Rank}{noRank},
+\lean{Tower/Option}{action}, \lean{Tower/Control}{exampleDepth},
+\lean{Tower/Branch}{noDecoder}, \lean{Tower/Control}{notIdentity}.
+
+\paragraph{Section 37.} A child stored at a hidden type.
+\lean{Hidden/Iterator}{computation}, \lean{Hidden/Choice}{determined},
+\lean{Hidden/Raw}{rawLaw}, \lean{Hidden/Control}{rawTest}.
+
+\paragraph{Section 38.} Two inputs that a typed decoder cannot separate.
+\lean{Hidden/Test}{different}, \lean{Hidden/Hide}{hidden},
+\lean{Hidden/Bound}{noPredecessor}, \lean{Hidden/Example}{idExample},
+\lean{Hidden/Control}{constant}.
+
+\paragraph{Section 39.} A round trip that fixes every numeral.
+\lean{Interaction/Rule}{sides}, \lean{Interaction/Rule}{specializeAt},
+\lean{Interaction/Read}{readHas}, \lean{Interaction/Observe}{obsHas}.
+
+\paragraph{Section 40.} What the recursive call forces.
+\lean{Interaction/Commute}{commutes}, \lean{Interaction/Data}{numeral},
+\lean{Interaction/Control}{onShape}, \lean{Interaction/Exclude}{noBack},
+\lean{Interaction/Live}{live}.
+
+\paragraph{Section 41.} What no reading of the iterator can return.
+\lean{Interaction/Miss}{outside}, \lean{Interaction/Action}{recovers},
+\lean{Interaction/Closed}{stable}, \lean{Interaction/Exclude}{missed},
+\lean{Interaction/Commute}{failsAt}.
+
+\paragraph{Section 42.} Where a program must supply the whole carrier.
+\lean{Diagonal/Loop}{necessary}, \lean{Diagonal/Carrier}{replace},
+\lean{Diagonal/Transfer}{restricted}, \lean{Diagonal/Example}{types},
+\lean{Diagonal/Example}{church}.
+
+\paragraph{Section 43.} Giving each closed type its own tag.
+\lean{Diagonal/Code}{apart}, \lean{Diagonal/Code}{packed},
+\lean{Diagonal/Sub}{subMatch}, \lean{Diagonal/Sound}{sound},
+\lean{Diagonal/Policy}{substitute}, \lean{Diagonal/Typing}{normal}.
+
+\paragraph{Section 44.} Using the map and the call together.
+\lean{Diagonal/Test}{noFix}, \lean{Diagonal/Loop}{available},
+\lean{Diagonal/Loop}{loops}, \lean{Diagonal/Receiver}{allowedAt}.
+
+\paragraph{Section 45.} Closing the argument and testing its limits.
+\lean{Diagonal/Sites}{permit}, \lean{Diagonal/Transfer}{change},
+\lean{Diagonal/Carrier}{unique}, \lean{Diagonal/Failure}{control},
+\lean{Diagonal/Pattern}{breaks}.
+
+\paragraph{Section 46.} Testing the map at several hidden types.
+\lean{Probes/Supply}{fresh}, \lean{Probes/Values}{onTag},
+\lean{Probes/Values}{offTag}, \lean{Probes/Values}{excludes},
+\lean{Probes/Bound}{iterator}, \lean{Probes/Bound}{word}.
+
+\paragraph{Section 47.} Why the constructor passes the large test.
+\lean{Probes/Constructor}{one}, \lean{Probes/Transfer}{support},
+\lean{Probes/Recursor}{recursorPasses}, \lean{Probes/Call}{accessible},
+\lean{Probes/Call}{self}, \lean{Probes/Bound}{necessary}.
+
+\paragraph{Section 48.} One constructor can query every test type.
+\lean{Probes/Mixed}{typed}, \lean{Probes/Handler}{passes},
+\lean{Probes/Failure}{consult}, \lean{Probes/Failure}{fails},
+\lean{Probes/Control}{arbitrary}.
+
+\paragraph{Section 49.} One handler, several answers.
+\lean{Joins/Names}{proper}, \lean{Joins/Palette}{absentKey},
+\lean{Joins/Palette}{low}, \lean{Joins/Constructor}{big},
+\lean{Joins/Transfer}{small}.
+
+\paragraph{Section 50.} Removing one answer at a time.
+\lean{Joins/Probe}{accepts}, \lean{Joins/Pattern}{shape},
+\lean{Joins/Palette}{failure}, \lean{Joins/Transfer}{move},
+\lean{Joins/Constructor}{constructorPasses}.
+
+\paragraph{Section 51.} What the map back must preserve.
+\lean{Joins/Spine}{echoPasses}, \lean{Joins/Recursor}{recursorPasses},
+\lean{Joins/Criterion}{criterion}, \lean{Joins/Bound}{necessary},
+\lean{Joins/Bound}{mixed}, \lean{Joins/Relay}{typed},
+\lean{Joins/Lookup}{forwarded}, \lean{Joins/Failure}{fails}.
+
+\paragraph{Section 52.} Four type tags suffice for iterated families.
+\lean{Finite/Family}{shape}, \lean{Finite/Tag}{reflects},
+\lean{Finite/Tag}{put}, \lean{Finite/Conversion}{conversion},
+\lean{Finite/Conversion}{transport}, \lean{Finite/Exclusion}{relay}.
+
+\paragraph{Section 53.} One family at a time.
+\lean{Finite/Typing}{allowed}, \lean{Finite/Typing}{typing},
+\lean{Finite/Words}{missing}, \lean{Finite/Family}{atWord},
+\lean{Finite/Count}{remove}, \lean{Finite/Count}{spare}.
+
+\paragraph{Section 54.} How the handler uses the extra choice.
+\lean{Finite/Handler}{selectPasses}, \lean{Finite/Probe}{probePasses},
+\lean{Finite/Transfer}{liftQuery}, \lean{Finite/Transfer}{transfer},
+\lean{Finite/Policy}{constructorPasses}, \lean{Finite/Policy}{available}.
+
+\paragraph{Section 55.} A handler giving every requested answer.
+\lean{Finite/Pack}{joinCode}, \lean{Finite/Pack}{packRead},
+\lean{Finite/Handler}{handlerPasses}, \lean{Finite/Handler}{answers},
+\lean{Finite/Probe}{unseen}, \lean{Finite/Exclusion}{noRule},
+\lean{Finite/Tag}{collision}.
+
+\paragraph{Section 56.} Several functions of the answer.
+\lean{Rows/Path}{family}, \lean{Rows/Path}{shape},
+\lean{Rows/Control}{inhabited}, \lean{Rows/Unary}{noUnary},
+\lean{Rows/Exclusion}{noRule}.
+
+\paragraph{Section 57.} A bound that survives ordinary arguments.
+\lean{Rows/Relation}{substitute}, \lean{Rows/Typing}{typing},
+\lean{Rows/Palette}{omitOne}, \lean{Rows/Count}{count}.
+
+\paragraph{Section 58.} One deletion for all inputs.
+\lean{Rows/Transfer}{liftQuery}, \lean{Rows/Gather}{spare}, \lean{Rows/Select}{selectPasses},
+\lean{Rows/Probe}{probePasses}, \lean{Rows/Policy}{ready}.
+
+\paragraph{Section 59.} The extra choice still separates the probes.
+\lean{Rows/Handler}{handlerPasses}, \lean{Rows/Handler}{answers},
+\lean{Rows/Criterion}{accessible}, \lean{Rows/Boundary}{boundary}.
+
+\paragraph{Section 60.} Functions of any simple order.
+\lean{Growth/List}{shape}, \lean{Growth/Relation}{later},
+\lean{Growth/Relation}{substitute}, \lean{Growth/Typing}{typing},
+\lean{Growth/Control}{inhabited}.
+
+\paragraph{Section 61.} One fixed input at each function type.
+\lean{Growth/Bands}{bandStable}, \lean{Growth/Peak}{peakGood},
+\lean{Growth/Peak}{tests}, \lean{Growth/Order}{strict}.
+
+\paragraph{Section 62.} Exactly when a function passes.
+\lean{Growth/Comparison}{compareAt}, \lean{Growth/List}{common},
+\lean{Growth/List}{manyTest}, \lean{Growth/Transfer}{liftQuery},
+\lean{Growth/Transfer}{transfer}.
+
+\paragraph{Section 63.} A different answer at every type.
+\lean{Growth/Reply}{handlerPasses}, \lean{Growth/Probe}{probePasses},
+\lean{Growth/Probe}{succeeds}, \lean{Growth/Probe}{finiteSeen},
+\lean{Growth/Policy}{constructorPasses}.
+
+\paragraph{Section 64.} Each successor needs only a finite test.
+\lean{Growth/Step}{advanceFin}, \lean{Growth/Exclusion}{typedCall},
+\lean{Growth/Self}{self}, \lean{Growth/Self}{unbounded},
+\lean{Growth/Exclusion}{noRule}, \lean{Growth/Control}{boundary}.
+
+\paragraph{Section 65.} Type choices and higher-order functions together.
+\lean{Arrays/Path}{shape}, \lean{Arrays/Policy}{distinct},
+\lean{Arrays/Control}{extendsFirst}, \lean{Arrays/Control}{extendsSimple},
+\lean{Arrays/Control}{mixed}, \lean{Arrays/Control}{inhabited}.
+
+\paragraph{Section 66.} Two kinds of bound.
+\lean{Arrays/Relation}{substitute}, \lean{Arrays/Typing}{typing},
+\lean{Arrays/Bands}{bandStable}, \lean{Arrays/Comparison}{compareAt}.
+
+\paragraph{Section 67.} From a bound per sequence to one bound for all.
+\lean{Arrays/Measure}{measured}, \lean{Arrays/Uniform}{uniform},
+\lean{Arrays/Uniform}{moving}, \lean{Arrays/Bound}{budget},
+\lean{Arrays/Admission}{admitInputs}.
+
+\paragraph{Section 68.} The missing word may vary in every copy.
+\lean{Arrays/List}{common}, \lean{Arrays/Transfer}{transfer},
+\lean{Arrays/Selector}{selectPasses}, \lean{Arrays/Probe}{missing},
+\lean{Arrays/Probe}{witnessPasses}.
+
+\paragraph{Section 69.} One successful copy suffices.
+\lean{Arrays/Handler}{handlerPasses}, \lean{Arrays/Handler}{unseen},
+\lean{Arrays/Policy}{constructorPasses}, \lean{Arrays/Exclusion}{splitTest},
+\lean{Arrays/Exclusion}{accessible}, \lean{Arrays/Exclusion}{noRule}.
+
+\paragraph{Section 70.} Closed parts of the representation.
+\lean{ProperSubtree/Positive}{positiveNoRule},
+\lean{ProperSubtree/Both}{noRule},
+\lean{ProperSubtree/Identity}{noRule},
+\lean{ProperSubtree/Example}{site},
+\lean{ProperSubtree/Example}{inhabited},
+\lean{ProperSubtree/Control}{mixedTest},
+\lean{ProperSubtree/Control}{inhabited}.
+
+\paragraph{Section 71.} What a hole in a type must preserve.
+\lean{ProperSubtree/Patterns}{inserted},
+\lean{ProperSubtree/Patterns}{compareFill},
+\lean{ProperSubtree/Policy}{move},
+\lean{ProperSubtree/Policy}{Ready.constructorPasses},
+\lean{ProperSubtree/Policy}{Ready.complete}.
+
+\paragraph{Section 72.} Choosing the candidates at component tags.
+\lean{ProperSubtree/Bounds}{equilibrium},
+\lean{ProperSubtree/Positive}{Components.guarded},
+\lean{ProperSubtree/Positive}{Components.repair},
+\lean{ProperSubtree/Exact}{noRule},
+\lean{ProperSubtree/Both}{original}.
+
+\paragraph{Section 73.} The identity component occurs at both signs.
+\lean{ProperSubtree/Interval}{preserved},
+\lean{ProperSubtree/Interval}{pair},
+\lean{ProperSubtree/Interval}{improved},
+\lean{ProperSubtree/Interval}{stableU},
+\lean{ProperSubtree/Interval}{inside}.
+
+\paragraph{Section 74.} Recovering one token at a time.
+\lean{ProperSubtree/Approx}{closedCut},
+\lean{ProperSubtree/Approx}{smaller},
+\lean{ProperSubtree/Approx}{recover},
+\lean{ProperSubtree/Identity}{approximation},
+\lean{ProperSubtree/Identity}{coincide},
+\lean{ProperSubtree/Identity}{fixedPoint}.
+
+\paragraph{Section 75.} Completing the test and finding its boundary.
+\lean{Diagonal/Typing}{typing},
+\lean{Diagonal/Policy}{substitute},
+\lean{ProperSubtree/Law}{accessible},
+\lean{ProperSubtree/Law}{equation},\\
+\lean{ProperSubtree/Recognition}{substitute},
+\lean{ProperSubtree/Control}{finiteControl},
+\lean{ProperSubtree/Control}{application},
+\lean{ProperSubtree/Selector}{boundary}.
+
+\paragraph{Section 76.} Can a reader recover the original child?
+\lean{PositiveEncoding/Children}{Next},
+\lean{PositiveEncoding/Reader}{noPacked},
+\lean{PositiveEncoding/Live}{liveTyped},
+\lean{PositiveEncoding/Live}{noLive},
+\lean{PositiveEncoding/Relay}{relayTyped},
+\lean{PositiveEncoding/Relay}{noRelay}.
+
+\paragraph{Section 77.} A family of distinguishable children.
+\lean{PositiveEncoding/Words}{inspectEq},
+\lean{PositiveEncoding/Words}{simpleInspect},
+\lean{PositiveEncoding/Words}{handlerSelf},
+\lean{PositiveEncoding/Children}{childSelf},
+\lean{PositiveEncoding/Children}{reflectChild}.
+
+\paragraph{Section 78.} Two readings suffice for the contradiction.
+\lean{PositiveEncoding/Reader}{repeated},
+\lean{PositiveEncoding/Live}{recurBot},
+\lean{PositiveEncoding/Live}{quiet},
+\lean{PositiveEncoding/Live}{viaCall},
+\lean{PositiveEncoding/Live}{noCase}.
+
+\paragraph{Section 79.} Any successful successor signals at most once.
+\lean{PositiveEncoding/Signal}{typing},
+\lean{PositiveEncoding/Signal}{readWords},
+\lean{PositiveEncoding/Signal}{handlersPass},
+\lean{PositiveEncoding/Signal}{atMostOne},
+\lean{PositiveEncoding/Relay}{silence}.
+
+\paragraph{Sections 81--83.}
+\lean{NegChoices/Grammar}{freeTerm},
+\lean{NegChoices/Peak}{atType},
+\lean{NegChoices/Isolate}{arrowBound},
+\lean{NegChoices/Comparison}{compare},
+\lean{Arrays/Admission}{admitInputs},
+\lean{Arrays/Exclusion}{noRule},
+\lean{NegChoices/Control}{control},
+\lean{NegChoices/Control}{raw},
+\lean{NegChoices/Boundary}{boundary}.
+
+\paragraph{Sections 84--85.}
+\lean{SelectorUnions/Chains}{coupled},
+\lean{SelectorUnions/Chains}{stableU},
+\lean{SelectorUnions/Cut}{increasing},
+\lean{SelectorUnions/Recovery}{recover},
+\lean{SelectorUnions/Recovery}{fixedPoint},
+\lean{SelectorUnions/Law}{recoveryBoth},
+\lean{SelectorUnions/Law}{noRule},
+\lean{SelectorUnions/Control}{separation},
+\lean{SelectorUnions/Control}{guardedSite},
+\lean{SelectorUnions/Control}{inhabited}.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{geuvers}
+H. Geuvers, \href{https://www.cs.ru.nl/~herman/PUBS/BRABasInf_RecTyp.pdf}{Inductive and Coinductive Types with Iteration and Recursion} (1992), pp.~20--21, giving Mendler's 1987 rules.
+
+\bibitem{splawski}
+Z. Sp\l awski and P. Urzyczyn, \href{https://github.com/mietek/et-lang/blob/e43a5a8f8e4a242319d9dc3f3a62d19bbcb863cb/doc/pdf/splawski-1999.pdf}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See \href{\repo/blob/main/sources/icfp99.md}{source notes on pp.~4--5, 11}.
+
+\bibitem{regnier}
+L. R\'egnier and P. Urzyczyn, \href{https://arxiv.org/abs/cs/0212005}{Retractions of Types with Many Atoms}, corrected version (2002), pp.~1--3, 13--15.
+
+\bibitem{mendler}
+P. F. Mendler, \href{https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf\#page=40}{Inductive Definition in Type Theory}, Cornell thesis 87-870 (1987), pp.~26--28, rules 1--6 and Fig.~3.1. See also \cite[Def.~5.3]{geuvers}.
+\end{thebibliography}
+
 \end{document}

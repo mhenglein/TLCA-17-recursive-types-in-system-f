@@ -15,6 +15,6 @@ Each of the five new exports uses exactly propext, Classical.choice and Quot.sou
 - `iso_obstruction` rules out all pairs for the stated isomorphism and checks the local logical equivalence, without assuming either side.
 - `iso_escape` is a necessary condition on the one-sided encoder. `iso_controls` includes the strict decrease, the exchange isomorphism and the test on unused binders, term positions, an input containing quantifiers and a position beyond the end.
 
-Tectonic produced a [32-page paper](../output/pdf/one-test.pdf#page=31) without warnings. Pages 1, 31 and 32 were inspected visually. All 129 internal URL annotations and nine new Lean references resolve in this tree. All ten external targets are unchanged from the [last check](scott.md). The documentation revision leaves the formal inputs unchanged.
+Tectonic produced a [32-page paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/5df77e5d7cb3372511bd073483ff0fee06555c79/output/pdf/one-test.pdf#page=31) without warnings. Pages 1, 31 and 32 were inspected visually. All 129 internal URL annotations and nine new Lean references resolve in this tree. All ten external targets are unchanged from the [last check](scott.md). The documentation revision leaves the formal inputs unchanged.
 
 Manuscript SHA-256 `ff88aa96911a746f23dce3305d90cdb4818df90346495de36d1f44f6a9705be9`. PDF SHA-256 `2fb475530f0ca2a51b175bbf40dd0cba97a218848ac29918ae72acedb192ffce`.

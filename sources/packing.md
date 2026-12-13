@@ -1,6 +1,6 @@
 # Counting bound variables in a retraction
 
-13 December 2026 · [A033](../research/approaches/A033.md) · [C027](../research/claims/C027.md) · [Theorem 21](../output/pdf/one-test.pdf#page=33)
+13 December 2026 · [A033](../research/approaches/A033.md) · [C027](../research/claims/C027.md) · [Theorem 21](../output/pdf/one-test.pdf#page=29)
 
 ## Reading of the source
 

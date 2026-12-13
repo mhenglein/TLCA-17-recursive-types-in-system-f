@@ -20,7 +20,7 @@ I checked the [build command](../README.md#build-the-working-paper) in a fresh d
 | --- | --- |
 | [Lean exports](../formal/FrontierResearch.lean) | `4fa835506cebb6ef4b320339faefc7b5f50b0fef2c9e83bcc471b9078bd1cc0f` |
 | [Axiom inventory](../formal/audit.json) | `d5f249db04515b582157fc118778fe9c3d98c59acc542d12c1a301b17a5cf9ba` |
-| [LaTeX](../paper/one-test.tex) | `b6943b96c5d71faf7b44363bb66514f54a7c8830a641c1d2acbf180ea6915cc7` |
-| [PDF](../output/pdf/one-test.pdf) | `0ba03790a8ef3fa6357054c1333652fff9e03232d2bba97a5ece22c2cacc28e2` |
+| [LaTeX](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/5782edf3641cb46838b91ddbb5c8b2648a416f23/paper/one-test.tex) | `b6943b96c5d71faf7b44363bb66514f54a7c8830a641c1d2acbf180ea6915cc7` |
+| [PDF](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/5782edf3641cb46838b91ddbb5c8b2648a416f23/output/pdf/one-test.pdf) | `0ba03790a8ef3fa6357054c1333652fff9e03232d2bba97a5ece22c2cacc28e2` |
 
 [Issue 45](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/45) records integration, the public main revision and checks. This receipt covers Theorem 33. It establishes neither priority nor a general resolution.

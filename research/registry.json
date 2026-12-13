@@ -1660,7 +1660,7 @@
       "status": "completed",
       "path": "research/approaches/A043.md",
       "owner": "17-AS",
-      "next_step": "Test whether a quantified domain can be handled without losing the degree-zero estimate.",
+      "next_step": "Use C038 for quantified negative domains. Test the remaining positive choice.",
       "depends_on": [
         "C031",
         "C034",
@@ -1719,7 +1719,7 @@
       "status": "completed",
       "path": "research/approaches/A045.md",
       "owner": "17-subtree",
-      "next_step": "Try increasing unions at the selector with two inputs.",
+      "next_step": "Use C041 for the single selector component. Test mixed components.",
       "depends_on": [
         "C031"
       ],
@@ -1743,7 +1743,7 @@
       "status": "established",
       "path": "research/claims/C039.md",
       "owner": "17-subtree",
-      "next_step": "Seek a uniform solution for an arbitrary finite family of component tags.",
+      "next_step": "Compare multiple closed components at both signs beyond the single-component selectors.",
       "depends_on": [
         "A045"
       ],
@@ -1824,6 +1824,117 @@
       ],
       "reviews": [
         "reviews/packages.md"
+      ]
+    },
+    {
+      "id": "A044",
+      "title": "Isolate one failing auxiliary position per copy",
+      "status": "completed",
+      "path": "research/approaches/A044.md",
+      "owner": "17-AT",
+      "next_step": "Test whether actual programs obey a stronger bound at the first off-spine positive choice.",
+      "depends_on": [
+        "C031",
+        "C037"
+      ],
+      "evidence": [
+        "notes/negchoices.md",
+        "sources/negchoices.md",
+        "formal/FrontierResearch/NegChoices/Grammar.lean",
+        "formal/FrontierResearch/NegChoices/Isolate.lean",
+        "formal/FrontierResearch/Arrays/Alphabet.lean"
+      ],
+      "reviews": [
+        "reviews/negchoices.md"
+      ]
+    },
+    {
+      "id": "C038",
+      "title": "Negative choices in arbitrary ordinary domains",
+      "status": "established",
+      "path": "research/claims/C038.md",
+      "owner": "17-AT",
+      "next_step": "Separate failure of admission on semantic inputs from what a program can supply.",
+      "depends_on": [
+        "A044"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/NegChoices/Comparison.lean",
+        "formal/FrontierResearch/NegChoices/Boundary.lean",
+        "formal/FrontierResearch/NegChoices/Control.lean",
+        "formal/FrontierResearch/Arrays/Path.lean",
+        "formal/FrontierResearch/Arrays/Admission.lean",
+        "formal/FrontierResearch/Arrays/Exclusion.lean",
+        "formal/FrontierResearch/Arrays/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/negchoices.md"
+      ],
+      "reviews": [
+        "reviews/negchoices.md"
+      ]
+    },
+    {
+      "id": "A048",
+      "title": "Recover a two-input selector by increasing unions",
+      "status": "completed",
+      "path": "research/approaches/A048.md",
+      "owner": "17-selector-unions",
+      "next_step": "Find a simultaneous predicate for the identity and selector tags.",
+      "depends_on": [
+        "C031",
+        "C039"
+      ],
+      "evidence": [
+        "notes/selector-unions.md",
+        "sources/selector-unions.md",
+        "formal/FrontierResearch/SelectorUnions/Chains.lean",
+        "formal/FrontierResearch/SelectorUnions/Cut.lean"
+      ],
+      "reviews": [
+        "reviews/selector.md"
+      ]
+    },
+    {
+      "id": "C041",
+      "title": "The two-input selector as a closed component at either sign",
+      "status": "established",
+      "path": "research/claims/C041.md",
+      "owner": "17-selector-unions",
+      "next_step": "Test both signs of more than one closed component.",
+      "depends_on": [
+        "A048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SelectorUnions/Recovery.lean",
+        "formal/FrontierResearch/SelectorUnions/Law.lean",
+        "formal/FrontierResearch/SelectorUnions/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/selector-unions/verification.md",
+        "results/selector.md"
+      ],
+      "reviews": [
+        "reviews/selector.md"
+      ]
+    },
+    {
+      "id": "A047",
+      "title": "Publish and compare the complete conventional article",
+      "status": "completed",
+      "path": "research/approaches/A047.md",
+      "owner": "17-AV",
+      "next_step": "Rebuild and compare the LaTeX and PDF at each subsequent paper update.",
+      "depends_on": [
+        "C038",
+        "C040",
+        "C041"
+      ],
+      "evidence": [
+        "paper/one-test.tex",
+        "output/pdf/one-test.pdf",
+        "results/article.md"
+      ],
+      "reviews": [
+        "reviews/article.md"
       ]
     }
   ]

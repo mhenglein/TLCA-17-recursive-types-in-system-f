@@ -17,7 +17,7 @@ The [README command](../README.md#build-the-working-paper) with Tectonic 0.17.0 
 | --- | --- |
 | [Lean exports](../formal/FrontierResearch.lean) | `64c92f012942d84d0ceef9b9e2e33f1d255aab0e51c515f65f21f1ebe003e730` |
 | [Axiom inventory](../formal/audit.json) | `019a449052f16a400f9cbfb00566bcbed7b704ca3c27835cec1149601899f154` |
-| [Source](../paper/one-test.tex) | `f92a24d4cd516661c2584b3fbf7e2738aba2cc00408a15a1df02390dd8c08ec8` |
-| [PDF](../output/pdf/one-test.pdf) | `b743507316a07ac1cb7d22744bdda68bfa52386ab3fe6b5e38880b4acd4681e6` |
+| [Source](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/3fa888a964d97bf3151cd00b9068cd540fd83d60/paper/one-test.tex) | `f92a24d4cd516661c2584b3fbf7e2738aba2cc00408a15a1df02390dd8c08ec8` |
+| [PDF](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/3fa888a964d97bf3151cd00b9068cd540fd83d60/output/pdf/one-test.pdf) | `b743507316a07ac1cb7d22744bdda68bfa52386ab3fe6b5e38880b4acd4681e6` |
 
 [The issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/42) records the public revision, remote readback and CI. The theorem applies only to its specified family. No global resolution or priority is claimed.

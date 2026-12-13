@@ -18,7 +18,7 @@ The [README command](../README.md#build-the-working-paper) used Tectonic 0.17.0 
 | --- | --- |
 | [Lean exports](../formal/FrontierResearch.lean) | `08653d41b9eaf9e0603566af703b09a81ebd9867ecbb9ac08b3196436ca5b49a` |
 | [Axiom inventory](../formal/audit.json) | `43fd00de012a5414accaf17d25a726891d5cd94c657887cc8163aefae5c393b9` |
-| [LaTeX](../paper/one-test.tex) | `002daebcdbe9cf76febc702b2f67f46fec560748dcf3a110c92f1724b6b4885d` |
-| [PDF](../output/pdf/one-test.pdf) | `b377c2123e04c394bb76848f4bc02720c5b12d1ffc00fd40eff0d5e7597c9273` |
+| [LaTeX](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/9922be9ac05b340ff8559b8bf552e9c704a7da6e/paper/one-test.tex) | `002daebcdbe9cf76febc702b2f67f46fec560748dcf3a110c92f1724b6b4885d` |
+| [PDF](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/9922be9ac05b340ff8559b8bf552e9c704a7da6e/output/pdf/one-test.pdf) | `b377c2123e04c394bb76848f4bc02720c5b12d1ffc00fd40eff0d5e7597c9273` |
 
 [Issue 44](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/44) records integration, live branch checks and the public revision. This record covers Theorem 32 only. Earlier records retain the revisions and outputs each verified. No claim of priority or full resolution.

@@ -1,6 +1,6 @@
 # The mixed test and prior results
 
-13 December 2026 · [issue 45](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/45) · [Theorem 33](../output/pdf/one-test.pdf#page=65)
+13 December 2026 · [issue 45](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/45) · [Theorem 33](../output/pdf/one-test.pdf#page=54)
 
 [Urzyczyn’s question](https://tlca.di.unito.it/opltlca/problem17.pdf) asks about Mendler’s recursive types. See [Mendler’s 1987 thesis, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5 and Propositions 5–6](icfp99.md). We test the [recursor law](diagonal.md) at a fresh result type, with the map back and recursive call supplied separately. Equality is open conversion. The β-only result for Fold and Unfold and the inductive encoding cited in Problem 17 concern different requirements. [Régnier and Urzyczyn, corrected 2002 report, pp. 2–3](https://arxiv.org/pdf/cs/0212005#page=3) suggest the weaker retraction test in the opening pages. The mixed test also uses the recursive call.
 

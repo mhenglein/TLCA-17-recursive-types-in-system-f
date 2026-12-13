@@ -1,6 +1,6 @@
 # Which iterator is fixed?
 
-13 December 2026 · [issue 35](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/35) · [Theorem 23](../output/pdf/one-test.pdf#page=37)
+13 December 2026 · [issue 35](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/35) · [Theorem 23](../output/pdf/one-test.pdf#page=32)
 
 ## Explicit System F
 
@@ -14,7 +14,7 @@
 
 ## Other notions of equality and other languages
 
-Denis Firsov, Richard Blair and Aaron Stump, [Efficient Mendler-Style Lambda-Encodings in Cedille](https://cshub.bc.edu/stumpaa/papers/itp-2018.pdf#page=11), ITP 2018, §5.1, author copy pp. 11-12. They distinguish the cancellation law foldHom for FixM from the use of induction on FixIndM. The latter has a proof algebra with an additional identity map. In outAlgM they lift this map and erase the coercion. Their lambek1 proof gives actual computation after erasure in Cedille. The calculus and the representation are different. One cannot supply an arbitrary System F step X→M just by writing the identity at X. [Section 37](../output/pdf/one-test.pdf#page=37) checks the tempting raw equation and the failed type judgment separately.
+Denis Firsov, Richard Blair and Aaron Stump, [Efficient Mendler-Style Lambda-Encodings in Cedille](https://cshub.bc.edu/stumpaa/papers/itp-2018.pdf#page=11), ITP 2018, §5.1, author copy pp. 11-12. They distinguish the cancellation law foldHom for FixM from the use of induction on FixIndM. The latter has a proof algebra with an additional identity map. In outAlgM they lift this map and erase the coercion. Their lambek1 proof gives actual computation after erasure in Cedille. The calculus and the representation are different. One cannot supply an arbitrary System F step X→M just by writing the identity at X. [Section 37](../output/pdf/one-test.pdf#page=32) checks the tempting raw equation and the failed type judgment separately.
 
 A [discussion on adequacy of Mendler numerals](https://cstheory.stackexchange.com/questions/48514/is-the-mendler-encoding-in-system-f-adequate) gives the same shape G. The answer uses parametricity to compare different choices of the hidden type. This is a lead on a related question about closed inhabitants. Theorem 23 tests the conversion of an open term. It applies a logical relation only to an assumed typed program. It never turns a parametric equality into a conversion.
 

@@ -1,6 +1,6 @@
 # Case analysis with an abstract child
 
-13 December 2026 · [issue 47](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/47) · [Theorem 35](../output/pdf/one-test.pdf#page=76)
+13 December 2026 · [issue 47](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/47) · [Theorem 35](../output/pdf/one-test.pdf#page=62)
 
 [TLCA 17](https://tlca.di.unito.it/opltlca/problem17.pdf) asks about the recursive rules of [Mendler 1987, Figure 3.1](mendler.md). [Spławski and Urzyczyn 1999, §2.5](icfp99.md) present a step with a map back to the carrier and a recursive call. At the positive operator G(X) = ∀A.A→(X→A)→A the map back alone suffices to derive the two open case equations. See the [explicit specialization and references](stream.md). The word reader tested here is an attempted implementation of the simpler case requirement. The package J, reader type Q and restrictions on the successor come from this attempt.
 
