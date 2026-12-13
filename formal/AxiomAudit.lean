@@ -12,3 +12,5 @@ import FrontierResearch
 #print axioms FrontierResearch.support_counterexample
 #print axioms FrontierResearch.callback_bound
 #print axioms FrontierResearch.callback_controls
+#print axioms FrontierResearch.square_bound
+#print axioms FrontierResearch.square_controls

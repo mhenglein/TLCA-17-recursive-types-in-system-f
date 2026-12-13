@@ -1,3 +1,4 @@
+import FrontierResearch.Lattice.Exclusion
 import FrontierResearch.Worlds.Callback
 import FrontierResearch.Tags.Boundary
 import FrontierResearch.Mendler
@@ -73,5 +74,14 @@ theorem callback_controls :
     (∀ n c d, ¬ Embeds n (P carrier) carrier c d) ∧
     ¬ Stages.polarity false 0 (P (.var 0)) :=
   ⟨fun _ _ _ => Stages.noCallback,Stages.limit⟩
+
+theorem square_bound {n c d} :
+    ¬ Embeds n (P (Stages.box (P (.var 0)))) (Stages.box (P (.var 0))) c d :=
+  Square.exclude
+
+theorem square_controls :
+    (∀ i, Square.holds (Square.part i) (P Square.carrier) Square.answers Square.witness) ∧
+    ¬ Square.holds Square.full (P Square.carrier) Square.answers Square.witness :=
+  ⟨Square.little,Square.fails⟩
 
 end FrontierResearch
