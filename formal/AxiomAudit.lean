@@ -31,3 +31,4 @@ import FrontierResearch
 #print axioms FrontierResearch.independent_argument
 #print axioms FrontierResearch.independent_controls
 #print axioms FrontierResearch.numeral_rows
+#print axioms FrontierResearch.strict_restriction

@@ -1,4 +1,4 @@
-import FrontierResearch.Six.Infinite
+import FrontierResearch.Six.Missing
 import FrontierResearch.Fibre.Bound
 import FrontierResearch.Truth.Recursor
 import FrontierResearch.Chain.Compose
@@ -179,18 +179,18 @@ theorem finite_controls {n c d} :
     exact (Truth.poly _ _).mp p id
   · simp [Returning.eligible,Returning.vary,Returning.endsAt,Fibre.callback,Fibre.inner,P,Ty.liftAt]
 
-/-- The input has its own binder. The type below it can have any arrow order. -/
-theorem independent_argument {n s c d} (p : Six.Simple s) :
+/-- The input may have an arbitrary closed prefix of quantifiers before its arrows. -/
+theorem independent_argument {n s c d} (p : Six.Prenex s) (ok : s.ok 0) :
     ¬ Embeds n (P (Six.carrier s)) (Six.carrier s) c d :=
-  Six.exclude p
+  Six.exclude p ok
 
 theorem independent_controls {n c d} :
-    (Six.carrier Six.numeral).ok 0 ∧
-    ¬ Embeds n (P (Six.carrier Six.numeral)) (Six.carrier Six.numeral) c d ∧
-    ¬ Six.holds (Six.tests Square.three True) (P (Six.carrier Six.numeral)) Six.env Six.probe ∧
+    (Six.carrier Six.natural).ok 0 ∧
+    ¬ Embeds n (P (Six.carrier Six.natural)) (Six.carrier Six.natural) c d ∧
+    ¬ Six.holds (Six.tests Square.three True) (P (Six.carrier Six.natural)) Six.env Six.probe ∧
     (∀ q, q ≤ 1 → Six.holds (Six.tests (Six.without q) True)
-      (P (Six.carrier Six.numeral)) Six.env Six.probe) :=
-  ⟨Six.closedType Six.simpleNat,independent_argument Six.simpleNat,Six.fails _,
+      (P (Six.carrier Six.natural)) Six.env Six.probe) :=
+  ⟨Six.closedType Six.naturalOK,independent_argument Six.prenexNat Six.naturalOK,Six.fails _,
     fun _ _ => Six.safe _ (by unfold Six.without; omega)⟩
 
 theorem numeral_rows :
@@ -199,5 +199,14 @@ theorem numeral_rows :
     ¬ Fibre.Few Numerals.R :=
   ⟨Numerals.countClosed,fun _ _ => ⟨Numerals.distinguish,fun e => e ▸ Numerals.self _⟩,
     Numerals.infiniteRows⟩
+
+theorem strict_restriction {n c d} :
+    (Six.carrier Six.exampleType).ok 0 ∧
+    ¬ Embeds n (P (Six.carrier Six.exampleType)) (Six.carrier Six.exampleType) c d ∧
+    Pure.Model.Closed Six.remote ∧
+    Six.holds (Six.tests (Six.without 0) True) Six.exampleType Six.env (Six.diag Six.remote) ∧
+    ¬ Six.holds (Six.tests Square.three True) Six.exampleType Six.env (Six.diag Six.remote) :=
+  ⟨Six.closedType Six.exampleClosed,independent_argument Six.examplePrefix Six.exampleClosed,
+    Six.remoteClosed,Six.passesLess,Six.failsMore⟩
 
 end FrontierResearch

@@ -67,7 +67,7 @@ theorem safe {W : World} {e : Prop} (s : Ty) (h : W 1 → e → ¬ W 2) :
     rw [onInput gu,checkBody]
     intro k g r
     rw [reply g]
-    rcases m.2 with bad|rfl|⟨_,rfl|⟨a,rfl⟩⟩
+    rcases m.2 with bad|rfl|rfl|⟨a,_,rfl⟩
     · contradiction
     · exact trivial
     · exact r _ clean (equalPass _ _)
@@ -87,7 +87,7 @@ theorem fails (s : Ty) : ¬ holds (tests three True) (P (carrier s)) env probe :
   rw [poly]
   intro h
   have m := h 1 at1 (diag bot) (fun _ => cb) 3 bal
-    ⟨at3,Or.inr (Or.inr ⟨rfl,Or.inr ⟨trivial,rfl⟩⟩)⟩
+    ⟨at3,Or.inr (Or.inr (Or.inr ⟨trivial,rfl,rfl⟩))⟩
   change holds _ _ _ (tailAt (atTag probe 1 (diag bot)) 3) at m
   rw [onInput (x := diag bot) (fun _ => cb),checkBody] at m
   have ok : callback three (inputTest three True s bal) bal (diag (absD evaluate)) := by

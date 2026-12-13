@@ -15,7 +15,7 @@ def eq5 : Can := ⟨same,fun _ _ _ _ => rfl⟩
 def bal : Can := ⟨sum,rfl⟩
 
 def tests (W : World) (e : Prop) : Policy := fun i c =>
-  W i ∧ (i = 0 ∨ c = top ∨ (i = 3 ∧ (c = eq5 ∨ e ∧ c = bal)))
+  W i ∧ (i = 0 ∨ c = top ∨ c = eq5 ∨ (e ∧ i = 3 ∧ c = bal))
 
 theorem defaultOK {W : World} (a : W 0) (e c) : tests W e 0 c := ⟨a,Or.inl rfl⟩
 theorem allOK {W : World} {i} (a : W i) (e) : tests W e i top := ⟨a,Or.inr (Or.inl rfl)⟩
@@ -38,25 +38,27 @@ theorem poly (W e t ρ p) : holds (tests W e) (P t) ρ p ↔
     rw [weaken]; exact h i b.1 _ hx
 
 inductive Simple : Ty → Prop where
-  | var : Simple (.var 0)
+  | var (i : Nat) : Simple (.var i)
   | arr {a b} : Simple a → Simple b → Simple (.arr a b)
+
+inductive Prenex : Ty → Prop where
+  | done {a} : Simple a → Prenex a
+  | all {a} : Prenex a → Prenex (.all a)
 
 theorem goodAct {x} (h : good x) (y) : good (act x y) :=
   fun j => closedAp (h j) _
 
-theorem Simple.fixed {t} (s : Simple t) (M L : Policy) (ρ τ c x) :
-    holds M t (extendAt 0 c ρ) x ↔ holds L t (extendAt 0 c τ) x := by
+theorem Simple.fixed {t} (s : Simple t) {k} (ok : t.ok k)
+    (M L : Policy) (ρ τ : Assignment) (eq : ∀ i, i < k → ρ i = τ i) (x) :
+    holds M t ρ x ↔ holds L t τ x := by
   induction s generalizing x with
-  | var => rfl
-  | arr _ _ ha hb => simp only [holds,ha,hb]
+  | var i => simp only [holds,eq i ok]
+  | arr _ _ ha hb => simp only [holds,ha ok.1,hb ok.2]
 
-theorem Simple.total {t} (s : Simple t) (M ρ x) : holds M t (extendAt 0 top ρ) x := by
-  induction s generalizing x with
-  | var => exact trivial
-  | arr _ _ _ ih => intro y _ _; exact ih _
+def equality : Assignment := fun _ => eq5
 
-theorem Simple.equality {t} (s : Simple t) (M ρ) {x} (hx : good x) :
-    holds M t (extendAt 0 eq5 ρ) x ↔ same x := by
+theorem Simple.equalityTest {t} (s : Simple t) (M) {x} (hx : good x) :
+    holds M t equality x ↔ same x := by
   induction s generalizing x with
   | var => rfl
   | arr _ _ ha hb =>
@@ -78,46 +80,55 @@ theorem replaceGood {x} (h : good x) (j l) : good (replace x j l) := by
 
 abbrev Bundle := Row → Prop
 def mixed (U : Bundle) := ∀ x, good x → U x → ∀ j l, j ≠ .a → l ≠ .a → U (replace x j l)
-def group (s : Ty) : Bundle := holds (tests three True) (.all s) (fun _ => top)
+def group (t : Ty) : Bundle := holds (tests three True) t equality
 
-theorem Simple.mix {t} (s : Simple t) : mixed (group t) := by
-  intro x hx h j l hj hl i c q
-  by_cases a : i = 0 ∨ i = 3
-  · have ok : tests three True i eq5 :=
-      ⟨q.1,a.imp_right (fun e => Or.inr ⟨e,Or.inl rfl⟩)⟩
-    have eq := (s.equality _ _ (goodAct hx _)).mp (h i eq5 ok)
-    have r : act (replace x j l) (diag (codes.get i)) = act x (diag (codes.get i)) := by
-      funext position
-      by_cases u : position = j
-      · subst position
-        simpa only [replace,if_true,act,diag] using eq l j hl hj
-      · simp [replace,act,u]
-    rw [r]; exact h i c q
-  · rcases q.2 with z | rfl | ⟨z,_⟩
-    · exact False.elim (a (Or.inl z))
-    · exact s.total _ _ _
-    · exact False.elim (a (Or.inr z))
+/-- A smaller set of allowed pairs gives a weaker test on a prenex type.
+The two assignments only need to agree where the matrix can see them. -/
+theorem Prenex.restrict {t} (s : Prenex t) {k} (ok : t.ok k) {M L : Policy}
+    (sub : ∀ i c, L i c → M i c) {ρ τ : Assignment} (eq : ∀ i, i < k → ρ i = τ i)
+    {x} (h : holds M t ρ x) : holds L t τ x := by
+  induction s generalizing k ρ τ x with
+  | done a => exact (a.fixed ok M L _ _ eq _).mp h
+  | all _ ih =>
+    intro i c hi
+    refine ih (k := k+1) ok ?_ (h i c (sub i c hi))
+    intro j hj
+    cases j with
+    | zero => rfl
+    | succ j => exact eq j (Nat.lt_of_succ_lt_succ hj)
 
-/-- Neither ordinary private tag constrains a returning simple binder. -/
-theorem Simple.reduced {t} (s : Simple t) {W : World} (sub : ∀ i, W i → three i)
-    (z : W 0) (r : W 3) (ρ x) : holds (tests W True) (.all t) ρ x ↔ group t x := by
-  constructor
-  · intro h i c q
-    by_cases m : W i
-    · exact (s.fixed _ _ _ _ _ _).mp (h i c ⟨m,q.2⟩)
-    · rcases q.2 with e|rfl|⟨e,_⟩
-      · subst i; contradiction
-      · exact s.total _ _ _
-      · subst i; contradiction
-  · intro h i c q
-    exact (s.fixed _ _ _ _ _ _).mp (h i c ⟨sub _ q.1,q.2⟩)
+theorem smaller {s} (a : Prenex s) (ok : s.ok 0) {W : World} {e}
+    (sub : ∀ i, W i → three i) {ρ x} (h : group s x) : holds (tests W e) s ρ x :=
+  a.restrict ok (fun i c z => ⟨sub i z.1,z.2.imp_right (fun u =>
+    u.imp_right (fun v => v.imp_right (fun w => ⟨trivial,w.2⟩)))⟩) (by intro i hi; omega) h
 
-theorem Simple.relax {t} (s : Simple t) {ρ x} (h : group t x) :
-    holds (tests three False) (.all t) ρ x := by
-  intro i c q
-  apply (s.fixed _ _ _ _ _ _).mp (h i c ?_)
-  exact ⟨q.1,q.2.imp_right (fun e => e.imp_right
-    (fun u => ⟨u.1,u.2.imp_right (fun v => ⟨trivial,v.2⟩)⟩))⟩
+/-- At each fixed tag tuple, equality on the protected positions is an
+allowed choice throughout the prefix. It lets us copy while retaining
+the original tests for every candidate tuple at the very same tags. -/
+theorem Prenex.copy {t} (s : Prenex t) {x} (hx : good x) (a : group t x)
+    {ρ} (h : holds (tests three True) t ρ x) {j l} (hj : j ≠ .a) (hl : l ≠ .a) :
+    holds (tests three True) t ρ (replace x j l) := by
+  induction s generalizing ρ x with
+  | done d =>
+    have eq := (d.equalityTest _ hx).mp a
+    have u : replace x j l = x := by
+      funext i
+      by_cases e : i = j
+      · subst i; simp only [replace,if_true]; exact eq l j hl hj
+      · exact if_neg e
+    rwa [u]
+  | all _ ih =>
+    intro i c q
+    have m := a i eq5 ⟨q.1,Or.inr (Or.inr (Or.inl rfl))⟩
+    have ins : extendAt 0 eq5 equality = equality := by funext i; cases i <;> rfl
+    rw [ins] at m
+    have r : act (replace x j l) (diag (codes.get i)) =
+        replace (act x (diag (codes.get i))) j l := by
+      funext z; simp only [act,replace,diag]; split <;> rfl
+    rw [r]; exact ih (goodAct hx _) m (h i c q)
+
+theorem Prenex.mix {t} (s : Prenex t) : mixed (group t) :=
+  fun _ g p _ _ hj hl => s.copy g p p hj hl
 
 end
 end F17.Six
