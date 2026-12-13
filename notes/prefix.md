@@ -1,0 +1,76 @@
+# One typed constructor can distinguish every finite word
+
+13 December 2026 · 17-Z · [issue 26](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/26) · base 9d73e5e · ordinary argument
+
+## Test and route
+
+In [Sections 6 and 7](../paper/one-test.tex), keep the full four-place relation and the two private inputs. Suppose we weaken the missing finite count. Count only rows on the sequence made from H by first applying e₂ and then repeatedly applying e₁. Would the typing of C alone ensure a repeated row? To refute this, use the numeral argument of [C014](../research/claims/C014.md). Give one typed C and closed semantic callbacks for words of any length. Derive their responses by deleting the head of the query. Check the diagonal and use the callbacks to separate the rows. A positive answer about a left inverse would require more than separation.
+
+Set
+
+```text
+P(X) = ∀B. B → X                   I = ∀B. B → B
+N    = ∀B. (B → B) → B → B         i = ΛB. λb:B. b
+K(A) = P(N → A)                     U(A) = (K(A) → A) → A
+T    = ∀A. U(A) .
+```
+
+Use [the same policy](../formal/FrontierResearch/Fibre/Body.lean) and let R(v,w) mean that (v,w,v,w) passes the full test at U(A) with A assigned bit agreement. No finite window is assumed. The default tag is 0. For closed v, m(v) returns v at the answer tag 3 and bottom at the other tested tags. Let Xᵢ(v) return m(v) at private tag i and bottom otherwise, ignoring its term input. Write eᵢ(v) for the value of C Xᵢ(v) at tag 3. These are the [mask and input](../formal/FrontierResearch/Fibre/Encode.lean) with the private label i = 1 or 2, which corresponds to index i−1 in Lean. Closed here means closed under entailment in the token model.
+
+## One System F program
+
+Use the zero test Z and predecessor pred. With L(B) = (B → B) → B, write
+
+```text
+Z[A] n a b = n[A] (λu:A. b) a
+pred n = ΛB. λs:B→B. λb:B.
+           n[L(B)] (λg:L(B). λh:B→B. h (g s))
+                   (λh:B→B. b) (λz:B. z).
+```
+
+Both are pure terms. At a numeral j, Z selects a at zero and b otherwise. After j+1 iterations of the displayed step the accumulator is λh. h (sʲ b). Thus pred maps the numeral for j+1 to that for j by β reduction. At zero the output is zero. This calculation works even though the instance L(B) has tag 0. Numerals ignore their type argument.
+
+For x:P(T), a fresh A and k:K(A)→A define the following abbreviations in this scope.
+
+```text
+z       = x[I] i [A] k
+shift k = λl:K(A). k (ΛF. λf:F. λm:N.
+                       Z[A] m z (l[F] f (pred m)))
+C x     = ΛA. λk:K(A)→A.
+            k (ΛB. λb:B. λn:N.
+                 Z[A] n (x[B] b [A] (shift k)) z)
+```
+
+The z in shift k uses the original k. After expanding abbreviations and abstracting x, C has type P(T)→T with no free variables. Both z and the selected branch have type A. The arguments to k have type K(A), and shift k has type K(A)→A. The term does not inspect a type tag. At x = Xᵢ(v), z evaluates to bottom because I has tag 0.
+
+## Word observations
+
+Use words over {1,2}. For a word w with positions starting at 0, let k_w be the model function
+
+```text
+k_w(l) = ⋃ { l[wⱼ] ⊥ numeral(j) | 0 ≤ j < length(w) } .
+```
+
+Brackets here feed a tag to a semantic value. The empty union is bottom. No System F term for k_w is asserted. This function is represented by [abstraction](../formal/FrontierResearch/Tags/Meaning.lean). Each member of the union has finite dependence on l by three applications, and any token in the union comes from one member. Each output on a closed l is closed, since application preserves closure and the union of closed sets is closed. Thus evaluation at every closed l works, and equality on all such l gives equality of the representing values by η.
+
+The diagonal tuple of k_w passes at K(A)→A. Given four related inputs, test them at the same tag wⱼ, bottom and the same [numeral](../formal/FrontierResearch/Six/Infinite.lean) in all four places. The numeral passes for every choice in the test of N, including each arbitrary candidate at tag 0, by iteration. The resulting first two ground bits agree for each j, hence agree after union. This uses bit agreement. The analogous inference for the balance equation of Section 9 is invalid. For example 100100 and 010100 each balance, while their coordinatewise union 110100 does not.
+
+For x = Xᵢ(v) and answer tag 3, take a nonempty word a w with first letter a and tail w. Then shift k_{a w} equals k_w. The contribution at position zero is z, hence bottom. At position j+1 of a w the letter is wⱼ. The new contribution is l[wⱼ] ⊥ numeral(j). These are exactly the terms of the shorter union. Therefore
+
+```text
+eᵢ(v)(k_empty) = ⊥
+eᵢ(v)(k_{a w}) = v(k_w)  if i = a
+                 ⊥       otherwise .
+```
+
+Indeed only position zero of the outer union can contribute, and there the input tests tag a. This also handles repeated letters. The union keeps their positions separate until the zero test has been applied.
+
+Put V(empty) = H and V(i w) = eᵢ(V(w)), where H is generated by the ground token. It ignores every argument. Induction now gives V(u)(k_w) = H if u is a prefix of w and bottom otherwise. For example V(12) passes on 121, fails on 11 and fails on 1.
+
+Each V(u) is related to itself. At H the answer is constant. If v is related to itself then the diagonal of Xᵢ(v) passes at P(T). At the answer tag 3 the only obligations are total and bit agreement. The total answer makes U(A) total, and bit agreement uses the hypothesis on v. Other answer tags give bottom. Typing C and testing its result at 3 with bit agreement proves the induction step. No transfer between policies is needed.
+
+For distinct u,v choose the shorter of the two words as query, breaking a tie either way. Exactly one is a prefix of that query. Hence R(V(u),V(v)) fails on a diagonal callback. The rows differ already at V(v) by the self-test. In particular the words consisting of n copies of 1 followed by 2 give precisely the sequence from Section 7. There is no repeated row there. Even at a fixed length n all 2ⁿ words are distinguishable.
+
+## Limit and next test
+
+The count fails on the actual values produced by one C on these semantic inputs. The callback uses a union of tests, and C uses the position argument to discard all but one of them at each step. This leaves [C013](../research/claims/C013.md) intact. The carrier is outside its grammar. [C014](../research/claims/C014.md) rules out a decoder here by a different argument. A general proof still needs to use a property such as recovery of arbitrary values by the **same typed decoder**, beyond recognition of the constructed words.

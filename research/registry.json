@@ -852,6 +852,26 @@
       "reviews": [
         "reviews/miterator.md"
       ]
+    },
+    {
+      "id": "A026",
+      "title": "Count only the rows produced by a typed constructor",
+      "status": "abandoned",
+      "path": "research/approaches/A026.md",
+      "owner": "17-Z",
+      "next_step": "Use the decoder on arbitrary inputs or a different relation.",
+      "depends_on": [
+        "C013",
+        "C014",
+        "C018",
+        "C020"
+      ],
+      "evidence": [
+        "notes/prefix.md"
+      ],
+      "reviews": [
+        "reviews/prefix.md"
+      ]
     }
   ]
 }

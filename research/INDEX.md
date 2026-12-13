@@ -106,6 +106,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-Y
   - Next: Separate the role of the hidden variable from the sign of its enclosing binder.
 
+- [A026: Count only the rows produced by a typed constructor](../research/approaches/A026.md) (abandoned)
+  - Owner: 17-Z
+  - Next: Use the decoder on arbitrary inputs or a different relation.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
