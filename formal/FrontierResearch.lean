@@ -1,3 +1,4 @@
+import FrontierResearch.Rows.Unary
 import FrontierResearch.Finite.Exclusion
 import FrontierResearch.Joins.Failure
 import FrontierResearch.Probes.Control
@@ -981,5 +982,50 @@ theorem finite_relay :
     (∀ c r, Has 0 [] c (.arr (N 1) (N 1)) → Has 0 [] r (Interaction.recursion (N 1) (.var 0)) →
       ¬ Algebra.Law (N 1) c r) :=
   relay
+
+open F17.Rows in
+theorem rows_typing {n W m t} (o : Ty.ok 0 n) (u : Ready n W) (p : Has 0 [] m t) :
+    holds W t initial (diag (Diagonal.raw n (F17.Finite.mark n m))) :=
+  typed o u p
+
+open F17.Rows in
+theorem rows_count {k W} (a : Alphabet W k) {p f} (h : accepts W palette p f) :
+    ∃ z : List Ty, z.length ≤ k.length ^ depth p ∧ ∀ i ∉ z, Safe W p f i :=
+  count a h
+
+open F17.Rows in
+theorem rows_spare {W k} {l : List Path} {fs} (a : Alphabet W k) (u : k.Nodup)
+    (m : l.length < k.length) (h : All W palette l fs) :
+    ∃ i ∈ F17.Finite.words k (most l + 1), All W (omitOne i) l fs :=
+  spare a u m h
+
+open F17.Rows in
+theorem rows_replies (i l) :
+    (tests l).Nodup ∧ (tests l).length = (keys l).length ^ (most l + 1) ∧
+    ∀ s ∈ tests l, ask l (handler l i none) s = Diagonal.code s :=
+  ⟨F17.Finite.nodup (distinct l) _,F17.Finite.size (keys l) _,fun _ h => answers h i⟩
+
+open F17.Rows in
+theorem rows_exclusion {l c r a f} (p : Has 0 [] c (.arr a (N l)))
+    (z : Has 0 [] r (Interaction.recursion (N l) f)) : ¬ Algebra.Law (N l) c r :=
+  noRule p z
+
+open F17.Rows in
+theorem rows_inhabited (l) :
+    (∃ c r, Has 0 [] c (.arr (N l) (N l)) ∧ Has 0 [] r (Interaction.recursion (N l) (.var 0))) ∧
+    (∀ c r, Has 0 [] c (.arr (N l) (N l)) → Has 0 [] r (Interaction.recursion (N l) (.var 0)) →
+      ¬ Algebra.Law (N l) c r) :=
+  inhabited l
+
+open F17.Rows in
+theorem rows_unary :
+    ∃ g, Pure.Model.Closed g ∧ unary Joins.palette g ∧ ∀ i, ¬ unary (Joins.omitOne i) g :=
+  noUnary
+
+open F17.Rows in
+theorem rows_higher (W) :
+    let h := Ty.arr (.arr (.var 0) (.var 0)) (.var 0)
+    ∃ f, good f ∧ holds W h (fun _ => palette) f ∧ ∀ i, ¬ holds W h (fun _ => omitOne i) f :=
+  boundary
 
 end FrontierResearch

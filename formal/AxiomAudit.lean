@@ -139,3 +139,11 @@ import FrontierResearch
 #print axioms FrontierResearch.finite_replies
 #print axioms FrontierResearch.finite_exclusion
 #print axioms FrontierResearch.finite_relay
+#print axioms FrontierResearch.rows_typing
+#print axioms FrontierResearch.rows_count
+#print axioms FrontierResearch.rows_spare
+#print axioms FrontierResearch.rows_replies
+#print axioms FrontierResearch.rows_exclusion
+#print axioms FrontierResearch.rows_inhabited
+#print axioms FrontierResearch.rows_unary
+#print axioms FrontierResearch.rows_higher
