@@ -58,6 +58,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-M
   - Next: Use more of the open recursor computation on false carriers.
 
+- [A014: Count uses of the marked input](../research/approaches/A014.md) (abandoned)
+  - Owner: 17-N
+  - Next: Bound distinguishable observations instead of counting calls.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)

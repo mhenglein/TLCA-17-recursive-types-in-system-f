@@ -436,6 +436,22 @@
       "reviews": [
         "reviews/truth.md"
       ]
+    },
+    {
+      "id": "A014",
+      "title": "Count uses of the marked input",
+      "status": "abandoned",
+      "path": "research/approaches/A014.md",
+      "owner": "17-N",
+      "next_step": "Bound distinguishable observations instead of counting calls.",
+      "depends_on": [
+        "C002",
+        "C010"
+      ],
+      "evidence": [
+        "notes/linear.md"
+      ],
+      "reviews": []
     }
   ]
 }
