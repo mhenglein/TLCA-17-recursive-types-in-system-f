@@ -2857,7 +2857,7 @@
       "status": "completed",
       "path": "research/approaches/A070.md",
       "owner": "17-AV",
-      "next_step": "C066 excludes this term. Can a handler that actually consumes the package escape both tests?",
+      "next_step": "C067 gives one live constructor escaping both policies. Its full equation remains open.",
       "depends_on": [
         "C064",
         "C032"
@@ -2875,7 +2875,7 @@
       "status": "established",
       "path": "research/claims/C065.md",
       "owner": "17-AV",
-      "next_step": "C066 excludes this term. Can a handler that actually consumes the package escape both tests?",
+      "next_step": "C067 gives one live constructor escaping both policies. Its full equation remains open.",
       "depends_on": [
         "A070"
       ],
@@ -2893,7 +2893,7 @@
       "status": "completed",
       "path": "research/approaches/A071.md",
       "owner": "17-AV",
-      "next_step": "Use the supplied package inside the new handler. Can the same term escape both tests?",
+      "next_step": "C067 gives one live constructor escaping both policies. Its full equation remains open.",
       "depends_on": [
         "C064",
         "C065"
@@ -2911,12 +2911,48 @@
       "status": "established",
       "path": "research/claims/C066.md",
       "owner": "17-AV",
-      "next_step": "Use the supplied package inside the new handler. Can the same term escape both tests?",
+      "next_step": "C067 gives one live constructor escaping both policies. Its full equation remains open.",
       "depends_on": [
         "A071"
       ],
       "evidence": [
         "formal/FrontierResearch/HandlerProbes/Exclusion.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A072",
+      "title": "Pass the package back to the outer handler",
+      "status": "completed",
+      "path": "research/approaches/A072.md",
+      "owner": "17-AV",
+      "next_step": "Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?",
+      "depends_on": [
+        "C065",
+        "C066"
+      ],
+      "evidence": [
+        "notes/live-package.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C067",
+      "title": "One live constructor escapes all finite samples detected by inspect",
+      "status": "established",
+      "path": "research/claims/C067.md",
+      "owner": "17-AV",
+      "next_step": "Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?",
+      "depends_on": [
+        "A072"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/LivePackage/Samples.lean",
         "results/recursive-call.md"
       ],
       "reviews": [

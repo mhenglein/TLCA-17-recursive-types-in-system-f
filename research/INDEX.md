@@ -284,11 +284,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A070: Let the outer handler choose the child’s type](../research/approaches/A070.md) (completed)
   - Owner: 17-AV
-  - Next: C066 excludes this term. Can a handler that actually consumes the package escape both tests?
+  - Next: C067 gives one live constructor escaping both policies. Its full equation remains open.
 
 - [A071: Test how the child uses a supplied handler](../research/approaches/A071.md) (completed)
   - Owner: 17-AV
-  - Next: Use the supplied package inside the new handler. Can the same term escape both tests?
+  - Next: C067 gives one live constructor escaping both policies. Its full equation remains open.
+
+- [A072: Pass the package back to the outer handler](../research/approaches/A072.md) (completed)
+  - Owner: 17-AV
+  - Next: Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?
 
 ## Claims
 
@@ -546,11 +550,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C065: A single quantified reader escapes every list of the original probes](../research/claims/C065.md) (established)
   - Owner: 17-AV
-  - Next: C066 excludes this term. Can a handler that actually consumes the package escape both tests?
+  - Next: C067 gives one live constructor escaping both policies. Its full equation remains open.
 
 - [C066: A handler test rules out nested requests ending at a fixed type](../research/claims/C066.md) (established)
   - Owner: 17-AV
-  - Next: Use the supplied package inside the new handler. Can the same term escape both tests?
+  - Next: C067 gives one live constructor escaping both policies. Its full equation remains open.
+
+- [C067: One live constructor escapes all finite samples detected by inspect](../research/claims/C067.md) (established)
+  - Owner: 17-AV
+  - Next: Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?
 
 ## Experiments
 

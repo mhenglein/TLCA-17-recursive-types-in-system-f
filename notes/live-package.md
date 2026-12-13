@@ -2,7 +2,7 @@
 
 13 December 2026 · [#73](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/73) · [Lean statement](../formal/FrontierResearch/LivePackage/Samples.lean)
 
-**One fixed typed constructor escapes both finite tests, and mixtures of their probes.** It keeps open recovery and exact iteration. The full recursion equation remains undecided for this constructor. The stronger result below explains which changes of probes still leave the same difficulty.
+**One fixed typed constructor escapes the pulse test of #70, the handler test of #72 and mixtures of these probes.** These are the policies `FiniteWatch.V`, `Active.W` and their combinations in `Live.policy` using `inspect`. It keeps open recovery and exact iteration. The full recursion equation remains undecided for this constructor. The stronger result below explains which changes of probes still leave the same difficulty.
 
 ## The term
 
