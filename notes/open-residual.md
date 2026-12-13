@@ -2,6 +2,8 @@
 
 13 December 2026 · [#55](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/55) · 17-open-residual · base deff940ad87dfbfa9c63485da4499af9533a0584
 
+**Update on the full rule.** [The continuation below](#from-the-split-to-the-full-recursion-law) separates the original stream carrier from a new constructor retaining the recursive call. The new open law is checked for one chosen answer type. An ordinary argument excludes the full law for this constructor. Other constructors remain open.
+
 **Positive witness, 13 December 2026.** The type proposed at the end of the earlier investigation admits the two open case equations. All programs are closed. The [scoped Lean check](../results/open-residual/check.sh) also gives the P retraction via the existing stream construction. The proof below is independent of the earlier negative arguments. No full recursive interpretation is claimed.
 
 ## Closed cases at the two-way package
@@ -630,3 +632,153 @@ For example put
     N* = ∀A.((∀B.(B→A)→(A→B)→B→A)→A)→A .
 
 This is outside the displayed grammars. In the package of N* the locally bound B occurs in function types interacting with the answer A in both directions. Treating B as another fixed closed field would lose the type application chosen by the caller. Treating B→A and A→B as simple types over A would identify two independent atoms. Neither the box replacement nor the projection proof here licenses that step. This is a boundary of the argument, not a witness for the case operation. The remaining question is whether one can retain the choice of B in the return of the open variable while still forcing the necessary response to the zero branch.
+
+## From the split to the full recursion law
+
+13 December 2026. The next test is the [open Mendler equation](../sources/mendler.md) with arbitrary fresh Y, g and p, including the literal instance at T, the identity, the recursive call and the original p. I apply [C019](../research/claims/C019.md) at the stream carrier above, check which changes to the result spine preserve that obstruction, then test the two-way package with an answer-dependent handler.
+
+### The stream carrier cannot work
+
+**Lean theorem.** In a finite carrier follow universal bodies and arrow results to the final variable. If it is bound on this path and has only positive occurrences within the body of its binder, no closed programs at this carrier satisfy both typings and the full equation at P. The proof permits arbitrary domains before that binder, type parameters and unrestricted impredicative applications. In particular this excludes every (N→E)→O above for every choice of constructor, including the one that splits P.
+
+In C019's unary interpretation choose all tags, and the least candidate (bottom alone) at that binder. This suffices by variance. To enlarge that candidate, transport membership covariantly through positive occurrences and contravariantly through negative ones. An arrow reverses the direction on its domain and a quantifier uses the same code and candidate on both sides. Now let each token of y occur at some passing stage. Following any fixed admissible argument or tag preserves this property, since a token of application requires just one function token with a finite list of requirements on that fixed argument. At the end every stage gives bottom, hence so does y. Thus the union of the constructor chain passes. C019 proves the union closed and rules out even a passing upper bound.
+
+[Height.lean](../formal/FrontierResearch/OpenResidual/Height.lean) proves noLaw and noBox. Run [height.sh](../results/open-residual/height.sh). The variance induction adapts the repository's Instances.vary to the unary interpretation. The restriction matters. For example the ordinary iterator in C019 ends at a variable with both signs, and its passing stages have no passing upper bound.
+
+### A different carrier keeps the recursive call
+
+**Lean theorem for one observation type.** Use new local names throughout this section.
+
+    P X = ∀B.B→X
+    Q A = ∀B.(B→A)→(A→B)→A
+    H A = ∀X.(X→A)→(X→Q A)→P X→A
+    T   = ∀A.H A→A
+    V L = H L→L
+    G(Y,D) = ∀X.(X→D)→(X→Y)→P X→Y
+
+Here T has no proper subtree closed on its own. Its negative X binder is unsafe in [C031](../research/claims/C031.md), since X occurs negatively in X→A. The programs below have types
+
+    C : P T→T
+    R : ∀Y.∀L.G(Y,V L)→T→Y
+
+and satisfy this equation at independent open Y,L,g,p.
+
+    R[Y,L] g (C p) =βη g[T] (λx:T.λk:H L.x[L] k) (R[Y,L] g) p      (1)
+
+The first map supplies the child at a chosen L with *every* open handler there. The full law requires G(Y,T) and the whole identity. In particular L is outside the step.
+
+For f:B→A, d:A→B, q:Q B and h:H A define
+
+    M(f,d,q)[D] m n = f (q[D] (d ∘ m) (n ∘ f))
+    pull(h,f,d)[Z] u v p = d (h[Z] (f ∘ u) (λz:Z.M(f,d,v z)) p)
+    C p[A] h = h[T] (λx:T.x[A] h)
+                    (λx:T.ΛB.λf:B→A.λd:A→B.f (x[B] (pull(h,f,d)))) p .
+
+Thus M moves Q forward and pull moves H back. The first map into h supports recursion. The second permits a different answer type for inspecting the same child. The extra outer application of f will matter below.
+
+Use a Church pair W = Y × V L, meaning ∀D.(Y→V L→D)→D, with the ordinary two projections. Write left for the first projection. For k:H L and s:W put
+
+    πₖ s = (second s) k
+    Fₛ l = pair (left s) (λ_:H L.l) .
+
+For every k,s the composite πₖ ∘ Fₛ is the identity at L. In particular s may be neutral. Define a:H W, using u:X→W, v:X→Q W, p:P X.
+
+    j x k = πₖ (v x[L] F(u x) πₖ)
+    a[X] u v p = pair (g[X] j (left ∘ u) p)
+                      (λk:H L.k[X] (πₖ ∘ u) (λx:X.M(πₖ,F(u x),v x)) p)
+    R[Y,L] g t = left (t[W] a) .
+
+Here F(u x) means F with seed u x. No clause of a refers to a. For arbitrary s,t:W, q:Q L,
+
+    M(πₖ,Fₜ,M(Fₛ,πₖ,q))[D] m n
+      =β πₖ (Fₛ (q[D] (πₖ ∘ Fₜ ∘ m) (n ∘ πₖ ∘ Fₛ)))
+      =βη q[D] m n .
+
+Hence pull(a,Fₛ,πₖ) =βη k. Indeed on Z,u,v,p the second component uses πₖ ∘ Fₛ ∘ u and the displayed double M with t = Fₛ (u z). Both cancellations hold even when the seeds differ. At C p, j x k therefore returns x[L] k. The other map passed to g is λx:T.left (x[W] a), exactly the recursive call. Contract η to get (1). This proof needs no pair η, no equation on g and no assumption that x was constructed.
+
+[Observed.lean](../formal/FrontierResearch/OpenResidual/Observed.lean) checks both closed programs, both endpoints at term indices p,g and type indices L,Y, and compute. Run [observed.sh](../results/open-residual/observed.sh). The computation proof compares β results with Check.norm, then shrinkQ and shrinkK contract the explicit η expansions. The first check caught a missing closing parenthesis in C. Both new scripts passed with Lean 4.33.1, one thread and no Lake outputs. The typing results use propext and Quot.sound, compute uses propext, and noLaw and noBox use propext, Classical.choice and Quot.sound. These are scoped source replays. They do not establish the ordinary results below or replace integration checks.
+
+### What this already gives
+
+**Ordinary consequences.** For the same C, define
+
+    U t[B] b[L] k = R[L,L] (ΛX.λj:X→V L.λu:X→L.λp:P X.j (p[B] b) k) t .
+
+By (1), U (C p)[B] b[L] k gives (p[B] b)[L] k. Both η rules recover p. More generally a step G(Y,T) obtained from any open g:G(Y,V L) by precomposing its first input with evaluation at L satisfies the exact original equation for that step, using R[Y,L] g as the recursive function. The choice of L can be impredicative, even L = T.
+
+Any nonempty finite list of preselected types Lᵢ works simultaneously. Use W = Y × (∏ᵢ V Lᵢ) with nested Church pairs, project coordinate i and apply k for πᵢₖ, and define Fᵢₛ l by copying the projections of s except for slot i, where it returns the constant l. Make the second field of a a tuple of the indicated handlers, and j x a tuple of observations. Each proof uses only πᵢₖ ∘ Fᵢₛ = id, including when M sees two different seeds. For an empty request list simply use t[Y] with the handler ignoring v and calling the iteration step at X with u and p.
+
+For comparison, [#62 at 202f630](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/202f630ccd23d90bad70c5cc34a4f724388ec625/notes/finite-specialisation.md) gives D(C x) = x for both readers. At the Boolean carrier, pairing x,y by C (λb:Bool.b[T] x y) and projecting by D at true and false does return x and y by open βη. Neither this fact nor the analogous P split retains a recursive function as in (1). Both of those carriers fall under [C045](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/202f630ccd23d90bad70c5cc34a4f724388ec625/research/claims/C045.md). The new H lies outside that test.
+
+### Why this C cannot satisfy the full rule
+
+**Ordinary proof for the displayed C, pending independent review.** The claim here quantifies over every closed r:∀Y.G(Y,T)→T→Y, with arbitrary type applications. It fixes C. Assume for contradiction
+
+    r[Y] g (C p) =βη g[T] id (r[Y] g) p                              (2)
+
+on open Y,g,p. Use the usual normalization and confluence of explicit System F, as in the earlier syntactic tests below. All head reductions in the proof are β steps. At a variable result type two convertible neutral terms have the same head and spine, with convertible term arguments and identical type arguments. This follows by comparing long normal forms. In particular both η rules are allowed.
+
+#### A fixed answer cannot transmit the identity through the two functions
+
+Fix W and h:H W in any ambient context. They are independent of a fresh type X and the input x below. Consider exactly these two interfaces and their actual implementations at X=T.
+
+    a : X→W
+    b : ∀B.(B→W)→(W→B)→X→B
+    a₀ z = z[W] h
+    b₀[B] f d z = z[B] (pull(h,f,d))
+
+There is no term J:X→T in that context extended by X,a,b,p':P X which becomes the identity after X:=T, a:=a₀, b:=b₀, p':=p for an ambient variable p:P T. The context may itself use p. In particular the assertion does not assume linear use, or any fixed order of nested calls.
+
+To see this, normalize J x[L] k at a fresh variable L, with x:X and k:H L fresh. The only way a head x can appear at L after substitution is through the last input to a or b. Here is the detailed check. A normal term of type L or X has variable head. An a or b head at either atomic type must have all its displayed arguments, possibly followed by more. Its argument z:X also has variable head. After substitution a and b replace their calls by that argument applied to a type and a handler, followed by the old remaining eliminations. Follow z recursively. This strictly descends into the normal term. Every head other than a,b stays neutral, including p' which becomes p. Thus no pending elimination can disappear. Off this path arbitrary new β reductions in arguments are harmless. The head must end at x, and x:X originally had no eliminations. Each use of a or b adds at least two. The target x[L] k has exactly two. Hence exactly one use occurred. It cannot be a since W is independent of L. It must be b[L] f d x and, after substitution, we obtain
+
+    pull(h,f,d) =βη k                                               (3)
+
+for some f:L→W and d:W→L which may use k and x. In particular the outer f in C is *outside* b. It is not assumed to be strict in its argument.
+
+Specialize k to ΛZ.λu:Z→L.λv:Z→Q L.λq:P Z.u (q[I] id), with I=∀D.D→D. In (3) use Z=I, u constant at a fresh l:L, q constant at id:I, and v constant at a Q L ignoring its arguments and returning o[L] for a fresh o:O. The letter o is just an open variable in the contradiction. The right side is l. On the left l occurs only in f l, through f ∘ u. More explicitly, after specializing k let
+
+    E l = f l
+    D w = d (h[I] (λ_:I.w) (λz:I.M(f,d,v z)) q) .
+
+We have D(E l) =βη l on a fresh variable, with W independent of L. This is impossible even with the auxiliary variables. Instantiate L at W→W and take a fresh t:W→W. Put m = λw:W.t ((D w) w). Then m (E m) =βη t (m (E m)). A finite long normal form cannot equal one containing itself as a proper argument at head t. Equivalently, the latter has one extra free occurrence of t since η expansion or contraction adds or deletes none. This proves the assertion.
+
+#### Follow each use of the data separately
+
+Let y:T be a variable. The current term F:T→Y starts as r[Y] g. We maintain a substitution under which F becomes convertible to r[Y] g. It sends y to C p. The other free symbols besides g and Y will be introduced below. Use weak head reduction on F y. Whenever the head is y it has at least [W] h on its stack, since the result is atomic. Unfold just that call by the following rule, retaining all further eliminations.
+
+    y[W] h   ↦   h[Xᵢ] aᵢ (λz:Xᵢ.ΛB.λf:B→W.λd:W→B.f (bᵢ[B] f d z)) pᵢ .
+
+Use a different fresh Xᵢ,aᵢ,bᵢ,pᵢ for every such event, with exactly the interface types above at W and pᵢ:P Xᵢ. Record W,h before taking the step. Extend the substitution by Xᵢ:=T, pᵢ:=p and the displayed implementations a₀,b₀ at the already substituted W,h. This makes sense in order of introduction. No earlier assignment depends on a later event. Under substitution this unfolding is precisely the head β reduction of C p. Use the implementations as explicit lambdas without prematurely reducing them.
+
+The process terminates for this round. Each ordinary β step or unfolding simulates at least one β step in the substituted typed term. A stop at aᵢ or bᵢ would expose p under substitution. Indeed its argument of type Xᵢ can itself be evaluated by the same procedure, carrying the newly pending eliminations. At that atomic type the only possible heads besides y,aⱼ,bⱼ are pᵢ, since g ends at Y and all Xⱼ are distinct. Each descent into a new argument via aⱼ or bⱼ also uses at least one substituted β step. Thus the path ends at a pⱼ. A direct stop at pᵢ likewise gives p. There are no other term variables at the top of a round and no reductions under binders are required. All these stops contradict the head g required by (2).
+
+We therefore reach g[U] j u q. Under substitution U becomes T, j becomes convertible to the identity and u becomes convertible to r[Y] g, by (2) and comparison at Y. The closed T has no proper closed subtree. A compound U with a free Xᵢ would insert a proper closed T inside T, and Y stays free. Thus U is literally T or one of the Xᵢ.
+
+The second option is impossible. Keep the selected event i abstract in j. Eliminate all later symbols in reverse order by their implementations using their recorded W,h with earlier symbols still formal. This is well typed because a later Xⱼ can be set to T independently of Xᵢ. Then specialize all earlier events and y as before. The result is exactly a J of the preceding assertion. Its fixed W,h predate i, and specializing the remaining symbols gives the identity. This argument permits earlier data and all further uses of y inside the returned function.
+
+Consequently U is literally T. In particular u:T→Y even before substitution. Take u as the next F, with precisely the same accumulated assignments. This repeats for arbitrarily many rounds. No equality between successive unsubstituted functions has been assumed.
+
+#### A semantic contradiction for the literal T calls
+
+Use the graph interpretation of [C031](../research/claims/C031.md), with the following change of policy and step. This is an ordinary application of its model, not a claim that its published necessary condition alone excludes C.
+
+* Give all Xᵢ the structural code of I, and give aᵢ,bᵢ,pᵢ bottom. Give y the fixed closed semantic value w of the following term with o interpreted by bottom.
+
+      ΛA.λh:H A.h[I] (o[I→A])
+        (λz:I.ΛB.λf:B→A.λd:A→B.f (o[B])) (o[P I])
+
+  This definition does not depend on a policy. Each separate unfolding now preserves the raw value. Indeed aᵢ and pᵢ denote bottom, bᵢ[B] f d z denotes bottom and the outer f still applies to it. The saved h is used at the same code I. This is a second interpretation of the trace, independent of the syntactic substitution used to find its head.
+
+* At code T allow precisely candidates containing w. At all other closed type codes allow every candidate. As always candidates contain bottom. First w passes T. In the displayed term the only instances are I, I→A, B and P I. The fixed I and P I differ from T, the arrow cannot match T, and a variable uses its assigned admissible candidate. Thus [Diagonal.typing](../formal/FrontierResearch/Diagonal/Typing.lean) applies with no problematic instance, with o passing O by bottom. In detail, forbid compound instances that can fill to T, use [the universal clause](../formal/FrontierResearch/Diagonal/Policy.lean) at the filled code and the instance interpretation, and use the environment agreement for variables. This establishes membership of w before using T itself as an instance.
+
+* Now every instance is valid, so the closed r passes its type. The only additional compound instance that can fill to T is T itself by [Diagonal.unique](../formal/FrontierResearch/Diagonal/Carrier.lean), and its interpretation contains w by the previous paragraph. The equality of the interpretation of a closed type across assignments follows by structural induction, or by weakening. This two-stage argument avoids assuming the desired membership to justify itself.
+
+* Assign Y the code I and the candidate of accessible trees from [Height.Tree](../formal/FrontierResearch/Height/Tree.lean). Interpret g by the [Diagonal.Test](../formal/FrontierResearch/Diagonal/Test.lean) probe modified to test only the private token key(T). At a code containing the token return grow(u w), otherwise bottom. This is a closed semantic value. In the finite observation proof for output, replace the conjunction testing the tag and j by the single tag test. Its witness is the token itself, and the same intersection with the finite witness for grow(u w) works. For fixed arguments the token set is either bottom or the closed grow value. The same abstractions therefore give a closed function ignoring j and q. On a closed type code the test succeeds exactly at T by [code separation](../formal/FrontierResearch/Diagonal/Code.lean). There the candidate for the abstract type contains w, so the passing u sends w to an accessible tree. The grow operation preserves accessibility and has that tree as a child. At other codes bottom passes. Thus g passes G(Y,T) under the new policy.
+
+The initial value of F y is therefore accessible. In every round it equals grow of the next value, since the trace reaches g at the literal T, the argument u is the next F, and y denotes w. All raw arguments are closed semantic values even where no typing argument is needed. Each next value is a child, contradicting accessibility by induction on the initial tree. This uses a descent through possibly different values, not a claim that a single value equals its own growth.
+
+### Checks and remaining question
+
+The fixed-answer proof deliberately separates the outside f from b. Without the separation, a call may simply discard its child. Without the fresh L, (3) is possible by the projections in (1). Treating all invocations as one X would also lose the fixed W needed for (3). The semantic test permits the direct literal call in r and does not require syntactically recognizing an identity after erasure. The scoped Lean checks cover the programs and endpoints of (1), the conversion in (1) and the separate result-spine exclusion. The fixed-C exclusion is an ordinary argument for review. The two replay commands are `bash results/open-residual/height.sh` and `bash results/open-residual/observed.sh` from the repository root. The separate `PYTHONDONTWRITEBYTECODE=1 python3.12 scripts/check.py` run passed 35 infrastructure tests on Python 3.12.5. The full build and audit remain with the lead.
+
+The remaining question is whether another constructor can transport an arbitrary open child through a single hidden type without forcing a fixed W to retract every L. Neither this proof nor (1) resolves the full law at P for arbitrary constructors and carriers.
