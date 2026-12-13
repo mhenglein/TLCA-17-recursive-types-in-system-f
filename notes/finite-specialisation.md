@@ -395,3 +395,106 @@ an unrestricted e:X→N becomes identity at X=N and immediately supplies
 x[D] d, so freshness alone cannot exclude a step. Such an observer would
 need a type expressible inside the carrier without recursively naming N.
 Other constructors on N, other carriers and TLCA 17 remain open.
+
+### Simulation details after review
+
+There is no requirement to replay a given conversion backwards. Such a
+claim about arbitrary conversions would be too strong. The simulation
+runs the symbolic **forward β head search**. Its invariant is a typed
+expression together with untyped βη equality to the specified target
+in reading one and System F conversion to the current expression in
+reading two. Here are the substitution details.
+
+* Variable, abstraction and application clauses of each reading commute
+  with substitution by the usual structural induction. In the extra
+  clause J, first rename bound variables away from the reserved free
+  parameters. Both right sides are fixed templates with holes for the
+  five operands. A substitution for a local variable distributes to the
+  holes. The fixed parts contain none of those local variables. This
+  proves the term and type substitution clauses, including substitution
+  under a binder, without assuming linear use of the holes. Zero uses
+  delete all copies and multiple uses copy the whole template.
+* Opening at the head extends the two substitutions on fresh names and
+  changes no old expression. It preserves both conversions by the one
+  displayed identity or bottom instantiation. The reductions inside
+  probes use fresh variables as constants. On discharge they are
+  abstracted again. The second-reading substitutions for reserved names
+  contain none of these constants, so η side conditions persist. No η
+  contraction across a mark is needed. In particular the two readings
+  need not preserve the same η contraction on an arbitrary raw term.
+* At the neutral s the Church-Rosser comparison gives equality of the
+  **whole** encoded third argument with the encoded R[Y] s, before
+  either is applied. Congruence therefore supplies the next first-reading
+  comparison. An assumption about just one observation would not suffice.
+* If Eᵢ is the symbolic starting expression at stage i, take aᵢ to be the
+  value of its second reading. At zero that reading is R[Y] s (C₀ w)
+  by β on the let-binding of the reader payload in cold. Thus a₀ is
+  exactly ap (Diagonal.call N cold R) (start N cold), by weakening closed
+  programs as in Diagonal.loops. For t = start N cold and u the value
+  of v'₂, the run and success lemmas of Diagonal.Test give
+
+      aᵢ = output N t (code N) id u = grow (ap u t) = grow aᵢ₊₁.
+
+  The first fire test holds by reflexivity on the tag. The second holds
+  since the identity maps the greatest filter to itself. All arguments
+  are closed model values by evaluation in this environment. The next
+  expression is literally v' applied to the same marked constructor,
+  so the last equality is compositionality of application. This is an
+  infinite path, not a claim that any two aᵢ are equal.
+
+The head proof extends to finitely many fixed observations per opening.
+For example replace the marked body by any well-typed template at the
+same result type with a fresh abstract parameter X, a variable b:P X
+and finitely many maps uⱼ:X→Aⱼ, with other parameters independent of X.
+Supply N,p and λn:N.n[Aⱼ] hⱼ respectively, with Aⱼ,hⱼ fixed when
+the mark opens. Require that the second reading replacing these by
+O, the constant w payload and λn:O.(n[N])[Aⱼ] hⱼ gives a typed
+constructor passing the same coldSafe check. This is a sufficient
+condition, not inferred from finiteness. In the search each use of uⱼ
+exposes the same earlier type argument after β. For the termination
+measure expand the first template with the same administrative lambda
+wrappers in both the unopened and opened forms. To ensure opening strictly
+reduces a measure even for general templates, put a dummy identity redex
+around the whole unopened expansion in the measuring term only. Then
+opening consumes it, while ordinary β still acts by substitution.
+The remaining argument uses just the first boundary, for which no Aⱼ
+can be the later D. No unrestricted reverse map into X is assumed.
+
+## A different sufficient condition for the full law
+
+Permit an independently chosen closed type U. Define
+
+    S(U,A) = ∀X.(X→U)→(X→A)→P X→A
+    T(U)   = ∀A.S(U,A)→A.
+
+Write T for T(U). The negative binder in S is unsafe. Suppose e:T→U
+and d:U→T are closed. For s:S(T,Y) put
+
+    Cₑ p[A] k = k[T] e (λn:T.n[A] k) p
+    kₛ[X] j f b = s[X] (λx:X.d (j x)) f b
+    R_d[Y] s y = y[Y] kₛ.
+
+Direct substitution gives
+
+    R_d[Y] s (Cₑ p) = s[T] (λx:T.d (e x)) (R_d[Y] s) p.
+
+[Relative.lean](../formal/FrontierResearch/FiniteSpecialisation/Relative.lean)
+checks this equation with U free and arbitrary e,d, the program types
+and both open endpoints. Thus **a retraction of T(U) into U suffices**.
+For typed βη this is also necessary for these very programs. Compare the first term
+arguments at the neutral s in the required and actual equations. For
+typed βη use normal form comparison, or erase annotations as above
+for raw equality (the latter gives encoded equality). Unlike the first
+construction, e can keep the full input until the later test at D.
+
+A quick check excludes inhabited U: d would give an inhabitant of T,
+but at A = ∀Z.Z the step ΛX.λj f b.f (b[A→A] id) returns A. Thus T implies the empty type. Also
+any d gives an embedding of P U into T by
+
+    p ↦ ΛA.λk.k[U] id (λu.(d u)[A] k) p.
+
+Its decoder takes t[P U] (ΛX.λj f b.ΛZ.λz.j (b[Z] z)).
+With e,d splitting, P U must therefore embed in U. This rules out U
+already excluded by reader tests such as C020. Recovering P U alone
+does not provide d (e t) = t on arbitrary t:T. Finding such a U or
+excluding this precise embedding remains open.
