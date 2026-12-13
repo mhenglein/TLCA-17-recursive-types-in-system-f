@@ -230,3 +230,153 @@ excludes the full open recursion law here, as checked by
 The missing constraint is the arbitrary step with the recursive call
 itself. Can that extra equation force a restriction outside C045?
 This is not resolved by the reader or path tests.
+
+## Full recursion rules out positive occurrences of the final variable
+
+13 December 2026. [Issue 66](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/66).
+Base 9812d90f6604792fa15152925aa73c0679ef54d7.
+[Descent.lean](../formal/FrontierResearch/PolymorphicMatching/Descent.lean)
+uses the recursive argument to strengthen the earlier growth test. The
+plan is to follow diagonal pairs from bottom, rule out a passing upper
+bound by descent, then find types admitting the union of all stages.
+Token counts alone gave no obstruction at #62.
+
+### Statement
+
+Follow arrow results and universal bodies in a finite closed T to its
+last variable A. Locate its binder ∀A.U on this path. Require every
+occurrence of this bound A in U to be positive, counting arrow domains
+from U. Variables bound by other binders are unrestricted. No condition
+on any earlier domain, detached closed component, or negative binder
+is needed. This is quiet in the code. In de Bruijn notation ends
+increments the target index under each intervening universal.
+
+For either F X = Bool→X or F X = ∀Z.Z→X there are no closed programs
+
+    c : F T → T
+    r : ∀Y.(∀X.(X→T)→(X→Y)→F X→Y)→T→Y
+
+with the open βη equation, for fresh Y, g and p,
+
+    r[Y] g (c p) = g[T] id_T (r[Y] g) p.
+
+Theorems noRule and noQuantified use Algebra.Law and the actual
+constructor and recursor types at these two bodies. Quantification is
+over every program pair, including impredicative type applications.
+The proof uses the recursive argument. It does not need to inspect
+the map back into T, so it does not separate recursion from iteration.
+
+### Strictly outside the C045 hypotheses
+
+    T = ∀A.(∀X.(X→X)→(∀Y.Y→X)→A→X)→A
+
+The inner A crosses two domains. The X binder occurs negatively and
+its first domain X→X has a negative X. Thus it fails C045 safety.
+The positive Y binder returns X. The theorem outside checks closedness,
+quiet and failure of Diagonal.check. Replacing ∀Y.Y→X by any finite
+type independent of A in scope preserves the two polarity checks and
+gives infinitely many examples. This criterion complements C045.
+For example ∀A.(A→A)→A has mixed final A and meets C045.
+
+The example is not excluded just by lack of programs at the requested
+types. Take O = ∀Z.Z. For t:T obtain O by t[O] applied to
+ΛX.λf:X→X.λk:(∀Y.Y→X).λa:O.a[X]. Therefore a recursor of the right
+type may ignore g and eliminate O into Y. A constructor can select
+true, or instantiate at Bool and supply true. These typings alone
+impose no open computation. This control is ordinary reasoning.
+
+### A constraint on both token maps
+
+Use [Tags](../formal/FrontierResearch/Tags/Typing.lean), with codes,
+allTags and initial assignment. Values are token sets closed under
+entailment. Passing T means satisfying its unary predicate. This
+model retains a type argument as an extra input. Do not identify
+its maps with the earlier erasure-model maps.
+
+Write C for the value of c. Since we start in the all-bottom type
+environment the carrier tag is bottom. Define
+
+    pack(x,y) = λb.b ⊥ x y
+    J(x,y) = C(pack(x,y))
+    d₀ = ⊥,    dᵢ₊₁ = J(dᵢ,dᵢ).
+
+Here lambdas denote semantic abstraction. Every dᵢ passes T by
+constructor typing and the Boolean test at tag zero (admitted).
+The stages increase by monotonicity.
+
+For either bit b let x_b denote the selected coordinate. The model
+admits maps U_b with
+
+    U_b(a) ∈ J(x₀,x₁)  iff  a ∈ x_b
+
+for all closed inputs and every token a. In compute substitute a
+closed semantic step in the raw open equation. For projectPair use
+a step returning p applied to the chosen Boolean. Its typing is
+unnecessary for raw soundness. The same finite witness and greatest
+negative input argument as before gives embeddings, this time for J.
+
+The full rule gives more. By Interaction.live, C ⊥ contains a token a.
+For **any** such a, **every** exact pair of maps, and **every** word w,
+
+    U_w(a) ∈ dᵢ  iff  length(w) < i.
+
+The empty word first appears at stage one since ⊥ is empty and C is
+monotone. Each additional letter shifts first appearance by one step.
+See seed, copies and birth. In particular a longer path token cannot
+entail a shorter one. This conclusion concerns tokens starting in
+C ⊥. It need not hold for arbitrary seeds.
+
+### Why the union cannot pass
+
+The key extra obstruction is about whole stages. The token timing
+identity alone does not establish it. Adapt [C019](../research/claims/C019.md)
+to the Boolean reader with the constant first selector. Use a semantic
+step that ignores the abstract type and map back to T, and returns
+a marked node with every child equal to k(p true), where k is the
+recursive argument. The accessible-tree candidate from Height contains
+bottom. The step passes because true passes Bool, so p true passes
+the abstract candidate and k returns an accessible tree.
+
+Let H be r applied at tag zero to that step. By the equation H(C p)
+is a marked node with child H(p true). By typing H maps passing
+closed inputs to accessible trees. Consequently any passing closed
+x admits well-founded descent by the relation
+
+    v below x  iff  ∃ closed p, C p ⊆ x and v ⊆ p true.
+
+Monotonicity transfers a step to the marked tree. The proof uses
+the subvalue-closed tree edge, so it needs no typing of p itself.
+See accessible, expose and descent.
+
+Let d be the union of the dᵢ. It is closed under entailment. Each
+token of J(d,d) depends on finitely many tokens of d, all present
+at one stage. Thus J(d,d) ⊆ d. If a passing closed x contained
+every dᵢ, take p = pack(d,d). Then d is below x and below itself.
+This contradicts accessibility (noBound). In particular no single
+passing value contains every stage. This argument does not say
+that containing just the path tokens suffices for a contradiction.
+
+### Why the stated carriers admit the union
+
+For each fixed argument u, applying a union of functions to u gives
+the union of the results. The witness for application uses one
+function token. This direction needs no directedness. Follow the
+result path, fixing each passing argument, tag and candidate. At
+the binder of A, first choose the smallest candidate {⊥} with the
+same tag. Along the remaining result path each passing stage must
+then return ⊥. The union also returns ⊥. Thus the union passes
+the entire body at the smallest candidate (withTiny). Positivity
+in A now enlarges that candidate to any required candidate (vary).
+This proves unionPass even for an arbitrary countable family.
+
+Apply unionPass to the diagonal stages to contradict noBound.
+For the quantified reader apply the same union theorem directly to
+Height.obstruction, which uses constant predecessors. This is a
+carrier exclusion for both reader operators. It neither rules out
+all mixed final binders nor invalidates #62's reader retractions.
+
+**Next gap.** For a mixed final binder, a function argument may
+preserve a larger candidate while moving bottom outside {⊥}. The
+smallest-candidate transfer fails. Can a weaker closure condition
+admit just the diagonal stages on a mixed carrier with an unsafe
+binder? No unrestricted #17 conclusion follows.
