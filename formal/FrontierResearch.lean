@@ -1,3 +1,4 @@
+import FrontierResearch.Chain.Compose
 import FrontierResearch.Tuples.Bound
 import FrontierResearch.Returning.Bound
 import FrontierResearch.Binder.Bound
@@ -134,5 +135,11 @@ theorem mendler_restrictions {m t r c} (ht : Ty.ok m t)
   · intro n e; subst t; exact tuple_bound h
   · intro k p e; subst t; exact callback_bound p h
   · intro e; subst t; exact Square.exclude h
+
+theorem composition_obstruction (is : List Nat) :
+    Square.good (F17.Chain.chain is) ∧
+    F17.Chain.passes Tags.allTags (F17.Chain.chain is) ∧
+    ∀ W, F17.Chain.passes W (F17.Chain.chain is) → ∀ n, n+1 ∈ is → W (n+1) :=
+  ⟨F17.Chain.valid is,F17.Chain.full is,fun _ h _ m => F17.Chain.requiresAll h m⟩
 
 end FrontierResearch

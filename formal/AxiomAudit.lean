@@ -21,3 +21,4 @@ import FrontierResearch
 #print axioms FrontierResearch.tuple_bound
 #print axioms FrontierResearch.tuple_controls
 #print axioms FrontierResearch.mendler_restrictions
+#print axioms FrontierResearch.composition_obstruction
