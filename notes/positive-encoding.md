@@ -87,7 +87,7 @@ For the arbitrary builder use C(k) = (s T)[1] 1 k. This again respects related h
 
 ### Why at most one handler can signal
 
-[Signal](../formal/FrontierResearch/PositiveEncoding/Signal.lean) gives a test on **any** C021 successor at N. It uses five coordinates of the six-place library. The sixth has no condition. For arbitrary closed model values t,b,k test every candidate containing the all-empty tuple at the all-empty tag. Also test the tag tuple (1,1,1,t,t) with the following candidate on answers.
+[Signal](../formal/FrontierResearch/PositiveEncoding/Signal.lean) gives a test on **any** successor at N satisfying both C021 equations for some z and h. The phrase “C021 successor” in the Lean header includes the zero equation. The identity builder shows that the next equation alone would be insufficient. It uses five coordinates of the six-place library. The sixth has no condition. For arbitrary closed model values t,b,k test every candidate containing the all-empty tuple at the all-empty tag. Also test the tag tuple (1,1,1,t,t) with the following candidate on answers.
 
 ```text
 v₁ = 0  or  v₂ = 0  or  v₃ = 0  or  v₄ = v₅ .

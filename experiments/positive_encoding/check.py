@@ -4,10 +4,12 @@ Python 3.11+, no packages. The syntax uses fresh names for both sorts. The
 normalizer reduces only the instances below. A resource limit is UNKNOWN.
 """
 from functools import cache
+import json
 from itertools import count
 
 ids = count()
 steps = 0
+checks = 0
 LIMIT = 20_000
 
 
@@ -166,6 +168,12 @@ def nf(t):
     return (op, x, *ann, b)
 
 
+def passed(*parts):
+    global checks
+    checks += 1
+    print("PASS", *parts)
+
+
 def check(name, a, b, ty, equal=True, ctx=None):
     ctx = ctx or {}
     wf(ty, set())
@@ -176,7 +184,7 @@ def check(name, a, b, ty, equal=True, ctx=None):
         ensure(alpha(infer(nf(u), set(), ctx)) == alpha(ty), name + " normal type")
     same = alpha(nf(a)) == alpha(nf(b))
     ensure(same == equal, name + " conversion")
-    print("PASS", name, "equal" if same else "distinct normal forms")
+    passed(name, "equal" if same else "distinct normal forms")
 
 
 def identity(t):
@@ -237,7 +245,7 @@ def controls():
         infer(bad, set(), {})
     except ValueError as ex:
         ensure(str(ex) == "domain mismatch", "wrong rejection")
-        print("PASS rejects hidden child at N")
+        passed("rejects hidden child at N")
     else:
         raise ValueError("accepted hidden child at N")
     # Check both eta laws and a type binder crossing a free variable.
@@ -246,7 +254,7 @@ def controls():
     outer, inner = next(ids), next(ids)
     u = sub(("all", inner, ("T", outer)), outer, ("T", inner))
     ensure(free(u) == {inner}, "captured a free type argument")
-    print("PASS type substitution avoids capture")
+    passed("type substitution avoids capture")
 
 
 def direct():
@@ -357,7 +365,12 @@ if __name__ == "__main__":
         bypass()
         changed()
         same()
-        print("PASS", steps, "cached beta/eta contractions, limit", LIMIT)
+        ensure(checks == 43, "unexpected number of checks")
     except (TimeoutError, RecursionError):
-        print("UNKNOWN resource limit")
-        raise SystemExit(2)
+        status, summary = "UNKNOWN", "Reduction or recursion limit reached"
+    except ValueError as error:
+        status, summary = "FAIL", str(error)
+    else:
+        status, summary = "PASS", f"{checks} program checks matched their expected outcomes"
+    print(json.dumps({"status": status, "summary": summary, "checks": checks,
+                      "contractions": steps, "limit": LIMIT}))

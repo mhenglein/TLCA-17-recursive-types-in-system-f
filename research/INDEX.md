@@ -178,6 +178,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AS
   - Next: Test whether a quantified domain can be handled without losing the degree-zero estimate.
 
+- [A045: Recover actual type instances containing closed components](../research/approaches/A045.md) (completed)
+  - Owner: 17-subtree
+  - Next: Try increasing unions at the selector with two inputs.
+
+- [A046: Give the hidden child a reader and a live call](../research/approaches/A046.md) (completed)
+  - Owner: 17-construct
+  - Next: Allow a transformation of the handler depending on the child.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -324,9 +332,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AS
   - Next: Seek an obstruction independent of the grammar of ordinary domains and the surrounding representation.
 
+- [C039: Three tests for carriers with closed components](../research/claims/C039.md) (established)
+  - Owner: 17-subtree
+  - Next: Seek a uniform solution for an arbitrary finite family of component tags.
+
+- [C040: Three exclusions for a child with a separate reader](../research/claims/C040.md) (established)
+  - Owner: 17-construct
+  - Next: Test whether one can remove the given factorization at the fixed word position type.
+
 ## Experiments
 
-No records yet.
+- [E001: Check the word reader programs on open inputs](../experiments/records/E001.md) (completed)
+  - Owner: 17-AU
+  - Next: Use open-input controls for any proposed changed handler.
 
 ## Questions
 

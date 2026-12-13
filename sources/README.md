@@ -13,6 +13,8 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Closed components](components.md) compares the invariant predicate proof with Pitts’s method.
+- [Case analysis with an abstract child](packages.md) distinguishes the word reader tests from the source rule.
 - [The mixed test](arrays.md) separates the finite alphabets in the model from the unrestricted instances in the equation.
 - [Functions of arbitrary simple order](growth.md) identifies the source rule, the use of later stages and the quantified boundary.
 - [Functions of the answer](rows.md) separates Theorem 31’s restriction on the carrier from the source operators and records further searches.

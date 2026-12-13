@@ -6,6 +6,8 @@
 
 Started at `3fa888a964d97bf3151cd00b9068cd540fd83d60`. The branch advanced to verified main `9922be9ac05b340ff8559b8bf552e9c704a7da6e` before the first commit. All proof and program files below are pinned by the proof commit. The shared imports, audits, records, paper and experiment manifest are unchanged. The scoped Lean build and Python run are therefore separate from the shared checks.
 
+**Integration note.** This receipt describes the scoped proof commit above. The [current checks](../packages.md) include shared imports, audits and [E001](../../experiments/records/E001.md). The registered script preserves all 43 outcomes. It reports exhaustion as JSON with status UNKNOWN. The old script hash and exit code below apply only to the [original script](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/f432a405adcc849b994c929bf87784d0dcf897ce/experiments/positive_encoding/check.py).
+
 ## Lean
 
 Used Lean 4.33.1, Lake 5.0.0-src+819816b and one Lean worker in the isolated worktree. From the formal directory run
@@ -25,14 +27,14 @@ Both passed. The second command replayed the entire import graph of the new modu
 | [noPacked](../../formal/FrontierResearch/PositiveEncoding/Reader.lean) | A separate reader alone fails the successor equation for Q in the stated grammar. |
 | [noLive](../../formal/FrontierResearch/PositiveEncoding/Live.lean) | Even with a live call the direct word constructor fails the successor equation. |
 | [noCase](../../formal/FrontierResearch/PositiveEncoding/Live.lean) | The corresponding two-law exclusion. |
-| [Signal.atMostOne](../../formal/FrontierResearch/PositiveEncoding/Signal.lean) | Necessary test on every possible C021 successor at this N. |
+| [Signal.atMostOne](../../formal/FrontierResearch/PositiveEncoding/Signal.lean) | Necessary test on every successor at this N that satisfies both C021 equations for some z,h. |
 | [noRelay](../../formal/FrontierResearch/PositiveEncoding/Relay.lean) | No arbitrary builder of the specified type with the original call and separate reader passes both equations. |
 
 The two-law hypothesis in noRelay matters. A builder can return the live call on the child. This reduces to the identity successor by βη and passes the successor equation alone. No uniqueness of iteration, cost model, equality by parametricity or identification of data agreeing on numerals is used.
 
 ## Independent calculations
 
-Run `python3 experiments/positive_encoding/check.py` at the root. Python 3.12.5 and 3.13.14 both passed 43 checks. No dependencies, seed, external inputs or search. The [script](../../experiments/positive_encoding/check.py) builds separate named syntax, checks types before and after reduction, substitutes with renaming and compares α-normalized results. It reports UNKNOWN and exits 2 on exhaustion. It used 615 cached term and type βη contractions under a limit of 20,000. Its SHA-256 is `9e224f93384cbce59c9054e243d9bd5de57dedc8053f3f543f715cdda88a3b4e`.
+Use Python 3.11 or later. Run `python3.12 experiments/positive_encoding/check.py` at the root. Python 3.12.5 and 3.13.14 both passed 43 checks. No dependencies, seed, external inputs or search. The [script](../../experiments/positive_encoding/check.py) builds separate named syntax, checks types before and after reduction, substitutes with renaming and compares α-normalized results. It reports UNKNOWN and exits 2 on exhaustion. It used 615 cached term and type βη contractions under a limit of 20,000. Its SHA-256 is `9e224f93384cbce59c9054e243d9bd5de57dedc8053f3f543f715cdda88a3b4e`.
 
 * Checked rejection of the direct cast, both η laws and capture avoidance.
 * The direct reading fixes zero and commutes with successor on an open term. It succeeds for children 0 through 3. On a variable the normal form retains the round trip.

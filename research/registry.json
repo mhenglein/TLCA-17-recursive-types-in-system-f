@@ -1712,6 +1712,119 @@
       "reviews": [
         "reviews/arrays.md"
       ]
+    },
+    {
+      "id": "A045",
+      "title": "Recover actual type instances containing closed components",
+      "status": "completed",
+      "path": "research/approaches/A045.md",
+      "owner": "17-subtree",
+      "next_step": "Try increasing unions at the selector with two inputs.",
+      "depends_on": [
+        "C031"
+      ],
+      "evidence": [
+        "notes/proper-subtree.md",
+        "sources/components.md",
+        "formal/FrontierResearch/ProperSubtree/Patterns.lean",
+        "formal/FrontierResearch/ProperSubtree/Policy.lean",
+        "formal/FrontierResearch/ProperSubtree/Recognition.lean",
+        "formal/FrontierResearch/ProperSubtree/Bounds.lean",
+        "formal/FrontierResearch/ProperSubtree/Interval.lean",
+        "formal/FrontierResearch/ProperSubtree/Approx.lean"
+      ],
+      "reviews": [
+        "reviews/components.md"
+      ]
+    },
+    {
+      "id": "C039",
+      "title": "Three tests for carriers with closed components",
+      "status": "established",
+      "path": "research/claims/C039.md",
+      "owner": "17-subtree",
+      "next_step": "Seek a uniform solution for an arbitrary finite family of component tags.",
+      "depends_on": [
+        "A045"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ProperSubtree/Law.lean",
+        "formal/FrontierResearch/ProperSubtree/Positive.lean",
+        "formal/FrontierResearch/ProperSubtree/Exact.lean",
+        "formal/FrontierResearch/ProperSubtree/Both.lean",
+        "formal/FrontierResearch/ProperSubtree/Identity.lean",
+        "formal/FrontierResearch/ProperSubtree/Example.lean",
+        "formal/FrontierResearch/ProperSubtree/Control.lean",
+        "formal/FrontierResearch/ProperSubtree/Selector.lean",
+        "formal/FrontierResearch.lean",
+        "results/components.md"
+      ],
+      "reviews": [
+        "reviews/components.md"
+      ]
+    },
+    {
+      "id": "A046",
+      "title": "Give the hidden child a reader and a live call",
+      "status": "completed",
+      "path": "research/approaches/A046.md",
+      "owner": "17-construct",
+      "next_step": "Allow a transformation of the handler depending on the child.",
+      "depends_on": [
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "notes/positive-encoding.md",
+        "sources/packages.md",
+        "formal/FrontierResearch/PositiveEncoding/Words.lean",
+        "formal/FrontierResearch/PositiveEncoding/Children.lean"
+      ],
+      "reviews": [
+        "reviews/packages.md"
+      ]
+    },
+    {
+      "id": "C040",
+      "title": "Three exclusions for a child with a separate reader",
+      "status": "established",
+      "path": "research/claims/C040.md",
+      "owner": "17-construct",
+      "next_step": "Test whether one can remove the given factorization at the fixed word position type.",
+      "depends_on": [
+        "A046"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PositiveEncoding/Reader.lean",
+        "formal/FrontierResearch/PositiveEncoding/Live.lean",
+        "formal/FrontierResearch/PositiveEncoding/Signal.lean",
+        "formal/FrontierResearch/PositiveEncoding/Relay.lean",
+        "formal/FrontierResearch.lean",
+        "results/packages.md"
+      ],
+      "reviews": [
+        "reviews/packages.md"
+      ]
+    },
+    {
+      "id": "E001",
+      "title": "Check the word reader programs on open inputs",
+      "status": "completed",
+      "path": "experiments/records/E001.md",
+      "owner": "17-AU",
+      "next_step": "Use open-input controls for any proposed changed handler.",
+      "depends_on": [
+        "A046"
+      ],
+      "evidence": [
+        "experiments/positive_encoding/check.py",
+        "experiments/manifest.json",
+        "results/positive_encoding/README.md",
+        "results/packages.md"
+      ],
+      "reviews": [
+        "reviews/packages.md"
+      ]
     }
   ]
 }

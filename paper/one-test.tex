@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--33 test the map back to the carrier, including higher-order functions with type choices. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -4155,4 +4155,659 @@ equals a node with itself as child, contradicting accessibility. \hfill$\square$
 \lean{Arrays/Handler}{handlerPasses}, \lean{Arrays/Handler}{unseen},
 \lean{Arrays/Policy}{constructorPasses}, \lean{Arrays/Exclusion}{splitTest},
 \lean{Arrays/Exclusion}{accessible}, \lean{Arrays/Exclusion}{noRule}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{70 \quad Closed parts of the representation}
+
+\textbf{Theorem 34.} Let $N$ be a finite closed System F type.
+Require every negative universal in $N$ to be safe in the sense of
+Section 42. This is a syntactic test on $N$ itself. Start positive,
+reverse sign at arrow domains and preserve it elsewhere. At each
+negative $\forall X.B$ follow the result spine of $B$ through
+universals and arrow codomains. In each domain passed on that
+spine, count signs anew from positive. Every occurrence bound by
+this $X$ in that domain must be positive there.
+
+A \emph{component} here means any proper subtree
+closed on its own. This includes components inside other components.
+Write $O=\forall Z.Z$ and $I=\forall Z.Z\To Z$. Suppose any one of
+the following holds.
+\begin{enumerate}
+\item Every component occurs positively in $N$. Within each component
+every universal occurs positively and is safe.
+\item Every component is $O$, at either or both signs.
+\item Every component is $I$, at either or both signs.
+\end{enumerate}
+For any System F body $F(X)$ with at most $X$ free, no closed
+constructor and recursor at $N$ with the types of Section 42 satisfy
+the open $\beta\eta$ computation. In particular we allow every
+impredicative instance in the two programs. The last two tests are
+separate. Neither requires an occurrence of the indicated component.
+
+\textbf{Example.} Set $T(A)=I\To A\To A$ and $P(U)=\forall B.B\To U$.
+Consider
+\[
+ \begin{aligned}
+ N_+&=\forall A.(P(T(A)\To A)\To A)\To A,\\
+ N_{\pm}&=\forall A.(P(I\To T(A)\To A)\To A)\To A .
+ \end{aligned}
+\]
+The only component is $I$. Its occurrence inside $T(A)$ is positive
+and the extra one in $N_{\pm}$ is negative. Its binder is safe.
+Thus the first test applies to $N_+$ and fails for $N_{\pm}$, where
+the third applies. Both carriers have proper matches. Replacing
+the first $I$ by a free variable and then instantiating it at $I$
+recovers the original type. Section 45 alone leaves this possibility.
+
+Both programs can be typed for $F(X)=X$ and $F(X)=P(X)$.
+Use the identity constructor or $\lambda p.p[I]\,\id_I$, respectively.
+Ignore the step in the recursor. At answer type $Y$, give the
+representation $Y$ and the appropriate handler
+\[
+ \lambda p.p[I]\,\id_I\,(\lambda i:I.\lambda a:Y.a),
+ \qquad
+ \lambda p.p[I]\,\id_I\,\id_I\,(\lambda i:I.\lambda a:Y.a).
+\]
+The theorem concerns all programs of these types.
+
+\small
+\lean{ProperSubtree/Positive}{positiveNoRule},
+\lean{ProperSubtree/Both}{noRule},
+\lean{ProperSubtree/Identity}{noRule},
+\lean{ProperSubtree/Example}{site},
+\lean{ProperSubtree/Example}{inhabited},
+\lean{ProperSubtree/Control}{mixedTest},
+\lean{ProperSubtree/Control}{inhabited}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{71 \quad What a hole in a type must preserve}
+
+Use the structural type codes of Section 43. A policy $W$ gives
+the candidates allowed at each closed tag. Every candidate contains
+bottom. Interpret a closed type $K$ as $[K]_W$. At a type variable
+the tag and the candidate are supplied separately. A pattern $A$
+with closed tags assigned to its free variables fills to a tree $K$.
+
+\textbf{Comparing interpretations.} Suppose $A$ is compound. Each
+free occurrence in it is a hole filled by a component $J$ of $K$.
+Under $d$ binders, indices below $d$ stay fixed. Index $i\ge d$
+receives the closed tree at $i-d$, so no variable is captured.
+For each supplied candidate $q$ at such an occurrence require
+\[
+ [J]_V\subseteq q\quad\text{at a positive hole},\qquad
+ q\subseteq[J]_V\quad\text{at a negative hole}.
+\]
+Then $[K]_V$ is contained in the interpretation of $A$ under $V$
+with those candidates. Induct comparing from the filled tree to
+the pattern at positive positions and in reverse at negative ones.
+The hole conditions are the variable cases. At arrows use domain
+inclusion in reverse and result inclusion forward. At a universal
+extend both assignments by the same allowed pair. The closed
+subtree is independent of the assignment.
+
+\textbf{Application.} Choose $W$ unrestricted at $N$, prescribing
+candidates only at component tags. We will check that every type
+instance receives an allowed pair. Type $c$ under $W$ and put
+$w=c\,\bot$. It passes $N$. Also $w$ differs from the greatest value
+$H$ by ordinary unrestricted typing as in Section 44.
+Let $V$ additionally require $w\in q$ or $H\in q$ at tag $N$.
+
+Then $w\in[N]_V$. Transfer from $W$ to $V$ at positive positions
+and back at negative ones as in Section 45. Only a negative binder
+tested at $N$ might lose a pair. Its safety lets us use Section 44
+with $q\cup\{w\}$ and $q\cup\{H\}$. Both are available since $W$
+was unrestricted at $N$. With safety at the positive binders
+instead, the same induction transfers from $V$ to $W$.
+
+To type $r$ under $V$, the new obligation at $N$ holds for a variable
+by assignment. For a compound filling to $N$, the comparison above
+puts $w$ in its actual candidate. We still owe the hole conditions
+and admissibility at component tags before and after adding the guard.
+
+\small
+\lean{ProperSubtree/Patterns}{inserted},
+\lean{ProperSubtree/Patterns}{compareFill},
+\lean{ProperSubtree/Policy}{move},
+\lean{ProperSubtree/Policy}{Ready.constructorPasses},
+\lean{ProperSubtree/Policy}{Ready.complete}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{72 \quad Choosing the candidates at component tags}
+
+\textbf{Positive components.} List all component types in $L$.
+No entry can be $N$, by size. For a family of candidates $Q_K$
+at $K\in L$ allow any $q\supseteq Q_K$ at that tag, keeping all
+other tags unrestricted. Denote this policy by $W_Q$. Define
+\[
+                    D(Q)_K=[K]_{W_Q}\qquad(K\in L).
+\]
+\textbf{Monotonicity lemma.} If $Q\subseteq R$ pointwise on $L$,
+then $W_R\subseteq W_Q$. For every fixed assignment
+$[A]_{W_Q}\subseteq[A]_{W_R}$ if all universals in $A$ are positive,
+with reverse inclusion if all are negative. Prove both together.
+Variables have equal interpretations. An arrow needs the opposite
+inclusion at its domain and the same inclusion at its result.
+At a universal only the positive case arises. Each pair tested under
+$W_R$ was tested under $W_Q$, and induction applies to the body
+under that same extension. Thus $D(Q)\subseteq D(R)$.
+
+Unite pointwise all families with $Q\subseteq D(Q)$, including the
+family of bottom-only candidates. Call the union $Q^*$. Monotonicity
+gives $Q^*\subseteq D(Q^*)$, so $D(Q^*)$ itself contributes to the
+union. This gives equality. Take $W=W_{Q^*}$. With the guard of
+Section 71 we still have $[K]_V=Q^*_K$. Positivity gives the forward
+inclusion $[K]_W\subseteq[K]_V$ and safety gives the other one.
+
+Thus every allowed pair at a component gives the required positive
+inclusion, for both policies. For a compound instance filling to $K$
+use Section 71 \emph{inside} $K$. Its holes are again positive
+components in the list. Hence the actual candidate contains $Q^*_K$
+as required. Variables have their assigned candidates.
+
+\textbf{At both signs.} For a single component $K$, now allow only
+$q=Q$ at $K$. We need $Q=[K]_W$ for this policy. If $K$ has no
+components of its own, a compound filling to $K$ is literal. If all
+its binders are safe, Section 71 gives $Q=[K]_V$ as well. Hence
+the hole comparisons hold in both directions and actual instances
+at $K$ pass. If $N=K$ use Section 45 directly.
+
+For $K=O$, take the preceding fixed point for the list $(O)$.
+At tag $O$ the body just tests membership in $q$. Testing every
+$q\supseteq Q$ is equivalent to testing $Q$ alone, since $Q$ itself
+is among the choices. Other tags keep all pairs. For $K=I$ the
+input of the identity type also depends on $q$. We solve this next.
+
+\small
+\lean{ProperSubtree/Bounds}{equilibrium},
+\lean{ProperSubtree/Positive}{Components.guarded},
+\lean{ProperSubtree/Positive}{Components.repair},
+\lean{ProperSubtree/Exact}{noRule},
+\lean{ProperSubtree/Both}{original}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{73 \quad The identity component occurs at both signs}
+
+Write $f[t]x$ for application to the code of the closed type $t$ and
+then to $x$. Define $\Phi(A,B)$ to consist of values $f$ satisfying
+the following conditions for every closed value $x$.
+\[
+ \begin{array}{ll}
+ t\ne I: & f[t]x\in\{\bot,x\}\quad\text{for every closed type }t\ne I,\\
+ t=I:    & x\in A\ \Longrightarrow\ f[I]x\in B .
+ \end{array}
+\]
+At a tag other than $I$, preservation of every candidate is
+equivalent to the first condition. Test $\{\bot,x\}$ for necessity.
+Thus we need $Q=\Phi(Q,Q)$ with $\bot\in Q$. The operation
+reverses inclusion in $A$ and preserves it in $B$. We use a pair
+of predicates, a method related to
+\href{https://www.cl.cam.ac.uk/~amp12/papers/relpod/relpod.pdf#page=12}{Pitts, Theorem 4.16}.
+We prove the approximation and closure properties here.
+
+Call a predicate stable if closed under all unions, including the
+empty union. Write $\overline A$ for all unions from $A$.
+If $B$ is stable then $\Phi(A,B)$ is stable. At fixed arguments,
+application preserves unions of functions. At a free tag, a union
+of choices from $\{\bot,x\}$ is still such a choice. At $I$, use
+stability of $B$.
+
+Take all pairs $(A,B)$ such that
+\[
+       A\text{ is stable},\qquad \Phi(B,A)\subseteq A,\qquad
+       B\subseteq\Phi(A,B).
+\]
+Intersect the first coordinates to get $L$ and unite the second
+to get $U$. Then $(L,U)$ has these properties. Indeed $L$ is stable,
+$\Phi(U,L)\subseteq\Phi(B,A)\subseteq A$ for every pair, and
+$B\subseteq\Phi(A,B)\subseteq\Phi(L,U)$.
+By variance and stability $(\Phi(U,L),\Phi(L,U))$ is also such a
+pair. By extremality,
+\[
+                   L=\Phi(U,L),\qquad U=\Phi(L,U).
+\]
+Also $(L,\overline U)$ qualifies. Enlarging $U$ preserves the first
+inclusion, and $\Phi(L,\overline U)$ is stable and contains $U$,
+hence $\overline U$. Thus $U$ is stable. Swapping the two coordinates
+now gives another pair, proving $L\subseteq U$. To use $L$ for $Q$
+it suffices to prove the reverse inclusion on \emph{closed} values,
+since the first argument of $\Phi$ is tested only on those values.
+
+\small
+\lean{ProperSubtree/Interval}{preserved},
+\lean{ProperSubtree/Interval}{pair},
+\lean{ProperSubtree/Interval}{improved},
+\lean{ProperSubtree/Interval}{stableU},
+\lean{ProperSubtree/Interval}{inside}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{74 \quad Recovering one token at a time}
+
+Define $d_0 f$ to be greatest if $f$ contains ground, and bottom
+otherwise. Define $d_{n+1} f$ by two semantic abstractions over
+raw arguments $t,x$ with result
+\[
+ d_n\big(f\,t\,(d_n x)\big)
+ \ \cup\
+ \begin{cases}
+   f\,t\,x & t\text{ contains a key }k(J)\text{ for some }J\ne I,\\
+   \bot & \text{otherwise}.
+ \end{cases}
+\]
+Each successful test uses a single key witness. By Section 4 these
+formulas preserve finite positive dependence and take closed values
+to closed values. For closed $f$ we have $d_n f\subseteq f$.
+At zero use the fact that ground entails everything. At a successor
+compare on closed arguments by $\eta$ twice. Both parts are contained
+in $f\,t\,x$ by induction and monotonicity. Thus on a code different
+from $I$ the successor agrees with $f$, while on the code of $I$
+only the first part contributes.
+
+Every token in closed $f$ occurs in $d_n f$ once $n$ reaches its
+structural size. Ground persists at every depth since applying a
+closed value containing ground to any input again gives ground.
+For $a=S\Rightarrow b$ test at $t=[S]$ as in Section 4.
+Then $b\in f\,t$. If $b$ is ground, use persistence once more.
+If $b=R\Rightarrow c$, every token required in $R$ is smaller
+than $a$, as is $c$. At successor depth $n+1$ the induction therefore
+restores all of $R$ in $d_n([R])$, and then $c$ in
+$d_n(f\,t\,(d_n([R])))$. This supplies $a$ by the two abstractions.
+
+If $f$ is closed in $U$, it omits ground by testing $O$ and bottom.
+Thus $d_0f=\bot\in L$. Inductively $d_{n+1}f\in\Phi(U,L)=L$.
+Indeed for a closed $x\in U$ we have $d_n x\in L$, hence
+$f[I](d_n x)\in U$ by $U=\Phi(L,U)$. This value is closed, so
+its approximation belongs to $L$. At the other tags the output
+was unchanged. By recovery, $f$ is the union of these subvalues.
+Stability gives $f\in L$. Thus for each closed $x$,
+$x\in L$ iff $x\in U$. For any $g$, even if $g$ is not closed,
+the two predicates $\Phi(U,L)$ and $\Phi(L,L)$ ask exactly the
+same questions of $g$. Only closed $x$ are quantified in their
+input clause. Hence $L=\Phi(U,L)=\Phi(L,L)$ without inferring
+$U=L$ on arbitrary sets of tokens.
+
+\small
+\lean{ProperSubtree/Approx}{closedCut},
+\lean{ProperSubtree/Approx}{smaller},
+\lean{ProperSubtree/Approx}{recover},
+\lean{ProperSubtree/Identity}{approximation},
+\lean{ProperSubtree/Identity}{coincide},
+\lean{ProperSubtree/Identity}{fixedPoint}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{75 \quad Completing the test and finding its boundary}
+
+\textbf{Instantiation lemma.} For $S=W$ and then $S=V$, assign
+each free type variable an $S$-allowed pair. Every type $A$ gives
+an allowed pair $(\operatorname{fill}(A),[A]_S)$.
+For variables this is by assignment. For a compound, the tag is
+closed. At a component tag Section 72 proves the condition, using
+Sections 73--74 for $I$. This still works in $V$ since its assignments
+obey $W$. No other test applies in $W$. In $V$ the one further
+case is a filling to $N$. Section 71 puts $w$ in $[A]_V$ using
+$w\in[N]_V$ and the comparisons at \emph{every} hole. Repeated
+variables use the same candidate at each occurrence, even at
+opposite signs. There is no assumption on the receiving binder.
+
+Induct on a typing derivation with such pairs and closed passing
+term inputs. Variables pass by hypothesis. Applications use the
+arrow clause and closure of the argument. Abstraction extends
+the inputs by an arbitrary closed passing argument. Type abstraction
+extends by any allowed pair, weakening earlier types. At type
+application $m[A]$ use the lemma for the whole $A$, even one
+containing universals. Applying $m$ to this tag gives the body test
+extended by $[A]_S$. This equals the test after substitution by
+induction on the body. Variables select the substituted or old
+entry, arrows use both inductions, and under a binder lift $A$,
+which leaves its interpretation unchanged. Thus first type $c$
+at $W$, transfer $w=c\,\bot$ as in Section 71, then type $r$ at $V$.
+
+\textbf{Conclusion.} Choose a closed result tag $t$ distinct from $N$ and all
+components, for example by taking more arrows than any of them.
+Since $V$ restricts only $N$ and its components, every candidate
+is allowed at $t$ in $V$. In particular $H$ fails
+$N$ by using $t$ with the bottom-only candidate at every universal
+and bottom at every arrow. These applications leave $H$ at the last
+variable.
+
+Take Section 44's accessibility candidate at $t$. Use its step testing
+for the key of $N$ and for ground after the map $j$ is applied
+to $H$. A passing $j$ could not give $H$ on a domain member
+$H$. The test implies $j\,H=H$ by closure. Hence on success $w$
+belongs to the hidden candidate and the recursive call on $w$ gives
+an accessible child. On failure bottom passes. The resulting value
+$r[t]\,g\,w$ is therefore accessible. Raw soundness of the open
+equation at $p=\bot$ makes it its own child, since the actual identity
+succeeds. This contradiction proves Theorem 34. \hfill$\square$
+
+\textbf{Two checks.} Keeping just one special tag $O\To O$ would
+classify $O$ and $I$ together, but substitution into $X\To X$
+separates them. A list closed under taking closed components
+avoids that problem. Indeed, to recognize a listed result compare
+the fillings recursively. At a replaced variable the inserted
+closed type must itself be listed, as it is either the whole result
+or a component. Agreement on tests for listed types suffices at
+that variable, in either direction. This finite observation does
+not replace the full structural codes used for raw conversion.
+
+At $K=\forall Z.Z\To Z\To Z$ both projections pass under any
+policy. Allow at $O$ the candidate containing just bottom and the
+two incomparable codes of $O$ and $I$. The union of the projections
+returns the union of the two codes on those inputs. This fails the
+candidate, so the arbitrary-union proof of Section 73 cannot be
+reused as it stands. This leaves open whether a different closure
+condition would suffice.
+
+\small
+\lean{Diagonal/Typing}{typing},
+\lean{Diagonal/Policy}{substitute},
+\lean{ProperSubtree/Law}{accessible},
+\lean{ProperSubtree/Law}{equation},\\
+\lean{ProperSubtree/Recognition}{substitute},
+\lean{ProperSubtree/Control}{finiteControl},
+\lean{ProperSubtree/Control}{application},
+\lean{ProperSubtree/Selector}{boundary}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{76 \quad Can a reader recover the original child?}
+
+The next result concerns the separate case equations of Theorem 15.
+Recall $O=\forall X.X$, $P(X)=\forall B.B\To X$, $E=P(O)\To O$.
+Use closed System F programs and require open conversion
+\[
+ h\,a\,f\,z=a,\qquad h\,a\,f\,(s\,n)=f\,n
+ \qquad (a:E,\ f:N\To E,\ n:N)
+\]
+for $z:N$, $s:N\To N$ and $h:E\To(N\To E)\To N\To E$. Define
+\[
+\begin{aligned}
+ W&=\forall B.(B\To B)\To(B\To B)\To B\To B,\\
+ J(Q,A)&=\forall X.(X\To A)\To(X\To Q)\To X\To A,\\
+ N(Q)&=\forall A.A\To J(Q,A)\To A,\qquad N=N(W),\\
+ r_{A,b,k}&=\lambda x:N.x[A]\,b\,k .
+\end{aligned}
+\]
+A handler can use its hidden child both for a recursive call and
+for a reading at a separate type. Let $Q$ be any closed $\forall B.U$
+with $U$ built from variables, arrows and $P$. Let $d:N\To N\To Q$
+be any closed System F term. This lets the reader depend on the actual child.
+
+\textbf{Theorem 35.} The following three ways of giving the handler
+a child fail, with the indicated equations.
+\begin{enumerate}
+\item For $p:\forall X.(X\To Q)\To X\To N$, define
+$s\,n=p[N]\,(d\,n)\,n$. No $h$ gives the successor equation.
+\item For $Q=W$ define $s\,n[A]\,b\,k=k[N]\,r_{A,b,k}\,(d\,n)\,n$.
+Again no $h$ gives the successor equation.
+\item For any $p:\forall A.A\To J(W,A)\To J(Q,A)$ define
+\[
+ s\,n[A]\,b\,k=(p[A]\,b\,k)[N]\,r_{A,b,k}\,(d\,n)\,n .
+\]
+No $z,h$ give both equations. The builder $p$ may change the
+package. Its supplied call still uses the original $b,k$. In detail,
+bind $b:A$ and $k:J(W,A)$. Then
+\[
+ (p[A]\,b\,k)[N]:(N\To A)\To(N\To Q)\To N\To A.
+\]
+The arguments have precisely those types. Abstracting the result
+of type $A$ over $k:J(W,A)$, $b$ and $A$ gives $s\,n:N(W)$.
+Only the intermediate handler takes a reader into $Q$.
+\end{enumerate}
+Both laws matter in the last claim. Take $Q=W$, a constant
+empty-word reader and $p[A]\,b\,k[X]\,r\,u\,x=r\,x$.
+Then $s$ is the identity by $\beta\eta$ and $h\,a\,f\,t=f\,t$
+gives the successor equation alone.
+
+\small
+\lean{PositiveEncoding/Children}{Next},
+\lean{PositiveEncoding/Reader}{noPacked},
+\lean{PositiveEncoding/Live}{liveTyped},
+\lean{PositiveEncoding/Live}{noLive},
+\lean{PositiveEncoding/Relay}{relayTyped},
+\lean{PositiveEncoding/Relay}{noRelay}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{77 \quad A family of distinguishable children}
+
+Use Section 23's binary tests with tags $\bot,H$, empty and greatest.
+At $\bot$ allow all relations containing $(\bot,\bot)$. At $H$
+allow total and, in the full test only, agreement of emptiness.
+Call the latter test private. Write $m(u)$ for the abstraction on
+a tag returning $u$ if the tag contains ground, bottom otherwise.
+All such masked values are related to each other at $N$ in the
+baseline test. Also $T=m(H)$ passes the full test with itself.
+
+\textbf{Word handlers.} Take words $w_i$ of $i+1$ right letters for
+$i=0,1,\ldots$. For a word value test it at tag $\bot$, starting
+from $[q_0]$. The left step resets to $[q_0]$. The right step on $u$
+returns $\lambda^* y.u$, so $[q_j]$ advances to $[q_{j+1}]$ by
+$q_{j+1}=[]\Rightarrow q_j$. The handler $k_i$ ignores the
+tag and the call. On reader $u$ and child $x$ it returns $H$ if
+inspection of $u\,x$ contains the token of code $i+1$, bottom
+otherwise. Related words give equal inspections by the equality
+relation at $\bot$. A word related to itself yields bottom or one
+code. At $\bot$ test that predicate on the first coordinate, since
+both steps preserve it. Thus each $k_i$ passes the private handler
+test with itself. On $w_j$ with the identity reader it signals
+exactly for $j=i$. Each $w_j$ is related to itself by iteration.
+
+\textbf{Children.} We will choose a query $C(k)$ that respects
+agreement of emptiness on privately related handlers and is nonempty
+on at most one $k_i$. Let $x_i$ be masked. Its private answer at
+$b,k$ is $H$ if either of
+\[
+                    C(k),\qquad k[\bot]\,\bot\,\id\,w_i
+\]
+is nonempty, and bottom otherwise. These observations use finite
+positive evidence. Each $x_i$ lies below $T$ and is fully related
+to itself. Indeed for the second test give $k$ the full word relation
+at the default tag. The empty call, identity and $w_i$ pass.
+
+For $i\ne j$ choose $k_i$ or $k_j$ where $C$ is empty. This $k$
+distinguishes the children. Hence their successors cannot be fully
+related if the successor equation holds. Otherwise apply typing of
+$h$ at $a=\bot$ and $f(u)=\lambda^* y.m(u[H]\,\bot\,k)$. This $f$
+respects the full test at $N\To E$ by private testing of $u$.
+Raw conversion gives related $f(x_i),f(x_j)$. Applying to bottom
+and testing at $H$ contradicts their different emptiness.
+
+\small
+\lean{PositiveEncoding/Words}{inspectEq},
+\lean{PositiveEncoding/Words}{simpleInspect},
+\lean{PositiveEncoding/Words}{handlerSelf},
+\lean{PositiveEncoding/Children}{childSelf},
+\lean{PositiveEncoding/Children}{reflectChild}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{78 \quad Two readings suffice for the contradiction}
+
+For each $i$ inspect the pair
+\[
+                         d\,x_i\,\bot,\qquad d\,x_i\,x_i .
+\]
+The elements in each column are pairwise related at $Q$ under
+the baseline policy. Each is fully related to itself, by typing of
+$d$. In the full test at $Q=\forall B.U$ the one additional
+comparison uses agreement of emptiness for $B$ at $H$. The body
+interpretation agrees under both policies for every assignment
+by Section 23, and at this assignment it has finitely many rows.
+A row is the predicate left by fixing the first input. Take $i<j$
+with the same pair of rows after applying each value to $H$.
+In each column the self-comparison at $j$ now gives the additional
+comparison from $i$ to $j$. This proves both full comparisons.
+We counted rows only at the extra test of the body.
+
+Use at hidden $X$ the tag $\bot$ with the relation
+\[
+                       \{(\bot,\bot),(x_i,x_j)\}.
+\]
+This is allowed since the tag for the compound type $N$ is
+$\bot$. We are testing a handler quantified over $X$ and may pick
+any allowed relation there, even though the programs use $[N]$.
+For $X\To Q$ the only input pairs to check are exactly those
+displayed. The first column of readings handles the bottom pair,
+the second the child pair. Thus $d\,x_i,d\,x_j$ pass as readers
+at $X\To Q$. No comparison on every pair in the full relation at
+$N$ is needed for this step.
+
+For part 1 take $C$
+constantly empty. Typing of $p$ gives related successors outright,
+contradicting Section 77.
+
+\textbf{Part 2.} Take $C(k)=k[\bot]\,H\,(d\,T)\,T$. This query
+respects agreement of emptiness by the private handler test, giving
+$X$ the full $N$ relation. The greatest call passes and $T$ is
+self-related. At most one $k_i$ signals since $d\,T\,T$ is a
+self-related word.
+
+Compare the successors at related bases and handlers. At the default
+tag the calls are silent on both children by masking, and at bottom
+by strictness. They respect the two-pair relation. So related handlers
+give related results. At $H$ the total test is automatic. In the
+private test the two queries are either both empty or both nonempty.
+If empty, both actual results are empty by monotonicity, since the
+child is below $T$ and the call below $H$. If nonempty, each
+child returns $H$ at its own handler. Thus both calls give $H$ on
+the children and bottom on bottom. They again respect the two-pair
+relation, and applying the handlers gives agreement of emptiness.
+This contradicts Section 77.
+
+\small
+\lean{PositiveEncoding/Reader}{repeated},
+\lean{PositiveEncoding/Live}{recurBot},
+\lean{PositiveEncoding/Live}{quiet},
+\lean{PositiveEncoding/Live}{viaCall},
+\lean{PositiveEncoding/Live}{noCase}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{79 \quad Any successful successor signals at most once}
+
+For part 3 choose $C(k)=(s\,T)[H]\,H\,k$. It respects private
+comparisons by typing of $s$. We prove that for \emph{any} $s$
+satisfying both case equations at this $N$, at most one $k_i$ gives
+a nonempty answer. The choice of $s$ for part 3 is needed only
+after this step.
+
+Assume different indices $i,j$ both give nonempty answers. For
+arbitrary closed values $t,b,k$ use five coordinates in the typing
+test of Section 6. The Lean implementation adds an unconstrained
+sixth. At the all-bottom tag allow every predicate containing the
+all-bottom tuple. At the additional tag $(H,H,H,t,t)$ allow
+just the predicate
+\[
+           v_1=\bot\quad\text{or}\quad v_2=\bot\quad\text{or}\quad
+           v_3=\bot\quad\text{or}\quad v_4=v_5 .
+\]
+Typing holds as in Section 23. A variable retains its assigned
+pair. Every compound type has the default tag and supplies its
+whole predicate, which contains the all-bottom tuple by induction.
+Thus even instances inside $s$ are allowed. We use only its closed
+typing at $N(W)\To N(W)$ here. Test at
+\[
+\begin{array}{c|ccccc}
+             &1&2&3&4&5\\ \hline
+\text{child} &T&T&\bot&T&\bot\\
+\text{tag}   &H&H&H&t&t\\
+\text{base}  &H&H&H&b&b\\
+\text{handler}&k_i&k_j&H&k&k
+\end{array}
+\]
+To check the children at $N$, consider any allowed tag and
+predicate. At the default tag the children all vanish. At the extra
+tag the third stays empty whatever bases and handlers are supplied.
+Thus they pass. For the displayed test the bases pass by equality.
+For the handlers, take any allowed pair for $X$ and related calls,
+readers and hidden inputs. The readers applied to those inputs
+give a tuple passing $W$. Test its universal at the default tag with
+the predicate that the first two entries agree and are bottom or
+a single code. The starting tuple satisfies this, and reset and
+advance preserve it. The two inspections therefore cannot exhibit
+distinct codes. At least one of the first two handlers is silent.
+
+The first two outputs of $s$ are nonempty by assumption. The third
+is nonempty since $s\,\bot\ne\bot$ by Section 22, and each
+application to $H$ preserves nonemptiness. Indeed any arrow token
+has its entire finite premise in $H$, and ground entails every token. Thus the last two outputs
+agree for all $t,b,k$. Three uses of $\eta$ in the model give
+$s\,T=s\,\bot$, contradicting injectivity from Section 22.
+
+Now repeat Section 78 using this $C$. When it is empty the actual
+answer is empty by monotonicity in child and base. Otherwise use
+the same related calls and readers with the related handlers
+$p[A]\,b\,k$ supplied by typing. The default and total cases are
+unchanged. This proves part 3. \hfill$\square$
+
+\small
+\lean{PositiveEncoding/Signal}{typing},
+\lean{PositiveEncoding/Signal}{readWords},
+\lean{PositiveEncoding/Signal}{handlersPass},
+\lean{PositiveEncoding/Signal}{atMostOne},
+\lean{PositiveEncoding/Relay}{silence}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{80 \quad Changing the handler inside the call}
+
+\textbf{A working change of type.} This last calculation is an
+ordinary argument with executable examples. Take closed reader
+types $U,V$, $D=\forall B.B\To B\To B$, and operations
+\[
+ e:V,\quad p:U\To V,\quad b:V\To D,\quad d:V\To U,\qquad
+ b\,e=\mathrm{true},\quad b\,(p\,w)=\mathrm{false},
+\]
+where the two flags select the first and second arguments.
+At answer type $A$ and handlers $k:J(U,A)$ and $l:J(V,A)$ set
+\[
+\begin{aligned}
+ (C\,l)[X]\,r\,u\,x &= l[X]\,r\,(\lambda y.p\,(u\,y))\,x,\\
+ (P_k)[X]\,r\,v\,x &= (b\,(v\,x))[A]\,(r\,x)\,
+       (k[X]\,r\,(\lambda y.d\,(v\,y))\,x).
+\end{aligned}
+\]
+Thus $C\,l:J(U,A)$ and $P_k:J(V,A)$. Use $z:N(V)$,
+$s:N(U)\To N(V)$, and recover $R\,t:N(U)$ from $t:N(V)$ by
+\[
+\begin{aligned}
+ z[A]\,a\,l &= a,\\
+ s\,n[A]\,a\,l &= l[N(U)]\,(\lambda y.y[A]\,a\,(C\,l))\,
+                    (\lambda y.e)\,n,\\
+ R\,t[A]\,a\,k &= t[A]\,a\,P_k,\\
+ h\,a\,f\,t &= t[E]\,a\,(\Lambda X.\lambda r\,v\,x.f\,(R\,t)).
+\end{aligned}
+\]
+The zero equation holds. The next result is $f\,(R\,(s\,n))$.
+Here $R\,(s\,n)[A]\,a\,k=n[A]\,a\,(C\,P_k)$, where
+$C\,P_k$ passes the reader $\lambda y.d\,(p\,(u\,y))$ to $k$.
+Thus $d\,(p\,w)=w$ on a variable suffices by both $\eta$ rules.
+
+It is necessary as well. Set
+$n[A]\,a\,k=k[U]\,(\lambda y.a)\,\id_U\,w$ and
+$j[X]\,r\,u\,x=u\,x$ at $A=U$. Take
+$f(n')=\lambda q:P(O).q[U]\,(n'[U]\,w\,j)$.
+The equation forces $\lambda q.q[U]\,(d\,(p\,w))=\lambda q.q[U]\,w$.
+In raw conversion apply both sides to $\Lambda B.\lambda y:B.y$.
+This is a test of the equation only. No program uses that projection
+at type $P(O)$.
+
+Take $U=W$, $V=\forall A.A\To(W\To A)\To A$ with $e,p$ the
+two injections. Use the case operation for $b$, returning the two
+flags, and for $d$, returning the empty word or the given word.
+Both equations work but the position type changes. With $U=V=W$
+they would give the forbidden case operation of Theorem 16 by
+$h'\,a\,f\,v=(b\,v)[E]\,a\,(f\,(d\,v))$. Whether other changes
+work at one type remains open.
+
+\small
+\href{\repo/blob/main/notes/positive-encoding.md}{Full calculation},
+\href{\repo/blob/main/experiments/positive_encoding/check.py}{program checks},
+\href{\repo/blob/main/experiments/records/E001.md}{scope and limits}.
 \end{document}

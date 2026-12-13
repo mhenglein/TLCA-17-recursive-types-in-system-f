@@ -1,6 +1,6 @@
 # Guide to the results
 
-[Read the working paper](../output/pdf/one-test.pdf) · [Latest claim](../research/claims/C037.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
+[Read the working paper](../output/pdf/one-test.pdf) · [Closed components](../research/claims/C039.md) · [Child readers](../research/claims/C040.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
 
 This guide preserves examples from the longer README. The [claim index](../research/INDEX.md) gives the hypotheses, status, evidence and next questions.
 
@@ -107,5 +107,9 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 [Theorem 32](../research/claims/C036.md) permits any finite list of simple types over B. This includes (B→B)→B. It replaces a permanent deletion by a bound that grows with the stage. The exact [comparison](../output/pdf/one-test.pdf#page=62) works in both directions. The quantified input ∀Z.Z→B, covered separately by Theorem 31, can require unboundedly many coordinates in this model. This leaves a list containing both examples outside that proof.
 
 [Theorem 33](../research/claims/C037.md) combines the preceding two families. At maximum depth d, the input list uses at most C·aᵈ coordinates while the handler can supply aᵈ⁺¹ answers. Here a is the alphabet size. The constant C can depend on the actual arguments. The [uniformity argument](../output/pdf/one-test.pdf#page=67) allows a different type choice in each copy. The [formal controls](../formal/FrontierResearch/Arrays/Control.lean) include the first mixed example and both earlier grammars.
+
+[Theorem 34](../research/claims/C039.md) allows a program to build a representation by filling holes with closed types. It compares the supplied predicates at each hole. The main example is the identity type I at both signs. Two predicates agree on closed inputs by finite approximations. [Two projections](../formal/FrontierResearch/ProperSubtree/Selector.lean) show why arbitrary unions fail for the next selector type.
+
+[Theorem 35](../research/claims/C040.md) tests a different route. A handler can call on a child and also read it as a word. Under three ways of supplying that child, the open successor equation or the two case equations together fail. [Changing the handler](../output/pdf/one-test.pdf#page=80) can work between different types. [E001](../experiments/records/E001.md) tests examples. The exact condition in this calculation is an ordinary derivation.
 
 [The word example](../notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
