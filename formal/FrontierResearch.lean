@@ -1,3 +1,4 @@
+import FrontierResearch.Probes.Control
 import FrontierResearch.Diagonal.Pattern
 import FrontierResearch.Interaction.Control
 import FrontierResearch.Hidden.Control
@@ -829,5 +830,61 @@ theorem diagonal_application :
     Pure.Model.Closed f ∧ Diagonal.holds (Diagonal.guard n w) (.all B) Tags.initial f ∧
     ¬ Diagonal.holds (Diagonal.guard n w) (Ty.put 0 a B) Tags.initial (Tags.ap f (Diagonal.tag a (coded τ))) :=
   ⟨site.1,site.2,cf,receiver,breaks⟩
+
+open F17.Probes F17.Diagonal in
+theorem probes_constructor {b a c} (e : Returning.endsAt 0 b)
+    (g : allowed (.all b)) (p : Has 0 [] c (.arr a (.all b))) (w : Pure.Model.D) :
+    Diagonal.holds (big (.all b) w (tests (.all b) c)) (.all b) Tags.initial
+      (start (.all b) c) :=
+  constructorPasses e g p
+
+open F17.Probes F17.Diagonal in
+theorem probes_recursor {b c r a f} (o : Ty.ok 0 (.all b)) (e : Returning.endsAt 0 b)
+    (g : allowed (.all b)) (p : Has 0 [] c (.arr a (.all b)))
+    (z : Has 0 [] r (Interaction.recursion (.all b) f))
+    (h : Algebra.Law (.all b) c r) : atSite (.all b) true r :=
+  Probes.necessary o e g p z h
+
+open F17.Probes F17.Diagonal in
+theorem probes_exclusion {b c r a f} (o : Ty.ok 0 (.all b)) (e : Returning.endsAt 0 b)
+    (g : allowed (.all b)) (u : bare (.all b)) (p : Has 0 [] c (.arr a (.all b)))
+    (z : Has 0 [] r (Interaction.recursion (.all b) f)) : ¬ Algebra.Law (.all b) c r :=
+  Probes.noRule o e g u p z
+
+open F17.Probes F17.Diagonal in
+theorem probes_iterators :
+    (∀ a f c r, Has 0 [] c (.arr a Iter.M) →
+      Has 0 [] r (Interaction.recursion Iter.M f) → ¬ Algebra.Law Iter.M c r) ∧
+    (∀ a f c r, let n := Hidden.M Hidden.word
+      Has 0 [] c (.arr a n) → Has 0 [] r (Interaction.recursion n f) → ¬ Algebra.Law n c r) :=
+  ⟨fun _ _ _ _ => iterator,fun _ _ _ _ => Probes.word⟩
+
+open F17.Probes F17.Diagonal in
+theorem probes_two :
+    Has 0 [] Iter.C (.arr Iter.M Iter.M) ∧
+    Has 0 [] Probes.Example.reader (Interaction.recursion Iter.M (.var 0)) ∧
+    atSite Iter.M false Iter.C ∧ ¬ admissible Iter.M Iter.w ∧
+    (tests Iter.M Iter.C).length = 2 ∧
+    Diagonal.holds (big Iter.M Iter.w (tests Iter.M Iter.C)) Iter.M Tags.initial Iter.w ∧
+    ¬ Algebra.Law Iter.M Iter.C Probes.Example.reader :=
+  Probes.Example.two
+
+open F17.Probes F17.Probes.Mixed in
+theorem probes_mixed :
+    (∀ σ, ¬ Truth.means N σ) ∧ Diagonal.bare N ∧ ¬ allowed N ∧
+    ¬ Diagonal.check true N ∧ Returning.endsAt 0 (.arr K (.var 0)) ∧
+    Has 0 [] C (.arr N N) ∧ Has 0 [] reader (Interaction.recursion N (.var 0)) ∧
+    Diagonal.holds Diagonal.full N Tags.initial w ∧
+    (∀ l, good l → ¬ Diagonal.holds (big N w l) N Tags.initial w) :=
+  ⟨falseType,boundary.1,boundary.2.1,boundary.2.2.1,boundary.2.2.2,
+    typed,readerHas,control.1,fun _ => fails⟩
+
+open F17.Probes F17.Probes.Mixed in
+theorem probes_no_transfer (m : Nat) :
+    let l := supply (bound N C) m
+    l.length = m+1 ∧ l.Nodup ∧ good l ∧
+    (∀ i ∈ l, Diagonal.holds (Probes.small N w l i) N Tags.initial w) ∧
+    ¬ Diagonal.holds (big N w l) N Tags.initial w :=
+  arbitrary m
 
 end FrontierResearch

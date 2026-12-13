@@ -118,3 +118,10 @@ import FrontierResearch
 #print axioms FrontierResearch.diagonal_iterator
 #print axioms FrontierResearch.diagonal_pattern
 #print axioms FrontierResearch.diagonal_application
+#print axioms FrontierResearch.probes_constructor
+#print axioms FrontierResearch.probes_recursor
+#print axioms FrontierResearch.probes_exclusion
+#print axioms FrontierResearch.probes_iterators
+#print axioms FrontierResearch.probes_two
+#print axioms FrontierResearch.probes_mixed
+#print axioms FrontierResearch.probes_no_transfer
