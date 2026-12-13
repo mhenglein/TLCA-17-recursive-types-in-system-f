@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--30 test the map back to the carrier. Four type tags suffice for iterated families. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--31 test the map back to the carrier, including functions of the answer. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -3316,4 +3316,238 @@ Transforming first gives $O$. Arbitrary carriers remain open.
 \lean{Finite/Handler}{handlerPasses}, \lean{Finite/Handler}{answers},
 \lean{Finite/Probe}{unseen}, \lean{Finite/Exclusion}{noRule},
 \lean{Finite/Tag}{collision}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{56 \quad Several functions of the answer}
+
+\textbf{Theorem 31.} Fix a finite list $L=(H_1,\ldots,H_k)$, possibly
+empty. Each $H_j$ has the following form, with a fresh $Z$ at each use.
+\[
+ \mathcal H ::= B \mid B\To \mathcal H \mid \forall Z.Z\To \mathcal H .
+\]
+Set
+\[
+\begin{aligned}
+ J_L(X)&=\forall B.H_1\To\cdots\To H_k\To X\To B,\\
+ V_L(D)&=\forall X.J_L(X)\To(X\To D)\To X\To D,\\
+ N_L&=\forall D.(V_L(D)\To D).
+\end{aligned}
+\]
+For every System F expression $F(X)$ with at most $X$ free, no closed
+constructor and recursor at $N=N_L$ satisfy Section 42's types and open
+$\beta\eta$ equation. For $F(X)=X$ both types have inhabitants for every
+$L$. Use the identity constructor and the reader
+\[
+ \Lambda Y.\lambda g.\lambda n:N.\,
+ n[Y]\,(\Lambda X.\lambda z:J_L(X).\lambda u:X\To Y.\lambda x:X.\,u\,x)
+\]
+where $g$ has the step type from Section 42. This pair ignores the step.
+The exclusion covers every pair, including ones that use it.
+
+\textbf{Why change the test?} Theorem 30 covers $L=(P^d(B))$.
+With $L=(B\To B)$ one function alone can defeat the deletion in
+Section 53. On the old codes take $\widehat{U\To V}$ to $\widehat U$,
+fix the other codes and send bottom to bottom. This preserves the
+whole set. After deleting $\widehat U$, the longer code
+$\widehat{U\To U}$ still maps to it. The function exists in the model
+by testing each key and taking the union of the corresponding outputs.
+Every observation has a witness consisting of one key.
+
+\textbf{New idea.} Give each code its own extra coordinate. A function
+acting separately at these coordinates can create a signal at a deleted
+coordinate only if it already does so on a specific test input.
+This bounds how many deletions can fail.
+
+\textbf{Model.} Use Section 4's sets of tokens, ordered by inclusion.
+A value is closed under entailment. Take tuples of values indexed
+by a main coordinate $*$ and one extra coordinate for each finite
+type tree $b$, including open trees, with de Bruijn indices as in
+Section 43. Order tuples by inclusion in every coordinate.
+Evaluate each term separately in each coordinate with the operations
+of Sections 4 and 43. Thus $(f\,x)_j=f_j\,x_j$. For both abstractions
+use $\lambda^*$ on that coordinate's body function, varying only its
+own input. There is no communication between coordinates.
+Both substitutions and both $\beta$ and $\eta$ laws hold coordinate
+by coordinate by Section 43, even on raw terms. We only synchronize
+the type arguments when testing typing.
+
+\small
+\lean{Rows/Path}{family}, \lean{Rows/Path}{shape},
+\lean{Rows/Control}{inhabited}, \lean{Rows/Unary}{noUnary},
+\lean{Rows/Exclusion}{noRule}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{57 \quad A bound that survives ordinary arguments}
+
+\textbf{Proof.} As in Sections 52--53 transform raw terms at $N$.
+Each $H_j$ and each of its tails still contains $B$. The same inspection
+as before shows there is no proper closed subtree. Use $K$ consisting
+of $N,O$ and $k+2$ private tags $\forall Z.Z\To\cdots\To Z$ with
+$2,\ldots,k+3$ arrows. Thus $m=|K|=k+4$. We use $m>k$ and at least
+two private tags. Every tag permits total. At $O$ permit every candidate.
+
+A candidate is a predicate on tuples containing the all-bottom tuple.
+For a fixed policy of allowed pairs, interpret a variable by its
+assigned candidate. An arrow tests every tuple of closed inputs
+passing the domain and requires the result to pass the codomain.
+A universal tests every allowed pair, applying the value to the
+tuple with its tag in every coordinate and testing the body under
+the extended assignment. All types admit bottom, by induction.
+
+As in Section 53, suppose the structural interpretation of $N$ is
+allowed at $N$. In a passing environment, a transformed term then
+passes its original type. For either abstraction extend the environment
+by the tested input and use coordinatewise $\beta$. Applications use
+the corresponding tests. For type application pair the transformed
+tag with the original type's candidate. This is allowed by the variable
+assignment or the permissions at $N,O$. Substitution into candidates
+holds as in Section 43 by induction, renaming binders fresh so that
+extending the assignment does not change the substituted type's
+candidate.
+
+Let $Q$ consist of bottom and one row $R_b$ for each $b$. The main
+value of $R_b$ is $\widehat b$. Its only nonempty auxiliary coordinate
+is $b$, with the greatest value $H=[o]$, since $o$ entails every token
+by induction. Section 43 gives
+$k(i)\in\widehat b$ exactly for $i=b$. Thus no code contains $o$, which
+would entail every key. Put
+$Q_i=Q\setminus\{R_i\}$. Membership in $Q_i$ amounts to membership
+in $Q$ and an empty coordinate $i$.
+
+Take an input $f:H_j$ passing with $B=Q$. Let $e$ count the universals
+in $H_j$. For each of the $m^e$ words of tags use bottom at each
+$B$ argument and $H$ at each $Z$ argument, using total at $Z$.
+Record every nonempty auxiliary coordinate in the outputs. There are
+at most $m^e$ of them. Fix an unrecorded $i$. Now use any actual inputs
+for $B=Q_i$. They are valid for $B=Q$, so the output belongs to $Q$.
+Compare residual functions at coordinate $i$ by induction along the path. Initially they coincide. A $B$ argument from $Q_i$ is bottom there. After each tag, a $Z$ argument lies below $H$. Applying both sides to the same tag or to these ordered inputs preserves inclusion by monotonicity. At the leaf the actual output is therefore empty there. Thus $f$ passes for $B=Q_i$.
+
+\small
+\lean{Rows/Relation}{substitute}, \lean{Rows/Typing}{typing},
+\lean{Rows/Palette}{omitOne}, \lean{Rows/Count}{count}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{58 \quad One deletion for all inputs}
+
+Let $d$ be the largest of the $e$'s, or zero for an empty list.
+For any fixed tuple of $k$ passing arguments the union of their
+exceptional sets has size at most $k m^d < m^{d+1}$. Some $i=[A s]$
+with $A\in K$ and $s\in K^d$ is outside the union. Thus all arguments
+still pass together with $B=Q_i$.
+
+\textbf{Example.} Take $L=(B\To B,\ \forall Z.Z\To B\To B)$.
+Here $m=6$. The first function can mark at most one coordinate.
+The second can mark at most six, one per type tag. Among the 36
+two-letter words at least 29 remain available for deletion.
+
+At each private $T$ the large test permits exactly total, $Q$ and
+the $Q_i$ for words of length $d+1$. Smaller test $T$ removes
+just $Q$ there. Write $w$ for the constant tuple with value $c^*\bot$.
+At $N$ allow exactly the relations containing $w$ or at least one
+probe $v_T$ below. These choices define the tests without circularity.
+
+For each $s\in K^d$, let $z_s$ at $J_L(X)$ pick the first argument
+of maximal depth, apply it along $s$ with bottom for every term
+input, and ignore the final $X$ input. When $k=0$ use bottom.
+For every assignment of $B$ and $X$ this passes, since bottom
+passes each argument test. The probe $v_T$ is bottom off the main
+coordinate. There $v_T[t]\,h$ returns $H$ precisely when
+\[
+ k(T)\in t,\qquad k([A s])\in h[\widehat A]\,z_s\,\bot\,\bot
+             \quad(A\in K,\ s\in K^d).
+\]
+It returns bottom otherwise. Here $k(U)$ denotes the key of type $U$.
+
+In smaller test $T$ the probe passes $N$. Indeed on success the
+outer tag must be $T$, and every requested key occurs in a main
+output of the passing handler. No $Q_i$ permits this, leaving only
+total. On failure the whole tuple is bottom. The structural relation
+of $N$ therefore contains $v_T$. Hence this relation is permitted at
+$N$ by the policy above. Section 57 now applies to $c^*$, and the
+bottom input passes its domain. Thus $w$ passes $N$ in each smaller test.
+
+\textbf{Transfer.} Keep any large-test pair at $D$ and choose a
+different private tag $T$. Each large-test handler still passes in
+smaller test $T$. Fix that handler and any smaller-test pair at $X$.
+This pair is retained.
+A smaller-test input $z:J_L(X)$ passes the large test too. For
+a retained pair at $B$, every $H_j$ input from the large test still
+passes the smaller one, since only universal choices shrink. For
+the missing $(T,Q)$ use Section 58 to choose one $Q_i$ for all
+actual $H_j$ inputs, after fixing them. This choice need not work
+for other inputs. Apply $z$ to these same inputs at $(T,Q_i)$.
+The result belongs to $Q_i\subseteq Q$. The term values do not depend
+on which relation tests them. Thus $w$ passes the large test at $N$,
+permitting the typing argument for $r^*$.
+
+\small
+\lean{Rows/Transfer}{liftQuery}, \lean{Rows/Gather}{spare}, \lean{Rows/Select}{selectPasses},
+\lean{Rows/Probe}{probePasses}, \lean{Rows/Policy}{ready}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{59 \quad The extra choice still separates the probes}
+
+\textbf{Separation.} For each private $T$ use the following handler at
+$(T,Q)$. For $k>0$ put
+\[
+ h_T[\widehat A]\,z\,u\,x =
+ z[\widehat T]\,p_{A,1}\cdots p_{A,k}\,\bot .
+\]
+Here $p_{A,j}$ reads one letter per universal of $H_j$ and ignores
+all term inputs. It returns $R_{[A t]}$ for the resulting word $t$ of
+length $e_j$. Use Section 55's code construction
+in the main coordinate. In coordinate $b$ return $H$ just when
+the resulting code contains $k(b)$, otherwise bottom. Hence each $p_{A,j}$
+passes $H_j$ at $B=Q$. Indeed, following the grammar of $H_j$,
+any $B$ input is ignored, a universal adds the supplied letter and
+ignores the next input, and at the leaf the specified row belongs
+to $Q$. Applying the passing $z$ at $(T,Q)$ gives a result in $Q$. For $k=0$ return $R_{[A]}$ directly. In both cases
+$h_T[\widehat A]\,z_s\,\bot\,\bot=R_{[A s]}$. Thus $v_T[\widehat T]\,h_T$
+has the ground token in the main coordinate, impossible for a passing
+tuple at $N$.
+
+All these operations have finite positive witnesses. A selector makes
+one finite sequence of applications. Each packed word uses finitely
+many applications of the code operation of Section 55. Testing one
+key is a single membership test. The probe checks only the finite
+set of words. By Section 4 application combines finitely many
+witnesses, and abstraction tests the body at a fixed finite request.
+This constructs semantic values even on arbitrary inputs.
+
+\textbf{Final step.} At the fresh result variable $Y$ use $O$ with the
+candidate requiring accessibility in the main coordinate only.
+Write $b$ for Section 44's node, which has its argument as a child.
+Use a step $g$ with every auxiliary component bottom, given in the
+main component by
+\[
+ g_*[t]\,j\,u\,p =
+ \begin{cases}
+ b(u\,w_*) & k(N)\in t\text{ and }o\in (j\,(v_T)_*)[\widehat T]\,(h_T)_*
+                 \text{ for all private }T,\\
+ \bot & \text{otherwise}.
+ \end{cases}
+\]
+Here $j,u,p$ are the main components of the step inputs. The
+guard is again finite and positive. On success the hidden tag is
+$N$. The hidden relation cannot contain any $v_T$, since the tuple
+of maps into $N$ would send it to a passing tuple, contrary to the
+guard. Hence it contains $w$, and the call gives an accessible value.
+Section 44 gives accessibility of its node. On failure bottom passes.
+Thus $R=r^*[\widehat O]\,g$ sends $w$ to a tuple with accessible main
+value $y$. Apply the transformed equation at bottom. Its identity
+map passes every observation, so $y=b(y)$, a contradiction. \hfill$\square$
+
+\textbf{Limit.} For $(B\To B)\To B$, return $H$ on the main coordinate
+if the given function sends any code to a value containing the ground
+token. Otherwise return bottom. Keep all other coordinates bottom.
+Each success has a finite witness. On a function preserving $Q$, the test fails since each $R_b$ is allowed and no main output contains $o$. The resulting bottom tuple passes. The functional fails at every $Q_i$. Take a function returning $H$ only on detecting key $k(i)$ in the main coordinate. It returns bottom on every allowed input, yet triggers the test at $\widehat i$. These are semantic tests. No higher-order
+implementation or general exclusion follows.
+
+\small
+\lean{Rows/Handler}{handlerPasses}, \lean{Rows/Handler}{answers},
+\lean{Rows/Criterion}{accessible}, \lean{Rows/Boundary}{boundary}.
 \end{document}

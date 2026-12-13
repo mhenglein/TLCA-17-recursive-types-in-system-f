@@ -1542,6 +1542,63 @@
       "reviews": [
         "reviews/finite.md"
       ]
+    },
+    {
+      "id": "A041",
+      "title": "Test all arguments on the same rows",
+      "status": "completed",
+      "path": "research/approaches/A041.md",
+      "owner": "17-AP",
+      "next_step": "Check whether higher-order inputs can be required to respect increasing sets of answers.",
+      "depends_on": [
+        "C031",
+        "C033",
+        "C034"
+      ],
+      "evidence": [
+        "notes/rows.md",
+        "sources/rows.md",
+        "formal/FrontierResearch/Rows/Relation.lean",
+        "formal/FrontierResearch/Rows/Typing.lean",
+        "formal/FrontierResearch/Rows/Path.lean",
+        "formal/FrontierResearch/Rows/Palette.lean",
+        "formal/FrontierResearch/Rows/Count.lean",
+        "formal/FrontierResearch/Rows/Gather.lean",
+        "formal/FrontierResearch/Rows/Transfer.lean"
+      ],
+      "reviews": [
+        "reviews/rows.md"
+      ]
+    },
+    {
+      "id": "C035",
+      "title": "Several first-order functions of the answer still fail",
+      "status": "established",
+      "path": "research/claims/C035.md",
+      "owner": "17-AP",
+      "next_step": "Test the obstruction for every simple type of the answer, omitting internal quantifiers.",
+      "depends_on": [
+        "A041"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Rows/Read.lean",
+        "formal/FrontierResearch/Rows/Pack.lean",
+        "formal/FrontierResearch/Rows/Select.lean",
+        "formal/FrontierResearch/Rows/Feed.lean",
+        "formal/FrontierResearch/Rows/Handler.lean",
+        "formal/FrontierResearch/Rows/Probe.lean",
+        "formal/FrontierResearch/Rows/Policy.lean",
+        "formal/FrontierResearch/Rows/Criterion.lean",
+        "formal/FrontierResearch/Rows/Exclusion.lean",
+        "formal/FrontierResearch/Rows/Boundary.lean",
+        "formal/FrontierResearch/Rows/Control.lean",
+        "formal/FrontierResearch/Rows/Unary.lean",
+        "formal/FrontierResearch.lean",
+        "results/rows.md"
+      ],
+      "reviews": [
+        "reviews/rows.md"
+      ]
     }
   ]
 }

@@ -166,6 +166,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AO
   - Next: Test the effect of an endomorphism B→B on the deletion argument.
 
+- [A041: Test all arguments on the same rows](../research/approaches/A041.md) (completed)
+  - Owner: 17-AP
+  - Next: Check whether higher-order inputs can be required to respect increasing sets of answers.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -299,6 +303,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C034: Four type tags exclude iterated families of answers](../research/claims/C034.md) (established)
   - Owner: 17-AO
   - Next: Prove deletion for linked observations or find a counterexample to the stronger relation.
+
+- [C035: Several first-order functions of the answer still fail](../research/claims/C035.md) (established)
+  - Owner: 17-AP
+  - Next: Test the obstruction for every simple type of the answer, omitting internal quantifiers.
 
 ## Experiments
 
