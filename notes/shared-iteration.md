@@ -4,7 +4,7 @@
 
 **Theorem.** There is one finite closed System F type N with a closed constructor C, decoder D and iterator I satisfying both open equations below. The constructor gives shared pairing. In every unary [Tags interpretation](../formal/FrontierResearch/Tags/Typing.lean) with the indicated codes and tag zero allowed, its own diagonal stages increase strictly and pass the test for N. No closed passing value bounds them all. This answers the last question in [the mixed test](polymorphic-matching-mixed.md) about replacing arbitrary sequences by actual constructor stages, under the assumption of shared pairing alone.
 
-The example combines the [joint package from #62](finite-specialisation.md#follow-up-the-same-constructor-supports-recovery-and-iteration) with the Boolean operation from [#60](boolean-pairing.md) and the stage definition from [#66](polymorphic-matching.md#full-recursion-rules-out-positive-occurrences-of-the-final-variable). The iteration step lacks the argument X→N. We do not know here whether N admits the full rule.
+The example combines the [joint package from #62](finite-specialisation.md#follow-up-the-same-constructor-supports-recovery-and-iteration) with the Boolean operation from [#60](boolean-pairing.md) and the stage definition from [#66](polymorphic-matching.md#full-recursion-rules-out-positive-occurrences-of-the-final-variable). The iteration step lacks the argument X→N. The follow-up [two-probe test](iterator-probes.md) excludes the full rule at this C. The question for other constructors on N remains open.
 
 ## One constructor for two equations
 
@@ -71,4 +71,4 @@ Induction gives tₙ ⊆ count(aₙ). For instance the first two positive stages
 
 - `Binary.types`, `openTypes`, `reader`, `shared` and `iterateLaw` check the terms, the open split and both equations. The first draft retained a type index from the quantified reader after replacing its two binders by one Boolean argument. The checker rejected it. The transported package now uses the actual B index.
 - `SharedIteration.noBound` only needs the closed constructor and iterator types and their equation. `stages`, `separated` and `exampleStages` give the passing stages, strictness and the common example. The stages are model values, not an enumeration of closed System F terms. These statements concern the given model construction. They do not rule out a different interpretation.
-- The remaining test is the simultaneous identity and recursive call in the full step. A proof using the bound must exploit more than open pairing and iteration. The argument does not imply that a different constructor at N satisfies or violates the full rule.
+- The [follow-up](iterator-probes.md) tests the simultaneous identity and recursive call in the full step. A proof using the bound must exploit more than open pairing and iteration. The argument does not imply that a different constructor at N satisfies or violates the full rule.

@@ -272,7 +272,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A067: Use a real constructor for the diagonal test](../research/approaches/A067.md) (completed)
   - Owner: 17-AV
-  - Next: Test the missing X→N field at the same constructor and with a fresh step.
+  - Next: See C063 for the test of the missing map at this constructor.
+
+- [A068: Test the first map of the shared Boolean iterator](../research/approaches/A068.md) (completed)
+  - Owner: 17-AV
+  - Next: Test several child observations whose types can depend on the child.
 
 ## Claims
 
@@ -518,7 +522,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C062: A shared Boolean constructor can have unbounded actual stages](../research/claims/C062.md) (established)
   - Owner: 17-AV
-  - Next: Test the missing X→N field at the same constructor and with a fresh step.
+  - Next: See C063 for the test of the missing map at this constructor.
+
+- [C063: One Boolean constructor supports recovery and iteration but fails full recursion](../research/claims/C063.md) (established)
+  - Owner: 17-AV
+  - Next: Test several child observations whose types can depend on the child.
 
 ## Experiments
 
