@@ -1,3 +1,14 @@
+import FrontierResearch.BooleanPairing.Head.Law
+import FrontierResearch.ChildTransform.ReaderFamily
+import FrontierResearch.FiniteSpecialisation.AtTarget
+import FrontierResearch.FiniteSpecialisation.Descent
+import FrontierResearch.OffSpine.ArityLaw
+import FrontierResearch.OffSpine.Majority
+import FrontierResearch.OpenResidual.Shadow
+import FrontierResearch.PolymorphicMatching.MixedBoundary
+import FrontierResearch.UnsafeGuard.Endo
+import FrontierResearch.SelectorReader.Control
+import FrontierResearch.SharedIteration.Towers
 import FrontierResearch.BooleanPairing.Unroll
 import FrontierResearch.PolymorphicMatching.Orbit
 import FrontierResearch.OpenResidual.Height
@@ -1740,3 +1751,154 @@ theorem shared_inputs {T D : Type} (bot : D) (C : D → Prop) {W V : Policy T D}
 end CallTests
 
 end FrontierResearch
+
+namespace FrontierResearch.StageTests
+open F17 F17.Tm
+
+/- The split on T(U) has to work on an arbitrary open t, not only on C p. -/
+open FiniteSpecialisation in
+theorem at_target {u e d} (h : Embeds 0 (Relative.T u) u e d) :
+    ∃ c r, Has 0 [] c (.arr (P u) u) ∧ Has 0 [] r (RType u) ∧ Algebra.Law u c r :=
+  ⟨_,_,AtTarget.ct h.target h.code (AtTarget.rt h.target h.decode),
+    AtTarget.rt h.target h.decode,AtTarget.law h.target h.code h.decode h.left⟩
+
+open FiniteSpecialisation in
+theorem reader_targets (p : Bool) {e d} :
+    ¬ Embeds 0 (Relative.T (T p)) (T p) e d :=
+  fun h => AtTarget.readers p h.code h.decode h.left
+
+open FiniteSpecialisation in
+theorem mixed_targets {b e d} (line : Paths.Mixed.Line b) :
+    ¬ Embeds 0 (Relative.T (.all b)) (.all b) e d := by
+  intro h
+  obtain ⟨_,_,hc,hr,law⟩ := at_target h
+  exact Paths.Mixed.quantified line hc hr law
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem joint_reader :
+    Has 0 [] Joint.make (.arr (Joint.P N) N) ∧ Has 0 [] decode (.arr N (Joint.P N)) ∧
+    Has 0 [] runI (.all (.arr (Joint.K a) (.arr N a))) ∧
+    Conv testD (var 0) ∧ Conv lhs rhs :=
+  ⟨types.1,types.2.1,types.2.2,split,iterateLaw⟩
+
+/- Only the last semantic contradiction. The trace is a separate premise. -/
+open OpenResidual.Observed OpenResidual.Shadow in
+theorem no_trace {c r} (hc : Has 0 [] c (.arr (P T) T)) (hr : Has 0 [] r (RType T))
+    (v : Nat → Pure.Model.D) (h : v 0 = root c r)
+    (e : ∀ i, v i = Diagonal.grow (v (i+1))) : False :=
+  noTrace hc hr v h e
+
+open Diagonal in
+theorem critical_constructor {n c r a f m b} (o : Ty.ok 0 n)
+    (z : ProperSubtree.covers FiniteSelectors.selectors true n) (p : Has 0 [] c (.arr a n))
+    (v : Has 0 [] r (Interaction.recursion n f)) (h : Algebra.Law n c r)
+    (u : Has 0 [] m (.arr b n)) (e : start n c = start n m) :
+    atSite n false m ∧ ¬ check true n :=
+  BooleanPairing.Unsafe.selectorsAtBottom o z p v h u e
+
+open BooleanPairing.Unsafe.Example BooleanPairing.Head in
+theorem fixed_head (k) {r f} (v : Has 0 [] r (Interaction.recursion T f)) :
+    ¬ Algebra.Law T (shell (hole k)) r :=
+  BooleanPairing.Head.noRule k v
+
+open BooleanPairing BooleanPairing.Unsafe.Example BooleanPairing.Head in
+theorem fixed_split :
+    Embeds 0 (F T) T encoder D ∧
+    ∀ r, Has 0 [] r (.all (body T)) → ¬ law T encoder r :=
+  ⟨readerHead,BooleanPairing.Head.separation.2.2.2⟩
+
+open Paths.Descent in
+theorem diagonal {t c r x} (hr : Has 0 [] r (Rec t)) (law : Algebra.Law t c r)
+    (h : Pure.Model.Closed x) (m : pass t x)
+    (u : ∀ i, Height.sub (stage (Stream.Raw.value c) i) x) : False :=
+  noBound hr law h m u
+
+open Paths.Descent in
+theorem quiet_boolean {t c r} (h : quiet t) (hc : Has 0 [] c (.arr (F t) t))
+    (hr : Has 0 [] r (Rec t)) : ¬ Algebra.Law t c r :=
+  noRule h hc hr
+
+open Paths.Descent in
+theorem mixed_boolean {b c r} (h : Paths.Mixed.Line b)
+    (hc : Has 0 [] c (.arr (F (.all b)) (.all b))) (hr : Has 0 [] r (Rec (.all b))) :
+    ¬ Algebra.Law (.all b) c r :=
+  Paths.Mixed.boolean h hc hr
+
+theorem mixed_quantified {b c r} (h : Paths.Mixed.Line b)
+    (hc : Has 0 [] c (.arr (P (.all b)) (.all b))) (hr : Has 0 [] r (RType (.all b))) :
+    ¬ Algebra.Law (.all b) c r :=
+  Paths.Mixed.quantified h hc hr
+
+open Paths.Mixed Paths.Mixed.Boundary in
+theorem unbounded_sequence {t} (e : Paths.Descent.ends 0 t) :
+    rises (seq t) ∧
+    (∀ i, Pure.Model.Closed (seq t i) ∧ test (carrier t) Tags.initial (seq t i)) ∧
+    ¬ ∃ y, test (carrier t) Tags.initial y ∧ ∀ i, Height.sub (seq t i) y :=
+  ⟨increasingSeq t,admittedSeq e,fun ⟨_,h,u⟩ => unbounded e h u⟩
+
+open SharedIteration Paths.Descent in
+theorem iterator_bound {t c r x} {z : Tags.Codes} {W : Tags.World}
+    (hc : Has 0 [] c (.arr (F t) t)) (hr : Has 0 [] r (Iter t)) (law : Law t c r)
+    (w : W 0) (cx : Pure.Model.Closed x) (m : Tags.holds z W t Tags.initial x)
+    (u : ∀ i, Height.sub (stage (Stream.Raw.value c) i) x) : False :=
+  SharedIteration.noBound hc hr law w cx m u
+
+open FiniteSpecialisation.Binary Paths.Descent SharedIteration in
+theorem actual_stages (z : Tags.Codes) (W : Tags.World) (w : W 0) :
+    BooleanPairing.Pair 0 N (BooleanPairing.pack N make)
+      (BooleanPairing.proj N decode 1) (BooleanPairing.proj N decode 0) ∧
+    Has 0 [] runI (Iter N) ∧ Law N make runI ∧
+    (∀ i, Pure.Model.Closed (stage (Stream.Raw.value make) i) ∧
+      Tags.holds z W N Tags.initial (stage (Stream.Raw.value make) i)) ∧
+    ¬ ∃ x, Pure.Model.Closed x ∧ Tags.holds z W N Tags.initial x ∧
+      ∀ i, Height.sub (stage (Stream.Raw.value make) i) x :=
+  exampleStages z W w
+
+open FiniteSpecialisation.Binary Paths.Descent in
+theorem strict_stages (k : Nat) :
+    stage (Stream.Raw.value make) (k+1) ≠ stage (Stream.Raw.value make) k :=
+  SharedIteration.separated k
+
+open FiniteSpecialisation.Binary in
+theorem binary_reader :
+    Embeds 0 (BooleanPairing.F N) N make decode ∧
+    Has 1 [F N, K FiniteSpecialisation.a] lhs FiniteSpecialisation.a ∧
+    Has 1 [F N, K FiniteSpecialisation.a] rhs FiniteSpecialisation.a :=
+  ⟨reader,openTypes⟩
+
+theorem closed_reader {n c r a f} (o : Ty.ok 0 n) (g : Diagonal.check true n)
+    (z : ProperSubtree.covers SelectorReader.scope true n) (p : Has 0 [] c (.arr a n))
+    (v : Has 0 [] r (Interaction.recursion n f)) : ¬ Algebra.Law n c r :=
+  SelectorReader.noRule o g z p v
+
+open SelectorReader.Carrier SelectorReader in
+theorem closed_reader_control :
+    Has 0 [] Programs.seed M ∧ Has 0 [] Programs.codeM (.arr (Scott.G M) M) ∧
+    Has 0 [] Programs.readM (Interaction.recursion M (Scott.G (.var 0))) ∧
+    ∀ c r, Has 0 [] c (.arr (Scott.G M) M) →
+      Has 0 [] r (Interaction.recursion M (Scott.G (.var 0))) → ¬ Algebra.Law M c r :=
+  SelectorReader.Control.newCase
+
+theorem reader_cases {Γ t z s h} (p : ChildTransform.ReaderFamily.Reader t) :
+    ¬ ChildTransform.Cases Γ (.all t) z s h :=
+  ChildTransform.ReaderFamily.noReaderCases p
+
+open OffSpine.Arity in
+theorem fixed_arity (d : Nat) {c r a f} (p : Has 0 [] c (.arr a (carrier d)))
+    (v : Has 0 [] r (Interaction.recursion (carrier d) f)) :
+    ¬ Algebra.Law (carrier d) c r :=
+  OffSpine.Arity.noRule d p v
+
+open OffSpine.Arity in
+theorem arity_control (d : Nat) :
+    Has 0 [] (.lam (carrier d) (.var 0)) (.arr (carrier d) (carrier d)) ∧
+    ∃ r, Has 0 [] r (Interaction.recursion (carrier d) (.var 0)) :=
+  OffSpine.Arity.inhabited d
+
+open UnsafeGuard.Endo in
+theorem steady_transfer {D T : Type} (ap : D → D → D) (code : T → D)
+    {W V : Policy T D} (p : lifts W V) {z : Test D} {j : Vec D}
+    (sj : steady j) (ok : reader ap code V z j) : reader ap code W z j :=
+  readerTransfer ap code p sj ok
+
+end FrontierResearch.StageTests
