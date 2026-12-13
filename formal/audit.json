@@ -645,6 +645,51 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.scott_from_mendler",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.scott_predecessor",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.scott_reflects",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.scott_controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.no_scott_rule",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

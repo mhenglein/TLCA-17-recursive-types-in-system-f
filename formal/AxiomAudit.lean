@@ -72,3 +72,8 @@ import FrontierResearch
 #print axioms FrontierResearch.no_continuation_case
 #print axioms FrontierResearch.wrapped_church_control
 #print axioms FrontierResearch.infinite_continuation_tests
+#print axioms FrontierResearch.scott_from_mendler
+#print axioms FrontierResearch.scott_predecessor
+#print axioms FrontierResearch.scott_reflects
+#print axioms FrontierResearch.scott_controls
+#print axioms FrontierResearch.no_scott_rule

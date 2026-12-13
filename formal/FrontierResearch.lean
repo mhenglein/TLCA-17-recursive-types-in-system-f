@@ -1,3 +1,4 @@
+import FrontierResearch.Scott.Control
 import FrontierResearch.Continuation.Example
 import FrontierResearch.Markers.Example
 import FrontierResearch.Positions.Bound
@@ -493,5 +494,49 @@ open F17.Continuation.Example in
 theorem infinite_continuation_tests :
     ¬ Fibre.Few (Continuation.R M) ∧ ¬ Fibre.Few (Continuation.R N) :=
   ⟨infiniteInner,infiniteOuter⟩
+
+open F17.Scott in
+theorem scott_from_mendler {n c r} (q : Rule n c r) :
+    Embeds 0 (G n) n c (decode n r) ∧
+    Stream.Case n n (zero n c) (succ n c) (choose n (decode n r)) :=
+  ⟨embedding q,casesAtE (embedding q)⟩
+
+open F17.Scott in
+theorem scott_predecessor {n c d} (u : Embeds 0 (G n) n c d) :
+    Embeds 0 n n (succ n c) (pred n c d) ∧
+    Conv (app (pred n c d) (zero n c)) (zero n c) ∧
+    (∀ t, ¬ Conv (app (succ n c) t) (zero n c)) ∧
+    ¬ LeftInv (succ n c) (pred n c d) :=
+  ⟨retract u,atZero u,misses u,proper u⟩
+
+open F17.Scott F17.Stream.Raw Pure.Model in
+theorem scott_reflects {n c d} (u : Embeds 0 (G n) n c d)
+    {ι : Type} (e : Positions.Policy ι) {x y} (a : Closed x) (b : Closed y) :
+    Positions.check e n Positions.σ (Tags.ap (value (succ n c)) x)
+      (Tags.ap (value (succ n c)) y) ↔ Positions.check e n Positions.σ x y :=
+  Scott.reflect u e a b
+
+open F17.Scott in
+theorem scott_controls {n} (o : Ty.ok 0 n) :
+    (Has 0 [] ident I ∧ I ≠ G I ∧ Stream.Case I (G I) (inZero I) (inSucc I) Stream.Example.h) ∧
+    Has 0 [] (rebuild n) (.arr (G n) (G n)) ∧
+    Conv (app (rebuild n) (inZero n)) (inZero n) ∧
+    Conv (app (rebuild n) (app (inSucc n) (var 0))) (app (inSucc n) (var 0)) ∧
+    ¬ Conv (app (rebuild n) (var 0)) (var 0) :=
+  ⟨unequal,twoForms o⟩
+
+/-- Three classes of closed carriers ruled out for the original operator G.
+The alternatives concern the carrier, with no restrictions on c or r. -/
+theorem no_scott_rule {n} (p :
+    Markers.Shape n ∨
+    (∃ t, n = .all t ∧ Fibre.Body t ∧ Returning.endsAt 0 t = true) ∨
+    (∃ b, n = Continuation.wrap (.all b) ∧ Six.Simple b ∧ Ty.ok 1 b)) :
+    ∀ c r, ¬ Scott.Rule n c r := by
+  intro c r q
+  have h := (scott_from_mendler q).2
+  rcases p with a | ⟨t,rfl,u,v⟩ | ⟨b,rfl,u,v⟩
+  · exact no_spine_case a _ _ _ h
+  · exact no_body_case u v _ _ _ h
+  · exact no_continuation_case u v _ _ _ h
 
 end FrontierResearch
