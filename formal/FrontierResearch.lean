@@ -1,3 +1,4 @@
+import FrontierResearch.SharedIteration.Quantified
 import FrontierResearch.SharedIteration.Probes
 import FrontierResearch.OffSpine.Plans
 import FrontierResearch.BooleanPairing.Head.Law
@@ -1938,5 +1939,35 @@ theorem iterator_separation :
     Has 0 [] Guard.control (.all (BooleanPairing.body N)) ∧
     ∀ r, Has 0 [] r (.all (BooleanPairing.body N)) → ¬ BooleanPairing.law N make r :=
   ⟨reader,shared,types.2.2,iterateLaw,Guard.typed,fun _ => Guard.noFull⟩
+
+open FiniteWatch in
+theorem finite_test {h c r f} {l : List Ty}
+    (o : (form h).ok 0) (u : Diagonal.rigid (form h))
+    (a : ∀ i ∈ l, Ty.ok 0 i ∧ i ≠ form h)
+    (hr : Has 0 [] r (Interaction.recursion (form h) f))
+    (law : Algebra.Law (form h) c r) :
+    ¬ Diagonal.holds (V (form h) l (Diagonal.start (form h) c))
+      (form h) Tags.initial (Diagonal.start (form h) c) :=
+  fails o u a hr law
+
+open FiniteSpecialisation.Joint in
+theorem joint_heads {v c r f} (hv : Probes.Shape v)
+    (eq : Diagonal.start N c = Diagonal.start N (Probes.shell v))
+    (hr : Has 0 [] r (Interaction.recursion N f)) : ¬ Algebra.Law N c r :=
+  Probes.sameStart hv eq hr
+
+open FiniteSpecialisation.Joint in
+theorem joint_control : Has 0 [] Probes.control (RType N) := Probes.inhabited
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem joint_separation :
+    Has 0 [] Probes.second (.arr (Joint.P N) N) ∧ Has 0 [] decode (.arr N (Joint.P N)) ∧
+    Has 0 [] runI (.all (.arr (Joint.K a) (.arr N a))) ∧
+    Has 0 [Joint.P N] Probes.read2 (Joint.P N) ∧
+    Has 1 [Joint.P N,Joint.K a] Probes.lhs2 a ∧ Has 1 [Joint.P N,Joint.K a] rhs a ∧
+    Conv Probes.read2 (var 0) ∧ Conv Probes.lhs2 rhs ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N Joint.make r ∧ ¬ Algebra.Law N Probes.second r :=
+  ⟨Probes.typed2,types.2.1,types.2.2,Probes.open2.1,Probes.open2.2.1,Probes.open2.2.2,
+    Probes.split2,Probes.iterate2,fun _ r => ⟨Probes.noJoint r,Probes.noSecond r⟩⟩
 
 end FrontierResearch.StageTests

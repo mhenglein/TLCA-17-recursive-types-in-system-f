@@ -299,3 +299,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.iterator_control
 #print axioms FrontierResearch.StageTests.iterator_same_input
 #print axioms FrontierResearch.StageTests.iterator_separation
+#print axioms FrontierResearch.StageTests.finite_test
+#print axioms FrontierResearch.StageTests.joint_heads
+#print axioms FrontierResearch.StageTests.joint_control
+#print axioms FrontierResearch.StageTests.joint_separation
