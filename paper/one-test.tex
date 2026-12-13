@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). The appendix treats two further cases. The general question remains open.
+[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). The appendix treats three further cases, including the closed type in Theorem 5. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -345,4 +345,68 @@ Typing $D$ there contradicts coordinatewise soundness of conversion. \hfill$\squ
 \small
 \lean{Lattice/Support}{preserve} and \lean{Lattice/Exclusion}{exclude}
 check the two key steps. Binding $A$ would require other answer relations.
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\small
+\sub{7 \quad Binding the answer parameter}
+\textbf{Theorem 5.} No term-closed maps embed $P(T)$ into
+\[
+                 T=\forall A.\,(P(A)\To A)\To A
+\]
+with the open $\beta\eta$ law of Theorem 2.
+
+\textbf{Proof.} We cannot force a decoder to instantiate $A$ only at the
+balance relation. Instead, pair each tag with a choice of relations.
+Use $0=\bot$ and private tags $1,2,3$ given by $[q_0],[q_1],[q_2]$.
+At every universal, test all the allowed pairs, with the following choices.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item Tag 0 admits every four-place relation containing the bottom row.
+\item Each private tag admits the total relation (all rows).
+\item In the full test, tag 3 also admits the balance relation of Section 6.
+\end{itemize}
+
+A type variable's tag and relation must form an allowed pair. Type abstraction
+extends the two assignments by such a pair. Substituting a variable uses
+its assigned pair. A compound type has tag 0, so its whole interpreted
+relation is allowed. Every type contains the bottom row by induction, since application of
+bottom always gives bottom. Thus typing still permits every instance.
+All free variables may use tag 0. Conversion is still sound coordinatewise.
+
+For fixed $A$, testing the inner $B$-binder of $P(A)$ amounts to checking that at each tag,
+every row of term inputs gives a row in the assigned relation of $A$.
+The total relation is available at every tag. Consequently, removing only
+the extra balance choice at 3 leaves the test for $(P(A)\To A)\To A$
+unchanged at any fixed answer relation.
+
+Construct an input row $x:P(T)$ as in Section 6. Require tag 1 and ignore
+the term input. Now also require tag 3 for $A$, returning bottom on either
+failure. On success give the callback the tag 2 spike in the first coordinate
+and bottom elsewhere. Again each guard tests a single token. The full test
+fails at balance for $A$. The callback $p\mapsto p\,[q_1]\,\bot$
+in every coordinate is related by the test at 2 and yields $1000$.
+
+Without the extra balance choice, $x$ passes, since at tag 3 its answer
+is unrestricted. Thus $C\,x$ passes there. This accounts for every pair
+in the full test of $T$ except balance at 3, by the fixed-answer observation.
+
+For that pair, fix a related callback. The selection proof of Section 6
+works for three private tags. For disjoint spikes the changes add, since
+the two inputs balance against their union and bottom. Apply this twice.
+At most one spike has change 1. If one does, a false bit there allows
+adjoining both other spikes, whose union has zero change. A true bit forces
+the selected spike as before. Otherwise the union of all three has zero
+change and the default bit suffices. Thus the callback remains related
+when we retain 0, 3 and just one of 1 and 2, keeping any selected tag.
+
+Use the two restrictions to $\{0,1,3\}$ and $\{0,2,3\}$, keeping every
+pair at retained tags, including both total and balance at 3. In the first
+restriction the tag 2 spike is invisible, so the callback receives a related
+row. In the second the outer guard fails. Thus $x$ passes both. Apply $C$ there and use the same callback at balance
+and tag 3. This proves the remaining case. Now $D$ in the full test gives
+the contradiction. \hfill$\square$
+
+\small
+\lean{Lattice/Relation}{allowed}, \lean{Binder/Three}{retain} and
+\lean{Binder/Bound}{noBoundBox} prove the key steps.
 \end{document}

@@ -38,6 +38,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-H
   - Next: Test the bound answer variable.
 
+- [A009: Pair type tags with relations](../research/approaches/A009.md) (completed)
+  - Owner: 17-I
+  - Next: Control changes to the result of a nested binder.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -63,6 +67,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C006: A callback returning the free answer variable](../research/claims/C006.md) (established)
   - Owner: 17-H
   - Next: Test the bound answer variable.
+
+- [C007: Exclusion for a closed callback carrier](../research/claims/C007.md) (established)
+  - Owner: 17-I
+  - Next: Control changes to the result of a nested binder.
 
 ## Experiments
 
