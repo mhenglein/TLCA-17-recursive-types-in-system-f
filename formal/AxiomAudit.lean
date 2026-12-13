@@ -125,3 +125,10 @@ import FrontierResearch
 #print axioms FrontierResearch.probes_two
 #print axioms FrontierResearch.probes_mixed
 #print axioms FrontierResearch.probes_no_transfer
+#print axioms FrontierResearch.joins_criterion
+#print axioms FrontierResearch.joins_constructor
+#print axioms FrontierResearch.joins_recursor
+#print axioms FrontierResearch.joins_exclusion
+#print axioms FrontierResearch.joins_mixed
+#print axioms FrontierResearch.joins_relay
+#print axioms FrontierResearch.joins_no_transfer

@@ -1,3 +1,4 @@
+import FrontierResearch.Joins.Failure
 import FrontierResearch.Probes.Control
 import FrontierResearch.Diagonal.Pattern
 import FrontierResearch.Interaction.Control
@@ -886,5 +887,56 @@ theorem probes_no_transfer (m : Nat) :
     (∀ i ∈ l, Diagonal.holds (Probes.small N w l i) N Tags.initial w) ∧
     ¬ Diagonal.holds (big N w l) N Tags.initial w :=
   arbitrary m
+
+open F17.Joins F17.Diagonal in
+theorem joins_criterion {W : Policy} {n c r f} (s : Observation) (o : Ty.ok 0 n)
+    (y : W (other n) answer) (p : holds W n Tags.initial (start n c))
+    (z : holds W (Interaction.recursion n f) Tags.initial (raw n r))
+    (k : s.test Joins.identity) (a : s.separates W n (start n c)) : ¬ Algebra.Law n c r :=
+  s.criterion o y p z k a
+
+open F17.Joins in
+theorem joins_constructor {u c a} {l : List Ty} (e : Returning.endsAt 1 u) (d : l.Nodup)
+    (o : ∀ j ∈ l, Ty.ok 0 j) (s : check l.length true (.all u))
+    (p : Has 0 [] c (.arr a (carrier u))) (r w) :
+    Diagonal.holds (big u w (names u c r) l) (carrier u) Tags.initial (Diagonal.start (carrier u) c) :=
+  constructorPasses e d o s p r w
+
+open F17.Joins in
+theorem joins_recursor {u c r a f m} (o : (carrier u).ok 0) (e : Returning.endsAt 1 u)
+    (s : check (m+1) true (.all u)) (p : Has 0 [] c (.arr a (carrier u)))
+    (z : Has 0 [] r (Interaction.recursion (carrier u) f))
+    (h : Algebra.Law (carrier u) c r) : Diagonal.atSite (carrier u) true r :=
+  necessary o e s p z h
+
+open F17.Joins in
+theorem joins_exclusion {u c r a f m} (o : (carrier u).ok 0) (e : Returning.endsAt 1 u)
+    (s : check (m+1) true (.all u)) (b : Diagonal.bare (carrier u))
+    (p : Has 0 [] c (.arr a (carrier u))) (z : Has 0 [] r (Interaction.recursion (carrier u) f)) :
+    ¬ Algebra.Law (carrier u) c r :=
+  noRule o e s b p z
+
+open F17.Joins F17.Probes.Mixed in
+theorem joins_mixed :
+    Has 0 [] C (.arr N N) ∧ Has 0 [] reader (Interaction.recursion N (.var 0)) ∧
+    (∀ l, good l → ¬ Diagonal.holds (Probes.big N w l) N Tags.initial w) ∧
+    (∀ a f c r, Has 0 [] c (.arr a N) → Has 0 [] r (Interaction.recursion N f) →
+      ¬ Algebra.Law N c r) :=
+  ⟨typed,readerHas,fun _ => fails,fun _ _ _ _ => Joins.mixed⟩
+
+open F17.Joins F17.Joins.Relay in
+theorem joins_relay :
+    (∀ σ, ¬ Truth.means N σ) ∧ Diagonal.bare N ∧ (∀ m, ¬ check m true V) ∧
+    Has 0 [] C (.arr N N) ∧ Has 0 [] reader (Interaction.recursion N (.var 0)) ∧
+    (∀ l, ¬ Diagonal.holds (policy l) N Tags.initial w) :=
+  ⟨falseType,boundary.1,boundary.2,typed,readerHas,fails⟩
+
+open F17.Joins F17.Joins.Relay in
+theorem joins_no_transfer (m : Nat) :
+    let l := Probes.supply 0 m
+    l.length = m+1 ∧ l.Nodup ∧ Diagonal.holds Diagonal.full N Tags.initial w ∧
+    (∀ i ∈ tags, Diagonal.holds (small (policy l) i l) N Tags.initial w) ∧
+    ¬ Diagonal.holds (policy l) N Tags.initial w :=
+  control m
 
 end FrontierResearch
