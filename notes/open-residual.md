@@ -4,6 +4,8 @@
 
 Ordinary argument for review. No Lean or integration claim.
 
+**Latest result.** The [quantified-answer proof](#quantified-answer-why-a-switch-cannot-complete-the-open-equation) rules out the retraction at T = ∀R.((P(N→R)→R)→R) for every closed N, and at the stated multiple-callback grammar. The proof uses the single-call reduction and the missing-head test below. The intermediate limits record where each earlier argument stopped. Arbitrary finite T remains open.
+
 ## Route and scope
 
 [Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) asks about Mendler recursive types in polymorphic βη. [C002](../research/claims/C002.md) gives a necessary test under its stated interpretation. I try to isolate the one invocation returning the variable, then count the fresh type arguments it must receive. The isolation works. The outer-slot bound fails for returned arguments.
@@ -106,4 +108,74 @@ A change of head is genuinely possible at the same callback type. Take T = ∀R.
 
 Here id:I. With p open the row at true gives p[B] b id false. With P substituted the result is k c. Yet P[B] b id true gives w[r] k. Indeed P passes the package test since its true branch is protected for every input. This typed switch supplies B,b and exposes k in a different state. It does not give the full open identity. In particular the package c is fixed rather than an arbitrary argument of k. [C013](../research/claims/C013.md) already excludes this particular T by other means.
 
-The proof uses arbitrary instances inside both terms and only the one open equation. It leaves arbitrary finite T open. Even for the quantified family with independent N the next obstruction would have to exclude switches that return k on its own fresh arguments, or control the suffix by a stronger invariant. For more general callback types a row can also have a selector argument outside the package, so the missing-head step alone is insufficient.
+The proof uses arbitrary instances inside both terms and only the one open equation. It leaves arbitrary finite T open. The next section resolves the independent-N case by controlling the suffix. For more general callback types a row can also have a selector argument outside the package, so the missing-head step alone is insufficient.
+
+## Quantified answer: why a switch cannot complete the open equation
+
+13 December 2026 · continuation from f6d93fd · ordinary proof for independent review.
+
+**Theorem.** Take exactly the grammar of [the missing-head argument](#continuation-forcing-the-missing-term-head), now with T = ∀R.F(R). Explicitly,
+
+    F(R) = H₁(R) → ... → Hq(R) → R
+    Hᵢ(R) = Qᵢ₁(R) → ... → Qᵢdᵢ(R) → R
+    Qᵢⱼ(R) = ∀V. V → N₁(R,V) → ... → Ns(R,V) → R .
+
+Each package has its own list. Fixed parameters are allowed. R has only negative occurrences in each N, or none. There is no restriction on V in N, on the quantifiers of N or on program instances. All types and lists are finite. Then there are no term-closed maps C:P(T)→T and D:T→P(T) satisfying D(C x) =βη x on an open variable. In particular this includes
+
+    T = ∀R. ((P(N → R) → R) → R)
+
+for **every closed System F type N**, without prenex form or an inhabitation assumption. Compare [C014](../research/claims/C014.md). No reverse law is used.
+
+The new step is an answer-type lemma. Returning the neutral head x with its requested answer instance forces W = r. Returning all the requested arguments then fails by the earlier argument at the empty suffix. These are different obligations. Simply making the switch output k on a package supplied from outside the equation is possible.
+
+### Answer-type lemma
+
+Take e:T in x:P(T), z:T. Take a stack [W] a₁ ... a_q L in the decoder context B,b:B,r,k₁:H₁(r),...,k_q:Hq(r),w:T with fresh distinct B,r. Here aᵢ:Hᵢ(W) and L takes W to r. The decoder stack is free of x. If
+
+    e[W] a₁ ... a_q L =βη x[B] b [r] k₁ ... k_q
+
+then W is literally r (up to renaming bound variables). In fact the proof uses only the final neutral head x and its answer operand [r]. It does not need to count occurrences of x. Work in the joint context throughout.
+
+**Maps on packages.** For a fresh atom G and a map u:G→W, a package p:Q(G) can be carried to Q(W) by
+
+    M_Q(u,p) = ΛV.λv:V.λn₁:N₁(W,V)...λn_s:Ns(W,V).
+                   u (p[V] v (D₁(u,n₁)) ... (D_s(u,n_s))).
+
+Here D_h carries N_h(W,V) to N_h(G,V). For clarity, for a positive type expression use direction G to W, for a negative one W to G. Use identity on expressions omitting R and u at R in the positive direction. For an arrow send f to the function that maps its input in the opposite direction, applies f and maps the result in the original direction. At a universal abstract a fresh variable, instantiate the given value there and map the body in the same direction. This is simultaneous structural recursion with the sign reversed exactly in domains. It gives the stated types. With G replaced by W and u by identity every map is βη the identity, by the same induction using both η rules. In particular each M_Q then returns p up to conversion. Keep the displayed outer u even for a package with no N inputs.
+
+**A calculation with a fresh atom.** Choose G outside all the types, programs and stack entries in the equation. Use auxiliary typed syntax only to analyze the given System F equation. Add fresh constants fᵢ:Hᵢ(G) and u:G→W. Start at type r with
+
+    u (e[G] f₁ ... f_q) L .
+
+In addition to ordinary term and type β, allow the following step anywhere, with all dᵢ arguments present.
+
+    u (fᵢ p₁ ... p_dᵢ)  →  aᵢ M_Qᵢ₁(u,p₁) ... M_Qᵢdᵢ(u,p_dᵢ).
+
+When dᵢ = 0 the rule is u fᵢ → aᵢ. All aᵢ are fixed open terms from the stack. Work with local binders renamed apart from the ambient variables and types, so inserting an aᵢ captures nothing. The rule is type preserving by the package maps. No equation is added to System F.
+
+**Termination and the connection to the actual equation.** Translate the auxiliary terms back to System F by replacing G by W, u by id_W = λv:W.v, and fᵢ by
+
+    λp₁:Qᵢ₁(W)...λp_dᵢ:Qᵢdᵢ(W).
+        aᵢ M_Qᵢ₁(id_W,p₁) ... M_Qᵢdᵢ(id_W,p_dᵢ)
+
+with G replaced by W throughout those maps. For dᵢ = 0 use aᵢ. Keep the identity applications and maps unreduced in this translation. Every auxiliary step translates to **one or more forward β steps**: ordinary β commutes with the translation by freshness, and the extra rule contracts the outer identity and the dᵢ parameter binders. This works also under binders and inside arguments because the translation on applications and abstractions is homomorphic. Strong normalization of typed System F therefore gives an auxiliary normal form. No confluence of the auxiliary rules is needed. The translation of the start is convertible to the actual left side by the identity property of the maps and η on each callback. Thus the translation of any resulting normal form is convertible to the requested right side.
+
+**Where x can occur.** Every occurrence of x is inside the argument of a literal application u M. Initially the entire encoder is there. In an ordinary β step inside such an argument the surrounding application remains. For a step outside, any protected occurrence copied with a substituted term keeps its own surrounding application, and occurrences in the body keep theirs since u is a constant. Type β cannot move a term out. The extra step removes one such application but places each pⱼ inside the displayed u in its mapped package. The inserted aᵢ contain no x. This proves the invariant, allowing arbitrary copying and discarding.
+
+**Read the normal form.** At the atom r the head is a variable or an auxiliary constant. It cannot be fᵢ: a saturated fᵢ returns the distinct atom G and a partial one has arrow type. An ordinary head other than x would stay that head after translation, and a direct x head violates the invariant. Thus the head is u with a first argument of type G, possibly followed by more eliminations. Inspect that argument. At G a head fᵢ would be saturated and give an extra redex with the surrounding u. If the head is u again, descend into its first argument, leaving any further eliminations on the stack. This strictly descends in a finite term, even when W is itself impredicative. We reach an ordinary head at G.
+
+After translation the traversed identities disappear by β, leaving this ordinary head with its own arguments followed by the accumulated stacks. No substitution for the ordinary head occurs. At the final atom r, normalization and both η rules preserve that head and its type operands: all remaining reductions are in arguments. Thus the head is x. To reach G from x:P(T) its own spine already contains the two type applications, including an answer instance [Y]. The image of Y under G := W must be r. A compound type cannot become a variable by substitution. Hence Y is r itself, or Y is G and W is r. The former is impossible: after its callback arguments x at answer r returns the atom r with no further elimination possible, and before consuming them it has arrow type. It cannot reach G. This proves W = r.
+
+### Completing the proof
+
+Apply the single-call test. By the lemma W = r, so L is empty. At least one decoder row must have a package head, since the long encoder cannot directly return x with its two distinct type operands from a single outer binder. If q is zero this is already impossible. Otherwise some requested kₗ is missing among the row heads. The [change-of-head argument](#proof-of-the-change-of-head) forces a package result v that has head kₗ after one suffix and lacks it after the other. Both suffixes start at the atom r, hence both are empty. This contradiction proves the theorem.
+
+In particular the proof tests the open identity with all kᵢ free, not just calls on selected closed packages. If a proposed returned callback h satisfies h q₁ ... q_d =βη kᵢ q₁ ... q_d for fresh arbitrary package variables, repeated term η gives h =βη kᵢ. Thus a switch meeting the requested round trip on the extra type and value, answer type and all these open callback tests would meet the impossible equation.
+
+### Checks against false strengthenings
+
+* The head and both type operands alone are attainable. In the one-package example with N = I, put e[A] h = h (ΛV.λv:V.λi:I.x[V] v [A] h) and a = λp:Q(r).p[B] b id. At W = r this gives e[r] a →* x[B] b [r] a. The last argument is not k: it has no free k. This checks why the proof still needs the missing-head step.
+* With the same e, dropping independence of the decoder from x would invalidate the answer-type lemma. At W = J→r let a = λp:Q(W).λf:J.x[B] b [r] k and L = true. Then e[W] a true returns the entire desired expression by ignoring p. The single-call reduction is what rules out this shortcut, even when an original decoder made other calls.
+* At W = J→r in the earlier Boolean switch one can even replace c by a fresh q:Q(r) in the two displayed programs, obtaining k q on the false branch. This does not construct the required encoder. The package P there uses concrete W, k and q directly. An encoder at abstract R cannot assume its result is a function on J. The fresh-atom calculation addresses precisely that distinction.
+* At W = ∀X.X the head u can be applied to an argument and then instantiated at G, so it is false that a term of type G cannot have head u. The descent through nested identities is essential. For example with z:T and a single callback, u ((u (z[G] f₁))[G]) has type W and translates by two identity steps to a z-headed neutral. At W = r the inference Y = G is possible, which is why the earlier argument is still needed.
+* At N = ∀X.(∀Y.(Y→X)→X)→X the map D is just identity, regardless of uses of the hidden type. At N(R,V) = ∀X.(X→R)→V the required map takes n to ΛX.λg:X→G.n[X] (λs:X.u (g s)). For N = R→R the reverse conversion would require mapping an arbitrary W result back to G. The displayed variance construction gives no such map. The theorem does not cover that mixed input or arbitrary finite T, and does not settle Problem 17 or the general self-retraction conjecture.
