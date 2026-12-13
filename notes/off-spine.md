@@ -82,3 +82,71 @@ For failure in the large policy take D at T₁ with Q. Define v with bottom auxi
 * Inputs such as G, H₀→B and ∀Z.Z→G from [Control](../formal/FrontierResearch/NegChoices/Control.lean) may be appended. The queries ignore them and the handler supplies bottom. Removing H₀ removes the input used by the detector, so this does not contradict #48.
 * The [constructor step](../formal/FrontierResearch/Arrays/Policy.lean) needs only a single diagonal interpretation of c applied to bottom. Even the stronger y varies with m through the finite alphabet and requests. No claim of term definability follows from model closure. In particular the test cannot inspect keys as a System F primitive. Nothing here restricts which System F instances c or r can use, or derives any conversion from semantic behavior.
 * Next question: does transfer hold for one closed value repeated across **all** copies and slots? A positive answer would bypass this counterexample for the constructor. A negative answer there would still have to address definability. No Lean verification or independent review of this extension has been performed.
+
+## Follow-up: one value for all copies and slots
+
+13 December 2026 · continuation from a4f0b7e0e36b05143b6598b5425621ff02d9b651 · ordinary proof
+
+**Diagonal transfer is false.** Take H₀ alone and the degree-zero bands, as for an ordinary slot of spine depth zero. The same proof allows additional ignored inputs when the bands still have degree zero. Here we use the actual nested [supply](../formal/FrontierResearch/Probes/Supply.lean), with K_m the first a=m+4 members of one injective sequence A₁,A₂,… starting with N,O and continuing with spare tags. Use distinct indices i_j=A_j for j≥1. These are auxiliary indices even before their tags enter the alphabet. The two private tags are fixed throughout.
+
+The route is to use longer and longer finite prefixes in one value. Each small band blocks some fixed prefix eventually. The large test can read prefixes of unbounded length. The main risk is linkage at auxiliary slots, where a local key test need not see ground as a key. We use a larger argument there solely to bound the application of a passing handler.
+
+### A fixed family of readers and one fixed query per private tag
+
+Let R_j(h) return code(i_j) if h[A] 1 contains key i_j for some A among the first j letters, and 0 otherwise. This is the main reader from above with a fixed prefix. For fixed j, a row with main R_j and the corresponding ground reader at i_j only passes G(Q_b) at every stage. The first j letters are eventually legal. Ignore earlier copies by picking legal filler letters in the proof of the reader lemma. The same argument works for j varying with m when j≤a.
+
+Define Z_t for private tag t as a single value, independent of m and slot. At B it requires the key of t, giving bottom on failure. On the H₀ input p it returns
+
+```text
+⋃ { code(i_j) | j≥1 and for every l=1,…,j,
+                           p(R_l) contains key i_l }.
+```
+
+Ignore X's term input and any extra slots. This is an ordinary union of token sets. Each returned token has one finite witness j, then only finitely many positive application tests. Thus [finite dependence](../formal/FrontierResearch/Tags/Meaning.lean) holds token by token, even when infinitely many keys are returned. Each union is downward closed. Abstraction gives a closed value. No test asks whether a prefix is maximal or whether a tag is illegal.
+
+We need a passing row above diag(Z_t) with exactly Z_t in main. At each auxiliary in copy m add by union the following alternative answer behind the same tag gate. Return 1 if p(U_m) contains ground, where U_m(h) tests for ground in h[A] 1 at some A in K_m. Denote the enlarged row by L_t. It is closed and dominates diag(Z_t) pointwise.
+
+**Claim.** L_t passes J(X) under the small policy removing Q at t for every X candidate at every stage. Only the constant t with a band needs proof. At the final stage n put E_m=b(m) ∪ n(m). Fix a constant C bounding its size. Let p pass H₀ at that stage by persistence.
+
+1. For each l≤C+1 apply p to the linked row with main R_l just proved admissible. By invisibility, eventually a main success for l implies i_l belongs to E_m. Take the largest of these finitely many thresholds. All C+1 successes are then impossible together. Every returned main key therefore has j≤C, even though later readers may use illegal letters. Main omits ground.
+2. For those same finitely many readers, linkage of the outputs eventually gives ground at i_j on success j. The auxiliary reader there is below U_m once a≥C+1. Monotonicity gives ground in p(U_m) there. This proves linkage for L_t.
+3. If the added test succeeds outside E_m arbitrarily late, choose one such slot per bad copy. Put U_m there only and bottom elsewhere. This passes G(Q_b) at n. For every passing h at a future stage, select a witnessing legal letter per responsive copy and use total and 1. Confinement follows at that future stage, main is empty and support is at most one. Applying p contradicts confinement at n.
+4. The original union at an auxiliary could still contribute tokens independently of the added test. Any such contribution requires success at l=1. Repeat step 3 with R₁ at the chosen slot. A key response also requires nonempty input at a legal letter, so the same confinement proof works. The output of p would contain key i₁ outside E_m, again impossible.
+
+Thus support eventually lies inside E_m and is bounded by C. This proves the claim, including C=0. Neither replacing L_t by its smaller diagonal without checking linkage nor using a growing C in step 1 is justified.
+
+### A full input returning an unbounded prefix
+
+Modify f above in copy m. For j=1,…,a, return code(i_j) in main on the earlier all-spikes condition for i_j restricted to the first j letters. At auxiliary i_j use the earlier all-ground-spikes test restricted to the first j letters. Set all other auxiliaries to bottom. Call this row P.
+
+P passes H₀(Q). The previous linkage argument uses only a single failing letter from the relevant prefix, so applies unchanged. For the support proof, assign letter A_j to each successful i_j. These letters are distinct and each is tested at that slot. The row of corresponding spikes with empty main passes S(Q) on every moving letter sequence, with support at most one. Applying the given full g bounds all successes at once. This direct assignment needs no estimate on the number of choices made by g.
+
+For j≤a every spike in the j-th main condition makes R_j return code(i_j). Thus P in main applied to R_j returns key i_j. In particular Z_t[t] applied to that main input and bottom for all remaining inputs returns at least the first a keys. This does not contradict passing at any fixed prefix.
+
+### One closed value and its separating handler
+
+Take the following single closed value Y, using neither m nor any slot index. On D and v return 1 just when the D tag contains the key of T₁ and both calls
+
+```text
+v[O] Z_T₁ 0 0       v[O] Z_T₂ 0 0
+```
+
+contain ground. Otherwise return 0. The calls use fixed closed arguments and finite positive observations.
+
+In small policy j, at constant D tag T₁ with Q or a band, apply the given passing v at O with total to L_{Tⱼ}, bottom function and bottom input. Its output passes the D predicate. Wherever Y succeeds this output contains ground by monotonicity in the query. Hence Y has eventually empty main and inherits the auxiliary support bound and any confinement. All other D cases are total or give bottom. This proves both small memberships for diag(Y) at every stage.
+
+In the large policy take D at T₁ with Q. Supply a handler v with empty auxiliaries. In main on X,z,u,x return 1 if for **either** private t, the result of z[t] on P's main component, any extra bottom arguments and x contains **all first a keys**. Otherwise return 0. This is a finite test per copy. For every passing z and x the two applications pass Q, since both private options Q are present. By linkage and the constant support bound neither main result can contain a distinct keys eventually. Thus v passes V(Q) at every stage. On both calls in Y the matching private tag succeeds by the prefix calculation. The result in main contains ground in every copy. This refutes transfer for a single closed value repeated even across copies. Only the testing handler and supporting rows vary.
+
+### No closed constructor realizes this witness
+
+There is a separate necessary condition for definability. Enlarge the large policy to W⁺ by allowing **every** candidate at constant N, leaving all other options unchanged. In particular constant O is still free. Then [Ready and typed](../formal/FrontierResearch/Arrays/Typing.lean) apply: the actual interpretation of N under W⁺ is among those candidates. For any closed typing c : A→N, with A any closed System F type, they give
+
+```text
+diag(ap (raw N (mark N c)) bot) ∈ N(W⁺) at start.
+```
+
+Indeed use bottom at A by [basic](../formal/FrontierResearch/Arrays/Relation.lean). This argument retains all instances through the existing allowed-tag theorem. It concerns the marked interpretation used by constructorPasses.
+
+The separating handler above **still passes** V(Q) under W⁺. Its proof works for every X candidate, using only x at that candidate, z at J(X), the two full private tests and P. The proof for P uses only legal letters and total. Thus the same D and handler refute membership of diag(Y) under W⁺. No closed constructor at bottom can even reproduce these main ground observations arbitrarily late, let alone equal Y. The same reasoning excludes the earlier copy-dependent witnesses as constructor outputs.
+
+This does not prove constructor transfer in general. A handler passing under the original large policy might fail the extra X=N tests of W⁺. In particular, an arbitrary candidate for X need not contain the constructor value or a probe. A remaining counterexample from a constructor would have to exploit that difference. The proof uses no assumption on the recursion body and gives no new equation in System F. The full open law remains unresolved here. The diagonal result uses degree zero, not positive-degree offsets. This follow-up has been checked by ordinary argument only.
