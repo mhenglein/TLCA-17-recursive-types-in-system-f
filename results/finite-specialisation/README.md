@@ -1,0 +1,40 @@
+# Checks for issue 62
+
+Base d5d403ae31ad5a7fe936cd0d9ef0944f9ee84022. Proof revision
+4874bcf0371d6bb4d4f919527df1a1c7fab6465b pins all source files.
+macOS arm64, Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6).
+On a clean committed tree from the repository root, choose an unused
+external output path. The last file is supplied in the evidence commit.
+
+```sh
+python3.12 scripts/reproduce.py --output /tmp/fs62-312-4874bcf
+cd formal
+lake build FrontierResearch.FiniteSpecialisation.Count
+lake build FrontierResearch.FiniteSpecialisation.Separation
+lake env leanchecker --fresh FrontierResearch.FiniteSpecialisation.Reader
+lake env leanchecker --fresh FrontierResearch.FiniteSpecialisation.Count
+lake env leanchecker --fresh FrontierResearch.FiniteSpecialisation.Separation
+lake env lean ../results/finite-specialisation/Audit.lean
+```
+
+Fresh clone PASS with Python 3.12.5 including infrastructure and E001,
+E002, E003. Default Python 3.9.6 failed the version precondition.
+The registered experiments are regression controls. They do not test
+these witnesses. The new modules are checked separately. No shared
+imports, audit inventory or registry updates. Full aggregate NOT RUN.
+
+Scoped builds PASS. Exact axiom output PASS. All six use propext,
+all except recovery use Quot.sound, and only noSchedule, noPair,
+obstruction and noRecursor also use Classical.choice. No custom axioms.
+The conversion checker uses weak depth 64 and recursive depth 24.
+Exhaustion returns a reflexive proof, so success still requires the
+actual target by definitional equality. No random inputs or search.
+
+Check.lean uses the two checker blocks of the local #55 Case.lean
+(snapshot SHA256 6e435659a27f1dbbe5e604e866bdd4eb9e635411cbfb14fc06446b5c98864148).
+Its only import is the base SystemF module. No sibling checkout needed.
+The first typing run caught two incorrect type indices in up. Under
+the outer package A is index 1+j, and inside the new package B is
+index 1+2*j. Conversion alone would not have caught these annotations.
+
+Fresh kernel replay PASS for Reader, Count and Separation (each exit 0).
