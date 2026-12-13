@@ -19,7 +19,8 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#70](../research/claims/C064.md) | Two quantified constructors admit the same open reader and iterator, with arbitrary handlers allowed for the exclusion. | The finite-list test is necessary under rigidity. A contradiction requires passing at bottom for one list. |
 | [#71](../research/claims/C065.md) | A fixed constructor recovers and iterates. Its handler can choose the type of the next child call. | It escapes every list of #70. That escape gives no recursor. |
 | [#72](../research/claims/C066.md) | Two probes can test how the child uses the handler. | The negative proof needs the specified path in each field, or equality at bottom. It does not classify other constructors. |
-| [#73](../research/claims/C067.md) | The same constructor escapes all finite lists of samples seen at inspect. | This is failure of a sufficient method for proving impossibility. The full rule is undecided at this constructor. |
+| [#73](../research/claims/C067.md) | The same constructor escapes all finite lists of samples seen at inspect. | This is failure of a sufficient method for proving impossibility. It gives no full rule. |
+| [#74](../research/claims/C068.md) | A modified input permits individual calls but cannot sustain an infinite sequence of them. | The argument extracting the sequence from the full rule for [one constructor](../research/claims/C069.md) lies outside Lean. |
 
 ### Fresh versus fixed answers
 
@@ -48,6 +49,23 @@ The [two alias examples](../notes/open-residual.md#adversarial-checks-on-the-pro
 - For [#54](../notes/unsafe-guard-endo.md) I checked that the deletion position can depend on the reply as well as the input. The proof has to restore the omitted entry on each tested function argument. `readerTransfer` quantifies over policies with `lifts` and an eventually constant j. It is not a theorem about full recursion. The application to the whole carrier, its generalization and the later failing policy remain ordinary work awaiting independent review.
 - For [#56](../notes/off-spine.md#a-support-bound-for-every-finite-arity) the source number k is d+2. A failure to choose a controlling argument at each of k distinct positions would let all k inputs fit k−1 active slots each, while the output uses k. The count applies to one operation. The later [mixed argument](../notes/off-spine.md#mixed-inputs-and-a-limit-for-every-fixed-capacity) breaks the old single-coordinate test by varying the other coordinate. I checked that the source term has type N→N for every command length and that the sampling argument assumes distinct whole triples. The scan in the model, the fixed-list counterexample and the flat-list theorem are ordinary proposals. The constructor may depend on the fixed capacity. No one program defeating every possible bound was verified.
 - For [#58](../results/child-transform/reader-family.md), the program checks three open examples at N(S). Each case keeps the same N(S) and changes the reader parameter from the earlier word type. I checked the distinction between these case equations and the pair of equations at Q itself. The negative root result applies to Q. The extraction from N(Q), later extensions and two fixed-constructor arguments are separate ordinary arguments under review. Test failures of proposed full steps are failures of those programs.
+
+## Fresh field readings
+
+The formal check concerns the modified input. I traced `param` under Z,d,v,p,A,h,B,f,g,l,k. The last field uses k[Z] with v at index 6. The map on the new x places d at index 8. The old j is lifted under x. Its direct call remains at **A**. The chosen O replaces Z only. `Fresh.inputs` checks that the ordinary and modified arguments have type N. `Fresh.restored` checks conversion back to the actual program on p.
+
+In [Calls.lean](../formal/FrontierResearch/FreshField/Calls.lean) the context has p, s, an unused slot, v₀ and d₀. The modified input uses the same p at every stage. The initial function is fixed and each adjacent pair must satisfy an actual open conversion at literal N. The witness [oneEdge](../formal/FrontierResearch/FreshField/Calls.lean) gives one typed link. The obstruction covers even arbitrary raw later functions. Both `Fresh.noTrace` and `Fresh.noCalls` assume only recursor typing before their respective sequence arguments. They do not supply the sequence. No general trace result from #55 is assumed.
+
+### Challenge and repair
+
+An adversarial reader objected to a first proposal using a free d:Z→N. A specialization back to N alone does not justify keeping fresh names, the reader v can supply an abstract argument, and simply substituting a placeholder after reduction could alter evaluation. The reader also questioned the type comparison under η. The [first written revision](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/3ae5ba804334a0c2f22a2b888cce77c09e94f8b0) introduced typed readings, neutral variables for route returns, separate reader heads, type codes, and a comparison of neutral applications. The reader accepted the repairs to specialization and the v case but withheld acceptance on four points.
+
+1. **Duplication and substitution.** The [marked expansion lemma](../notes/fresh-field.md#histories-and-a-marked-expansion) now starts just after allocating a variable. At this point it is absent from the stack and the map. It remains an unexpanded variable in every later record, even if copied.
+2. **Direction of reduction.** The first reading keeps the six outer redexes of Supply and the four of Route. The marked suffix simulates forward β steps. Confluence for untyped βη is used only to compare two neutral applications, with neither side starting with a λ. The example f and λx.f x fails that premise.
+3. **Choice of type.** O is the replacement for the private type Z. It does not replace A. The second reading retains the outer abstraction over A as in the checked term. [The syntactic bridge](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/104279a3cdfced8e34b53737821f4741a6257929) connects the resulting conversions directly to the root.
+4. **Freshness.** The stack has no binders around its hole. Each recorded type and term uses the free context at that step. Later contractions substitute for local binders only. At the diagnostic, D is fresh even for the saved type of the selected field.
+
+The [expanded proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/10c4166868c0d782cd3f715d3d0cacf6c87ff823) includes the inductive argument and distinguishes the two substitutions. The first reader's objections concern the ordinary extraction, not the Lean result.
 
 ## Using the supplied package
 

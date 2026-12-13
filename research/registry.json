@@ -2929,7 +2929,7 @@
       "status": "completed",
       "path": "research/approaches/A072.md",
       "owner": "17-AV",
-      "next_step": "Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?",
+      "next_step": "C068 checks the modified sequence. C069 treats the proposed extraction separately.",
       "depends_on": [
         "C065",
         "C066"
@@ -2947,13 +2947,69 @@
       "status": "established",
       "path": "research/claims/C067.md",
       "owner": "17-AV",
-      "next_step": "Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?",
+      "next_step": "C068 checks the modified sequence. C069 treats the proposed extraction separately.",
       "depends_on": [
         "A072"
       ],
       "evidence": [
         "formal/FrontierResearch/LivePackage/Samples.lean",
         "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A073",
+      "title": "Give each use of the live field its own type",
+      "status": "completed",
+      "path": "research/approaches/A073.md",
+      "owner": "17-AV",
+      "next_step": "Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.",
+      "depends_on": [
+        "C055",
+        "C067"
+      ],
+      "evidence": [
+        "notes/fresh-field.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C068",
+      "title": "The modified input forbids an infinite sequence of literal calls",
+      "status": "established",
+      "path": "research/claims/C068.md",
+      "owner": "17-AV",
+      "next_step": "Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.",
+      "depends_on": [
+        "A073"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FreshField/Term.lean",
+        "formal/FrontierResearch/FreshField/Trace.lean",
+        "formal/FrontierResearch/FreshField/Calls.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C069",
+      "title": "Testing the full open equation at the live constructor",
+      "status": "supported",
+      "path": "research/claims/C069.md",
+      "owner": "17-AV",
+      "next_step": "Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.",
+      "depends_on": [
+        "C068",
+        "C067"
+      ],
+      "evidence": [
+        "notes/fresh-field.md"
       ],
       "reviews": [
         "reviews/recursive-call.md"

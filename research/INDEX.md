@@ -292,7 +292,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A072: Pass the package back to the outer handler](../research/approaches/A072.md) (completed)
   - Owner: 17-AV
-  - Next: Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?
+  - Next: C068 checks the modified sequence. C069 treats the proposed extraction separately.
+
+- [A073: Give each use of the live field its own type](../research/approaches/A073.md) (completed)
+  - Owner: 17-AV
+  - Next: Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.
 
 ## Claims
 
@@ -558,7 +562,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C067: One live constructor escapes all finite samples detected by inspect](../research/claims/C067.md) (established)
   - Owner: 17-AV
-  - Next: Can the actual map into N return a whole child at a fresh result type after the outer observation type has been fixed?
+  - Next: C068 checks the modified sequence. C069 treats the proposed extraction separately.
+
+- [C068: The modified input forbids an infinite sequence of literal calls](../research/claims/C068.md) (established)
+  - Owner: 17-AV
+  - Next: Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.
+
+- [C069: Testing the full open equation at the live constructor](../research/claims/C069.md) (supported)
+  - Owner: 17-AV
+  - Next: Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.
 
 ## Experiments
 
