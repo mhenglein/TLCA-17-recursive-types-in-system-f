@@ -61,10 +61,16 @@ theorem Body.plain {t} (p : Body t) : Nonempty (Window t) := by
 theorem inserted : extendAt 0 bits σ = σ := by
   funext i; cases i <;> rfl
 
-theorem Body.masked {t} (p : Body t) (rt : Returning.endsAt 0 t = true) :
+/-- A single extra test suffices. Old obligations need only transfer
+from the baseline to the full policy. -/
+theorem maskedWith {t} (rt : Returning.endsAt 0 t = true)
+    (transfer : ∀ ρ x, holds (policy False) t ρ x → holds (policy True) t ρ x)
+    (finite : ∃ R, Few R ∧ ∀ x, holds (policy True) t σ x ↔ R (x .a) (x .b))
+    (high : holds (policy True) t σ (diag hi))
+    (diff : ¬ holds (policy True) t σ (two hi bot)) :
     Nonempty (Window (.all t)) := by
-  obtain ⟨R,r,s⟩ := p.finite
-  refine ⟨⟨σ,R,r,(s _).mp p.high,fun h => p.diff ((s _).mpr h),
+  obtain ⟨R,r,s⟩ := finite
+  refine ⟨⟨σ,R,r,(s _).mp high,fun h => diff ((s _).mpr h),
     fun x => ap x (codes.get 3),guard 2,fun h => closedAp h _,guardClosed 2,apBot _,
     funext (fun _ => propext ⟨And.right,False.elim⟩),
     onTag 2,?_,?_⟩⟩
@@ -86,9 +92,13 @@ theorem Body.masked {t} (p : Body t) (rt : Returning.endsAt 0 t = true) :
       exact (s _).mp e
     · intro q i c u
       rcases u with ⟨w,a|a|⟨_,rfl,rfl⟩⟩
-      · exact (p.same _ _).mp (h i c ⟨w,Or.inl a⟩)
-      · exact (p.same _ _).mp (h i c ⟨w,Or.inr (Or.inl a)⟩)
+      · exact transfer _ _ (h i c ⟨w,Or.inl a⟩)
+      · exact transfer _ _ (h i c ⟨w,Or.inr (Or.inl a)⟩)
       · rw [inserted]
         exact (s _).mpr q
+
+theorem Body.masked {t} (p : Body t) (rt : Returning.endsAt 0 t = true) :
+    Nonempty (Window (.all t)) :=
+  maskedWith rt (fun ρ x => (p.same ρ x).mp) p.finite p.high p.diff
 
 end F17.Fibre

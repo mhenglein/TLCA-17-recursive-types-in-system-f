@@ -52,3 +52,8 @@ import FrontierResearch
 #print axioms FrontierResearch.constructor_live
 #print axioms FrontierResearch.iterator_descent_control
 #print axioms FrontierResearch.head_control
+#print axioms FrontierResearch.negative_step_bound
+#print axioms FrontierResearch.mendler_iterator_bound
+#print axioms FrontierResearch.mendler_iterator_control
+#print axioms FrontierResearch.inverse_image_limit
+#print axioms FrontierResearch.step_direction_limit

@@ -1,3 +1,4 @@
+import FrontierResearch.MIterator.Example
 import FrontierResearch.Height.Head
 import FrontierResearch.Halving.Bound
 import FrontierResearch.Rectangles.Bound
@@ -363,5 +364,45 @@ theorem head_control :
     Conv (app (Algebra.foldAt trial) (app (Algebra.under introT) (var 0)))
       (callG (var 1) lastArg) ∧ ¬ Algebra.Law T introT trial :=
   ⟨Height.Iterator.typed,trialTyped,head,notLaw⟩
+
+/-- Negative occurrences of ∀X.(X→B)→V with X negative in V.
+Any number of uses are permitted, even under other qualifying binders. -/
+theorem negative_step_bound {t n c d} (h : MIterator.Shape true t)
+    (e : Returning.endsAt 0 t = true) : ¬ Embeds n (P (.all t)) (.all t) c d :=
+  MIterator.exclude h e
+
+/-- The first two type indices of f are the abstract type X and
+the answer A. The embedding would still have to store P(T). -/
+theorem mendler_iterator_bound {f n c d} (h : Fibre.Body f)
+    (e : Instances.sign true 0 f) :
+    ¬ Embeds n (P (MIterator.carrier f)) (MIterator.carrier f) c d :=
+  MIterator.iterator h e
+
+open MIterator in
+theorem mendler_iterator_control :
+    Has 0 [] wrap (.arr (P M) M) ∧
+    Has 0 [] iter (.all (.arr alg (.arr M (.var 0)))) ∧
+    Has 1 [P M,alg] (app use (app wrap (var 0))) (.var 0) ∧
+    Has 1 [P M,alg] (app (app (inst (var 1) M) use) (var 0)) (.var 0) ∧
+    Conv (app use (app wrap (var 0))) (app (app (inst (var 1) M) use) (var 0)) ∧
+    (∀ n c d, ¬ Embeds n (P M) M c d) ∧
+    (∀ n c d, ¬ Embeds n (P (carrier twice)) (carrier twice) c d) :=
+  ⟨wrapTyped,iterTyped,sides.1,sides.2,equation,fun _ _ _ => noDecoder,fun _ _ _ => double⟩
+
+open MIterator Square Fibre in
+theorem inverse_image_limit :
+    (∀ r, good r → holds MIterator.full (.var 0) free (act r (diag Tags.bot)) →
+      holds MIterator.full (.var 0)
+        (extendAt 0 (pre (test (.var 0) free) (r .a) (r .b)) free)
+        (act (diag hi) r)) ∧
+    ¬ (∀ c, holds MIterator.full badTail (extendAt 0 c free) (diag hi)) :=
+  wrongTail
+
+open MIterator Square Fibre in
+theorem step_direction_limit :
+    Shape false testStep ∧ good (guardAt 2 sample) ∧
+    holds (policy False) testStep σ (guardAt 2 sample) ∧
+    ¬ holds MIterator.full testStep σ (guardAt 2 sample) :=
+  wrongDirection
 
 end FrontierResearch
