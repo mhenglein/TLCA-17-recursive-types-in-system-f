@@ -24,7 +24,7 @@ so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
 [3, p.~3]. We spell out a necessary consequence. The question remains open here.
 
-\textbf{Theorem.} Suppose System F terms with no free term variables implement
+\textbf{Theorem.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
 the open computation rule by $\beta\eta$ conversion. Then there are two
 such terms $S,L:T\To T$ with
@@ -35,7 +35,7 @@ for a variable $y:T$. In fact, $S$ packs a constant function and $L$ reads
 a function and tests it at the polymorphic identity.
 
 Throughout, equality means conversion in explicit System F, with term and
-type $\beta$ and $\eta$. The type $T$ may have free type parameters.
+type $\beta$ and $\eta$. Instantiation allows quantified types. The type $T$ may have free type parameters.
 All displayed binders are fresh. Arrows associate to the right.
 
 \sub{1 \quad Getting the function back}
@@ -84,7 +84,7 @@ and $f:P(T)$. If $K(E\,f)=f$, application gives
 \]
 Erase all type information. Term steps remain untyped $\beta\eta$ steps
 and type steps erase to equality. We would have $f\,u=f\,v$.
-Abstract $f$ and apply both sides to the untyped identity. This gives $u=v$,
+Abstract $f$ and apply both sides to $\lambda z.z$. This gives $u=v$,
 impossible for distinct variables by confluence of untyped $\beta\eta$
 reduction. The last substitution takes place entirely in the untyped calculus.
 It does not require an inhabitant of $T$.
@@ -103,14 +103,14 @@ Section 2 rules this out. \hfill$\square$
 \textbf{What is missing?} We need to exclude this particular pair for
 every finite $T$, or find a way past the test. The general self-retraction
 principle [3, Conj.~5.5] would suffice. No such principle is assumed here.
-A solution for this operator alone would leave other operators to check.
+Excluding a pair here would rule out a universal definition. Finding one here would still leave other operators to check.
 
 \small
 \textbf{Proof guide.} \lean{SystemF}{Conv} defines conversion.
 \lean{Split}{selfEmbedding} constructs the pair.
 \lean{Split}{cancelOuter} and \lean{Split}{collapse} give the forbidden equation.
 \lean{Erase}{collision} performs the untyped substitution.
-See the \href{\repo/blob/main/formal/README.md}{check instructions}.
+Lean uses a \lean{Model}{filter model} to separate variables. See the \href{\repo/blob/main/formal/README.md}{check instructions}.
 
 \medskip
 [1] H. Geuvers, \href{https://www.cs.ru.nl/~herman/PUBS/BRABasInf_RecTyp.pdf}{Inductive and Coinductive Types with Iteration and Recursion} (1992), pp.~20--21, giving Mendler's 1987 rules.
