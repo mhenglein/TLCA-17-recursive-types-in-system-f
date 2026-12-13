@@ -1,8 +1,8 @@
 # The two smaller tests together do not imply the large test
 
-13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · ordinary proof, pending independent review
+13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · scoped Lean checks, pending independent review
 
-**Latest result.** A [closed constructor](#follow-up-a-closed-constructor-fails-transfer) defeats the one-letter probe. The [two-letter replacement](#two-letters-restore-constructor-transfer-for-h₀-alone) passes the small test and fails the large one. Lean checks the repair for that constructor. The general constructor proof for H₀ alone is an ordinary argument pending review.
+**Latest result.** A [closed constructor](#follow-up-a-closed-constructor-fails-transfer) defeats the one-letter probe. The [two-letter replacement](#two-letters-restore-constructor-transfer-for-h₀-alone) passes the small test and fails the large one. Lean now checks [general constructor transfer and the full open-law exclusion](#checked-constructor-transfer-and-open-law-exclusion) for H₀ alone. The checked proof uses a second relation and induction on typing.
 
 ## Target and route
 
@@ -380,7 +380,7 @@ Hence for this N the ordinary argument excludes the two closed programs with the
 * thin proves the counting step even if the dominated direction changes with the copy. oldAsk and oldQuiet verify the first-letter dependence and the consequent failure to cover all pairs for the preceding typed reader.
 * Scoped Lean 4.33.1 PASS using the same compatible imports as the preceding check. From the OffSpine directory with that LEAN_PATH, the command was `{ cat Constructor.lean; tail -n +2 Pairs.lean; } | lean -j1 --stdin` with readback commands appended inside the braces. This checks both sources together, omitting only the second file's import of the first. Read back control, restored, admit and thin. Each uses propext, Classical.choice and Quot.sound. Separate module compilation, fresh kernel replay and integration audit remain with the lead.
 
-The general syntax proof and open-law consequence are **ordinary proofs only**. In reviewing them, the most important attacks are these:
+At this checkpoint the syntax proof and open-law consequence were ordinary arguments. The later Lean proof takes a different route. The main attacks on the syntax proof were the following.
 
 1. A terminal s[U] e may depend on both letters via e. Only its upper value forgets e. Downward closure would give a false shortcut for linked rows. This is why the argument checks actual applications separately and proves domination on all closed inputs.
 2. A nested probe may duplicate the reader and change both of its bound letters. The induction analyzes one symbolic child with fresh variables, then quantifies over its values. No step fixes the two tag sequences before taking a bound required to hold for different sequences.
@@ -388,3 +388,82 @@ The general syntax proof and open-law consequence are **ordinary proofs only**. 
 4. The full handler combining both letters is a real counterexample to any dependency claim for arbitrary semantic handlers. It receives the second letter via z. The normal-form restriction applies only in the indicated source context, after substituting the selector for z.
 
 Next question for review: can the normal-form and upper-value inductions be checked independently, especially the all-closed-input inequality under h and the two distinct termination measures?
+
+## Checked constructor transfer and open-law exclusion
+
+13 December 2026 · continuation from 5604e1b62557ab1d91fd1561a8fdd97c63b9b6eb · scoped Lean verification, awaiting independent review
+
+For the two-letter probes and **only H₀** as the extra input, Lean proves both statements below in `F17.OffSpine.Transfer`. Here `start N (mark N c)` evaluates the marked constructor at bottom. The row y used by the policy is arbitrary, even before we choose it to repeat this value.
+
+```text
+S(B) = ∀Z.Z→B                   H₀(B) = (S(B)→B)→B
+J(X) = ∀B.H₀(B)→X→B             V(D) = ∀X.J(X)→(X→D)→X→D
+N    = ∀D.V(D)→D
+
+constructorPasses
+  Has 0 [] c (a.arr N) →
+  ∀ y n, Arrays.holds (Pairs.big y) N Arrays.initial n
+    (Arrays.diag (Diagonal.start N (Finite.mark N c)))
+
+noRule
+  Has 0 [] c (a.arr N) →
+  Has 0 [] r (Interaction.recursion N f) →
+  ¬ Algebra.Law N c r
+```
+
+Take any System F body F with at most X free. Use a = F(N) and f = F(X) in the step context Y,X, with X at index zero. This gives exactly the typings and raw open βη law in [Target and route](#target-and-route). In fact the theorem needs no relation between a and f. There is no small-test premise, positivity condition, bound on type instances or restriction on duplication.
+
+### What replaced the two inductions
+
+The earlier route asked for a bound on B computations and a termination measure for calls returning D. Two shortcuts are unsafe. An actual B answer can read another letter through a term argument. Also, changing D's assigned tag to N does not change D's assigned predicate. We keep a separate upper bound for B and carry the assigned predicate throughout. One induction on explicit System F typing then handles nested programs. The proof does not formalize or rely on either earlier normalization argument.
+
+**Test environments.** [Tests.lean](../formal/FrontierResearch/OffSpine/Tests.lean) defines a base world and one query world for each ordinary array candidate q. We may advance the stage, stay in place, or move from base to a query. Once in a query we cannot leave it. A value is a family depending on a slot, an environment e of model values and a list ℓ of letters, both indexed by naturals. A sound family has closed outputs on all raw inputs and reads only a finite prefix of e and ℓ, uniformly in the slot. At base this prefix has length zero. So every sound base family is a lifted closed row (`lower`).
+
+Predicates contain bottom and persist under these moves. Arrows and universal types test at every reachable world and later stage. Arrow arguments must also be sound. Write down(p) for testing p at base on lifted rows. Write root(q) for requiring q on lifts at base and nothing at queries. Then down(root(q)) = q.
+
+Choose one private tag i. At base allow constant tags a other than i with predicates p such that the ordinary large policy admits down(p) at a. At query q allow legal constants other than i with any predicate, and fresh letter projections with the unrestricted predicate. Allow i there only with the answer predicate B(q) below, when q is non-total and allowed at i by the large policy. This rule persists. In particular a fresh letter may take the value i without giving a program the answer test of i.
+
+**The B obligation.** An environment supplies a closed S row at each index. For it to pass, each row must return q on every legal moving tag and every closed term row. This follows for ordinary passing S rows by choosing total at that tag. A letter table gives legal letters per copy, shared across slots of that copy. A family is live if it returns q at all later stages under all passing environments and legal tables. B(q) requires both a live actual family and a live upper bound. The bound must be closed on closed environments, have finite positive dependence for model abstraction in e, and depend on at most one letter coordinate. It must dominate the actual output on **all** closed environments and arbitrary letters. Passing of the actual output is checked separately. Linked rows need not be downward closed.
+
+**Lifting H₀.** [Input.lean](../formal/FrontierResearch/OffSpine/Input.lean) supplies an S argument by reading e at a fresh index k. A raw projection alone fails the soundness requirement on nonclosed inputs. The actual projection uses bottom there and agrees with e on closed inputs. Its lookup bound uses the raw projection and greatest in place of the term argument. This bound is monotone in the argument and reads at most one letter, since each permitted tag is constant or a projection.
+
+Given an auxiliary g of type S→B, take k beyond its support and apply it to that projection. Obtain a live result and its bound u. Varying e at k shows that g at a passing environment passes the ordinary S→B test (`functionPass`). Abstracting u over k gives another passing function (`bindPass`). This function dominates g. For each token, insert the closed hull of its domain at k and use model η (`bindBound`). Restricting domination to passing S inputs would leave this step unjustified. Apply the original ordinary h separately to g and to the abstracted bound. This gives both live results and preserves domination and the one-letter bound (`liftH`).
+
+**Nested probes.** In [Nested.lean](../formal/FrontierResearch/OffSpine/Nested.lean), take a sound passing reader R at the private query. Choose k and k+1 beyond its support. Test R at projection k with the selector reading projection k+1 and both bottom arguments. The selector passes by applying its h to a lookup at the second projection (`selPass`). Thus this single symbolic child has an upper bound u before either letter has been fixed (`childSafe`).
+
+For each local pair A,C, replace those two coordinates by A,C. This keeps R fixed. Test the corresponding key in u and take the finite conjunction over pairs in main, with bottom in auxiliary slots. This family dominates the probe answer (`majorize`), has finite positive dependence and still uses at most one external letter. At a passing environment put O in both fresh positions. The resulting u passes q. Since u uses at most one letter, either all (A,O) or all (O,C) give this same value. The counting lemma `Pairs.thin` rules out coverage of every pair eventually, for the full candidate and for bands. Thus the bound and the actual probe are both eventually bottom (`pairBoundQuiet`, `nested`). Other constant tags miss the probe and projections have unrestricted result. This proves `probePass` at base.
+
+**Typing and transfer.** [Typing.lean](../formal/FrontierResearch/OffSpine/Typing.lean) checks all five rules by induction on `Has` in `fundamental`, using type weakening and substitution from Tests. A marked type instance is a variable with its assigned predicate, literal N with its interpretation, or another compound marked O. Literal closed tags ignore even arbitrary raw letter assignments. O allows every predicate. The interpretation of N is allowed at N because its projection contains the private probe at start by `probePass`. This argument does not presuppose constructor transfer.
+
+[ConstructorTransfer.lean](../formal/FrontierResearch/OffSpine/ConstructorTransfer.lean) crosses between the two relations only where needed.
+
+1. For a lifted J argument at base and an ordinary non-total answer test q, enter query q with B(q). The tag is constant. Lift h by `liftH` and the X input by persistence. Evaluate the live answer at bottom S rows and the constant N table to recover q (`transferJ`). Total is immediate.
+2. For X→D with D interpreted by root(q), stay at base and project the result (`transferK`).
+3. An ordinary passing V handler therefore lifts at root(q). If its final answer is at base, every preceding test was at base. All sound arguments are lifts, and the projected X predicate is allowed by the base rule. Use the two transfers and the ordinary handler. A final answer at a query has no obligation (`liftV`).
+4. For each non-total outer test, choose i different from its constant tag. Apply the typing theorem at bottom, that tag with root(q), and the lifted handler. Project the result. This proves `constructorPasses` at every stage.
+
+### Open law and negative controls
+
+[Exclusion.lean](../formal/FrontierResearch/OffSpine/Exclusion.lean) takes y to be the repeated marked constructor value w at bottom. Constructor transfer makes the ordinary large policy ready for `Arrays.typed` on r. At fresh Y use O and the eventual accessible-tree candidate. The step observes the N tag and tests both probes with their separating handlers. The identity succeeds on both. At constant N, if the X candidate contains y at start, the recursive argument on w is eventually accessible. Otherwise it contains a probe at start, so a passing X→N map eventually fails that probe observation. Other constant tags miss N. Nonconstant tests have total and contain y. This proves accessibility in sufficiently late copies without using the step's body argument.
+
+The literal N passes the rigidity check. Hence `Finite.transport` applies to the raw open law. In any sufficiently late copy, `Observation.self` would identify the answer with a node having itself as child, contradicting `Diagonal.noFix`. This proves `noRule`.
+
+* `directional` refutes transfer of unrestricted values from the auxiliary N test to the large one. The same private probe passes the first and fails the second. The earlier `Pairs.control` also checks the typed one-letter counterexample against both policies and the two-letter repair.
+* `inhabited` checks the earlier constructor and a recursor typing for F(X)=X. The contradiction concerns the equation even when both types have inhabitants.
+* The checked result concerns exactly this N with the degree-zero pair policy. Additional J inputs would require their own lifting arguments. No conclusion follows for arbitrary carriers or the whole of Problem 17.
+
+### Verification and handoff
+
+Scoped Lean 4.33.1 on arm64-apple-darwin24.6.0. Compared 227 transitive project dependency sources byte for byte against the existing TLCA-17-arrays build tree and checked the corresponding compiled modules were present. Used local links to these compiled dependencies under the ignored results/off-spine/work directory. Built each OffSpine module separately in dependency order with the following commands from the worktree root, with those links in place.
+
+```sh
+cd formal
+export LEAN_PATH=../results/off-spine/work LEAN_NUM_THREADS=1
+for m in Constructor Pairs Tests Input Nested Typing ConstructorTransfer Exclusion
+do
+  p=FrontierResearch/OffSpine/$m
+  lean -j1 -o "$LEAN_PATH/$p.olean" "$p.lean" || exit 1
+done
+```
+
+Read back the imported statements in a separate `lean -j1 --stdin` session. The axiom reports for `liftH`, `nested`, `probePass`, `fundamental`, `transferJ`, `liftV`, `constructorPasses`, `noRule` and `directional` list only `propext`, `Classical.choice` and `Quot.sound`. For `inhabited` they list only `propext` and `Quot.sound`. A fresh dependency build, independent kernel replay, shared imports and audit remain with the lead. Review should check the carrier and source-law match first, then the directions of transfer in `liftH` and `liftV`.
