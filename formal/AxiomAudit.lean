@@ -309,3 +309,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.handler_paths
 #print axioms FrontierResearch.StageTests.open_query_limit
 #print axioms FrontierResearch.StageTests.two_requests
+#print axioms FrontierResearch.StageTests.live_reader
+#print axioms FrontierResearch.StageTests.sample_test
+#print axioms FrontierResearch.StageTests.live_escape
+#print axioms FrontierResearch.StageTests.both_tests

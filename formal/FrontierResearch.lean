@@ -1,3 +1,4 @@
+import FrontierResearch.LivePackage.Samples
 import FrontierResearch.HandlerProbes.Exclusion
 import FrontierResearch.SharedIteration.Quantified
 import FrontierResearch.SharedIteration.Probes
@@ -2016,5 +2017,35 @@ theorem two_requests :
     Conv Active.read2 (var 0) ∧ Conv Active.fold2 rhs ∧
     ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N Active.deeper r :=
   Active.deeperControl
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem live_reader :
+    Has 0 [] Live.ctor (.arr (Joint.P N) N) ∧ Has 0 [] decode (.arr N (Joint.P N)) ∧
+    Has 0 [] runI (.all (.arr (Joint.K a) (.arr N a))) ∧
+    Has 0 [Joint.P N] Live.read (Joint.P N) ∧
+    Has 1 [Joint.P N,Joint.K a] Live.fold a ∧ Has 1 [Joint.P N,Joint.K a] rhs a ∧
+    Conv Live.read (var 0) ∧ Conv Live.fold rhs :=
+  ⟨Live.typed,types.2.1,types.2.2,Live.openTypes.1,
+    Live.openTypes.2.1,Live.openTypes.2.2,Live.recover,Live.iterate⟩
+
+open FiniteSpecialisation.Joint in
+theorem sample_test {xs l c r f} (g : OpenQueries.good l)
+    (d : ∀ x ∈ xs, Live.detectable l x)
+    (hr : Has 0 [] r (Interaction.recursion N f)) (law : Algebra.Law N c r) :
+    ¬ Diagonal.holds (Live.policy xs (Diagonal.start N c)) N Tags.initial (Diagonal.start N c) :=
+  Live.necessary g d hr law
+
+open FiniteSpecialisation.Joint in
+theorem live_escape {xs l} (g : OpenQueries.good l) (d : ∀ x ∈ xs, Live.detectable l x) :
+    ¬ Diagonal.holds (Live.policy xs Live.w) N Tags.initial Live.w :=
+  Live.fails g d
+
+open FiniteSpecialisation.Joint in
+theorem both_tests :
+    Diagonal.holds Diagonal.full N Tags.initial Live.w ∧
+    ∀ l, OpenQueries.good l →
+      ¬ Diagonal.holds (FiniteWatch.V N l Live.w) N Tags.initial Live.w ∧
+      ¬ Diagonal.holds (Active.W l Live.w) N Tags.initial Live.w :=
+  Live.control.2.2.2.2.2
 
 end FrontierResearch.StageTests
