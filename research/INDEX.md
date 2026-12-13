@@ -110,6 +110,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-Z
   - Next: Use the decoder on arbitrary inputs or a different relation.
 
+- [A027: Use one open case instance to pass a polymorphic input along a sequence](../research/approaches/A027.md) (completed)
+  - Owner: 17-AA
+  - Next: Test the same-type assumption on an arbitrary candidate successor.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -187,6 +191,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C020: The Mendler iterator carrier for P and a class of nested steps admit no embedding of P(T)](../research/claims/C020.md) (established)
   - Owner: 17-Y
   - Next: Restrict the remaining infinite tests to actual outputs of the proposed encoder.
+
+- [C021: An open case instance at one result type implies an embedding of P when positions keep their type](../research/claims/C021.md) (established)
+  - Owner: 17-AA
+  - Next: Can a successor with nonempty output at bottom be injective on the required observations?
 
 ## Experiments
 

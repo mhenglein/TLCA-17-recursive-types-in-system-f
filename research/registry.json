@@ -872,6 +872,50 @@
       "reviews": [
         "reviews/prefix.md"
       ]
+    },
+    {
+      "id": "A027",
+      "title": "Use one open case instance to pass a polymorphic input along a sequence",
+      "status": "completed",
+      "path": "research/approaches/A027.md",
+      "owner": "17-AA",
+      "next_step": "Test the same-type assumption on an arbitrary candidate successor.",
+      "depends_on": [
+        "C002",
+        "C011",
+        "A026"
+      ],
+      "evidence": [
+        "notes/stream.md",
+        "sources/stream.md",
+        "formal/FrontierResearch/Stream/Case.lean",
+        "formal/FrontierResearch/Stream/Programs.lean"
+      ],
+      "reviews": [
+        "reviews/stream.md"
+      ]
+    },
+    {
+      "id": "C021",
+      "title": "An open case instance at one result type implies an embedding of P when positions keep their type",
+      "status": "established",
+      "path": "research/claims/C021.md",
+      "owner": "17-AA",
+      "next_step": "Can a successor with nonempty output at bottom be injective on the required observations?",
+      "depends_on": [
+        "A027"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Stream/Split.lean",
+        "formal/FrontierResearch/Stream/Example.lean",
+        "formal/FrontierResearch/Stream/Raw.lean",
+        "formal/FrontierResearch/Stream/Church.lean",
+        "formal/FrontierResearch.lean",
+        "results/stream.md"
+      ],
+      "reviews": [
+        "reviews/stream.md"
+      ]
     }
   ]
 }

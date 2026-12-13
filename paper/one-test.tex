@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -136,9 +136,9 @@ Thus $\forall B.\forall D.D\To B$ returns $B$ at the outer binder,
 but $\forall B.\forall D.B\To D$ does not.
 
 \textbf{Theorem 2.} Suppose every positive universal off the spine of $T$
-returns its own variable. No term-closed System F maps $C:P(T)\To T$ and
-$D:T\To P(T)$ satisfy $D(C\,x)=x$ on a variable. Their internal
-instantiations are unrestricted.
+returns its own variable. No System F maps $C:P(T)\To T$ and
+$D:T\To P(T)$ with no free term variables satisfy $D(C\,x)=x$ on a variable.
+Internal instantiations are unrestricted. Free type parameters are allowed.
 
 For example, $T=\forall A.\,((\forall B.B\To B)\To A)\To A$ qualifies.
 Its inner binder is positive off the spine and returns $B$. Replacing
@@ -432,8 +432,8 @@ $T=\forall A.\,(K\To A)\To A$. In fact $T$ has the inhabitant
 \[
        \Lambda A.\,\lambda h:K\To A.\,h\,(\Lambda B.\,\lambda b:B.\,\lambda a:A.\,a).
 \] This $T$ is true and so is excluded.
-Each $T_n=\forall A.\,(P^n(A)\To A)\To A$ is false. Take $A$ false and use
-$P^n(A)\To A$. Those carriers still require a different argument.
+Each $T_n=\forall A.\,(P^n(A)\To A)\To A$ is false. At $A$ false the premise
+$P^n(A)\To A$ is true even for $n=0$, while the result $A$ is false. Those carriers still require a different argument.
 
 The \lean{Truth/Recursor}{typing} and \lean{Truth/Recursor}{impossible}
 lemmas check this elementary consequence. It uses the recursor type. Theorem 7 also excludes the one-sided embedding for this carrier.
@@ -1229,4 +1229,122 @@ rows contradict Section 7 using the constant replies above. \hfill$\square$
 \lean{MIterator/Inverse}{eliminate}, \lean{MIterator/Default}{arbitrary},
 \lean{MIterator/Count}{count}, \lean{MIterator/Bound}{exclude} and
 \lean{MIterator/Limits}{wrongDirection} check the proof and a limit.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{21 \quad A single case rule would suffice for the test}
+To present $x:P(T)$ with a type $B$ and a value $b:B$, put the pair
+at the front of a sequence. Its first entry selects the call $x[B]\,b$.
+The remaining entries go to the result of that call. This construction
+would meet the necessary test of Section 1 if adding an entry could
+leave the type of positions unchanged.
+
+Put $O=\forall X.X$, $E=P(O)\To O$ and $T_N=(N\To E)\To O$.
+An entry is a function
+\[
+                [B,b]^*=\lambda p:P(O).\,p[B]\,b:E .
+\]
+A sequence here just means a map on a type $N$ of positions. No order
+or induction on $N$ is assumed. There are constant sequences, since
+$[I,i]^*$ is available from Section 2. Each $T_N$ is false in Section 8,
+since $N\To E$ is true and $O$ is false.
+
+\textbf{Theorem 15.} Let $N,M$ be closed System F types. Suppose closed
+System F terms
+\[
+ z:M,\qquad s:N\To M,\qquad h:E\To(N\To E)\To M\To E
+\]
+satisfy the two equations on variables $a:E$, $f:N\To E$ and $n:N$
+by $\beta\eta$ conversion,
+\[
+                h\,a\,f\,z=a,\qquad h\,a\,f\,(s\,n)=f\,n .
+\]
+Then $P(T_N)$ embeds into $T_M$. In particular $M=N$ would give the
+proposed embedding of $P(T_N)$ into $T_N$.
+
+\textbf{Proof.} Write $x:P(T_N)$, $t:M\To E$ and $y:T_M$. Define
+\[
+\begin{aligned}
+ C\,x\,t &= t\,z\,(\Lambda X.\lambda u:X.\,
+                   x[X]\,u\,(\lambda n:N.\,t\,(s\,n))),\\
+ D\,y[B]\,b\,f &= y\,(h\,[B,b]^*\,f).
+\end{aligned}
+\]
+In the first line $t\,z$ takes a reader of type $P(O)$.
+In the second, $h\,[B,b]^*\,f$ has domain $M$. Thus the two maps have
+the required types. Put $t=h\,[B,b]^*\,f$. On an open input,
+\[
+\begin{aligned}
+ D\,(C\,x)[B]\,b\,f
+ &= [B,b]^*\,(\Lambda X.\lambda u:X.\,x[X]\,u\,(\lambda n:N.\,t\,(s\,n)))\\
+ &= x[B]\,b\,(\lambda n:N.\,f\,n)= x[B]\,b\,f .
+\end{aligned}
+\]
+These steps use the two equations in order. Abstract and contract at
+$f,b,B$ by term and type $\eta$ to get $D(C\,x)=x$. \hfill$\square$
+
+\small
+\lean{Stream/Case}{Case}, \lean{Stream/Programs}{codeTyped},
+\lean{Stream/Programs}{decodeTyped} and \lean{Stream/Split}{split}
+check the implication. The hypothesis at $M=N$ remains open.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{22 \quad Where the case construction works and fails}
+\textbf{Two types of positions.} Take $N=I$ and
+$M=\forall A.A\To(I\To A)\To A$. The usual sum operations give
+\[
+ z[A]\,a\,f=a,\qquad s\,n[A]\,a\,f=f\,n,\qquad h\,a\,f\,m=m[E]\,a\,f .
+\]
+Both equations hold on variables by $\beta$. For example, the sequence
+$h\,[B,b]^*\,(\lambda n:I.\,[I,i]^*)$ returns $[B,b]^*$ at $z$
+and $[I,i]^*$ at $s\,i$. The positions have changed type, so this is
+an example of Theorem 15 with $M\ne N$.
+
+\textbf{What any successor must do.} In the raw model of Section 4,
+$s$ must be injective on all closed values. Indeed in the second equation
+assign $f$ the identity and $a$ bottom. This supplies a left inverse
+on arbitrary values for $n$. Also $s\,\bot$ cannot be contained in $z$.
+Otherwise taking $a=\bot$ and $f=H$ would give
+\[
+                    H=h\,\bot\,H\,(s\,\bot)
+                      \ \subseteq\ h\,\bot\,H\,z=\bot
+\]
+by monotonicity. In particular $s\,\bot\ne\bot$. These assignments need
+not be typable. Raw conversion is sound for them.
+
+\textbf{The standard Church successor fails.} At
+$N=\forall X.(X\To X)\To X\To X$ take
+\[
+                   s\,n[X]\,g\,u=g\,(n[X]\,g\,u).
+\]
+We may use raw values $n=H$ and $n=v$ without defining either by a term. Let $v$ ignore the type tag and return
+$H$ on a nonempty $g$ and $\bot$ on an empty $g$. This defines a
+closed value by abstraction. Each positive observation needs just one
+token in $g$. At empty $g$ the values $H,v$ differ. Their successors
+agree at every tag, $g$ and $u$. When $g$ is empty both results are
+bottom, and otherwise the inner results agree. Section 4's $\eta$ law
+gives $s\,H=s\,v$, violating injectivity. This excludes this particular
+successor for every $z,h$.
+
+\textbf{Relation to earlier work.} For $M=N$ the two equations follow from the Scott
+specification in \href{https://cwjnkins.github.io/assets/Je20-Comp.pdf\#page=13}{Jenkins,
+Section 4.1.2}, here needed only at $E$. In
+\href{https://lucacardelli.name/Papers/Notes/scott2.pdf\#page=2}{Abadi,
+Cardelli and Plotkin (1993), p.~2}, the successor branch passes a
+reconstructed input to $f$. The authors explicitly note that the maps
+used there do not cancel by $\beta\eta$.
+
+\textbf{From the 1987 rule.} Take $G(X)=\forall A.A\To(X\To A)\To A$.
+With a closed carrier $N$ and constructor $C_G$, put $z=C_G\,(\Lambda A.\lambda u\,v.u)$
+and $s\,n=C_G\,(\Lambda A.\lambda u\,v.v\,n)$, where $u:A$ and $v:N\To A$.
+Set $h=\lambda a:E.\lambda f:N\To E.\,R_G[E]\,g$ with local step
+$g[X]\,j\,r\,p=p[E]\,a\,(\lambda w:X.f\,(j\,w))$.
+At either constructor $j$ becomes the identity. The open rule and $\beta$ give both equations. This \href{\repo/blob/main/sources/stream.md}{ordinary specialization}
+precedes the Lean theorem. The embedding alone supplies no general recursor.
+
+\small
+\lean{Stream/Example}{caseData}, \lean{Stream/Raw}{inject},
+\lean{Stream/Raw}{separate} and \lean{Stream/Church}{impossible} check
+the example and both necessary conditions.
 \end{document}

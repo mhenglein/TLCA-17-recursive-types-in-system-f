@@ -68,6 +68,12 @@ Suppose that t stores p. Choose any type argument and any input, read the result
 
 The [iterator example](formal/FrontierResearch/Height/Iterator.lean) passes this entire descent test. It still cannot recover an open input. The [Mendler iterator](formal/FrontierResearch/MIterator/Example.lean) goes further. Its step receives the original p and the recursive function. The extra map X → T is missing. Theorem 14 rules out every pair of programs at this carrier. The [attempt to test both functions together](notes/cast.md) remains inconclusive.
 
+## What would suffice for the one test?
+
+Suppose a type N has a zero, a successor and a case operation that returns the original predecessor to a branch. The rule must work even when the predecessor is an open variable. [Theorem 15](research/claims/C021.md) uses just one result type for that operation. It stores a type and a value at the front of a sequence. The tail then goes to the original polymorphic function. If positions keep the same type N, this gives the requested pair for one carrier. The proof is conditional. It also shows why the usual Church successor cannot meet this requirement.
+
+[The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
+
 ## Check the result
 
 With Python 3.11 or later and Lean 4.33.1 on the path, run `./formal/check.sh` from this repository. The proof uses Lean’s bundled libraries. The [index](research/INDEX.md) separates reviewed evidence, conditions and open work. No priority claim is made.
