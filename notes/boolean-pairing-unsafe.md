@@ -15,7 +15,7 @@ the open law with a single recursive call, or a proof excluding it.
 ## Result
 
 The [new reader](../formal/FrontierResearch/BooleanPairing/Unsafe/Example.lean)
-passes. The full rule fails for an infinite family of constructors,
+passes. The full rule fails for a family of constructors,
 including one with a literal unsafe use of the carrier. The general
 obstruction below applies to other carriers too. This leaves #17 open.
 
