@@ -132,3 +132,10 @@ import FrontierResearch
 #print axioms FrontierResearch.joins_mixed
 #print axioms FrontierResearch.joins_relay
 #print axioms FrontierResearch.joins_no_transfer
+#print axioms FrontierResearch.finite_transport
+#print axioms FrontierResearch.finite_collision
+#print axioms FrontierResearch.finite_typing
+#print axioms FrontierResearch.finite_spare
+#print axioms FrontierResearch.finite_replies
+#print axioms FrontierResearch.finite_exclusion
+#print axioms FrontierResearch.finite_relay

@@ -1,0 +1,21 @@
+# Four type tags and an extra choice
+
+13 December 2026 · 17-AO · [issue 41](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/41) · A040 · base 723b41459be8a899ec8cee71c690b36954f10a82 · exploratory outline
+
+## Exact input and conclusion
+
+Use the [open computation of C031](../research/claims/C031.md) with both β and η rules at both levels. Put P(T) = ∀Z.Z→T and P⁰(T)=T. For each natural d let J(X)=∀B.Pᵈ(B)→X→B, V(D)=∀X.J(X)→(X→D)→X→D, N=∀D.(V(D)→D). Seek impossibility for every typed c:A→N and r of the recursor type at N and any body F. No restriction on their syntax or conversion. At d=1 the [previous transfer fails](../research/claims/C033.md). A proof for every d would still leave other carriers.
+
+## Construction and proof obligations
+
+1. Replace variables by themselves, the literal closed N by N, and every other compound argument or annotation by O = other(N). For raw substitution into a compound, equality with N requires a literal N. Close the terms of the substitution by an arbitrary closed assignment and use rigidity, since N has no proper closed subtree. Prove weakening and substitution at both levels and preservation of raw conversion and the open law. The transformed programs need no syntactic typing.
+2. Keep the original type tests. For instantiation use the new tag but the original candidate. A variable uses its assigned pair. Every candidate is permitted at O. At N we need the structural candidate of N itself. The available tags K are N,O and two distinct closed private types T₁,T₂, so |K|=4. Only N and O are produced by compounds. No size restriction is imposed on terms or types.
+3. Read a family at d tags in K using bottom term inputs. Encode a word by nested type arrows with a fixed end. At Q (all codes and bottom), any passing family at Pᵈ(B) produces at most 4ᵈ different codes on all passing term inputs. At each word of tags test instead at total with greatest term inputs. Monotonicity and separate keys force each nonbottom reply below that value to be the same code. Prove that removing any other code preserves membership.
+4. For each word s of length d supply z_s[B] f x = f read at s. This passes J(X) by total at each tag and bottom at each term argument. At outer tag Tᵢ the probe asks a handler h to give the code of (A,s) on h[A] z_s bottom bottom for all A in K and all s. On success it returns the greatest value H. Otherwise it returns bottom. Require finite positive observations so the semantic functions exist.
+5. As in Theorem 28 allow total, Q, and Q missing one of those 4ᵈ⁺¹ codes at each private tag. In smaller test i remove Q there. At N require a candidate containing w = the transformed c applied to bottom or one of the two probes. The probe for i passes N in the smaller test there. On success every missing-code option is contradicted. Hence w passes both smaller tests by typing.
+6. Keep a chosen outer test for D and shrink at the other private tag. A small-test J input still passes the large test. Indeed, each family in the missing Q test occupies fewer than all required codes. Delete one unused code and use the test there at the same family and X input. Thus a large-test handler still passes the smaller test. This proves w passes the large test. Now r passes by typing.
+7. A single large-test handler h at Tᵢ with candidate Q returns z[Tᵢ] (pack A) bottom. The family pack A reads the next d tags and returns the code of the word with A prefixed, ignoring term inputs. Thus the probe fails N in the large test. Require the identity supplied to the step to take both probes to values that still fail at these tests. Invoke [the observation criterion](../formal/FrontierResearch/Joins/Criterion.lean) to contradict the transported law.
+
+## Falsification and scope
+
+Test d=0, d=1 with both inhabited program types and the fixed forwarder, open substitutions under binders, and a non-rigid carrier where the map fails. Test the count against an endomorphism able to follow long orbits. No claim of a finite model of System F, completeness of a bounded search, or general translation. Seek independent paper and definition reviews. A clean Lean replay must verify the open law, not only the counting inequality. The unresolved task is a uniform obstruction over all finite carriers or a compositional definition.

@@ -1,3 +1,4 @@
+import FrontierResearch.Finite.Exclusion
 import FrontierResearch.Joins.Failure
 import FrontierResearch.Probes.Control
 import FrontierResearch.Diagonal.Pattern
@@ -938,5 +939,47 @@ theorem joins_no_transfer (m : Nat) :
     (∀ i ∈ tags, Diagonal.holds (small (policy l) i l) N Tags.initial w) ∧
     ¬ Diagonal.holds (policy l) N Tags.initial w :=
   control m
+
+open F17.Finite in
+theorem finite_transport {n c r} (o : Ty.ok 0 n) (h : Diagonal.rigid n) (p : Algebra.Law n c r) :
+    Algebra.Law n (mark n c) (mark n r) :=
+  transport o h p
+
+open F17.Finite F17.Diagonal in
+theorem finite_collision :
+    let n := Ty.arr vv vv
+    let t := Ty.arr (.var 0) (.var 0)
+    n.ok 0 ∧ Ty.put 0 vv t = n ∧ pick n (Ty.put 0 vv t) ≠ Ty.put 0 (pick n vv) (pick n t) :=
+  Finite.collision
+
+open F17.Finite in
+theorem finite_typing {n W m t} (o : Ty.ok 0 n) (u : Ready n W) (p : Has 0 [] m t) :
+    Diagonal.holds W t Tags.initial (Diagonal.raw n (mark n m)) :=
+  typed o u p
+
+open F17.Finite in
+theorem finite_spare {W k d f} (a : Alphabet W k) (u : k.Nodup) (m : k.length = 4)
+    (h : accepts W Joins.palette d f) :
+    ∃ i ∈ words k (d+1), accepts W (Joins.omitOne i) d f :=
+  spare a u m h
+
+open F17.Finite in
+theorem finite_replies (i d) :
+    (tests d).Nodup ∧ (tests d).length = 4^(d+1) ∧
+    ∀ s ∈ tests d, ask (handler d i) s = Diagonal.code s :=
+  ⟨nodup (distinct d) _,size (keys d) (d+1),fun _ h => answers h i⟩
+
+open F17.Finite in
+theorem finite_exclusion {d c r a f} (p : Has 0 [] c (.arr a (N d)))
+    (z : Has 0 [] r (Interaction.recursion (N d) f)) : ¬ Algebra.Law (N d) c r :=
+  noRule p z
+
+open F17.Finite in
+theorem finite_relay :
+    N 1 = Joins.Relay.N ∧ Has 0 [] Joins.Relay.C (.arr (N 1) (N 1)) ∧
+    Has 0 [] Joins.Relay.reader (Interaction.recursion (N 1) (.var 0)) ∧
+    (∀ c r, Has 0 [] c (.arr (N 1) (N 1)) → Has 0 [] r (Interaction.recursion (N 1) (.var 0)) →
+      ¬ Algebra.Law (N 1) c r) :=
+  relay
 
 end FrontierResearch
