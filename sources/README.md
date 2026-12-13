@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Changing both programs](probes.md) compares Theorems 26 and 27 with iteration and earlier fixed-constructor tests.
 - [Exact type arguments](diagonal.md) compares the premise of Theorem 25 with the open recursion rule and with results on casts.
 - [Existence and uniqueness](interaction.md) distinguishes Theorem 24 from induction and initiality and checks the assumptions on primitive recursion.
 - [The iterator and the hidden type](hidden.md) identifies the representation in Proposition 3 and compares Theorem 23 with typed destruction in Cedille.

@@ -1388,6 +1388,58 @@
       "reviews": [
         "reviews/diagonal.md"
       ]
+    },
+    {
+      "id": "A038",
+      "title": "Use several type arguments to test the map into the carrier",
+      "status": "completed",
+      "path": "research/approaches/A038.md",
+      "owner": "17-AL",
+      "next_step": "Test whether observing the handler at each private type separates the mixed constructor.",
+      "depends_on": [
+        "C031",
+        "C019",
+        "C004",
+        "C008"
+      ],
+      "evidence": [
+        "notes/probes.md",
+        "sources/probes.md",
+        "formal/FrontierResearch/Probes/Supply.lean",
+        "formal/FrontierResearch/Probes/Values.lean",
+        "formal/FrontierResearch/Probes/Transfer.lean",
+        "formal/FrontierResearch/Probes/Constructor.lean",
+        "formal/FrontierResearch/Probes/Recursor.lean"
+      ],
+      "reviews": [
+        "reviews/probes.md"
+      ]
+    },
+    {
+      "id": "C032",
+      "title": "Force a proper match in the recursor and refute transfer past a mixed binder",
+      "status": "established",
+      "path": "research/claims/C032.md",
+      "owner": "17-AL",
+      "next_step": "Handle mixed binders and proper matches without assuming the hidden candidate is the carrier.",
+      "depends_on": [
+        "A038"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Probes/Step.lean",
+        "formal/FrontierResearch/Probes/Call.lean",
+        "formal/FrontierResearch/Probes/Bound.lean",
+        "formal/FrontierResearch/Probes/Example.lean",
+        "formal/FrontierResearch/Probes/Mixed.lean",
+        "formal/FrontierResearch/Probes/Handler.lean",
+        "formal/FrontierResearch/Probes/Failure.lean",
+        "formal/FrontierResearch/Probes/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/probes.md"
+      ],
+      "reviews": [
+        "reviews/probes.md"
+      ]
     }
   ]
 }

@@ -154,3 +154,11 @@ The theorem `no_scott_rule` applies the earlier carrier exclusions, using the sa
 [Loop](FrontierResearch/Diagonal/Loop.lean) tests the map into N and calls the recursive argument. [Transfer](FrontierResearch/Diagonal/Transfer.lean) and [Carrier](FrontierResearch/Diagonal/Carrier.lean) give exclusions based on the carrier alone. See `diagonal_necessary`, `diagonal_replace`, `diagonal_recursor`, `diagonal_carrier` and `diagonal_impossible`.
 
 [Example](FrontierResearch/Diagonal/Example.lean), [Failure](FrontierResearch/Diagonal/Failure.lean) and [Pattern](FrontierResearch/Diagonal/Pattern.lean) check two inhabited program types with no law, a failed transfer for the iterator and a failed instantiation at a proper pattern. See `diagonal_example`, `diagonal_iterator`, `diagonal_pattern` and `diagonal_application`.
+
+## Several distinct types
+
+[Supply](FrontierResearch/Probes/Supply.lean) constructs fresh rigid types. [Values](FrontierResearch/Probes/Values.lean) builds a test for each. [Constructor](FrontierResearch/Probes/Constructor.lean) proves that c passes the smaller tests and [Transfer](FrontierResearch/Probes/Transfer.lean) recovers the large one under a polarity condition. See `probes_constructor`.
+
+[Recursor](FrontierResearch/Probes/Recursor.lean), [Step](FrontierResearch/Probes/Step.lean) and [Call](FrontierResearch/Probes/Call.lean) give the contradiction in [Bound](FrontierResearch/Probes/Bound.lean). See `probes_recursor`, `probes_exclusion` and `probes_iterators`.
+
+[Example](FrontierResearch/Probes/Example.lean) shows why two tests suffice at the first iterator. [Mixed](FrontierResearch/Probes/Mixed.lean) adds a single quantified argument. [Handler](FrontierResearch/Probes/Handler.lean), [Failure](FrontierResearch/Probes/Failure.lean) and [Control](FrontierResearch/Probes/Control.lean) show why even arbitrarily long finite lists can fail. See `probes_two`, `probes_mixed` and `probes_no_transfer`.

@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorem 25 forces a specific type application in the constructor or recursor. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25 and 26 force type applications in the programs. Theorem 27 limits the transfer proof. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -2770,4 +2770,179 @@ Neither failure gives programs satisfying the law.
 \lean{Diagonal/Sites}{permit}, \lean{Diagonal/Transfer}{change},
 \lean{Diagonal/Carrier}{unique}, \lean{Diagonal/Failure}{control},
 \lean{Diagonal/Pattern}{breaks}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{46 \quad Testing the map at several hidden types}
+Keep the types and open equation of Section 42. The body $F$ sets the types of $p$ and $g$. It does not occur in the two raw terms. Under the following carrier assumptions we can drop the restriction on the constructor.
+
+\textbf{Theorem 26.} Let $N=\forall D.B$ be closed with the spine of
+$B$ ending at the displayed $D$. Suppose every positive universal
+\emph{off} the spine of $N$ uses its own variable only negatively
+in its body. This allows vacuous binders. Then $r$ must have a proper
+match at an unsafe binder as in Theorem 25. In particular, if no proper
+subtree of $N$ is closed, no such pair $c,r$ exists.
+
+For example, both types below are excluded, for \emph{all} choices of the
+two programs and for any body $F$ in the open equation.
+\[
+ M_E=\forall D.(\forall X.(X\To D)\To E(X)\To D)\To D,\qquad
+ E(X)=X\quad\text{or}\quad E(X)=\forall B.B\To X.
+\]
+The $X$ binder is negative. The extra binder in the second type is positive
+and its variable $B$ occurs only negatively in its body. Every proper subtree still
+refers to a binder outside it. At $E(X)=F(X)=X$ take the usual
+$c\,p[D]\,k=k[N]\,(\lambda x:N.\,x[D]\,k)\,p$ of Section 45.
+The recursor type also has an inhabitant. Apply $n[Y]$ to
+$\Lambda X.\lambda u:X\To Y.\lambda x:X.\,u\,x$, ignoring $g$.
+The two types alone cannot detect the obstruction.
+
+\textbf{Fresh tests.} Put $w=c\,\bot$. If $N$ has $s$ universal
+binders along its spine, choose a list $L$ of $s+1$ distinct types
+$T_i=\forall Z.Z\To\cdots\To Z$ with different numbers of arguments.
+The arrow count strictly exceeds each spine length in arrows for $N$,
+for $L_0\ne N$ of Section 44 and for every literal compound type argument in $c$. No compound supplied there can become a $T_i$ by closed
+substitution. Indeed $T_i$ has no proper closed subtree, so a literal
+occurrence would be necessary by Section 45. Variables can still range
+over these types.
+
+Use Section 43's tags. Put $v_i=[\{k(T_i)\}\Rightarrow o]$.
+It returns $H$ on $\widehat{T_i}$ and $\bot$ at every other closed
+type tag. In the large test allow all candidates except at $\widehat N$,
+where a candidate must contain $w$ or at least one $v_i$. Each $v_i$
+fails at $N$. Apply it at $\widehat{T_i}$ with candidate $\{\bot\}$,
+then use bottom arguments and the same pair at inner binders.
+The result is $H$ at the final variable.
+
+\small
+\lean{Probes/Supply}{fresh}, \lean{Probes/Values}{onTag},
+\lean{Probes/Values}{offTag}, \lean{Probes/Values}{excludes},
+\lean{Probes/Bound}{iterator}, \lean{Probes/Bound}{word}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{47 \quad Why the constructor passes the large test}
+For each $i$ use a smaller test. Keep every rule of the large test
+but allow only the total candidate at $\widehat{T_i}$. Then $v_i$
+passes \emph{every} compound $A$ that can become $N$ by a closed
+substitution, for any assignment to the free variables. Such an $A$
+starts with a universal and its spine ends at that first binder.
+Indeed the path to that final occurrence cannot enter an inserted
+closed tree, which would be unable to refer to the first binder.
+At $T_i$ the final candidate is total whatever the intervening
+arguments. At other tags $v_i$ returns $\bot$ immediately.
+
+Thus $c$ passes each smaller test by induction on typing. At an
+instantiation a variable uses its assigned pair. A compound cannot
+supply $T_i$. If it supplies $N$, its candidate contains $v_i$ by the
+previous paragraph. All remaining pairs are unrestricted. Supply
+$\bot$ to get $w$ at $N$ in each smaller test.
+
+\textbf{Transfer.} Suppose $w$ fails the large test. Follow a failure
+along the spine, choosing a failing pair at each universal and a
+passing input with failing output at each arrow. Keep these choices.
+We count only choices on the carrier spine. Some $T_i$ was never
+chosen there, so all chosen pairs are allowed in its smaller test.
+The inputs may still use $T_i$ at their own binders.
+
+Each chosen input still passes. Within its type prove large to small
+at positive positions and the converse at negative ones. Variables
+are unchanged and arrows reverse direction on the domain as in Section 45.
+At positive universals keep just the smaller set of tests and transfer the body at the same assignment.
+At a negative universal we need to recover the missing candidate
+$Q$ at $T_i$. This binder is positive off the carrier spine, so its
+variable occurs only negatively in its body. Test at the total candidate
+in the smaller test. By variance (Section 44), reducing total to $Q$
+preserves body membership there. Now transfer the body by negative
+induction. At other tags just use that induction. Thus the same final
+membership fails in the smaller test, a contradiction.
+
+\textbf{Finishing.} If $r$ lacks a proper match at an unsafe binder,
+it passes in the large test. Literal $N$ is permitted since $w$ passes.
+At a safe binder enlarge $S$ separately by $w$ and $v_1$ and intersect
+as in Section 44. They differ since $v_1$ fails $N$. Take the accessible trees at
+$\widehat{L_0}$ as in Section 44. Keep the test $k(N)\in t$ on the
+hidden tag and replace the test on $j$ by
+\[
+                 o\in (j\,v_i)\,\widehat{T_i}\quad\text{for every }i .
+\]
+These are finitely many positive observations. On success no $v_i$
+can belong to the hidden candidate since $j\,v_i$ fails $N$ on the
+test of Section 46. Thus the call on $w$ is justified. The actual
+identity passes every test. Calling the recursor on $w$ therefore gives
+an accessible tree that is its own child, as in Section 44. \hfill$\square$
+
+\small
+\lean{Probes/Constructor}{one}, \lean{Probes/Transfer}{support},
+\lean{Probes/Recursor}{recursorPasses}, \lean{Probes/Call}{accessible},
+\lean{Probes/Call}{self}, \lean{Probes/Bound}{necessary}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{48 \quad One constructor can query every test type}
+The transfer in Section 47 can fail for a \emph{typed constructor},
+even with arbitrarily many private tests. This concerns the proof
+method alone. Add just one argument to the iterator for $X$.
+\[
+ \begin{split}
+ J(X)&=\forall B.B\To X\To B,\\
+ V(D)&=\forall X.J(X)\To(X\To D)\To X\To D,\qquad
+ N=\forall D.V(D)\To D .
+ \end{split}
+\]
+Here $V(D)$ is an argument type \emph{inside the proposed carrier}.
+The source step $K(Y)$ of Section 42 still has the input $X\To N$.
+The positive $B$ binder now uses $B$ with both signs.
+The outer binder still owns the final variable, and no proper subtree
+is closed. This $N$ is false propositionally. Choose $D$ false and
+use application to inhabit $V(D)$. Even the recursor type for $F(X)=X$
+is inhabited. Given a type $Y$ and $g:K(Y),n:N$, ignore $g$ and apply $n[Y]$ to
+$\Lambda X.\lambda z:J(X).\lambda u:X\To Y.\lambda x:X.\,u\,x$.
+
+\textbf{Theorem 27.} For each $m\ge1$ choose $m$ distinct fresh types
+by the width condition of Section 46. The same program $c:N\To N$ below has $w=c\,\bot$
+passing every smaller test and failing the large test. The failure holds
+for any finite list of closed types different from $N$.
+\[
+ \begin{split}
+ d_B(b)[Z]\,z\,u\,p&=b,\qquad
+ q[B]\,b\,x=x[B]\,(d_B(b)),\\
+ c\,p[D]\,k&=k[N]\,q\,(\lambda x:N.\,x[D]\,k)\,p .
+ \end{split}
+\]
+Here $d_B(b):V(B)$ and $q:J(N)$. Thus $c$ is typed. The small tests
+pass by the first two paragraphs of Section 47, which need no
+off-spine condition.
+
+To refute membership of $w$ itself in the large test at $N$, apply
+$w$ directly to a tag and a passing argument of type $V$ there.
+This uses only the definition of $c$. No recursor or equation is assumed.
+Take the accessible trees at $\widehat{L_0}$ as in
+Section 44. Use a semantic handler $h[t]\,z\,u\,p$ returning $b(u\,w)$,
+with $b$ the tree operation of Section 44, if
+\[
+             k(N)\in t,\qquad
+             o\in z[\widehat{T_i}]\,\bot\,v_i\quad\text{for all }i .
+\]
+Otherwise return $\bot$. Again the observations are finite. This
+handler passes $V$ at the chosen candidate. Its first term argument
+$z$ is tested at $J(X)$. On success the hidden
+candidate cannot contain $v_i$. If it did, test $z:J(X)$ at $T_i$
+with $\{\bot\}$. The output on $\bot,v_i$ would be $\bot$. So the
+hidden candidate contains $w$, and $u\,w$ is accessible.
+
+But $q[\widehat{T_i}]\,\bot\,v_i=H$ since $v_i$ on that tag returns
+$H$ independently of the supplied handler. Set $U(x)=x[\widehat{L_0}]\,h$.
+Expand $c$ at bottom to obtain
+\[
+ U(w)=h[\widehat N]\,q\,U\,\bot=b(U(w)).
+\]
+The second equality uses the successful observations on $q$.
+Thus the result is its own child and fails accessibility.
+This disproves transfer alone. The open law at this carrier is unresolved here. \hfill$\square$
+
+\small
+\lean{Probes/Mixed}{typed}, \lean{Probes/Handler}{passes},
+\lean{Probes/Failure}{consult}, \lean{Probes/Failure}{fails},
+\lean{Probes/Control}{arbitrary}.
 \end{document}

@@ -154,6 +154,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AK
   - Next: Check whether several distinct probes can be used without assuming guarded typing.
 
+- [A038: Use several type arguments to test the map into the carrier](../research/approaches/A038.md) (completed)
+  - Owner: 17-AL
+  - Next: Test whether observing the handler at each private type separates the mixed constructor.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -275,6 +279,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C031: The full recursion law forces a compound instance matching the carrier](../research/claims/C031.md) (established)
   - Owner: 17-AK
   - Next: Exclude or realize the remaining unsafe matches in the constructor and recursor.
+
+- [C032: Force a proper match in the recursor and refute transfer past a mixed binder](../research/claims/C032.md) (established)
+  - Owner: 17-AL
+  - Next: Handle mixed binders and proper matches without assuming the hidden candidate is the carrier.
 
 ## Experiments
 

@@ -94,6 +94,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 25](research/claims/C031.md) applies to the full recursion rule for every body, including X itself. One of the programs must supply a compound type that can become the exact carrier by closed substitution. The binder receiving it must use its variable negatively inside one of its arguments. In the recursor, a literal copy of the carrier does not count. [Two examples](output/pdf/one-test.pdf#page=45) show why the proof stops here.
 
+[Theorem 26](research/claims/C032.md) forces the recursor itself to supply a proper match for a class of carriers. It rules out every pair of programs at the usual iterator types for X and P(X). [Theorem 27](output/pdf/one-test.pdf#page=48) adds a single argument and shows why the proof fails there. The same typed constructor can query every type in any finite list.
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result
