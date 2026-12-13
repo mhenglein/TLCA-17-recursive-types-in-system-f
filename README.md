@@ -1,6 +1,6 @@
 # TLCA 17 · Recursive types in System F
 
-[Paper and one-page appendix](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
+[Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
 **A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation must use a positive universal quantifier inside an arrow argument. This excludes every prenex type, where all quantifiers come first. It leaves the unrestricted problem open.
 
@@ -25,11 +25,14 @@ Start at T, follow each arrow to its result and enter each quantifier. This path
 | ∀A. A → A | Excluded | The only quantifier is on the spine. |
 | ∀A. (∀B. B → B) → A | Excluded | The inner quantifier is negative. |
 | ((∀B. B → B) → A) → A | Excluded | The two-stage proof covers this nested callback. |
-| ((∀B. B → A) → A) → A | Open here | The callback returns the answer parameter A. |
+| ((∀B. B → A) → A) → A | Excluded | The four-input test uses the free parameter A. |
+| ∀A. ((∀B. B → A) → A) → A | Open here | A now ranges over every answer relation. |
 
 The [proof of the bound](formal/FrontierResearch/Tags/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/tag-test.md).
 
 A [counterexample to the counting argument](research/claims/C004.md) shows why it fails in the third row. A [second test](research/claims/C005.md) uses the typing of the encoder to exclude that case. More generally, it excludes (K → A) → A when the free parameter A occurs only negatively in K or is absent.
+
+The [four-input test](research/claims/C006.md) handles the fourth row. Give each answer a bit and require the first two bits to have the same sum as the last two. A callback that respects this rule can observe at most one type tag in the test.
 
 A second [necessary condition](research/claims/C001.md) says that a representation would yield two maps on T whose composite is the identity in only one order. Ruling out that behavior for every T remains a conjecture.
 

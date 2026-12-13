@@ -214,6 +214,44 @@
       "reviews": [
         "reviews/stages.md"
       ]
+    },
+    {
+      "id": "A008",
+      "title": "Four inputs and two private tags",
+      "status": "completed",
+      "path": "research/approaches/A008.md",
+      "owner": "17-H",
+      "next_step": "Test the bound answer variable.",
+      "depends_on": [
+        "A005",
+        "A006",
+        "A007"
+      ],
+      "evidence": [
+        "notes/four-inputs.md",
+        "formal/FrontierResearch/Lattice/Support.lean"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
+    },
+    {
+      "id": "C006",
+      "title": "A callback returning the free answer variable",
+      "status": "established",
+      "path": "research/claims/C006.md",
+      "owner": "17-H",
+      "next_step": "Test the bound answer variable.",
+      "depends_on": [
+        "A008"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Lattice/Exclusion.lean",
+        "results/four.md"
+      ],
+      "reviews": [
+        "reviews/four.md"
+      ]
     }
   ]
 }

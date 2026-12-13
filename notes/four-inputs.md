@@ -13,3 +13,9 @@ To justify the last inference even on inputs tested only at 0 and one private ta
 At P(T) demand private tag 1, ignore the term argument and send the callback a spike on tag 2 in the first coordinate and bottom elsewhere. This passes over either smaller world. In the full world evaluate the callback argument at tag 2 and bottom. The row 1000 fails. Apply the proposed encoder over both smaller worlds and the decoder over the full one. Soundness of open conversion gives a contradiction.
 
 Neither the bit predicate nor its relation is asserted to define conversion. An ordinary witness for the retraction would have to preserve each test.
+
+## Verification details
+
+For bits the meet and join condition is equivalent to equality of pair sums in the natural numbers. The [formal proof](../formal/FrontierResearch/Lattice/Selection.lean) uses sums directly. Let bⱼ be the response of coordinate j at bottom. Two opposite entries with the same profile, and bottom in the unused entries, give equal changes from bⱼ by subtracting the equation on the bottom row. The relation compares every coordinate with every other through such opposite pairs. The common change is either zero or one. It equals the selected bit multiplied by the change for the greatest input. This also handles a constant row with unequal coordinates.
+
+The [extension lemma](../formal/FrontierResearch/Lattice/Support.lean) only uses the bit at the selected tag and its independence from term inputs there. For a private tag, the absence of the bit also implies absence at the default by monotonicity. Adding the opposite spike produces its full profile without changing either tested bit. At default, a true bit forces the ground token by the arrow rule with two empty request lists. These bounds avoid any assertion that an input passing a partial test must have a full profile.

@@ -14,3 +14,7 @@ A004 now derives the embedding. A002 and A003 finish the self-map implication. A
 ## Two stages
 
 A007 exploits the typing of the encoder. This resolves the first nested example despite the counterexample to the one-stage lemma. The next test is K = P(A) in T = (K → A) → A. The larger late answer candidate enlarges K in this case, reversing the inclusion needed for the callback argument.
+
+## The free answer parameter
+
+A008 resolves K = P(A) for free A. A bound A changes the problem because a decoder can instantiate it with an arbitrary type. Test any uniform argument against both the balance relation and a relation that allows combining several tags. A proof for each fixed free answer relation would need a uniform bound to justify a passage to a quantifier.

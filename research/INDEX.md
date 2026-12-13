@@ -34,6 +34,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-G
   - Next: Test a callback returning the answer parameter.
 
+- [A008: Four inputs and two private tags](../research/approaches/A008.md) (completed)
+  - Owner: 17-H
+  - Next: Test the bound answer variable.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -55,6 +59,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C005: Exclude a family of nested callback types](../research/claims/C005.md) (established)
   - Owner: 17-G
   - Next: Test a callback returning the answer parameter.
+
+- [C006: A callback returning the free answer variable](../research/claims/C006.md) (established)
+  - Owner: 17-H
+  - Next: Test the bound answer variable.
 
 ## Experiments
 

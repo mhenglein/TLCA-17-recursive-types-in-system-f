@@ -1,6 +1,6 @@
 # Current research state
 
-**Partial negative result.** [Theorem 2](output/pdf/one-test.pdf) excludes every carrier whose positive universal binders lie on its right spine. The appendix also excludes [a family of nested callbacks](research/claims/C005.md). The [original question](research/problem.md) remains open here.
+**Partial negative result.** [Theorem 2](output/pdf/one-test.pdf) excludes every carrier whose positive universal binders lie on its right spine. The appendix also excludes [a family of nested callbacks](research/claims/C005.md) and [a positive occurrence of the answer parameter](research/claims/C006.md). The [original question](research/problem.md) remains open here.
 
 ## What passed
 
@@ -10,10 +10,12 @@
 
 ## Remaining gap
 
-Eliminate the cases with a positive universal below two or more arrow domains, or find a construction. One remaining test is T = ((∀B. B → A) → A) → A with free A. Changing the inner result from B to A invalidates the negative occurrence condition.
+Eliminate the cases with a positive universal below two or more arrow domains, or find a construction. One remaining test is T = ∀A. ((∀B. B → A) → A) → A. The proof with free A uses a specific relation. The bound A can be instantiated with arbitrary relations.
 
 ## Ownership
 
 [The next replay](results/stages.md) covers thirteen declarations. The checked attempts on branches codex/tlca-17-{sources,split,pure,mendler,tags,nested} are recorded in [the index](research/INDEX.md). Their individual writer assignments are released to the integrator. [Issue 1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/1) tracks the missing primary text. The source and task records are specific to this repository.
 
 [Issue 7](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/7) uses two stages of tag availability and typing of C to exclude the original boundary example. Its branch was codex/tlca-17-worlds at base e3502c5, session 17-G.
+
+[Issue 8](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/8) uses a four-place relation on answer bits. Session 17-H used codex/tlca-17-lattice at base 35ed33d. [Verification](results/four.md) covers fifteen public declarations. The completed writer assignments for issues 7 and 8 are released to the integrator.

@@ -20,3 +20,7 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## A nested callback
 
 [Early](FrontierResearch/Worlds/Early.lean) combines a local predicate with the full test. [Callback](FrontierResearch/Worlds/Callback.lean) proves the polarity result exported as `callback_bound`. The [single-stage counterexample](FrontierResearch/Tags/Boundary.lean) remains part of the audit. It concerns arbitrary semantic values. The two-stage theorem instead uses the typing derivation of the proposed encoder.
+
+## Four coordinates
+
+[Relation](FrontierResearch/Lattice/Relation.lean) checks typing and arbitrary instantiation for four inputs. [Profile](FrontierResearch/Lattice/Profile.lean) computes the observations and their independence from the term arguments. [Selection](FrontierResearch/Lattice/Selection.lean) compares responses at full profiles. [Support](FrontierResearch/Lattice/Support.lean) handles the larger set of inputs allowed by a smaller set of tags. [Exclusion](FrontierResearch/Lattice/Exclusion.lean) gives the witness and contradiction. The root exports `square_bound` and `square_controls`.

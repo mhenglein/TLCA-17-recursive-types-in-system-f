@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). The appendix excludes another family with nested quantifiers. The general question remains open.
+[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). The appendix treats two further cases. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -274,4 +274,75 @@ the failure of $x$ there. \hfill$\square$
 \small
 \lean{Worlds/Early}{typing} and \lean{Worlds/Callback}{exclude} check this proof.
 The case $K=P(A)$ has positive $A$ and remains outside both tests.
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{6 \quad A callback that returns the answer parameter}
+\small
+\textbf{Theorem 4.} There is no such embedding for
+$T=(P(A)\To A)\To A$ with $A$ free.
+
+\textbf{Proof.} Use four copies of the model. At $A$ observe a bit, 1
+if the value contains $o$, 0 otherwise. Require the four bits to satisfy
+\[
+                    a+b=c+d \quad\text{in the natural numbers.}
+\]
+Arrows send related inputs to related outputs coordinate by coordinate.
+At each universal use the same tag across the four copies and any relation
+containing the all-bottom row. All types contain that row, by induction. Type abstraction extends the
+tag and relation assignments. For instantiation substitute the relation of
+the entire supplied type, independently of its tag. Induction on types gives
+substitution, lifting the assignment under each binder. The arrow rules use
+pointwise application and abstraction. Thus typing sends related environments
+to related rows, including for impredicative instances.
+Use three tags, numbered $0,1,2$, namely $\bot,[q_0],[q_1]$.
+
+For a related row of $P(A)$, at each tag the bits balance for arbitrary,
+independent term inputs (choose the full relation). Varying just one input
+cannot change its bit. Each coordinate thus has a profile of three bits.
+The possible profiles are $000,010,001,011,111$ by monotonicity.
+They are realised by bottom, two spikes $[\,\{q_i\}\Rightarrow
+(\varnothing\Rightarrow o)\,]$ for $i=0,1$, their union and $[o]$.
+
+Fix a related row $k:P(A)\To A$. The change in its output bit from the
+bottom response depends only on the input profile, equally at every
+coordinate. Indeed put two representatives with the same profile on
+opposite sides of the equation and bottom elsewhere. Subtract the equation
+for all bottoms. This compares any opposite pair, hence all coordinates.
+The common change is 0 or 1 by monotonicity. The two spikes balance against
+their union and bottom, so their changes sum to the change for the union.
+
+If a spike gives change 1, retain its tag. Otherwise retain tag 1.
+Always retain 0. Consider inputs that are related only on these retained tags.
+We show $k$ still preserves the relation. In the first
+case a true bit at the selected tag on bottom input forces inclusion of
+its spike. Indeed the outer finite requests are consequences of the
+private token and the inner requests are empty. Apply the arrow rule. A false bit for all inputs allows
+adding the other spike by union to obtain precisely the other spike's profile.
+Thus monotonicity forces the change to equal the selected bit. In the
+second case a false default bit allows adding both spikes to get profile
+$011$ with zero change. A true default bit forces $111$ by monotonicity. So the change
+is the default bit times the change for $111$. In either case the changes
+balance and the bottom responses already balance.
+
+At $P(T)$ take a row that requires $q_0$ in the tag. On success ignore
+the term input and give the callback the tag 2 spike in coordinate one,
+bottom elsewhere. On failure return bottom. These are model values by
+Section 4. The guard tests one token, and application to a fixed argument
+uses only finitely many observations for each output token.
+
+With only 0 and 2 the guard fails. With only 0 and 1 the four inputs
+given to the callback have all bits zero at both tags, for all term inputs.
+Hence every related callback gives balanced answers. With all three tags,
+take the same callback $p\mapsto p\,[q_1]\,\bot$ in every coordinate. It
+preserves balance by the test at 2, yet applied to those inputs gives $1000$.
+
+Typing $C$ makes its output row related at $T$ in both smaller worlds.
+Each callback row related in the full world remains related in at least
+one smaller world by the argument above. Applying the output there proves
+balance for that callback. Thus the output is related in the full world.
+Typing $D$ there contradicts coordinatewise soundness of conversion. \hfill$\square$
+
+\small
+\lean{Lattice/Support}{preserve} and \lean{Lattice/Exclusion}{exclude}
+check the two key steps. Binding $A$ would require other answer relations.
 \end{document}
