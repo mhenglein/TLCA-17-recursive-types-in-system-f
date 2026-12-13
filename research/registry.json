@@ -551,6 +551,65 @@
       "reviews": [
         "reviews/six.md"
       ]
+    },
+    {
+      "id": "A018",
+      "title": "Test finite specialization through one shared table",
+      "status": "abandoned",
+      "path": "research/approaches/A018.md",
+      "owner": "17-R",
+      "next_step": "Allow different demands at different calls without losing the open law.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C013"
+      ],
+      "evidence": [
+        "notes/instances.md"
+      ],
+      "reviews": [
+        "reviews/instances.md"
+      ]
+    },
+    {
+      "id": "A019",
+      "title": "Choose finite tests from the two programs",
+      "status": "completed",
+      "path": "research/approaches/A019.md",
+      "owner": "17-S",
+      "next_step": "Test how to admit a binder of both signs.",
+      "depends_on": [
+        "C002",
+        "C013"
+      ],
+      "evidence": [
+        "notes/polar.md",
+        "formal/FrontierResearch/Instances/Variance.lean",
+        "formal/FrontierResearch/Instances/Program.lean"
+      ],
+      "reviews": [
+        "reviews/instances.md"
+      ]
+    },
+    {
+      "id": "C015",
+      "title": "Exclude every carrier for a restricted set of type applications",
+      "status": "established",
+      "path": "research/claims/C015.md",
+      "owner": "17-S",
+      "next_step": "Study what the receiving quantifier requires of an instance.",
+      "depends_on": [
+        "A019"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Instances/Bound.lean",
+        "formal/FrontierResearch/Instances/Controls.lean",
+        "formal/FrontierResearch.lean",
+        "results/instances.md"
+      ],
+      "reviews": [
+        "reviews/instances.md"
+      ]
     }
   ]
 }

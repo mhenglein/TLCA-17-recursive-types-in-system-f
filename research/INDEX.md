@@ -74,6 +74,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-Q
   - Next: Identify a replacement for the independent input condition.
 
+- [A018: Test finite specialization through one shared table](../research/approaches/A018.md) (abandoned)
+  - Owner: 17-R
+  - Next: Allow different demands at different calls without losing the open law.
+
+- [A019: Choose finite tests from the two programs](../research/approaches/A019.md) (completed)
+  - Owner: 17-S
+  - Next: Test how to admit a binder of both signs.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -127,6 +135,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C014: Exclude a callback taking a closed prenex argument](../research/claims/C014.md) (established)
   - Owner: 17-Q
   - Next: Test the need for answer-independent arguments.
+
+- [C015: Exclude every carrier for a restricted set of type applications](../research/claims/C015.md) (established)
+  - Owner: 17-S
+  - Next: Study what the receiving quantifier requires of an instance.
 
 ## Experiments
 

@@ -15,7 +15,7 @@ The checker builds the Lean library, compares named declarations to [the exact a
 - The carrier bound uses a different interpretation of type application. [Meaning](FrontierResearch/Tags/Meaning.lean) passes an extra tag. [Conversion](FrontierResearch/Tags/Conversion.lean) validates βη under arbitrary closed values. [Typing](FrontierResearch/Tags/Typing.lean) interprets all quantified instantiations. [Spine](FrontierResearch/Tags/Spine.lean) bounds the support of failure. [Witness](FrontierResearch/Tags/Witness.lean) needs one more tag. [Bound](FrontierResearch/Tags/Bound.lean) combines the results.
 - [Public declarations](FrontierResearch.lean) include inhabited identity and reverse embeddings, a capture check and negative controls. The proof of separation uses a filter model instead of invoking confluence. The standard Lean axioms listed in the inventory pertain to the metatheory. There are no admitted object-language rules.
 
-The proof covers one strictly positive scheme and restricts the carrier for the negative conclusion. It does not establish non-definability for arbitrary carriers.
+The proofs concern one strictly positive scheme. Each negative result restricts either the carrier or the two programs. No result removes both restrictions.
 
 ## A nested callback
 
@@ -54,3 +54,9 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 [Relation](FrontierResearch/Six/Relation.lean) checks the typing rules for six entries. [Argument](FrontierResearch/Six/Argument.lean) proves that five entries can be copied at a closed prenex type. [Balance](FrontierResearch/Six/Balance.lean) compares observations on the five protected entries. [Guard](FrontierResearch/Six/Guard.lean) constructs lower and upper bounds and [Drop](FrontierResearch/Six/Drop.lean) proves that an arbitrary callback still passes when one tag is omitted. [Carrier](FrontierResearch/Six/Carrier.lean), [Probe](FrontierResearch/Six/Probe.lean) and [Bound](FrontierResearch/Six/Bound.lean) give the embedding contradiction. See `independent_argument` and `independent_controls`.
 
 [Infinite](FrontierResearch/Six/Infinite.lean) proves that the previous finite-row condition really does fail for the Church numeral argument in the four-place interpretation. [Missing](FrontierResearch/Six/Missing.lean) checks that the new six-place relation can strictly enlarge when one tag is dropped. The exports are `numeral_rows` and `strict_restriction`.
+
+## Restrictions on instantiation
+
+[Program](FrontierResearch/Instances/Program.lean) defines `uses us k m`. The list us contains the fixed instances to use under k layers of type abstraction. A variable always qualifies. A compound must come from this list after weakening, and its binders must each have a single sign. Type annotations on term abstractions need no such test.
+
+[Table](FrontierResearch/Instances/Table.lean) proves finiteness at arbitrary types for each finite table of the given kind. [Variance](FrontierResearch/Instances/Variance.lean) proves stability at the selected instances. [Bound](FrontierResearch/Instances/Bound.lean) uses just the open left inverse. [Controls](FrontierResearch/Instances/Controls.lean) checks an inhabited reverse pair, index shifts, and a mixed binder whose relation really changes. The public statements are `instance_bound`, `instance_controls` and `mixed_binder_changes`.

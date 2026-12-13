@@ -2,7 +2,7 @@
 
 [Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
-**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. The unrestricted problem remains open.
+**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. [Theorem 9](research/claims/C015.md) applies to every finite carrier if the two programs use only the type arguments described below. The unrestricted problem remains open.
 
 ## What does the test ask?
 
@@ -47,6 +47,15 @@ The [word argument](research/claims/C009.md) rules out ∀A. ((Pⁿ(A) → A) �
 The [finite count](notes/fibre.md) handles the eighth and ninth rows without restricting how often a callback runs. It counts the different results of a test at one type argument. An encoder with a decoder would force infinitely many such results. At the Church numeral type N in the tenth row there really are infinitely many distinct tests. The [six-input proof](research/claims/C014.md) uses five input positions that can copy each other, plus a sixth that can vary. This lets the callback omit one of two trial tags. The last row combines an independent N with another argument that depends on A.
 
 A second [necessary condition](research/claims/C001.md) says that a representation would yield two maps on T whose composite is the identity in only one order. Ruling out that behavior for every T remains a conjecture.
+
+## What must the two programs do?
+
+In a type application such as `f[U]`, U is the type argument. [Theorem 9](research/claims/C015.md) leaves T unrestricted. To satisfy the equation, at least one program must supply a compound type argument that does one of two things.
+
+- It refers to a type variable introduced by a surrounding type abstraction in the program. For example, `ΛB. ... f[B → B] ...` does this.
+- It has a quantifier whose bound variable occurs both positively and negatively. The fixed instance `∀B. B → B` does this.
+
+The [proof](notes/polar.md) chooses finitely many tests from the two programs. A [checked counterexample](formal/FrontierResearch/Instances/Controls.lean) shows where a direct extension fails. The presence of one of these type arguments does not establish an embedding.
 
 ## Check the result
 
