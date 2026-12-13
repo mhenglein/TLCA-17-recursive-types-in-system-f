@@ -130,6 +130,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AE
   - Next: Find an invariant of isomorphism and test how much of it is retained by a one-sided retraction.
 
+- [A032: Recover positions from order and distinguish the one-sided test](../research/approaches/A032.md) (completed)
+  - Owner: 17-AF
+  - Next: Test the proposed count of all type binders under one-sided retractions.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -227,6 +231,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C025: One Scott computation forces mutual retractions and a proper self-retraction](../research/claims/C025.md) (established)
   - Owner: 17-AE
   - Next: Exclude G(N) as a retract of arbitrary closed N, or prove another general obstruction for the original equation.
+
+- [C026: Open inverses match spine binders and exclude an isomorphism at P](../research/claims/C026.md) (established)
+  - Owner: 17-AF
+  - Next: Determine how reusing a callback affects possible binder counts for a retraction.
 
 ## Experiments
 

@@ -8,6 +8,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 - Urzyczyn, [Problem 21](https://tlca.di.unito.it/opltlca/problem21.pdf), p. 1, submitted 2007. The final paragraph suggests the mutual-retraction route. The matching problem is separate.
 - Laurent Régnier and Paweł Urzyczyn, [Retractions of Types with Many Atoms](https://arxiv.org/abs/cs/0212005), IML report attributed to 2001 by TLCA, corrected September 2002, arXiv v1 on 5 December 2002. [Pages 1–3](https://arxiv.org/pdf/cs/0212005#page=3) distinguish arbitrary term environments from combinators. Their ≤ requires combinators in an empty term context. Conjecture 1.1 concerns embeddings. Their example of a prospective obstruction is μa.∀b.(b → a). Page 3 also reports the earlier β depth bound for b → T.
 - [Pages 13–15](https://arxiv.org/pdf/cs/0212005#page=13), Example 5.1 invalidates a simple rank argument. Proposition 5.3 sketches free-variable inclusion, which says nothing for closed types. Conjecture 5.4 concerns mutual retractions with environments. Conjecture 5.5 asks whether each self-retraction reverses. Proposition 5.6 gives a conditional implication. Proposition 4.6 is about simple types.
+- [Type isomorphisms](isomorphism.md) records the pure System F classification of Bruce and Longo as presented by Di Cosmo, the version with products, and the precise restriction of the mutual-retraction question used in Theorem 20.
 
 ## Recursive and iterative presentations
 

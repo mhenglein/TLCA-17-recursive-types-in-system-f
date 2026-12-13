@@ -82,6 +82,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 19](research/claims/C025.md) connects these three exclusions to one open Mendler computation for G(X) = ∀A.A→(X→A)→A. A decoder must recover any variable of type G(N). At result type N it gives a predecessor p with p (s n) = n, while no s n can be zero. It also forces embeddings both ways between N and G(N). Whether mutual retractions always imply isomorphism is the separate [conjecture mentioned in Problem 21](https://tlca.di.unito.it/opltlca/problem21.pdf).
 
+[Theorem 20](research/claims/C026.md) proves that inverse maps preserve the number of universal binders on the result path. This [known consequence of isomorphism theory](sources/isomorphism.md) rules out any isomorphism between T and P(T). A one-way embedding can decrease this count. Whether P(T) embeds into T remains open here.
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result

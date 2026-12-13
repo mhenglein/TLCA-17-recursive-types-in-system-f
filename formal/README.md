@@ -114,3 +114,9 @@ The main embedding test uses the strictly positive P. The later case test also f
 [Rule](FrontierResearch/Scott/Rule.lean) checks G(X) = ∀A.A→(X→A)→A and the result choice G(N). The constructor must retain any variable of type G(N). [Case](FrontierResearch/Scott/Case.lean) obtains the two equations at E and [Predecessor](FrontierResearch/Scott/Predecessor.lean) uses N as result, constructs the reverse retraction and proves reflection under binary policies. See `scott_from_mendler`, `scott_mutual`, `scott_predecessor` and `scott_reflects`.
 
 The theorem `no_scott_rule` applies the earlier carrier exclusions, using the same closed N for both positions. [Control](FrontierResearch/Scott/Control.lean) checks an inhabited example with different position types and an operation that fixes both constructors but fails on a variable. See `scott_controls`.
+
+## Counting type arguments under an isomorphism
+
+[Prime](FrontierResearch/Axes/Prime.lean) and [Order](FrontierResearch/Axes/Order.lean) recover argument positions from inclusion between closed values. [Probe](FrontierResearch/Axes/Probe.lean) identifies universal positions at just one tag. [Programs](FrontierResearch/Axes/Programs.lean) applies the count to programs with free type parameters. See `iso_position`, `iso_spine`, `iso_obstruction` and `iso_escape`.
+
+[Example](FrontierResearch/Axes/Example.lean) tests the exchange of two type arguments and a one-sided embedding with fewer result binders. See `iso_controls`.

@@ -1096,6 +1096,52 @@
       "reviews": [
         "reviews/scott.md"
       ]
+    },
+    {
+      "id": "A032",
+      "title": "Recover positions from order and distinguish the one-sided test",
+      "status": "completed",
+      "path": "research/approaches/A032.md",
+      "owner": "17-AF",
+      "next_step": "Test the proposed count of all type binders under one-sided retractions.",
+      "depends_on": [
+        "C001",
+        "C002",
+        "C003",
+        "C025"
+      ],
+      "evidence": [
+        "notes/axes.md",
+        "sources/isomorphism.md",
+        "formal/FrontierResearch/Axes/Tokens.lean",
+        "formal/FrontierResearch/Axes/Prime.lean"
+      ],
+      "reviews": [
+        "reviews/axes.md"
+      ]
+    },
+    {
+      "id": "C026",
+      "title": "Open inverses match spine binders and exclude an isomorphism at P",
+      "status": "established",
+      "path": "research/claims/C026.md",
+      "owner": "17-AF",
+      "next_step": "Determine how reusing a callback affects possible binder counts for a retraction.",
+      "depends_on": [
+        "A032"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Axes/Order.lean",
+        "formal/FrontierResearch/Axes/Probe.lean",
+        "formal/FrontierResearch/Axes/Count.lean",
+        "formal/FrontierResearch/Axes/Programs.lean",
+        "formal/FrontierResearch/Axes/Example.lean",
+        "formal/FrontierResearch.lean",
+        "results/axes.md"
+      ],
+      "reviews": [
+        "reviews/axes.md"
+      ]
     }
   ]
 }

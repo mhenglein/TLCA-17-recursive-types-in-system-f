@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 exclude prenex types and some nested types for the Scott operator. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 test the Scott operator. Theorem 20 excludes isomorphisms for $P$, leaving the one-way question open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -1830,4 +1830,139 @@ other way of recovering $x$.
 \lean{Scott/Predecessor}{reverse},
 \lean{Scott/Predecessor}{proper}, \lean{Scott/Predecessor}{reflect}
 and \lean{Scott/Control}{twoForms}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{31 \quad How many type arguments can an isomorphism move?}
+Follow the result of each arrow and the body of each universal until a
+variable is reached. Number these argument positions from zero. Write $b(A)$
+for the number of universal positions. Count even unused binders. Ignore all positions inside arrow domains.
+
+\textbf{Theorem 20.} Let $c:A\To B$ and $d:B\To A$ have no free term
+variables. Allow free type parameters and arbitrary instantiation.
+If $d(c\,x)=_{\beta\eta} x$ and $c(d\,y)=_{\beta\eta}y$ on variables,
+then $b(A)=b(B)$. In particular $P(T)$ and $T$ are never isomorphic.
+
+This follows from the known classification of Bruce and Longo
+(\href{\repo/blob/main/sources/isomorphism.md}{Di Cosmo, Tables 1--2}).
+The following direct proof identifies what a single retraction would have to do.
+
+\textbf{Proof.} Use Section 4 with every type parameter tagged by $\bot$.
+Candidates play no role in evaluating a term. We will keep these same tags throughout.
+The open equations give mutually inverse maps $f,g$ on \emph{all} token sets closed under entailment,
+even those that fail the typing tests. Both maps are monotone,
+so $f$ is an order isomorphism for inclusion. We first recover positions
+using only this order.
+
+A token $a$ has a finite list of requests $U_i(a)$ at each position $i$.
+Set $U_i(o)=[]$, $U_0(U\Rightarrow a)=U$ and $U_{i+1}(U\Rightarrow a)=U_i(a)$.
+Let $q_i$ request only $o$ at $i$ and nothing elsewhere. Put
+\[
+ Q_i=[q_i]=\{a:o\in[U_i(a)]\},\qquad
+ E_i=\{a:U_i(a)\ne\varnothing\}.
+\]
+Indeed $a$ entails $b$ exactly when $U_i(a)\subseteq[U_i(b)]$ for
+all $i$. Successive inversion proves necessity. Conversely choose $d$ so that
+after $d$ results both tokens are $o$. Induct on $d$. At zero use reflexivity.
+At $d+1$ the hypotheses at $i+1$ are exactly those for the two tails
+at $i$. Apply induction to the tails and the arrow rule with the hypothesis
+at zero. This proves the displayed formula for $Q_i$.
+A nonempty list cannot be supported by an empty one, so $E_i$ is closed
+too. In particular $q_j\in E_i$ exactly when $i=j$.
+
+Call a nonempty proper value $V$ prime if
+$X\cap Y\subseteq V$ forces $X\subseteq V$ or $Y\subseteq V$.
+This is an order property since intersection is the greatest lower bound.
+Both $Q_i$ and $E_i$ are prime. Indeed, given $a\in X\setminus V$ and
+$a'\in Y\setminus V$, concatenate the two lists at each position.
+Only finitely many lists are nonempty, so this gives a token entailed
+by both. It still fails the test for $V$: two empty lists stay empty,
+and a request entailing $o$ would already occur in one of the two.
+
+If $a\in V$ for a prime $V$, then $q_j\in V$ for some $j$ with
+$U_j(a)\ne\varnothing$. To see this, split $a$ into tokens with just
+one nonempty position each. Indeed $b$ is in the intersection of the parts' principal
+values exactly when it supports every nonempty list of $a$, equivalently
+$b\in[a]$. There is at least one part, since otherwise $a$ entails $o$ and
+$V=H$. We have $[a]\subseteq V$ by closure. Repeated binary primality
+puts one part's whole principal value in $V$.
+The token of that part entails $q_j$ since $o$ entails every request.
+
+Thus every prime contains a $Q_j$, and these are exactly the minimal primes
+by incomparability. Also $E_i$ is the greatest prime whose sole minimal
+prime below it is $Q_i$. Indeed the previous paragraph puts every token
+of such a prime in $E_i$. Conversely $E_i$ has precisely this property.
+So $f$ permutes the $Q_i$ and carries the $E_i$ by the same permutation.
+
+\small
+\lean{Axes/Tokens}{split}, \lean{Axes/Prime}{supported},
+\lean{Axes/Prime}{maximal} and \lean{Axes/Order}{Iso.paired}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{32 \quad A test for a universal binder}
+Continue the proof of Theorem 20. Use only tag $\bot$, allowing every
+candidate containing $\bot$ there. Give all free type variables the
+candidate $L=\{\bot,Q_0\}$. Thus an arrow tests all passing arguments,
+and a universal tests its result at $\bot$ for every candidate of its
+bound variable. This is the singleton choice of allowed tags in Section 4.
+All type expressions, including open compound instances, have tag $\bot$.
+Their interpretations contain $\bot$ by induction, so every instance is
+allowed. Interpreting a substitution replaces a variable's candidate by
+the interpretation of the supplied type, by induction through arrows and
+fresh binders. Thus the typing argument applies with no restriction on
+instantiation. We claim
+\[
+ E_i\text{ passes at }A\quad\Longleftrightarrow\quad
+ i\text{ is a universal position of }A .
+\]
+Application gives $E_{i+1}\,X=E_i$, since the first list may be empty.
+Also $E_0\,\bot=\bot$, whereas $E_0\,X=H$ for nonempty $X$: a single
+token of $X$ meets a nonempty request. At a universal, the tag is always
+$\bot$. Thus the forward passage through earlier positions takes $E_i$
+to $E_0$, and the selected universal returns $\bot$. This proves sufficiency
+for any assignment of candidates.
+
+For necessity, choose $L$ at every universal in a rejection test, both
+before and after position $i$. Supply $\bot$ at earlier term arguments.
+Every type rejects $H$: supply $\bot$ at every arrow, use $L$ at each
+universal, and $H$ persists to the final variable where $H\notin L$. Under this fixed assignment every type also admits some
+nonempty value. Take $Q_0$ for a variable, a constant returning a nonempty
+passing value for an arrow, and $E_0$ for a universal. This last witness
+works for every candidate, as the universal requires. These are raw values.
+No term inhabitant is needed. So a term position at $i$ can force $H$
+by supplying a nonempty argument. If the path ends too soon, no $E_j$
+passes at the final variable. Each contains $q_j$ and differs from $Q_0$.
+For $j>0$ it lacks $q_0$. For $j=0$ it contains the token requesting
+$q_0$ alone at zero, which $Q_0$ excludes since $q_0$ does not entail $o$.
+
+Typing of $c$ now sends each universal position of $A$ to one of $B$.
+The permutation gives distinct positions. Typing of $d$ gives the reverse
+inequality. Finally $b(P(T))=1+b(T)$, as required. \hfill$\square$
+
+\textbf{Where the proof stops.} With just $d(c\,x)=x$ the map $f$ is
+still injective. If it sends each $E_i$ of a universal position of $A$
+to \emph{some} $E_j$, the counting argument still gives $b(A)\le b(B)$.
+Hence any encoding of $P(T)$ into $T$ must fail this condition.
+One-sided embeddings can fail it. For $V=\forall X.\forall Y.X\To X$ use
+$z=\Lambda X.\Lambda Y.\lambda x:X.x$. The maps $l,e$ of Section 30
+embed $V$ into $G(V)$ with $e(l\,v)=v$, yet $b(V)=2$ and $b(G(V))=1$.
+By contrast, exchanging the two type arguments gives an actual isomorphism
+from $V$ to $\forall X.\forall Y.Y\To Y$.
+
+For $P(T)$ the reverse embedding already exists by Section 2.
+Thus for this pair, the implication from mutual retractions to isomorphism
+is equivalent to excluding $P(T)$ as a retract of $T$. The two retractions
+may use four terms. Here each is closed in term variables, a special case
+of the environments allowed in Problem 21. The identity on a fresh variable
+gives the usual equation on composites by abstraction. For the converse,
+apply that equation to the variable and reduce. Lean types the maps separately
+and admits raw $\beta\eta$ conversion, so the exclusion also covers typed conversion.
+We have not proved the
+implication, even in this special case.
+
+\small
+\lean{Axes/Probe}{detects}, \lean{Axes/Count}{positions},
+\lean{Axes/Programs}{invariant}, \lean{Axes/Programs}{localBridge}
+and \lean{Axes/Example}{strict}.
 \end{document}
