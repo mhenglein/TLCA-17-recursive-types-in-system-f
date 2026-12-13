@@ -58,6 +58,8 @@ Evaluate only at the head. Contract ordinary term and type β redexes along the 
 
        routeᵢ : ∀E.(E→Aᵢ)→Zᵢ→H E→Aᵢ.
 
+   This signature is a typing rule for **auxiliary syntax**. From E well formed, a:E→Aᵢ, n:Zᵢ and t:H E it forms the expression routeᵢ[E] a n t of type Aᵢ. There is no definition using n[E] at the abstract type Zᵢ. The two ordinary functions giving the readings have different domains. In the first, n:N and n[E] is legal. In the second, n:O and only (d₀ n)[E] is used. The evaluator allocates names in a metamathematical argument. It requires no polymorphic name generator in System F.
+
    Return k[Zᵢ] jᵢ vᵢ. In jᵢ replace the domain N by Zᵢ. Replace n[A] h by routeᵢ[A] id n h. Replace a (n[E] t) by routeᵢ[E] a n t, with t = λq.b (h (carry q)). Nothing else changes. The private operation occurs only fully applied.
 
 2. **Route.** At routeᵢ[E] a n t introduce a fresh free variable y:E. Record i, E, n and t with this y, and return a y. No reduction rule unfolds y in the auxiliary evaluator.
@@ -136,6 +138,8 @@ It follows that the step has **literal N** in the auxiliary syntax.
 ## Following the recursive argument
 
 Start with e₀ = r c where c is the modified C p above. After obtaining s[N] f u q, discard the diagnostic copy of the history. Set the next expression to u c, retaining the main history. This is well typed since u:N→Y. Its first reading is again ≃ r (C p) by congruence. Each iteration maintains the same main context extended only by the stated records.
+
+For every finite main history, expanding its variables in order leaves only p and s in the first free term context, and p, s, d₀, v₀ in the second. Indeed the claim is immediate for the empty history. Each vᵢ maps to a fixed earlier variable, and each y maps to applications of earlier expressions with an ordinary type argument. The operation templates leave no free names beyond these contexts. The type context in both cases contains only Y after expanding all Zᵢ. The diagnostic uses a separate extended context that is thrown away. Thus in the first reading the copy of c at any stage reduces to C p, irrespective of previously saved entries. The new u need only have first reading **code-convertible** to r, which follows by comparing the third argument after the free head s, counting the type code first. This suffices for the induction by congruence of untyped conversion.
 
 In fact write eᵢ = tᵢ c, where t₀ = r and tᵢ₊₁ is the u just obtained. Let a bar denote the second reading. In one fixed open context with p, s, v₀ and d₀, the finite sequence of head steps at stage i gives
 

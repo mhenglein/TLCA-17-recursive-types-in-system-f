@@ -128,6 +128,8 @@ A preliminary rewrite stopped before reaching the tag of the type application. E
 
 The theorem `fresh_no_calls` has a syntactic conclusion. It excludes the infinite sequence, with no antecedent asserting the proposed open equation. It does not prove that such a sequence must exist if the original equation holds. That argument is in [C069](../research/claims/C069.md) and the [review](../reviews/recursive-call.md#fresh-field-readings).
 
+At [3b09291](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/3b09291a5d1db19edc104c4b91d0457ac9449192) the committed-source reproduction checked 905 files in a clean copy. All 35 infrastructure tests and 380 example checks passed. The formal entry in this ordinary receipt is `NOT_RUN`. The 318-name comparison and full fresh replay above cover the same proof sources. Receipt SHA-256 was `e1a93d89852ee98882dd65a22f716229e6426a9d58680d0cfd5ada83b95847fb`. The [integration issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) records the public main revision and CI results.
+
 ### Additional files outside the root
 
 From `formal/` after the main build, run
