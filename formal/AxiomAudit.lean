@@ -43,3 +43,7 @@ import FrontierResearch
 #print axioms FrontierResearch.recursor_site_required
 #print axioms FrontierResearch.receiver_controls
 #print axioms FrontierResearch.pair_family_finite
+#print axioms FrontierResearch.halving_controls
+#print axioms FrontierResearch.halving_exact
+#print axioms FrontierResearch.halving_infinite
+#print axioms FrontierResearch.halving_fails

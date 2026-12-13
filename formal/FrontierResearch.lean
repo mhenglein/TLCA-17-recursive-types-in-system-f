@@ -1,3 +1,4 @@
+import FrontierResearch.Halving.Bound
 import FrontierResearch.Rectangles.Bound
 import FrontierResearch.Algebra.Typing
 import FrontierResearch.Algebra.Controls
@@ -298,5 +299,27 @@ values range independently over the entire model. -/
 theorem pair_family_finite {l} (ok : Instances.TableOK l) (m : Nat) (t : Ty) :
     Instances.ready (Square.interp (Rectangles.allow m l) t Instances.start) :=
   Rectangles.complete ok t (fun _ => Instances.readyLeast)
+
+/-- A single closed type application. It passes in a policy admitting
+all relations at the default tag. -/
+theorem halving_controls :
+    Has 0 [] Halving.test Halving.testType ∧
+    Halving.TagsOK (Fibre.policy True) ∧
+    Instances.Passes (Fibre.policy True) Halving.testType Halving.test :=
+  ⟨Halving.typed,Halving.positive⟩
+
+theorem halving_exact {W} (w : Halving.TagsOK W)
+    (p : Instances.Passes W Halving.testType Halving.test) (i j : Nat) :
+    Halving.pairRel W (Numerals.numeral i) (Numerals.numeral j) ↔ i = j :=
+  Halving.exactOnCounts w p i j
+
+theorem halving_infinite {W} (w : Halving.TagsOK W)
+    (p : Instances.Passes W Halving.testType Halving.test) :
+    ¬ Fibre.Few (Halving.pairRel W) :=
+  Halving.infinite w p
+
+theorem halving_fails {l} (ok : Instances.TableOK l) (m : Nat) :
+    ¬ Instances.Passes (Rectangles.allow m l) Halving.testType Halving.test :=
+  Halving.fails ok m
 
 end FrontierResearch
