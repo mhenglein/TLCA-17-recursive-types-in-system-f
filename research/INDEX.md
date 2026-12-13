@@ -196,7 +196,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A048: Recover a two-input selector by increasing unions](../research/approaches/A048.md) (completed)
   - Owner: 17-selector-unions
-  - Next: Find a simultaneous predicate for the identity and selector tags.
+  - Next: Use C043 for the mixed case. Test arbitrary finite positive arities.
+
+- [A049: Change the recursive call at the word carrier](../research/approaches/A049.md) (completed)
+  - Owner: 17-child-transform
+  - Next: Test the remaining handler head under the two open equations.
+
+- [A050: Recover two selector predicates together](../research/approaches/A050.md) (completed)
+  - Owner: 17-mixed-selectors
+  - Next: Test whether a finite family of literal selectors can share one policy.
 
 ## Claims
 
@@ -358,13 +366,25 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C041: The two-input selector as a closed component at either sign](../research/claims/C041.md) (established)
   - Owner: 17-selector-unions
-  - Next: Test both signs of more than one closed component.
+  - Next: Use C043 for the mixed case. Test arbitrary finite positive arities.
+
+- [C042: A successful supplied call must start with the handler at the word carrier](../research/claims/C042.md) (established)
+  - Owner: 17-child-transform
+  - Next: Review the proposed extension from the direct case to arbitrary successors at this carrier.
+
+- [C043: Two different selectors at both signs](../research/claims/C043.md) (established)
+  - Owner: 17-mixed-selectors
+  - Next: Extend the simultaneous cuts to arbitrary finite positive selector arities.
 
 ## Experiments
 
 - [E001: Check the word reader programs on open inputs](../experiments/records/E001.md) (completed)
   - Owner: 17-AU
   - Next: Use open-input controls for any proposed changed handler.
+
+- [E002: Test changed calls and word readers on open inputs](../experiments/records/E002.md) (completed)
+  - Owner: 17-child-transform
+  - Next: Keep the variable and changed-type controls when testing new readers.
 
 ## Questions
 

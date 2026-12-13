@@ -9,6 +9,15 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E002",
+      "command": [
+        "{python}",
+        "experiments/child-transform/check.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }

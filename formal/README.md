@@ -210,3 +210,11 @@ The [probe](FrontierResearch/Growth/Probe.lean) gives `growth_probe` and `growth
 ## A selector at both signs
 
 [Increasing unions](FrontierResearch/SelectorUnions/Chains.lean) and [recovery](FrontierResearch/SelectorUnions/Recovery.lean) give the exact predicate at the two-input selector. [Law](FrontierResearch/SelectorUnions/Law.lean) verifies `selector_fixed`, `selector_both` and `selector_exclusion`. The [controls](FrontierResearch/SelectorUnions/Control.lean) distinguish increasing from arbitrary unions and exhibit both signs, an open type instance under binders, and four closed inhabitants. [C041](../research/claims/C041.md) requires safe negative binders in the carrier.
+
+## Two selectors together
+
+[Theorem 38](../research/claims/C043.md) uses the new exports from `mixed_recovery` through `mixed_option`. [Bounds](FrontierResearch/MixedSelectors/Bounds.lean) and [Tags](FrontierResearch/MixedSelectors/Tags.lean) solve both coordinates with cuts at partial tags. [Law](FrontierResearch/MixedSelectors/Law.lean) covers every actual type argument and [Boundary](FrontierResearch/MixedSelectors/Boundary.lean) rejects the two old policies combined literally. [Inhabited](FrontierResearch/MixedSelectors/Inhabited.lean) supplies a closed value and both typed programs. The conclusion refutes the open rule under the two structural conditions.
+
+## Changing a call
+
+[Theorem 39](../research/claims/C042.md) is an ordinary proof. The six exports from `changed_typed` through `changed_zero` cover the indicated family, base and child heads of the successor and case operations in an extra term context. In [Point](FrontierResearch/ChildTransform/Point.lean) the answer is the carrier itself. [Head](FrontierResearch/ChildTransform/Head.lean) uses the original answer E. The paper supplies the head analysis of Q, decoding and the relational comparisons connecting these results. There is no Lean theorem of the entire transfer here.

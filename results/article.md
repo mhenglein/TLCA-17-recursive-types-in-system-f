@@ -1,6 +1,6 @@
 # Article and combined verification
 
-13 December 2026 · [issue 51](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/51) · [previous public main](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/deff940ad87dfbfa9c63485da4499af9533a0584) · [working paper](../output/pdf/one-test.pdf) · [editable source](../paper/one-test.tex)
+13 December 2026 · [issue 51](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/51) · [previous public main](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/deff940ad87dfbfa9c63485da4499af9533a0584) · [working paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0edce84364420a300a5dbde955aaedfadb403841/output/pdf/one-test.pdf) · [editable source](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0edce84364420a300a5dbde955aaedfadb403841/paper/one-test.tex)
 
 ## Proof inputs
 
@@ -19,8 +19,8 @@ The prior [80-page edition](https://github.com/mhenglein/TLCA-17-recursive-types
 
 | File | SHA-256 |
 | --- | --- |
-| [LaTeX](../paper/one-test.tex) | `513650c20e7f500dc36565af4764ec10df94758a28796d0b0439fde87230d043` |
-| [PDF](../output/pdf/one-test.pdf) | `9fc501021e9675b65e46db57efea26063b6e74e5ea84b39fc97e59a1184f8280` |
+| [LaTeX](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0edce84364420a300a5dbde955aaedfadb403841/paper/one-test.tex) | `513650c20e7f500dc36565af4764ec10df94758a28796d0b0439fde87230d043` |
+| [PDF](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0edce84364420a300a5dbde955aaedfadb403841/output/pdf/one-test.pdf) | `9fc501021e9675b65e46db57efea26063b6e74e5ea84b39fc97e59a1184f8280` |
 
 ## Page guide
 
@@ -45,6 +45,6 @@ The table maps each former page to the new opening page of the corresponding sec
 | 15 | 13 | 31 | 27 | 47 | 40 | 63 | 52 | 79 | 64 |
 | 16 | 15 | 32 | 28 | 48 | 41 | 64 | 53 | 80 | 65 |
 
-The additions start with [Section 81](../output/pdf/one-test.pdf#page=65) and [Section 84](../output/pdf/one-test.pdf#page=68). The [Lean guide](../output/pdf/one-test.pdf#page=71) starts on p. 71. Current links use these pages. Historical evidence with earlier page counts or file hashes now points to the corresponding edition.
+The additions start with [Section 81](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0edce84364420a300a5dbde955aaedfadb403841/output/pdf/one-test.pdf#page=65) and [Section 84](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0edce84364420a300a5dbde955aaedfadb403841/output/pdf/one-test.pdf#page=68). The [Lean guide](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0edce84364420a300a5dbde955aaedfadb403841/output/pdf/one-test.pdf#page=71) starts on p. 71. Current links use these pages. Historical evidence with earlier page counts or file hashes now points to the corresponding edition.
 
 The [public receipt](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/51) records the exact main SHA, final checks and remote readback. Follow-up issues [50](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/50) and [52](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/52) have independent handoffs. No claim about them is part of this release.

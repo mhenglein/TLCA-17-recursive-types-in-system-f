@@ -56,3 +56,7 @@ Related work includes [Abel and Matthes, CSL 2004](https://www.cse.chalmers.se/~
 ## Repository recheck
 
 On 13 December 2026, GitHub README searches returned this project alone for “TLCA 17”, zero hits for “polymorphic retractions” and three for Mendler with “System F”. The other two were [a bibliography](https://github.com/dpndnt/library) and [a collection with separate Agda and Cedille work](https://github.com/ionathanch/scraps). Neither README announced a solution. These queries had fewer than the ten-result limit. A second search of indexed preprint and theorem-proving pages for Mendler, polymorphic retractions, System F and TLCA 17 did not identify a verified full resolution. Index coverage and posting dates may lag.
+
+## Mixed components and changed calls
+
+[Two selectors](mixed-selectors.md) compares Theorem 38 with the source rule and earlier predicate construction. [Changed calls](child-transform.md) covers the ordinary proof of Theorem 39, including β normalization in explicit System F and untyped βη confluence.

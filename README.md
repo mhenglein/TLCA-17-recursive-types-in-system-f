@@ -6,9 +6,9 @@ Can System F define Mendler’s recursive types using βη conversion? **We have
 
 ## What changed
 
-- [Theorem 36](output/pdf/one-test.pdf#page=65) permits negative type choices inside [higher-order inputs](research/claims/C038.md). The same proof fails at the intervening positive choice. [Lemma 4](output/pdf/one-test.pdf#page=67) gives a counterexample to the method.
-- [Theorem 37](output/pdf/one-test.pdf#page=68) allows the selector ∀Z.Z→Z→Z at both signs, when it is the only closed proper component and [negative binders are safe](research/claims/C041.md). Increasing unions suffice even though arbitrary unions fail.
-- Both results use the full open recursion equation. Arbitrary representation types still escape these tests. See the [precise gap](STATE.md#remaining-gap), [earlier results](docs/results.md) and [article comparison](results/article.md).
+- [Theorem 38](output/pdf/one-test.pdf#page=71) excludes the full open rule for types whose only possible closed components are the identity and two-input selector, at either sign, with [safe negative binders](research/claims/C043.md). Lean checks this result.
+- [Theorem 39](output/pdf/one-test.pdf#page=73) restricts changes to a recursive call at one fixed type. The [paper proof and Lean endpoints](research/claims/C042.md) have different scopes. A follow-up on the remaining case is [under review](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/53).
+- Arbitrary representation types still escape these tests. See the [precise gap](STATE.md#remaining-gap), [earlier results](docs/results.md) and [verification](results/call.md).
 
 ## Why this test matters
 
@@ -16,13 +16,13 @@ Can System F define Mendler’s recursive types using βη conversion? **We have
 
 [Régnier and Urzyczyn](https://arxiv.org/pdf/cs/0212005#page=3) proposed testing the operator P(X) = ∀B. B → X. An implementation must store any function of type P(T) in its representation type T and recover the same function. The equation must hold even when the input is a variable. [Theorem 2](research/claims/C008.md) excludes every T with all quantifiers at the front, among others.
 
-[Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Review of Theorem 36](reviews/negchoices.md) · [Review of Theorem 37](reviews/selector.md)
+[Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Review of Theorem 38](reviews/mixed.md) · [Review of Theorem 39](reviews/call.md)
 
 ## Check the result
 
-From a clean checkout with Lean 4.33.1, Git and Python 3.11 or later, run `./formal/check.sh`. It checks the [axiom inventory](formal/audit.json) and replays the proof in the kernel. See the [Lean guide](formal/README.md) and [verification record](results/article.md).
+From a clean checkout with Lean 4.33.1, Git and Python 3.11 or later, run `./formal/check.sh`. It checks the [axiom inventory](formal/audit.json) and replays the proof in the kernel. See the [Lean guide](formal/README.md) and [verification record](results/mixed.md).
 
-Run `python3.12 scripts/check.py --experiments` for the repository checks and the [43 program examples](experiments/records/E001.md). See the [separate results](results/packages.md).
+Run `python3.12 scripts/check.py --experiments` for the repository checks and two groups of program examples with [43](experiments/records/E001.md) and [84](experiments/records/E002.md) checks.
 
 ## Build the working paper
 
@@ -32,6 +32,6 @@ From the repository root with Tectonic 0.17.0, run
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir output/pdf paper/one-test.tex
 ```
 
-For a standalone build, download just [one-test.tex](paper/one-test.tex) and run the same command without `--outdir output/pdf`, using `one-test.tex` as input. The bibliography is in the source. Tectonic may fetch standard packages on first use. [Lean verification](output/pdf/one-test.pdf#page=71) gives the proof map.
+For a standalone build, download just [one-test.tex](paper/one-test.tex) and run the same command without `--outdir output/pdf`, using `one-test.tex` as input. The bibliography is in the source. Tectonic may fetch standard packages on first use. [Lean verification](output/pdf/one-test.pdf#page=80) gives the proof map.
 
 [Citation](CITATION.cff) · [License](LICENSE) · Codex assisted with the research, writing, Lean proofs and internal reviews.

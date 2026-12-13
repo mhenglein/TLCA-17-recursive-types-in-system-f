@@ -1879,7 +1879,7 @@
       "status": "completed",
       "path": "research/approaches/A048.md",
       "owner": "17-selector-unions",
-      "next_step": "Find a simultaneous predicate for the identity and selector tags.",
+      "next_step": "Use C043 for the mixed case. Test arbitrary finite positive arities.",
       "depends_on": [
         "C031",
         "C039"
@@ -1900,7 +1900,7 @@
       "status": "established",
       "path": "research/claims/C041.md",
       "owner": "17-selector-unions",
-      "next_step": "Test both signs of more than one closed component.",
+      "next_step": "Use C043 for the mixed case. Test arbitrary finite positive arities.",
       "depends_on": [
         "A048"
       ],
@@ -1935,6 +1935,119 @@
       ],
       "reviews": [
         "reviews/article.md"
+      ]
+    },
+    {
+      "id": "A049",
+      "title": "Change the recursive call at the word carrier",
+      "status": "completed",
+      "path": "research/approaches/A049.md",
+      "owner": "17-child-transform",
+      "next_step": "Test the remaining handler head under the two open equations.",
+      "depends_on": [
+        "C021",
+        "C022",
+        "C040"
+      ],
+      "evidence": [
+        "notes/child-transform.md",
+        "sources/child-transform.md",
+        "formal/FrontierResearch/ChildTransform/Direct.lean"
+      ],
+      "reviews": [
+        "reviews/call.md"
+      ]
+    },
+    {
+      "id": "C042",
+      "title": "A successful supplied call must start with the handler at the word carrier",
+      "status": "established",
+      "path": "research/claims/C042.md",
+      "owner": "17-child-transform",
+      "next_step": "Review the proposed extension from the direct case to arbitrary successors at this carrier.",
+      "depends_on": [
+        "A049"
+      ],
+      "evidence": [
+        "notes/child-transform.md",
+        "paper/one-test.tex",
+        "formal/FrontierResearch/ChildTransform/Head.lean",
+        "formal/FrontierResearch/ChildTransform/Point.lean",
+        "formal/FrontierResearch.lean",
+        "results/child-transform/README.md",
+        "results/call.md"
+      ],
+      "reviews": [
+        "reviews/call.md"
+      ]
+    },
+    {
+      "id": "E002",
+      "title": "Test changed calls and word readers on open inputs",
+      "status": "completed",
+      "path": "experiments/records/E002.md",
+      "owner": "17-child-transform",
+      "next_step": "Keep the variable and changed-type controls when testing new readers.",
+      "depends_on": [
+        "A049",
+        "E001"
+      ],
+      "evidence": [
+        "experiments/manifest.json",
+        "experiments/child-transform/check.py",
+        "experiments/child-transform/untyped.py",
+        "results/child-transform/README.md",
+        "results/call.md"
+      ],
+      "reviews": [
+        "reviews/call.md"
+      ]
+    },
+    {
+      "id": "A050",
+      "title": "Recover two selector predicates together",
+      "status": "completed",
+      "path": "research/approaches/A050.md",
+      "owner": "17-mixed-selectors",
+      "next_step": "Test whether a finite family of literal selectors can share one policy.",
+      "depends_on": [
+        "C031",
+        "C039",
+        "C041"
+      ],
+      "evidence": [
+        "notes/mixed-selectors.md",
+        "sources/mixed-selectors.md",
+        "formal/FrontierResearch/MixedSelectors/Bounds.lean",
+        "formal/FrontierResearch/MixedSelectors/Arrows.lean",
+        "formal/FrontierResearch/MixedSelectors/Tags.lean"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
+      ]
+    },
+    {
+      "id": "C043",
+      "title": "Two different selectors at both signs",
+      "status": "established",
+      "path": "research/claims/C043.md",
+      "owner": "17-mixed-selectors",
+      "next_step": "Extend the simultaneous cuts to arbitrary finite positive selector arities.",
+      "depends_on": [
+        "A050"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/MixedSelectors/Recovery.lean",
+        "formal/FrontierResearch/MixedSelectors/Law.lean",
+        "formal/FrontierResearch/MixedSelectors/Boundary.lean",
+        "formal/FrontierResearch/MixedSelectors/Control.lean",
+        "formal/FrontierResearch/MixedSelectors/Inhabited.lean",
+        "formal/FrontierResearch.lean",
+        "results/mixed-selectors/verification.md",
+        "results/mixed.md"
+      ],
+      "reviews": [
+        "reviews/mixed.md"
       ]
     }
   ]
