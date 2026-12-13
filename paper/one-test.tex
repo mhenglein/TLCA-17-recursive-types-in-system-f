@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--31 test the map back to the carrier, including functions of the answer. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--32 test the map back to the carrier, including functions of any simple order. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -3550,4 +3550,324 @@ implementation or general exclusion follows.
 \small
 \lean{Rows/Handler}{handlerPasses}, \lean{Rows/Handler}{answers},
 \lean{Rows/Criterion}{accessible}, \lean{Rows/Boundary}{boundary}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{60 \quad Functions of any simple order}
+
+\textbf{Theorem 32.} Keep the finite list, possibly empty, and the
+conclusion of Theorem 31. Change the grammar to
+\[
+ H ::= B\mid H\To H.
+\]
+Thus for $L=(H_1,\ldots,H_k)$ and
+\[
+\begin{aligned}
+ J(X)&=\forall B.H_1\To\cdots\To H_k\To X\To B,\\
+ V(D)&=\forall X.J(X)\To(X\To D)\To X\To D,\qquad
+ N=\forall D.V(D)\To D ,
+\end{aligned}
+\]
+no closed pair of Section 42's types satisfies its open equation, for
+any $F(X)$. At $F(X)=X$ the inhabitants in Section 56 still work.
+The new case $H_1=(B\To B)\To B$ defeats deletion in Section 59.
+The new grammar omits the quantifiers inside the $H_j$.
+
+\textbf{Idea.} If a test permanently removes an answer, a function
+can behave arbitrarily on that answer. Instead let a stage $n$ bound
+the answers currently available. Every answer will become available.
+We prove that one application to a fixed input detects how large a
+bound a function needs, at every finite order.
+
+\textbf{Typing at a stage.} Use the model of Sections 4 and 43 in
+a main coordinate $*$ and auxiliary coordinates $i\in\mathbb N$.
+All operations act separately in each coordinate as in Section 56.
+A candidate $A$ is an increasing sequence of predicates $A(n)$ on
+tuples, all containing the tuple of bottoms. An assignment gives each
+type variable a closed type tag and a candidate allowed at that tag.
+Use the assigned predicate for a variable. To pass an arrow at $n$,
+at \emph{every} $m\ge n$ send each tuple of values passing the domain
+at $m$ to a tuple passing the result there. For a universal, at each
+$m\ge n$ and each allowed pair $(T,A)$, apply to the diagonal tuple
+$\widehat T$ and test the body at $m$ with this assignment extended.
+Allowed pairs are fixed across stages. These interpretations increase
+and contain bottom, by induction.
+
+Use Section 52's transformation $m^*$. Each $H_j$ and each of its
+subtrees mentions $B$, so again $N$ has no proper closed subtree.
+For clarity, replace each annotation and type argument as a whole.
+At any cutoff, a variable below it stays fixed, one above it shifts
+as usual and at the substituted index we get the transformed insert.
+A compound remains compound, and by Section 52 equals $N$ afterwards
+exactly if it did before. Both possible images $N,O$ are closed.
+Thus lifting and type substitution commute with replacement, including
+for an open insert. Induct on terms. Application uses both hypotheses,
+abstraction and instantiation use the type facts just proved, and
+under a type binder lift the insert. Term lifting leaves annotations
+alone. Term substitution uses these two liftings under the respective
+binders. This proves the two $\beta$ cases by substitution and both
+$\eta$ cases by lifting, independently of $F$.
+
+Suppose $O=\forall Z.Z$ allows all candidates and $N$ allows its own
+interpretation. Then a typed term, transformed, passes at its original
+type for every satisfying environment. Induct on typing. At either
+abstraction keep the environment at a later stage by persistence and
+extend it by the test input. Application uses the current stage.
+Instantiation pairs the transformed tag with the original type's
+interpretation. A variable uses the assignment, $N$ its own pair
+and every other compound uses $O$. Substitution of interpretations
+follows by induction on the type, keeping the same future stages in
+both clauses.
+
+\small
+\lean{Growth/List}{shape}, \lean{Growth/Relation}{later},
+\lean{Growth/Relation}{substitute}, \lean{Growth/Typing}{typing},
+\lean{Growth/Control}{inhabited}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{61 \quad One fixed input at each function type}
+
+Write $q_i$ for Section 4's incomparable tokens. Call a tuple $x$
+\emph{linked} if $q_i\in x_*$ implies $o\in x_i$ for each $i$.
+Write $|x|<a$ to mean $x_i=\bot$ for every $i\ge a$, including the
+case $a=0$. Use the candidates
+\[
+\begin{aligned}
+ Q(n)&=\{x:x\text{ linked and }|x|<a\text{ for some }a\},\\
+ Q_b(n)&=\{x:x\text{ linked and }|x|<n+b\}\quad (b\in\mathbb N).
+\end{aligned}
+\]
+Both admit finite unions. At a fixed stage $Q_b$ admits arbitrary
+unions as well. Saturation $s$ leaves the main coordinate and empty
+coordinates unchanged and fills each nonempty auxiliary coordinate
+with every token. This preserves both tests.
+
+Write $H(A,n)$ for the interpretation with $B$ assigned $A$. For a
+tuple $x$ let $K_H(x)$ ignore the successive arguments of $H$ and
+return $x$ at $B$. Define one input $M_H$ and one test $E_H$ by
+\[
+\begin{aligned}
+ M_B&=\bot, & E_B(f)&=f,\\
+ M_{S\To T}(x)&=M_T\cup K_T(s(E_S(x))), &
+ E_{S\To T}(f)&=E_T(f\,M_S).
+\end{aligned}
+\]
+These are coordinatewise operations on values. Use $\lambda^*$ at
+each abstraction. Membership after saturation at an auxiliary
+coordinate needs just one token there. For union choose one side.
+Application and abstraction preserve finite positive dependence by
+Section 4. Thus the formulas define closed values and monotone tests.
+
+For either $A=Q$ or $Q_b$, every $M_H$ passes $H(A,n)$, and $E_H$
+sends passing tuples to $A(n)$. Indeed finite unions preserve $H(A,n)$
+by induction since application distributes over unions of functions.
+For $x\in A(n)$, persistence gives $K_H(x)\in H(A,n)$. Now induct
+on $H$. At arrows the input formula uses these two facts and saturation
+at each later stage. The test applies to the passing $M_S$ at $n$.
+
+\textbf{Key bound.} In any auxiliary coordinate, suppress the index.
+For any value $f$ we have $E_H(f)=\bot\Rightarrow f\subseteq M_H$.
+At $B$ this is immediate. At an arrow, compare on every value $x$.
+If $E_S(x)$ is nonempty then $K_T(s(E_S(x)))$ contains every token
+by induction on $T$. Otherwise induction gives $x\subseteq M_S$.
+Then $f\,x\subseteq f\,M_S\subseteq M_T$ by monotonicity and induction
+at $T$. Section 4's $\eta$ law gives the function inclusion, by
+testing on each $[U]$. No typing assumption on $f$ or $x$ is needed.
+
+\small
+\lean{Growth/Bands}{bandStable}, \lean{Growth/Peak}{peakGood},
+\lean{Growth/Peak}{tests}, \lean{Growth/Order}{strict}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{62 \quad Exactly when a function passes}
+
+For every tuple $f$ of values, simple $H$ and $n,b\in\mathbb N$,
+\[
+ f\in H(Q_b,n)
+ \quad\Longleftrightarrow\quad
+ f\in H(Q,n)\ \text{and}\ |E_H(f)|<n+b .
+\]
+Membership in $H(Q,n)$ is independent of $n$, by induction from the
+constant $Q$. Prove the equivalence by induction on $H$. At $B$ it is
+the definition. Take $H=S\To T$.
+
+\textbf{Forward.} Section 61 gives the bound. For any full input
+$x\in S(Q,n)$ the tuple $E_S(x)$ has some finite bound $a$ by the same
+section. At stage $m=n+a$ the reverse implication for $S$ puts $x$ in
+$S(Q_b,m)$. Hence $f\,x$ passes $T(Q_b,m)$, so it passes the full
+test by induction at $T$. Stage independence gives this at any
+requested stage.
+
+\textbf{Backward.} At $m\ge n$ take $x\in S(Q_b,m)$. By induction $x$
+passes the full test and $|E_S(x)|<m+b$. Thus $f\,x$ passes the full
+test. At any $i\ge m+b$ Section 61 gives $x_i\subseteq(M_S)_i$.
+Monotonicity gives
+\[
+ E_T(f\,x)_i\subseteq E_T(f\,M_S)_i=E_H(f)_i=\bot .
+\]
+Induction at $T$ finishes the proof. Thus any finite list of full
+inputs passes together at the current stage for some $b$, by taking
+the maximum of their test bounds, or zero for the empty list.
+For example, two inputs at $B$ active only at $2$ and $5$ respectively
+fit at stage zero with $b=6$.
+
+\textbf{Two smaller tests.} Reserve the tags $T_1=\forall Z.Z\To Z$
+and $T_2=\forall Z.Z\To Z\To Z$. They differ from $N$ and $O$.
+At each allow $Q$, all $Q_b$ and the total candidate. In the smaller
+test for $T$ remove just the option $Q$ there. Other tags keep their
+options. For any fixed assignment to $X$, a tuple passing $J(X)$
+in this smaller test passes it in the large test. Only the pair
+$(T,Q)$ needs proof. Let $z$ pass the smaller test at stage $n$.
+Instantiate at any $m\ge n$. For any $r\ge m$ take arbitrary
+$f_j\in H_j(Q,r)$ and any $x$ passing $X$ at $r$. This suffices
+since inputs supplied at earlier stages still pass at $r$. Choose
+$b$ for this list and stage. At $m$ use the allowed pair $(T,Q_b)$
+in the smaller test, then give all the arguments at $r$. We get
+\[
+ z[\widehat T]\,f_1\cdots f_k\,x\in Q_b(r)\subseteq Q(r).
+\]
+The tag, inputs and $X$ assignment did not change.
+
+Consequently a tuple passing $N$ in both smaller tests passes in
+the large one. For the outer pair at $D$, choose $T$ different from
+its tag. A large-test handler at $V(D)$ passes the smaller test.
+Every pair for $X$ there remains allowed and each $J(X)$ input
+transfers as above. The $X\To D$, $X$ and $D$ tests are unchanged.
+
+\small
+\lean{Growth/Comparison}{compareAt}, \lean{Growth/List}{common},
+\lean{Growth/List}{manyTest}, \lean{Growth/Transfer}{liftQuery},
+\lean{Growth/Transfer}{transfer}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{63 \quad A different answer at every type}
+
+Let $C_i$ be $\forall Z.Z\To\cdots\To Z$ with $i+2$ arrows.
+Let $R_i$ have main value $[q_i]$, every token at auxiliary coordinate
+$i$ and bottom elsewhere. Thus $R_i\in Q(n)$ at all stages. Define a
+semantic handler $h$ by
+\[
+ h[t]\,z\,u\,x=\bigcup_{i:\ k(C_i)\in t}R_i .
+\]
+This means that each coordinate uses its own input $t$ and produces
+its own part of the union. The universal test uses only diagonal
+tags $\widehat A$ of closed types. The key condition is then $A=C_i$
+by Section 43, with at most one $i$ by the arrow count.
+Thus $h$ passes $V(D)$ at $D=Q$
+regardless of the three term inputs.
+
+For each reserved $T$ use the same function in each coordinate of a
+tuple $v_T$. Put
+\[
+ v_T[t]\,f =
+ \begin{cases}
+ \displaystyle\bigcup_{i\ge0} f[\widehat C_i]\,\bot\,\bot\,\bot
+      & k(T)\in t,\\[2pt]
+ \bot & \text{otherwise}.
+ \end{cases}
+\]
+Both displays specify values by $\lambda^*$, even on arbitrary
+semantic inputs. Each observed token of a union comes from one
+index. The tag tests use single keys, and the applications require
+finitely many observations by Section 4.
+
+\textbf{Separation.} Suppose every tag allows the total candidate.
+Then $v_T$ passes $N$ in the smaller test for $T$. For $D$ at any
+other tag the result is bottom. At $T$ the total option is immediate.
+Fix the option $Q_b$ at $T$ and any later stage $m$ when $f$ is
+supplied. At that very stage, for every $i$ use $(C_i,\mathrm{total})$
+for $X$ and three bottom inputs. Each result belongs to $Q_b(m)$.
+Every $q_d$ in the union has a witness summand giving ground at $d$,
+and each coordinate $d\ge m+b$ stays empty throughout the union. This works also for
+$C_0=T_2$.
+
+Write $P_T(a,d)$ for $q_d\in a[\widehat T]\,h_*$ on main values.
+For every $d$, $P_T((v_T)_*,d)$ holds. In contrast, if $y$ passes $N$
+in the large test then $P_T(y_*,d)$ holds for only finitely many $d$.
+Indeed, $y[\widehat T]\,h$ belongs to $Q$ by using the option $(T,Q)$.
+The link and the finite bound in $Q$ give the assertion.
+
+\textbf{Choosing the candidate at the carrier.} Let $w=c^*\,\bot$
+as a diagonal tuple. At tag $N$ allow precisely the candidates
+containing $w$ or some $v_T$ at stage zero. Keep Section 62's options
+at reserved tags and allow all candidates elsewhere. Total is allowed
+everywhere. First, each smaller test admits its own interpretation at
+$N$ since it contains $v_T$ at stage zero. This uses no typing of $c$.
+Now apply Section 60 to $c$ and use bottom at $F(N)$ to get $w$
+at $N$ in both smaller tests. Section 62 transfers $w$ to the large
+test. Only now do we know that the large test admits its own
+interpretation at $N$. Hence Section 60 applies to $r$.
+
+\small
+\lean{Growth/Reply}{handlerPasses}, \lean{Growth/Probe}{probePasses},
+\lean{Growth/Probe}{succeeds}, \lean{Growth/Probe}{finiteSeen},
+\lean{Growth/Policy}{constructorPasses}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{64 \quad Each successor needs only a finite test}
+
+At the fresh $Y$ take tag $O$ and the constant candidate requiring
+only finitely many $q_d$ in the main value. We want a step whose
+output starts with $q_0$. To add $q_{d+1}$ it must see $q_d$ on a
+recursive call and pass the two tests of the map back at index $d$.
+Use the following same value in each coordinate, ignoring $p$.
+\[
+\begin{aligned}
+ G(t,j,u,d)\quad\Longleftrightarrow\quad&
+ k(N)\in t,\quad q_d\in u\,w_*,
+ \quad P_T(j\,(v_T)_*,d)\ \text{for both }T,\\
+ g[t]\,j\,u\,p={}&[q_0]\ \cup
+             \bigcup_{d:\ G(t,j,u,d)}[q_{d+1}].
+\end{aligned}
+\]
+A token comes from the first summand or one $d$. For that $d$
+the three applications in each $P_T$ and the other tests use only
+finitely many positive observations. Thus $\lambda^*$ again gives
+a semantic value.
+
+\textbf{Why this passes.} Check the main coordinate in Section 42's
+$K(Y)$ at every required stage. The universal supplies the diagonal
+tag $t=\widehat A$ of a closed type, so $k(N)\in t$ exactly when
+$A=N$. Otherwise only $q_0$ can occur among the distinguished tokens.
+At $N$ there are
+two cases, using persistence from stage zero. If the hidden candidate
+contains $w$, the recursive call on $w$ has only finitely many $q_d$
+in the main coordinate. If it contains $v_T$, the tuple of maps back
+sends $v_T$ to a passing tuple at $N$. By Section 63 the corresponding
+$P_T$ holds for only finitely many $d$. In either case only finitely
+many indices $d$ satisfy the guard. This bounds the output since
+$q_i\in[q_0]$ forces $i=0$ and $q_i\in[q_{d+1}]$ forces $i=d+1$ by
+incomparability.
+
+So $R=r^*[\widehat O]\,g$ sends $w$ to a tuple whose main value $y$
+has only finitely many $q_d$. Section 52 preserves the open equation.
+Sections 4 and 43 give soundness under arbitrary assignments of
+values, so the semantic step need not be a System F term. Use this
+step and bottom for $p$. In the main coordinate,
+\[
+ y=g[\widehat N]\,\id\,R_*\,\bot .
+\]
+The first summand gives $q_0\in y$. The identity passes both probe
+tests at every $d$. If $q_d\in y=R_*\,w_*$, the union includes
+$[q_{d+1}]$ by the guard at $d$ itself. Reflexivity gives
+$q_{d+1}\in[q_{d+1}]$. Thus every $q_d$ occurs, contradicting finiteness.
+\hfill$\square$
+
+\textbf{Limit.} At $H=\forall Z.Z\To B$ use Section 63's handler with
+just one ignored term input. At each tag it gives bottom or one $R_i$.
+It passes with $B=Q$ at every stage. At any $n,b$ take $i=n+b$ and
+instantiate $Z$ with $(C_i,\mathrm{total})$. Even on bottom it returns
+$R_i$, outside $Q_b(n)$. Thus a full input need never pass a growing
+test. This is a semantic counterexample to the transfer argument.
+Section 56 still covers that particular quantified type. A list mixing
+it with $(B\To B)\To B$ lies outside both grammars.
+
+\small
+\lean{Growth/Step}{advanceFin}, \lean{Growth/Exclusion}{typedCall},
+\lean{Growth/Self}{self}, \lean{Growth/Self}{unbounded},
+\lean{Growth/Exclusion}{noRule}, \lean{Growth/Control}{boundary}.
 \end{document}

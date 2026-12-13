@@ -1599,6 +1599,60 @@
       "reviews": [
         "reviews/rows.md"
       ]
+    },
+    {
+      "id": "A042",
+      "title": "Test functions at all later stages",
+      "status": "completed",
+      "path": "research/approaches/A042.md",
+      "owner": "17-AR",
+      "next_step": "Test mixed quantified and higher-order inputs across finite alphabets.",
+      "depends_on": [
+        "C031",
+        "C034",
+        "C035"
+      ],
+      "evidence": [
+        "notes/growth.md",
+        "sources/growth.md",
+        "formal/FrontierResearch/Growth/Relation.lean",
+        "formal/FrontierResearch/Growth/Typing.lean",
+        "formal/FrontierResearch/Growth/Bands.lean",
+        "formal/FrontierResearch/Growth/Simple.lean",
+        "formal/FrontierResearch/Growth/Peak.lean",
+        "formal/FrontierResearch/Growth/Order.lean",
+        "formal/FrontierResearch/Growth/Comparison.lean",
+        "formal/FrontierResearch/Growth/List.lean",
+        "formal/FrontierResearch/Growth/Transfer.lean"
+      ],
+      "reviews": [
+        "reviews/growth.md"
+      ]
+    },
+    {
+      "id": "C036",
+      "title": "Functions of arbitrary simple order still fail",
+      "status": "established",
+      "path": "research/claims/C036.md",
+      "owner": "17-AR",
+      "next_step": "Test the list containing (B→B)→B and ∀Z.Z→B simultaneously.",
+      "depends_on": [
+        "A042"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Growth/Reply.lean",
+        "formal/FrontierResearch/Growth/Probe.lean",
+        "formal/FrontierResearch/Growth/Policy.lean",
+        "formal/FrontierResearch/Growth/Step.lean",
+        "formal/FrontierResearch/Growth/Self.lean",
+        "formal/FrontierResearch/Growth/Exclusion.lean",
+        "formal/FrontierResearch/Growth/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/growth.md"
+      ],
+      "reviews": [
+        "reviews/growth.md"
+      ]
     }
   ]
 }

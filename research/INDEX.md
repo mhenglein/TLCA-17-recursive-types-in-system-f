@@ -170,6 +170,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AP
   - Next: Check whether higher-order inputs can be required to respect increasing sets of answers.
 
+- [A042: Test functions at all later stages](../research/approaches/A042.md) (completed)
+  - Owner: 17-AR
+  - Next: Test mixed quantified and higher-order inputs across finite alphabets.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -307,6 +311,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C035: Several first-order functions of the answer still fail](../research/claims/C035.md) (established)
   - Owner: 17-AP
   - Next: Test the obstruction for every simple type of the answer, omitting internal quantifiers.
+
+- [C036: Functions of arbitrary simple order still fail](../research/claims/C036.md) (established)
+  - Owner: 17-AR
+  - Next: Test the list containing (B→B)→B and ∀Z.Z→B simultaneously.
 
 ## Experiments
 

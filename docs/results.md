@@ -1,6 +1,6 @@
 # Guide to the results
 
-[Read the working paper](../output/pdf/one-test.pdf) · [Latest claim](../research/claims/C035.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
+[Read the working paper](../output/pdf/one-test.pdf) · [Latest claim](../research/claims/C036.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
 
 This guide preserves examples from the longer README. The [claim index](../research/INDEX.md) gives the hypotheses, status, evidence and next questions.
 
@@ -103,5 +103,7 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 [Theorem 30](../research/claims/C034.md) rules out every pair at that new carrier and all finite repetitions of the extra input. One family at depth d can return at most 4ᵈ codes under the test. A single handler can give 4ᵈ⁺¹ answers by using one extra type argument. At depth one both program types have inhabitants even though the law fails. [Proof and worked example](../output/pdf/one-test.pdf#page=52).
 
 [Theorem 31](../research/claims/C035.md) allows any finite list of arguments built from B by adding inputs of type B or fresh choices ∀Z.Z→⋯. A separate coordinate per answer limits the number of answers these functions can force the test to keep. Both program types are inhabited at the identity body for every list. The same counting step fails at (B→B)→B. [Example and limit](../output/pdf/one-test.pdf#page=58).
+
+[Theorem 32](../research/claims/C036.md) permits any finite list of simple types over B. This includes (B→B)→B. It replaces a permanent deletion by a bound that grows with the stage. The exact [comparison](../output/pdf/one-test.pdf#page=62) works in both directions. The quantified input ∀Z.Z→B, covered separately by Theorem 31, can require unboundedly many coordinates in this model. A list containing both examples remains open.
 
 [The word example](../notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.

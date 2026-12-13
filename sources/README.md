@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Functions of arbitrary simple order](growth.md) identifies the source rule, the use of later stages and the quantified boundary.
 - [Functions of the answer](rows.md) separates Theorem 31’s restriction on the carrier from the source operators and records further searches.
 - [Four type tags](finite.md) links Theorem 30 to the open law and distinguishes Peng’s TLCA 5 separation of typings for unchanged terms.
 - [Families of answers](joins.md) distinguishes Theorems 28 and 29 from the P retraction and a separate negative result on coinduction.
