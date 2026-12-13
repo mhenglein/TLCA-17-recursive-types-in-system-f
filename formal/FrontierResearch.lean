@@ -1,3 +1,4 @@
+import FrontierResearch.Growth.Control
 import FrontierResearch.Rows.Unary
 import FrontierResearch.Finite.Exclusion
 import FrontierResearch.Joins.Failure
@@ -1027,5 +1028,58 @@ theorem rows_higher (W) :
     let h := Ty.arr (.arr (.var 0) (.var 0)) (.var 0)
     ∃ f, good f ∧ holds W h (fun _ => palette) f ∧ ∀ i, ¬ holds W h (fun _ => omitOne i) f :=
   boundary
+
+open F17.Growth in
+theorem growth_typing {n W m t} (o : Ty.ok 0 n) (u : Ready n W) (p : Has 0 [] m t) :
+    holds W t initial 0 (diag (Diagonal.raw n (F17.Finite.mark n m))) :=
+  typed o u p
+
+open F17.Growth in
+theorem growth_strict {p i f} (u : Pure.Model.Closed f) (h : ∀ t, ¬ look p (some i) f t) :
+    F17.Rows.Below f (peak p (some i)) :=
+  strict u h
+
+open F17.Growth in
+theorem growth_comparison (p : Form) {b n x} (c : good x) :
+    accepts (band b) p n x ↔ accepts full p n x ∧ limited (n+b) (extract p x) :=
+  compareAt p c
+
+open F17.Growth in
+theorem growth_common {n l fs} (h : All full n l fs) :
+    ∃ d, ∀ b, d ≤ b → All (band b) n l fs :=
+  common h
+
+open F17.Growth in
+theorem growth_probe {W : Policy} {i l σ n} (a : ∀ t, W t top) (r : ∀ q, W i q → reduced q) :
+    good (probe i) ∧ holds W (N l) σ n (probe i) ∧ ∀ d, seen i (probe i none) d :=
+  ⟨probeClosed _,probePasses a r,succeeds _⟩
+
+open F17.Growth in
+theorem growth_finite {W : Policy} {i l σ n x} (o : Ty.ok 0 i) (a : W i full)
+    (u : holds W (N l) σ n x) : ∃ b, ∀ d, b ≤ d → ¬ seen i (x none) d :=
+  finiteSeen o a u
+
+open F17.Growth in
+theorem growth_unbounded {n c r} (o : Ty.ok 0 n) (h : Algebra.Law n c r) :
+    ¬ bounded (Tags.ap (call n c r) (Diagonal.start n c)) :=
+  unbounded o h
+
+open F17.Growth in
+theorem growth_exclusion {l c r a f} (p : Has 0 [] c (.arr a (N l)))
+    (z : Has 0 [] r (Interaction.recursion (N l) f)) : ¬ Algebra.Law (N l) c r :=
+  noRule p z
+
+open F17.Growth in
+theorem growth_inhabited (l) :
+    (∃ c r, Has 0 [] c (.arr (N l) (N l)) ∧ Has 0 [] r (Interaction.recursion (N l) (.var 0))) ∧
+    (∀ c r, Has 0 [] c (.arr (N l) (N l)) → Has 0 [] r (Interaction.recursion (N l) (.var 0)) →
+      ¬ Algebra.Law (N l) c r) :=
+  inhabited l
+
+open F17.Growth in
+theorem growth_quantified {W : Policy} (a : ∀ t, W t top) :
+    good enumerate ∧ (∀ n, holds W poly (fun _ => full) n enumerate) ∧
+    ∀ b n, ¬ holds W poly (fun _ => band b) n enumerate :=
+  boundary a
 
 end FrontierResearch

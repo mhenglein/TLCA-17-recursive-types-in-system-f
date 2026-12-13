@@ -147,3 +147,13 @@ import FrontierResearch
 #print axioms FrontierResearch.rows_inhabited
 #print axioms FrontierResearch.rows_unary
 #print axioms FrontierResearch.rows_higher
+#print axioms FrontierResearch.growth_typing
+#print axioms FrontierResearch.growth_strict
+#print axioms FrontierResearch.growth_comparison
+#print axioms FrontierResearch.growth_common
+#print axioms FrontierResearch.growth_probe
+#print axioms FrontierResearch.growth_finite
+#print axioms FrontierResearch.growth_unbounded
+#print axioms FrontierResearch.growth_exclusion
+#print axioms FrontierResearch.growth_inhabited
+#print axioms FrontierResearch.growth_quantified
