@@ -98,6 +98,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 28](research/claims/C033.md) rules out all pairs even at the mixed carrier of Theorem 27. One handler can give several different answers. [Theorem 29](output/pdf/one-test.pdf#page=51) shows how a constructor can forward those answers if a single input B becomes a family P(B).
 
+[Theorem 30](research/claims/C034.md) rules out every pair at that new carrier and all finite repetitions of the extra input. One family at depth d can return at most 4ᵈ codes under the test. A single handler can give 4ᵈ⁺¹ answers by using one extra type argument. At depth one both program types have inhabitants even though the law fails. [Proof and worked example](output/pdf/one-test.pdf#page=52).
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result
@@ -112,4 +114,4 @@ The paper and mathematical appendices share one editable LaTeX file. It includes
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir output/pdf paper/one-test.tex
 ```
 
-This fixes the build date. Tectonic may fetch its standard resources on first use. The [verification record](results/joins.md) gives the source and PDF hashes and the scope of the latest Lean checks.
+This fixes the build date. Tectonic may fetch its standard resources on first use. The [verification record](results/finite.md) gives the source and PDF hashes and the scope of the latest Lean checks.

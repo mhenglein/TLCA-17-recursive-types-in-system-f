@@ -8,7 +8,7 @@ Use a bounded clean-source build, inspect the rendered pages and links, and veri
 
 ## Current question
 
-[A039](approaches/A039.md) excludes the mixed carrier of Theorem 27. Replacing a direct input B by the family P(B) defeats transfer again. Can a model distinguish only finitely many type arguments while allowing arbitrary instantiation? Compare a reply that depends on the type alone with one that also depends on another argument of the handler. A general obstruction must still cover every finite carrier for one permitted operator. Keep the [original question](problem.md) fixed.
+[A040](approaches/A040.md) excludes the Theorem 29 carrier with any finite iteration of P on the answer input. Test the case with an extra endomorphism B→B. The current single-value test admits cycles. Can a relation that records each answer in several coordinates limit a function to one exceptional answer? Prove the counting statement and verify the whole recursion test in the same relation. Proper closed subtrees also obstruct the argument that a compound instance equal to N was literal. The [original question](problem.md) still needs an exclusion for every carrier at one operator or a uniform construction.
 
 1. [A001](approaches/A001.md) checks provenance and the translation contract. A complete prior resolution takes precedence. Distinguish a later author's account from direct inspection.
 2. First derive a test using only P(X) = ∀B. B → X. Look for a direct witness against any proposed invariant. In particular unrestricted syntactic depth already fails by Example 5.1.

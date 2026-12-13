@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Four type tags](finite.md) links Theorem 30 to the open law and distinguishes Peng’s TLCA 5 separation of typings for unchanged terms.
 - [Families of answers](joins.md) distinguishes Theorems 28 and 29 from the P retraction and a separate negative result on coinduction.
 - [Changing both programs](probes.md) compares Theorems 26 and 27 with iteration and earlier fixed-constructor tests.
 - [Exact type arguments](diagonal.md) compares the premise of Theorem 25 with the open recursion rule and with results on casts.

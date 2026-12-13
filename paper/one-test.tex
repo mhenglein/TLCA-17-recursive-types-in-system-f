@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--29 test how a map back to the carrier responds to different arguments. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--30 test the map back to the carrier. Four type tags suffice for iterated families. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -3034,7 +3034,7 @@ using induction on $S$. For the first condition use total and variance.
 
 For the second, suppose membership fails in $S$ at $B=Q$.
 Keep a failing path of type choices and arrow inputs along its spine.
-At most one code is needed per direct $B$ input. Choose $a\in L$
+Each direct $B$ input is bottom or one code by definition of $Q$. Choose $a\in L$
 whose code none of those inputs uses. Changing $Q$ to $Q_a$ keeps
 those inputs. It keeps all other inputs by negative variance.
 The final failure persists, since the last predicate either stays
@@ -3103,11 +3103,217 @@ $R_h(x)=x[\widehat{L_0}]\,h$. As on page 48, expand the constructor.
 \[
  R_h(w)=h[\widehat N]\,q\,R_h\,\bot=b(R_h(w)).
 \]
-Transfer fails. The law for $F(X)=X$ at this new carrier remains open here. \hfill$\square$
+Transfer fails. See Section 52 for a different test. \hfill$\square$
 
 \small
 \lean{Joins/Spine}{echoPasses}, \lean{Joins/Recursor}{recursorPasses},
 \lean{Joins/Criterion}{criterion}, \lean{Joins/Bound}{necessary},
 \lean{Joins/Bound}{mixed}, \lean{Joins/Relay}{typed},
 \lean{Joins/Lookup}{forwarded}, \lean{Joins/Failure}{fails}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{52 \quad Four type tags suffice for iterated families}
+
+\textbf{Theorem 30.} For every natural number $d$ put $P^0(B)=B$,
+$P^{d+1}(B)=\forall Z.Z\To P^d(B)$ with $Z$ fresh, and
+\[
+\begin{aligned}
+ J_d(X)&=\forall B.P^d(B)\To X\To B,\\
+ V_d(D)&=\forall X.J_d(X)\To(X\To D)\To X\To D,\\
+ N_d&=\forall D.(V_d(D)\To D).
+\end{aligned}
+\]
+For any System F expression $F(X)$ with at most $X$ free, no closed
+programs $c,r$ of the types in Section 42 at $N=N_d$ satisfy its
+open equation by term and type $\beta\eta$ conversion. At $d=1$ this rules out all pairs at the very
+type where Theorem 29 defeats transfer. Both program types have
+inhabitants for $F(X)=X$ there. At $d=0$ we recover the example of Section 49.
+
+\textbf{Idea.} Let type arguments have just four distinguishable tags.
+One family can then give at most $4^d$ distinct codes. A handler has
+one extra choice and can give $4^{d+1}$. The number of available types
+in the syntax is unrestricted.
+
+\textbf{Proof.} First transform raw terms. Keep type variables and the
+literal $N$. Replace every other compound type argument or annotation
+as a whole by $O=\forall Z.Z$. Write $m^*$ for the result.
+No proper subtree of $N$ is closed on its own. Each suffix of the family
+still refers to $B$, the body of $J_d$ refers to $X$, and the rest
+follows directly from the display.
+
+This replacement commutes with lifting and capture-free substitution.
+In particular, if a compound type becomes $N$ on substituting any
+type for a variable, close all remaining free variables by $O$.
+The original compound now matches $N$ under a closed substitution.
+A replaced variable would occupy a proper closed subtree of $N$.
+Thus the compound was literally $N$ already. Lifting cannot create
+such a match either, since substitution cancels lifting and fixes $N$.
+For a variable the claims follow immediately. Induction over terms
+now gives both substitution rules and both liftings. Hence both
+$\beta$ and both $\eta$ rules survive. The transformed open equation
+holds for $c^*,r^*$ if the original holds, since $N$ and the identity
+in the equation are fixed.
+
+\small
+\lean{Finite/Family}{shape}, \lean{Finite/Tag}{reflects},
+\lean{Finite/Tag}{put}, \lean{Finite/Conversion}{conversion},
+\lean{Finite/Conversion}{transport}, \lean{Finite/Exclusion}{relay}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{53 \quad One family at a time}
+
+Use the values and keys of Section 43. Test the original types with
+tags $\widehat A$ only for $A$ in the following set.
+\[
+ K=\{N,O,T_1,T_2\},\qquad
+ T_1=\forall Z.Z\To Z,\quad T_2=\forall Z.Z\To Z\To Z .
+\]
+These four tags are distinct. No other tag is tested at any universal,
+including those inside a family. At $O$ allow every candidate. Section 54
+specifies the candidates at the other three tags in full. Each allows total.
+Whenever the candidate determined by the type $N$ itself is allowed
+at $N$, the value of $m^*$ passes the test of the original type of
+each typed $m$ in a passing environment. Indeed, repeat the typing
+induction of Section 43. At an application to a type $A$, use the
+\emph{original} candidate for $A$ with the tag of $A^*$. Variables
+use assigned pairs. The only other possibilities are $N$ and $O$,
+where the required pairs are available by assumption. This argument
+does not require a typing derivation for $m^*$.
+
+Encode a word $s$ over $K$ by $[\,]=O$ for the empty word and
+$[A s]=A\To [s]$. The $4^d$ words of length $d$ have distinct codes
+$\widehat{[s]}$. These values serve as answers. Only the letters are
+used as type arguments.
+
+Let $Q$ be the candidate of Section 49 consisting of bottom and all
+type codes. Let $Q_b$ remove just the code of $b$. Fix one passing
+$f:P^d(B)$ with $B$ assigned $Q$. For each word $s$ of length $d$
+apply $f$ successively to the tags in $s$, putting $H$ after each tag
+as the term input. These tests are legal by total. Since $f$ passes with $B=Q$, every
+such result is bottom or a single code. Keep the tags. At each letter
+one may choose a different allowed candidate and any passing closed
+term input. That input is contained in $H$, so the resulting value
+is contained in the result at the greatest inputs by monotonicity of application.
+It too belongs to $Q$. If it is a code, its key forces the same code
+in the greatest test by Section 43. The candidates are tests on the
+arguments and do not occur in the value being evaluated.
+
+Thus there is some $b=[A s]$ of length $d+1$ whose code never appears
+among the results of this $f$. Hence $f$ still passes with $B$ assigned
+$Q_b$. This choice can depend on $f$. For instance at $d=1$ there are
+sixteen codes to choose from and each family uses at most four of them.
+
+\small
+\lean{Finite/Typing}{allowed}, \lean{Finite/Typing}{typing},
+\lean{Finite/Words}{missing}, \lean{Finite/Family}{atWord},
+\lean{Finite/Count}{remove}, \lean{Finite/Count}{spare}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{54 \quad How the handler uses the extra choice}
+
+Write $f(s)$ for reading $f$ along $s$ with bottom term inputs.
+For each $s$ of length $d$ define a semantic argument
+$z_s[B]\,f\,x=f(s)$. It passes $J_d(X)$ at every assignment to $X$,
+since total is allowed at each letter and bottom passes it.
+
+The large test allows exactly total, $Q$ and all $Q_b$ with $b=[A s]$ of
+length $d+1$ at each private tag $T_i$. Smaller test $i$ removes
+only $Q$ at $T_i$. Put $w=c^*\,\bot$ in the model. At $N$ all
+tests allow precisely the candidates containing $w$ or either
+probe $v_i$. The probe $v_i[t]\,h$ returns $H$ exactly when
+\[
+  k(T_i)\in t,\qquad
+  k([A s])\in h[\widehat A]\,z_s\,\bot\,\bot
+       \quad(A\in K,\ s\in K^d).
+\]
+Otherwise it returns bottom. These are finitely many positive tests,
+as in Section 50. The probe passes $N$ in smaller test $i$. On success
+the outer tag must be $\widehat{T_i}$ by key separation. Use total
+at $X$ in the handler. All the displayed results must pass the outer
+candidate, so none of the $Q_b$ is possible. Only total remains.
+Thus the structural candidate for $N$ contains $v_i$, allowing the
+typing argument of Section 53. In particular $w$ passes both smaller tests.
+
+\textbf{Transfer.} Keep any outer pair for $D$ and choose $i$ with
+$T_i$ different from its tag. A handler passing the large test must
+pass smaller test $i$. For a fixed pair for $X$ in the smaller test,
+we therefore need the reverse implication for its first argument.
+\[
+        z\text{ passes }J_d(X)\text{ in smaller test }i
+          \ \Longrightarrow\ z\text{ passes }J_d(X)\text{ in the large test}.
+\]
+Fix such a $z$. For a pair for $B$ available in both tests, each
+$f:P^d(B)$ passing the large test still passes the smaller one. Only
+the choices of pairs at its $d$ universals have been restricted.
+Use $z$ with this $f$ and the same $X$ input in the smaller test.
+
+For the missing pair $(T_i,Q)$, fix any passing $f$ in the large test.
+Choose $b$ for \emph{this} $f$ by Section 53. Now $f$ passes with $Q_b$
+and still does so in the smaller test. Apply $z$ at $(T_i,Q_b)$ to
+the same $f$ and $X$ input. The value is unchanged and belongs to
+$Q_b\subseteq Q$. This proves the implication. The handler's remaining
+input tests are unchanged. Thus $w$ passes at $N$ in the large test
+using the retained outer pair and handler. This permits typing $r^*$.
+
+\small
+\lean{Finite/Handler}{selectPasses}, \lean{Finite/Probe}{probePasses},
+\lean{Finite/Transfer}{liftQuery}, \lean{Finite/Transfer}{transfer},
+\lean{Finite/Policy}{constructorPasses}, \lean{Finite/Policy}{available}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{55 \quad A handler giving every requested answer}
+
+For each $i$ construct one semantic handler at $D=Q$ in the large
+test. Write $p_A$ for the family that reads $d$ tags and returns
+$\widehat{[A s]}$ on the word $s$, ignoring all term inputs. Put
+\[
+             h_i[\widehat A]\,z\,u\,x =
+                z[\widehat{T_i}]\,p_A\,\bot .
+\]
+This handler ignores the last two arguments $u:X\To D$ and $x:X$.
+Indeed $z$ passes the test of $J_d(X)$ at $(T_i,Q)$, $p_A$ passes
+$P^d(B)$ with $B=Q$ on every choice of its $d$ pairs, and bottom
+passes at $X$. Thus the result belongs to $Q$. In particular
+\[
+      h_i[\widehat A]\,z_s\,\bot\,\bot
+        = p_A(s) = \widehat{[A s]} .
+\]
+At depth one the four values of $A$ each give a row of four distinct
+answers, with no overlap between rows. This is why the argument does
+not need a common omitted code for different families.
+
+For clarity, on arbitrary semantic values $x,y$ form the set of
+consequences of $k(U\To V)$ for all $k(U)\in x$ and $k(V)\in y$.
+At code inputs this operation builds exactly the code for the arrow,
+by key separation. Apply it from the last letter back to the first,
+ending the word with $\widehat O$. This defines $p_A$ and its dependence
+on the first tag even at arbitrary inputs. Each positive observation
+requires finitely many facts. Thus the abstractions above exist in
+the model. No type inspection primitive is added to System F.
+
+Now $v_i[\widehat{T_i}]\,h_i$ contains the ground token $o$, impossible
+for any passing member of $N$ since $Q$ excludes $o$. In Section 51's
+step require $o\in(j\,v_i)[\widehat{T_i}]\,h_i$ for both $i$.
+The identity succeeds. Success at the hidden tag $\widehat N$ excludes
+both probes from the hidden candidate, forcing membership of $w$.
+At the fresh result variable $Y$ use tag $O$ and the accessible-tree
+candidate of Section 44. This pair is allowed. For the resulting step
+$g$ put $R=r^*[\widehat O]\,g$. Then $R(w)$ is accessible by typing.
+The transformed open equation at bottom gives $R(w)=b(R(w))$, where
+$b$ makes its input a child. This contradicts accessibility. \hfill$\square$
+
+This proof uses the exact shape of $J_d$. Also the transformation
+of Section 52 can fail at a proper closed subtree. For $N=O\To O$
+and $A=X\To X$, substituting $O$ before transforming gives $N$.
+Transforming first gives $O$. Arbitrary carriers remain open.
+
+\small
+\lean{Finite/Pack}{joinCode}, \lean{Finite/Pack}{packRead},
+\lean{Finite/Handler}{handlerPasses}, \lean{Finite/Handler}{answers},
+\lean{Finite/Probe}{unseen}, \lean{Finite/Exclusion}{noRule},
+\lean{Finite/Tag}{collision}.
 \end{document}

@@ -1492,6 +1492,56 @@
       "reviews": [
         "reviews/joins.md"
       ]
+    },
+    {
+      "id": "A040",
+      "title": "Compare families and handlers over four type tags",
+      "status": "completed",
+      "path": "research/approaches/A040.md",
+      "owner": "17-AO",
+      "next_step": "Test the effect of an endomorphism B→B on the deletion argument.",
+      "depends_on": [
+        "C031",
+        "C032",
+        "C033"
+      ],
+      "evidence": [
+        "notes/finite.md",
+        "sources/finite.md",
+        "formal/FrontierResearch/Finite/Tag.lean",
+        "formal/FrontierResearch/Finite/Conversion.lean",
+        "formal/FrontierResearch/Finite/Typing.lean",
+        "formal/FrontierResearch/Finite/Words.lean",
+        "formal/FrontierResearch/Finite/Family.lean",
+        "formal/FrontierResearch/Finite/Count.lean",
+        "formal/FrontierResearch/Finite/Transfer.lean"
+      ],
+      "reviews": [
+        "reviews/finite.md"
+      ]
+    },
+    {
+      "id": "C034",
+      "title": "Four type tags exclude iterated families of answers",
+      "status": "established",
+      "path": "research/claims/C034.md",
+      "owner": "17-AO",
+      "next_step": "Prove deletion for linked observations or find a counterexample to the stronger relation.",
+      "depends_on": [
+        "A040"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Finite/Pack.lean",
+        "formal/FrontierResearch/Finite/Handler.lean",
+        "formal/FrontierResearch/Finite/Probe.lean",
+        "formal/FrontierResearch/Finite/Policy.lean",
+        "formal/FrontierResearch/Finite/Exclusion.lean",
+        "formal/FrontierResearch.lean",
+        "results/finite.md"
+      ],
+      "reviews": [
+        "reviews/finite.md"
+      ]
     }
   ]
 }

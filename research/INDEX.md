@@ -162,6 +162,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AM
   - Next: Compare the number of replies from a family P(B) with the number from a handler at varying inputs.
 
+- [A040: Compare families and handlers over four type tags](../research/approaches/A040.md) (completed)
+  - Owner: 17-AO
+  - Next: Test the effect of an endomorphism B→B on the deletion argument.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -291,6 +295,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C033: Exclude the mixed carrier and show why a family of answers defeats transfer](../research/claims/C033.md) (established)
   - Owner: 17-AM
   - Next: Recover transfer at the modified carrier or find a different obstruction to the identity-body recursion rule.
+
+- [C034: Four type tags exclude iterated families of answers](../research/claims/C034.md) (established)
+  - Owner: 17-AO
+  - Next: Prove deletion for linked observations or find a counterexample to the stronger relation.
 
 ## Experiments
 
