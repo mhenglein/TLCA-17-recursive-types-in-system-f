@@ -112,6 +112,8 @@ db4204253ae29caab10117e71cafefbd135c31e610a47ede8f361d0c978dd6cd  formal/Frontie
 
 The first check passed the list of types to the gate instead of the list of samples. The initial two applications of the policy theorem also left the policy implicit where Lean could not infer it. I corrected the argument and gave the two policies explicitly. All three changes are in the checked files. The [independent readings](../reviews/recursive-call.md#using-the-supplied-package) distinguish failure of membership from failure of full recursion.
 
+Committed-source reproduction at [8173f56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/8173f568cc3620c52d7852ed54a66c05283e5a80) passed with 898 tracked inputs, 35 infrastructure tests and all 380 example checks. Formal was `NOT_RUN` in that ordinary receipt. The separate formal check above covers the identical proof sources. Receipt SHA-256 was `76dd559276b466d2cbe34f8551ea492c95276573fc326b10d41fe235cf72a29e`. The [integration issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) records the final public commit and checks.
+
 ### Additional files outside the root
 
 From `formal/` after the main build, run
