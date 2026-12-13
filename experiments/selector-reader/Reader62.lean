@@ -1,8 +1,8 @@
 import FrontierResearch.SelectorReader.Control
 import FrontierResearch.FiniteSpecialisation.Joint
-import FrontierResearch.FiniteSpecialisation.Separation
+import FrontierResearch.FiniteSpecialisation.AtTarget
 
-/-! Cross-check against #62 at 1a6ffa9a2140003fddf0d4f343b21278bdfa98a2.
+/-! Cross-check against #62 at 06a0c594e79279835f78377ca7c423e0c83d6181.
 This test is external to the import tree. See results/selector-reader/verification.md. -/
 namespace F17.SelectorReader.Reader62
 open FiniteSpecialisation
@@ -71,6 +71,16 @@ theorem noFullLaw (p : Bool) {c r input f} (hc : Has 0 [] c (.arr input (T p)))
     (hr : Has 0 [] r (Interaction.recursion (T p) f)) : ¬ Algebra.Law (T p) c r :=
   noRecursor p hc hr
 
+/-- By #62's transfer at the target, a split of Relative.T u into u
+would give the full law there. This is a stronger premise than reader recovery. -/
+theorem target {u : Ty} {e d : Tm} (o : u.ok 0) (g : Diagonal.check true u)
+    (z : ProperSubtree.covers scope true u)
+    (he : Has 0 [] e (.arr (Relative.T u) u)) (hd : Has 0 [] d (.arr u (Relative.T u))) :
+    ¬ Conv (.app d (.app e (.var 0))) (.var 0) := by
+  have hr := AtTarget.rt o hd
+  exact fun h => noRule (f := P a) o g z (AtTarget.ct o he hr) hr (AtTarget.law o he hd h)
+
+#print axioms target
 #print axioms programs
 #print axioms openProjections
 #print axioms paired
