@@ -78,6 +78,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 17](research/claims/C023.md) excludes every closed position type whose quantifiers all come first. It also covers some types with intervening arrows, such as ∀A.A→∀B.P(A)→B→A. The argument uses one marker per quantifier on the result spine. If a test misses a marker, we can drop it. If all markers occur, only finitely many different observations are needed.
 
+[Theorem 18](research/claims/C024.md) covers ∀A.(M→A)→A when M = ∀B.S(B) and S uses only B and arrows. Take M to be the Church numerals. A callback can read any numeral, so counting every possible observation fails. Instead, the proof compares just four observations for each step, then uses the case equation to recover the predecessor.
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result

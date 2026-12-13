@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. Theorems 16 and 17 exclude such programs at every prenex position type and some nested types. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. Theorems 16--18 exclude case operations on prenex types and some nested types. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -1584,4 +1584,180 @@ contradicting nonemptiness. \hfill$\square$
 \lean{Markers/Cut}{maskCall}, \lean{Markers/Live}{live},
 \lean{Markers/Reflect}{undo}, \lean{Markers/Bound}{impossible}
 and \lean{Markers/Example}{masks} check the argument.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{27 \quad An argument with infinitely many observations}
+Take the Church numerals $M=\forall B.(B\To B)\To B\To B$. At
+$N=\forall A.(M\To A)\To A$ one can send a numeral $n$ to a callback
+by $\Lambda A.\lambda k.k\,n$. One can even get $n$ back by using the
+identity. This last equation says nothing about an \emph{arbitrary}
+input of type $N$. We cannot replace that input by a sender.
+
+\textbf{Theorem 18.} Let $M=\forall B.S(B)$ with $S$ built from $B$ and
+arrows. Put $N=\forall A.(M\To A)\To A$. No closed System F programs
+$z:N$, $s:N\To N$ and $h:E\To(N\To E)\To N\To E$ satisfy both open
+equations
+\[
+             h\,a\,f\,z=a,\qquad h\,a\,f\,(s\,n)=f\,n
+\]
+by $\beta\eta$ conversion, with $E=P(O)\To O$ and $O=\forall X.X$.
+For Theorem 15 both position types here are $N$. The sequence type
+$(N\To E)\To O$ there plays no role in this proof.
+
+\textbf{Proof.} Work in the raw model of Section 4. As in Section 25,
+use two tags $0=\bot$, $1=[q_0]$, all candidates at $0$ and only
+agreement of emptiness $Q$ at $1$. Write $R_T$ for this binary relation
+at $T$, and $x[t]$ for application to tag $t$. Throughout, model values
+are closed under entailment. In the test at $M$,
+\[
+ R_M(u,v) \ \Longrightarrow\
+ u[0]=v[0] \quad\text{and}\quad J(u[1],v[1]),
+ \qquad J=S(Q).
+\]
+Indeed choose equality at $0$. Its lift through the arrows of $S$
+is equality by extensionality and induction. At $1$ only $J$ occurs.
+The converse holds if $R_M(v,v)$ since equal default results pass
+all the tests passed by $v$. There are finitely many rows $J(d,-)$
+by the arrow count in Section 6.
+
+Neither $R_M$ nor $R_N$ has finitely many rows for the Church example.
+Every raw numeral passes its own test by iteration. At tag $0$ the
+numerals must agree exactly after the tag. Apply them to the shift
+$x\mapsto\lambda y.x$ and $[q_0]$. The $i$th result is $[q_i]$ and
+the tokens distinguish all indices. At $N$, the senders pass their
+own tests, and choosing $R_M$ at $0$ with identity callbacks recovers
+the same distinctions. This example is outside both previous grammars.
+
+Instead count observations after applying $s$ to carefully chosen
+inputs. Write $I$ for the raw identity and $H$ for the greatest value.
+At \emph{either} tag and for any $x$,
+\[
+                         (s\,x)[t]\,H\ne\bot .
+\]
+By monotonicity take $x=\bot$. As in Section 26 admit all candidates
+at $(\bot,\bot)$ and $Q$ at $(H,t)$. Use $H,H$ as callbacks, which
+return $H,H$ on all arguments. The left answer is nonempty by Section 22
+and two applications to $H$. Hence the right answer is nonempty too.
+
+\small
+\lean{Continuation/Response}{response}, \lean{Continuation/Inner}{rebuild},
+\lean{Continuation/Example}{infiniteInner} and \lean{Continuation/Example}{infiniteOuter}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{28 \quad Comparing calls with the identity callback}
+Call $x$ uniform if it passes the diagonal test at $N$ for all binary
+and six-place policies on these two tags with all candidates at $0$.
+At $1$ allow any collection. The constant bottom tuple passes every
+type by induction, and $s$ preserves uniformity by typing. For a
+uniform input $x$ write
+\[
+                m_t(x)=(s\,x)[t]\,I .
+\]
+Then $m_t(x)$ passes $R_M$ against itself. Add $R_M$ as a candidate
+at $1$ in the binary policy. The new test on $M$ implies the old one,
+since the matrix has no binders. Thus $I,I$ pass as callbacks into
+$R_M$. Choose that candidate at $t$.
+
+\textbf{Two comparisons.} Use the first three places $a,b,c$ of
+the six-place test. For any relation $D$ put
+\[
+                L_D(a,b,c,\ldots)\ \Longleftrightarrow\
+                        (a\ne\bot\Rightarrow D(b,c)).
+\]
+Whenever $L_D$ is allowed at $t$, try callbacks $H,k,I,I,I,I$.
+They pass if $D(k\,u_b,u_c)$ holds for each related tuple $u$ at $M$.
+Given related inputs $v$ at $N$, apply $s$, then use these callbacks.
+The first response is nonempty by Section 27. Thus $D$ holds on the
+second and third responses. To compare $u_b[j]$ and $u_c[j]$ exactly,
+allow at $j$ equality of places two through six, ignoring the first.
+Its lift through $S$ is the same condition by induction. At an arrow,
+apply to equal arguments for necessity and use the domain induction
+for sufficiency. We use this in two different policies.
+
+1. If $x[0]=y[0]=\bot$, then $m_t(x)[0]=m_t(y)[0]$, using the same
+formula for $m_t$ even without uniformity. Take $D(b,c)$ to mean
+$b[0]=c[0]$, allow only $L_D$ at $1$ and put $k=I$. Compare
+$\bot,x,y,\bot,\bot,\bot$. At $0$ all give bottom. At $1$ the first
+place disables the implication. The callbacks pass by equality at $0$.
+
+2. For any uniform $x$ and any model callback $k$, there exists a $u$
+such that
+\[
+      (s\,x)[t]\,k=k\,u,\qquad
+      u[0]=m_t(x)[0],\quad u[1]=m_t(x)[1].
+\]
+Use the diagonal of $x$. Take $D(b,c)$ to mean that $b=k\,u$ for
+some $u$ agreeing with $c$ at both tags. Allow $L_D$ and the equality
+test at $1$. The callbacks pass with witness $u_b$ by equality at
+both tags. The resulting witness may depend on $k$.
+
+Consequently $R_M(m_t(x),m_t(y))$ at both tags implies
+$R_N(s\,x,s\,y)$ for uniform $x,y$. Indeed, for
+callbacks $k,l$ let $u,v$ be the two witnesses in 2. In every test of
+$R_M(u,v)$ we may replace $u[j],v[j]$ by $m_t(x)[j],m_t(y)[j]$,
+respectively, for $j=0,1$. Hence $R_M(u,v)$. Choosing $k,l$ related
+into any allowed candidate gives the required relation on $k\,u,l\,v$.
+
+\small
+\lean{Continuation/Graph}{fixed}, \lean{Continuation/Graph}{represent},
+\lean{Continuation/Inner}{sampleSelf} and \lean{Continuation/Observe}{assemble}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{29 \quad Four rows suffice}
+Write $V\sim W$ when $Q(V\,k,W\,l)$ for all callbacks $k,l$ carrying
+$R_M$ into $Q$. There are two ways to use this comparison.
+
+\textbf{Reflect.} If $R_N(s\,x,s\,y)$, then $x[t]\sim y[t]$ at both
+tags. In the open successor law take bottom for $a$ and the branches
+of Section 26 for $f$, using the lists $(t,k)$ and $(t,l)$.
+On $R_N$ inputs these lists give $Q$-related results, since $Q$ is
+allowed at $t$. The branches ignore the $P(O)$ argument and report
+the results at tag $1$ of $O$, giving bottom at $0$. Apply the typed
+$h$ to these related inputs and read that private bit after conversion.
+
+\textbf{Recover.} For uniform $x,y$, if $(s\,x)[t]\sim(s\,y)[t]$ then
+$R_M(m_t(x),m_t(y))$. Test first with the callback returning $H$ if
+a fixed token occurs in $u[0]$, bottom otherwise. This preserves $Q$
+on $R_M$ inputs by Section 27. By comparison 2 of Section 28 its answer
+is exactly the answer on $m_t(x)$ or $m_t(y)$. Varying the token gives
+equality at $0$. To recover $J$ at $1$, any failure of $J$ gives fixed
+lists of arguments taking $J$-related inputs to $Q$-related outputs
+but failing on this pair. This follows by induction on $S$, prepending
+the witnessing arguments at an arrow. Callbacks applying $u[1]$ to
+those lists again depend only on the tested observations and give a
+contradiction. Both kinds of callback exist by finite support, using
+one token in the first case and application to a fixed list in the
+second. The self-test from Section 28 now gives $R_M$.
+
+\textbf{Count.} Form $x_0=\bot$, $x_{i+1}=s\,x_i$, all uniform.
+Keep this sequence intact. Separately form $v_{it}$ returning
+$x_{i+1}[t]$ at $1$ and bottom at $0$, by guarding with $q_0$.
+These values are uniform too. Every candidate at $1$ is available
+at $t$, and $M$ does not mention the outer variable. Record four rows
+\[
+                  J(m_u(v_{it})[1],-),\qquad t,u\in\{0,1\}.
+\]
+Two indices $i<j$ agree on all four. By comparison 1 the corresponding
+samples agree at $0$. At $1$ use row equality and the self-test at $j$.
+Thus the samples pass $R_M$, giving $R_N(s\,v_{it},s\,v_{jt})$ at both
+$t$. Reflect at $1$ to get $x_{i+1}[t]\sim x_{j+1}[t]$. Recover at
+both $t$ and apply Section 28 to get $R_N(x_{i+1},x_{j+1})$.
+
+\textbf{Descend.} Suppose $R_N(x_{r+2},x_{l+2})$. Reflect to obtain
+$x_{r+1}[t]\sim x_{l+1}[t]$ at each tag. Both predecessors are
+themselves successors, $s\,x_r$ and $s\,x_l$. Apply Recover to the inputs $x_r,x_l$ to obtain
+\[
+          R_M(m_t(x_r),m_t(x_l)) \qquad(t=0,1).
+\]
+Section 28 gives $R_N(x_{r+1},x_{l+1})$, including every default
+candidate. Apply this step $i$ times to obtain $R_N(x_1,x_{j-i+1})$.
+Reflect once more at $1$ with $H,H$. Bottom and the positive stage
+$x_{j-i}$ give opposite emptiness bits by Section 27. \hfill$\square$
+
+\small
+\lean{Continuation/Observe}{recover}, \lean{Continuation/Reflect}{paired},
+\lean{Continuation/Reflect}{undo} and \lean{Continuation/Bound}{impossible}.
 \end{document}

@@ -122,6 +122,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AC
   - Next: Identify which tests still need a finite bound when a quantified argument can itself distinguish infinitely many values.
 
+- [A030: Compare a successor on two stored slices of each continuation](../research/approaches/A030.md) (completed)
+  - Owner: 17-AD
+  - Next: Determine whether mixed default and private observations can be controlled without bounding all rows of a quantified argument.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -211,6 +215,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C023: No open case operations on prenex position types or with positive P inputs on the spine](../research/claims/C023.md) (established)
   - Owner: 17-AC
   - Next: Handle a spine input with its own result binder, such as the Church numeral type.
+
+- [C024: No open case operations on continuations with an independently quantified simple argument](../research/claims/C024.md) (established)
+  - Owner: 17-AD
+  - Next: Seek an obstruction at arbitrary closed N, using the information that the full Mendler rule adds to the two equations.
 
 ## Experiments
 

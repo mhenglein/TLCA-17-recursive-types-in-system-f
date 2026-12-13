@@ -1007,6 +1007,51 @@
       "reviews": [
         "reviews/markers.md"
       ]
+    },
+    {
+      "id": "A030",
+      "title": "Compare a successor on two stored slices of each continuation",
+      "status": "completed",
+      "path": "research/approaches/A030.md",
+      "owner": "17-AD",
+      "next_step": "Determine whether mixed default and private observations can be controlled without bounding all rows of a quantified argument.",
+      "depends_on": [
+        "C018",
+        "C021",
+        "C023"
+      ],
+      "evidence": [
+        "notes/continuation.md",
+        "formal/FrontierResearch/Continuation/Setup.lean",
+        "formal/FrontierResearch/Continuation/Response.lean",
+        "formal/FrontierResearch/Continuation/Graph.lean",
+        "formal/FrontierResearch/Continuation/Inner.lean"
+      ],
+      "reviews": [
+        "reviews/continuation.md"
+      ]
+    },
+    {
+      "id": "C024",
+      "title": "No open case operations on continuations with an independently quantified simple argument",
+      "status": "established",
+      "path": "research/claims/C024.md",
+      "owner": "17-AD",
+      "next_step": "Seek an obstruction at arbitrary closed N, using the information that the full Mendler rule adds to the two equations.",
+      "depends_on": [
+        "A030"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Continuation/Observe.lean",
+        "formal/FrontierResearch/Continuation/Reflect.lean",
+        "formal/FrontierResearch/Continuation/Bound.lean",
+        "formal/FrontierResearch/Continuation/Example.lean",
+        "formal/FrontierResearch.lean",
+        "results/continuation.md"
+      ],
+      "reviews": [
+        "reviews/continuation.md"
+      ]
     }
   ]
 }
