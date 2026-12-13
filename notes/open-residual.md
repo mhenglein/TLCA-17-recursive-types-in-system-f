@@ -48,3 +48,62 @@ There is a dual necessary condition on S. Each fresh type variable of Δ must oc
 ## Limit
 
 The test separates the two independent dummy inputs and removes every other call to the actual decoder input. It does not bound reuse of the bound arguments of e or of the terms in S. In particular a single head call can invoke the same callback at many indices. When a suffix occurs, at least one initial type slot was spent on a compound answer instance. Then at least two distinct fresh operands must occur outside the initial type slots. Even this does not bound the length of the suffix. The remaining question is whether, specifically at A = P(T), such a stack can also return every open term argument of T up to η while delivering the extra type operand. Neither [C001](../research/claims/C001.md) nor the two-sided result [C026](../research/claims/C026.md) answers that question. No general self-retraction conclusion follows.
+
+## Continuation: forcing the missing term head
+
+Ordinary proof for review, same issue, starting at f65257d. The preceding limit concerns arbitrary T. Here is a family where the single-call test does give a contradiction, and a necessary change of arguments for the quantified version.
+
+Use a distinguished answer variable R. Choose finitely many callbacks Hᵢ, each taking finitely many packages Qᵢⱼ, with
+
+    F(R) = H₁ → ... → Hq → R
+    Hᵢ   = Qᵢ₁ → ... → Qᵢdᵢ → R
+    Qᵢⱼ  = ∀V. V → N₁ → ... → Ns → R .
+
+Each package has its own list. Each N may use V, R and fixed parameters, with arbitrary arrows and quantifiers. Require all occurrences of R in N to be negative (absence allowed), counting arrow domains from the root of N. Choose V fresh for the outer types. Empty lists are allowed.
+
+**Result.** There is no embedding of P(F(R)) into F(R) for free R. For T = ∀R.F(R), any successful single-call stack must instantiate R by a type W and use a suffix L as described below. A package call must change this suffix in a way observable even after erasing types. In particular W cannot be the fresh answer atom, or a string of vacuous universals over it. No restriction is imposed on other instances in either program.
+
+For example take one callback, one package and N = ∀X.(∀Y.(Y→X)→X)→X, or any other closed type. The fixed-answer proof uses no bound on the number of observations at N. In the quantified case the result restricts the isolated stack, which can differ from the original decoder syntax.
+
+### Locating the missing head
+
+Write r for the requested answer atom (R itself in the free case), kᵢ:Hᵢ(r) for the requested callbacks and B,b for the extra inputs. In the quantified case S has form [W] a₁ ... a_q L where L takes W to r. In the free case omit [W], set W = r and L empty. For each i normalize at the atom r
+
+    aᵢ p₁ ... p_dᵢ L
+
+with fresh variables pⱼ:Qᵢⱼ(W). Its head can only be one of the pⱼ, a k, or w. The only other free term variable b has the distinct atomic type B. At least one row has a p head. Indeed the encoder body starts at a bound callback by the preceding count. After supplying the stack, a free k or w head in that row would persist under substitution of the actual packages, contradicting the final head x. If q = 0 the head argument already excludes the pair.
+
+Thus among q requested heads at least one, say kₗ, is absent from the q row heads. There is no assumption that kₗ is absent inside arguments. A row headed by pⱼ has form
+
+    pⱼ[U] t m₁ ... m_s Lᵢ
+
+where Lᵢ takes W to r and may contain the p variables. We show that in some such row there must be actual packages P₁,...,P_dᵢ for which, writing σ for their simultaneous substitution and v = Pⱼ[U] (tσ) (m₁σ) ... (m_sσ),
+
+    v Lᵢσ has head kₗ after normalization, but v L does not.
+
+This is impossible for the free answer. The two stacks there are empty. It is also impossible if the two stacks have identical term arguments up to untyped βη after removing all type operations and annotations. Indeed erasure preserves conversion, and distinct free heads at the atomic result cannot become equal by untyped βη confluence. For W ending in free r with only universal binders on its spine, both stacks erase to the empty stack.
+
+### Proof of the change of head
+
+Work in a fixed ambient context containing B,b, all kᵢ, z,w, an extra u:r and the required type parameters including r. Omit x since we use an explicit substitute. For each actual type take as candidates arbitrary sets of well-typed terms modulo βη containing all neutral applications headed by z, w or u at that type. In particular the total set is allowed. Interpret a type variable by its assigned actual type and candidate. Interpret an arrow by sending every member of its domain to a member of its codomain. Interpret a universal by testing every ambient type and every candidate on it. These interpretations are candidates by induction, since a protected neutral stays protected after either application. The typing substitution lemma follows by induction on typing: abstractions use β with an arbitrary tested input, applications use the defining test, and type application uses the interpretation of the instance. Interpretation commutes with capture-free type substitution by induction on types, renaming under universals. The fixed ambient context suffices because the tests range over ambient inputs, including for abstractions. Enlarging a variable candidate shrinks the interpretation of a negative type and enlarges that of a positive type, by simultaneous induction with arrow domains reversing inclusion.
+
+First interpret every ambient type variable by itself with the total set. Call this the ordinary interpretation O. Every well-typed ambient term passes at its ordinary type by the typing lemma: every kᵢ ends in r, now total, b passes at total B, and z,w,u are protected. This also covers any actual packages chosen later, even those using kₗ. The omission of x matters here.
+
+At W use the candidate D consisting of v in O(W) for which v L does not normalize to head kₗ. This contains the protected neutrals. Keep fixed parameters at total sets. Suppose every aᵢ passes Hᵢ with R interpreted by (W,D). Then the encoder passes its test at W, as follows. Substitute for x the term ignoring B,b, abstracting the answer in the quantified case, and calling its l-th callback on packages that ignore all inputs and return the answer. To supply that answer in the free case use u. In the quantified case at an arbitrary answer X use w[X] applied to the very callbacks just bound. This has type X and is protected at every candidate. Thus these packages pass at every tested answer, and the substituted x passes P(T) (in the free case u belongs to D). The variable z passes by protection. Typing of e now gives a result in D before L. But the open equation after this substitution returns kₗ applied to the constant packages at r, a contradiction.
+
+Consequently some aᵢ fails. By the arrow tests choose passing packages Pⱼ for which aᵢ P₁ ... P_dᵢ fails D. This term has ambient type W, so it passes O(W). Hence aᵢ P₁ ... P_dᵢ L has head kₗ. A row with a fixed free head cannot do this. In its pⱼ row the displayed v therefore gives the first half of the change of head.
+
+For the second half test the passing Pⱼ at U with candidate O(U). The ambient term tσ passes there. By type substitution each m_hσ passes N_h with R,V assigned the ordinary interpretations of W,U respectively. Keep the latter unchanged, since V can occur with either sign. Shrink O(W) to D. Negativity of R in N_h preserves membership of m_hσ. Hence v passes D, as required.
+
+The intersection with O(W) repairs a tempting shortcut. Testing only the head at L gives a candidate with no evident inclusion in O(W) when W ends in a bound variable. The intersection gives the inclusion, and the separate ambient typing argument ensures failure can only come from the head test. No claim that the ordinary interpretation of an arbitrary polymorphic type is total is needed.
+
+### Falsification and remaining gap
+
+A change of head is genuinely possible at the same callback type. Take T = ∀R.((P(I→R)→R)→R), I = ∀X.X→X. Let J = ∀X.X→X→X with selectors true and false, W = J→r, L = true. Write k for the requested callback, c = ΛV.λv:V.λi:I.w[r] k and use the following row and actual package.
+
+    a p f = f[r] (p[B] b id false) (k c)
+    P[V] v i f = f[r] (w[r] k) (k c)
+
+Here id:I. With p open the row at true gives p[B] b id false. With P substituted the result is k c. Yet P[B] b id true gives w[r] k. Indeed P passes the package test since its true branch is protected for every input. This typed switch supplies B,b and exposes k in a different state. It does not give the full open identity. In particular the package c is fixed rather than an arbitrary argument of k. [C013](../research/claims/C013.md) already excludes this particular T by other means.
+
+The proof uses arbitrary instances inside both terms and only the one open equation. It leaves arbitrary finite T open. Even for the quantified family with independent N the next obstruction would have to exclude switches that return k on its own fresh arguments, or control the suffix by a stronger invariant. For more general callback types a row can also have a selector argument outside the package, so the missing-head step alone is insufficient.
