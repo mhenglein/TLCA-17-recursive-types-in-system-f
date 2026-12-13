@@ -498,3 +498,91 @@ With e,d splitting, P U must therefore embed in U. This rules out U
 already excluded by reader tests such as C020. Recovering P U alone
 does not provide d (e t) = t on arbitrary t:T. Finding such a U or
 excluding this precise embedding remains open.
+
+## The full rule also follows at the target U
+
+13 December 2026. Third investigation on #62, from 6a2ee43.
+Test T(U) ≤ U by changing where the full rule is run. Then transfer
+an exclusion along retractions and try the reader witnesses outside
+the original syntax restriction. Write B ≤ C for closed, term-closed
+System F maps B→C and C→B with the composite on a variable of B equal
+to that variable by βη. We impose no equation on the other composite.
+
+**Result.** If T(U) ≤ U, then U itself admits the full open P rule.
+Hence every exclusion of that rule at U rules out this retraction.
+In particular there is no such pair for the two earlier reader carriers,
+or anywhere in either of their classes of mutual retracts.
+
+Keep e:T(U)→U and d:U→T(U) with d(e t) = t. Use the notation S above.
+For p:P U, y:U and s:S(U,Y), set
+
+    R[Y] s y = (d y)[Y] s
+    C p = e (ΛA.λk:S(U,A). k[U] id_U (R[A] k) p).
+
+Here R is defined first. The expression under e has type T(U).
+Writing q for it gives
+
+    R[Y] s (C p) = (d (e q))[Y] s
+                 = q[Y] s
+                 = s[U] id_U (R[Y] s) p.
+
+The middle line substitutes q into the **open** inverse equation.
+It need not hold for a decoder tested only on closed examples.
+In the earlier relative calculation the carrier was T(U). Here it
+is U, so the closed subtrees relevant to the exclusion change too.
+
+[AtTarget.lean](../formal/FrontierResearch/FiniteSpecialisation/AtTarget.lean)
+proves the two typings (rt, ct), the unrestricted open conversion (law),
+the [C045](../research/claims/C045.md) consequence (exclude) and
+the two direct reader exclusions (readers). The last theorem concerns
+T(U) into U even though each U has its own checked local reader
+retraction. The Boolean local equation does not itself assert P U ≤ U.
+
+### Ordinary transfer beyond the syntax test
+
+For f:B→C define T(f):T(B)→T(C) by
+
+    T(f) t[A] s =
+      t[A] (ΛX.λj:X→B.λr:X→A.λp:P X. s[X] (λx:X.f (j x)) r p).
+
+Here s:S(C,A), so the displayed argument of t has type S(B,A).
+For g:C→B splitting f, substitution in T(g)(T(f)t) gives the original
+handler with j replaced by λx.g (f (j x)). Contract the open split
+and both sorts of η to recover t. Thus B ≤ C implies T(B) ≤ T(C).
+Composition of split pairs uses the decoders in reverse order.
+
+If B ≤ C and C ≤ B, a solution at C implies
+
+    T(B) ≤ T(C) ≤ C ≤ B.
+
+Interchanging B and C gives equivalence. This needs no definitional
+type equality, no converse equation on either pair and no appeal to
+parametricity. In particular a necessary condition on any successful
+U is that **every closed mutual retract** admit the full P computation.
+The assignment of constructors can change from one carrier to another.
+
+For a concrete family put V equal to the first reader carrier (flag true)
+and W equal to the second (flag false). Let L X = Bool→X. Then
+
+    T(Pⁿ V) ≰ Pⁿ V        and        T(Lⁿ W) ≰ Lⁿ W     for all n ≥ 0.
+
+Indeed V and P V are mutual retracts by the first local equation and
+the constant reader evaluated at the identity type and identity term.
+W and L W are mutual retracts by the second equation and the constant
+reader evaluated at the first Boolean selector. Both P and L preserve
+split pairs by postcomposition and η. Apply them successively and
+compose the resulting pairs. At positive depth the original carrier
+itself is a closed proper subtree and is not a selector. C045 therefore
+does not apply directly. These are distinct finite types of unbounded
+size. No mixed iteration is needed or inferred from the separate pairs.
+
+### What remains
+
+The necessary condition is not known to be sufficient. A full recursor
+at U only specifies what happens on C p. To get the proposed split,
+one needs a constructor accepting an arbitrary t:T(U) with the decoder
+recovering t[A] s for every s. In particular the ordinary calculation
+above cannot simply be reversed. The joint carrier still has an unsafe
+negative binder. The preceding fixed-constructor argument does not
+exclude other choices there. No witness for arbitrary U or proof
+excluding all U has been found.
