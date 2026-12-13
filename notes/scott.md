@@ -31,3 +31,7 @@ All four proposed implications and controls check in Lean. The exported [theorem
 The [control](../formal/FrontierResearch/Scott/Control.lean) takes the raw identity as x. Applying it to the tag of G(N) gives bottom. Both further applications stay bottom. The raw identity itself returns the greatest value on that value, so it differs. This is a test of an open conversion. It does not require a typed term at G(N) realizing that counterexample.
 
 There is still no proof that every possible N fails the test. The existing exclusions use the two case equations at E and additional conditions on N. The new predecessor respects all binary tests, but that fact alone does not bound their number.
+
+## Reverse retraction
+
+The TLCA 21 route also applies directly. Since z:N is available, the map l:N→G(N) has a left inverse x ↦ x[N] z id. This gives mutual retractions even though we never assume c(d t) = t. The two embeddings can have completely different maps. The implication from mutual retractions to the existence of some isomorphism is a separate conjecture. The conditional implication from an open split at G to a proper self-retraction needs no such conjecture.

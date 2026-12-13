@@ -9,6 +9,20 @@ open Tags (ap closedAp closedVal bot cb)
 
 def pred (n c d) := lam n (app (app (inst (app d (var 0)) n) (zero n c)) (lam n (var 0)))
 
+/-- The other embedding needs only a closed default z:N. Its maps
+are independent of any proposed c or d. -/
+def project (n z) := lam (G n) (app (app (inst (var 0) n) z) (lam n (var 0)))
+
+theorem reverse {n z} (o : Ty.ok 0 n) (a : Has 0 [] z n) :
+    Embeds 0 n (G n) (inSucc n) (project n z) := by
+  have v : Has 0 [G n] (var 0) (G n) := .var rfl
+  refine ⟨o,goodG o,succTyped o,.lam (goodG o) (.app
+    (.app (useG v o) (a.append _)) (.lam o (.var rfl))),?_⟩
+  apply Conv.trans (Conv.beta _ _ _)
+  simp [Tm.put,subst a]
+  apply Conv.trans (onSucc n _ _ _ _)
+  exact Conv.beta _ _ _
+
 variable {n c d} (u : Embeds 0 (G n) n c d)
 include u
 

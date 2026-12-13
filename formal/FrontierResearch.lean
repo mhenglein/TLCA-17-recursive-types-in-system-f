@@ -502,6 +502,11 @@ theorem scott_from_mendler {n c r} (q : Rule n c r) :
   ⟨embedding q,casesAtE (embedding q)⟩
 
 open F17.Scott in
+theorem scott_mutual {n c d} (u : Embeds 0 (G n) n c d) :
+    Embeds 0 n (G n) (inSucc n) (project n (zero n c)) :=
+  Scott.reverse u.target (zeroHas u)
+
+open F17.Scott in
 theorem scott_predecessor {n c d} (u : Embeds 0 (G n) n c d) :
     Embeds 0 n n (succ n c) (pred n c d) ∧
     Conv (app (pred n c d) (zero n c)) (zero n c) ∧

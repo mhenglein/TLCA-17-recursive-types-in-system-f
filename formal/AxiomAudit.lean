@@ -77,3 +77,4 @@ import FrontierResearch
 #print axioms FrontierResearch.scott_reflects
 #print axioms FrontierResearch.scott_controls
 #print axioms FrontierResearch.no_scott_rule
+#print axioms FrontierResearch.scott_mutual
