@@ -2,7 +2,7 @@
 
 13 December 2026 · [Issue 74](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/74) · [Terms](../formal/FrontierResearch/FreshField/Term.lean) · [Semantic obstruction](../formal/FrontierResearch/FreshField/Trace.lean)
 
-**Claim under review.** No closed R of the required type satisfies the full open equation with the [fixed live constructor C](live-package.md). This is an ordinary argument. Lean checks the two concrete instantiations of the constructor and rules out a specified sequence in the model. It does **not** derive the sequence from the equation. The argument below proposes that missing implication for this one constructor.
+**Claim under review.** No closed R of the required type satisfies the full open equation with the [fixed live constructor C](live-package.md). This is an ordinary argument. Lean checks the two concrete instantiations of the constructor and rules out a specified sequence of open conversions. It does **not** derive the sequence from the equation. The argument below proposes that missing implication for this one constructor.
 
 The idea comes from the two readings and the fresh-type diagonal in [#55](open-residual.md) and the decoder analysis of [#62](finite-specialisation.md). Here the changed field has a specific shape. Each time it is called, record the chosen outer type A. A child can be inspected even at a later fresh type D. The answer of that inspection has to leave through A. This is where the live construction differs from a step that can call a true identity on the child.
 
@@ -50,7 +50,7 @@ Thus c reads as C p and the shadow constructor on p respectively. Take every mac
 
     (ΛZ.λd:Z→N.λv:P Z.k[Z] (λx:Z.j (d x)) v)[N] id_N p.
 
-The fresh names below are auxiliary. They never assert a System F conversion that replaces the actual N by a fresh type.
+The fresh names below are auxiliary. There is no conversion from the first reading into the second. These names never assert a System F conversion that replaces the actual N by a fresh type.
 
 Evaluate only at the head. Contract ordinary term and type β redexes along the left side of applications and type applications. Never enter a binder or an argument. When the exposed head is an instruction, keep all pending eliminations and use the following rules.
 
@@ -96,7 +96,7 @@ Suppose T = Zⱼ. In a separate copy of the history, choose x:Zⱼ, D fresh afte
 
 Only its **first reading** is compared with x[D] b. There x has type N. In the auxiliary syntax x has type Zⱼ and f x has type N. The head in the first reading must be x with exactly the two displayed eliminations.
 
-The auxiliary head cannot be x at result D, and none of p, s, vᵢ or b can give that reading. Thus it is a y created by a Route step. Its recorded n:Zᵢ reads with head x and no eliminations by the lemma and the argument count. There are no further eliminations on y. Consequently i=j and the first type argument E reads as D, hence E is literally D. No older record can mention this fresh D.
+For example, if n = vᵢ[D] u then n can be passed to a route, but its first reading p[D] u has head p even if u contains x. The auxiliary head of the diagnostic cannot be x at result D, and none of p, s, vᵢ or b can give that reading. Thus it is a y created by a Route step. Its recorded n:Zᵢ reads with head x and no eliminations by the lemma and the argument count. There are no further eliminations on y. Consequently i=j and the first type argument E reads as D, hence E is literally D. No older record can mention this fresh D.
 
 At the instant of that Route step in the diagnostic, the new term therefore had the form
 
@@ -112,7 +112,15 @@ It follows that the step has **literal N** in the auxiliary syntax.
 
 Start with e₀ = r c where c is the modified C p above. After obtaining s[N] f u q, discard the diagnostic copy of the history. Set the next expression to u c, retaining the main history. This is well typed since u:N→Y. Its first reading is again ≃ r (C p) by congruence. Each iteration maintains the same main context extended only by the stated records.
 
-Use the second reading in the [structural interpretation](../formal/FrontierResearch/Diagonal/Sound.lean). Interpret Y by the code for O. Give p, d₀ and v₀ bottom. Give s the [step](../formal/FrontierResearch/FreshField/Trace.lean) that on tag N returns grow of the recursive map applied to w, ignoring the other two arguments. Here w is the second reading of c. It is fixed across all iterations. The second readings have no other free term variables. The expansion of each history entry eliminates its fresh names.
+In fact write eᵢ = tᵢ c, where t₀ = r and tᵢ₊₁ is the u just obtained. Let a bar denote the second reading. In one fixed open context with p, s, v₀ and d₀, the finite sequence of head steps at stage i gives
+
+    t̄ᵢ input =βη s[N] f̄ᵢ t̄ᵢ₊₁ q̄ᵢ.
+
+Here input is [the shadow term](../formal/FrontierResearch/FreshField/Term.lean) applied to p. The bar on c gives input up to administrative β steps. All generated variables are expanded at each stage, so no earlier term changes when entries are added. The diagnostic introduced no variables into this context. One can choose fresh names in order from a fixed enumeration at each finite step. This produces a sequence of ordinary System F terms. No recursion operator is being defined in System F.
+
+Use de Bruijn indices p=0, s=1, v₀=3 and d₀=4, with an unused term at index 2. Y is the sole free type variable. Then t̄₀ is `Algebra.foldAt R` and each displayed conversion is exactly `Fresh.link`. We have obtained `Fresh.Calls R`. This contradicts the Lean theorem [Fresh.noCalls](../formal/FrontierResearch/FreshField/Calls.lean). The same file gives a typed example of a single link.
+
+For clarity, here is how the checked contradiction works. Use the second reading in the [structural interpretation](../formal/FrontierResearch/Diagonal/Sound.lean). Interpret Y by the code for O. Give p, d₀ and v₀ bottom. Give s the [step](../formal/FrontierResearch/FreshField/Trace.lean) that on tag N returns grow of the recursive map applied to w, ignoring the other two arguments. Here w is the second reading of c. It is fixed across all iterations. The second readings have no other free term variables. The expansion of each history entry eliminates its fresh names.
 
 Let zᵢ be the interpreted second reading of eᵢ. The initial value is `Fresh.root R`. Soundness for the finite reductions at every stage and the literal tag N give
 
@@ -122,4 +130,4 @@ This contradicts `Fresh.noTrace`. To see why its hypothesis on the initial value
 
 ## Extent of the claim
 
-This uses an arbitrary closed recursor at **one fixed constructor**. It does not establish the general simulation proposed in #55, the sufficient target split in #62 or an exclusion at every constructor of N. The operating rules for Supply, Route, the two readings, head inversion and the resulting sequence are ordinary reasoning. The [Lean check](../formal/FrontierResearch/FreshField/Term.lean) restores the exact original constructor at the ordinary inputs and checks the shadow typing. [Trace.lean](../formal/FrontierResearch/FreshField/Trace.lean) proves admission, the step behavior and impossibility of the sequence.
+This uses an arbitrary closed recursor at **one fixed constructor**. It does not establish the general simulation proposed in #55, the sufficient target split in #62 or an exclusion at every constructor of N. The operating rules for Supply, Route, the two readings, head inversion and the construction of the sequence of conversions from the law are ordinary reasoning. The [Lean check](../formal/FrontierResearch/FreshField/Term.lean) restores the exact original constructor at the ordinary inputs and checks the shadow typing. [Trace.lean](../formal/FrontierResearch/FreshField/Trace.lean) proves admission, the step behavior and impossibility of the semantic sequence. [Calls.lean](../formal/FrontierResearch/FreshField/Calls.lean) derives this semantic sequence from an arbitrary sequence of the displayed conversions.
