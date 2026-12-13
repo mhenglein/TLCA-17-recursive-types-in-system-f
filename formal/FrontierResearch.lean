@@ -1,3 +1,5 @@
+import FrontierResearch.Algebra.Typing
+import FrontierResearch.Algebra.Controls
 import FrontierResearch.Instances.Controls
 import FrontierResearch.Six.Missing
 import FrontierResearch.Fibre.Bound
@@ -234,5 +236,38 @@ theorem mixed_binder_changes :
       Instances.start Instances.probe :=
   ⟨Fibre.goodTwo (Instances.askClosed _) (Instances.askClosed _),
     Instances.before,Instances.after⟩
+
+/-- No finite list is assumed. A compound instantiation in one of
+the terms must use a local type parameter or a mixed-sign binder. -/
+theorem map_instance_required {n t c d} (h : Embeds n (P t) t c d) :
+    Algebra.exception 0 c ∨ Algebra.exception 0 d :=
+  Algebra.maps h
+
+/-- The same conclusion on the two original programs. Here Y, g and x
+are free in the open law, even when the type T is closed. -/
+theorem recursor_instance_required {n t c r}
+    (hc : Has n [] c (.arr (P t) t)) (hr : Has n [] r (RType t))
+    (h : Algebra.Law t c r) :
+    Algebra.exception 0 c ∨ Algebra.exception 0 r :=
+  Algebra.programs hc hr h
+
+theorem recursor_instance_control :
+    Has 0 [] (Instances.readAt Instances.voidType) (.arr (P Instances.voidType) Instances.voidType) ∧
+    Has 0 [] Algebra.trivialR (RType Instances.voidType) ∧
+    Instances.uses [Instances.unitTest] 0 (Instances.readAt Instances.voidType) ∧
+    Instances.uses [Instances.unitTest] 0 Algebra.trivialR ∧
+    ¬ Algebra.Law Instances.voidType (Instances.readAt Instances.voidType) Algebra.trivialR :=
+  Algebra.control
+
+/-- Both sides of the rule in a fresh result context, with x at
+term index zero and the step at index one. -/
+theorem open_rule_typed {t c r n} (ht : Ty.ok n t)
+    (hc : Has n [] c (.arr (P t) t)) (hr : Has n [] r (RType t)) :
+    let u := t.liftAt 0
+    Has (n+1) (Algebra.context u)
+      (app (Algebra.foldAt r) (app (Algebra.under c) (var 0))) (.var 0) ∧
+    Has (n+1) (Algebra.context u)
+      (app (app (app (inst (var 1) u) (inst ident u)) (Algebra.foldAt r)) (var 0)) (.var 0) :=
+  Algebra.bothTyped ht hc hr
 
 end FrontierResearch

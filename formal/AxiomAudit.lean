@@ -35,3 +35,7 @@ import FrontierResearch
 #print axioms FrontierResearch.instance_bound
 #print axioms FrontierResearch.instance_controls
 #print axioms FrontierResearch.mixed_binder_changes
+#print axioms FrontierResearch.map_instance_required
+#print axioms FrontierResearch.recursor_instance_required
+#print axioms FrontierResearch.recursor_instance_control
+#print axioms FrontierResearch.open_rule_typed
