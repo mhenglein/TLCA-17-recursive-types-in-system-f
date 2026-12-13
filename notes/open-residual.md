@@ -4,7 +4,9 @@
 
 Ordinary argument for review. No Lean or integration claim.
 
-**Latest result.** The [quantified-answer proof](#quantified-answer-why-a-switch-cannot-complete-the-open-equation) rules out the retraction at T = ∀R.((P(N→R)→R)→R) for every closed N, and at the stated multiple-callback grammar. The proof uses the single-call reduction and the missing-head test below. The intermediate limits record where each earlier argument stopped. Arbitrary finite T remains open.
+**Latest result.** The [mixed-input argument](#mixed-input-reduction-to-open-cases-on-n) reduces the requested retraction to open cases for every closed N. This excludes the mixed carrier when N meets C022, C023 or C024, including the Church numeral example. The general case remains open.
+
+**Earlier result.** The [quantified-answer proof](#quantified-answer-why-a-switch-cannot-complete-the-open-equation) rules out the retraction at T = ∀R.((P(N→R)→R)→R) for every closed N, and at the stated multiple-callback grammar. The proof uses the single-call reduction and the missing-head test below. The intermediate limits record where each earlier argument stopped. Arbitrary finite T remains open.
 
 ## Route and scope
 
@@ -178,4 +180,139 @@ In particular the proof tests the open identity with all kᵢ free, not just cal
 * With the same e, dropping independence of the decoder from x would invalidate the answer-type lemma. At W = J→r let a = λp:Q(W).λf:J.x[B] b [r] k and L = true. Then e[W] a true returns the entire desired expression by ignoring p. The single-call reduction is what rules out this shortcut, even when an original decoder made other calls.
 * At W = J→r in the earlier Boolean switch one can even replace c by a fresh q:Q(r) in the two displayed programs, obtaining k q on the false branch. This does not construct the required encoder. The package P there uses concrete W, k and q directly. An encoder at abstract R cannot assume its result is a function on J. The fresh-atom calculation addresses precisely that distinction.
 * At W = ∀X.X the head u can be applied to an argument and then instantiated at G, so it is false that a term of type G cannot have head u. The descent through nested identities is essential. For example with z:T and a single callback, u ((u (z[G] f₁))[G]) has type W and translates by two identity steps to a z-headed neutral. At W = r the inference Y = G is possible, which is why the earlier argument is still needed.
-* At N = ∀X.(∀Y.(Y→X)→X)→X the map D is just identity, regardless of uses of the hidden type. At N(R,V) = ∀X.(X→R)→V the required map takes n to ΛX.λg:X→G.n[X] (λs:X.u (g s)). For N = R→R the reverse conversion would require mapping an arbitrary W result back to G. The displayed variance construction gives no such map. The theorem does not cover that mixed input or arbitrary finite T, and does not settle Problem 17 or the general self-retraction conjecture.
+* At N = ∀X.(∀Y.(Y→X)→X)→X the map D is just identity, regardless of uses of the hidden type. At N(R,V) = ∀X.(X→R)→V the required map takes n to ΛX.λg:X→G.n[X] (λs:X.u (g s)). For N = R→R the reverse conversion would require mapping an arbitrary W result back to G. The displayed variance construction gives no such map. The next section addresses that mixed input separately. Neither theorem settles Problem 17 or the general self-retraction conjecture.
+
+## Mixed input: reduction to open cases on N
+
+13 December 2026 · continuation from 80b7755 · ordinary proof for independent review.
+
+For an arbitrary closed System F type N put
+
+    Q(R) = ∀V. V → N → (R→R) → R
+    H(R) = Q(R) → R
+    T    = ∀R. H(R) → R .
+
+**Result.** A term-closed embedding of P(T) into T with the open left inverse forces an open case operation on N. More precisely, at answer O = ∀A.A there are terms
+
+    Z:N,  S:N→N,  J:O→(N→O)→N→O
+    J c l Z     =βη c
+    J c l (S n) =βη l n
+
+in a common fixed auxiliary context independent of c:O, l:N→O and n:N. The case terms need not be closed. Below we explain how the marker proof of [C023](../research/claims/C023.md) excludes even this version for every N of its shape. In particular the mixed T is impossible for **every closed prenex N**, including Church numerals. The reduction applies to arbitrary closed N, but it does not exclude open cases for every such N.
+
+The proof first forces the answer atom despite the mixed input. It then isolates two uses of one package. On one input it must take the branch supplied by an endomorphism. On another it must return an arbitrary n intact. We make the endomorphism and the type/value pair identical in both tests.
+
+### 1. Crossing in both directions
+
+Start from the single-call equation e[W] a L = x[B] b [r] k. Here e:T in x:P(T), z:T, and a:H(W), L:W to r in B,b:B,r,k:H(r),w:T. The free type parameters of the original maps are implicit. Use the preceding fresh-atom calculation with f:H(G), but use **unary syntax** U(t):W for t:G and D(t):G for t:W. No bare or partial U,D occur. Start with U(e[G] f) L and use β and the two rules
+
+    U(D(t)) → t
+    U(f p)  → a (ΛV.λv:V.λm:N.λg:W→W.
+                    U(p[V] v m (λs:G.D(g (U(s)))))) .
+
+These are well typed since N is closed. Translate G to W and both unary forms to applications of the identity at W. Translate f to the function of p in the translated second right side. As before every step translates to positive forward β reduction, including two identity steps for the first rule. After the identity β steps the transformed endomorphism is η-equal to g and the transformed package to p. Hence termination and the initial conversion comparison hold as before.
+
+For any occurrence count U ancestors minus D ancestors, starting at zero. Maintain two inequalities.
+
+* Every x has count at least one.
+* Each occurrence of a bound term variable has count at least the count at its binder.
+
+Initially both hold. In a term β step each inserted copy moves by the count at the parameter occurrence minus the count at the binder, a nonnegative shift. Internal binders move with their bodies. Type β leaves counts unchanged. The cancellation rule preserves counts on t. The other rule preserves the count on p. Relative to the redex, v and m move from binder level zero to one, g stays at zero and s stays at one. The fixed a is free of x, its internal binders satisfy the second condition, and its ambient variables are never captured. This verifies both inequalities even under nested rules.
+
+At the final atom r a normal head cannot be f or D, which end at G. It cannot be x at level zero. A different ordinary head survives translation. Thus follow U inward as in the answer-type lemma. At each inspected G the heads D and f would give redexes. Nested U with extra eliminations are allowed. The ordinary head reached must again be x with an answer instance translating to r, yet returning G before translation. The previous argument forces W = r. In particular L is empty. This step does not claim a System F inverse to an arbitrary function G→W.
+
+### 2. Isolating the callback and its package
+
+Abbreviate Q(r), H(r) by Q,H. Write a(p) for the body of the long decoder argument applied to a variable p:Q, and normalize at r. Its head must be p by the single-call count: the long encoder at its abstract answer starts with its bound callback, and a fixed k or w head would persist. The entire normal form therefore starts with
+
+    a(p) = p[U₀] t₀ m₀ (λs₁:r.D₁) .
+
+Continuing down the bodies Dᵢ, each p head gives one further such row, with a new variable sᵢ:r. The finite chain ends at k M, w with eliminations, or some sᵢ. The only other ambient term variable b has the distinct atomic type B. No restriction on subterms of tᵢ,mᵢ or M is implicit here.
+
+A first attempt was to stop at x[B] b [r] h' and apply h' to a fresh q:Q. This does not by itself isolate a call returning k q. Part of an earlier expansion of a could already be inside h'. Instead use a fresh **polymorphic** variable j:∀A.Q(A) and substitute
+
+    x := ΛB.λb:B.ΛA.λh:H(A).h (j[A]).
+
+Now the whole computation has result k (j[r]) up to βη. There is a term Pj:Q depending on j but independent of k with
+
+    a(Pj) =βη k (j[r]).                                      (1)
+
+Indeed, head-reduce with the argument a represented by a symbol h:H, unfolding h to a fresh copy of a only on reaching it at the head. Each call is fully applied at the root because the result is atomic r. Colour k separately in each unfolding. The final head k comes from one unfolding. Stop just before it, at h P₀. Replace all earlier k colours and all k in the expansion of h inside P₀ by a new k':H, retaining k in the distinguished expansion. These replacements preserve (1): after collapsing colours the β-normal result η-contracts to k (j[r]), so there is exactly one occurrence of any k colour in total, the head. This is the single-call argument above at a term arrow. Unfolding terminates by simulating head reduction with a substituted long lambda. Pj is the resulting argument, with earlier calls included. It can use z,w,k',b and j. No freshness of the output of those calls is assumed.
+
+### 3. Two obligations on the same Pj
+
+We will obtain a term Y(p):Q independent of j, a type U₀, and inputs t₀':U₀, Z:N independent of j, such that for a fresh c:r
+
+    Y(Pj) =βη j[r],                                           (2)
+    Pj[U₀] t₀' Z (λs:r.c) =βη c.                              (3)
+
+We use the fixed-ambient candidate argument from the preceding proof. Protect all neutral heads of the ambient variables except k, including j at **all** its instances. For a candidate C at r keep all other type parameters total. Pj passes Q at C by typing since it is independent of k. At any p row after p := Pj and substitution for earlier sᵢ, the first two term inputs pass at the ordinary interpretation of the instance and at N. Indeed with all free type variables total, k also passes since its result is r. Every ambient term therefore passes its ordinary type. N is closed, and the instance may be tested at its ordinary candidate even if it contains r.
+
+First let C exclude exactly the class of k (j[r]) at r. By (1) the first row fails. At each failing p row the last argument λs.D must fail C→C, so choose a passing term for s leaving the next body failing. This follows directly from the universal and arrow tests on Pj. The chain is finite. A terminal sᵢ passes by choice and a w head is protected. Hence the end is k M and the resulting M is convertible to j[r]. In M after p := Pj we may replace all the chosen sᵢ by one fresh dummy u:r. To check this, first normalize with the sᵢ free. Substituting normal terms for variables of atomic type creates no β redex at a boundary. If an sᵢ survived, the substituted result would contain a subterm of type r at that site. More directly, take the short βη-normal form of M with sᵢ free. Substitution at an atom creates no new η redex either: it cannot introduce an application to a surrounding bound variable or remove a dependence on one, by freshness. The required short form j[r] contains no proper term of type r. Thus no such site survives. Use this M with the dummy substitutions as Y(p). The only j came through Pj.
+
+For (3) take C excluding every k head at r. Use the initial t₀,m₀ after p := Pj. With identity as the last input the first row passes, hence cannot have head k. With its actual last input it has head k by (1). Normalize with a fresh F:r→r instead. The only way to change the head at r by substituting for F is for the head already to be F. Giving it λs.c therefore returns c. Any j in the first two inputs can be renamed separately to a fresh j' of the same type: collapsing the names reflects β reduction and the normal result c has no such occurrence. This gives t₀', Z and (3).
+
+### 4. Recovering n with the same constant endomorphism
+
+Apply (2) to fresh V,v:V,n:N,g:r→r. As for (1), isolate the unfolding of Pj contributing the surviving j. Here the formal input p:Q has all its arguments at each head call, since it returns r. Use a fresh j' for the other copies. The result is
+
+    Pj[U] t m f =βη j[r][V] v n g                            (4)
+
+where U,t,m,f may use V,v,n,g but are independent of j and c. Only one j occurs in the short result. Neither Y nor its other free variables needs to be closed.
+
+**The supplied f is not the identity.** Otherwise in (4) rename r in Pj alone to a fresh atom G, consistently giving new names to its other free variables whose types change. Keep j unchanged since its type is closed. Keep U,t,m unchanged, and use identity at G. This is well typed at G because N is closed and the first input is at the chosen U. Sending G back to r and the renamed variables back to their originals recovers (4). This renaming reflects β and η normalization: it changes no term constructors, does not identify free variables with binders, and the η freshness tests concern only bound names. The short normal form before identification must thus have the shape j[Y][V] v n g. In particular the last variable is g itself, which occurs only on the unchanged input side, since g was fresh for Pj. With exactly this spine the result type forces Y = G, but g has type r→r rather than G→G. Contradiction. Keeping the generic g in (4) is essential.
+
+Normalize Pj[U] t m F with a fresh F:r→r. The head cannot be F: a long normal f = λs:r.D other than identity has body headed by something other than s, and cannot have head j because f is independent of j. Applying it cannot yield the head in (4). Hence the head already is j. Its N argument normalizes to n after F := f. This argument cannot have contained F in β-normal form. An outermost occurrence, bare or applied, would leave a subterm of type r→r or r respectively after β normalization. Indeed the only new redexes apply f to a single argument, with atomic result and atomic parameter. Outside those sites the normal syntax persists. But every β-normal term η-contracting to n:N is a typed η-expansion of n. With N closed its subterm types use only N's own binders and fresh local type variables, never the free atom r. Thus replacing F by λs.c leaves the head j and the N argument n intact. We make no assertion about the resulting last argument.
+
+### 5. Fixing the type and value inputs
+
+In both (3) and the modified (4), replace the first type and value by fresh A,a:A, leaving Z or m unchanged. Normalize before instantiating these fresh variables. At result r the head cannot be a. Substitution for a at an atom cannot create a β redex across its boundary. The head is therefore still c or j respectively. In the second computation the answer operand on j must already be r: to see this, the final result before instantiation is r, and j may in principle have extra eliminations after its package arguments. But the original (4) has exactly the displayed spine, and the change of F did not alter that spine. The fresh substitution likewise preserves its length. So this j has exactly its package arguments and returns r.
+
+The N argument is still n up to η. Here the substituted t could contain n, so mere counting of variables would not justify the step. Compare at η-long form at N. At each stage apply the fresh variables of its spine down to a local atom. This atom is distinct from A because N is closed. The head a cannot answer there. Other heads persist, and any type operand required to be a fresh local variable must already be that variable: U cannot mention a newly introduced binder. For each term argument repeat the comparison at its domain against the corresponding fresh variable. These are the strictly smaller argument subtrees of the η-expansion of n, with spine variables renamed to fresh atoms. The comparison terminates and proves the original equality with n. This argument does not require t to be closed or U to be simple.
+
+We can now use I = ∀X.X→X and id:I for both tests. With V,v,g still fixed auxiliary parameters, put S = λn:N.m. We have obtained
+
+    Pj[I] id Z     (λs:r.c) =βη c
+    Pj[I] id (S n) (λs:r.c) =βη j[r][U'] t' n f'
+
+for some inputs on the right. Z and S are independent of j and c. A tempting specialization r := O and j := ΛA.ΛV.λv:V.λn:N.λg:A→A.(l n)[A] would give (l n)[O], which need not be l n. Instead rename r **only on the Pj side** to a fresh X, giving all its auxiliary term variables fresh names at their renamed types. Take c:X. Leave Z and S unchanged. This remains well typed since N is closed. Identifying the variables again reflects normalization as in (4). The first result is therefore c, and the second still has the j head with answer X and N argument n. In detail, use β-normal forms with short η-normal arguments: variable renaming introduces no redex, the N argument is the unchanged variable n, and the exact spine length forces the result instance X. The other operands may differ. No term in Z or S mentions X.
+
+Use one fixed auxiliary variable o:O. Substitute o[D] for each extra term parameter of type D on the renamed Pj side, including those whose types depend on X. The remaining parameters of Z,S can likewise be supplied from o, specializing any unused free type parameters to I. Do not substitute for j,c or n in this cleanup. Now for d:O and l:N→O put
+
+    j_l = ΛA.ΛV.λv:V.λn:N.λg:A→A.(l n)[A]
+    J d l m = ΛX. (renamed Pj with j := j_l)[I] id m (λs:X.d[X]).
+
+The two computations give ΛX.d[X] and ΛX.(l n)[X]. Type η proves the claimed case laws. This is where the polymorphic probe pays for the earlier isolation. The assumption o remains open.
+
+### 6. Consequence for the marker theorem
+
+Specialize the case operation to E = P(O)→O by taking
+
+    J_E a b m = λp:P(O). J (a p) (λn:N.b n p) m .
+
+Both open equations follow by term η. This gives the types and equations of [Stream.Case](../formal/FrontierResearch/Stream/Case.lean) with the one extra variable o:O. The closed Lean theorem cannot be applied literally. Here is the ordinary extension of its proof.
+
+* In [the raw argument](../formal/FrontierResearch/Stream/Raw.lean) fix o at the empty token set, bottom, in every evaluation of Z,S,J_E. It is closed under entailment. Soundness of the open equations with arbitrary closed model arguments still gives the two raw equations, since the fixed environment for o is the same when extra variables are introduced. Equivalently abstract o over each program and apply its interpretation to bottom. In particular the separation proof gives S(bottom) different from bottom.
+* The [typing argument](../formal/FrontierResearch/Positions/Relation.lean) in every marker policy admits the pair of bottoms at O. At every tag, application of bottom is bottom, and every allowed candidate contains the bottom pair. Thus the same three semantic values pass in the full, reduced and asymmetric policies. In particular the comparison with greatest tags in [Live](../formal/FrontierResearch/Markers/Live.lean) is available. No closed System F inhabitant of O is asserted.
+* The rest of [reflection](../formal/FrontierResearch/Markers/Reflect.lean) uses the successor equation on arbitrary raw inputs and these typing tests. In [Bound](../formal/FrontierResearch/Markers/Bound.lean) start at bottom and repeatedly apply S then the marker mask. The shape and finite-row lemmas are unchanged. Each stage passes its own full test, any two pass the reduced tests, and a repeated finite row gives a full comparison. Reflection descends to a comparison of bottom with a masked successor, excluded by the asymmetric test. This is the same contradiction.
+
+Thus the mixed example with N = ∀X.(X→X)→X→X in the base research state is covered, as is every N in C023. Two further shapes follow under the same interpretation of o.
+
+* For [C022](../research/claims/C022.md), take N = ∀A.U ending at A, with U built from variables, arrows and P. The two binary policies in [Mask](../formal/FrontierResearch/Positions/Mask.lean) and [Reflect](../formal/FrontierResearch/Positions/Reflect.lean) use the same bottom pair via Positions.basic. Thus the step preserves both policies, the masked step is nonempty by raw separation and the same successor probes reflect the private comparison. The finite count and descent in [Bound](../formal/FrontierResearch/Positions/Bound.lean) need no change.
+* For [C024](../research/claims/C024.md), take N = ∀A.(M→A)→A where M = ∀B.U with U built from B and arrows. In addition to the binary tests, the argument uses the six-place tests of [Setup](../formal/FrontierResearch/Continuation/Setup.lean). Abstract the auxiliary o and apply the resulting diagonal function to the all-bottom row. ValidAt.base supplies exactly the required binary and six-place memberships at O. Thus [Graph](../formal/FrontierResearch/Continuation/Graph.lean) still applies the step to six potentially different predecessors, and the asymmetric [response](../formal/FrontierResearch/Continuation/Response.lean) uses the same raw separation. [Reflection](../formal/FrontierResearch/Continuation/Reflect.lean) and the [four-observation count](../formal/FrontierResearch/Continuation/Bound.lean) then give the contradiction. For example M can be the Church numeral type, giving a non-prenex N.
+
+These are extensions of the ordinary arguments. The existing Lean statements require closed programs. The arbitrary-N question now requires at least open cases with the auxiliary bottom assumption. We have no general exclusion of those cases. For example N = ∀A.((∀B.(∀C.C→C)→B→B)→A)→A is outside all three displayed shape tests.
+
+### Stress tests and limits
+
+The endomorphism really can expose a missing head. There is even a converse construction under a stronger hypothesis. Suppose term-closed Z:N, S:N→N and L:∀A.A→(N→A)→N→A obey the two open case laws at every A with the same Z,S. Write
+
+    a[B,b,k] p = p[B] b Z (λs:R. k (ΛV.λv:V.λn:N.λg:R→R.p[V] v (S n) g))
+    D y[B] b [R] k = y[R] a[B,b,k]
+    C x[R] h = h (ΛB.λb:B.λm:N.λf:R→R.x[B] b [R] (back x h))
+    back x h q = h (ΛV.λv:V.λm:N.λg:R→R.
+                       L[R] (g (x[I] id [R] h)) (λn:N.q[V] v n g) m).
+
+Here R is in scope in a and back. At h = a[B,b,k] the call to back at Z takes the g branch, which ignores its input and calls k. Under k the same package at S n takes the q branch. Both η rules recover q, hence back returns k on arbitrary inputs. The outer call gives x[B] b [R] k. This is conditional: the extracted cases above use o and do not supply these stronger premises. Even without such cases, taking a(p) = p[B] b m (λs:r.k p) with any available m:N refutes the old inference that an outer p head prevents all k heads. With p = ΛV.λv:V.λn:N.λg:r→r.g u for u:r it gives k p. It does not recover an arbitrary q.
+
+The proof uses no bound on Church iterations or on type instances. It uses exactly one endomorphism at the end of each package and independence of N from the answer and V. A second endomorphism can branch the chain, and a dependent input would obstruct the separate renamings. No result here settles arbitrary T or the full source problem.
