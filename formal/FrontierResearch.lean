@@ -1,3 +1,5 @@
+import FrontierResearch.Mutual.Consequences
+import FrontierResearch.Mutual.Readers
 import FrontierResearch.FiniteSelectors.Control
 import FrontierResearch.ChildTransform.DirectCall
 import FrontierResearch.MixedSelectors.Inhabited
@@ -45,8 +47,8 @@ import FrontierResearch.Split
 import FrontierResearch.Model
 import FrontierResearch.Erase
 
-/-! Named results and controls. Only the hypothesis of the proposed
-embedding is used. Its existence is not established. -/
+/-! Named results and controls. The final section supplies closed witnesses
+to the local tests and separates these from the full recursion rule. -/
 namespace FrontierResearch
 open F17 F17.Tm
 
@@ -1577,5 +1579,86 @@ theorem selectors_stale : ¬ accepts FiniteSelectors.Control.stale FiniteSelecto
   FiniteSelectors.Control.staleFailure
 
 end FiniteSelectors
+
+/-! Closed witnesses to the local tests, and the boundary at the open
+recursion equation. The source programs are in OpenResidual.Case and
+FiniteSpecialisation.Reader. -/
+namespace Retractions
+
+section Cases
+open F17.OpenResidual
+
+theorem case_programs : Has 0 [] zero N ∧ Has 0 [] succ (.arr N N) ∧
+    Has 0 [] pred (.arr N N) ∧ Has 0 [] choose (.all (caseTy (.var 0))) :=
+  ⟨zeroTyped, succTyped, predTyped, chooseTyped⟩
+
+theorem case_equations : Conv (app pred (app succ (var 0))) (var 0) ∧
+    Conv (test zero) (var 2) ∧ Conv (test (app succ (var 0))) (app (var 1) (var 0)) :=
+  ⟨predSucc, first, next⟩
+
+theorem same_positions : Stream.Case N N zero succ (answer Stream.cell) :=
+  samePosition
+
+theorem proper_successor : Embeds 0 N N succ pred ∧ ¬ LeftInv succ pred :=
+  proper
+
+theorem stream_split : Embeds 0 (P T) T (Stream.code N N zero succ)
+    (Stream.decode N N (answer Stream.cell)) := boxSplit
+
+theorem stream_not_iso : Axes.Mutual 0 (P T) T ∧ ¬ Axes.Isomorphic 0 (P T) T :=
+  ⟨both, different⟩
+
+end Cases
+
+section Readers
+open F17.FiniteSpecialisation
+
+theorem reader_programs (p) : Has 0 [] (C p) (.arr (R p (T p)) (T p)) ∧
+    Has 0 [] (D p) (.arr (T p) (R p (T p))) :=
+  typed p
+
+theorem reader_equation (p) : Conv (app (D p) (app (C p) (var 0))) (var 0) :=
+  recovery p
+
+theorem reader_split (p) : Embeds 0 (R p (T p)) (T p) (C p) (D p) :=
+  readerSplit p
+
+theorem reader_inhabited (p) : Has 0 [] (seed p) (T p) := inhabited p
+
+theorem mutual_without_iso :
+    Axes.Mutual 0 (P (T true)) (T true) ∧ ¬ Axes.Isomorphic 0 (P (T true)) (T true) :=
+  mutualReader
+
+theorem open_pair : BooleanPairing.Pair 0 (T false) node left right := pairing
+
+theorem open_trees (k) (f g : Paths.Word k → Bool) :
+    Has 0 [T false, T false] (Paths.raw (T false) node k f) (T false) ∧
+    (Conv (Paths.raw (T false) node k f) (Paths.raw (T false) node k g) ↔ f = g) :=
+  atDepth k f g
+
+theorem two_samples_miss : ¬ Conv (app (C false) BooleanPairing.flat)
+    (app (C false) (BooleanPairing.fork (T false))) :=
+  retainsFunction
+
+theorem reader_no_rule (p) {c r b f}
+    (hc : Has 0 [] c (.arr b (T p))) (hr : Has 0 [] r (Interaction.recursion (T p) f)) :
+    ¬ Algebra.Law (T p) c r := noRecursor p hc hr
+
+theorem no_finite_schedule (s : List Ty) (r : Ty) (start : r ∈ s)
+    (live : ∀ a ∈ s, W a ∈ s) : False :=
+  noSchedule s r start live
+
+end Readers
+
+open F17.BooleanPairing in
+theorem binary_open {n t c r} (h : Ty.ok n t) (hc : Has n [] c (.arr (F t) t))
+    (hr : Has n [] r (.all (body t))) (e : law t c r) :
+    Embeds n (F t) t c (decoder t r) := fromOpen h hc hr e
+
+open F17.BooleanPairing in
+theorem tree_node_fails {d b} (hd : Has 0 [] d (.arr (tree b) (tree b))) :
+    ¬ Conv (app d (node b)) (var 0) := noFirst hd
+
+end Retractions
 
 end FrontierResearch
