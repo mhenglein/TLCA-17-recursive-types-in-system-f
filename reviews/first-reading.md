@@ -13,3 +13,9 @@ A different reader checked f90366b. They found no index, orientation, instantiat
 The negative claim uses raw βη conversion with typing imposed on the endpoints. Any derivation built from the same equations with typing constraints forgets to this congruence. We have not formalized a second syntax of typed conversions or a theorem of subject reduction. Neither is used to infer an object-language equation from a semantic equality.
 
 The reviewers requested caution about the 1999 source. We retain the access limitation and cite Geuvers for the computation rule. No review established historical priority.
+
+## Follow-up audit
+
+The formal reader checked 949d13e against Geuvers Definition 5.3 and the tag modules at 59a59f2 against the four-page note at 23e5492. They confirmed the step typing, indices, orientation, impredicative instantiation and the polarity restriction. They identified an integration gap on the isolated Mendler branch. Its root still exposed only the template smoke declaration. The integrated tree at 61ff616 instead imports both proof paths. The checked `mendler_bound` uses the embedding derivation and carrier exclusion together. The [clean eleven-declaration audit](../results/lean-milestone.md) includes fresh replay of all imports.
+
+The reader also requested clarification of the independence of candidate and tag. The semantic tests allow more combinations than source syntax can supply. This over-approximation is justified by the typing induction, including the instance where the compound type has the default tag and its own predicate. No restriction is placed on what types a program can instantiate.

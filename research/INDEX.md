@@ -36,7 +36,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-B integrator
   - Next: Exclude proper self-retractions for this construction.
 
-- [C002: One Mendler equation supplies the embedding](../research/claims/C002.md) (supported)
+- [C002: One Mendler equation supplies the embedding](../research/claims/C002.md) (established)
   - Owner: 17-B integrator
   - Next: Recheck source translation wording.
 

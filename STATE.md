@@ -15,3 +15,5 @@ Eliminate the cases with a positive universal below two or more arrow domains, o
 ## Ownership
 
 The checked attempts on branches codex/tlca-17-{sources,split,pure,mendler,tags,nested} are recorded in [the index](research/INDEX.md). Their individual writer assignments are released to the integrator. [Issue 1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/1) tracks the missing primary text. The source and task records are specific to this repository.
+
+[Issue 7](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/7) tests whether two stages of tag availability let us use the typing of C to get past this example. Its branch is codex/tlca-17-worlds at base e3502c5, session 17-G.
