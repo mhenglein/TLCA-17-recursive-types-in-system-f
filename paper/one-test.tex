@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 7 (p.~6) excludes arbitrary nesting of arrows and $P$ under one answer binder by counting distinct tests. Theorem 8 (p.~9) treats a callback with a separate prenex argument, including Church numerals. Theorem 9 (p.~11) covers every carrier under a restriction on type applications. The general question remains open.
+[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 7 (p.~6) excludes arbitrary nesting of arrows and $P$ under one answer binder by counting distinct tests. Theorem 8 (p.~9) treats a callback with a separate prenex argument, including Church numerals. Theorems 9 and 10 (pp.~11--12) cover every carrier under a restriction on type applications in the maps or in the original constructor and recursor. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -584,66 +584,132 @@ $U$ contains the bottom row. They give $100000$, a contradiction. \hfill$\square
 \normalsize
 {\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
 \sub{11 \quad A restriction on the two programs}
-
 \textbf{Theorem 9.} Let $T$ be any finite System F type. There are no
-term-closed $C:P(T)\To T$ and $D:T\To P(T)$ satisfying $D(C\,x)=x$ on
-a variable if each type argument in either program is
+term-closed $C:P(T)\To T$ and $D:T\To P(T)$ with $D(C\,x)=x$ on
+a variable if every type argument in the programs is either
 \begin{itemize}
-\setlength{\itemsep}{1pt}
+\setlength{\itemsep}{0pt}
 \item a type variable, or
 \item a fixed type in which each bound variable has at most one sign.
 \end{itemize}
-Fixed types can use ambient type parameters but no variable bound by a
-surrounding $\Lambda$ in the program. Count signs as in Section 4 from
-each binder's body. Different binders may have different signs.
-There is no condition on $T$, term annotations or conversion steps.
+A fixed type may use the programs' free type parameters, but no variable
+bound by a surrounding $\Lambda$ in the term. Count signs from each
+binder's body as in Section 4. Different binders may have different signs.
+There is no restriction on $T$, term annotations or conversion steps.
 
-\textbf{Example.} Put $Z=\forall B.B$. The fixed instance $Z\To Z$ qualifies.
-It is inhabited by the identity on $Z$. Thus the reverse embedding of
-Section 2 works in this fragment by evaluating at $Z\To Z$ and this identity.
-The instance $I=\forall B.B\To B$ fails the sign test.
+\textbf{Example.} Put $Z=\forall B.B$. The instance $Z\To Z$ qualifies.
+Evaluating at this type and its identity on $Z$ gives the reverse embedding
+of Section 2. The instance $I=\forall B.B\To B$ fails the sign test.
 
 \textbf{Proof.} Use pairs as in Section 6. At each of the four tags use
-the same finite list of relations. Require each to have finitely many
-rows and to contain $M=\{(\bot,\bot),(H,H)\}$. Include $M$ itself and
-the total relation. Assign free variables tag 0 and $M$.
+the same finite list of relations with finitely many rows, each containing
+$M=\{(\bot,\bot),(H,H)\}$. Include $M$ itself and the total relation.
+Assign free variables tag 0 and $M$.
 
-Every type has finitely many rows under these assignments and under
-extensions by entries of the list. At arrows use Section 6. At a universal
-choose one body row for each tag and list entry, applied to that tag.
-There are only finitely many such tuples. Both constant values relate to
-themselves at every type since they ignore their inputs. At the initial
-assignment $H$ never relates to $\bot$. At arrows test with bottom and
-at universals choose $M$.
+Every type has finitely many rows under any assignment from the list.
+At arrows use Section 6. At a universal record, for each tag and list
+entry, the body row of the value applied to that tag. There are only
+finitely many such tuples. Both constant values relate to themselves
+at every type since they ignore their inputs. At the initial assignment
+$H$ never relates to $\bot$. Supply bottoms at arrows and choose $M$ at binders.
 
 At fixed assignments the relation of a permitted fixed type is independent
-of the list. Indeed, increasing one variable's relation enlarges the
-interpretation if the variable occurs only positively and shrinks it if
-only negatively. Induct simultaneously. Arrow domains exchange the
-directions and a universal tests the same assignments on both sides.
-Thus at each tag the smallest choice suffices at a positive binder, the
-largest at a negative one. Applying this argument recursively leaves
-only these extremes. Compute all the fixed instances first with just
-these two relations. Add their relations to the list. They are still the
-correct choices, so variable and fixed instances both satisfy the typing
-argument of Section 6. A fixed instance keeps its meaning under local
-binders by weakening.
+of the list. Increasing a variable's relation enlarges the interpretation
+for positive occurrences only and shrinks it for negative occurrences only.
+Induct for both signs. Arrow domains reverse the directions and a universal
+tests the same assignments on both sides. Thus at each tag $M$ suffices at
+a positive binder, the total relation at a negative one. Apply this recursively.
+Collect the programs' fixed arguments, undoing the shifts under surrounding
+type abstractions. Compute their relations with just the two extremes.
+Add these relations to the list. They retain their meanings, also under
+local binders by weakening.
 
-Now use Section 7 with identity reading and masking. A guarded input at
-tag 1 or 2 is self-related whenever its payload is. If the codes are
-related, $D$ recovers related inputs by the open equation. Testing the
-guarded tag gives the same infinite sequence of distinct rows as before.
-This contradicts finiteness. \hfill$\square$
+Thus the typing argument in Section 6 applies to $C,D$. Substitution of
+a type's relation follows by induction on the body, renaming at binders.
+Only the two original programs need the list. Section 4 interprets raw
+conversion independently, even if reduction creates unlisted instances.
 
-\textbf{Why the sign matters.} At $I$ compare two values ignoring the tag,
-one sending $x$ to $x\,\bot$, the other sending $y$ to $y\,H$. They pass
-the two extremes. Now add the relation $M\To M$ obtained at $A\To A$
-with $A$ assigned $M$. Feed both sides the identity. It is related to
-itself, but the results $\bot,H$ fail $M\To M$ on bottom inputs.
-Thus adding even this one test changes the interpretation of $I$.
+Write $S$ for the relation at the whole $T$ in this single test. For $i=1,2$
+let $X_i(v)$ return $v$ at tag $i$ and bottom elsewhere, ignoring the term
+input (the guard of Section 7). Put $e_i(v)=C\,X_i(v)$. By typing $C$,
+self-related $v$ give self-related codes. If $S(e_i(v),e_j(w))$, typing $D$
+and the equation give related inputs. Test at tag $i$ on bottoms to get
+$S(v,w)$ if $i=j$, and $S(v,\bot)$ otherwise. So $v_0=e_2(H)$ and
+$v_{n+1}=e_1(v_n)$ are self-related, but relating an earlier to a later term
+would give $S(H,\bot)$ by descent. Their rows differ, a contradiction. \hfill$\square$
 
 \small
+\textbf{Why the sign matters.} At $I$ compare two values ignoring the tag,
+sending $x$ to $x\,\bot$ and $y$ to $y\,H$. They pass the two extremes. Add
+$M\To M$, the relation at $A\To A$ for $A$ assigned $M$. The identity relates to
+itself but the outputs $\bot,H$ fail $M\To M$ on bottoms.
+
 \lean{Instances/Table}{readyType}, \lean{Instances/Variance}{unchanged},
-\lean{Instances/Program}{typing} and \lean{Instances/Bound}{exclude}
-give the proof. \lean{Instances/Controls}{after} shows why $I$ needs more care.
+\lean{Instances/Program}{typing}, \lean{Instances/Bound}{exclude},
+\lean{Algebra/Collect}{maps} and \lean{Instances/Controls}{after} check these steps.
+
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{12 \quad Testing the original recursor}
+The decoder in Section 1 applies $R$ at $P(T)$. If $T$ contains a mixed-sign
+binder, this application alone violates the restriction of Theorem 9.
+Can we detect a violation in the original programs?
+
+\textbf{Theorem 10.} Let $T$ be any finite System F type. Suppose term-closed
+$C:P(T)\To T$ and $R:\forall Y.\,G(Y)\To T\To Y$ satisfy
+\[
+                 R[Y]\,g\,(C\,x)=g[T]\,\id_T\,(R[Y]\,g)\,x
+\]
+by $\beta\eta$ conversion with $Y$ fresh and $g:G(Y)$ and $x:P(T)$ free.
+Then some compound type argument in $C$ or $R$ uses a type variable bound
+by a surrounding $\Lambda$ or contains a binder whose variable occurs with
+both signs. The instances written in the equation do not count.
+
+\textbf{Example.} Put $T=Z=\forall B.B$ and $W=Z\To Z$. Take
+\[
+             C\,p=p[W]\,\id_Z,\qquad R[Y]\,g\,z=z[Y].
+\]
+Both programs have the required types. They use only $W$ and $Y$ as type
+arguments. Hence they cannot satisfy the equation, even though $Z$ has no
+closed inhabitants. The equation tests an open input.
+
+\textbf{Proof.} Suppose all arguments in $C,R$ pass the restriction.
+Form the list of Section 11 for these two programs. For any pair of inputs
+$x$ to $C$ we show that if the codes are related at $T$, the inputs are
+related at $P(T)$. Operations on pairs below act on each side separately.
+
+If the inputs fail, choose a tag $i$ and a pair $b$ of term inputs so that
+$x[i]\,b$ fails at $T$. Here $[i]$ denotes semantic application to a tag.
+The total relation is available at every tag, so $b$ can be arbitrary
+in a test of $P(T)$.
+
+Follow this failure down the spine of $T$. At an arrow retain a related
+pair of arguments witnessing failure. At a universal retain the tag and
+relation witnessing it. The last variable has a relation $Q$ in the list.
+The recorded applications give a pair of functions $k$ taking every
+related pair at $T$ into $Q$, but sending $x[i]\,b$ outside $Q$.
+Indeed, start with identity at the last variable and precompose with
+application to each retained argument or tag in reverse order.
+Section 4 supplies these functions in the model.
+
+Assign $Y$ tag 0 and relation $Q$. Give $g$ the pair of semantic values
+\[
+              g[X]\,j\,r\,p=k\bigl(j\,(p[i]\,b)\bigr).
+\]
+This passes $G(Y)$ for every allowed $X$. Related $p$ give related
+outputs at $X$ by the total test at tag $i$, and $j$ takes them to $T$.
+The step ignores $r$ and the tag of $X$.
+
+Typing $R$ with these steps and the related codes puts the left side
+in $Q$. Raw conversion gives the same values on the right. The supplied
+map is identity, so the right side is $k(x[i]\,b)$, a contradiction.
+We never need the relation at $T$ to be a list entry. This proves reflection,
+so the same sequence as in Section 11 finishes the proof. \hfill$\square$
+
+\small
+\lean{Algebra/Law}{Law}, \lean{Algebra/Typing}{bothTyped},
+\lean{Algebra/Observe}{observe}, \lean{Algebra/Step}{related},
+\lean{Algebra/Bound}{reflect}, \lean{Algebra/Collect}{programs}
+and \lean{Algebra/Controls}{control} check the proof and example.
 \end{document}
