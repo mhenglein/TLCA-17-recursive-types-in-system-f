@@ -280,7 +280,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A069: Test more than one view of a quantified child](../research/approaches/A069.md) (completed)
   - Owner: 17-AV
-  - Next: Can an arbitrary constructor at Joint.N evade every fixed finite family of observations?
+  - Next: C065 refutes uniform passing. Test the handler as in C066.
+
+- [A070: Let the outer handler choose the child’s type](../research/approaches/A070.md) (completed)
+  - Owner: 17-AV
+  - Next: C066 excludes this term. Can a handler that actually consumes the package escape both tests?
+
+- [A071: Test how the child uses a supplied handler](../research/approaches/A071.md) (completed)
+  - Owner: 17-AV
+  - Next: Use the supplied package inside the new handler. Can the same term escape both tests?
 
 ## Claims
 
@@ -534,7 +542,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C064: A finite identity test and two exclusions at the joint quantified reader](../research/claims/C064.md) (established)
   - Owner: 17-AV
-  - Next: Can an arbitrary constructor at Joint.N evade every fixed finite family of observations?
+  - Next: C065 refutes uniform passing. Test the handler as in C066.
+
+- [C065: A single quantified reader escapes every list of the original probes](../research/claims/C065.md) (established)
+  - Owner: 17-AV
+  - Next: C066 excludes this term. Can a handler that actually consumes the package escape both tests?
+
+- [C066: A handler test rules out nested requests ending at a fixed type](../research/claims/C066.md) (established)
+  - Owner: 17-AV
+  - Next: Use the supplied package inside the new handler. Can the same term escape both tests?
 
 ## Experiments
 

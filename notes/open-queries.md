@@ -27,7 +27,7 @@ The [program check](../formal/FrontierResearch/OpenQueries/Term.lean) includes c
 
 ## The test
 
-Use [the structural interpretation of #70](../formal/FrontierResearch/SharedIteration/Quantified.lean). Write w = C ⊥ and let S be any finite list of closed types different from N. A candidate at N must contain w or some uᵢ with i in S. These original pulses respond at their own type even on the bottom handler. All other candidates are unrestricted. Bottom is in every candidate. Raw application is monotone for inclusion, denoted by ≤.
+Use [the structural interpretation of #70](../formal/FrontierResearch/SharedIteration/Quantified.lean). Write w = C ⊥ and let S be any finite list of closed types different from N. A candidate at N must contain w or some uᵢ with i in S. These original pulses respond at their own type even on the bottom handler. Only a direct choice at N is restricted, including when N is chosen inside a nested quantifier. Bottom is in every candidate. Raw application is monotone for inclusion, denoted by ≤.
 
 Choose the following answer candidate E. Put t₀ = ⊥ and tₙ₊₁ = node(tₙ) as in [the tower argument](shared-iteration.md#the-actual-stages). Let E contain x if x ≤ tₙ for some n. Taking a node preserves E. The towers increase, so E is closed under finite unions by taking the greatest of finitely many bounds. No member of E shows the ground token. A marked node tested at projection zero gives bottom, whereas the ground token remains visible under application. If x belongs to E then node(x) ≤ x is impossible. Otherwise every tower lies below x, contradicting tₙ₊₁ ≰ tₙ at a bound n for x. See [Gate.lean](../formal/FrontierResearch/OpenQueries/Gate.lean).
 
@@ -36,13 +36,13 @@ Choose R = other N, a closed type distinct from N. The following semantic operat
     k*[X] j p = node(j w) if X is N and j uᵢ shows ground for every i in S,
                  ⊥        otherwise
     l* s i    = s[R] ⊥ ∪ i k*
-    h* q      = q[R] id id l* ∪ ⋃{ q[i] id id ⊥ | i in S }.
+    h* q      = ⋃{ q[i] id id ⊥ | i in S } ∪ q[R] id id l*.
 
 First k* passes K at E. On success j takes the chosen candidate for N into E. No listed pulse can be in that candidate since its image shows ground. Thus w is in it and j w passes. This includes an empty S. Next l* passes L at E, by testing s at R and bottom and using the previous result on i. Finally h* passes H at E. In all tests of q use E for its inner answer, so both identity functions pass. The tests at R and the listed types are available since none equals N. See [Handler.lean](../formal/FrontierResearch/OpenQueries/Handler.lean).
 
 ## The contradiction
 
-Put x = w[R] h*. If w passed N, x would lie in E. In the first branch of h* the constructor receives B=R, f=g=id and l=l*. Its iterator field is supplied k*. Call the resulting map j. By the definition of l*,
+Put x = w[R] h*. If w passed N, x would lie in E. In the R branch of h* with l* the constructor receives B=R, f=g=id and l=l*. Its iterator field is supplied k*. Call the resulting map j. By the definition of l*,
 
     j n = h* (request n) ∪ n[R] h*.
 
@@ -56,4 +56,4 @@ a contradiction. [Evaluation.lean](../formal/FrontierResearch/OpenQueries/Evalua
 
 ## Limit
 
-This construction adapts the idea of the [mixed example in C032](../research/claims/C032.md) to the fixed quantified reader with both open equations. It passes the unrestricted interpretation by typing. It defeats **every** finite list in the precise policy of #70, without any size bound on S. It does not decide whether C supports full recursion. The next test should use the fact that the handler supplied to n[D] ignores q. A probe that queries its handler can behave differently from a signal already visible at bottom.
+This construction adapts the idea of the [mixed example in C032](../research/claims/C032.md) to the fixed quantified reader with both open equations. It passes the unrestricted interpretation by typing. It defeats **every** finite list in the precise policy of #70, without any size bound on S. This result by itself leaves the full rule undecided. [The handler test in #72](handler-probes.md) rules it out for C by exploiting the ignored q.
