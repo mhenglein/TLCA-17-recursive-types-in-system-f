@@ -300,6 +300,131 @@ def transport():
           E, ctx={"a": E})
 
 
+def boolean_carrier():
+    """Use the Boolean maps from #62 as a reader INSIDE N. See §9."""
+    def package(a):
+        return all_t(lambda b: arr(arr(b, a), arr(a, b), b, Bool, a))
+
+    t = all_t(lambda a: arr(arr(package(a), a), a))
+
+    def move(src, dst, f, g, q):
+        return gen(lambda l: lam(arr(l, dst), lambda u: lam(arr(dst, l), lambda v:
+            lam(l, lambda b: lam(Bool, lambda z: call(f,
+                at(q, l, lam(l, lambda x: call(g, call(u, x))),
+                   lam(src, lambda y: call(v, call(f, y))), b, z)))))))
+
+    def encode(x, a, h):
+        def up(b, f, g, z):
+            k = lam(package(b), lambda q: call(g, call(h, move(b, a, f, g, q))))
+            return call(f, at(call(x, z), b, k))
+        return call(h, gen(lambda b: lam(arr(b, a), lambda f: lam(arr(a, b),
+            lambda g: const(b, lam(Bool, lambda z: up(b, f, g, z)))))))
+
+    c = lam(arr(Bool, t), lambda x: gen(lambda a: lam(arr(package(a), a),
+            lambda h: encode(x, a, h))))
+
+    def decode(y, z, r, k):
+        w = arr(arr(r, r, r), r)
+        pair = lambda u, v: lam(arr(r, r, r), lambda d: call(d, u, v))
+        diag = lam(r, lambda x: pair(x, x))
+        first = lam(w, lambda x: call(x, lam(r, lambda v: const(r, v))))
+        second = lam(w, lambda x: call(x, const(r, identity(r))))
+        h = lam(package(w), lambda p: pair(
+            call(first, at(p, r, diag, second, at(y, r, k), z)),
+            call(k, move(w, r, first, diag, p))))
+        return call(first, at(y, w, h))
+
+    d = lam(t, lambda y: lam(Bool, lambda z: gen(lambda r:
+        lam(arr(package(r), r), lambda k: decode(y, z, r, k)))))
+
+    def tag(flip):
+        def payload(b, f, g, x):
+            u = call(f, x)
+            return const(Bool, call(f, call(g, u)) if flip else u)
+        return gen(lambda a: lam(arr(package(a), a), lambda h: call(h, gen(lambda b:
+            lam(arr(b, a), lambda f: lam(arr(a, b), lambda g: lam(b,
+                lambda x: payload(b, f, g, x))))))))
+
+    yes, no = tag(False), tag(True)
+    neg = lam(Bool, lambda v: at(v, Bool, false, true))
+    read = lam(package(Bool), lambda q: at(q, Bool, identity(Bool), neg, true, true))
+    flag = lambda x: at(x, Bool, read)
+    pair = lambda x, y: call(c, lam(Bool, lambda b: at(b, t, x, y)))
+    left = lambda x: call(d, x, true)
+    right = lambda x: call(d, x, false)
+    x, y = ("v", "x"), ("v", "y")
+    env = {"x": t, "y": t}
+    check("#62 C", c, c, arr(arr(Bool, t), t))
+    check("#62 D", d, d, arr(t, Bool, t))
+    check("left on x,y", left(pair(x, y)), x, t, ctx=env)
+    check("right on x,y", right(pair(x, y)), y, t, ctx=env)
+    check("right is not left", right(pair(x, y)), x, t, False, env)
+    check("stop tag", flag(yes), true, Bool)
+    check("data tag", flag(no), false, Bool)
+    stop = pair(yes, yes)
+    mark = lambda v: pair(no, v)
+    test = lambda v: flag(left(v))
+    check("marked reader restored", right(mark(x)), x, t, ctx=env)
+    attempt("same N(T)", t, stop, mark, (t, stop, mark, test, right), True, True)
+
+    child_dependent(t, yes, no, pair, test, right)
+
+
+def child_dependent(t, yes, no, pair, test, right):
+    """Vary both the child and the call input, retaining the data component."""
+    n = carrier(t)
+    env = {"a": E, "f": arr(n, E), "n": n, "x": n, "w": t}
+    x0 = ("v", "x")
+    stop = pair(yes, yes)
+    handler = gen(lambda y: const(arr(y, t), const(arr(y, t), const(y, no))))
+
+    def pack(child, x, value):
+        meta = at(child, t, at(x, t, yes, handler), handler)
+        return pair(no, pair(meta, value))
+
+    def wrap(child, x, a, k):
+        return gen(lambda y: lam(arr(y, a), lambda r: lam(arr(y, t), lambda d:
+            lam(y, lambda u: at(k, y, r, lam(y,
+                lambda z: pack(child, x, call(d, z))), u)))))
+
+    def probe(a, k):
+        return gen(lambda y: lam(arr(y, a), lambda r: lam(arr(y, t), lambda d:
+            lam(y, lambda u: at(test(call(d, u)), a, call(r, u),
+                at(k, y, r, lam(y, lambda z: right(right(call(d, z)))), u))))))
+
+    def recover(u):
+        return gen(lambda a: lam(a, lambda b: lam(channel(t, a), lambda k:
+            at(u, a, b, probe(a, k)))))
+
+    def body(child, a, b, l, nested):
+        recur = lam(n, lambda x: at(x, a, b, wrap(child, x, a, l)))
+        direct = lam(n, lambda x: at(l, n, recur, const(n, stop), x)) if nested else recur
+        return at(l, n, direct, const(n, stop), child)
+
+    h = lam(E, lambda b: lam(arr(n, E), lambda f: lam(n, lambda u:
+        at(u, E, b, gen(lambda y: const(arr(y, E), const(arr(y, t),
+            const(y, call(f, recover(u))))))))))
+    check("dependent h", h, h, arr(E, arr(n, E), n, E))
+    check("dependent zero", call(h, a0, f0, zero(t)), a0, E, ctx=env)
+    payload = pack(n0, x0, w0)
+    check("different n", payload, pack(zero(t), x0, w0), t, False, env)
+    check("different x", payload, pack(n0, zero(t), w0), t, False, env)
+    check("drop data", right(right(payload)), w0, t, ctx=env)
+    check("data tag on n,x,w", test(payload), false, Bool, ctx=env)
+    check("handler on n,x,k", gen(lambda a: lam(channel(t, a), lambda k:
+          wrap(n0, x0, a, probe(a, k)))), gen(lambda a: identity(channel(t, a))),
+          all_t(lambda a: arr(channel(t, a), channel(t, a))), ctx=env)
+    for nested in (False, True):
+        label = "l-headed" if nested else "x-headed"
+        s = lam(n, lambda child: gen(lambda a: lam(a, lambda b: lam(channel(t, a),
+            lambda l: body(child, a, b, l, nested)))))
+        check(label + " s", s, s, arr(n, n))
+        check(label + " recover", recover(call(s, n0)), n0, n, ctx=env)
+        check(label + " open", call(h, a0, f0, call(s, n0)), call(f0, n0), E, ctx=env)
+        if nested:
+            mendler(t, s, recover, env)
+
+
 def run():
     for name, v, inject, project in families():
         fixed = folds(v, inject, project)
@@ -310,10 +435,15 @@ def run():
     existential()
     compound()
     transport()
-    ensure(core.checks == 143, "unexpected number of checks")
+    ensure(core.checks == 143, "unexpected number of baseline checks")
+    boolean_carrier()
+    ensure(core.checks == 190, "unexpected number of checks")
 
 
 if __name__ == "__main__":
+    # The Boolean decoder contains two copies of the carrier eliminator.
+    core.LIMIT = 100_000
+    untyped.LIMIT = 1_000_000
     try:
         run()
     except (RecursionError, TimeoutError):
@@ -321,7 +451,7 @@ if __name__ == "__main__":
     except ValueError as error:
         status, summary = "FAIL", str(error)
     else:
-        status, summary = "PASS", "Five fixed and changed pairs, G, boundaries, compound V and transport"
+        status, summary = "PASS", "Five control pairs and a positive case at the same N(T) using #62"
     print(json.dumps({"status": status, "summary": summary, "checks": core.checks,
                       "contractions": core.steps, "limit": core.LIMIT,
                       "untyped_visits": untyped.visits, "untyped_limit": untyped.LIMIT}))
