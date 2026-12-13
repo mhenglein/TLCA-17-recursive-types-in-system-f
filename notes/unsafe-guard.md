@@ -632,3 +632,69 @@ print(count,marked)
 Output was `27 3`. Of 19,683 triples of tables, 27 preserve Δ. Three of those meet both key tests in the first coordinate, hence in all coordinates. None of the three sends either enlargement into Δ.
 
 No uniform exclusion for arbitrary N follows. The common-pair step uses the precise reader input types. The handler test also uses an X input and an independently fixed output predicate. The triple argument is an ordinary proof. It has not been formalized here.
+
+## Arbitrary simple inputs over B - four copies remove the singleton
+
+13 December 2026 · [issue 54](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/54) · ordinary carrier proof with a [Lean check of the simple-type lemma](../formal/FrontierResearch/UnsafeGuard/Blocks.lean).
+
+### Statement
+
+Take any finite list S₁,…,Sₙ, possibly empty, from the grammar S ::= B | S→S. Use
+
+    J(Z)   = ∀A.A→∀B.S₁→…→Sₙ→Z→B
+    K(X,D) = ∀Z.(Z→Z)→Z→J(Z)→X→D→Z
+    N      = ∀X.X→∀D.(D→D)→K(X,D)→D.
+
+For every closed typed c : F(N)→N, the diagonal of c bottom passes the large four-copy interpretation below. Hence no closed typed c,r satisfy [C031's full open law](../research/claims/C031.md) at this N for any source body F. Program instantiations remain unrestricted, including open and impredicative ones. The equality is raw open term and type βη. The grammar restricts the reader arguments only. The proof gives no bound on their order.
+
+### The first higher-order example still works with three copies
+
+Use the preceding C, Δ and E₁₂. Suppose a triple of functionals F passes (B→B)→B at Δ. Take any input (g₁,g₂,g₃) passing B→B at E₁₂. Testing on (x,x,x) shows g₁,g₂ agree on C and all three map C into C. Thus (g₁,g₂,g₂) and (g₃,g₃,g₃) pass B→B at Δ. The first test gives equality of F₁ g₁ and F₂ g₂ in C. The second gives F₃ g₃ in C. This is exactly the required E₁₂ output. Exchange positions 2 and 3 for E₁₃. This works even when g₁ and g₂ differ off C.
+
+### Why the same three-copy implication breaks one order later
+
+Here is a counterexample to the **input inclusion** from Δ to E₁₂ at ((B→B)→B)→B. It concerns semantic values and this particular proof method. It is not a typed counterexample to the open-law exclusion.
+
+Use e₀ and e₁ from two distinct closed universally quantified types. There exists a nonempty closed token set u strictly below e₀. Indeed the key of e₀ has the form arr [token 2] b. Use the point of arr [token 2, ground] b. The old key entails the new one by [Ent.arrow](../formal/FrontierResearch/Model.lean). The converse would force token 2 to entail ground by view, contradicting [noGround](../formal/FrontierResearch/Tags/Witness.lean). Thus u is outside C by incomparability of the two keys.
+
+Let I be semantic identity and let P(x) be the union of each eⱼ whose key aⱼ occurs in x, for j = 0,1. They agree on C. At H, identity returns H but P returns e₀ ∪ e₁, which lacks ground. Define two semantic functionals by positive observations.
+
+- h(g) returns e₀ if g H shows ground, and 0 otherwise.
+- F(k) emits u if k I shows a₀, and emits e₀ if k P shows a₀. Take the union of emissions, empty if silent.
+
+All are closed semantic abstractions by the same finite-support argument as the probes. If (k₁,k₂,k₃) passes (B→B)→B at Δ, every triple choosing I or P independently passes B→B at Δ. Testing the all-I triple and changing one coordinate at a time shows all six kⱼ I and kⱼ P are the same value in C. Consequently the diagonal of F passes the third-order type at Δ. Its three replies are all 0 or all e₀.
+
+But (0,0,h) passes (B→B)→B at E₁₂, since h always returns a member of C and the first two outputs are 0. On this input the diagonal of F returns (0,0,u) since h(I) = e₀ and h(P) = 0. This fails E₁₂. The unpaired position only needed unary membership, which permitted h to distinguish I from P.
+
+### The four-copy lemma
+
+Use four positions in a two-by-two square. At B let Δ require all four values equal in C. Let Rows require equality within each row and Cols equality within each column, with all entries in C. Each has two blocks of size two. Interpret arrows by testing **all** passing tuples and applying coordinatewise as in [Rows.Relation](../formal/FrontierResearch/Rows/Relation.lean). For a simple type S, write S(Q) for this interpretation with B assigned Q. Then
+
+    S(Δ) = S(Rows) ∩ S(Cols).
+
+This equality is about the interpreted sets. At an arrow it does not follow from monotonicity in B.
+
+Define a binary relation ≈ at each type on the set of closed semantic values. At B it is equality in C. At U→V, f ≈ g means f x ≈ g y at V whenever x ≈ y at U. The relations are symmetric and transitive by induction. For transitivity at arrows, from x ≈ y obtain y ≈ y by symmetry and transitivity at U, then compare f x to g y to k y. A value need not be related to itself.
+
+For any partition with no singleton, a tuple passes at S exactly when its entries are related at S within every block, including each entry with itself. Prove this by induction on S.
+
+- At B it is the definition.
+- At U→V, if the functions are related within blocks, apply them to any passing U tuple. Induction supplies related input pairs, hence related outputs, hence membership at V.
+- Conversely take a passing function tuple and distinct positions i,j in one block. Given x ≈ y at U, put x at i and y everywhere else. All input pairs are related, including the repeated values, by symmetry and transitivity. This input passes by induction. Applying the functions and using induction at V gives fᵢ x ≈ fⱼ y. Thus fᵢ ≈ fⱼ. To get fᵢ ≈ fᵢ use a **different** j in its block and symmetry and transitivity at the arrow type. This is where a singleton would break the proof.
+
+Apply the characterization to the one-block, row and column partitions. Full agreement implies both partial agreements. Conversely any two positions are linked by one row step and one column step via the intersection of the first position's row and the second position's column. Transitivity gives full agreement.
+
+The Lean theorem [F17.UnsafeGuard.four](../formal/FrontierResearch/UnsafeGuard/Blocks.lean) proves this for an arbitrary type of values, arbitrary total application and any base predicate. Instantiate its value type by the subtype of closed filter values. Application on this subtype is total by [closedAp](../formal/FrontierResearch/Tags/Meaning.lean). The base predicate is membership in C. Its holds clause at arrows is exactly the test on closed tuples. No definability, extensional equality of semantic functions, or bound on type size is assumed.
+
+### Applying the lemma to the carrier
+
+Repeat the three-copy construction with four positions, replacing E₁₂,E₁₃ by Rows,Cols and using the four-entry diagonal throughout. The full argument is as follows.
+
+1. Use common structural tags in every position and pointwise application. Choose the three spare tags and T wider than both programs' type arguments and N, keeping R free. Each added Sⱼ is a tree of arrows over B, so every subtree of Sⱼ has B free when detached. The quantified parts of J still use Z even for the empty list. Hence the no-detached-closed-proper-subtree check and the literal-instance argument above are unchanged. The simultaneous typing induction uses the same assignments at all four positions and independent term environments. Raw soundness holds in each one.
+2. At each spare tag allow Δ, Rows and Cols. At T allow Δ alone. At N require the diagonal of w = c bottom or of one of the same probes vᵢ. All other tags are free. In small policy i remove only Δ at i. The local probe vᵢ tests the X tag for i and the two keys on k[T] 0 0 0 eⱼ 0 for j = 0,1. The zero reader passes for every list. At T the four functions of the X argument must send the selected row or column predicate into Δ. On diagonal inputs they agree on C. Firing even once would fix both e₀ and e₁ everywhere. The input constant e₀ on one block and e₁ on the other would then have nonconstant output, impossible. Thus the probe passes N, admitting literal N before typing c. This gives the diagonal of w in every small interpretation.
+3. For a fixed Z predicate take a small reader and any large test. At a missing A test use Rows, which contains Δ. At a missing B test every supplied argument belongs to Sⱼ(Δ). The lemma places that very tuple in both Sⱼ(Rows) and Sⱼ(Cols). These are simple types over B alone, so they have no internal policy dependence. Test the same reader on the entire list first with Rows and then with Cols. The same reply belongs to their intersection Δ. Available tests stay unchanged. This proves small-to-large reader membership. Consequently every large K input passes in the small policy at fixed X,D assignments, exactly as before. Choosing a spare i unused by the two main tags puts the diagonal of w in the large interpretation, now admitting literal N for r.
+4. For separation take X at i with Δ, D at R with the bottom-only predicate, and the diagonal handler returning its X input at T and bottom elsewhere. It passes, and each vᵢ fires at its own test. No passing N tuple shows ground at that test in the first position. At R use the result candidate requiring accessibility there. The same local step tests tag N and all observations of j vᵢ. If it fires in the first position, the hidden candidate cannot contain any diagonal probe and must contain the diagonal of w. This makes the recursive result accessible there. Silence gives bottom. Identity fires, and the open equation at p = bottom makes the first accessible entry equal to its own growth. [noFix](../formal/FrontierResearch/Diagonal/Test.lean) contradicts this.
+
+The carrier argument and the three-position counterexample are ordinary proofs pending review. The scoped machine check covers the simple-type equality. From formal/ run `lean -j1 FrontierResearch/UnsafeGuard/Blocks.lean` with Lean 4.33.1. The theorem's axiom readback lists propext, Classical.choice and Quot.sound. There is no change to the root imports or axiom inventory.
+
+The grammar excludes extra variables and quantified inputs. For example at B→Z with Z independently assigned the full diagonal on C, the diagonal identity maps Δ into Z but fails to map Rows into Z. Thus extending this particular input inclusion to arbitrary extra variables requires a new argument.
