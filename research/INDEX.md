@@ -142,6 +142,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AH
   - Next: Test raw injectivity of successors beyond the ordinary iterator.
 
+- [A035: Use the step at a second relation to hide the child from a typed decoder](../research/approaches/A035.md) (completed)
+  - Owner: 17-AI
+  - Next: Test the same comparison when the iterator and its carrier are chosen by the encoding.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -251,6 +255,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C028: One fixed iterator receives every finite layer while the Scott constructor has no decoder](../research/claims/C028.md) (established)
   - Owner: 17-AH
   - Next: Determine whether all typed successors admitting a predecessor can separate bottom from a raw value that requires a greatest argument.
+
+- [C029: The usual Mendler iterator can preserve a raw child without admitting a typed predecessor](../research/claims/C029.md) (established)
+  - Owner: 17-AI
+  - Next: Find a comparison forced on an arbitrary iterator, or a concrete case where changing iteration restores a typed decoder.
 
 ## Experiments
 

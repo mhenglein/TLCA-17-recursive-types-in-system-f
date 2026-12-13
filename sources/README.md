@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [The iterator and the hidden type](hidden.md) identifies the representation in Proposition 3 and compares Theorem 23 with typed destruction in Cedille.
 - [Finite layers and pairing](tower.md) compares the categorical pairing method and earlier iteration encodings with the open equations in Theorem 22.
 - Paul Francis Mendler, [Inductive Definition in Type Theory](https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf#page=40), Cornell thesis 87-870, September 1987. The [direct reading](mendler.md) of §3.1.1, reductions 1-6 and Figure 3.1, pp. 26-28, confirms the positivity condition and both computations.
 - Nax P. Mendler, [Recursive Types and Type Constraints in Second-Order Lambda Calculus](https://lics.siglog.org/1987/Mendler-RecursiveTypesandTy.html), LICS 1987, pp. 30–36. The archive abstract describes least and greatest positive solutions. It does not specify the full term syntax. A least fixed point suffices for the proposed negative test.

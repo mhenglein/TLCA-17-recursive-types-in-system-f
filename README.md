@@ -88,6 +88,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 22](research/claims/C028.md) extends the fixed target to all finite layers of the Scott operator and other operations that respect identity and composition by βη. Each depth can have its own decoder. No decoder inverts this Scott constructor on an arbitrary input.
 
+[Theorem 23](research/claims/C029.md) separates raw recovery from typed recovery at the usual Mendler iterator. The constructor stores the original input. Reading it back with a well-typed program is impossible for a class that includes G and P. The encoding is fixed in this test.
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result

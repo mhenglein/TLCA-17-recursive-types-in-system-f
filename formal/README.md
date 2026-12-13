@@ -132,3 +132,9 @@ The theorem `no_scott_rule` applies the earlier carrier exclusions, using the sa
 [Action](FrontierResearch/Tower/Action.lean) records the exact type substitution, typing and βη hypotheses. [State](FrontierResearch/Tower/State.lean) defines the paired fold. [Layers](FrontierResearch/Tower/Layers.lean) proves recovery and rebuilding at every level. [Rank](FrontierResearch/Tower/Rank.lean) supplies a seed without any inverse equation and excludes natural ranks with both stated properties. See `tower_layers` and `tower_rank`.
 
 [Option](FrontierResearch/Tower/Option.lean) discharges every action hypothesis for G. [Control](FrontierResearch/Tower/Control.lean) checks an inhabited example, domain counts, a constant map that fails the seed inverse law, and loss on arbitrary data. [Branch](FrontierResearch/Tower/Branch.lean) refutes every decoder for the particular G constructor. See `tower_scott`, `tower_example`, `tower_loss` and `tower_no_decoder`.
+
+## The usual Mendler iterator
+
+[Iterator](FrontierResearch/Hidden/Iterator.lean) proves both types and the open iteration equation for any one-variable body. [Raw](FrontierResearch/Hidden/Raw.lean) checks the raw projection, attempted recursive equation and invalid identity judgment. See `hidden_iterator`, `hidden_raw` and `hidden_injects`.
+
+[Test](FrontierResearch/Hidden/Test.lean) separates two children. [Hide](FrontierResearch/Hidden/Hide.lean) relates the corresponding encoded inputs by choosing the relation at the hidden type separately for each pair of steps. [Bound](FrontierResearch/Hidden/Bound.lean) excludes a typed predecessor. [Choice](FrontierResearch/Hidden/Choice.lean) extends this to a decoder with the standard iteration equation under the projection hypothesis. [Example](FrontierResearch/Hidden/Example.lean) and [Control](FrontierResearch/Hidden/Control.lean) check G, P, identity and constant bodies. See `hidden_predecessor`, `hidden_decoder`, `hidden_shapes` and `hidden_controls`.

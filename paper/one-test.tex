@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 test the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14 and 23 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -2214,4 +2214,131 @@ projection, still give $\bot$. The identity differs from $\bot$ on $[o]$.
 \lean{Tower/Layers}{simultaneous}, \lean{Tower/Rank}{noRank},
 \lean{Tower/Option}{action}, \lean{Tower/Control}{exampleDepth},
 \lean{Tower/Branch}{noDecoder}, \lean{Tower/Control}{notIdentity}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{37 \quad A child stored at a hidden type}
+The constructor in Section 36 loses information even in the raw model.
+The usual Mendler iterator keeps its input intact. We now show why a
+typed program still cannot read that input back for a class of operators.
+
+Let $F(X)$ be any pure System F type expression closed except possibly
+for $X$. No variance assumption is needed here. Use the
+\href{\repo/blob/main/sources/hidden.md}{standard Mendler iterator}
+\[
+ K(A)=\forall X.(X\To A)\To F(X)\To A,\qquad
+ M=\forall A.K(A)\To A .
+\]
+For $k:K(A)$ write $h_{A,k}=\lambda u:M.u[A]\,k$. The constructor
+$C:F(M)\To M$ sends $p$ to $\Lambda A.\lambda k:K(A).k[M]\,h_{A,k}\,p$.
+The iteration equation $(C\,p)[A]\,k=k[M]\,h_{A,k}\,p$ is immediate.
+Conversely, for any closed constructor with this equation at fresh $A,k,p$,
+abstract over all three, then use term and type $\eta$ to recover $C$.
+
+\textbf{Theorem 23.} For any closed $j:\forall X.X\To F(X)$, no closed
+$D:M\To M$ has
+\[
+                    D(C(j[M]\,u))=_{\beta\eta}u
+\]
+on a variable $u:M$. If $j[M]$ has a closed typed left inverse, then no
+closed $d:M\To F(M)$ has $d(C\,p)=_{\beta\eta}p$ on a variable. Otherwise
+postcompose $d$ with the left inverse to get $D$.
+
+\textbf{Example.} For $G(X)=\forall A.A\To(X\To A)\To A$, take
+$j[X]\,x=\Lambda B.\lambda a\,f.f\,x$. Its left inverse at $M$ sends
+$t$ to $t[M]\,(C(\Lambda B.\lambda a\,f.a))\,\id$. For $P(X)=\forall B.B\To X$
+use $j[X]\,x=\Lambda B.\lambda b.x$ and test at the polymorphic identity.
+The decoder calculations in Theorems 19 and 1 therefore rule out a
+Mendler recursor with this constructor in these two examples. A different encoding
+need not implement iteration by ordinary application at $M$.
+
+\textbf{Why syntax alone misses it.} The raw expression
+$\lambda t:M.t[F(M)]\,(\Lambda X.\lambda r:X\To F(M).\lambda p:F(X).p)$
+undoes $C$ by $\beta$ alone. For $G$ its step returns $G(X)$ where
+$G(M)$ is required. So $C$ is injective on raw model values, yet this
+projection does not type-check. Nor is $C(j[M]\,u)$ the identity on $u$.
+Assign $u=\bot$, apply at the empty tag to the greatest step. The left
+side returns the greatest value, the right side returns $\bot$.
+
+Even the raw recursion equation works.
+For fresh $Y$ and $g:\forall X.(X\To M)\To(X\To Y)\To F(X)\To Y$, set
+\[
+ R_g=\lambda t:M.t[Y]\,(\Lambda X.\lambda r:X\To Y.\lambda p:F(X).
+                         g[X]\,(\lambda x:X.x)\,r\,p).
+\]
+Expansion gives $R_g(C\,p)=g[M]\,\id_M\,R_g\,p$, but the step needs
+$X\To M$ where the expression supplies $X\To X$. We must use typing.
+
+For comparison, Firsov, Blair and Stump's
+\href{\repo/blob/main/sources/hidden.md}{Cedille construction, Section 5.1}
+uses an induction principle for a refined type. Its step has a map out of the hidden type that acts as the identity after erasure.
+Here the recursive call supplied to $k:K(A)$ has type $X\To A$. The step gets no separate identity witness.
+
+\small
+\lean{Hidden/Iterator}{computation}, \lean{Hidden/Choice}{determined},
+\lean{Hidden/Raw}{rawLaw}, \lean{Hidden/Control}{rawTest}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{38 \quad Two inputs that a typed decoder cannot separate}
+\textbf{Proof of Theorem 23.} In the model of Section 4, use only
+$\bot$ as type tag. Interpret a type variable by any binary relation
+on values containing $(\bot,\bot)$. Relate functions when they take
+related inputs to related outputs. At $\forall X$ apply both sides
+to the tag $\bot$ and test the body at every permitted relation for $X$.
+All types relate bottom to itself by induction.
+
+Every closed typed term is related to itself. More generally use two
+environments assigning related values to each free term variable.
+Induct on typing. Variables, applications and abstractions use the
+definitions. For type abstraction choose an arbitrary relation for the
+fresh variable. Weakening the other types preserves their interpretations.
+For type application choose the relation of the type supplied. It contains
+the bottom pair and its tag is $\bot$. Weakening and substitution here
+follow by induction on types, choosing fresh names under a quantifier.
+This test gives a necessary condition on typed terms. It adds no equations.
+
+\textbf{The two children.} Write $\top=[o]$ and use a singleton list of
+requests $\{o\}$. Compare
+\[
+                x=[\,[]\Rightarrow(\{o\}\Rightarrow o)\,],
+                 \qquad y=\bot .
+\]
+They fail the test at $M$. Choose equality at $A$. Then $(\top,\top)$ belongs
+to the relation at $K(A)$ since these steps always give equal answers.
+But $x\,\bot\,\top=\top$ and $y\,\bot\,\top=\bot$.
+
+\textbf{Their successors pass.} Choose any answer relation $Q$ and
+related steps $k,l$ at $K(A)$. The two answers to compare are
+\[
+        k\,\bot\,h_k\,(J\,x),\qquad l\,\bot\,h_l\,(J\,\bot),
+ \qquad h_k(u)=u\,\bot\,k .
+\]
+Here $J$ is the value of $j[M]$ and $h_l$ is defined likewise.
+For \emph{each} relation $S$ allowed at $X$, $J$ takes $S$-related
+arguments to arguments related at $F(X)$ with $X$ assigned $S$. Indeed
+$j$ is polymorphic and its tag at $M$ is exactly $\bot$.
+
+If $o\notin k$, take $S=\{(\bot,\bot),(x,\bot)\}$. Both recursive
+functions give bottom on the indicated pairs, since $x\,\bot\,k=\bot$.
+Thus they pass $S\To Q$. The steps at $S$ now give the required comparison.
+
+If $o\in k$, then $k=\top$ since $o$ entails every token.
+Take $S=\{(\bot,\bot)\}$ and use $J\,\bot$ on both sides. Both recursive
+functions still pass. This suffices since
+$k\,\bot\,h_k\,(J\,x)=k\,\bot\,h_k\,(J\,\bot)=\top$.
+
+Thus a typed $D$ would send related inputs to related outputs at $M$.
+The open equation would give the unrelated pair $x,\bot$ by raw
+soundness. \hfill$\square$
+
+For $F(X)=X$, take $j$ to be the identity. This $C$ has no decoder
+even though the identity on $M$ works as another constructor with a
+left inverse. It fails the stated iteration law. For closed constant $F$
+the raw projection in Section 37 is well typed and works for $C$.
+
+\small
+\lean{Hidden/Test}{different}, \lean{Hidden/Hide}{hidden},
+\lean{Hidden/Bound}{noPredecessor}, \lean{Hidden/Example}{idExample},
+\lean{Hidden/Control}{constant}.
 \end{document}

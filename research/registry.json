@@ -1238,6 +1238,53 @@
       "reviews": [
         "reviews/tower.md"
       ]
+    },
+    {
+      "id": "A035",
+      "title": "Use the step at a second relation to hide the child from a typed decoder",
+      "status": "completed",
+      "path": "research/approaches/A035.md",
+      "owner": "17-AI",
+      "next_step": "Test the same comparison when the iterator and its carrier are chosen by the encoding.",
+      "depends_on": [
+        "C020",
+        "C025",
+        "C028"
+      ],
+      "evidence": [
+        "notes/hidden.md",
+        "sources/hidden.md",
+        "formal/FrontierResearch/Hidden/Iterator.lean",
+        "formal/FrontierResearch/Hidden/Raw.lean"
+      ],
+      "reviews": [
+        "reviews/hidden.md"
+      ]
+    },
+    {
+      "id": "C029",
+      "title": "The usual Mendler iterator can preserve a raw child without admitting a typed predecessor",
+      "status": "established",
+      "path": "research/claims/C029.md",
+      "owner": "17-AI",
+      "next_step": "Find a comparison forced on an arbitrary iterator, or a concrete case where changing iteration restores a typed decoder.",
+      "depends_on": [
+        "A035"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Hidden/Test.lean",
+        "formal/FrontierResearch/Hidden/Meaning.lean",
+        "formal/FrontierResearch/Hidden/Hide.lean",
+        "formal/FrontierResearch/Hidden/Bound.lean",
+        "formal/FrontierResearch/Hidden/Example.lean",
+        "formal/FrontierResearch/Hidden/Choice.lean",
+        "formal/FrontierResearch/Hidden/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/hidden.md"
+      ],
+      "reviews": [
+        "reviews/hidden.md"
+      ]
     }
   ]
 }
