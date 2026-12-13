@@ -134,6 +134,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AF
   - Next: Test the proposed count of all type binders under one-sided retractions.
 
+- [A033: Test the proposed injection of bound variables by reusing one callback](../research/approaches/A033.md) (completed)
+  - Owner: 17-AG
+  - Next: Compare independent arguments with a fresh result type that scopes over a later call.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -235,6 +239,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C026: Open inverses match spine binders and exclude an isomorphism at P](../research/claims/C026.md) (established)
   - Owner: 17-AF
   - Next: Determine how reusing a callback affects possible binder counts for a retraction.
+
+- [C027: One fixed inhabited type has retracts with unboundedly many used type binders](../research/claims/C027.md) (established)
+  - Owner: 17-AG
+  - Next: Test an obstruction based on dependence between successive scopes instead of their number.
 
 ## Experiments
 

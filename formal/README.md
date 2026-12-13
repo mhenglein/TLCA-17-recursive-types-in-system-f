@@ -120,3 +120,9 @@ The theorem `no_scott_rule` applies the earlier carrier exclusions, using the sa
 [Prime](FrontierResearch/Axes/Prime.lean) and [Order](FrontierResearch/Axes/Order.lean) recover argument positions from inclusion between closed values. [Probe](FrontierResearch/Axes/Probe.lean) identifies universal positions at just one tag. [Programs](FrontierResearch/Axes/Programs.lean) applies the count to programs with free type parameters. See `iso_position`, `iso_spine`, `iso_obstruction` and `iso_escape`.
 
 [Example](FrontierResearch/Axes/Example.lean) tests the exchange of two type arguments and a one-sided embedding with fewer result binders. See `iso_controls`.
+
+## A fixed type for arbitrary finite lengths
+
+[Word](FrontierResearch/Packing/Word.lean) defines the source and target types. [Compute](FrontierResearch/Packing/Compute.lean) proves the two equations at numerals. [Encode](FrontierResearch/Packing/Encode.lean) proves that only the finite prefix matters. [Split](FrontierResearch/Packing/Split.lean) uses agreement inside the encoder to obtain an actual open inverse equation. See `pack_words` and `pack_unbounded`.
+
+[Control](FrontierResearch/Packing/Control.lean) counts source and target binders and leaves, checks inhabitation, rules out reverse embeddings at eligible answers and refutes the open successor law at the empty answer. See `pack_controls`, `pack_reverse` and `pack_boundary`.

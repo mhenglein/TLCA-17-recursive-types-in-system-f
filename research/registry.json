@@ -1142,6 +1142,53 @@
       "reviews": [
         "reviews/axes.md"
       ]
+    },
+    {
+      "id": "A033",
+      "title": "Test the proposed injection of bound variables by reusing one callback",
+      "status": "completed",
+      "path": "research/approaches/A033.md",
+      "owner": "17-AG",
+      "next_step": "Compare independent arguments with a fresh result type that scopes over a later call.",
+      "depends_on": [
+        "C002",
+        "C003",
+        "C021",
+        "C026"
+      ],
+      "evidence": [
+        "notes/packing.md",
+        "sources/packing.md",
+        "formal/FrontierResearch/Packing/Selector.lean",
+        "formal/FrontierResearch/Packing/Compute.lean"
+      ],
+      "reviews": [
+        "reviews/packing.md"
+      ]
+    },
+    {
+      "id": "C027",
+      "title": "One fixed inhabited type has retracts with unboundedly many used type binders",
+      "status": "established",
+      "path": "research/claims/C027.md",
+      "owner": "17-AG",
+      "next_step": "Test an obstruction based on dependence between successive scopes instead of their number.",
+      "depends_on": [
+        "A033"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Packing/Word.lean",
+        "formal/FrontierResearch/Packing/Agree.lean",
+        "formal/FrontierResearch/Packing/Encode.lean",
+        "formal/FrontierResearch/Packing/Decode.lean",
+        "formal/FrontierResearch/Packing/Split.lean",
+        "formal/FrontierResearch/Packing/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/packing.md"
+      ],
+      "reviews": [
+        "reviews/packing.md"
+      ]
     }
   ]
 }

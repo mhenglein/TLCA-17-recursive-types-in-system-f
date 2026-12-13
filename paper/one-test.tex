@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 test the Scott operator. Theorem 20 excludes isomorphisms for $P$, leaving the one-way question open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 test the Scott operator. Theorem 20 excludes isomorphisms for $P$. Theorem 21 shows why counting all binders fails for retractions. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -1965,4 +1965,128 @@ implication, even in this special case.
 \lean{Axes/Probe}{detects}, \lean{Axes/Count}{positions},
 \lean{Axes/Programs}{invariant}, \lean{Axes/Programs}{localBridge}
 and \lean{Axes/Example}{strict}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{33 \quad One fixed type stores arbitrarily many arguments}
+Can a bound on \emph{all} target binders replace the count in Theorem 20
+when only one inverse equation holds? After Proposition 5.3, R\'egnier
+and Urzyczyn [3, p.~15] suggest an injection of bound variables. Count
+distinct universal binders after renaming them apart. The following
+example rules out that reading, even if we count only source binders
+on the result path. The \href{\repo/blob/main/sources/packing.md}{source note}
+also gives a shorter count failure by adapting their Example 5.1.
+
+\textbf{Theorem 21.} Fix any closed System F type $R$. Set
+\[
+ \begin{aligned}
+ N&=\forall X.(X\To X)\To X\To X, & W_0&=R, & W_{m+1}&=P(W_m),\\
+ E&=P(R)\To R, & S&=N\To E, & U&=S\To R .
+ \end{aligned}
+\]
+For each $m\ge0$ there are closed $c_m:W_m\To U$ and $d_m:U\To W_m$
+with $d_m(c_m\,x)=_{\beta\eta}x$ on a variable. Only the programs and
+the source vary with $m$. If $R$ has $r$ universal binders, $W_m$ has
+$r+m$ and $U$ has $3r+2$.
+
+\textbf{Example.} An entry can apply an argument of type $P(R)$
+to one type and one value. At $m=2$, write $\bar i$ for the Church numeral
+$i$. The encoder calls its sequence $s$ twice.
+\[
+ c_2\,x\,s=s\,\bar0\,(\Lambda A.\lambda a:A.\
+                  s\,\bar1\,(\Lambda B.\lambda b:B.\ x[A]\,a[B]\,b)).
+\]
+Here and below displayed program equations allow $\beta\eta$ conversion.
+To get the result at $A,a,B,b$, supply a sequence with first two entries
+$\lambda p.p[A]\,a$ and $\lambda p.p[B]\,b$. Reduction gives back
+$x[A]\,a[B]\,b$. Each further argument needs one more call to the same sequence.
+
+Take $R=I=\forall X.X\To X$ and $m=10$. Both types are inhabited.
+Start with the identity, repeatedly take a constant as in Section 2,
+then apply the encoder. $W_{10}$ has eleven binders, all used, and
+twelve variable occurrences. The target has five binders and eleven
+variable occurrences. Thus either count can decrease. In fact both
+source counts are unbounded for this fixed target.
+
+\textbf{Proof.} The formula for the counts follows by unfolding $U$, which
+contains three copies of $R$, a fresh binder in $P(R)$ and one binder in $N$.
+Let $s^+(n)=s\,(\mathsf{next}\,n)$, using the usual Church successor
+$\mathsf{next}\,n=\Lambda X.\lambda f\,z.f(n[X]\,f\,z)$. We need a way
+to prepend $e:E$ to $s$ that works on each numeral.
+Use the type $J=(E\To N\To E)\To E$ with
+$\langle e,i\rangle=\lambda k.k\,e\,i$. Define
+\[
+ F_s\,p=\lambda k.p\,(\lambda v\,i.k\,(s\,i)\,(\mathsf{next}\,i)),\quad
+ h\,e\,s\,n=n[J]\,F_s\,\langle e,\bar0\rangle\,(\lambda v\,i.v).
+\]
+Then $F_s\langle v,i\rangle=\langle s\,i,\mathsf{next}\,i\rangle$.
+Induction on $i$ gives $h\,e\,s\,\bar0=e$ and
+$h\,e\,s\,\overline{i+1}=s\,\bar i$ by reduction, with $e,s$ arbitrary.
+
+\small
+\lean{Packing/Word}{count}, \lean{Packing/Selector}{pushHas},
+\lean{Packing/Compute}{fold} and \lean{Packing/Compute}{atNum}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{34 \quad Recovery on an open input}
+For $b:B$ write $e_{B,b}=\lambda p:P(R).p[B]\,b$. Fix
+$s_*=\lambda n:N.e_{I,\id}$, where $\id:I$ is the polymorphic identity.
+Construct the terms by induction, with fresh $B,b$ at every step.
+\[
+ \begin{aligned}
+ c_0\,x &=\lambda s:S.x, &
+ d_0\,y &= y\,s_*,\\
+ c_{m+1}\,x &=\lambda s:S.s\,\bar0\,
+     (\Lambda B.\lambda b:B.c_m\,(x[B]\,b)\,s^+),\\
+ d_{m+1}\,y &=\Lambda B.\lambda b:B.d_m\,
+     (\lambda s:S.y\,(h\,e_{B,b}\,s)).
+ \end{aligned}
+\]
+These are finite System F terms for each $m$. In the encoder $x[B]\,b$
+has type $W_m$. Thus the argument to $s\,\bar0$ has type $P(R)$.
+The decoder gives $d_m$ a function $S\To R$, so its body has type $W_m$
+and the two new binders give $W_{m+1}$.
+
+\textbf{Only the first $m$ entries matter.} Suppose $s\,\bar i=_{\beta\eta}
+t\,\bar i$ for $i<m$, also after weakening both sides under any number of fresh pairs $B,b:B$.
+Then $c_m\,x\,s=c_m\,x\,t$ by induction. For zero the sequence is unused.
+For $m+1$ use agreement at zero and compare the two arguments under
+$B,b$. There $s^+$ and $t^+$ agree for the first $m$ indices, by agreement
+at the next $m$ numerals. This proves the required conversion by congruence.
+In particular $(h\,e\,s)^+$ agrees with $s$ at every numeral, by Section 33.
+The same reductions work after weakening because they hold for arbitrary
+entries and sequences and the numeral programs are closed.
+
+The base case $d_0(c_0\,x)=x$ follows by reduction. For the step, fix
+fresh $B,b$ and put $u=x[B]\,b$. Then
+\[
+ \begin{aligned}
+ d_{m+1}(c_{m+1}\,x)[B]\,b
+   &= d_m(\lambda s.c_{m+1}\,x\,(h\,e_{B,b}\,s))\\
+   &= d_m(\lambda s.c_m\,u\,(h\,e_{B,b}\,s)^+)\\
+   &= d_m(\lambda s.c_m\,u\,s)=d_m(c_m\,u)=u .
+ \end{aligned}
+\]
+The second line uses the zero equation and the definition of the entry.
+The third uses finite agreement inside $c_m$, term $\eta$, and the
+induction hypothesis at $u$ by substitution. Abstract over $b$ and $B$,
+then contract term and type $\eta$ to obtain the open equation. The two
+binders are fresh for $x$ and its closed type. The earlier $\eta$ at $s$
+is valid since $s$ is fresh for $c_m\,u$. \hfill$\square$
+
+\textbf{Limits.} For $R=I$, $U$ cannot embed back into any $W_m$.
+Composing with $c_{m+1}$ and the corresponding decoders would embed
+$P(W_m)$ into $W_m$, contrary to Theorem 2. The same applies to any
+closed $R$ with all universals on its result path. The construction
+does not refute the mutual-retraction conjecture. Nor does it give a
+single program for $P(U)$ into $U$. For $R=\forall X.X$, even the
+equation $h\,e\,s\,(\mathsf{next}\,n)=s\,n$ fails for a variable $n$,
+by the Church successor test of Section 22. The proof above never
+replaces a sequence by another at an arbitrary use.
+
+\small
+\lean{Packing/Agree}{tailPush}, \lean{Packing/Encode}{respects},
+\lean{Packing/Split}{embedding}, \lean{Packing/Control}{exampleTen},
+\lean{Packing/Control}{openFails} and \lean{Packing/Control}{noReverse}.
 \end{document}
