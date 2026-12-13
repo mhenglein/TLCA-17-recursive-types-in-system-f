@@ -492,6 +492,65 @@
       "reviews": [
         "reviews/fibre.md"
       ]
+    },
+    {
+      "id": "A016",
+      "title": "Compare six inputs to a callback",
+      "status": "completed",
+      "path": "research/approaches/A016.md",
+      "owner": "17-P",
+      "next_step": "Allow several independent binders without assuming equal tests.",
+      "depends_on": [
+        "C002",
+        "C009",
+        "C013"
+      ],
+      "evidence": [
+        "notes/six.md",
+        "formal/FrontierResearch/Six/Drop.lean",
+        "formal/FrontierResearch/Six/Infinite.lean"
+      ],
+      "reviews": [
+        "reviews/six.md"
+      ]
+    },
+    {
+      "id": "A017",
+      "title": "Use inclusion for an arbitrary quantifier prefix",
+      "status": "completed",
+      "path": "research/approaches/A017.md",
+      "owner": "17-Q",
+      "next_step": "Identify a replacement for the independent input condition.",
+      "depends_on": [
+        "A016"
+      ],
+      "evidence": [
+        "notes/prenex.md",
+        "formal/FrontierResearch/Six/Argument.lean",
+        "formal/FrontierResearch/Six/Missing.lean"
+      ],
+      "reviews": [
+        "reviews/six.md"
+      ]
+    },
+    {
+      "id": "C014",
+      "title": "Exclude a callback taking a closed prenex argument",
+      "status": "established",
+      "path": "research/claims/C014.md",
+      "owner": "17-Q",
+      "next_step": "Test the need for answer-independent arguments.",
+      "depends_on": [
+        "A017"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Six/Bound.lean",
+        "formal/FrontierResearch.lean",
+        "results/six.md"
+      ],
+      "reviews": [
+        "reviews/six.md"
+      ]
     }
   ]
 }

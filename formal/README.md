@@ -48,3 +48,9 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## Arbitrary function order below one answer
 
 [Rows](FrontierResearch/Fibre/Rows.lean) proves finiteness of the set of row predicates. [Body](FrontierResearch/Fibre/Body.lean) checks the grammar and shows that the extra choice does not change its interpretation at a fixed assignment. [Window](FrontierResearch/Fibre/Window.lean) isolates one observation. [Encode](FrontierResearch/Fibre/Encode.lean) proves that decoding reflects that observation. [Bound](FrontierResearch/Fibre/Bound.lean) constructs the impossible sequence. The public declarations `finite_body` and `finite_answer` assume only the syntactic grammar and, in the second case, the result variable test. The `finite_controls` declaration checks two higher-order examples.
+
+## A separately quantified input
+
+[Relation](FrontierResearch/Six/Relation.lean) checks the typing rules for six entries. [Argument](FrontierResearch/Six/Argument.lean) proves that five entries can be copied at a closed prenex type. [Balance](FrontierResearch/Six/Balance.lean) compares observations on the five protected entries. [Guard](FrontierResearch/Six/Guard.lean) constructs lower and upper bounds and [Drop](FrontierResearch/Six/Drop.lean) proves that an arbitrary callback still passes when one tag is omitted. [Carrier](FrontierResearch/Six/Carrier.lean), [Probe](FrontierResearch/Six/Probe.lean) and [Bound](FrontierResearch/Six/Bound.lean) give the embedding contradiction. See `independent_argument` and `independent_controls`.
+
+[Infinite](FrontierResearch/Six/Infinite.lean) proves that the previous finite-row condition really does fail for the Church numeral argument in the four-place interpretation. [Missing](FrontierResearch/Six/Missing.lean) checks that the new six-place relation can strictly enlarge when one tag is dropped. The exports are `numeral_rows` and `strict_restriction`.

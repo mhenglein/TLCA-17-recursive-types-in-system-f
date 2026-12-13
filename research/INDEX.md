@@ -66,6 +66,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-O
   - Next: Study additional dependent quantifiers in the input types.
 
+- [A016: Compare six inputs to a callback](../research/approaches/A016.md) (completed)
+  - Owner: 17-P
+  - Next: Allow several independent binders without assuming equal tests.
+
+- [A017: Use inclusion for an arbitrary quantifier prefix](../research/approaches/A017.md) (completed)
+  - Owner: 17-Q
+  - Next: Identify a replacement for the independent input condition.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -115,6 +123,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C013: Exclude arbitrary arrows and P at one answer](../research/claims/C013.md) (established)
   - Owner: 17-O
   - Next: Can the special test be finite on encoder outputs alone?
+
+- [C014: Exclude a callback taking a closed prenex argument](../research/claims/C014.md) (established)
+  - Owner: 17-Q
+  - Next: Test the need for answer-independent arguments.
 
 ## Experiments
 

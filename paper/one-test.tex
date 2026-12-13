@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 7 (p.~6) excludes arbitrary nesting of arrows and $P$ under one answer binder by counting distinct tests. The general question remains open.
+[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 7 (p.~6) excludes arbitrary nesting of arrows and $P$ under one answer binder by counting distinct tests. Theorem 8 (p.~9) treats a callback with a separate prenex argument, including the Church numerals. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -452,4 +452,132 @@ first bit and the later steps preserve it. Arbitrarily long lists of distinct
 private tags thus defeat any fixed bound for arbitrary semantic callbacks
 at this type. The \lean{Chain/Compose}{requiresAll} lemma concerns model
 values. It makes no assertion that such a callback is a System F program.
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{9 \quad An argument with its own quantifiers}
+
+\textbf{Theorem 8.} Let $N$ be any closed prenex type, a string of universal
+binders followed by a type built from variables and arrows. For
+\[
+       K(A)=P(N\To A), \qquad T=\forall A.\,(K(A)\To A)\To A ,
+\]
+no term-closed maps $C:P(T)\To T$ and $D:T\To P(T)$ satisfy the open equation $D(C\,x)=x$.
+There is no bound on the length of the prefix or the order of its body.
+
+\textbf{Example.} Take $N=\forall B.\,(B\To B)\To B\To B$.
+Here the row count of Section 6 is genuinely infinite at $N$.
+Each Church numeral relates to itself by iterating the related functions on related seeds. To distinguish two,
+choose exact equality at tag 0. Use the same function $x\mapsto
+\lambda^* y.x$ and the same seed $[q_0]$ on both sides.
+One step maps $[q_i]$ to $[q_{i+1}]$, since it prefixes an empty arrow.
+The results can agree only for equal exponents.
+The \lean{Six/Infinite}{infiniteRows} control checks this argument.
+
+\textbf{Proof.} Use the four tags of Section 6 but six coordinates
+$a,b,c,d,e,f$. Each candidate contains the all-bottom row.
+Every tag allows total and also $Q$, which demands exact equality among
+$b,c,d,e,f$ and ignores $a$. Call those five positions protected.
+Tag 0 admits every candidate. The full policy also permits at tag 3 the
+relation $S$ requiring the six ground bits to satisfy
+\[
+                         a+b+c=d+e+f.
+\]
+A restriction takes a subset of the full set of (tag, candidate) pairs.
+The baseline deletes only $(3,S)$. Dropping $q$, for $q=1,2$, deletes
+all pairs at $q$ from full and keeps every other pair, including $(3,S)$.
+Each policy retains all choices at 0, so Section 6 gives typing.
+
+\textbf{Two properties of $N$.} First, any row related at $N$ in full
+remains related under each restriction. We merely drop test tuples for
+the prefix. Once that tuple is fixed the matrix has no more quantifiers.
+Since $N$ is closed, the surrounding answer assignment does not matter.
+Equality of the tests would be too strong. At $\forall B.\forall C.C\To B$,
+return $H$ on the second tag being 1, and bottom otherwise, ignoring the
+term input. Without 1 this passes. In full, use tag 0 with only the bottom
+row at $B$ and tag 1 with total at $C$. Applying to bottoms fails.
+
+Second, in a full related row of $N$ one protected entry may be replaced
+by any other. Fix the tuple of tags. Choose $Q$ at every binder. For a
+simple matrix with this assignment the induced relation is precisely
+$Q$. Prove both directions together. Variables are immediate. At an arrow,
+equal protected functions give equal outputs on equal protected arguments.
+Use the domain and result hypotheses to translate both equalities.
+Conversely, six copies of any one value are related by the domain hypothesis.
+The result hypothesis gives equal protected outputs, so the protected
+functions are equal by Section 4's $\eta$ law.
+Thus the protected responses to this tag tuple are identical. Replacing
+an entry leaves every candidate test at this tuple unchanged. Repeat for
+each tag tuple.
+
+\small
+\lean{Six/Argument}{Prenex.restrict} and \lean{Six/Argument}{Prenex.copy}
+check these properties. \lean{Six/Missing}{failsMore} checks the strict example.
+\normalsize
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{10 \quad Removing one tag from a callback}
+\normalsize
+Fix $S$ for $A$. Write $K=K(A)$ and let $U$ be the full relation on $N$.
+A row $p$ passes at $K$ if on each available tag, arbitrary term inputs
+and any $U$-row it returns balanced bits. This uses total at each tag.
+For now always use $U$, even when testing fewer tags. In any passing row,
+each protected component $p_j$ has a common bit on the five protected
+entries of a fixed $U$-row at a fixed tag, independently of its term input.
+Indeed replace entry $j$ by another and vary just that term input. All
+other bits are fixed, so balance forces the same bit at $j$.
+
+Fix a full related callback $k:K\To A$. For any single value $v$ with
+the common-bit property at all tags, subtract the bit of $k_j(\bot)$
+from that of $k_j(v)$. This gives the same change $\delta(v)$ in every
+protected position. Put $v$ in opposite protected positions of the input,
+with bottom elsewhere. The input passes. Subtract the balance equation
+for the bottom input, then use an opposite position to compare two on
+the same side. Monotonicity makes $\delta$ zero or one.
+More generally, take input $(\bot,u,v,w,z,\bot)$. If the four common bits
+satisfy $u+v=w+z$ at every tag and $U$-row, then
+$\delta(u)+\delta(v)=\delta(w)+\delta(z)$.
+
+Let $E_i$ give $H$ at tag $i$ and bottom otherwise, ignoring both inputs.
+The changes on $E_1,E_2$ sum to the change on their union. Thus one
+$q\in\{1,2\}$ has $\delta(E_q)=0$. Suppose $p$ passes without $q$.
+In each coordinate define $L$ by replacing $q$ with tag 0, and
+$V=p\cup E_q$. We have $L\subseteq p\subseteq V$.
+To compute $L$ at $x$, take the union of all principal private tags except $q$
+whose defining tokens occur in $x$, then apply $p$ to this union.
+It lies below $x$. Each observed token needs one witness, so Section 4
+applies. Incomparability gives the stated replacement on tested tags.
+Application distributes over union in the function position.
+Off $q$ each row has the old balanced bits. At $q$, $L$ retests 0 and $V$
+gives six ones. Thus both rows pass in full.
+
+For protected $j$ compare $(\bot,L_j,E_q,V_j,J_j,\bot)$, where $J_j$
+returns the tag-0 response of $p_j$ at $q$ and bottom elsewhere. All four
+middle values have the common-bit property by the description of their
+responses. The two middle sums are equal off $q$. At $q$ each is one
+plus the same default bit. This proves the whole row passes.
+Now $H=[o]$ contains every token. Induct on the result of an arrow
+using $o=[]\Rightarrow o$, whose empty request always succeeds.
+Thus $J_j$ uses the same guard as $E_q$ with a smaller payload,
+so $J_j\subseteq E_q$ and both have zero change.
+Thus the output bits on $L$ and $V$ agree at all five protected positions.
+Both outputs balance, so they agree at the sixth too. The output on $p$
+lies between them. Hence $k$ works without $q$. Enlarging $U$ to the actual
+restricted-policy relation can only shrink the set of passing inputs.
+
+Finally, at $P(T)$ require tag 1, ignore the term input, require tag 3 at
+$A$, then apply the supplied callback to $(E_2,\bot,\bot,\bot,\bot,\bot)$.
+Guards give bottom on failure. At baseline this passes since $Q$ ignores
+$a$. Dropping 1 blocks the first guard. Dropping 2 makes the exceptional
+row give only bottom at the remaining tags. Apply $C$ in each policy.
+For a baseline answer the move to full shrinks the relation on $N$, enlarges
+$K$, shrinks the callbacks, and hence preserves the test on the code.
+At $S$ apply the code to the given callback in the policy omitting its $q$.
+Thus the code passes in full. After $D$ we recover the probe by the open
+equation. At tags 1 and 3 choose total and $S$, respectively.
+Six copies of $p\mapsto p[2]\,\bot\,\bot$ form a related callback since
+$U$ contains the bottom row. They give $100000$, a contradiction. \hfill$\square$
+
+\small
+\lean{Six/Drop}{dropTag}, \lean{Six/Carrier}{promote} and
+\lean{Six/Bound}{exclude} prove the last steps.
 \end{document}

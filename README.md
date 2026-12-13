@@ -2,7 +2,7 @@
 
 [Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
-**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) also rules out every carrier that is true under even one assignment of propositions to its type variables. The unrestricted problem remains open.
+**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. The unrestricted problem remains open.
 
 ## What does the test ask?
 
@@ -31,7 +31,8 @@ Start at T, follow each arrow to its result and enter each quantifier. This path
 | ∀A. ((P(P(A)) → A) → A) | Excluded | The word argument covers any finite number of calls. |
 | ∀A. ((P(A → A) → A) → A) | Excluded | The finite count excludes the embedding despite [composition](research/claims/C010.md). |
 | ∀A. ((P((A → A) → A) → A) → A) | Excluded | The answer to a call can itself use a function. The count still applies. |
-| ∀A. ((P(N → A) → A) → A), where N = ∀B. (B → B) → B → B | Open here | The argument N introduces another independent quantifier. |
+| ∀A. ((P(N → A) → A) → A), where N = ∀B. (B → B) → B → B | Excluded | The six-input test works for every closed N with all quantifiers first. |
+| ∀A. ((P(N → (A → A) → A) → A) → A), with the same N | Open here | The second argument depends on A. |
 
 The [proof of the bound](formal/FrontierResearch/Returning/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/returning.md).
 
@@ -43,7 +44,7 @@ The [bound answer proof](research/claims/C007.md) handles the fifth row. At a fi
 
 The [word argument](research/claims/C009.md) rules out ∀A. ((Pⁿ(A) → A) → A) for every finite n. A sequence of n calls cannot mention n + 1 different tags. The proof turns this count into a tag that the callback can omit. The [combined Lean theorem](formal/FrontierResearch.lean) applies these exclusions to one open Mendler computation.
 
-The [finite count](notes/fibre.md) handles the eighth and ninth rows without restricting how often a callback runs. It counts the different results of a test at one type argument. An encoder with a decoder would force infinitely many such results. The extra quantifier inside N in the last row falls outside that proof.
+The [finite count](notes/fibre.md) handles the eighth and ninth rows without restricting how often a callback runs. It counts the different results of a test at one type argument. An encoder with a decoder would force infinitely many such results. At the Church numeral type N in the tenth row there really are infinitely many distinct tests. The [six-input proof](research/claims/C014.md) uses five input positions that can copy each other, plus a sixth that can vary. This lets the callback omit one of two trial tags. The last row combines an independent N with another argument that depends on A.
 
 A second [necessary condition](research/claims/C001.md) says that a representation would yield two maps on T whose composite is the identity in only one order. Ruling out that behavior for every T remains a conjecture.
 
