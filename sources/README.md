@@ -11,6 +11,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- Paul Francis Mendler, [Inductive Definition in Type Theory](https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf#page=40), Cornell thesis 87-870, September 1987. The [direct reading](mendler.md) of §3.1.1, reductions 1-6 and Figure 3.1, pp. 26-28, confirms the positivity condition and both computations.
 - Nax P. Mendler, [Recursive Types and Type Constraints in Second-Order Lambda Calculus](https://lics.siglog.org/1987/Mendler-RecursiveTypesandTy.html), LICS 1987, pp. 30–36. The archive abstract describes least and greatest positive solutions. It does not specify the full term syntax. A least fixed point suffices for the proposed negative test.
 - Zdzisław Spławski and Paweł Urzyczyn, [Type Fixpoints: Iteration vs. Recursion](https://doi.org/10.1145/317636.317789), ICFP 1999, pp. 102–113. Direct ACM PDF request returned HTTP 403. The β result and interpretation relationships below are attributed via the authors’ later accounts. Exact definition numbers and the translation clauses remain unchecked here.
 - Spławski, [Defining Recursors by Solving Equations in Second-Order Lambda Calculus](https://citeseerx.ist.psu.edu/document?doi=4d985d2307fb953ccfdae0bc925608d0ebea4b7f&repid=rep1&type=pdf#page=7), Schedae Informaticae 12 (2003), web-indexed text. Abstract and §§2.1–2.2, pp. 50–51, give Church-style syntax, positivity, the lifting through ∀, and the distinction between iteration and recursion. An iterator receives the recursively computed result. Rec also supplies the predecessor. Section 3, p. 52, invokes parametricity or uniqueness with a pair equation. Section 4, p. 53, attributes mutual βη interpretations of λ₂R, λ₂Rec and λ₂U to the earlier work. It gives Unfold after Fold and distinguishes β impossibility from a βη conjecture.
@@ -25,6 +26,7 @@ Related work includes [Abel and Matthes, CSL 2004](https://www.cse.chalmers.se/~
 
 | Input | SHA-256 |
 | --- | --- |
+| Cornell thesis 87-870 | `c0ec9e1d8caa8bbe101dee706bfd51c7d6210e6f760346ab9c6cdb43bfda68ca` |
 | Problem 17 | `96530a4272d0daf1519ca8ea79b06d9b53d50d43de414c6892f93c4306c19e42` |
 | Problem 21 | `27b823021ea589b60280306db182ff62b6bfb560829be4825c6c56934edcd638` |
 | cs/0212005 | `bb9e0ff09b970791502f5a258684775ff3c8437179cca6e04a946001cd4ed745` |
