@@ -1,3 +1,4 @@
+import FrontierResearch.Returning.Bound
 import FrontierResearch.Binder.Bound
 import FrontierResearch.Worlds.Callback
 import FrontierResearch.Tags.Boundary
@@ -92,5 +93,19 @@ theorem bound_controls :
     Square.holds (Square.tests Square.three False) (P Square.boundBox) Square.answers Square.probe ∧
     ¬ Square.holds (Square.tests Square.three True) (P Square.boundBox) Square.answers Square.probe :=
   ⟨Square.safe (fun _ e => False.elim e),Square.unsafeFull⟩
+
+theorem returning_bound {n t c d} (p : Returning.eligible t) :
+    ¬ Embeds n (P t) t c d :=
+  Returning.exclude p
+
+theorem returning_controls :
+    Returning.eligible (.all (Stages.box I)) ∧
+    ¬ Returning.eligible Square.boundBox ∧
+    Returning.endsAt 0 (.all (.var 1)) = true ∧
+    Returning.endsAt 0 (.all (.var 0)) = false ∧
+    Returning.cost (.all (Stages.box I)) = 0 ∧
+    Returning.cost (P (.all (Stages.box I))) = 1 := by
+  simp [Returning.eligible,Returning.vary,Returning.endsAt,Returning.cost,
+    Square.boundBox,Square.carrier,Square.A,Stages.box,I,P,Ty.liftAt]
 
 end FrontierResearch

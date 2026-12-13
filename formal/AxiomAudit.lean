@@ -16,3 +16,5 @@ import FrontierResearch
 #print axioms FrontierResearch.square_controls
 #print axioms FrontierResearch.bound_callback
 #print axioms FrontierResearch.bound_controls
+#print axioms FrontierResearch.returning_bound
+#print axioms FrontierResearch.returning_controls
