@@ -101,3 +101,11 @@ import FrontierResearch
 #print axioms FrontierResearch.hidden_injects
 #print axioms FrontierResearch.hidden_shapes
 #print axioms FrontierResearch.hidden_controls
+#print axioms FrontierResearch.recursion_nonempty
+#print axioms FrontierResearch.recursion_scott
+#print axioms FrontierResearch.recursion_misses
+#print axioms FrontierResearch.recursion_inverses
+#print axioms FrontierResearch.recursion_nonunique
+#print axioms FrontierResearch.recursion_data
+#print axioms FrontierResearch.recursion_generated
+#print axioms FrontierResearch.recursion_controls

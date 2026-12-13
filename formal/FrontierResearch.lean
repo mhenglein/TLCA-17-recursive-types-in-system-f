@@ -1,3 +1,4 @@
+import FrontierResearch.Interaction.Control
 import FrontierResearch.Hidden.Control
 import FrontierResearch.Tower.Control
 import FrontierResearch.Packing.Control
@@ -704,5 +705,61 @@ theorem hidden_controls {a : Ty} (v : a.ok 0) :
     Embeds 0 (M (.var 0)) (M (.var 0)) (Tower.unitFn (M (.var 0)))
       (Tower.unitFn (M (.var 0))) :=
   ⟨constant v,idExample⟩
+
+open F17.Interaction F17.Stream in
+theorem recursion_nonempty {n f c r} (h : Has 0 [] r (recursion n f))
+    (w : Algebra.Law n c r) : Tags.ap (Raw.value c) Tags.bot ≠ Tags.bot :=
+  live h w
+
+open F17.Interaction F17.Scott in
+theorem recursion_scott {n c r} (v : Interaction.Rule n c r) :
+    let Γ := [G n,alg n (.var 0)]
+    Has 1 Γ (app (Algebra.foldAt r) (app (Algebra.under c) (var 0))) (.var 0) ∧
+    Has 1 Γ (app (app (app (inst (var 1) (n.liftAt 0)) (inst ident (n.liftAt 0)))
+      (Algebra.foldAt r)) (var 0)) (.var 0) ∧
+    Scott.Rule n c r ∧ Embeds 0 (G n) n c (decode n r) :=
+  ⟨(sides v).1,(sides v).2,one v,split v⟩
+
+open F17.Interaction in
+theorem recursion_misses {n c r} (v : Rule n c r) {k Γ m} (h : Has k (n :: Γ) m M)
+    (i) : ¬ Conv (app (read n c) m) (power (Scott.succ n c) i (var 0)) :=
+  fail v h i
+
+open F17.Interaction in
+theorem recursion_inverses {n c r e} (v : Rule n c r) (p : Has 0 [] e (.arr n M)) :
+    Has 0 [] (read n c) (.arr M n) ∧
+    ¬ LeftInv (read n c) e ∧ ¬ LeftInv e (read n c) :=
+  ⟨readHas v.good v.code,fail v (.app (p.append [n]) (.var rfl)) 0,noBack v.good v.code p⟩
+
+open F17.Interaction in
+theorem recursion_nonunique {n c r} (v : Rule n c r) :
+    Has 0 [] (observe n r) (.arr n M) ∧
+    endomorphism n c (Tower.unitFn n) ∧ endomorphism n c (round n c r) ∧
+    ¬ Conv (round n c r) (Tower.unitFn n) :=
+  ⟨obsHas v,idEndo v.good c,commutes v,different v⟩
+
+open F17.Interaction in
+theorem recursion_data {n c r} (v : Rule n c r) (i) :
+    let x := power (Scott.succ n c) i (Scott.zero n c)
+    let y := power (Scott.succ n c) i (var 0)
+    (Has 0 [] x n ∧ Conv (app (round n c r) x) x) ∧
+    (Has 0 [n] y n ∧ ¬ Conv (app (round n c r) y) y) :=
+  ⟨numeral v.good v.good v.code v.code (commutes v) i,failsAt v i⟩
+
+open F17.Interaction in
+theorem recursion_generated {n c} (u : Ty.ok 0 n) (p : Has 0 [] c (.arr (Scott.G n) n)) (i) :
+    let x := power (Scott.succ M C) i (Scott.zero M C)
+    hom M n C c (read n c) ∧ Has 0 [] x M ∧
+    Conv (app (read n c) x) (power (Scott.succ n c) i (Scott.zero n c)) :=
+  ⟨onShape u p,generated u p i⟩
+
+open F17.Interaction in
+theorem recursion_controls :
+    (Has 0 [] ident I ∧ Embeds 0 I I (Tower.unitFn I) (Tower.unitFn I) ∧
+      ∀ r, Has 0 [] r (recursion I I) → ¬ Algebra.Law I (Tower.unitFn I) r) ∧
+    (∀ i, let x := power (Scott.succ M C) i (Scott.zero M C)
+          Has 0 [] x M ∧ Conv (app (read M C) x) x) ∧
+    ¬ LeftInv (Tower.unitFn M) (read M C) ∧ ¬ LeftInv (read M C) (Tower.unitFn M) :=
+  ⟨strictSplit,inhabited⟩
 
 end FrontierResearch
