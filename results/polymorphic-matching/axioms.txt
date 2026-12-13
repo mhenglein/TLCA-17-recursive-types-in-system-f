@@ -1,0 +1,8 @@
+'F17.Paths.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.privateToken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.exactPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.typed' depends on axioms: [propext, Classical.choice]
+'F17.Paths.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
