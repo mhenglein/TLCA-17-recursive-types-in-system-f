@@ -1,3 +1,4 @@
+import FrontierResearch.SharedIteration.Probes
 import FrontierResearch.OffSpine.Plans
 import FrontierResearch.BooleanPairing.Head.Law
 import FrontierResearch.ChildTransform.ReaderFamily
@@ -1916,5 +1917,26 @@ theorem sample_ports {xs : List Word} (len : 2 ≤ xs.length) (nd : xs.Nodup) :
     ∃ j : Word → Port, ∀ t, OffSpine.Arity.Small xs.length
       (fun i => ∃ w ∈ xs, i = index w ∧ coord w (j w) = t) :=
   sample len nd
+
+open FiniteSpecialisation.Binary in
+theorem iterator_control :
+    Has 0 [] Guard.control (.all (BooleanPairing.body N)) :=
+  Guard.typed
+
+open FiniteSpecialisation.Binary in
+theorem iterator_same_input {c r f}
+    (eq : Diagonal.start N c = Diagonal.start N make)
+    (hr : Has 0 [] r (Interaction.recursion N f)) : ¬ Algebra.Law N c r :=
+  Guard.sameStart eq hr
+
+open FiniteSpecialisation.Binary in
+theorem iterator_separation :
+    Embeds 0 (BooleanPairing.F N) N make decode ∧
+    BooleanPairing.Pair 0 N (BooleanPairing.pack N make)
+      (BooleanPairing.proj N decode 1) (BooleanPairing.proj N decode 0) ∧
+    Has 0 [] runI (SharedIteration.Iter N) ∧ SharedIteration.Law N make runI ∧
+    Has 0 [] Guard.control (.all (BooleanPairing.body N)) ∧
+    ∀ r, Has 0 [] r (.all (BooleanPairing.body N)) → ¬ BooleanPairing.law N make r :=
+  ⟨reader,shared,types.2.2,iterateLaw,Guard.typed,fun _ => Guard.noFull⟩
 
 end FrontierResearch.StageTests
