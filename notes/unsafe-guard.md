@@ -128,3 +128,98 @@ where i₀ denotes the inhabitant ΛA.λa:A.a of I, not the function I→I. Both
 To test the sign restriction, replace ∀B.Z→B by ∀B.B→B. At private i use a function returning H on observation a and bottom otherwise. It preserves {bottom} and fails on {bottom,e}. Gate it to tag i and return bottom at other tags. This passes the small universal and fails the large one. The example also introduces a detached subtree. To isolate the sign alone use ∀B.B→Z→B with the same function ignoring Z, testing Z at bottom. This retains condition 1 and still invalidates the transfer implication.
 
 These are ordinary arguments pending independent review. No uniform result follows for arbitrary N. The direct argument, polarity and detached-subtree conditions are additional restrictions only on the chosen-membership theorem. The next gap is a mixed positive binder without the small-to-large implication, or a carrier with no spine domain ending at an outer variable.
+
+## Mixed positive binders - a cycle test and a typed limit
+
+13 December 2026 · follow-up to [#54](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/54) · ordinary arguments. Keep the closed programs, unrestricted explicit type applications and raw open law stated at the start. The question here is membership of the particular w = c bottom. We change the guard. The earlier guard actually fails for typed c, as proved below.
+
+### Result for a mixed family
+
+Keep the no-detached-closed-proper-subtree condition. Replace the earlier direct argument and polarity conditions by the following.
+
+1. Some main spine domain is D→D for a variable D bound earlier on that spine.
+2. At each positive off-spine ∀B.S, every domain on the spine of S is either the single variable B or has only negative occurrences of B counted from that domain's root. Absence is allowed. Apply this condition also at nested positive off-spine universals. Negative universals remain unrestricted.
+
+Then w passes the large policy below for **every** typed c. Thus no pair realizes the open law. The second condition allows mixed binders such as ∀B.B→Z→B, arbitrarily many direct B arguments, and arguments like B→Z. It is the direct-variable clause of [C033](../research/claims/C033.md). Here the distinguishing input on the main spine is a single endomorphism. No quantified handler ending at the outer answer is required.
+
+Choose an integer l at least two, greater than the largest number of direct B arguments in any one checked S (use zero for an empty list). Let E consist of l distinct closed type codes e₀,…,eₗ₋₁ with respective keys a₀,…,aₗ₋₁. Indices are cyclic. Each code has just its own key among these keys and none has ground. For nonempty U ⊆ E put P(U) = {bottom} ∪ U. These are predicates on values. In particular P(E) is not the pointwise join of the codes.
+
+Use the m+1 private tags from the previous proof for m main spine universals. At each private tag allow exactly all P(U) in the large policy. In small policy i omit just P(E) at i. **Do not include the bottom-only candidate there.** At N in all policies require w or at least one probe vᵢ. Every other tag is free. The private tags cannot be compound instances in either program by the same width and detached-subtree argument. A fresh result tag R is still free.
+
+Probe vᵢ abstracts the main spine and returns H exactly when D's tag shows the key of i and the selected argument h shows every edge
+
+    aⱼ₊₁ belongs to h eⱼ    for all j.
+
+Otherwise it returns bottom. This finite conjunction uses the same positive observations as [Joins.Observe](../formal/FrontierResearch/Joins/Observe.lean). In small policy i a passing h at that tag preserves some P(U) with U nonempty and proper. If every edge fires, each eⱼ in U forces eⱼ₊₁ in U. Starting at any member gives all E, impossible. Thus vᵢ passes N there. As before, literal N is allowed because of this probe, not by a hypothesis on w. Type c to obtain small membership of w.
+
+In the large test use the closed semantic function rot sending x to the union of the codes eⱼ₊₁ for which x contains aⱼ. Each token has a one-token witness in x, and the output is closed. Hence semantic abstraction works. It maps bottom to bottom and each eⱼ exactly to eⱼ₊₁. It preserves P(E) and passes every edge. This also explains the exclusion of the bottom-only test in the small policy. At that test rot itself would pass. For the observation of y at N, take D at i with P(E), h = rot, all other spine binders at R with {bottom}, and all other term inputs bottom. The final variable rejects ground even if it is D. Probe vᵢ gives ground.
+
+### Why an arbitrary mixed reader in this class transfers
+
+Fix all large spine choices and choose an unused private i. Use the previous simultaneous induction at both signs, with just the positive universal case changed. At a missing large test for ∀B.S use the following two steps in this order.
+
+1. For each nonempty proper U, apply body induction to the small test P(U) at i. This gives the body in the **large** policy at the same P(U), on the very same semantic value. The off-spine induction descends strictly into S. No change to any other assignment is needed.
+2. Fix a complete large spine test of S with B assigned P(E). Collect the nonbottom values at its direct B arguments. They form a proper subset of E by the choice of l. If empty, add any one code. This gives a nonempty proper U. All direct arguments pass P(U). Every other domain admits its original input after shrinking B by negative variance. Inner spine binders retain their chosen tags and predicates, with names fresh for B. Use step 1 at this U. The output passes the original final predicate, since that predicate either stays fixed or increases from P(U) to P(E).
+
+This proves the missing test on every input. In particular the mixed case ∀B.B→Z→B needs just two colors. No bound on how often a program calls the reader occurs here. The rest of the proof is unchanged. All large main inputs pass in the chosen small test, giving w in the large interpretation. Now type r. The observation of j vᵢ above for every i gives [separation](../formal/FrontierResearch/Joins/Criterion.lean), the identity fires, and the raw law forces an accessible self-child.
+
+The domain D→D can more generally be any U ending in D with a direct D argument on its own spine. Extract h x by applying that argument position to x, the other term inputs to bottom and the inner type inputs to R with {bottom}. A passing U preserves the needed predicate under this extraction. Conversely return rot of the designated input after abstracting the whole inner spine. This realizes the large observation. The binder D must be external to U.
+
+### Example decided by changing the guard
+
+Use
+
+    N = ∀X.X→∀D.(D→D)→K(X,D)→D
+    K(X,D) = ∀Z.(Z→Z)→Z→J(Z)→X→D→Z
+    J(Z) = ∀B.B→Z→B.
+
+This is the earlier mixed transfer failure with the extra Z input. No proper subtree is closed on its own. Z is unsafe at negative sign, and B has both signs in its body. The new theorem applies with three private tags and two colors. The constructor identity and the step-ignoring reader in the previous control are still typed at F(X)=X after updating the annotation of the unused J argument. The exactness contradiction also applies. The following counterexample shows why changing the guard is substantive.
+
+### Typed failure of the first guard
+
+Write k₀(A,B) for the closed-in-terms projection at K(A,B) returning its Z seed. Write id_B for the identity on B. The following are ordinary typed System F terms at the example, with F(X)=X. Expand every abbreviation at its indicated type.
+
+    succ : N→N
+    succ n = ΛX.λx:X.ΛD.λh:D→D.λk:K(X,D). h (n[X] x [D] h k)
+
+    read : J(N)
+    read = ΛB.λb:B.λn:N. n[B] b [B] id_B k₀(B,B)
+
+    c : N→N
+    c p = ΛX.λx:X.ΛD.λh:D→D.λk:K(X,D).
+            (k[N] succ p read x (p[X] x [D] h k))[X] x [D] h k
+
+Here and below w means the denotation of this c at bottom. In the earlier direct-X guard each vᵢ returns H on X tag i with argument e, independently of the remaining inputs. At i the old large policy allows {bottom,e}. Thus read[i] e vᵢ shows ground. The following single semantic input k* at K suffices for failure. For tag t, function s, seed z, reader d and remaining inputs, return
+
+    s w    if t shows key(N) and every d[i] e vᵢ shows ground,
+    bottom otherwise.
+
+The seed and remaining inputs are ignored. This is a closed semantic abstraction by finite conjunction and application to fixed closed w. Its use of w is noncircular. The closed program c has already been interpreted, and k* is only a test input. To verify k* at any passing inputs, firing forces Z tag N. The assigned predicate cannot contain any vᵢ. Otherwise d[i] e vᵢ must belong to {bottom,e}, contradicting ground. Thus it contains w by the guard and s w passes. Silence always passes.
+
+Test w with X at R and {bottom}, x = bottom, D at R and accessibility, h = G and k = k*. The actual read fires every test. Evaluation of c gives
+
+    y = w[R] bottom [R] G k*
+      = (succ w)[R] bottom [R] G k*
+      = grow(y).
+
+So w fails the old large policy. The same typed c works for every finite list of the old private probes. For the cycle policy at this very N, the positive theorem instead proves w passes.
+
+### A stronger mixed reader defeats all guards observed with bottom at K
+
+Change only J to
+
+    J(Z) = ∀A.A→∀B.(B→B)→Z→B.
+
+Again N has no detached closed proper subtree. The domain B→B now violates the new condition. Use the same succ and c with the new annotations and
+
+    read = ΛA.λa:A.ΛB.λh:B→B.λn:N. n[A] a [B] h k₀(A,B).
+
+Assume the policy has a free R as before and at N requires w or one of finitely many closed probes vᵢ. For each probe assume some allowed A and B tests with closed passing a and h respectively at A and B→B, such that
+
+    vᵢ[A] a [B] h bottom
+
+shows a token forbidden in the chosen B predicate. The tags, candidates, arguments and token can differ per probe. This includes both the direct-X and cycle guards, taking ground as the forbidden token. The remaining policy choices are arbitrary.
+
+Replace the check on d in k* by requiring each d[A] a [B] h vᵢ to show its specified token. Exactly the same argument types this semantic input because d must preserve the specified B test whenever vᵢ belongs to the Z predicate. The actual read passes every observation by monotonicity: k₀(A,B) is above bottom. Thus the same equation y = grow(y) refutes membership. In fact the argument works whenever the observations already succeed with k₀(A,B) in the last slot.
+
+This obstruction concerns a class of guards and a chosen typed constructor. It gives no recursor satisfying the open equation. It does not cover a guard whose separation requires a different passing K argument and disappears at k₀. The full removal of the polarity restriction remains open. A next test is to distinguish such a K argument from every input the typed reader can supply.
