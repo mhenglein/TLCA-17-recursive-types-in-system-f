@@ -1,3 +1,5 @@
+import FrontierResearch.MixedSelectors.Inhabited
+import FrontierResearch.ChildTransform.Head
 import FrontierResearch.NegChoices.Control
 import FrontierResearch.SelectorUnions.Control
 import FrontierResearch.ProperSubtree.Control
@@ -1374,5 +1376,99 @@ theorem selector_guarded {c a} (p : Has 0 [] c (.arr a SelectorUnions.Control.N)
   SelectorUnions.Control.guardedSite p
 
 end SelectorUnions
+
+section ChildTransform
+open F17.PositiveEncoding F17.ChildTransform
+
+/- The transfer to the word type is a separate mathematical argument. -/
+theorem changed_typed {j t d} (hj : Has 0 [] j (builder W))
+    (ht : Has 0 [] t (param handlerTy)) (hd : Has 0 [] d (param W)) :
+    Has 0 [] (via j t d) (.arr N N) :=
+  viaTyped hj ht hd
+
+theorem changed_child {s h z m} (q : F17.Stream.Case N N z s h) (p : ChildHead m) :
+    ¬ Conv (ChildTransform.body s) m :=
+  notChild q p
+
+theorem changed_base {s h} (q : Next s h) : ¬ Conv (ChildTransform.body s) (var 1) :=
+  notBase q
+
+theorem changed_case {Γ z s h t} (p : Fibre.Body t) (a : Returning.endsAt 0 t = true) :
+    ¬ Cases Γ (.all t) z s h :=
+  noCases p a
+
+theorem changed_word {Γ z s h} : ¬ Cases Γ W z s h :=
+  noWordCases
+
+open F17.Stream in
+theorem changed_zero : Has 0 [] ChildTransform.zero N ∧
+    Has 0 [] (lam cell (lam (seq N) (lam N (var 2)))) (selector N N) ∧
+    Conv (app (app (app (lam cell (lam (seq N) (lam N (var 2)))) (var 0)) (var 1)) ChildTransform.zero)
+      (var 0) :=
+  firstAlone
+
+end ChildTransform
+
+section MixedSelectors
+open F17.MixedSelectors F17.Diagonal F17.ProperSubtree
+
+theorem mixed_recovery (n s) : Recovers n (cut n s) :=
+  MixedSelectors.recover n s
+
+theorem mixed_fixed (s f) : L s f ↔ F L L s f :=
+  MixedSelectors.fixedPoint s f
+
+theorem mixed_both {n w} (d : MixedSelectors.free n) (e : w ≠ Fibre.hi)
+    (s) {f} (h : Pure.Model.Closed f) :
+    (holds policy (ty s) Tags.initial f ↔ holds (add policy n w) (ty s) Tags.initial f) ∧
+    (holds policy (ty s) Tags.initial f →
+      SelectorUnions.Increasing (fun m => cut m s f) ∧
+      SelectorUnions.limit (fun m => cut m s f) = f ∧
+      ∀ m, holds policy (ty s) Tags.initial (cut m s f) ∧
+        holds (add policy n w) (ty s) Tags.initial (cut m s f)) :=
+  MixedSelectors.recoveryBoth d e s h
+
+theorem mixed_exclusion {n c r a f} (o : Ty.ok 0 n) (g : check true n) (z : covers scope true n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r :=
+  MixedSelectors.noRule o g z p v
+
+theorem mixed_literal (s) : ¬ MixedSelectors.Boundary.pasted (ty s)
+    (interp MixedSelectors.Boundary.pasted (ty s) Tags.initial) :=
+  MixedSelectors.Boundary.literalFailure s
+
+theorem mixed_guarded {c a} (p : Has 0 [] c (.arr a MixedSelectors.Control.N)) :
+    MixedSelectors.Control.SiteAt policy ∧
+      MixedSelectors.Control.SiteAt (add policy MixedSelectors.Control.N (start MixedSelectors.Control.N c)) :=
+  MixedSelectors.Control.checkedSite p
+
+theorem mixed_programs :
+    Has 0 [] (.lam MixedSelectors.Control.N (.var 0)) (.arr MixedSelectors.Control.N MixedSelectors.Control.N) ∧
+    Has 0 [] (MixedSelectors.Control.reader (.var 0)) (Interaction.recursion MixedSelectors.Control.N (.var 0)) ∧
+    Has 0 [] (E MixedSelectors.Control.N) (.arr (P MixedSelectors.Control.N) MixedSelectors.Control.N) ∧
+    Has 0 [] (MixedSelectors.Control.reader (P (.var 0))) (RType MixedSelectors.Control.N) :=
+  MixedSelectors.Control.inhabited
+
+open F17.MixedSelectors.Inhabited in
+theorem mixed_signs (s) : covers s true M ↔
+    s false I ∧ s false MixedSelectors.K ∧ s true I ∧ s true MixedSelectors.K :=
+  MixedSelectors.Inhabited.signs s
+
+open F17.MixedSelectors.Inhabited in
+theorem mixed_inhabited : Has 0 [] seed M ∧ Has 0 [] codeM (.arr (Scott.G M) M) ∧
+    Has 0 [] readM (Interaction.recursion M (Scott.G (.var 0))) :=
+  MixedSelectors.Inhabited.inhabited
+
+open F17.MixedSelectors.Inhabited in
+theorem mixed_constructor : Conv (app codeM (Scott.inZero M)) seed ∧
+    Conv (app codeM (app (Scott.inSucc M) (var 0))) (var 0) :=
+  MixedSelectors.Inhabited.codeActs
+
+open F17.MixedSelectors.Inhabited in
+theorem mixed_option {c r} (p : Has 0 [] c (.arr (Scott.G M) M))
+    (v : Has 0 [] r (Scott.recTy M)) : ¬ Algebra.Law M c r :=
+  MixedSelectors.Inhabited.exclusion p v
+
+end MixedSelectors
 
 end FrontierResearch
