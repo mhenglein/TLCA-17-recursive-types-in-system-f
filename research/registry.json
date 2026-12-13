@@ -785,6 +785,27 @@
       "reviews": [
         "reviews/height.md"
       ]
+    },
+    {
+      "id": "A024",
+      "title": "Test the map and the recursive call by an auxiliary cast",
+      "status": "abandoned",
+      "path": "research/approaches/A024.md",
+      "owner": "17-X",
+      "next_step": "Track the first identity test in the one-use step before any cast contracts.",
+      "depends_on": [
+        "C011",
+        "C016",
+        "C019"
+      ],
+      "evidence": [
+        "notes/cast.md",
+        "formal/FrontierResearch/Tags/Typing.lean",
+        "formal/FrontierResearch/Tags/Conversion.lean"
+      ],
+      "reviews": [
+        "reviews/cast.md"
+      ]
     }
   ]
 }
