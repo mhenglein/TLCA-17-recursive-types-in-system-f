@@ -171,3 +171,227 @@ checks the conditional injection obstruction and syntactic loop once
 the edge is given. The edge extraction, set interpretation and general
 telescope argument are ordinary proofs. [Separation](../formal/FrontierResearch/FiniteSpecialisation/Separation.lean)
 specialises the repository theorem.
+
+## Follow-up: the same constructor supports recovery and iteration
+
+13 December 2026. Second investigation on #62 from 202f630.
+The aim is the full [open law](../research/claims/C031.md) for P.
+Put the recursive call beside the reader inside one package, then ask
+whether **any** recursor can use that constructor. The names below are
+local to this follow-up.
+
+    P X = ∀Z.Z→X
+    K B = ∀X.(X→B)→P X→B
+    L B = P B→(K B→B)→B
+    Q A = ∀B.(B→A)→(A→B)→L B→A
+    H A = Q A→A
+    N   = ∀A.H A→A
+
+Every proper subtree has a free variable when detached. In particular
+N is bare in the sense of Diagonal.Carrier. K occurs negatively, with
+X negative in its first domain X→B. Thus N fails the negative safety
+test of C045. Define transport as before, with the last argument now
+l:L S unchanged.
+
+    M(f,g) q[S] u v l = f (q[S] (g ∘ u) (v ∘ f) l)
+    C p[A] h = h (ΛB.λf:B→A.λg:A→B.λl:L B.
+      f (l (ΛZ.λz:Z.(p[Z] z)[B] (λq:Q B.g (h (M(f,g) q))))
+           (λk:K B.k[N] (λn:N.g (n[A] h)) p)))
+
+For D y[Z] z[r] k use π (y[W r] h) with the same W,δ,π,ρ as above and
+
+    h t = pair (π (t[r] δ ρ (λs i.s[Z] z))) (k (M(π,δ) t)).
+
+For I[Y] k y use y[Y] h with
+
+    h t = t[Y] id id (λs i.i k).
+
+The first choice erases the iteration field. The two splits again cancel
+inside M. The second erases the reader and returns k[N] (λn.n[Y] h) p.
+Consequently the **same** C satisfies
+
+    D (C p) = p
+    I[Y] k (C p) = k[N] (I[Y] k) p.
+
+[Joint.lean](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean)
+checks the closed typings, these open equations and the carrier tests.
+The de Bruijn context in iterateLaw has p first and k second, under Y.
+Closed terms are unchanged by weakening. This differs from C029, where
+the constructor lives at the usual iterator carrier itself.
+
+The full target needs a further argument in the step, specifically
+
+    R[Y] s (C p) = s[N] id_N (R[Y] s) p,
+    s : ∀X.(X→N)→(X→Y)→P X→Y.
+
+### Why this constructor cannot satisfy the full rule
+
+Ordinary proof using System F normalization, uniqueness of long normal
+forms and the repository's C031 model. We allow any closed typed R,
+not just an adapter for I. The following change of constructor is a
+proof device. It does not preserve the reader equation.
+
+Write O = ∀Z.Z. For w:O form C₀ w by using p = ΛZ.λz:Z.w[N] in the
+reader and replacing the whole iterator field by
+
+    λk:K B.k[O] (λn:O.g ((n[N])[A] h)) (ΛZ.λz:Z.w).
+
+Every direct use of [N] here is on O, a safe binder. The unsafe call
+is at O, which is not N. All other instances are variables.
+[Descent.lean](../formal/FrontierResearch/FiniteSpecialisation/Descent.lean)
+checks this claim (coldSafe) and the following consequence (noPrefix).
+Use the C031 environment with w interpreted by bottom, Y by the other
+code and s by the probe for N and t = C₀ bottom. The interpretation of
+R[Y] s t cannot start an infinite sequence aᵢ = grow(aᵢ₊₁). Indeed t
+is admitted by the guard, no proper pattern can match bare N in R,
+and each growth exposes its argument as an immediate predecessor in
+the accessible tree. This uses accessibility, not a uniform finite
+height bound.
+
+It remains to transfer just the repeated **heads and identity maps**
+to C₀. Recursive arguments need not remain identical. The details matter
+because merely changing [N] in an arbitrary βη proof is unsound.
+
+#### Which equality is needed
+
+The repository allows raw conversion, including ill-typed intermediate
+terms. Do not assume confluence of annotated raw syntax. In first-reading
+comparisons below it suffices throughout to use equality after this
+translation to ordinary untyped βη. Drop lambda annotations, keep type
+abstractions as lambdas and type applications as applications to type
+codes. Code variables by themselves, arrows by a rigid binary constructor
+and universals by a rigid constructor applied to a lambda for the body.
+Use disjoint fresh names for both constructors. Substitution commutes
+by induction and all four conversion rules translate. By ordinary
+Church-Rosser, equal neutral spines have the same head and number of
+arguments and corresponding arguments are convertible. Codes are
+injective by peeling constructors and applying binder bodies to fresh
+variables. At a known typed head each successive elimination sort is
+fixed by its type. Thus all first-reading comparisons, including the
+induction hypothesis for the recursive argument, can use this weaker
+equality. Strong normalization is needed only for the typed first reading
+under β. In the second reading we derive actual System F conversions
+by the displayed reductions and fresh η tests. There is no reflection
+assumption from untyped equality to typed equality.
+
+#### Two readings of a computation
+
+Consider expressions with a marked, fully supplied subexpression
+
+    J(A,h,B,g,k) : B
+
+at the body of the iterator field. Its first reading is
+k[N] (λn:N.g (n[A] h)) p. Its second is the body of the replacement
+above. Everywhere else p reads as p or as ΛZ.λz:Z.w[N], respectively.
+Use ordinary capture-free substitution in all five operands. Mark the
+whole body including the call to k, not the partial application k[N].
+Every time a mark reaches the head, open it by the following instruction
+with a previously unused type variable Xᵢ and term variables
+bᵢ:P Xᵢ and eᵢ:Xᵢ→N.
+
+    k[Xᵢ] (λn:Xᵢ.g ((eᵢ n)[A] h)) bᵢ.
+
+In the first reading substitute N,id_N,p for Xᵢ,eᵢ,bᵢ. In the second
+substitute O,λo:O.o[N],ΛZ.λz:Z.w. Both readings of the instruction
+are β-convertible to the respective readings of the mark. Fresh names
+are local bookkeeping, never System F typecase. All ordinary β steps
+in either sort commute with both readings up to conversion.
+
+Use weak head reduction only, with no steps under binders. To inspect a
+function or a universal, first apply fresh arguments explicitly. Once
+introduced, each eᵢ occurs only in a block (eᵢ t)[Aᵢ] hᵢ at the fixed
+type Aᵢ and handler from that opening. Outer β substitutions cannot
+change these free parameters. In particular no future fresh type can
+occur in Aᵢ. Copying a block retains its index. Copying an unopened
+mark permits independent openings. Type applications newly exposed by
+β reduction obey the same convention.
+
+#### Inspecting a head
+
+Expose a symbolic neutral head, and if it is eᵢ inspect its first
+argument t:Xᵢ in the same way. This gives a base variable with its
+eliminations, possibly followed by a block boundary, its [Aᵢ] hᵢ,
+more eliminations and further boundaries. In the first reading the
+boundaries disappear, with **all** the eliminations still present.
+
+Here is justification of termination and of this description. For
+measuring reduction expand J in the first reading with its id redex
+still present, as k[N] (λn:N.g (((λv:N.v) n)[A] h)) p. Opening is then
+literally unchanged in that reading. Ordinary head β decreases the
+maximum β reduction length there. Between β steps, opening follows the
+strict subexpression k, with any new operands on the argument stack.
+At a boundary, descent to t removes an identity redex and its surrounding
+eliminations, so also strictly decreases that measure. This gives a
+lexicographic measure with head syntax size for the unchanged steps.
+At an atomic type Xᵢ no symbolic introduction can stop this search.
+The base variable stays neutral in the first reading, including bᵢ
+which becomes p. Hence appending eliminations cannot create another
+head redex there. This reasoning uses no normalization assumption about
+an extended calculus with extra rewrite axioms.
+
+#### Reading the first two arguments of s
+
+Suppose the first reading is convertible to s[N] id_N v p at fresh
+atomic Y, in the outer context Y,s,p and the accumulated fresh names.
+Its head must be s. No boundary can intervene since the eliminating
+spine of s ends at Y and none of its prefixes has type Xᵢ (partial
+spines have universal or arrow type). Thus the symbolic result is
+
+    s[U] j v' z.
+
+Here U becomes N in the first reading. Since N has no proper closed
+subtree, U is N or a single Xᵢ. A replacement inside a proper subtree
+would insert a closed N there. The first reading of j is the identity
+and that of v' is convertible to v by uniqueness at the neutral head.
+
+Apply j to x:U, then [D] d with D fresh and d:H D. The first reading
+has head x with exactly [D] and one argument η-equal to d. If U=Xᵢ,
+the symbolic head x cannot itself take any arguments. The innermost
+boundary must therefore be eᵢ on x, and its next type argument must be
+Aᵢ, fixed before D was chosen. This contradicts the observed [D].
+If U=N, no prefix x, x[D], x[D] d' has type Xᵢ. The symbolic head is
+therefore x[D] d' without a boundary.
+
+For clarity, η comparison of d' with d also survives the second reading.
+Inspect the finite long expansion of d:H D using fresh type variables
+and fresh term variables for introductions. At each atomic result the
+first reading forces the corresponding fresh variable or d as head,
+with exactly the eliminations of its η expansion. None can be bᵢ,
+since that reads as p. Every type argument of this expansion is a
+fresh variable, so its preimage is itself. The types of these heads
+and all elimination prefixes mention only D and the newly introduced
+η parameters. None can be Xᵢ, even for indices opened during inspection.
+There is therefore no first boundary. Recursing over the strictly
+smaller argument expansions proves agreement in the second reading.
+This is induction on the long identity tree, not on arbitrary
+impredicative substitutions. Contracting the fresh introductions gives
+j = id_N in the second reading as well. Branches inspected under these
+fresh probes do not change v'.
+
+#### Iteration
+
+Start with R[Y] s applied to the marked constructor on p. By the proposed
+law the first reading is s[N] id_N (R[Y] s) p up to conversion.
+After the head inspection the second reading is convertible to
+s[N] id_N v'₂ z₂. Continue symbolically with v' applied to a fresh
+copy of the marked constructor on p. Its first reading is again
+convertible to the original starting expression. Its second reading
+is v'₂ (C₀ w). This induction needs no syntactic equality of successive
+recursive functions and never identifies the fresh Xᵢ before inspection.
+
+Interpret the second readings in the single environment of noPrefix.
+The C031 probe fires at the literal N and identity, ignores z₂ and
+returns grow of the value at the next stage. Soundness for both β and
+η rules thus gives the prohibited infinite sequence. This proves the
+fixed-constructor exclusion. The symbolic head argument is ordinary
+mathematics, not formalized by noPrefix.
+
+### Limits and next gap
+
+The critical invariant is the fixed first elimination [Aᵢ] at every
+escape from Xᵢ. Giving the field a polymorphic observer that can choose
+its answer **after** x is supplied would break that argument. For example
+an unrestricted e:X→N becomes identity at X=N and immediately supplies
+x[D] d, so freshness alone cannot exclude a step. Such an observer would
+need a type expressible inside the carrier without recursively naming N.
+Other constructors on N, other carriers and TLCA 17 remain open.
