@@ -78,3 +78,8 @@ import FrontierResearch
 #print axioms FrontierResearch.scott_controls
 #print axioms FrontierResearch.no_scott_rule
 #print axioms FrontierResearch.scott_mutual
+#print axioms FrontierResearch.iso_spine
+#print axioms FrontierResearch.iso_position
+#print axioms FrontierResearch.iso_obstruction
+#print axioms FrontierResearch.iso_escape
+#print axioms FrontierResearch.iso_controls

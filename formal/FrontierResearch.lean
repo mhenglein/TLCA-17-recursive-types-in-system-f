@@ -1,3 +1,4 @@
+import FrontierResearch.Axes.Example
 import FrontierResearch.Scott.Control
 import FrontierResearch.Continuation.Example
 import FrontierResearch.Markers.Example
@@ -543,5 +544,35 @@ theorem no_scott_rule {n} (p :
   · exact no_spine_case a _ _ _ h
   · exact no_body_case u v _ _ _ h
   · exact no_continuation_case u v _ _ _ h
+
+/-- With unrestricted type instances and free type parameters. -/
+theorem iso_spine {n a b c d} (u : Embeds n a b c d) (v : LeftInv c d) :
+    Tags.count a = Tags.count b :=
+  Axes.invariant u v
+
+open F17.Axes in
+theorem iso_position (t i) : Pass t (Axes.E i) ↔ binder t i :=
+  detects t i
+
+open F17.Axes in
+theorem iso_obstruction (n t) :
+    (¬ Isomorphic n (P t) t) ∧
+    ((Mutual n (P t) t → Isomorphic n (P t) t) ↔ ¬ ∃ c d, Embeds n (P t) t c d) :=
+  ⟨fun ⟨_,_,u,h⟩ => noIso u h,localBridge n t⟩
+
+open F17.Axes in
+theorem iso_escape {n t c d} (u : Embeds n (P t) t c d) :
+    ¬ Moves (P t) (act c) := escape u
+
+open F17.Axes F17.Axes.Example F17.Markers.Example F17.Scott in
+theorem iso_controls :
+    (Embeds 0 vacuous other (swap vacuous) (swap other) ∧
+      LeftInv (swap vacuous) (swap other)) ∧
+    (Embeds 0 vacuous (G vacuous) (inSucc vacuous) (project vacuous Axes.Example.z) ∧
+      Tags.count vacuous = 2 ∧ Tags.count (G vacuous) = 1 ∧
+      ¬ Moves vacuous (act (inSucc vacuous))) ∧
+    Pass vacuous (Axes.E 1) ∧ ¬ Pass vacuous (Axes.E 2) ∧ ¬ Pass vacuous (Axes.E 3) ∧
+    Pass (.arr (G vacuous) other) (Axes.E 2) ∧ ¬ Pass (.arr (G vacuous) other) (Axes.E 0) :=
+  ⟨exchange,strict,boundaries⟩
 
 end FrontierResearch
