@@ -1,6 +1,6 @@
 # Binding the answer
 
-13 December 2026 · 17-I · exploratory proof outline · base a878ba2 after 473aa83
+13 December 2026 · 17-I · ordinary argument · base a878ba2 after 473aa83
 
 At each universal use a set of allowed pairs of a tag and a four-place candidate. The default tag accepts every candidate. Each available tag accepts the total candidate. At tag 3 we may additionally allow the balance relation from A008. The tag of a variable and its assigned candidate must form an allowed pair. For a compound instance use the default tag and its entire interpreted relation. Check substitution, including a type variable used as an instance.
 

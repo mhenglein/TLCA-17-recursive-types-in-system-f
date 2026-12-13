@@ -24,3 +24,7 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## Four coordinates
 
 [Relation](FrontierResearch/Lattice/Relation.lean) checks typing and arbitrary instantiation for four inputs. [Profile](FrontierResearch/Lattice/Profile.lean) computes the observations and their independence from the term arguments. [Selection](FrontierResearch/Lattice/Selection.lean) compares responses at full profiles. [Support](FrontierResearch/Lattice/Support.lean) handles the larger set of inputs allowed by a smaller set of tags. [Exclusion](FrontierResearch/Lattice/Exclusion.lean) gives the witness and contradiction. The root exports `square_bound` and `square_controls`.
+
+## Bound answers
+
+[Relation](FrontierResearch/Lattice/Relation.lean) accepts sets of tag and candidate pairs. The instantiation lemma `allowed` uses the existing pair for variables and the unrestricted default for every compound type. [Three](FrontierResearch/Binder/Three.lean) extends the selection proof to three private tags. [Bound](FrontierResearch/Binder/Bound.lean) tests arbitrary default instances and a chosen private instance separately. The root exports `bound_callback` and `bound_controls`.

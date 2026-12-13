@@ -18,3 +18,7 @@ A007 exploits the typing of the encoder. This resolves the first nested example 
 ## The free answer parameter
 
 A008 resolves K = P(A) for free A. A bound A changes the problem because a decoder can instantiate it with an arbitrary type. Test any uniform argument against both the balance relation and a relation that allows combining several tags. A proof for each fixed free answer relation would need a uniform bound to justify a passage to a quantifier.
+
+## Binding the answer
+
+A009 handles T = ∀A. (P(A) → A) → A by allowing every candidate at the default tag and a selected extra candidate at a private tag. The fixed-answer argument depends on P(A). Test how to handle a binder whose variable is also the result of its body. Seek a uniform bound before enumerating further carrier shapes.
