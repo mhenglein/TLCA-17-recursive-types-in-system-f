@@ -2,7 +2,7 @@
 
 [Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
-**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. It leaves the unrestricted problem open.
+**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. The [recursor type alone](research/claims/C011.md) also rules out every carrier that is true under even one assignment of propositions to its type variables. The unrestricted problem remains open.
 
 ## What does the test ask?
 
@@ -29,7 +29,8 @@ Start at T, follow each arrow to its result and enter each quantifier. This path
 | ∀A. ((∀B. B → A) → A) → A | Excluded | The proof pairs a tag with its allowed relations. |
 | ∀A. ((∀B. B → B) → A) → A | Excluded | The inner quantifier returns its own variable. |
 | ∀A. ((P(P(A)) → A) → A) | Excluded | The word argument covers any finite number of calls. |
-| ∀A. ((P(A → A) → A) → A) | Open here | [Composition](research/claims/C010.md) defeats this bound. |
+| ∀A. ((P(A → A) → A) → A) | Excluded for R | The recursor type rules it out despite [composition](research/claims/C010.md). |
+| ∀A. ((P((A → A) → A) → A) → A) | Open here | The answer to a call can itself use a function. |
 
 The [proof of the bound](formal/FrontierResearch/Returning/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/returning.md).
 
@@ -40,6 +41,8 @@ The [four-input test](research/claims/C006.md) handles the fourth row. Give each
 The [bound answer proof](research/claims/C007.md) handles the fifth row. At a fixed A, testing ∀B. B → A only requires access to all possible term inputs at each tag. The sixth row instead follows from the new count.
 
 The [word argument](research/claims/C009.md) rules out ∀A. ((Pⁿ(A) → A) → A) for every finite n. A sequence of n calls cannot mention n + 1 different tags. The proof turns this count into a tag that the callback can omit. The [combined Lean theorem](formal/FrontierResearch.lean) applies these exclusions to one open Mendler computation.
+
+For the last two rows it matters what a callback receives. An identity function always exists. A function that takes an identity and returns an arbitrary A need not exist. This is why the truth test separates the two rows.
 
 A second [necessary condition](research/claims/C001.md) says that a representation would yield two maps on T whose composite is the identity in only one order. Ruling out that behavior for every T remains a conjecture.
 

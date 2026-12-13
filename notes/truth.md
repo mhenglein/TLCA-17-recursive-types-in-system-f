@@ -1,6 +1,6 @@
 # A necessary condition before testing conversion
 
-13 December 2026 · 17-M · base fd43d5e · proof outline
+13 December 2026 · 17-M · base fd43d5e · ordinary argument
 
 Interpret each type variable as a proposition, each arrow as implication and each universal as quantification over propositions. This familiar logical interpretation is used only for typing. In Lean, Prop itself is impredicative. The interpretation of an arbitrary instance is an admissible proposition. Check substitution under each binder and prove the typing lemma by induction.
 

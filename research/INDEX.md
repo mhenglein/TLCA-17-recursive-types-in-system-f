@@ -54,6 +54,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-L
   - Next: Test the surrounding carrier against the full recursor type.
 
+- [A013: Test the recursor type in propositional logic](../research/approaches/A013.md) (completed)
+  - Owner: 17-M
+  - Next: Use more of the open recursor computation on false carriers.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -95,6 +99,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C010: Composition can require arbitrarily many private tags](../research/claims/C010.md) (established)
   - Owner: 17-L
   - Next: Test the surrounding carrier against the full recursor type.
+
+- [C011: The recursor requires a false carrier](../research/claims/C011.md) (established)
+  - Owner: 17-M
+  - Next: Use more of the open recursor computation on false carriers.
 
 ## Experiments
 

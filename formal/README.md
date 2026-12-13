@@ -40,3 +40,7 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## A limit of the argument
 
 [Composition](FrontierResearch/Chain/Compose.lean) shows that one semantic callback can require every listed nondefault tag. The declaration `composition_obstruction` concerns preservation of the balance relation. It makes no assertion that the model value is a term.
+
+## Recursor typing
+
+[Truth](FrontierResearch/Truth/Recursor.lean) interprets arbitrary instantiations as propositions in Lean. The conclusions `recursor_false` and `recursor_uninhabited` use only the type of R. The `truth_controls` declaration proves the contrast between the closed function carrier of the composition example and the entire word family.

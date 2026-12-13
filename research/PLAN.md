@@ -34,3 +34,7 @@ A011 covers all n in that family, including zero. The changes from a callback's 
 ## Composing replies
 
 A012 refutes a bound for arbitrary callbacks at K = P(A → A). Check whether the recursor type itself excludes the surrounding carrier. If so, further stress tests should require carriers that satisfy the resulting typing condition.
+
+## A constraint from R
+
+A013 excludes the composition carrier for the Mendler presentation directly by typing. Keep the semantic failure as a warning about ordinary callback arguments. The next example should survive all current tests. For K = P((A → A) → A), the surrounding ∀A. ((K → A) → A) is false at A = false. A function parameter can still be used to pass results between calls. Look for an invariant using the recursor computation on open terms, including the recursive-call argument ignored by the basic embedding test.

@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 6 excludes the closed family $\forall A.\,(P^n(A)\To A)\To A$ for every $n$. The general question remains open.
+[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 6 excludes the closed family $\forall A.\,(P^n(A)\To A)\To A$ for every $n$. The recursor also forces $T$ to be false under all propositional assignments (Section 9). The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -492,4 +492,53 @@ contradicts conversion. \hfill$\square$
 
 \lean{Tuples/Events}{unused}, \lean{Tuples/Remove}{remove} and
 \lean{Tuples/Bound}{exclude} check this proof.
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\normalsize
+\sub{9 \quad A test using only the recursor type}
+
+Interpret type variables as propositions, arrows as implication, and
+universals as quantification over propositions. A typing derivation with
+true hypotheses has a true conclusion. The arrow rules are implication
+introduction and elimination. Type abstraction uses an arbitrary proposition
+without changing the hypotheses. For instantiation substitute the whole
+proposition of the supplied type. This commutes with interpretation by
+induction on types, including under a fresh binder.
+
+\textbf{Lemma.} If $R$ in Section 1 exists, $T$ is false under every
+assignment. In particular, $T$ has no term-closed inhabitant.
+
+\textbf{Proof.} $P(X)$ implies $X$ by taking $B$ true, and follows from
+$X$ by ignoring the argument. Choose false as the result proposition of $R$.
+The step $G(\mathrm{false})$ holds. Given $X\To T$, $X\To\mathrm{false}$
+and $P(X)$, extract $X$ from the last premise and apply the second.
+Thus $R$ implies $T\To\mathrm{false}$. \hfill$\square$
+
+\textbf{Example.} Take $K=P(A\To A)$ and
+$T=\forall A.\,(K\To A)\To A$. In fact $T$ has the inhabitant
+\[
+       \Lambda A.\,\lambda h:K\To A.\,h\,(\Lambda B.\,\lambda b:B.\,\lambda a:A.\,a).
+\] This $T$ is true and so is excluded.
+In contrast, $T_n$ of Theorem 6 is false. Take $A$ false and use
+$P^n(A)\To A$. Those carriers still require a different argument.
+
+The \lean{Truth/Recursor}{typing} and \lean{Truth/Recursor}{impossible}
+lemmas check this elementary consequence. It uses the recursor type. This argument leaves the one-sided retraction question for this carrier open.
+
+\sub{Why composition needs care}
+Theorem 6 ends each word at $A$. Here a call returns $A\To A$, so its
+result can act on another reply. In the balance test,
+a callback receiving $p:P(A\To A)$ can compose the endomorphisms
+$p\,[q]\,\bot$ for any finite list of tags $q$, starting at $\bot$.
+Use the same list at every coordinate. Each step takes a balanced row to
+a balanced row in the full test.
+
+Omit any listed private tag. Return the identity everywhere and, only
+in coordinate one, add a spike at the omitted tag which returns $[o]$
+on every argument. Every remaining test sees four identities. Yet the
+composition now gives $1000$. The first use of the missing tag sets the
+first bit and the later steps preserve it. Arbitrarily long lists of distinct
+private tags thus defeat any fixed bound for arbitrary semantic callbacks
+at this type. The \lean{Chain/Compose}{requiresAll} lemma concerns model
+values. It makes no assertion that such a callback is a System F program.
 \end{document}

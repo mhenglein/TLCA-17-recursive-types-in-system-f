@@ -399,6 +399,43 @@
       "reviews": [
         "reviews/chain.md"
       ]
+    },
+    {
+      "id": "A013",
+      "title": "Test the recursor type in propositional logic",
+      "status": "completed",
+      "path": "research/approaches/A013.md",
+      "owner": "17-M",
+      "next_step": "Use more of the open recursor computation on false carriers.",
+      "depends_on": [
+        "A004",
+        "A012"
+      ],
+      "evidence": [
+        "notes/truth.md",
+        "formal/FrontierResearch/Truth/Recursor.lean"
+      ],
+      "reviews": [
+        "reviews/truth.md"
+      ]
+    },
+    {
+      "id": "C011",
+      "title": "The recursor requires a false carrier",
+      "status": "established",
+      "path": "research/claims/C011.md",
+      "owner": "17-M",
+      "next_step": "Use more of the open recursor computation on false carriers.",
+      "depends_on": [
+        "A013"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Truth/Recursor.lean",
+        "results/truth.md"
+      ],
+      "reviews": [
+        "reviews/truth.md"
+      ]
     }
   ]
 }
