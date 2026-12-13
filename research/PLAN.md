@@ -6,3 +6,7 @@
 4. Review the ordinary proof independently of Lean. Audit the formal language against the sources, replay checked declarations from clean source and recheck priority.
 
 On 13 December 2026 the first test was chosen from [Régnier and Urzyczyn, p. 3](../sources/README.md). A successful encoding of this test would require returning to the full source quantifiers.
+
+## Update after the first Lean milestone
+
+A004 now derives the embedding. A002 and A003 finish the self-map implication. A005 rules out the class with positive quantifiers confined to the spine. A006 shows why indiscriminately shrinking worlds fails. Next separate values obtainable by a typed encoder from arbitrary semantic values at a nested callback. A positive result for a single carrier would still require a general translation. A negative result for all carriers of P would suffice.

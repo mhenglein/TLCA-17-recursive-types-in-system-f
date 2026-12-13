@@ -8,11 +8,45 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A001: Source contract and prior answers](../research/approaches/A001.md) (active)
   - Owner: 17-A
-  - Next: Verify the primary interpretation clauses and the single recursor instance.
+  - Next: Check original interpretation clauses when the full text is available.
+
+- [A002: A particular self-retraction](../research/approaches/A002.md) (completed)
+  - Owner: 17-B integrator
+  - Next: Can the split maps be excluded in general?
+
+- [A003: Separate variables after erasure](../research/approaches/A003.md) (completed)
+  - Owner: 17-B integrator
+  - Next: Use separation in the collision argument.
+
+- [A004: Direct Mendler-step embedding](../research/approaches/A004.md) (completed)
+  - Owner: 17-B integrator
+  - Next: Apply to any exclusion of the local embedding.
+
+- [A005: Vary the allowed type arguments](../research/approaches/A005.md) (completed)
+  - Owner: 17-B integrator
+  - Next: Examine carriers with nested positive quantifiers.
+
+- [A006: A counterexample to the unchanged support bound](../research/approaches/A006.md) (completed)
+  - Owner: 17-B integrator
+  - Next: Use additional facts about encoders.
 
 ## Claims
 
-No records yet.
+- [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
+  - Owner: 17-B integrator
+  - Next: Exclude proper self-retractions for this construction.
+
+- [C002: One Mendler equation supplies the embedding](../research/claims/C002.md) (supported)
+  - Owner: 17-B integrator
+  - Next: Recheck source translation wording.
+
+- [C003: Exclusion when all positive quantifiers lie on the spine](../research/claims/C003.md) (established)
+  - Owner: 17-B integrator
+  - Next: Control positive nested quantifiers.
+
+- [C004: The support bound fails outside the stated class](../research/claims/C004.md) (established)
+  - Owner: 17-B integrator
+  - Next: Restrict the support statement to encoder outputs.
 
 ## Experiments
 

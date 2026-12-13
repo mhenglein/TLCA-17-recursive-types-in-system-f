@@ -1,18 +1,37 @@
 # TLCA 17 · Recursive types in System F
 
-**Open here.** Can System F express Mendler’s recursive types using only βη conversion?
+[Four-page paper](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
-[Question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Working specification](research/problem.md) · [Source audit](sources/README.md) · [State](STATE.md) · [Index](research/INDEX.md)
+**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation must use a positive universal quantifier inside an arrow argument. This excludes every prenex type, where all quantifiers come first. It leaves the unrestricted problem open.
 
-Suppose a box holds a function that accepts an arbitrary type B and a value of that type, then returns another box. Can we pack the function into a box and get the original function back, even when we know nothing about it?
+## What does the test ask?
 
-Régnier and Urzyczyn propose exactly this test. Write T for the box type and P(T) for `∀B. B → T`. A definition needs two System F terms
+A box holds a function. Give the function a type B and a value of that type and it returns another box. Can we pack a function and read it back unchanged, even when we know nothing about it?
+
+Régnier and Urzyczyn propose this test. Write T for the box type and P(T) for ∀B. B → T. A definition needs two System F maps
 
 ```text
-pack   : P(T) → T
-unpack : T → P(T)
+C : P(T) → T          D : T → P(T)          D (C x) =βη x
 ```
 
-with `unpack (pack x) =βη x` for a variable x. Ruling out every finite T would suffice for a negative answer. Finding one T would settle only this test.
+The equation holds on a variable. It follows directly from [Mendler’s step](sources/geuvers.md) by using the predecessor and ignoring the recursive call. We never assume C (D y) = y.
 
-The [plan](research/PLAN.md) separates this question from the known β-only result. Run `python3.12 scripts/check.py` for the ledger and local link checks. The initial template smoke test has no mathematical content.
+## Which boxes can we exclude?
+
+Start at T, follow each arrow to its result and enter each quantifier. This path is the spine. A quantifier is positive when its path enters an even number of arrow domains.
+
+| Candidate T | Result | Reason |
+| --- | --- | --- |
+| ∀A. A → A | Excluded | The only quantifier is on the spine. |
+| ∀A. (∀B. B → B) → A | Excluded | The inner quantifier is negative. |
+| ((∀B. B → B) → A) → A | Outside this test | The inner quantifier is positive under two arrow domains. |
+
+The [proof of the bound](formal/FrontierResearch/Tags/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/tag-test.md).
+
+A [counterexample to the counting argument](research/claims/C004.md) shows why it fails in the third row.
+
+A second [necessary condition](research/claims/C001.md) says that a representation would yield two maps on T whose composite is the identity in only one order. Ruling out that behavior for every T remains a conjecture.
+
+## Check the result
+
+With Python 3.11 or later and Lean 4.33.1 on the path, run `./formal/check.sh` from this repository. The proof uses Lean’s bundled libraries. The [index](research/INDEX.md) separates reviewed evidence, conditions and open work. No priority claim is made.

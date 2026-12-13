@@ -1,6 +1,6 @@
 # A finite test for a class of carriers
 
-Write P(T) = ∀B. B → T. Follow the right spine of T through arrows and universal binders to a variable. Let n count the universal binders on this path. Suppose every other universal in T has negative polarity. Under these hypotheses P(T) cannot be embedded into T.
+Write P(T) = ∀B. B → T. Follow the right spine of T through arrows and universal binders to a variable. Let n count the universal binders on this path. Suppose every other universal in T has negative polarity, meaning an odd number of arrow domains on its path from the root. Under these hypotheses P(T) cannot be embedded into T.
 
 ## A model with type arguments
 
@@ -18,7 +18,7 @@ Every typing derivation sends environments satisfying its assumptions to the res
 
 Choose n+1 tags with private tokens. For i from 0 to n let qᵢ be [o] → o as a token (here the input list is the singleton o), preceded by i empty-input arrows. Take tag i to be the consequences of qᵢ. Inversion cancels a common empty prefix. With unequal lengths, one remaining first list is empty and the other a singleton, so one direction fails there. The opposite direction fails at the later singleton since o unfolds to an empty input indefinitely. Thus a tag supplies only its own private token. The bottom tag supplies none.
 
-Let W consist of these tags and bottom. Build a single model element x as the consequences of this curried token. Walk down the spine of P(T). For each arrow demand the empty list. For each universal demand its own singleton qᵢ in order. End in o.
+Let W consist of these tags and bottom. The n+1 requests count the outer P binder and the n binders in T. Build a single model element x as the consequences of this curried token. Walk down the spine of P(T). For each arrow demand the empty list. For each universal demand its own singleton qᵢ in order. End in o.
 
 For any proper subset V of W containing bottom, x satisfies P(T) interpreted over V with every free variable assigned the singleton candidate containing bottom. Indeed the complete test must miss at least one required token, after which the value stays bottom. This also works for any choices of candidates for bound variables. In contrast x fails over W. Supply the matching tags, choose the singleton candidate containing bottom at every binder and use bottom as every term argument. At the final variable the result [o] is nonempty.
 
@@ -30,4 +30,4 @@ Suppose C and D are as stated, with all free type parameters assigned the bottom
 
 ## Limit
 
-A positive universal under two domains breaks the shrinking step. Such a domain can accept a callback that behaves well only on the smaller tag set. We have not excluded these carriers.
+A positive universal under two domains breaks the shrinking step. Such a domain can accept a callback that behaves well only on the smaller tag set. The [evaluation witness](../research/approaches/A006.md) proves this obstruction to the method. We have not excluded these carriers.

@@ -1,15 +1,17 @@
 # Current research state
 
-[TLCA 17](research/problem.md) asks for a definition preserving βη conversion. No resolution is claimed.
+**Partial negative result.** [Theorem 2](output/pdf/one-test.pdf) excludes every carrier whose positive universal binders lie on its right spine. The [original question](research/problem.md) remains open here.
 
-## Evidence
+## What passed
 
-[The source audit](sources/README.md) distinguishes the known β-only theorem, iterators and the open retraction test. No mathematical claim has yet been promoted.
+- [C002](research/claims/C002.md) derives the proposed embedding directly from one Mendler R computation. [C001](research/claims/C001.md) obtains a proper self-retraction.
+- [C003](research/claims/C003.md) rules out the embedding on the stated class. [C004](research/claims/C004.md) refutes extending the unchanged support lemma.
+- [Evidence](results/lean-milestone.md) names the exact proof commit, fresh replay, eleven declarations and review limits. These are local results. No novelty or external acceptance is claimed.
 
-## Next obligation
+## Remaining gap
 
-Exclude or construct a split pair from ∀B. B → T into an arbitrary System F type T. Mutual embeddings alone do not give an inverse equation for a chosen pair.
+Eliminate the cases with a positive universal below two or more arrow domains, or find a construction. The first diagnostic is T = ((∀B. B → B) → A) → A. A counterexample to the proof technique is not a representation.
 
 ## Ownership
 
-[Issue 1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/1) · 17-A · base 68df795 · codex/tlca-17-sources · [A001](research/approaches/A001.md). Source verification continues.
+The checked attempts on branches codex/tlca-17-{sources,split,pure,mendler,tags,nested} are recorded in [the index](research/INDEX.md). Their individual writer assignments are released to the integrator. [Issue 1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/1) tracks the missing primary text. The source and task records are specific to this repository.

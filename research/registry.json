@@ -7,13 +7,176 @@
       "status": "active",
       "path": "research/approaches/A001.md",
       "owner": "17-A",
-      "next_step": "Verify the primary interpretation clauses and the single recursor instance.",
+      "next_step": "Check original interpretation clauses when the full text is available.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
-        "research/problem.md"
+        "research/problem.md",
+        "sources/geuvers.md"
       ],
-      "reviews": []
+      "reviews": [
+        "reviews/first-reading.md"
+      ]
+    },
+    {
+      "id": "A002",
+      "title": "A particular self-retraction",
+      "status": "completed",
+      "path": "research/approaches/A002.md",
+      "owner": "17-B integrator",
+      "next_step": "Can the split maps be excluded in general?",
+      "depends_on": [
+        "A001",
+        "A003"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Split.lean",
+        "formal/FrontierResearch/Erase.lean"
+      ],
+      "reviews": [
+        "reviews/first-reading.md"
+      ]
+    },
+    {
+      "id": "A003",
+      "title": "Separate variables after erasure",
+      "status": "completed",
+      "path": "research/approaches/A003.md",
+      "owner": "17-B integrator",
+      "next_step": "Use separation in the collision argument.",
+      "depends_on": [],
+      "evidence": [
+        "formal/FrontierResearch/Pure.lean",
+        "formal/FrontierResearch/Model.lean"
+      ],
+      "reviews": [
+        "reviews/first-reading.md"
+      ]
+    },
+    {
+      "id": "A004",
+      "title": "Direct Mendler-step embedding",
+      "status": "completed",
+      "path": "research/approaches/A004.md",
+      "owner": "17-B integrator",
+      "next_step": "Apply to any exclusion of the local embedding.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Mendler.lean",
+        "sources/geuvers.md"
+      ],
+      "reviews": [
+        "reviews/first-reading.md"
+      ]
+    },
+    {
+      "id": "A005",
+      "title": "Vary the allowed type arguments",
+      "status": "completed",
+      "path": "research/approaches/A005.md",
+      "owner": "17-B integrator",
+      "next_step": "Examine carriers with nested positive quantifiers.",
+      "depends_on": [
+        "A003"
+      ],
+      "evidence": [
+        "notes/tag-test.md",
+        "formal/FrontierResearch/Tags/Bound.lean"
+      ],
+      "reviews": [
+        "reviews/tag-reading.md"
+      ]
+    },
+    {
+      "id": "A006",
+      "title": "A counterexample to the unchanged support bound",
+      "status": "completed",
+      "path": "research/approaches/A006.md",
+      "owner": "17-B integrator",
+      "next_step": "Use additional facts about encoders.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tags/Boundary.lean"
+      ],
+      "reviews": [
+        "reviews/tag-reading.md"
+      ]
+    },
+    {
+      "id": "C001",
+      "title": "A successful box yields a proper self-retraction",
+      "status": "established",
+      "path": "research/claims/C001.md",
+      "owner": "17-B integrator",
+      "next_step": "Exclude proper self-retractions for this construction.",
+      "depends_on": [
+        "A002"
+      ],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "results/lean-milestone.md"
+      ],
+      "reviews": [
+        "reviews/first-reading.md"
+      ]
+    },
+    {
+      "id": "C002",
+      "title": "One Mendler equation supplies the embedding",
+      "status": "supported",
+      "path": "research/claims/C002.md",
+      "owner": "17-B integrator",
+      "next_step": "Recheck source translation wording.",
+      "depends_on": [
+        "A004"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Mendler.lean",
+        "results/lean-milestone.md"
+      ],
+      "reviews": [
+        "reviews/first-reading.md"
+      ]
+    },
+    {
+      "id": "C003",
+      "title": "Exclusion when all positive quantifiers lie on the spine",
+      "status": "established",
+      "path": "research/claims/C003.md",
+      "owner": "17-B integrator",
+      "next_step": "Control positive nested quantifiers.",
+      "depends_on": [
+        "A005"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tags/Bound.lean",
+        "results/lean-milestone.md"
+      ],
+      "reviews": [
+        "reviews/tag-reading.md"
+      ]
+    },
+    {
+      "id": "C004",
+      "title": "The support bound fails outside the stated class",
+      "status": "established",
+      "path": "research/claims/C004.md",
+      "owner": "17-B integrator",
+      "next_step": "Restrict the support statement to encoder outputs.",
+      "depends_on": [
+        "A006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tags/Boundary.lean",
+        "results/lean-milestone.md"
+      ],
+      "reviews": [
+        "reviews/tag-reading.md"
+      ]
     }
   ]
 }

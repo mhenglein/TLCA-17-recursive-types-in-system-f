@@ -28,3 +28,11 @@ Related work includes [Abel and Matthes, CSL 2004](https://www.cse.chalmers.se/~
 | Problem 17 | `96530a4272d0daf1519ca8ea79b06d9b53d50d43de414c6892f93c4306c19e42` |
 | Problem 21 | `27b823021ea589b60280306db182ff62b6bfb560829be4825c6c56934edcd638` |
 | cs/0212005 | `bb9e0ff09b970791502f5a258684775ff3c8437179cca6e04a946001cd4ed745` |
+
+## Direct bridge for the selected operator
+
+[Geuvers, July 1992, Definition 5.3](geuvers.md) gives the constructor, the step with two function arguments, and the reduction attributed to Mendler 1987. The checked implication uses this rule directly. The categorical Rec presentation in Spławski 2003 uses a product and is distinct from that R syntax.
+
+## Repository recheck
+
+On 13 December 2026, GitHub README searches returned this project alone for “TLCA 17”, zero hits for “polymorphic retractions” and three for Mendler with “System F”. The other two were [a bibliography](https://github.com/dpndnt/library) and [a collection with separate Agda and Cedille work](https://github.com/ionathanch/scraps). Neither README announced a solution. These queries had fewer than the ten-result limit. A second search of indexed preprint and theorem-proving pages for Mendler, polymorphic retractions, System F and TLCA 17 did not identify a verified full resolution. Index coverage and posting dates may lag.
