@@ -1,5 +1,9 @@
 # Joint projection growth
 
+**Correction to 5e0d79c.** One fixed finite System F carrier supports
+both open projections and the stronger Boolean reader. The growth
+theorem holds there. See [the concrete witness](#one-fixed-carrier).
+
 13 December 2026. Issue #60. Route: derive a binary observation tree in
 the existing filter model from the two open equations. Test singleton
 leaves against complements, then iterate to obtain private incomparable
@@ -155,9 +159,74 @@ This encoding is ordinary reasoning, with no claim of fragment membership.
   repeated L,R. ProjectExamples.lean, missed, includes both a solvable
   and an unsolvable case with no verdict at budget three.
 
-**Open.** Can one derive from the common F typing a restriction on the
-two token transformations excluding this unbounded antichain, even when
-no simple typings exist? Finite syntax alone gives no finite token set.
-Neither weak pairing nor the stronger open reader law is decided.
-Two samples still cannot recover open f: λb.x and λb.b[T] x x agree
-at both bits but have distinct open normal forms. No general #17 verdict.
+## One fixed carrier
+
+13 December 2026, follow-up to #60. The question left open in the first
+version has a positive witness from [#62](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/202f630ccd23d90bad70c5cc34a4f724388ec625/notes/finite-specialisation.md).
+That work supplies C and D. Here we apply the shared path theorem and
+show that one repeated token map already has an infinite antichain orbit.
+The earlier simple-type bound still applies under its stated assumptions.
+
+Write Bool = ∀Z.Z→Z→Z. Take exactly the Boolean variant (flag false).
+
+    Q A = ∀B.(B→A)→(A→B)→B→Bool→A
+    T   = ∀A.(Q A→A)→A
+    C : (Bool→T)→T                  D : T→Bool→T
+    P = λx:T.λy:T.C (λb:Bool.b[T] x y)
+    L = λt:T.D t true               R = λt:T.D t false
+
+The two selectors are ΛZ.λu:Z.λv:Z.u and ΛZ.λu:Z.λv:Z.v.
+By #62 recovery, D(C f) converts to f for a fresh variable f.
+Substitute the open function above. The remaining reductions are
+ordinary Church selection. Crucially C consumes the *whole* function.
+Two samples still cannot distinguish λb.x from λb.b[T] x x.
+
+To see why fixed typing works, let W r = (r→r→r)→r. In D at result
+parameter r the argument t is used at W r. The handler constructs a
+pair of results at r. In the main reduction the first projection selects
+one result and the second projection inside the continuation selects
+the other. Both split the diagonal. Transport through Q therefore
+cancels on the open package by βη. See the linked #62 calculation.
+At the head of a nested projection on a neutral t the successive
+outer type requests are r, W r, W(W r), and so on, one W per decoder
+on the way in. This describes the main demand, not every internal
+call or a lower bound on every reduction strategy. Every projected
+value still has type T. A finite table of simple instances misses this
+ability to instantiate the same outer universal repeatedly.
+
+[Fixed.lean](../results/polymorphic-matching/Fixed.lean) checks this
+specialisation against #62. openReader substitutes into recovery.
+project and witness check the two open equations. programs checks the
+three closed typings. growth checks typing and table separation for
+arbitrary depth. No variable for a program remains in these theorems.
+The names true and false for Church values are independent of the
+reader flag and path bits.
+
+## An infinite antichain from one map
+
+[Orbit.lean](../formal/FrontierResearch/PolymorphicMatching/Orbit.lean)
+proves a stronger consequence than increasing finite widths. Fix a
+token a and either branch b. Write U for its tag transformation and V
+for the other one. Put u₀ = V(a) and uᵢ₊₁ = U(uᵢ).
+If uᵢ entails uⱼ, peel off common U steps by depth-one reflection.
+With unequal indices we would have an entailment between a V output
+and a U output in one direction, impossible by the same reflection.
+Thus i=j. Fixed.infinite applies this at the displayed T without any
+pairing hypothesis. The tags are existentially chosen model observations,
+not System F terms or claims about the number of type instances per tag.
+
+For example take b left. The words R, LR, LLR, ... access independent
+slots. Put the next slot on the right and the rest on the left of a
+pair. End the finite chain with x. The first m words recover the m
+slots by cancellation, yielding 2^m distinct open terms with m nodes.
+This last count is ordinary reasoning. No infinite System F term is used.
+
+**Boundary.** Fixed F typing cannot forbid this growth. This particular
+T is inhabited: at A,h apply h to ΛB.λf.λg.λb.λs.f b with the indicated
+domains. It cannot map to ∀A.A by normalization. The dummy-free variant
+belongs to the separate BooleanPairing work. [C045](../research/claims/C045.md)
+excludes the full open recursion law here, as checked by
+[noRecursor](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/202f630ccd23d90bad70c5cc34a4f724388ec625/formal/FrontierResearch/FiniteSpecialisation/Separation.lean).
+The missing constraint is the arbitrary step with the recursive call
+itself. Can that extra equation force a restriction outside C045?
+This is not resolved by the reader or path tests.
