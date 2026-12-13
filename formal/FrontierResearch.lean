@@ -1,3 +1,5 @@
+import FrontierResearch.NegChoices.Control
+import FrontierResearch.SelectorUnions.Control
 import FrontierResearch.ProperSubtree.Control
 import FrontierResearch.PositiveEncoding.Relay
 import FrontierResearch.Arrays.Control
@@ -1275,5 +1277,102 @@ theorem packages_relay {t : Ty} {z p e h} (body : Fibre.Body t) (ok : Ty.ok 0 (.
   noRelay body ok a v
 
 end Packages
+
+section NegativeChoices
+open F17.Arrays F17.NegChoices
+
+theorem negative_comparison {W k} (a : Alphabet W k) (p : Tree) (b : Lists) :
+    (polar true p → ∀ {n x}, good x → test W full p n x →
+      limits (plus b n.sets) (answer k p x) → test W (band b) p n x) ∧
+    (polar false p → ∀ {n f}, good f → test W (band b) p n f →
+      test W full p n f ∧ bounded k p (plus b n.sets) f) :=
+  NegChoices.compare a p b
+
+theorem negative_domains {k W U n b x} (a : Alphabet W k) (d : Alphabet U k)
+    (s : Domain) (c : good x) (h : test U (band b) s.val n x) :
+    test W full s.val n x ∧ bounded k s.val (plus b n.sets) x :=
+  domainTransfer a d s c h
+
+theorem negative_boundary {k W} (a : Alphabet W k) (d : ∀ m, (k m).Nodup) :
+    ∃ f, good f ∧ (∀ n, holds W Boundary.double (Boundary.env full) n f) ∧
+      ∀ U, Alphabet U k → ∀ b n, ¬ holds U Boundary.double (Boundary.env (band b)) n f :=
+  Boundary.boundary a d
+
+theorem negative_concrete :
+    ∃ f, good f ∧ (∀ n, holds (big [] (diag Tags.bot)) Boundary.double (Boundary.env full) n f) ∧
+      ∀ b n, ¬ holds (big [] (diag Tags.bot)) Boundary.double (Boundary.env (band b)) n f :=
+  Boundary.concrete
+
+theorem negative_examples :
+    family NegChoices.Control.first 0 = Boundary.G ∧ family NegChoices.Control.third 0 = .arr Boundary.double (.var 0) ∧
+    family (.poly NegChoices.Control.first) 0 = .all (.arr (.var 0)
+      (.arr (.all (.arr (.var 0) (.var 2))) (.var 1))) ∧
+    most NegChoices.Control.mixed = 1 ∧ ¬ polar false (.arr (.poly .base) .base) :=
+  NegChoices.Control.examples
+
+theorem negative_inhabited :
+    let t := N NegChoices.Control.mixed
+    (∃ c r, Has 0 [] c (.arr t t) ∧ Has 0 [] r (Interaction.recursion t (.var 0))) ∧
+    (∀ c r, Has 0 [] c (.arr t t) → Has 0 [] r (Interaction.recursion t (.var 0)) →
+      ¬ Algebra.Law t c r) :=
+  NegChoices.Control.control
+
+theorem negative_raw :
+    ∃ f : Pure.Model.D, (∀ y z, ¬ Tags.ap f y z) ∧ ¬ Rows.Below f Tags.bot ∧
+      ¬ Pure.Model.Closed f :=
+  NegChoices.Control.raw
+
+end NegativeChoices
+
+section SelectorUnions
+open F17.SelectorUnions F17.Diagonal F17.ProperSubtree
+
+theorem selector_recovery (n) {f} (h : Pure.Model.Closed f) (a : Pure.Model.Tok)
+    (k : sizeOf a ≤ n) (v : f a) : cut n f a :=
+  recover n h a k v
+
+theorem selector_fixed (f) : Q.holds f ↔ holds policy SelectorUnions.K Tags.initial f :=
+  original f
+
+theorem selector_both {n w} (d : n ≠ SelectorUnions.K) (e : w ≠ Fibre.hi) {f} (h : Pure.Model.Closed f) :
+    (holds policy SelectorUnions.K Tags.initial f ↔ holds (add policy n w) SelectorUnions.K Tags.initial f) ∧
+    (holds policy SelectorUnions.K Tags.initial f → Increasing (fun j => cut j f) ∧
+      limit (fun j => cut j f) = f ∧ ∀ j, holds policy SelectorUnions.K Tags.initial (cut j f) ∧
+        holds (add policy n w) SelectorUnions.K Tags.initial (cut j f)) :=
+  recoveryBoth d e h
+
+theorem selector_unions :
+    Stable Q.holds ∧ Q.holds Selector.left ∧ Q.holds Selector.right ∧
+    ¬ Q.holds (Square.joinD Selector.left Selector.right) ∧ ¬ Interval.stable Q.holds :=
+  SelectorUnions.Control.separation
+
+theorem selector_exclusion {n c r a f} (o : Ty.ok 0 n) (g : check true n)
+    (z : covers (Exact.scope SelectorUnions.K) true n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r :=
+  SelectorUnions.noRule o g z p v
+
+theorem selector_signs (s) : covers s true SelectorUnions.Control.N ↔ s false SelectorUnions.K ∧ s true SelectorUnions.K :=
+  SelectorUnions.Control.signs s
+
+theorem selector_example {c r a f} (p : Has 0 [] c (.arr a SelectorUnions.Control.N))
+    (v : Has 0 [] r (Interaction.recursion SelectorUnions.Control.N f)) : ¬ Algebra.Law SelectorUnions.Control.N c r :=
+  SelectorUnions.Control.exclusion p v
+
+theorem selector_inhabited :
+    Has 0 [] (.lam SelectorUnions.Control.N (.var 0)) (.arr SelectorUnions.Control.N SelectorUnions.Control.N) ∧
+    Has 0 [] (SelectorUnions.Control.reader (.var 0)) (Interaction.recursion SelectorUnions.Control.N (.var 0)) ∧
+    Has 0 [] (E SelectorUnions.Control.N) (.arr (P SelectorUnions.Control.N) SelectorUnions.Control.N) ∧
+    Has 0 [] (SelectorUnions.Control.reader (P (.var 0))) (RType SelectorUnions.Control.N) :=
+  SelectorUnions.Control.inhabited
+
+theorem selector_guarded {c a} (p : Has 0 [] c (.arr a SelectorUnions.Control.N)) :
+    let W := add policy SelectorUnions.Control.N (start SelectorUnions.Control.N c)
+    agrees W SelectorUnions.Control.τ SelectorUnions.Control.σ ∧ W SelectorUnions.Control.N (interp W SelectorUnions.Control.hole SelectorUnions.Control.σ) ∧
+    ∀ ρ, agrees W SelectorUnions.Control.τ ρ → ∀ v, holds W (.all Pattern.B) ρ v →
+      holds W (Ty.put 0 SelectorUnions.Control.hole Pattern.B) ρ (Tags.ap v (Diagonal.tag SelectorUnions.Control.hole (coded SelectorUnions.Control.τ))) :=
+  SelectorUnions.Control.guardedSite p
+
+end SelectorUnions
 
 end FrontierResearch
