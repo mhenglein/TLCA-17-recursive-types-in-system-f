@@ -1,3 +1,4 @@
+import FrontierResearch.Hidden.Control
 import FrontierResearch.Tower.Control
 import FrontierResearch.Packing.Control
 import FrontierResearch.Axes.Example
@@ -648,5 +649,60 @@ open F17.Tower F17.Tower.Option in
 theorem tower_no_decoder {r} (v : Ty.ok 0 r) (d) :
     ¬ Embeds 0 (Scott.G (U action r)) (U action r) (node action r) d :=
   noDecoder v
+
+open F17.Hidden in
+theorem hidden_iterator {f : Ty} (v : f.ok 1) :
+    Has 0 [] (wrap f) (.arr (arg f) (M f)) ∧
+    Has 0 [] (iter f) (.all (.arr (step f) (.arr (M f) (.var 0)))) ∧
+    Has 1 [arg f,step f] (app (use f) (app (wrap f) (var 0))) (.var 0) ∧
+    Has 1 [arg f,step f] (app (app (inst (var 1) (M f)) (use f)) (var 0)) (.var 0) ∧
+    Conv (app (use f) (app (wrap f) (var 0)))
+      (app (app (inst (var 1) (M f)) (use f)) (var 0)) :=
+  ⟨wrapHas v,iterHas v,(sides v).1,(sides v).2,computation v⟩
+
+open F17.Hidden in
+theorem hidden_predecessor {f j p} (u : Has 0 [] j (sectionTy f))
+    (t : Has 0 [] p (.arr (M f) (M f))) :
+    ¬ Conv (app p (app (wrap f) (app (inst j (M f)) (var 0)))) (var 0) :=
+  noPredecessor u t
+
+open F17.Hidden in
+theorem hidden_decoder {f j r} (v : Ty.ok 1 f) (u : Has 0 [] j (sectionTy f))
+    (w : Embeds 0 (M f) (arg f) (inst j (M f)) r) :
+    (∀ d, ¬ Embeds 0 (arg f) (M f) (wrap f) d) ∧
+    (∀ c d, Embeds 0 (arg f) (M f) c d → ¬ canonical f c) ∧
+    ¬ Has 0 [] (project f) (.arr (M f) (arg f)) :=
+  ⟨fun _ => noDecoder u w,fun _ _ e h => conflict u w v h e,rawProjectFails v u w⟩
+
+open F17.Hidden in
+theorem hidden_raw {f : Ty} (v : f.ok 1) :
+    LeftInv (project f) (wrap f) ∧
+    Conv (app (tryRec f) (app (wrap f) (var 0)))
+      (app (app (app (inst (var 1) (M f)) (Tower.unitFn (M f))) (tryRec f)) (var 0)) ∧
+    (∀ n Γ, ¬ Has n Γ (Tower.unitFn (.var 0)) (.arr (.var 0) (M f))) :=
+  ⟨rawInverse f,rawLaw v,fun _ _ => invalid⟩
+
+open F17.Hidden F17.Stream Pure.Model in
+theorem hidden_injects (f) :
+    (∀ x y, Closed x → Closed y →
+      Tags.ap (Raw.value (wrap f)) x = Tags.ap (Raw.value (wrap f)) y → x = y) ∧
+    Tags.ap (Raw.value (wrap f)) Tags.bot ≠ Tags.bot :=
+  rawTest f
+
+open F17.Hidden in
+theorem hidden_shapes :
+    Has 0 [] defaultG (M g) ∧
+    (∀ d, ¬ Embeds 0 (Scott.G (M g)) (M g) (wrap g) d) ∧
+    (∀ c r, Scott.Rule (M g) c r → ¬ canonical g c) ∧
+    (∀ d, ¬ Embeds 0 (P (M word)) (M word) (wrap word) d) :=
+  ⟨defaultHas,scott,fun _ _ => changed,noP⟩
+
+open F17.Hidden in
+theorem hidden_controls {a : Ty} (v : a.ok 0) :
+    Embeds 0 a (M a) (wrap a) (project a) ∧
+    (∀ d, ¬ Embeds 0 (M (.var 0)) (M (.var 0)) (wrap (.var 0)) d) ∧
+    Embeds 0 (M (.var 0)) (M (.var 0)) (Tower.unitFn (M (.var 0)))
+      (Tower.unitFn (M (.var 0))) :=
+  ⟨constant v,idExample⟩
 
 end FrontierResearch

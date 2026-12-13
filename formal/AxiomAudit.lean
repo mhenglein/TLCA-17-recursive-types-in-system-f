@@ -94,3 +94,10 @@ import FrontierResearch
 #print axioms FrontierResearch.tower_example
 #print axioms FrontierResearch.tower_loss
 #print axioms FrontierResearch.tower_no_decoder
+#print axioms FrontierResearch.hidden_iterator
+#print axioms FrontierResearch.hidden_predecessor
+#print axioms FrontierResearch.hidden_decoder
+#print axioms FrontierResearch.hidden_raw
+#print axioms FrontierResearch.hidden_injects
+#print axioms FrontierResearch.hidden_shapes
+#print axioms FrontierResearch.hidden_controls
