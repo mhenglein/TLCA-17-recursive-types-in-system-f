@@ -2,7 +2,7 @@
 
 13 December 2026 · [#55](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/55) · 17-open-residual · base deff940ad87dfbfa9c63485da4499af9533a0584
 
-**Update on the full rule.** [The continuation below](#from-the-split-to-the-full-recursion-law) separates the original stream carrier from a new constructor retaining the recursive call. The new open law is checked for one chosen answer type. An ordinary argument excludes the full law for this constructor. Other constructors remain open.
+**Update on the full rule.** [The all-constructor argument](#all-constructors-at-observedt) excludes the full open P law at Observed.T, subject to independent review. Lean checks its semantic obstruction. The head simulation remains an ordinary proof. [The earlier construction](#from-the-split-to-the-full-recursion-law) retains the recursive call at one chosen answer type. Other carriers remain open.
 
 **Positive witness, 13 December 2026.** The type proposed at the end of the earlier investigation admits the two open case equations. All programs are closed. The [scoped Lean check](../results/open-residual/check.sh) also gives the P retraction via the existing stream construction. The proof below is independent of the earlier negative arguments. No full recursive interpretation is claimed.
 
@@ -781,4 +781,174 @@ The initial value of F y is therefore accessible. In every round it equals grow 
 
 The fixed-answer proof deliberately separates the outside f from b. Without the separation, a call may simply discard its child. Without the fresh L, (3) is possible by the projections in (1). Treating all invocations as one X would also lose the fixed W needed for (3). The semantic test permits the direct literal call in r and does not require syntactically recognizing an identity after erasure. The scoped Lean checks cover the programs and endpoints of (1), the conversion in (1) and the separate result-spine exclusion. The fixed-C exclusion is an ordinary argument for review. The two replay commands are `bash results/open-residual/height.sh` and `bash results/open-residual/observed.sh` from the repository root. The separate `PYTHONDONTWRITEBYTECODE=1 python3.12 scripts/check.py` run passed 35 infrastructure tests on Python 3.12.5. The full build and audit remain with the lead.
 
-The remaining question is whether another constructor can transport an arbitrary open child through a single hidden type without forcing a fixed W to retract every L. Neither this proof nor (1) resolves the full law at P for arbitrary constructors and carriers.
+The next question was whether another constructor at this T could transport an arbitrary open child without forcing a fixed W to retract every L. The following continuation addresses that question.
+
+## All constructors at Observed.T
+
+13 December 2026, #55 continuation. The scope now includes every closed c:P T→T for the T in (1). The route is to evaluate each demand for the constructor in its own open type context, prove that a fresh identity test cannot use the literal T from such a context, and exclude an infinite sequence of remaining calls by changing only the constructor's structural type codes. The earlier proof for a fixed C does not supply the first two steps.
+
+**Ordinary theorem, pending independent review.** For the following closed types, no two closed System F terms c,r with the displayed types satisfy (4) on independent open Y,g,p. All applications at well-scoped types are allowed.
+
+    Q A = ∀B.(B→A)→(A→B)→A
+    P X = ∀B.B→X
+    H A = ∀X.(X→A)→(X→Q A)→P X→A
+    T   = ∀A.H A→A
+    G(Y) = ∀X.(X→T)→(X→Y)→P X→Y
+
+    c : P T→T
+    r : ∀Y.G(Y)→T→Y
+    r[Y] g (c p) =βη g[T] id (r[Y] g) p                              (4)
+
+No normal form or syntactic template is required of c. The semantic argument below concerns this particular T. The head argument uses the exact fields of H, Q and P. In particular there is **no direct B input in Q**. The open law and the typing rules are those of [Mendler's rule](../sources/mendler.md) and [SystemF.lean](../formal/FrontierResearch/SystemF.lean).
+
+### Why two readings help
+
+The first reading runs the actual programs. In the second reading, change every literal subtree T to O = ∀Z.Z inside the **type operands of applications in c only**. Keep r unchanged. Call the resulting raw program c°. It need not typecheck. We will show two things.
+
+1. If (4) holds, repeated head inspection in the first reading gives an infinite sequence in the second. Each step of this sequence calls g at T. The other arguments may change.
+2. In one interpretation the second program cannot start such a sequence. Only the type operand of g needs to be tested.
+
+For the first point the obstacle is a call g at a T supplied by c. To rule it out, follow the child x in the first argument of g and test the putative identity at a type L chosen *after* the call. Inside the relevant use of c the child must be presented to an arbitrary handler at L. The only channel for the handler's answer will have an older type W. We prove that this would make every L a retract of W.
+
+### Equality and type operands
+
+Use the precaution from [the reader proof on #62](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/6a2ee43508b8efb9034c9812212174e270dfe8fb/notes/finite-specialisation.md#which-equality-is-needed). Raw conversion can pass through untyped terms. For comparisons in the first reading erase annotations on lambda binders, encode type abstraction as a lambda and type application as application to a type code. A type variable codes itself. An arrow codes as a fresh rigid binary head on its two codes. A universal codes as a different rigid head on the lambda for its body. Rename to avoid capture. Both substitutions commute by induction, and both β and both η rules imply untyped βη equality. Use that equality, written ≃, throughout first-reading comparisons. Church-Rosser gives the same head, same spine length and equal corresponding arguments at neutral heads. Type codes are injective up to bound names, by peeling the rigid heads and applying the binder lambdas to fresh variables. At a given typed head the type fixes the sort of each next elimination. Strong normalization is used for β on typed first readings only. Their codes have β normal forms, since encoding a typed β normal form introduces no β redex. No reflection to typed conversion is needed. In particular this also justifies the neutral comparisons in the preceding fixed-C argument.
+
+By inspection T has no proper subtree closed when detached. Two facts follow.
+
+* Substitution of a type into a different compound type cannot create a new occurrence of T spanning the substitution site. Such a copy would contain the inserted type as a proper subtree. Variables free in the inserted type could not be captured by the supposed copy's binders, so this subtree would be closed on its own.
+* Consequently replacing literal T subtrees by O commutes with capture-free substitution if both template and inserted type undergo the replacement. Existing closed copies are unchanged by substitution, and newly introduced copies can only lie inside the inserted type. O itself cannot create a T by insertion for the same reason.
+
+Use this operation locally only for the constructor. When passing a type between contexts, a fresh name receives the two readings already assigned to the incoming type. In particular a T from r passed into c as a variable is still T in the second reading. A T from c passed back to r as a variable becomes O. No rule asks the programs themselves to distinguish types.
+
+### A typed procedure for following the head
+
+Use one recursor context, called blue, and a separate constructor context, called red, for every demanded use of y:T. These colors only record where names are in scope. In blue start with Y,g:G(Y),y:T. In both readings y stands for the constructor on p, using c in the first and c° in the second. Each red context has p:P T and its own fresh A and h:H A. We never reduce under an abstraction. In either context do ordinary head β reduction until reaching a variable with its stack of eliminations. All evaluations are requested at a **local atomic type**. The rows below give the additional instructions for handling free names.
+
+A new name for an incoming type is a fresh type variable locally. Its definition in the sending context is fixed when created. All definitions use earlier names only. A new term name likewise records an expression in its sending context. These names stand for those expressions in the readings. They act as typed variables during local reduction. In particular a name for a received term need not denote a value or a variable in either reading.
+
+**Starting a constructor computation.** At a blue head y[W] h₀, save any remaining eliminations. Open a new red context in which A names W and h names h₀. Evaluate c p[A] h at red A, obtaining a blue expression of type W by the return rules below. Resume with the saved eliminations. The two displayed arguments are mandatory, since neither T nor H W→W is a local atom.
+
+**Returning from a red handler call.** At red h[U] u v q, the local result is A. Return the following blue term of type W to the requester.
+
+    h₀[Xᵢ] uᵢ vᵢ qᵢ
+
+Here Xᵢ is a new blue type variable naming the red U. Record u,v,q in this red context under fresh blue names
+
+    uᵢ:Xᵢ→W       vᵢ:Xᵢ→Q W       qᵢ:P Xᵢ .
+
+Use a fresh index on every such return, even if the same U appeared earlier. The ambient argument h₀ and the type W are those of this very red context.
+
+**Using the three fields.** All three instructions go back to the red context of i. The indicated prefix of each blue head is compulsory by typing at a local atom.
+
+| Blue prefix | Red expression to evaluate or return |
+| --- | --- |
+| uᵢ z | Evaluate u z̄ at A and resume in blue at W. |
+| vᵢ z[D] f d | Evaluate v z̄[B] f̄ d̄ at A and resume in blue at W. |
+| qᵢ[D] b | Return q[B] b̄ of red type U to the requester of the blue result Xᵢ. |
+
+In the first two rows z̄:U is a fresh red name for the blue z:Xᵢ. In each of the last two rows B is a **new red atom in this context** naming D. In the middle row give that B the pair f̄:B→A, d̄:A→B naming f:D→W, d:W→D. In the last row give it only b̄:B naming b:D. A repeated D still gets a new B. In the first two rows keep all further blue eliminations. In the last row there are none since Xᵢ is atomic.
+
+**Other returns and delayed arguments.**
+
+* At red f̄ s of type A return the blue expression f s' of type W, with s':D a fresh blue name for the red s:B. At red d̄ t of type B return d t' of type D, with t':W naming the red t:A. At red b̄ of type B return its recorded blue b:D.
+* When s' or t' is demanded as a blue head, request its recorded red argument at B or A respectively. The returned blue term has exactly the type of the name. Resume with the old blue eliminations.
+* When z̄ is demanded as a red head, request its recorded blue z at Xᵢ. The qᵢ row above can return a term of red type U in exactly this context. Resume with the old red eliminations. The fresh test variable introduced later has one further return rule.
+* At any actual neutral head without a return rule stop. Its eliminations and every suspended elimination stay in order around that head. For example a red head p cannot become a blue g. A request for Xᵢ cannot stop at g, whose only atomic result is Y.
+
+The result of an auxiliary request is passed back as an expression, with no evaluation inside its arguments. In particular no choice is forced at Q or P before the appropriate prefix is actually used. Red computations at A or B have precisely the listed interfaces. Fresh type names are never identified locally even if their two readings later coincide. Ordinary bound variables are consumed by head β before the body of a binder can be inspected.
+
+### Simulation and termination
+
+Expand recorded names in order of dependency. In the first reading a type is its ordinary expansion. In the second, read a red type operand by replacing literal T with O before expanding its free names by their second readings. Blue type operands just expand their names. The second reading ignores binder annotations, which the graph model discards. Equivalently work modulo identical term and type operations with different term-lambda annotations. Such terms have equal raw values by induction. The two substitution facts above imply commutation with type β in each local context. For term β use capture-free substitution in the ordinary syntax. All stored names are free, their definitions have no reference to later bound variables, and duplication or erasure of a name duplicates or erases the same definition. Each interface instruction reads as the same application on both sides of the instruction, in each reading independently. In the y instruction the new red A expands to the incoming blue W, and the new h to h₀. In the h instruction the fresh Xᵢ reads as the outgoing red type, with the original u,v,q as its arguments. In particular no βη derivation of (4) is being replayed on changed type arguments.
+
+Here is an explicit termination measure to account for administrative steps. Use a third expansion, typed as in the first reading, with the following η expansions and identity redexes for counting only. Write I(S) for the identity at S. Expand y as
+
+    ΛW.λh₀:H W.c p[W] (relay(W,h₀))
+
+and expand the recorded red h by this same relay. It acts as follows, with each binder typed as in H W.
+
+    relay(W,h₀)[U] u v q =
+      h₀[U] (λz:U.u (I(U) z))
+            (λz:U.ΛD.λf:D→W.λd:W→D.
+                v (I(U) z)[D] (λs:D.f (I(D) s)) (λt:W.d (I(W) t)))
+            (ΛD.λb:D.q[D] (I(D) b)) .
+
+Use the three displayed arguments as expansions of uᵢ,vᵢ,qᵢ, with the actual earlier arguments substituted. Use the two displayed lambdas for f̄,d̄. Use the displayed identity applications for z̄,b̄,s',t'. This expansion is βη equal to the ordinary expansion in the first reading. Use the maximum β reduction length of the whole typed expansion including the suspended eliminations. Every y or h instruction consumes its relay or outer binders. A field instruction consumes its lambda or type binders. A return via f̄ or d̄ consumes its lambda. Demanding a stored argument consumes its identity redex. Changing contexts or reattaching a stack just reads the reduct in its recorded context. In particular qᵢ[D] b reduces to the recorded q[D] (I(D) b), with b̄ accounting for the identity. The ordinary head β steps also decrease this measure. The sole extra alias returns below go strictly backwards in a finite list of already fixed names. Thus a round, including every nested request, terminates by strong normalization. This argument imposes no bound on the number of rounds.
+
+### Which instance reaches the step?
+
+At the start of a round we have a blue E:Y whose first reading is ≃ r[Y] g (c p). Initially take (r[Y] g) y. Evaluate E. By (4) the first reading must expose g[T] id (r[Y] g) p up to ≃. The only neutral head giving g is the blue g itself. It has to occur at the top level. All subsidiary blue requests are for some Xᵢ, and g ends only at Y. The other possible returns to a blue expression are processed with the saved stack as specified above. Thus the blue expression at the stop is
+
+    g[S] j u q .
+
+The first reading of S is T, that of j is ≃ id, and that of u is ≃ r[Y] g. Indeed the neutral first reading of g[S] j u q must agree argument by argument with the right side of (4). The argument j has blue type S→T before taking either reading.
+
+If S is compound it must be literal T in blue, by the absence of a proper closed subtree. If it is an atom it must be an Xᵢ. Follow its recorded red U. For the same reason either U is literal T or U is a red atom A or B. In the latter case continue with the earlier blue type named by that atom. All names on this path predate the present stop. The path ends at a literal T, since Y remains free. A blue endpoint gives T also in the second reading. We now rule out a red endpoint.
+
+### An arbitrary constructor cannot give the identity at a red endpoint
+
+Assume the path ends in a red context with answer A naming W. Introduce fresh x:S, L and k:H L in blue. Test
+
+    j x[L] k ≃ x[L] k
+
+in the first reading. In particular the final W on the path, in the first reading, does not contain L. The same holds for every type on the previously fixed path.
+
+When a request for an Xᵢ on that path reaches its fresh input x, return a fresh local representative of x of the recorded red type U. If U is A or B, the representative at that atom in turn returns the representative at the earlier blue X on the path. These are additional rules only for this test. Each representative expands to the same fresh variable of actual type T. The steps merely follow the strictly earlier names already recorded, alternating red and blue until the terminal red type T. They cannot send x to any later context. A term containing a representative can of course be copied and passed through arbitrarily many later requests. Its name and definition do not change. All ordinary requests still use their original sending and receiving contexts.
+
+The target has neutral head x. At an atomic representative the only way to continue is the corresponding request just described. In particular none of the atomic representatives can be the final head at L. The blue representative has atomic type X distinct from L. A red atomic representative returns to the earlier blue name, since its local type determines the unique requester. Hence the actual x head comes from the red representative of literal type T, in the previously fixed context. The procedure may reach it inside a subrequest with pending eliminations. Nevertheless the **local** requested result there is atomic, so it requires at least two eliminations of x, a type and a handler. Exactly two are available in the entire first reading. No other pending eliminations are possible, and the head must be
+
+    x[B] K
+
+where B reads as L and K:H B reads as ≃ k. A compound cannot read as a variable, and the old A does not read as L. Thus B is one of the fresh red atoms for a Q or P request. This is the point where the two possible ways of supplying B matter.
+
+Inspect K[Z] m n t in that same red context with new independent Z, m:Z→B, n:Z→Q B and t:P Z. Its first reading must have head k on these very arguments. Run the red procedure at B, **stopping at the outermost return for B**. Its only new ordinary variables have heads m,n,t, which cannot become k. The old p and literal x are neutral with the wrong heads. Red h and every f̄ end at A. Other red atoms are distinct from B. A demanded z̄ returns from a blue request at Xᵢ, which cannot stop at k because its result L differs from Xᵢ. The atomic representatives of x have first type T, different from this B. Thus the only possible outermost returns at B are those attached to its own creation. The saved parameters of that creation predate Z,m,n,t, even if further requests are made during this inspection.
+
+* At P the return is b̄:B. Its expansion is independent of the four new inputs. It cannot be ≃ k[Z] m n t. For example change m to a distinct fresh variable and compare arguments at k.
+* At Q the return is d̄ a with a:A. In the first reading write D:W→L for the expansion of d̄, using W here for the first reading of the fixed answer. Therefore
+
+      D a ≃ k[Z] m n t .
+
+  D is independent of Z,m,n,t. Nothing restricts the internal computation of a. In particular it can mention the new inputs many times or use nested calls through either interface.
+
+For the last equation choose k to be ΛZ.λm:Z→L.λn:Z→Q L.λt:P Z.m (t[I] id), with I = ∀Z.Z→Z. Set Z=I, t constant at id:I, n constant at a Q L returning o[L] for a fresh o:O, and m constant at a new l:L. Substitute throughout, including in D. The right side becomes l. The left side has form D (E l) with E:L→W obtained by abstracting l in the first reading of a after these substitutions. D still does not use l. The order matters. All parameters of D were fixed before m, and W was fixed even before L. Although D and E may use L, x, g, p or o, their types allow the following substitution.
+
+Set L = W→W and take a fresh s:W→W. For z = λw:W.s ((D w) w) we obtain
+
+    z (E z) ≃ s (z (E z)) .
+
+This is impossible by finite βη normal forms of the codes. The fresh head s contributes one extra free occurrence, and contracting η deletes no free occurrence. Thus neither return can give K. This excludes every red endpoint, without assuming either supplied function examines its input or makes a single call.
+
+### Iterating the surviving calls
+
+We have proved that the instance S reads as T also in the second reading. There is one typing detail for the next round. If S is a blue atom whose path ends at a blue literal T, u has local type S→Y, so one cannot just apply it to y:T. Use a fresh name along this path to supply the argument.
+
+If S=T literally, the next E is u y. Otherwise introduce a fresh representative yₛ:S with both readings those of y. When requested at Xᵢ it returns a red representative at the corresponding atomic U. When requested at that red A or B the representative returns the blue representative at the next earlier name, or y itself at the terminal blue T. These are the same alias instructions as for x, ending on the other side. They always shorten the recorded path. Use u yₛ as the next E.
+
+All such representatives for y remain available in later rounds. The separate diagnostic calls with fresh x,L,k are discarded after inspecting j. They never supply a new neutral head. At an earlier red B the extra return of an old representative is possible only if B reads as T. It is therefore impossible at the B reading as fresh L in the handler test. This checks the induction with the extra names. The maximum-length argument still applies within a round by expanding each of these representatives to the same measuring expansion as y. For the next round the first reading of u is ≃ r[Y] g even before application. This proves the invariant for every finite round. No inspection of the previous j changes the expression being continued.
+
+### The second reading cannot run forever
+
+Use the graph model with structural type codes from [C031](../research/claims/C031.md). The details of this part are proved in [Shadow.lean](../formal/FrontierResearch/OpenResidual/Shadow.lean). Write w for the raw value of c° applied to bottom. It is defined before any candidate policy. Every candidate contains bottom. At the code of T require additionally that the candidate contain w. Allow every candidate at every other closed code.
+
+1. **Constructor.** Apply the typing induction to the typing derivation of c but evaluate its altered syntax. At a type application with original operand V use the original candidate interpreting V and the code of its altered operand. A variable takes its assigned admissible candidate. A compound altered operand cannot fill to T. Otherwise it would already literally equal T by the closed-subtree test. This cannot happen since every existing T was changed to O and no new T can be created. Thus every required candidate is admitted. The ordinary substitution lemma on predicates still uses the original V. Bottom passes P T, so w passes T. This argument does not require a typing derivation for c°.
+2. **Recursor.** In r a compound filling to T must itself be T. Its interpretation contains w by step 1, independently of the local assignment since T is closed. Thus ordinary typing applies with no restriction on r.
+3. **Step.** At the code of O give Y the candidate of accessible trees. Interpret p by bottom. For g take the [diagonal probe](../formal/FrontierResearch/Diagonal/Test.lean), replacing its j input by the fixed greatest value internally. It returns bottom off T. At T it returns grow(v w) on the recursive input v, ignoring both the actual first map and the payload. This is an admissible step because the candidate for the step's hidden type contains w whenever the test fires. Then v w is accessible and grow adds one root. Hence the second reading of the initial E gives an accessible tree.
+4. **Descent.** Take aₙ to be the raw value of the second reading of E at round n in this one environment. The head simulation gives the actual value of g[T] j u q there. Thus aₙ = grow(aₙ₊₁), since the next argument to u denotes w, also along an alias path. Each next tree is a child of the previous tree. This contradicts accessibility.
+
+This proves the stated exclusion, subject to review of the ordinary head simulation. The semantic result noTrace is conditional on the sequence. It is not a machine proof that the open equation supplies that sequence.
+
+### Adversarial checks on the procedure
+
+* **A genuine blue alias.** Consider a constructor with body h[A] id (λz:A.ΛB.λf:B→A.λd:A→B.z) (ΛB.λb:B.p[B] b[A] h). This is typed, and at y[T] h₀ the Xᵢ path is Xᵢ, A, T. The second reading still sees T. Treating all Xᵢ as changed T would be wrong. At such a call the first field is the identity on the red A. Evaluating uᵢ yₛ at this field returns the red representative at A, hence the original blue y.
+* **The same type twice.** A blue computation can request qᵢ[L] b and vᵢ z[L] f d. Identifying their red B names would give one atomic type both interfaces. They are separate even if the first payload later becomes z. A stored term from qᵢ can then use its old b̄, but the old B cannot be substituted for the new B in the local red typing. Any use between them must be mediated by the listed returns.
+* **Non-strict fields.** A constructor can supply λz:T.ΛB.λf:B→A.λd:A→B.a for an older a:A, or return f (d a). Neither use forces z. The instructions store arguments without inspecting them. An assertion that every such call immediately exposes its child is false.
+* **Failure without freshness.** At the fixed answer in (1), the maps F and π really do give a retraction. The contradiction requires a W defined before L, not merely the occurrence of two opposite maps. A hypothetical additional field X→T would return the child directly without running the red atomic test. Such a field is absent from H.
+
+### Verification and limits
+
+On the #55 branch following d80483a, run `bash results/open-residual/shadow.sh` at the repository root. This scoped Lean 4.33.1 source replay uses one thread, a 1100 MB limit and no Lake outputs. It passed. The first attempt exposed a name collision with the old H,Q and an elaboration failure at a congruence. The repair qualifies Observed.H and Observed.Q and rewrites the two arrow arguments explicitly. The successful replay reported an unused cancelLift simp argument in the imported Scott/Case.lean. No shared source was edited.
+
+The reported dependencies were propext for shape, propext and Quot.sound for atCarrier, and propext, Classical.choice and Quot.sound for passesData, accessible and noTrace. The separate `PYTHONDONTWRITEBYTECODE=1 python3.12 scripts/check.py` run passed all 35 infrastructure tests on Python 3.12.5. Full module integration, full verification and independent review remain with the lead.
+
+The ordinary argument uses the exact open first map and the recursive call in different ways. The first excludes a T supplied by the constructor, and the second sustains descent at every remaining call. This is consistent with the positive law (1), whose first map supplies only one chosen answer. The result leaves other carriers and the general problem open. The next review target is the two-context simulation, especially returns through type aliases in later rounds and the fresh test of the handler at B.
