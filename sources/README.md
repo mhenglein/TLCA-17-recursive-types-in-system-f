@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Existence and uniqueness](interaction.md) distinguishes Theorem 24 from induction and initiality and checks the assumptions on primitive recursion.
 - [The iterator and the hidden type](hidden.md) identifies the representation in Proposition 3 and compares Theorem 23 with typed destruction in Cedille.
 - [Finite layers and pairing](tower.md) compares the categorical pairing method and earlier iteration encodings with the open equations in Theorem 22.
 - Paul Francis Mendler, [Inductive Definition in Type Theory](https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf#page=40), Cornell thesis 87-870, September 1987. The [direct reading](mendler.md) of §3.1.1, reductions 1-6 and Figure 3.1, pp. 26-28, confirms the positivity condition and both computations.

@@ -1285,6 +1285,55 @@
       "reviews": [
         "reviews/hidden.md"
       ]
+    },
+    {
+      "id": "A036",
+      "title": "Compare an arbitrary recursive representation with its usual iterator",
+      "status": "completed",
+      "path": "research/approaches/A036.md",
+      "owner": "17-AJ",
+      "next_step": "Look for an obstruction that uses the step's map back without assuming a round trip.",
+      "depends_on": [
+        "C019",
+        "C025",
+        "C029"
+      ],
+      "evidence": [
+        "notes/interaction.md",
+        "sources/interaction.md",
+        "formal/FrontierResearch/Interaction/Rule.lean",
+        "formal/FrontierResearch/Interaction/Read.lean",
+        "formal/FrontierResearch/Interaction/Observe.lean"
+      ],
+      "reviews": [
+        "reviews/interaction.md"
+      ]
+    },
+    {
+      "id": "C030",
+      "title": "A commuting map fixes all numerals yet misses every open successor chain",
+      "status": "established",
+      "path": "research/claims/C030.md",
+      "owner": "17-AJ",
+      "next_step": "Test what the full law forces even at the identity body, without imposing uniqueness.",
+      "depends_on": [
+        "A036"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Interaction/Live.lean",
+        "formal/FrontierResearch/Interaction/Miss.lean",
+        "formal/FrontierResearch/Interaction/Action.lean",
+        "formal/FrontierResearch/Interaction/Closed.lean",
+        "formal/FrontierResearch/Interaction/Exclude.lean",
+        "formal/FrontierResearch/Interaction/Commute.lean",
+        "formal/FrontierResearch/Interaction/Data.lean",
+        "formal/FrontierResearch/Interaction/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/interaction.md"
+      ],
+      "reviews": [
+        "reviews/interaction.md"
+      ]
     }
   ]
 }

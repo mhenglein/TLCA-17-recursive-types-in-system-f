@@ -138,3 +138,11 @@ The theorem `no_scott_rule` applies the earlier carrier exclusions, using the sa
 [Iterator](FrontierResearch/Hidden/Iterator.lean) proves both types and the open iteration equation for any one-variable body. [Raw](FrontierResearch/Hidden/Raw.lean) checks the raw projection, attempted recursive equation and invalid identity judgment. See `hidden_iterator`, `hidden_raw` and `hidden_injects`.
 
 [Test](FrontierResearch/Hidden/Test.lean) separates two children. [Hide](FrontierResearch/Hidden/Hide.lean) relates the corresponding encoded inputs by choosing the relation at the hidden type separately for each pair of steps. [Bound](FrontierResearch/Hidden/Bound.lean) excludes a typed predecessor. [Choice](FrontierResearch/Hidden/Choice.lean) extends this to a decoder with the standard iteration equation under the projection hypothesis. [Example](FrontierResearch/Hidden/Example.lean) and [Control](FrontierResearch/Hidden/Control.lean) check G, P, identity and constant bodies. See `hidden_predecessor`, `hidden_decoder`, `hidden_shapes` and `hidden_controls`.
+
+## The full recursion rule and the two maps
+
+[Live](FrontierResearch/Interaction/Live.lean) checks nonempty output at bottom for arbitrary bodies. [Rule](FrontierResearch/Interaction/Rule.lean) types the full open equation at G and derives the specialized decoder. See `recursion_nonempty` and `recursion_scott`.
+
+[Read](FrontierResearch/Interaction/Read.lean) and [Observe](FrontierResearch/Interaction/Observe.lean) give the two maps. [Closed](FrontierResearch/Interaction/Closed.lean) builds the candidate testing all predecessor depths. [Exclude](FrontierResearch/Interaction/Exclude.lean) rules out all open successor chains and both inverse laws. See `recursion_misses` and `recursion_inverses`.
+
+[Commute](FrontierResearch/Interaction/Commute.lean), [Data](FrontierResearch/Interaction/Data.lean) and [Control](FrontierResearch/Interaction/Control.lean) check conversion on constructors, disagreement on variables, agreement on numerals and examples without the recursion hypothesis. See `recursion_nonunique`, `recursion_data`, `recursion_generated` and `recursion_controls`.

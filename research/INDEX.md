@@ -146,6 +146,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AI
   - Next: Test the same comparison when the iterator and its carrier are chosen by the encoding.
 
+- [A036: Compare an arbitrary recursive representation with its usual iterator](../research/approaches/A036.md) (completed)
+  - Owner: 17-AJ
+  - Next: Look for an obstruction that uses the step's map back without assuming a round trip.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -259,6 +263,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C029: The usual Mendler iterator can preserve a raw child without admitting a typed predecessor](../research/claims/C029.md) (established)
   - Owner: 17-AI
   - Next: Find a comparison forced on an arbitrary iterator, or a concrete case where changing iteration restores a typed decoder.
+
+- [C030: A commuting map fixes all numerals yet misses every open successor chain](../research/claims/C030.md) (established)
+  - Owner: 17-AJ
+  - Next: Test what the full law forces even at the identity body, without imposing uniqueness.
 
 ## Experiments
 

@@ -90,6 +90,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 23](research/claims/C029.md) separates raw recovery from typed recovery at the usual Mendler iterator. The constructor stores the original input. Reading it back with a well-typed program is impossible for a class that includes G and P. The encoding is fixed in this test.
 
+[Theorem 24](research/claims/C030.md) starts with any proposed implementation of the full recursion rule at G. Turning a number into the usual iterator and running it back gives two on input two. On two successors of a variable, the result must differ from the input. The rule does not require that round trip to work on a variable.
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result

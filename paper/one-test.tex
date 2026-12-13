@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14 and 23 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -2341,4 +2341,169 @@ the raw projection in Section 37 is well typed and works for $C$.
 \lean{Hidden/Test}{different}, \lean{Hidden/Hide}{hidden},
 \lean{Hidden/Bound}{noPredecessor}, \lean{Hidden/Example}{idExample},
 \lean{Hidden/Control}{constant}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{39 \quad A round trip that fixes every numeral}
+Suppose we can do Mendler recursion. We can turn a number into an
+iterator and run the iterator to get a number. Start with the numeral
+two and the result is two. Start with two successors of a variable and
+the result must differ from that term.
+
+\textbf{Theorem 24.} Let $G(X)=\forall B.B\To(X\To B)\To B$.
+Suppose $N$ is any closed System F type and closed programs
+$c:G(N)\To N$ and
+\[
+ r:\forall Y.(\forall X.(X\To N)\To(X\To Y)\To G(X)\To Y)\To N\To Y
+\]
+satisfy, for fresh $Y$, variable $g:\forall X.(X\To N)\To(X\To Y)\To G(X)\To Y$
+and variable $p:G(N)$, the open rule
+$r[Y]\,g\,(c\,p)=g[N]\,\id_N\,(r[Y]\,g)\,p$ by $\beta\eta$ conversion.
+Use the injections $b[B]\,a\,f=a$ and $\ell\,x[B]\,a\,f=f\,x$ at the
+indicated types. Set $z=c\,b$ and $s\,x=c\,(\ell\,x)$.
+Write $(G u\,p)[B]\,a\,f=p[B]\,a\,(f\circ u)$.
+
+Take the usual iterator $M=\forall A.K(A)\To A$ for this $G$, with
+$K(A)=\forall X.(X\To A)\To G(X)\To A$ as in Section 37. Define
+\[
+\begin{aligned}
+ h[X]\,j\,u\,p&=\Lambda A.\lambda k:K(A).\,k[X]\,(\lambda x:X.(u\,x)[A]\,k)\,p,\\
+ o&=r[M]\,h:N\To M,\\
+ t[X]\,u\,p&=c\,(G u\,p),\qquad t:K(N),\\
+ a\,m&=m[N]\,t,\qquad a:M\To N,\qquad w=a\circ o .
+\end{aligned}
+\]
+Here $h$ ignores $j:X\To N$. In the first line $u:X\To M$, in
+the third $u:X\To N$.
+
+1. Both $\id_N$ and $w$ satisfy $f(c\,p)=c\,(G f\,p)$ on a variable.
+For all $i\ge0$,
+\[
+        w(s^i z)=s^i z,\qquad w(s^i x)\ne s^i x\quad (x:N\ \text{fresh}).
+\]
+Thus even the maps from this algebra to itself that commute with the
+constructor need not be unique. Indeed, uniqueness is impossible under
+the stated assumption.
+
+2. For \emph{any} $m:M$ in context $x:N$, even with extra parameters
+and term assumptions, $a\,m\ne s^i x$. The choice of $m$ may depend
+on $i$. In particular $a$ has no closed right inverse. It also has no
+closed left inverse.
+
+The program equations and separations in this statement concern $\beta\eta$ conversion. The
+\href{\repo/blob/main/sources/interaction.md}{source rule}
+does not require uniqueness. Theorem 24 is conditional.
+
+\small
+\lean{Interaction/Rule}{sides}, \lean{Interaction/Rule}{specializeAt},
+\lean{Interaction/Read}{readHas}, \lean{Interaction/Observe}{obsHas}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{40 \quad What the recursive call forces}
+\textbf{Proof.} On a variable $p:G(N)$ the open rule gives
+\[
+ o(c\,p)=\Lambda A.\lambda k:K(A).\,k[N]\,(\lambda x:N.(o\,x)[A]\,k)\,p .
+\]
+The hidden type is $N$. Reading at $N,t$ gives
+$w(c\,p)=t[N]\,(\lambda x:N.a(o\,x))\,p=c\,(G w\,p)$.
+For the identity use $G\,\id_N\,p=p$ by $\beta\eta$.
+Every such $f$ fixes $z$ and satisfies $f(s\,x)=s(f\,x)$, since
+$G f$ sends $b$ to $b$ and $\ell\,x$ to $\ell\,(f\,x)$.
+Induction gives the numeral equation. For the usual constructor
+$C:G(M)\To M$ of Section 37, also $a(C\,p)=c\,(G a\,p)$ by expansion.
+So reading gives all the numerals even without $r$.
+
+In the raw model of Section 4, closed types have tag $\bot$.
+Take $E_0$ of Sections 31--32. It returns the greatest value at
+every nonempty input and $\bot$ at $\bot$. Thus $E_0\ne\bot$
+but $a\,E_0=E_0[\bot]\,t=\bot=a\,\bot$.
+An open equation giving a left inverse would have to recover both
+inputs. Soundness of conversion allows arbitrary raw assignments,
+even without typing. The same applies to the step and input below.
+
+\textbf{The common lower bound.} Write $L=c\,\bot$ in the raw model.
+We claim $L\ne\bot$. This uses the full recursion equation and
+works with any body $F(X)$ in place of $G(X)$, even constant.
+
+Take the unary test of Section 17 with every candidate containing
+$\bot$ at each allowed tag. Use its accessible trees as the candidate
+for $Y$, with the empty tag. Apply $r$ at this choice to the model step
+\[
+ g[X]\,j\,u\,p=\operatorname{node}(\lambda^* v.\lambda^* b.\,u\,\bot).
+\]
+This step uses finite requests, ignores $j,p$ and is valid. At every
+hidden $X$, the empty value passes $X$, so $u\,\bot$ is accessible.
+Every child of the node lies below that value, hence is accessible too.
+Thus $R=r[\bot]\,g$ sends $\bot$ to an accessible tree since every type
+accepts $\bot$. If $c\,\bot=\bot$, the open rule on $p=\bot$ gives
+\[
+          R\,\bot=\operatorname{node}(\lambda^* v.\lambda^* b.\,R\,\bot).
+\]
+This tree is its own child, taking both arguments empty. Impossible.
+In particular even an identity constructor on a closed constant type,
+which has an inverse, cannot have this recursion rule.
+
+\small
+\lean{Interaction/Commute}{commutes}, \lean{Interaction/Data}{numeral},
+\lean{Interaction/Control}{onShape}, \lean{Interaction/Exclude}{noBack},
+\lean{Interaction/Live}{live}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{41 \quad What no reading of the iterator can return}
+By Section 30 the full law gives $d:N\To G(N)$ with $d(c\,p)=p$
+on a variable. Use $D\,y=(d\,y)[N]\,z\,\id_N$. In the raw model,
+\[
+ D\,z=z,\qquad D(s\,x)=x,\qquad D\,\bot=\bot .
+\]
+The last equality follows by monotonicity from
+$D\,\bot\subseteq D(s\,\bot)=\bot$.
+
+Use only tag $\bot$, with all unary candidates containing $\bot$.
+Define one such candidate by
+\[
+ U=\{y:\ \forall i\ge0,\ D^i y=\bot\ \text{or}\ L\subseteq D^i y\}.
+\]
+Here $D^0$ is identity. Both $\bot$ and $z$ pass at all depths
+since $D$ fixes both and $L\subseteq z$. We need no type denoting $U$.
+Test the raw value of $t$ against $K_U$, the interpretation of
+$K(A)$ with $A$ assigned $U$. For a hidden candidate $X$,
+a passing $u:X\To U$ and a passing
+$p:G(X)$, we have $L\subseteq t[\bot]\,u\,p$ by monotonicity. Moreover
+\[
+               D(t[\bot]\,u\,p)=p[\bot]\,z\,u\in U .
+\]
+Indeed, specialize $t$ at $N$ which has tag $\bot$. The equation
+follows by $d(c\,q)=q$ and the definition of $G u$, using arbitrary raw
+values for $u,p$. For membership, test $p$ at tag $\bot$ with
+candidate $U$ and supply $z,u$. The raw value is the same as in
+the display since evaluation sees the tag alone. The inclusion covers depth zero.
+At depth $i+1$ use depth $i$ of this last result. So $t$ passes $K_U$.
+
+Now test a passing $m:M$ at tag $\bot$ with candidate $U$ for
+its bound $A$. Applying the result to $t$ gives an element of $U$.
+The candidate affects only the typing test. Since $N$ also has tag
+$\bot$, the raw value just obtained is $m[N]\,t=a\,m$.
+
+\textbf{A missing input.} Choose a token $b_0\in L$. Number both term and type
+arguments on the result spine as in Section 31. Since $N$ is closed,
+some position $i$ is universal. Take $j>i$ beyond every request in $b_0$.
+Take $v=E_i\cap E_j$, where $E_k$ consists of tokens making a
+nonempty request at position $k$ (Section 31). This value is closed
+under entailment and nonempty. Request the ground token at both
+positions. But $b_0\notin v$. Also $v$ passes $N$. By Section 32,
+applying the arguments before $i$ gives a subset of $E_0$.
+The type argument there must be the empty tag, so the result is
+bottom, which passes every remaining test.
+
+Assign $v$ to $x$ and bottom to any other variables and type tags.
+Typing gives a passing $m$. If $a\,m=s^k x$ by conversion, then
+$D^k(a\,m)=v$, contrary to membership in $U$. Taking
+$m=o(s^k x)$ gives $a\,m=w(s^k x)$, proving the last inequality. \hfill$\square$
+
+\small
+\lean{Interaction/Miss}{outside}, \lean{Interaction/Action}{recovers},
+\lean{Interaction/Closed}{stable}, \lean{Interaction/Exclude}{missed},
+\lean{Interaction/Commute}{failsAt}.
 \end{document}
