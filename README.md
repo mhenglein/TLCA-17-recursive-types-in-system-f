@@ -29,7 +29,7 @@ Start at T, follow each arrow to its result and enter each quantifier. This path
 | ∀A. ((∀B. B → A) → A) → A | Excluded | The proof pairs a tag with its allowed relations. |
 | ∀A. ((∀B. B → B) → A) → A | Excluded | The inner quantifier returns its own variable. |
 | ∀A. ((P(P(A)) → A) → A) | Excluded | The word argument covers any finite number of calls. |
-| ∀A. ((P(A → A) → A) → A) | Open here | A callback may compose the returned functions. |
+| ∀A. ((P(A → A) → A) → A) | Open here | [Composition](research/claims/C010.md) defeats this bound. |
 
 The [proof of the bound](formal/FrontierResearch/Returning/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/returning.md).
 

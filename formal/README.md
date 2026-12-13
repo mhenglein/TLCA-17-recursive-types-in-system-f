@@ -36,3 +36,7 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## Words of type arguments
 
 [Words](FrontierResearch/Tuples/Words.lean) interprets spikes and profiles. [Inputs](FrontierResearch/Tuples/Inputs.lean) tests all term inputs along each word. [Events](FrontierResearch/Tuples/Events.lean) finds one tag whose event has zero change. [Remove](FrontierResearch/Tuples/Remove.lean) bounds partially tested arguments and [Bound](FrontierResearch/Tuples/Bound.lean) proves the contradiction. See `tuple_bound`, `tuple_controls` and `mendler_restrictions` in the root. The last theorem applies the exclusions directly to the source step hypothesis.
+
+## A limit of the argument
+
+[Composition](FrontierResearch/Chain/Compose.lean) shows that one semantic callback can require every listed nondefault tag. The declaration `composition_obstruction` concerns preservation of the balance relation. It makes no assertion that the model value is a term.

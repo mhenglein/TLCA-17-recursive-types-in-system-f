@@ -30,3 +30,7 @@ A010 removes every binder returning its own variable from the count and allows s
 ## Words
 
 A011 covers all n in that family, including zero. The changes from a callback's response at bottom satisfy a sum equation on unions and intersections of profiles. This replaces the enumeration of three private tags in A009. Change the last A in Pⁿ(A) to an arrow and test whether composing the replies invalidates omission.
+
+## Composing replies
+
+A012 refutes a bound for arbitrary callbacks at K = P(A → A). Check whether the recursor type itself excludes the surrounding carrier. If so, further stress tests should require carriers that satisfy the resulting typing condition.

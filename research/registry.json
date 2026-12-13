@@ -362,6 +362,43 @@
       "reviews": [
         "reviews/tuples.md"
       ]
+    },
+    {
+      "id": "A012",
+      "title": "Test the tag count on composed endomorphisms",
+      "status": "completed",
+      "path": "research/approaches/A012.md",
+      "owner": "17-L",
+      "next_step": "Test the surrounding carrier against the full recursor type.",
+      "depends_on": [
+        "A008",
+        "A011"
+      ],
+      "evidence": [
+        "notes/chain.md",
+        "formal/FrontierResearch/Chain/Compose.lean"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
+    },
+    {
+      "id": "C010",
+      "title": "Composition can require arbitrarily many private tags",
+      "status": "established",
+      "path": "research/claims/C010.md",
+      "owner": "17-L",
+      "next_step": "Test the surrounding carrier against the full recursor type.",
+      "depends_on": [
+        "A012"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Chain/Compose.lean",
+        "results/chain.md"
+      ],
+      "reviews": [
+        "reviews/chain.md"
+      ]
     }
   ]
 }
