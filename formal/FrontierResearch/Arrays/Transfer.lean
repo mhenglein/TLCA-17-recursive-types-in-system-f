@@ -19,7 +19,7 @@ theorem liftQuery {W k i σ n l z} (a : Alphabet W k) (g : ∀ q, W (fixed i) q 
   have keep (q) (v : U t q) (w : All U q r l fs) :
       q.holds r (act (give (act z (markTag t)) fs) x) :=
     (manyTest _ _ _ _ _).mp (p m e t o q v) r u fs w x c b
-  have unchanged := fewer (U := U) (W := W) (fun _ _ v => v.1) h
+  have unchanged := fewer a (sub a (most l) i) h
   by_cases id : t = fixed i
   · subst t
     rcases (g q).mp v with rfl|s

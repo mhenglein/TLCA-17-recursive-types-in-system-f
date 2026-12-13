@@ -21,14 +21,19 @@ theorem fits.arg {k b s p f x} (h : fits k b (.arg s p) f)
     fits k b p (act f x) := by
   refine (h.and v).imp (fun m u i e t w y z => u.1 i e t w y ?_)
   have g := strict (i := 0) (p := s) (c (m,some i)) (u.2 i e)
-  exact runMono p _ _ (apBelow (same (f (m,some i))) g) y z
+  exact runMono k p _ _ (apBelow (same (f (m,some i))) g) y z
+
+theorem fits.neg {k b s p f x} (h : fits k b (.neg s p) f)
+    (v : NegChoices.bounded k s.val b x) : fits k b p (act f x) := by
+  refine (h.and v).imp (fun m u i e t w y z => u.1 i e t w y ?_)
+  exact runMono k p _ _ (apBelow (same (f (m,some i))) (u.2 i e)) y z
 
 theorem fits.poly {k b p f t} (h : fits k b (.poly p) f) (g : over k t) (x) :
     fits k b p (act (act f (markTag t)) x) := by
   refine h.imp fun m u i e s w y z => u i e (.arr (t m) s)
     (Finite.step.mpr ⟨_,g m,_,w,rfl⟩) y ?_
   have le : Below (x (m,some i)) hi := fun t _ => Square.greatest t
-  exact runMono p _ _ (apBelow (same (Tags.ap (f (m,some i)) (code (t m)))) le) y z
+  exact runMono k p _ _ (apBelow (same (Tags.ap (f (m,some i)) (code (t m)))) le) y z
 
 theorem admitInputs {k W U n b p f} (a : Alphabet W k) (d : Alphabet U k)
     (g : passes W full p n f) (h : fits k (plus b n.sets) p f) :
@@ -41,16 +46,25 @@ theorem admitInputs {k W U n b p f} (a : Alphabet W k) (d : Alphabet U k)
     intro r e x c v
     have t := (compareAt s c).mp v
     exact ih (g r e x c t.1) ((h.shift e).arg c t.2)
+  | neg s p ih =>
+    intro r e x c v
+    obtain ⟨u,y⟩ := NegChoices.domainTransfer a d s c v
+    exact ih (g r e x c u) ((h.shift e).neg y)
   | poly p ih =>
     intro r e t o q v j l x c _
     have u := d.only t q v
     exact ih (g r e t o top (a.total _ u) j l x c trivial) ((h.shift (move e l)).poly u x)
 
-theorem restrict {W U} (a : ∀ t q, U t q → W t q) {n p f b}
+theorem restrict {W U k} (a : Alphabet W k) (d : Alphabet U k) {n p f b}
     (h : passes W b p n f) : passes U b p n f := by
   induction p generalizing n f with
   | stop => exact h
   | arg s p ih => exact fun m e x c v => ih (h m e x c v)
-  | poly p ih => exact fun m e t o q v j u y c g => ih (h m e t o q (a t q v) j u y c g)
+  | neg s p ih =>
+    intro m e x c v
+    exact ih (h m e x c ((NegChoices.samePolicy a d _ _ _ _).mpr v))
+  | poly p ih =>
+    intro m e t o q v j u y c _
+    exact ih (h m e t o top (a.total _ (d.only _ _ v)) j u y c trivial)
 
 end F17.Arrays
