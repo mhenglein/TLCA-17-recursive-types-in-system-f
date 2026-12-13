@@ -12,7 +12,7 @@
 \setlength{\parskip}{5pt}
 \raggedbottom
 \begin{document}
-{\color{lake}\small\textsf{TLCA 17 \quad / \quad RESEARCH NOTE \quad / \quad 13 DECEMBER 2026}}
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad WORKING PAPER \quad / \quad 13 DECEMBER 2026}}
 \par\medskip
 {\LARGE\bfseries One test for Mendler recursion in System F}\par
 \medskip
@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25 and 26 force type applications in the programs. Theorem 27 limits the transfer proof. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--29 test how a map back to the carrier responds to different arguments. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -2887,7 +2887,7 @@ method alone. Add just one argument to the iterator for $X$.
  \begin{split}
  J(X)&=\forall B.B\To X\To B,\\
  V(D)&=\forall X.J(X)\To(X\To D)\To X\To D,\qquad
- N=\forall D.V(D)\To D .
+ N=\forall D.(V(D)\To D) .
  \end{split}
 \]
 Here $V(D)$ is an argument type \emph{inside the proposed carrier}.
@@ -2910,7 +2910,8 @@ for any finite list of closed types different from $N$.
  c\,p[D]\,k&=k[N]\,q\,(\lambda x:N.\,x[D]\,k)\,p .
  \end{split}
 \]
-Here $d_B(b):V(B)$ and $q:J(N)$. Thus $c$ is typed. The small tests
+Here $x:N$, so $x[B]:V(B)\To B$ takes $d_B(b):V(B)$.
+Thus $q:J(N)$ and $c$ is typed. The small tests
 pass by the first two paragraphs of Section 47, which need no
 off-spine condition.
 
@@ -2932,17 +2933,181 @@ with $\{\bot\}$. The output on $\bot,v_i$ would be $\bot$. So the
 hidden candidate contains $w$, and $u\,w$ is accessible.
 
 But $q[\widehat{T_i}]\,\bot\,v_i=H$ since $v_i$ on that tag returns
-$H$ independently of the supplied handler. Set $U(x)=x[\widehat{L_0}]\,h$.
+$H$ independently of the supplied handler. Set $U(x)=x[\widehat{L_0}]\,h$, again testing at $N$.
 Expand $c$ at bottom to obtain
 \[
  U(w)=h[\widehat N]\,q\,U\,\bot=b(U(w)).
 \]
 The second equality uses the successful observations on $q$.
 Thus the result is its own child and fails accessibility.
-This disproves transfer alone. The open law at this carrier is unresolved here. \hfill$\square$
+This disproves transfer alone. See Section 49. \hfill$\square$
 
 \small
 \lean{Probes/Mixed}{typed}, \lean{Probes/Handler}{passes},
 \lean{Probes/Failure}{consult}, \lean{Probes/Failure}{fails},
 \lean{Probes/Control}{arbitrary}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{49 \quad One handler, several answers}
+No pair of programs works at the type of Section 48. The key is to
+ask a single handler for several different answers. The constant
+handler used there can supply only one.
+
+\textbf{Theorem 28.} Keep the types and open equation of Section 42.
+Suppose the carrier has the form
+\[
+             N=\forall D.(V(D)\To D),\qquad V(D)=\forall X.U
+\]
+where $U$ ends at $D$. At each universal $\forall B.S$ in $V(D)$
+that is \emph{positive in $N$}, require at least one of the following.
+\begin{itemize}
+\item $B$ occurs only negatively in $S$.
+\item Every arrow domain on the spine of $S$ is $B$ itself or
+has only negative occurrences of $B$ within that domain.
+\end{itemize}
+Then $r$ needs a proper match at an unsafe binder. In particular,
+no pair $c,r$ works if $N$ has no proper closed subtree.
+
+In Section 48, count two arrow domains from $N$ to $\forall B$.
+The first is $V(D)$ and the second is $J(X)$. Thus the binder of
+$B$ is positive. The binder of $X$ is negative. The only body to
+check is $B\To X\To B$. Its domains are $B$ and $X$. The latter contains no $B$.
+Thus the second condition holds. This excludes all programs there,
+even though both types have inhabitants for $F(X)=X$.
+
+\textbf{Proof.} Choose a list $L$ of $m$ distinct closed types, with
+$m>0$ larger than the number of arrows on each such spine of $S$.
+Three suffice for the example. Independently choose two private types
+$T_1,T_2$ as in Section 46, now using \emph{both} programs for the
+strict width bound. Put $w=c\,\bot$. At either private tag the large
+test allows just
+\[
+ \text{total},\qquad
+ Q=\{\bot\}\cup\{\widehat A:A\text{ a finite type}\},\qquad
+ Q_a=Q\setminus\{\widehat a\}\quad(a\in L).
+\]
+Here the set of code values may include codes of open types. Actual
+type arguments are still closed. No element of $Q$ contains the ground
+token $o$, since it entails every key and no code has two distinct keys.
+No element of $Q_a$ contains $k(a)$.
+
+At $\widehat N$ require a candidate containing $w$ or either probe
+defined next. At every other tag allow all candidates. The smaller
+test for $i$ removes just $Q$ at $\widehat{T_i}$.
+
+\small
+\lean{Joins/Names}{proper}, \lean{Joins/Palette}{absentKey},
+\lean{Joins/Palette}{low}, \lean{Joins/Constructor}{big},
+\lean{Joins/Transfer}{small}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{50 \quad Removing one answer at a time}
+To read a handler $f$ at a type $a$, start with $f[\widehat a]$.
+Follow the spine of $U$ with bottom at each term input and the tag of
+$\forall Z.Z$ at every further type input. Write $f_a$ for the result.
+The probe $v_i[t]\,f$ gives $H$ exactly when
+\[
+              k(T_i)\in t,\qquad k(a)\in f_a\quad(a\in L).
+\]
+Otherwise it gives $\bot$. Only finitely many positive observations
+are involved. In smaller test $i$ it passes at $N$. Indeed, on success
+the outer tag is $\widehat{T_i}$. The handler can be tested using the
+total candidate at every binder within it. Every $f_a$ must belong
+to the chosen candidate for $D$, ruling out each $Q_a$. Only total
+remains.
+
+This works at every compound pattern matching $N$. The paths to the
+two final occurrences of $D$ cannot enter closed substitutions.
+Hence both the outer shape and the sequence of arguments for $f_a$
+are unchanged. As in Section 47, this justifies instantiation at
+$\widehat N$ in $c$. Only a variable can supply a private tag and
+then it uses its assigned pair. Thus $w$ passes both smaller tests.
+
+\textbf{Transfer.} Keep any test for $D$ and choose $i$ with a different
+private tag. A handler passing the large test still passes smaller
+test $i$. To see this, use the polarity induction of Section 47.
+The only missing case is recovery at $\forall B.S$ of the test with
+$Q$ at $\widehat{T_i}$. Do this within the smaller test, before
+using induction on $S$. For the first condition use total and variance.
+
+For the second, suppose membership fails in $S$ at $B=Q$.
+Keep a failing path of type choices and arrow inputs along its spine.
+At most one code is needed per direct $B$ input. Choose $a\in L$
+whose code none of those inputs uses. Changing $Q$ to $Q_a$ keeps
+those inputs. It keeps all other inputs by negative variance.
+The final failure persists, since the last predicate either stays
+the same or shrinks. This contradicts the test at $Q_a$.
+
+To finish, write $(t,C)$ for the chosen tag and candidate for $D$,
+and $f$ for any passing handler in the large test there. We kept
+$(t,C)$ and proved that $f$ still passes in smaller test $i$.
+Since $w$ passes there, $w[t]\,f\in C$. This conclusion uses the very
+same $C$ in the large test. As $(t,C)$ and $f$ were arbitrary, $w$
+passes at $N$ in the large test.
+
+\small
+\lean{Joins/Probe}{accepts}, \lean{Joins/Pattern}{shape},
+\lean{Joins/Palette}{failure}, \lean{Joins/Transfer}{move},
+\lean{Joins/Constructor}{constructorPasses}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{51 \quad What the map back must preserve}
+Take the handler $e$ that returns its first type tag after ignoring
+all later arguments. It passes at $D=Q$. Each
+$v_i[\widehat{T_i}]\,e$ contains $o$. Hence neither probe passes $N$
+in the large test. In particular both differ from $w$.
+Unless $r$ has a proper match at an unsafe binder it passes too.
+Use Section 47 at $\widehat N$, including the two enlargements at
+safe binders. The private tags can again come only from variables.
+
+Use the step of Section 47 with the new test
+\[
+              k(N)\in t,\qquad
+     o\in (j\,v_i)[\widehat{T_i}]\,e\quad(i=1,2).
+\]
+The identity passes. On success neither probe belongs to the hidden
+candidate, since $j$ would have to take it to a passing member of $N$.
+Thus the recursive call on $w$ is justified. The open equation
+gives an accessible tree equal to its own child. \hfill$\square$
+
+\textbf{Theorem 29.} Replace just the direct $B$ input of Section 48
+by $P(B)$. Thus $J(X)=\forall B.P(B)\To X\To B$ and
+$V(D)=\forall X.J(X)\To(X\To D)\To X\To D$. At
+$N=\forall D.(V(D)\To D)$ there is one typed
+$c:N\To N$ such that for each $m>0$ there is a list $L$ of $m$
+distinct closed types for which $w=c\,\bot$ passes both smaller tests
+and fails the large test.
+
+\textbf{Proof.} Use the constructor of Section 48 with
+\[
+  q[B]\,f\,x=x[B]\,(d_B(f)),\qquad d_B(f)[Z]\,z\,u\,p=f[Z]\,p .
+\]
+Here $x:N$ and $x[B]:V(B)\To B$. For $f:P(B)$ the displayed function $d_B(f)$ has type $V(B)$, hence $q:J(N)$.
+Take $L$ to consist of $\forall Z.Z\To\cdots\To Z$ with one through
+$m$ arrows. The two private types still use the strict width bound.
+The small-test proof on page 50 only needs each entry to be closed.
+For the large test
+take $a[Z]\,p=\widehat Z$ semantically, which passes $P(B)$ at $B=Q$.
+Use the handler $h$ of Section 48 with its tests on $z$ replaced by
+\[
+                     o\in z[\widehat{T_i}]\,a\,v_i\quad(i=1,2).
+\]
+It passes for the same reason, now using $Q$ at $T_i$.
+If the hidden candidate included $v_i$, the observed value would have
+to belong to $Q$. Yet $q$ passes both observations since $d_B(a)$
+returns the required tag at every entry in $L$. Put
+$R_h(x)=x[\widehat{L_0}]\,h$. As on page 48, expand the constructor.
+\[
+ R_h(w)=h[\widehat N]\,q\,R_h\,\bot=b(R_h(w)).
+\]
+Transfer fails. The law for $F(X)=X$ at this new carrier remains open here. \hfill$\square$
+
+\small
+\lean{Joins/Spine}{echoPasses}, \lean{Joins/Recursor}{recursorPasses},
+\lean{Joins/Criterion}{criterion}, \lean{Joins/Bound}{necessary},
+\lean{Joins/Bound}{mixed}, \lean{Joins/Relay}{typed},
+\lean{Joins/Lookup}{forwarded}, \lean{Joins/Failure}{fails}.
 \end{document}

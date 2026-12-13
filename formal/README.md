@@ -162,3 +162,9 @@ The theorem `no_scott_rule` applies the earlier carrier exclusions, using the sa
 [Recursor](FrontierResearch/Probes/Recursor.lean), [Step](FrontierResearch/Probes/Step.lean) and [Call](FrontierResearch/Probes/Call.lean) give the contradiction in [Bound](FrontierResearch/Probes/Bound.lean). See `probes_recursor`, `probes_exclusion` and `probes_iterators`.
 
 [Example](FrontierResearch/Probes/Example.lean) shows why two tests suffice at the first iterator. [Mixed](FrontierResearch/Probes/Mixed.lean) adds a single quantified argument. [Handler](FrontierResearch/Probes/Handler.lean), [Failure](FrontierResearch/Probes/Failure.lean) and [Control](FrontierResearch/Probes/Control.lean) show why even arbitrarily long finite lists can fail. See `probes_two`, `probes_mixed` and `probes_no_transfer`.
+
+## Several results of one handler
+
+[Palette](FrontierResearch/Joins/Palette.lean) retains the direct inputs of a failed binder test while deleting a code. [Transfer](FrontierResearch/Joins/Transfer.lean) uses it under a polarity condition. [Probe](FrontierResearch/Joins/Probe.lean) checks the answers of a handler. [Pattern](FrontierResearch/Joins/Pattern.lean) preserves the relevant paths under closed substitution. [Constructor](FrontierResearch/Joins/Constructor.lean) and [Recursor](FrontierResearch/Joins/Recursor.lean) check each program. The local observation criterion in [Criterion](FrontierResearch/Joins/Criterion.lean) gives the exclusions in [Bound](FrontierResearch/Joins/Bound.lean). See `joins_criterion`, `joins_constructor`, `joins_recursor`, `joins_exclusion` and `joins_mixed`.
+
+[Relay](FrontierResearch/Joins/Relay.lean) changes B to P(B) in one domain. [Lookup](FrontierResearch/Joins/Lookup.lean) and [Failure](FrontierResearch/Joins/Failure.lean) show why this lets a typed constructor defeat the new method. See `joins_relay` and `joins_no_transfer`.

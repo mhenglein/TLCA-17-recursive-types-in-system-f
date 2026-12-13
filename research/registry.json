@@ -1440,6 +1440,58 @@
       "reviews": [
         "reviews/probes.md"
       ]
+    },
+    {
+      "id": "A039",
+      "title": "Keep the direct inputs of a failed test and remove one answer",
+      "status": "completed",
+      "path": "research/approaches/A039.md",
+      "owner": "17-AM",
+      "next_step": "Compare the number of replies from a family P(B) with the number from a handler at varying inputs.",
+      "depends_on": [
+        "C032",
+        "C031",
+        "C019"
+      ],
+      "evidence": [
+        "notes/joins.md",
+        "sources/joins.md",
+        "formal/FrontierResearch/Joins/Palette.lean",
+        "formal/FrontierResearch/Joins/Transfer.lean",
+        "formal/FrontierResearch/Joins/Spine.lean",
+        "formal/FrontierResearch/Joins/Probe.lean",
+        "formal/FrontierResearch/Joins/Pattern.lean",
+        "formal/FrontierResearch/Joins/Names.lean",
+        "formal/FrontierResearch/Joins/Constructor.lean",
+        "formal/FrontierResearch/Joins/Recursor.lean"
+      ],
+      "reviews": [
+        "reviews/joins.md"
+      ]
+    },
+    {
+      "id": "C033",
+      "title": "Exclude the mixed carrier and show why a family of answers defeats transfer",
+      "status": "established",
+      "path": "research/claims/C033.md",
+      "owner": "17-AM",
+      "next_step": "Recover transfer at the modified carrier or find a different obstruction to the identity-body recursion rule.",
+      "depends_on": [
+        "A039"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Joins/Observe.lean",
+        "formal/FrontierResearch/Joins/Criterion.lean",
+        "formal/FrontierResearch/Joins/Bound.lean",
+        "formal/FrontierResearch/Joins/Relay.lean",
+        "formal/FrontierResearch/Joins/Lookup.lean",
+        "formal/FrontierResearch/Joins/Failure.lean",
+        "formal/FrontierResearch.lean",
+        "results/joins.md"
+      ],
+      "reviews": [
+        "reviews/joins.md"
+      ]
     }
   ]
 }

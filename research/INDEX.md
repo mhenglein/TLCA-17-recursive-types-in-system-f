@@ -158,6 +158,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AL
   - Next: Test whether observing the handler at each private type separates the mixed constructor.
 
+- [A039: Keep the direct inputs of a failed test and remove one answer](../research/approaches/A039.md) (completed)
+  - Owner: 17-AM
+  - Next: Compare the number of replies from a family P(B) with the number from a handler at varying inputs.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -283,6 +287,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C032: Force a proper match in the recursor and refute transfer past a mixed binder](../research/claims/C032.md) (established)
   - Owner: 17-AL
   - Next: Handle mixed binders and proper matches without assuming the hidden candidate is the carrier.
+
+- [C033: Exclude the mixed carrier and show why a family of answers defeats transfer](../research/claims/C033.md) (established)
+  - Owner: 17-AM
+  - Next: Recover transfer at the modified carrier or find a different obstruction to the identity-body recursion rule.
 
 ## Experiments
 

@@ -1,6 +1,6 @@
 # TLCA 17 · Recursive types in System F
 
-[Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
+[Working paper (PDF)](output/pdf/one-test.pdf) · [LaTeX source](paper/one-test.tex) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
 **A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. [Theorem 11](research/claims/C017.md) covers every finite carrier under a restriction on type applications in the programs. [Theorem 13](research/claims/C019.md) proves that following constructor inputs must terminate, without any restriction on the programs. [Theorem 14](research/claims/C020.md) excludes the standard Mendler iterator carrier. The unrestricted problem remains open.
 
@@ -96,8 +96,20 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 26](research/claims/C032.md) forces the recursor itself to supply a proper match for a class of carriers. It rules out every pair of programs at the usual iterator types for X and P(X). [Theorem 27](output/pdf/one-test.pdf#page=48) adds a single argument and shows why the proof fails there. The same typed constructor can query every type in any finite list.
 
+[Theorem 28](research/claims/C033.md) rules out all pairs even at the mixed carrier of Theorem 27. One handler can give several different answers. [Theorem 29](output/pdf/one-test.pdf#page=51) shows how a constructor can forward those answers if a single input B becomes a family P(B).
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result
 
 With Python 3.11 or later and Lean 4.33.1 on the path, run `./formal/check.sh` from this repository. The proof uses Lean’s bundled libraries. The [index](research/INDEX.md) separates reviewed evidence, conditions and open work. No priority claim is made.
+
+## Build the working paper
+
+The paper and mathematical appendices share one editable LaTeX file. It includes the references and uses standard packages. There are no separate figures, bibliography files or local styles. From the repository root, with Tectonic 0.17.0, run
+
+```sh
+SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir output/pdf paper/one-test.tex
+```
+
+This fixes the build date. Tectonic may fetch its standard resources on first use. The [verification record](results/joins.md) gives the source and PDF hashes and the scope of the latest Lean checks.
