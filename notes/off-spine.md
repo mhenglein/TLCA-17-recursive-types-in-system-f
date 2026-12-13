@@ -2,7 +2,7 @@
 
 13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · ordinary proof, pending independent review
 
-**Latest result.** The [closed constructor below](#follow-up-a-closed-constructor-fails-transfer) refutes constructor transfer at degree zero. The earlier sections record how the question narrowed.
+**Latest result.** A [closed constructor](#follow-up-a-closed-constructor-fails-transfer) defeats the one-letter probe. The [two-letter replacement](#two-letters-restore-constructor-transfer-for-h₀-alone) passes the small test and fails the large one. Lean checks the repair for that constructor. The general constructor proof for H₀ alone is an ordinary argument pending review.
 
 ## Target and route
 
@@ -242,3 +242,149 @@ The previous witness was rejected even with all N options and so could not come 
 * No fresh dependency build, independent review, separate kernel replay or integration audit in this attempt. Those remain with the lead.
 
 The next question is whether a different probe can prevent this typed query from supplying all answers while still admitting the probe in a smaller policy and detecting it in the large one.
+
+## Two letters restore constructor transfer for H₀ alone
+
+13 December 2026 · continuation from 97ef598fe565731dc459e89b7cd6e78c49dfa6b0 · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · ordinary proof pending independent review
+
+**Claim.** Keep the single input H₀, with no further inputs in J. Change the probes as below. Every closed constructor c : L→N, for any closed System F type L, now passes the large N test at bottom. This includes the preceding counterexample. The proof uses syntax. It does not assert transfer of arbitrary closed model values.
+
+The route is to make the selector carry a second letter. A passing semantic handler can combine the letters. For a program, first reduce the obligations at D to tests of queries at a fresh B. Inside a B computation, bound the term argument of every terminal lookup by greatest. Even under higher-order inputs and nested probe calls, this leaves at most **one free letter** influencing the resulting upper bound. A full passing answer cannot then cover all pairs.
+
+### The new tests
+
+Use exactly the S(B), H₀(B), J(X), V(D), N and the [large and small formulas](../formal/FrontierResearch/OffSpine/Constructor.lean) from the degree-zero counterexample. Retain the alphabets K_m, both private tags, O, Q, Q_b, stages, and the marked interpretation. Write [A,C] for the index A→(C→vv), with vv = ∀Z.Z. A and C range independently over K_m, repetitions included. All applications in the display are model applications. Zero denotes bottom at the required type.
+
+```text
+sel_C[B] h x = h (λs. s[C] 0)
+ask(v,A,C)   = v[A] sel_C 0 0
+P_t[D] v     = greatest if D contains the key of t and
+                 for all A,C in K_m, ask(v,A,C) contains key([A,C])
+               bottom otherwise
+```
+
+The last line defines the main slot. P_t is bottom in all auxiliaries. Replace **both** probes everywhere including the candidate options at N. No tag changes. At constant N allow q exactly when q contains diag(w) or some P_t at start, with w the marked c applied to bottom. At constant private t allow total, Q and the bands. The small policy at t drops just Q there. Unless specified otherwise bands retain degree zero. Degree one also works because a_m² eventually exceeds any fixed multiple of a_m plus a constant, where a_m=m+4.
+
+Each selector is closed in the token model by abstraction, application and constants. The pair test is finite in each copy. No test asks for nonmembership. At X tagged A, sel_C is the denotation of an open typed expression of type J(A), with a fresh variable of type C valued at bottom. This remains true with A,C distinct fresh type variables even when their assigned tags coincide. For arbitrary X candidates and moving C, sel_C passes J(X) in either policy. Indeed λs.s[C] 0 passes S(B)→B by instantiating s at C with total, at every future stage. Then apply the given h. The last argument is ignored.
+
+**Small membership.** At D=t with a band, after receiving v choose a pair outside b(m) ∪ n(m) in every sufficiently late copy, and any legal pair in early copies. Instantiate v with the sequence of first letters and total, the selectors for the second letters and the two bottom arguments. The answer belongs to the band at the current stage n. Eventual invisibility of the missing key gives eventual bottom of the entire probe row. This suffices for the band. Other constant tags give bottom and nonconstant sequences admit only total. Thus P_t passes N there. As before, this makes the small policy ready for typing every c.
+
+**Large failure.** At D=t with Q use the following handler, with h_A and s_A given slot by slot.
+
+```text
+s_A[C] y     = paint([A,C])
+h_A(g)       = g s_A
+v_t[A] z u x = z[t] h_A 0
+```
+
+Here paint returns the index code in main, greatest at the matching auxiliary and bottom elsewhere. On raw arguments use component(cons A (cons C (code vv))) from [Rows.Pack](../formal/FrontierResearch/Rows/Pack.lean). Finite positive dependence and closure follow as for one letter. For moving A,C, s_A returns one linked row per copy, so passes S(Q). Thus h_A passes H₀(Q). In v_t, the test of z is permitted since Q is available at t and bottom passes every X. This proves v_t passes V(Q) even at later stages. Yet every ask returns exactly the requested paint row. Hence P_t returns ground in main everywhere on this handler, whereas any passing N row eventually omits it on the same test. In particular the observations on the identity needed in [Exclusion](../formal/FrontierResearch/Arrays/Exclusion.lean) still work.
+
+The old selector h 0 would lose the second letter. Requiring the same answer to display all second letters would already contradict Q for a passing large handler. In the new test the earlier typed R ignores sel_C and therefore cannot answer all second letters at fixed A on h₀. We next rule out *all* typed workarounds for this carrier.
+
+### Conventions for the program proof
+
+Use ordinary explicit System F β-normal forms, prior to marking. The finite type N has no proper subtree closed in isolation. In particular ∀Z.Z→B still mentions B. Consequently [mark commutes with substitution](../formal/FrontierResearch/Finite/Tag.lean) and [preserves conversion](../formal/FrontierResearch/Finite/Conversion.lean). The [raw model](../formal/FrontierResearch/Diagonal/Sound.lean) validates the resulting equalities under every closed-value environment, without a membership assumption. This also permits β reduction inside open test expressions. A type argument U in a normal form has tag given by its variable if U is a variable, N if literally N, and O for any other compound. Thus every tag sequence used below admits total. The unmarked programs have no restriction on instances.
+
+Use fresh term variables to represent supplied values. A bottom variable can have any well-scoped type. Auxiliary variables and the reductions used to order the proof are not additional source constants or conversion rules. Normalization and subject reduction are the usual System F facts. For clarity, the termination argument below gives the erased normalization bound also used for the less immediate inductions. Term β steps survive erasure, and a run of type β steps alone is finite since it removes term constructors.
+
+### Query lemma at a fresh answer type
+
+Fix a free type variable D with a constant allowed tag d. Fix one private t different from d. Allow the following term context:
+
+* a variable v : V(D) and variables of type D, with arbitrary closed rows,
+* any bottom variables and any variables of type N assigned the **same** row P_t.
+
+For a fresh B, add h : H₀(B), a finite list of variables s : S(B), and any further fresh type variables called letters, assigned arbitrary legal tag sequences. The bottom variables may also use those types. The other variables above have just their stated types. Use fresh names throughout, including inside the symbolic child below. All semantic inputs are closed model values. In particular D, B and all letters are syntactically distinct.
+
+At any stage, let B have an allowed tag and candidate q. If h and all s pass at q, **every expression of type B in this context passes q**. A total q is immediate. Otherwise the B tag is constant, say b. At b=t, q is Q or a band. Other b can have completely arbitrary candidates. We do not assume downward closure of any candidate.
+
+Here is the entire analysis of a β-normal expression at B. Include all eliminations when identifying its head.
+
+1. A bottom variable gives bottom after any number of eliminations. Neither v nor a D variable can return B, because the atomic result D cannot be further eliminated.
+2. At s[U] e, use total at the marked U and the closed value of e. No proof obligation on the type of e is needed for this application.
+3. At h g, check g on an arbitrary passing S(B) input at any later stage. Add a fresh s for that input and continue on the normal form of g s.
+4. At a probe variable applied first to U, a compound U has tag N or O, so the probe gives bottom after its handler and all further eliminations. For a variable U the result is atomic, hence U must be B and the entire expression is P_t[B] R. If b differs from t this also gives bottom. In the remaining case expand the single symbolic child
+   ```text
+   R[A] (ΛE.λf:H₀(E).λx:A. f (λs:S(E). s[C] c₀)) u₀ a₀
+   ```
+   with fresh letters A,C and fresh bottom variables c₀:C, u₀:A→B, a₀:A. Normalize at B. For every assignment of A,C this child's marked denotation is exactly ask on R at those letters. We do not require R to pass V(q) to use the formula.
+
+**Termination of this analysis.** For a natural-number measure only, replace h by λg.g s* with s*:S(B) inert, and each probe variable by the well-typed mock term
+```text
+ΛY.λr:V(Y). r[I] (ΛE.λf:H₀(E).λx:I. f (λs:S(E).s[I] i₀)) (j[Y]) i₀
+```
+where I is a fixed fresh type variable, and i₀:I and j:∀Y.I→Y are inert. Erase types. Use a common inert free symbol for these inert arguments, the introduced s variables and bottom variables, after erasure only. Identifying free inert variables cannot change β steps. The resulting term has finite maximum β length by System F normalization. In case 3 a term β step reaches the erased replacement for g s. In case 4 a term β step reaches that for the symbolic child, since the fresh type arguments erase and the bottom variables have the same inert symbol. Further source normalization of the child costs zero or more erased steps. Thus the measure strictly decreases, even with duplicated or nested probes. This is a termination device only. No probe is semantically replaced by its mock.
+
+**The upper bound.** If b≠t, the preceding analysis already proves the lemma by induction. At b=t, construct an upper value E for each node of the finite analysis, slot by slot. Prove these properties together:
+
+* For **all** closed assignments of h and the s variables, even ones that fail their tests, the actual value is contained in E as a token set.
+* With other values fixed, E depends on at most one of the free letter variables. This is a syntactic choice of variable for the entire node, independent of the copy and of h and the s values.
+* For passing h and s at any stage, both E and the actual value pass q there.
+
+Use bottom in the bottom cases. At a lookup use s[U] greatest, where U denotes its marked tag. Application is monotone and total admits greatest. U reads at most one letter, even if the original compound type mentions several. This discards any hidden second letter in e.
+
+At h g take h applied to the semantic abstraction over the new s of the child's E. This abstraction dominates g on every closed argument by induction, hence as a value by model η and monotonicity of abstraction. This is where a bound only on *passing* s would be inadequate. The free letter set does not grow. Both the actual g and the upper abstraction pass S(B)→B by the child's membership assertion at each later stage. Applying h proves the two required memberships **separately**.
+
+At the live probe use the same finite conjunction as P_t, now testing the child's E at each pair of local letters. Return greatest on success in main and bottom elsewhere. This dominates the actual probe by the first induction assertion. Its free letter set is contained in the child's set with A,C removed. These upper functions are closed and have finite positive dependence on their semantic arguments: use application and abstraction as in [Tags.Meaning](../formal/FrontierResearch/Tags/Meaning.lean), and finite conjunction at a fixed copy. More explicitly, composing with finitely dependent inputs preserves each token test. For abstraction and a requested output token, use its fixed closed domain hull as the extra input and test the codomain token. At a conjunction concatenate the finite witnesses. This justifies application to the upper abstraction, including on arbitrary closed inputs.
+
+For membership at that probe, hold the external assignment fixed. Evaluate the child's E just once with A=C=O as tags. This is a passing q answer by induction and hence is in Q. There is a constant bound on its eventual number of main keys by linkage and bounded support. If the conjunction succeeds in copy m, fix the one relevant letter of A,C at O and vary the other through K_m. If neither is relevant, fix A. The evaluated child is unchanged, yet must contain at least a_m distinct keys by injectivity of [A,C]. This contradicts the bound eventually. Thus both the probe's upper answer and its actual answer are bottom in every slot in all sufficiently late copies. Both pass q, including at a band. This uses eventual bottom only at the private tag, never at an unrestricted candidate. The induction proves the query lemma.
+
+### Termination at the outer answer D
+
+Here we must handle higher-order reuse in v[U] z k p. Merely inducting on syntax size would fail at k p. Use a separate measure on type erasures, treating v as a distinguished free constant V and all fresh inert term variables as a constant o. In addition to ordinary term β, allow under all contexts
+```text
+V z k p → k p       V z k p → k o.
+```
+These are **only** edges for a termination measure. No equality of interpretations is asserted.
+
+Here are details of the normalization argument. On erased terms use reducibility candidates consisting of strongly normalizing terms, closed under one-step reduction, and containing every neutral term whose immediate reducts all belong. Neutral here excludes abstractions and V headed applications with fewer than three arguments, including bare V. Variables and o are neutral. The entire strongly normalizing set is a candidate. Nonempty intersections preserve the conditions. For candidates U,R the set of f sending each term of U by application into R is a candidate:
+
+* Applying to a fresh variable shows normalization of f. Reduction closure follows by reducing the function.
+* For neutral f with all reducts in this function set, take x in U and induct on its maximum reduction length. The application f x is neutral and has only reductions of f or x, since f cannot be a partial V or an abstraction. All reducts belong to R by hypothesis and induction.
+
+Interpret arrows as these function sets and universals as intersections over all candidates. Substitution of a type is interpreted by assigning its interpretation to the type variable, by structural induction. The usual substitution induction for typed terms now applies. Variables use the assignment, application uses the function set, type application uses the intersection, and type abstraction uses freshness for the context. For a lambda body M after substitution of the other variables, we have M[x:=u] in R for every u in U. Taking x itself gives normalization of M. Then (λx.M) u belongs to R by neutral expansion and induction on the sum of the reduction heights of M and u. The root reduct belongs by assumption. Reductions of M preserve the substitution hypothesis by reduction closure, since the added rules are stable under substitution. Reductions of u stay in U.
+
+Finally V realizes V(D) for every assignment to D. For arbitrary X candidate U, z in the interpretation of J(X), k in U→D and p in U, both root reducts of V z k p belong to the D candidate since o belongs to U. Reductions within the three arguments are covered by induction on the sum of their heights. Neutral expansion applies at exactly three arguments. All other context variables may be sent to inert symbols. This proves strong normalization for the required erasures. The relation is finitely branching, so maximum lengths exist. Omitting the extra rules gives the ordinary erasure argument used for the query lemma.
+
+### Every constructor passes
+
+To test N, fix any later stage, tag for D, allowed candidate dQ and passing v at V(D) at the stage of application. Total is immediate. Otherwise D has a constant tag d. Choose t private different from d. Keep this choice throughout, including on recursive proof obligations.
+
+We show that every D expression in the outer context of the query lemma (before adjoining B,h,s and letters) passes dQ at the current or any later stage. Require the D variables to pass there and v to pass there. Bottom variables are arbitrary in type, valued at bottom. Probe variables of type N are assigned P_t. Use induction on the maximum length just proved. Normalize first, which does not increase that length. At atomic D, a bottom head is harmless, a D variable passes by assumption, and a probe head cannot fire. Its first instance is either D or a compound and none of d,N,O is t.
+
+The only remaining head is v[U] z k p. Choose the candidate for X as follows. This choice uses the **syntactic** U, not equality of the assigned tags alone.
+
+* If U is D, use dQ. The actual p passes dQ by induction since it is a subterm of the strict reduct k p. To check k on any passing input at any later stage, introduce that row as a fresh D variable. The obligation k applied to this variable has erasure k o.
+* If U is literally N, use at every stage precisely the rows bottom, the current value of p, and P_t. This constant candidate is allowed at N because it contains P_t at start.
+* Otherwise U is a compound tagged O: D is the only outer free type variable. Use at every stage just bottom and the current value of p. Every candidate is allowed at O.
+
+In the last two cases p is admissible by construction. The environment and the value of p stay fixed as stages grow. The k obligations use k p, k on a fresh bottom variable of type U, or k on a fresh probe variable when U=N. Each decreases the measure by one of the displayed edges. The added variables meet the context requirements. None of this requires p to be small syntactically or to have a previously known interpretation at N.
+
+For z, at arbitrary future stages and every B test, give it the actual passing h and the selected X input. Represent that last input by p itself, a fresh bottom or probe variable, or a fresh D variable as appropriate. The expression z[B] h applied to this representative is precisely a B expression covered by the query lemma. Its denotation agrees by application and substitution, even if p contains further calls to v. Thus z passes J(X). Applying the given membership of v proves the D result. Both inductions are well founded separately: the query lemma never calls back to the D induction.
+
+Apply this result to c p₀ [D] v with p₀:L a bottom variable. This gives N membership of the single marked value at bottom for **every** closed typed c. It proves the requested constructor conclusion directly, without needing small membership as a premise.
+
+### Consequence for the open law
+
+Set w to that value. The large policy now admits its own interpretation of N at N, since this contains diag(w) at start. It is free at O. Apply [Arrays.typed](../formal/FrontierResearch/Arrays/Typing.lean) to any putative recursor. At the fresh Y choose O and the eventual accessible-tree candidate. Use the [same observation step](../formal/FrontierResearch/Joins/Observe.lean) in main in each copy, testing the N tag and, for **each** t, ground in (j P_t)[t] v_t. The observations are finite positive and succeed on the identity by large failure above.
+
+For a passing map j:X→N, if the X candidate contains diag(w), the recursive argument applied to w is eventually accessible. Otherwise at constant N the candidate contains a probe at start, and j applied to that probe must eventually fail the corresponding observation by its N membership. Other constant tags miss N, and nonconstant sequences have total. This verifies the step just as in [Arrays.accessible](../formal/FrontierResearch/Arrays/Exclusion.lean), without using its body argument. The marked raw open computation at bottom forces the answer to equal a node with itself as child in every copy, impossible in any sufficiently late copy by [noFix](../formal/FrontierResearch/Diagonal/Test.lean).
+
+Hence for this N the ordinary argument excludes the two closed programs with the open law for every System F body F(X) with at most X free. All type instances and both β and η rules remain available. This is a carrier-specific result. Extra inputs to J can add new B heads or ways to combine letters. There is no claim here for such lists or for arbitrary carriers.
+
+### Checks, adversarial cases and remaining review
+
+[Pairs.lean](../formal/FrontierResearch/OffSpine/Pairs.lean) verifies the following in F17.OffSpine.Pairs.
+
+* control compares the very same w, at every stage. It fails the old large policy, passes the new large one, and each replacement probe passes its small test and fails the new large test. restored allows any distinguished row. The concrete policies keep degree zero. The general admission lemma admit permits degree one.
+* thin proves the counting step even if the dominated direction changes with the copy. oldAsk and oldQuiet verify the first-letter dependence and the consequent failure to cover all pairs for the preceding typed reader.
+* Scoped Lean 4.33.1 PASS using the same compatible imports as the preceding check. From the OffSpine directory with that LEAN_PATH, the command was `{ cat Constructor.lean; tail -n +2 Pairs.lean; } | lean -j1 --stdin` with readback commands appended inside the braces. This checks both sources together, omitting only the second file's import of the first. Read back control, restored, admit and thin. Each uses propext, Classical.choice and Quot.sound. Separate module compilation, fresh kernel replay and integration audit remain with the lead.
+
+The general syntax proof and open-law consequence are **ordinary proofs only**. In reviewing them, the most important attacks are these:
+
+1. A terminal s[U] e may depend on both letters via e. Only its upper value forgets e. Downward closure would give a false shortcut for linked rows. This is why the argument checks actual applications separately and proves domination on all closed inputs.
+2. A nested probe may duplicate the reader and change both of its bound letters. The induction analyzes one symbolic child with fresh variables, then quantifies over its values. No step fixes the two tag sequences before taking a bound required to hold for different sequences.
+3. The minimal X candidate cannot be used for a variable D merely because its tag happens to be O or N. The D branch uses its given candidate and separately proves membership of p. The erasure measure handles both duplication of p and arbitrary fresh D inputs.
+4. The full handler combining both letters is a real counterexample to any dependency claim for arbitrary semantic handlers. It receives the second letter via z. The normal-form restriction applies only in the indicated source context, after substituting the selector for z.
+
+Next question for review: can the normal-form and upper-value inductions be checked independently, especially the all-closed-input inequality under h and the two distinct termination measures?
