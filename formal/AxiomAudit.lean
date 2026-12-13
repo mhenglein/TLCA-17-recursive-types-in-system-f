@@ -6,3 +6,6 @@ import FrontierResearch
 #print axioms FrontierResearch.identity_control
 #print axioms FrontierResearch.capture_control
 #print axioms FrontierResearch.negative_control
+#print axioms FrontierResearch.carrier_bound
+#print axioms FrontierResearch.boundary_controls
+#print axioms FrontierResearch.mendler_bound

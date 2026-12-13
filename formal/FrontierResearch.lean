@@ -1,3 +1,5 @@
+import FrontierResearch.Mendler
+import FrontierResearch.Tags.Bound
 import FrontierResearch.Split
 import FrontierResearch.Model
 import FrontierResearch.Erase
@@ -31,5 +33,27 @@ theorem capture_control :
 
 theorem negative_control : ¬ Conv (var 0) (var 1) :=
   fun h => separation (erase_conv h)
+
+/-- The off-spine restriction is on the carrier alone. -/
+theorem carrier_bound {n t c d} (p : Tags.eligible t) : ¬ Embeds n (P t) t c d :=
+  Tags.noEmbedding p
+
+theorem boundary_controls :
+    Tags.eligible (.all (.arr I (.var 0))) ∧
+    ¬ Tags.eligible (.arr (.arr I (.var 0)) (.var 0)) :=
+  ⟨Tags.negativeArgument, Tags.nestedBoundary⟩
+
+/-- A single open instance of the Mendler equation. The right side
+    contains the genuine identity and recursive call, not the input alone. -/
+theorem mendler_bound {n t r c} (ht : Ty.ok n t)
+    (hr : Has n [] r (RType t)) (hc : Has n [] c (.arr (P t) t))
+    (law : Conv
+      (app (app (inst r (P t)) (mendlerStep t)) (app c (var 0)))
+      (app (app (app (inst (mendlerStep t) t) (inst ident t))
+        (app (inst r (P t)) (mendlerStep t))) (var 0))) :
+    ¬ Tags.eligible t ∧
+      ∃ s l, Embeds n t t s l ∧ ¬ LeftInv s l := by
+  have h := mendler_embedding ht hr hc law
+  exact ⟨fun p => carrier_bound p h, _, _, proper_split h⟩
 
 end FrontierResearch
