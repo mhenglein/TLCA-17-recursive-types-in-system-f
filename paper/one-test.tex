@@ -31,7 +31,7 @@ Can a finite type $T$ store any polymorphic function of type
 \end{equation}
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-\cite[p.~3]{regnier}. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. Theorem 36 admits negative type choices in ordinary inputs. Theorems 37, 38 and 40 treat selectors of any arity. Theorem 39 restricts calls. Theorem 41 rules out a case operation at one word carrier. The question remains open.
+\cite[p.~3]{regnier}. \href{\repo/blob/main/output/pdf/open-retractions.pdf}{Yes, by two constructions}. Theorems 2, 7 and 8 exclude prenex and some nested types. Theorems 9--12 test restrictions on type applications. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. Theorem 36 admits negative type choices in ordinary inputs. Theorems 37, 38 and 40 treat selectors of any arity. Theorem 39 restricts calls. Theorem 41 rules out a case operation at one word carrier. Full recursion remains open.
 \end{abstract}
 
 \begin{theorem}\label{theorem:1}
@@ -117,10 +117,12 @@ with $C$ would give
 Section 2 rules this out.
 \end{proof}
 
-\textbf{What is missing?} We need to exclude this particular pair for
-every finite $T$, or find a way past the test. The general self-retraction
-principle \cite[Conj.~5.5]{regnier} would suffice. No such principle is assumed here.
-Excluding a pair here would rule out a universal definition. Finding one here would still leave other operators to check.
+\textbf{What is missing?} The \href{\repo/blob/main/output/pdf/open-retractions.pdf}{companion paper}
+constructs this pair and disproves the proposed reversal
+principle \cite[Conj.~5.5]{regnier}. Its decoder returns the input.
+The full rule must also pass the recursive call to the open step.
+In the stronger Boolean example, \lean{BooleanPairing/Unroll}{finiteDepth}
+separates consecutive approximations at every finite depth.
 
 \section{Counting type arguments}\label{sec:4}
 
@@ -1309,7 +1311,7 @@ $f,b,B$ by term and type $\eta$ to get $D(C\,x)=x$.
 
 \lean{Stream/Case}{Case}, \lean{Stream/Programs}{codeTyped},
 \lean{Stream/Programs}{decodeTyped} and \lean{Stream/Split}{split}
-check the implication. The hypothesis at $M=N$ remains open.
+check the implication. \lean{OpenResidual/Bridge}{samePosition} realizes $M=N$.
 
 \section{Where the case construction works and fails}\label{sec:22}
 
@@ -1818,7 +1820,7 @@ equations of Section 27. This proves the carrier exclusions. For the other embed
 $l:N\To G(N)$ and $e:G(N)\To N$ with $e\,x=x[N]\,z\,\id_N$.
 Then $e(l\,n)=n$. This pair need not be $d,c$. The mutual-retraction
 conjecture in \href{https://tlca.di.unito.it/opltlca/problem21.pdf}{Problem 21}
-would give an isomorphism. We do not assume it.
+would imply isomorphism. It fails in general, as shown in the \href{\repo/blob/main/output/pdf/open-retractions.pdf}{companion paper}.
 
 Put $p\,t=e(d\,t)$. Then $p(s\,n)=n$ on a variable and $p\,z=z$. No $s\,t$ can be $z$.
 Otherwise monotonicity in the raw model gives
@@ -1961,8 +1963,7 @@ of the environments allowed in Problem 21. The identity on a fresh variable
 gives the usual equation on composites by abstraction. For the converse,
 apply that equation to the variable and reduce. Lean types the maps separately
 and admits raw $\beta\eta$ conversion, so the exclusion also covers typed conversion.
-We have not proved the
-implication, even in this special case.
+The implication fails by \lean{Mutual/Readers}{mutualReader}.
 
 \section{One fixed type stores arbitrarily many arguments}\label{sec:33}
 
@@ -4531,8 +4532,8 @@ two injections. Use the case operation for $b$, returning the two
 flags, and for $d$, returning the empty word or the given word.
 Both equations work but the position type changes. With $U=V=W$
 they would give the forbidden case operation of Theorem 16 by
-$h'\,a\,f\,v=(b\,v)[E]\,a\,(f\,(d\,v))$. Whether other changes
-work at one type remains open.
+$h'\,a\,f\,v=(b\,v)[E]\,a\,(f\,(d\,v))$. A different package works at one type
+by \lean{OpenResidual/Case}{first} and \lean{OpenResidual/Case}{next}.
 
 \href{\repo/blob/main/notes/positive-encoding.md}{Full calculation},
 \href{\repo/blob/main/experiments/positive_encoding/check.py}{program checks},

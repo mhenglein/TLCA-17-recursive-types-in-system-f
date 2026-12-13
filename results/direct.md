@@ -20,8 +20,8 @@ The first revised proof produced a 16-point overfull line at a list of protected
 
 | File | SHA-256 |
 | --- | --- |
-| [LaTeX](../paper/one-test.tex) | `f5133dded537f37818ab662a544b871c3a4fb1f4527b3792936d13f0e7a50720` |
-| [PDF](../output/pdf/one-test.pdf) | `bec3cc4a6795020a6e1520a5a80fb0301f6193e5ea80cd867741ba8957802863` |
+| [LaTeX](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/d5d403ae31ad5a7fe936cd0d9ef0944f9ee84022/paper/one-test.tex) | `f5133dded537f37818ab662a544b871c3a4fb1f4527b3792936d13f0e7a50720` |
+| [PDF](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/d5d403ae31ad5a7fe936cd0d9ef0944f9ee84022/output/pdf/one-test.pdf) | `bec3cc4a6795020a6e1520a5a80fb0301f6193e5ea80cd867741ba8957802863` |
 
 The GitHub issues above carry the integration receipts for this edition.
 

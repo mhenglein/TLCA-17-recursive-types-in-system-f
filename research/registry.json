@@ -26,7 +26,7 @@
       "status": "completed",
       "path": "research/approaches/A002.md",
       "owner": "17-B integrator",
-      "next_step": "Can the split maps be excluded in general?",
+      "next_step": "Use the realized split to distinguish recovery from the full law in C048.",
       "depends_on": [
         "A001",
         "A003"
@@ -114,7 +114,7 @@
       "status": "established",
       "path": "research/claims/C001.md",
       "owner": "17-B integrator",
-      "next_step": "Exclude proper self-retractions for this construction.",
+      "next_step": "Apply this construction to the witnesses in C047. Reversal is false.",
       "depends_on": [
         "A002"
       ],
@@ -132,7 +132,7 @@
       "status": "established",
       "path": "research/claims/C002.md",
       "owner": "17-B integrator",
-      "next_step": "Recheck source translation wording.",
+      "next_step": "Test whether a single term can realize all steps, beyond the decoder instance.",
       "depends_on": [
         "A004"
       ],
@@ -881,7 +881,7 @@
       "status": "completed",
       "path": "research/approaches/A027.md",
       "owner": "17-AA",
-      "next_step": "Test the same-type assumption on an arbitrary candidate successor.",
+      "next_step": "The equal-position assumption holds by C046. Test the whole input at the Scott operator.",
       "depends_on": [
         "C002",
         "C011",
@@ -903,7 +903,7 @@
       "status": "established",
       "path": "research/claims/C021.md",
       "owner": "17-AA",
-      "next_step": "Can a successor with nonempty output at bottom be injective on the required observations?",
+      "next_step": "Compare C046 with the arbitrary-input requirement of C025.",
       "depends_on": [
         "A027"
       ],
@@ -1126,7 +1126,7 @@
       "status": "established",
       "path": "research/claims/C026.md",
       "owner": "17-AF",
-      "next_step": "Determine how reusing a callback affects possible binder counts for a retraction.",
+      "next_step": "Apply the invariant to both mutual examples in C047.",
       "depends_on": [
         "A032"
       ],
@@ -2143,7 +2143,7 @@
       "status": "established",
       "path": "research/claims/C045.md",
       "owner": "17-finite-selectors",
-      "next_step": "Test arrows between selectors under the same sign and safety hypotheses.",
+      "next_step": "The selector-and-arrow extension is C051. Test non-selector quantified arguments.",
       "depends_on": [
         "A052"
       ],
@@ -2160,6 +2160,290 @@
       ],
       "reviews": [
         "reviews/finite-selectors.md"
+      ]
+    },
+    {
+      "id": "A053",
+      "title": "Test the case program against the retraction conjectures",
+      "status": "completed",
+      "path": "research/approaches/A053.md",
+      "owner": "17-AV",
+      "next_step": "Locate the exact remaining need for an arbitrary step.",
+      "depends_on": [
+        "C001",
+        "C021",
+        "C026"
+      ],
+      "evidence": [
+        "notes/open-residual.md",
+        "sources/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "C046",
+      "title": "Open case analysis and predecessor on a single closed type",
+      "status": "established",
+      "path": "research/claims/C046.md",
+      "owner": "17-open-residual",
+      "next_step": "Test cancellation on a free variable of Scott sum type.",
+      "depends_on": [
+        "A053"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpenResidual/Case.lean",
+        "formal/FrontierResearch/OpenResidual/Bridge.lean",
+        "paper/open-retractions.tex",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "A054",
+      "title": "Compare reader recovery and the pairing test",
+      "status": "completed",
+      "path": "research/approaches/A054.md",
+      "owner": "17-AV",
+      "next_step": "Check when the same call can replace a previous finite approximation.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "notes/finite-specialisation.md",
+        "notes/boolean-pairing.md",
+        "notes/polymorphic-matching.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "C048",
+      "title": "Two reader retractions and their full-rule exclusions",
+      "status": "established",
+      "path": "research/claims/C048.md",
+      "owner": "17-FS",
+      "next_step": "Try the exact simultaneous law outside the safe class.",
+      "depends_on": [
+        "A054"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/FiniteSpecialisation/Reader.lean",
+        "formal/FrontierResearch/FiniteSpecialisation/Separation.lean",
+        "formal/FrontierResearch/FiniteSpecialisation/Count.lean",
+        "formal/FrontierResearch/Mutual/Readers.lean",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md",
+        "reviews/finite-specialisation.md"
+      ]
+    },
+    {
+      "id": "C047",
+      "title": "Mutual retractions without isomorphism and failure of reversal",
+      "status": "established",
+      "path": "research/claims/C047.md",
+      "owner": "17-AV",
+      "next_step": "Use the full step. General reversal and the mutual implication both fail.",
+      "depends_on": [
+        "C046",
+        "C048",
+        "C026",
+        "C001"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Mutual/Consequences.lean",
+        "formal/FrontierResearch/Mutual/Readers.lean",
+        "sources/retractions.md",
+        "output/pdf/open-retractions.pdf",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "C049",
+      "title": "One open pairing at every depth, even with a map to the empty type",
+      "status": "established",
+      "path": "research/claims/C049.md",
+      "owner": "17-AV",
+      "next_step": "Derive a restriction on repeated stages from the actual recursive slot.",
+      "depends_on": [
+        "A054",
+        "C048"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BooleanPairing/Proper.lean",
+        "formal/FrontierResearch/BooleanPairing/Full.lean",
+        "formal/FrontierResearch/BooleanPairing/Unroll.lean",
+        "formal/FrontierResearch/PolymorphicMatching/Paths.lean",
+        "formal/FrontierResearch/PolymorphicMatching/Orbit.lean",
+        "formal/FrontierResearch/Mutual/Readers.lean",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md",
+        "reviews/boolean-pairing/checks.md",
+        "reviews/polymorphic-matching/checks.md"
+      ]
+    },
+    {
+      "id": "A055",
+      "title": "Can the caller change the observation type?",
+      "status": "completed",
+      "path": "research/approaches/A055.md",
+      "owner": "17-open-residual",
+      "next_step": "Determine whether allowing other constructors changes the result.",
+      "depends_on": [
+        "C019",
+        "C046"
+      ],
+      "evidence": [
+        "notes/open-residual.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "C050",
+      "title": "The recursive call at one fixed observation and the final-variable test",
+      "status": "established",
+      "path": "research/claims/C050.md",
+      "owner": "17-open-residual",
+      "next_step": "Determine whether allowing other constructors changes the result.",
+      "depends_on": [
+        "A055"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OpenResidual/Height.lean",
+        "formal/FrontierResearch/OpenResidual/Observed.lean",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "A056",
+      "title": "Restrict arrows with independently filled domains and results",
+      "status": "completed",
+      "path": "research/approaches/A056.md",
+      "owner": "17-selector-arrows",
+      "next_step": "Test a binder whose input is I→Z.",
+      "depends_on": [
+        "C045"
+      ],
+      "evidence": [
+        "notes/selector-arrows.md",
+        "results/selector-arrows/verification.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "C051",
+      "title": "Closed selector arrows at both signs under the negative safety test",
+      "status": "established",
+      "path": "research/claims/C051.md",
+      "owner": "17-selector-arrows",
+      "next_step": "Test a binder whose input is I→Z.",
+      "depends_on": [
+        "A056"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/SelectorArrows/Admission.lean",
+        "formal/FrontierResearch/SelectorArrows/Law.lean",
+        "formal/FrontierResearch/SelectorArrows/Control.lean",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "A057",
+      "title": "Transfer the first positive choice off the result path",
+      "status": "completed",
+      "path": "research/approaches/A057.md",
+      "owner": "17-off-spine",
+      "next_step": "Test mixed inputs without assuming transfer for all semantic values.",
+      "depends_on": [
+        "C038"
+      ],
+      "evidence": [
+        "notes/off-spine.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "C052",
+      "title": "The fixed H₀ input excludes the full open recursion law",
+      "status": "established",
+      "path": "research/claims/C052.md",
+      "owner": "17-off-spine",
+      "next_step": "Test mixed inputs without assuming transfer for all semantic values.",
+      "depends_on": [
+        "A057"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/OffSpine/ConstructorTransfer.lean",
+        "formal/FrontierResearch/OffSpine/Exclusion.lean",
+        "formal/FrontierResearch/OffSpine/TwoEnds.lean",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "A058",
+      "title": "Keep a value and function on the same predicate",
+      "status": "completed",
+      "path": "research/approaches/A058.md",
+      "owner": "17-unsafe-guard",
+      "next_step": "Check the separate endomorphism extension and the whole carrier proof.",
+      "depends_on": [
+        "C031"
+      ],
+      "evidence": [
+        "notes/unsafe-guard.md",
+        "notes/unsafe-guard-functional.md",
+        "notes/unsafe-guard-quantified.md",
+        "notes/unsafe-guard-shared.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
+      ]
+    },
+    {
+      "id": "C053",
+      "title": "Four-copy policy transfer for a shared value and function",
+      "status": "established",
+      "path": "research/claims/C053.md",
+      "owner": "17-unsafe-guard",
+      "next_step": "Check the separate endomorphism extension and the whole carrier proof.",
+      "depends_on": [
+        "A058"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/UnsafeGuard/Blocks.lean",
+        "formal/FrontierResearch/UnsafeGuard/Functional.lean",
+        "formal/FrontierResearch/UnsafeGuard/Quantified.lean",
+        "formal/FrontierResearch/UnsafeGuard/Shared.lean",
+        "results/retractions.md"
+      ],
+      "reviews": [
+        "reviews/retractions.md"
       ]
     }
   ]

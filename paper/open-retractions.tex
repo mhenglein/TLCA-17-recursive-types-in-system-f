@@ -1,0 +1,412 @@
+% Standalone. Build twice only if your LaTeX engine does not automate reruns.
+% SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode open-retractions.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,pdftitle={Mutual retractions without isomorphism in System F}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
+\newcommand{\lean}[2]{\href{\repo/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\To}{\rightarrow}
+\newcommand{\beq}{=_{\beta\eta}}
+\newcommand{\ba}{\longrightarrow_\beta^*}
+\newcommand{\Bool}{\mathsf{Bool}}
+\newcommand{\rd}{\mathsf{read}}
+\newcommand{\bd}{\mathsf{body}}
+\newcommand{\sel}{\mathsf{Sel}}
+\newcommand{\lift}{\mathsf{lift}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Mutual retractions without isomorphism\\in System F}
+\author{}
+\date{TLCA 17 \quad Working paper \quad 13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two closed System F types can be retracts of each other without being
+isomorphic. One is obtained from the other by adding a fresh type
+argument and a value of that type. Our decoder runs the input at a
+pair of answers. One projection retrieves the requested value. The
+other restores the original open argument. A related construction
+with three projections gives case analysis with an open predecessor.
+These results refute a proposed obstruction to Mendler recursion.
+The full recursion question remains open here.
+\end{abstract}
+
+\section{The proposed test}
+
+Write $U\le V$ if closed terms $C:U\To V$ and $D:V\To U$ satisfy
+$D(C\,x)\beq x$ for a variable $x:U$. Abstracting $x$ gives the
+composition law, and application recovers the open law.
+Isomorphism requires one pair satisfying both compositions.
+Throughout we use pure, explicitly typed System F with term and type
+$\beta$ and $\eta$, including impredicative instantiation. All
+binders are fresh. A definition by application abstracts its displayed
+arguments, with square brackets for type arguments.
+
+\begin{theorem}\label{main}
+There is a closed finite type $T$ such that, for $P(X)=\forall Z.Z\To X$,
+\[
+              P(T)\le T,\qquad T\le P(T),\qquad P(T)\not\cong T .
+\]
+\end{theorem}
+R\'egnier and Urzyczyn propose this $P$ in connection with recursive
+types \cite[p.~3]{ru}. Theorem~\ref{main} refutes their Conjectures 1.1
+and 5.4. Their general retraction relation in 5.4 permits auxiliary term variables.
+Our maps use none. The definition of isomorphism in both cases requires
+combinators \cite[pp.~1--2]{ru}. The implication also appears in
+\href{https://tlca.di.unito.it/opltlca/problem21.pdf}{TLCA 21}.
+We draw no conclusion about the matching question itself.
+
+\section{Recovering a reader}\label{readers}
+
+Define the possible readers by the grammar
+\[
+     R(X)::=X\ \mid\ A\To R(X)\ \mid\ \forall Z.R(X).
+\]
+An argument type $A$ may use the ambient type parameters and type
+variables bound to its left, never $X$. A new $Z$ is distinct from $X$.
+Read the prefix from left to right as a list $\sigma$. At an arrow
+introduce $z:A$, at a universal introduce $Z$, and stop at $X$.
+Write $\lambda\sigma$ for this sequence of abstractions, $x\cdot\sigma$
+for the corresponding applications in order. Rename bound variables
+in every copy. Thus for $P$, $\lambda\sigma.t$ means
+$\Lambda Z.\lambda z:Z.t$ and $x\cdot\sigma=x[Z]\,z$.
+
+\begin{lemma}\label{reader}
+For each such $R$ put
+\[
+ Q(A)=\forall B.(B\To A)\To(A\To B)\To B\To R(A),\quad
+ T_R=\forall A.(Q(A)\To A)\To A.
+\]
+Then $R(T_R)\le T_R$ for a closed list of domains. Fixed free type
+parameters, if allowed, are preserved.
+\end{lemma}
+\begin{proof}
+For $f:B\To A$, $g:A\To B$ and $q:Q(B)$ define $M(f,g)q:Q(A)$ by
+\[
+ (M(f,g)q)[L]\,u\,v\,c\cdot\tau =
+    f\big(q[L]\,(g\circ u)\,(v\circ f)\,c\cdot\tau\big).
+\]
+Here $u:L\To A$, $v:A\To L$, $c:L$, and $\tau$ is a fresh copy of
+the list. Composition abbreviates ordinary $\lambda$-composition.
+The argument $c$ passes through unchanged. Given $x:R(T_R)$, set
+\begin{align*}
+ C\,x[A]\,h &= h\,p_{x,h},\\
+ p_{x,h}[B]\,f\,g\,b\cdot\sigma
+   &= f\big((x\cdot\sigma)[B]\,(\lambda q:Q(B).\,g(h(M(f,g)q)))\big).
+\end{align*}
+The inner function takes $Q(B)$ to $B$, so $p_{x,h}:Q(A)$.
+The term $b:B$ goes unused.
+
+To decode $y:T_R$, fix the requested list $\sigma$, a fresh $r$
+and $k:Q(r)\To r$. Work at
+$W=(r\To r\To r)\To r$. Write
+$\langle s,t\rangle=\lambda d:r\To r\To r.\,d\,s\,t$,
+$\delta s=\langle s,s\rangle$ and $\pi,\rho:W\To r$ for evaluation
+at the first and second selectors. Both split $\delta$ by $\beta$.
+For $p:Q(W)$ define $a:Q(W)\To W$ and $D:T_R\To R(T_R)$ by
+\begin{align*}
+ a\,p &= \big\langle \pi\big(p[r]\,\delta\,\rho\,(y[r]\,k)\cdot\sigma\big),
+                  \ k(M(\pi,\delta)p)\big\rangle,\\
+ (D\,y)\cdot\sigma[r]\,k &= \pi(y[W]\,a).
+\end{align*}
+The value $y[r]\,k:r$ fills the unused input. For arbitrary $q:Q(r)$,
+\begin{equation}\label{cancel}
+               M(\pi,\delta)(M(\delta,\rho)q)\beq q.
+\end{equation}
+Indeed, on $[L],u,v,c,\tau$ the left side supplies
+$\rho\circ\delta\circ u$ and $v\circ\pi\circ\delta$ to $q$, leaves
+$c,\tau$ alone and applies $\pi\circ\delta$ to the result.
+Reduction and $\eta$ give exactly $q$, also for an empty list.
+With $y=C\,x$ in $a$ we obtain
+\begin{align*}
+ (D(C\,x))\cdot\sigma[r]\,k
+    &\ba \pi(a\,p_{x,a})\\
+    &\ba (x\cdot\sigma)[r]\,
+             (\lambda q:Q(r).\,\rho(a(M(\delta,\rho)q)))\\
+    &\ba (x\cdot\sigma)[r]\,
+             (\lambda q:Q(r).\,k(M(\pi,\delta)(M(\delta,\rho)q)))\\
+    &\beq (x\cdot\sigma)[r]\,k .
+\end{align*}
+Apply \eqref{cancel} under the abstraction. Contract $\eta$ at the
+callback, then at $k,r$ and along $\sigma$. This proves the open law.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take $T=T_P$ in Lemma~\ref{reader}. Conversely, encode $t:T$ by
+$\Lambda Z.\lambda z:Z.t$ and evaluate at $I=\forall X.X\To X$
+and its polymorphic identity. Their composite reduces to $t$.
+
+For non-isomorphism define
+\[
+  b(X)=0,\qquad b(A\To B)=b(B),\qquad b(\forall X.A)=1+b(A).
+\]
+We use the completeness part of the Bruce--Longo classification for pure
+explicit $\lambda_2\beta\eta$, as recorded in \cite[Tables 1--2,
+pp.~5--6]{dc}. Every type isomorphism belongs to the congruence
+$\mathrm{Th}^2$ generated by renaming and the three equations
+\[
+ \begin{aligned}
+ A\To B\To C &\cong B\To A\To C,\\
+ \forall X.\forall Y.A &\cong \forall Y.\forall X.A,\\
+ \forall X.(A\To B) &\cong A\To\forall X.B\qquad(X\notin\mathrm{FV}(A)).
+ \end{aligned}
+\]
+Renaming preserves $b$. The common counts of the two sides are
+$b(C)$, $2+b(A)$ and $1+b(B)$ respectively. Equality of counts
+is itself a congruence by the three defining clauses. Thus a pair
+of inverses would imply equal counts, whereas $b(T)=1$ and $b(P(T))=2$.
+The accompanying Lean proof gives the
+count invariant independently \cite[Thm.~20]{test}.
+\end{proof}
+The total count also increases by one from $T$ to $P(T)$. The first
+retraction therefore violates the proposed injection on bound variables
+after Proposition 5.3 of \cite{ru}.
+
+\begin{corollary}\label{pairing}
+There is a closed type $V$ and one closed binary operation on $V$
+with two closed projections recovering arbitrary open inputs.
+\end{corollary}
+\begin{proof}
+Take $\Bool=\forall Z.Z\To Z\To Z$, $R(X)=\Bool\To X$,
+$V=T_R$. For $x,y:V$ define
+\[
+  p\,x\,y=C(\lambda b:\Bool.b[V]\,x\,y),\quad
+  l\,t=D\,t\,\mathsf{true},\quad r\,t=D\,t\,\mathsf{false}.
+\]
+The two Booleans select the first and second inputs. For example,
+$l(p\,x\,y)\beq\mathsf{true}[V]\,x\,y\beq x$ and
+$r(p\,x\,y)\beq y$. Thus $r(l(p\,(p\,x\,y)\,x))\beq y$ with the
+same maps at both levels.
+\end{proof}
+At depth $k$ a complete binary tree with leaves $x,y$ realizes
+$2^{2^k}$ distinct open terms modulo conversion. A path of $k$
+projections retrieves its leaf by induction, so a differing leaf
+would identify two distinct variables. A finite set with at least
+two elements cannot interpret this pairing on all its elements,
+since $p$ would inject its square into itself. This limits finite
+tests. The original reader law is stronger than sampling at two
+Booleans. The functions $\lambda b:\Bool.x$ and
+$\lambda b:\Bool.b[V]\,x\,x$ agree at both samples but have different
+$\beta\eta$-normal forms. The encoder must keep them distinct.
+
+\section{An open predecessor and two case equations}
+The same method yields an independent example on an inhabited type.
+Use the empty list in Lemma~\ref{reader}, so
+\[
+ Q(A)=\forall B.(B\To A)\To(A\To B)\To B\To A,\enspace
+ H(A)=Q(A)\To A,\enspace N=\forall A.H(A)\To A.
+\]
+\begin{theorem}\label{scott}
+There are closed $Z:N$, $S,D:N\To N$ and
+$J:\forall R.R\To(N\To R)\To N\To R$ such that
+\[
+ D(S\,n)\beq n,\qquad J[R]\,c\,l\,Z\beq c,\qquad
+ J[R]\,c\,l\,(S\,n)\beq l\,n .
+\]
+Moreover $S(D\,Z)\ne_{\beta\eta}Z$. This refutes Conjecture 5.5 of
+\cite{ru}.
+\end{theorem}
+\begin{proof}
+Use the package $p_{n,h}$ of Lemma~\ref{reader} at the empty list.
+For clarity, its body and the two constructors are
+\begin{align*}
+ p_{n,h}[B]\,f\,g\,b
+   &= f\big(n[B](\lambda q:Q(B).g(h(M(f,g)q)))\big),\\
+ Z[A]\,h &= h\,(\Lambda B.\lambda f\,g\,b.f\,b),\\
+ S\,n[A]\,h &= h\,(\Lambda B.\lambda f\,g\,b.f(g(h\,p_{n,h}))).
+\end{align*}
+Here and below, omitted term annotations are exactly the domains
+of $Q(A)$. In these three lines they are $B\To A,A\To B,B$.
+The extra call to $h$ needs an extra projection.
+
+Given $y:N$, $r$ fresh and $k:H(r)$, put
+$\sel=\forall X.X\To X\To X\To X$ and $W=\sel\To r$.
+Write $\pi_i\,w=w\,t_i$, where $t_i$ is the closed selector at
+index $i=0,1,2$ in order. Set $F\,x=\lambda s:\sel.x$ for $x:r$
+and $d=y[r]\,k$. For $p:Q(W)$ and $s:\sel$ define
+\begin{align*}
+ a\,p\,s
+    &= s[r]\,(\pi_0(p[r]\,F\,\pi_1\,d))\,
+              (\pi_1(p[r]\,F\,\pi_2\,d))\,
+              (k(M(\pi_2,F)p)),\\
+ D\,y[r]\,k &= \pi_0(y[W]\,a).
+\end{align*}
+Now $a:H(W)$. Taking $y=S\,n$ in $a,d$ gives
+\begin{align*}
+ D(S\,n)[r]\,k
+   &\ba \pi_1(a\,p_{n,a}) \\
+   &\ba \pi_1(p_{n,a}[r]\,F\,\pi_2\,d) \\
+   &\ba n[r](\lambda q:Q(r).\,\pi_2(a(M(F,\pi_2)q)))\\
+   &\ba n[r](\lambda q:Q(r).\,k(M(\pi_2,F)(M(F,\pi_2)q)))\\
+   &\beq n[r]\,k .
+\end{align*}
+Indeed each $\pi_i$ splits $F$, so \eqref{cancel} applies with both
+projections there equal to $\pi_2$. Contract $\eta$ to obtain $n$.
+Finally put
+\[
+ J[R]\,c\,l\,y
+    =y[R](\lambda p:Q(R).p[R]\,\id_R\,(\lambda u:R.l(D\,y))\,c).
+\]
+Zero takes $c$. Successor uses the constant branch with value
+$l(D(S\,n))\beq l\,n$. If $S(D\,Z)\beq Z$, taking $c$ and the value
+of a constant branch to be distinct variables would identify them.
+This is impossible by confluence (or by the separation proof in
+\cite[Thm.~1]{test}).
+\end{proof}
+
+The open law matters in the Scott numeral problem \cite{acp,j}.
+Here the same $N$ occurs as input and output of successor. Taking
+$O=\forall X.X$ and $E=P(O)\To O$, we can also recover Theorem~\ref{main}
+at $T'=(N\To E)\To O$ via \cite[Thm.~15]{test}. For $x:P(T')$, $y:T'$ and $t,f:N\To E$ set
+\begin{align*}
+ C'\,x\,t &= t\,Z\,(\Lambda B.\lambda b:B.x[B]\,b\,(\lambda m:N.t(S\,m))),\\
+ D'\,y[B]\,b\,f &=y\,(J[E]\,(\lambda p:P(O).p[B]\,b)\,f).
+\end{align*}
+Substituting the second line's argument for $t$ in the first gives
+$x[B]\,b\,(\lambda m:N.f\,m)$ by the two cases. Both $\eta$ rules
+finish. The counts for $T'$ and $P(T')$ are again one and two.
+
+\section{The missing recursive call}
+Mendler's recursive rule \cite[Fig.~3.1, p.~28]{men} uses a
+body $G$ in which each free occurrence of the recursive variable
+is under an even number of arrow domains. At carrier $U$ it requires
+\begin{align*}
+ A_U(Y)&=\forall X.(X\To U)\To(X\To Y)\To G(X)\To Y,\\
+ C &:G(U)\To U,\qquad e:\forall Y.A_U(Y)\To U\To Y,\\
+ e[Y]\,g\,(C\,x)&\beq g[U]\,\id_U\,(e[Y]\,g)\,x .
+\end{align*}
+Here $Y,g,x$ are fresh. Our decoder returns $x$. The step must also
+receive the recursive call $e[Y]\,g$ at the same $U$. The two concrete
+reader carriers of Section~\ref{readers} fail this stronger law even
+if $C$ is changed \cite[Thm.~40]{test}.
+
+There is a short direct check for these two readers. Both carriers
+contain $\Lambda A.\lambda h:Q(A)\To A.\,h\,(\Lambda B.\lambda f\,g\,b.
+\lambda\sigma.f\,b)$. For $P$, take $Y=O$ and use the step
+$\Lambda X.\lambda u\,v\,p.\,v(p[I]\,\id)$, where $\id:I$.
+For the Boolean reader use $v(p\,\mathsf{true})$ instead.
+In each case $v:X\To O$. Applying the putative recursor to this step
+and the displayed inhabitant would give a closed term of $O$.
+This contradicts the two-valued interpretation of the typing rules,
+where $\forall$ is conjunction over both truth values. Thus even
+the recursor type is uninhabited at these two carriers.
+
+The two cases of
+Theorem~\ref{scott} alone do not establish cancellation at an arbitrary variable of type
+$\forall R.R\To(N\To R)\To R$. A uniform definition for all positive
+bodies is still needed for a positive answer to
+\href{https://tlca.di.unito.it/opltlca/problem17.pdf}{TLCA 17}.
+The inductive problem
+\cite{ind} omits the first map in the iterator step \cite[\S2]{su}.
+Sp\l awski and Urzyczyn's $\beta$-only result concerns the
+fold/unfold system \cite[Cor.~17]{su}. Our cancellations use $\eta$.
+
+\paragraph{A stronger separation.}
+For $G(X)=\Bool\To X$ remove the unused argument $b:B$ from
+$Q(A)$ in Lemma~\ref{reader}. In other words, put
+\[
+ \widehat Q(A)=\forall B.(B\To A)\To(A\To B)\To\Bool\To A,\quad
+ U=\forall A.(\widehat Q(A)\To A)\To A.
+\]
+Delete the binder for $b$ in $p_{x,h}$, the argument $c$ in $M$
+and the call $y[r]\,k$ in $a$. These deletions remove corresponding
+inputs on both sides of \eqref{cancel}. The same reduction gives
+$D(C\,x)\beq x$ and Corollary~\ref{pairing} applies. Now we have
+\[
+ j\,t=t[O]\,(\lambda q:\widehat Q(O).q[O]\,\id_O\,\id_O\,\mathsf{true})
+       :O\qquad(t:U).
+\]
+Thus the preceding typing argument no longer applies. Indeed define
+\begin{align*}
+ e_0[Y]\,g\,t &= g[U]\,\id_U\,(\lambda v:U.(j\,v)[Y])\,(D\,t),\\
+ e_{i+1}[Y]\,g\,t &= g[U]\,\id_U\,(e_i[Y]\,g)\,(D\,t).
+\end{align*}
+Every $e_i$ has the required type. At $t=C\,x$ the second line gives
+$g[U]\,\id_U\,(e_i[Y]\,g)\,x$. The required law instead passes
+$e_{i+1}[Y]\,g$ in the recursive slot.
+The two calls cannot be convertible. Otherwise congruence would
+give the full law, contradicting \cite[Thm.~40]{test}. Indeed
+$\Bool$ is the only proper subtree closed when detached, and its
+bound variable occurs positively in each input along its result
+path. This meets the negative-binder condition of that theorem.
+
+\paragraph{Keeping the call but changing the first map.}
+At $G=P$ a different construction in the
+\href{\repo/blob/main/notes/open-residual.md\#from-the-split-to-the-full-recursion-law}{supporting proof}
+illustrates the other difficulty. Put
+\begin{align*}
+ Q(A)&=\forall B.(B\To A)\To(A\To B)\To A,\\
+ H(A)&=\forall X.(X\To A)\To(X\To Q(A))\To P(X)\To A,\quad
+ T=\forall A.H(A)\To A .
+\end{align*}
+Choose $L$ before supplying the step. If its first map is allowed
+to have type $X\To(H(L)\To L)$, the proof gives
+\[
+ R[Y,L]\,g\,(C\,p)\beq
+ g[T]\,(\lambda x:T.\lambda k:H(L).x[L]\,k)\,(R[Y,L]\,g)\,p .
+\]
+The recursive call is now exact. The first map exposes the child
+only at $L$. Returning $x$ itself would let the step choose a new
+type each time. See \lean{OpenResidual/Observed}{compute} for the
+checked weaker equation.
+
+\section{Lean verification}
+
+The positive calculations above are contractions of well-typed terms.
+For instance $M(\delta,\rho)$ takes $Q(r)$ to $Q(W)$, and
+$M(\pi,\delta)$ takes it back. Thus \eqref{cancel} contracts under the
+original $Q(r)$ binders. Freshness gives the side conditions for
+both kinds of $\eta$. Lean records endpoint typing and raw conversion
+separately. No general reflection of raw equality to typed equality
+is required. Each typed conversion is a raw conversion, so a negative
+result for the raw relation also rules out typed inverses.
+
+Run \texttt{LEAN\_NUM\_THREADS=1 ./formal/check.sh} in a \href{\repo}{source checkout}.
+Lean checks explicit typing and raw conversion. The two concrete
+readers, their failure of full recursion, the pairing and its
+arbitrary-depth trees are in \lean{Mutual/Readers}{Readers} and
+\lean{FiniteSpecialisation/Separation}{Separation}. For the modified reader, see \lean{BooleanPairing/Full}{Full} and
+\lean{BooleanPairing/Unroll}{Unroll}. The general list argument is on paper. See \lean{OpenResidual/Case}{Case} for the
+predecessor and case proofs, \lean{OpenResidual/Bridge}{Bridge} for
+$T'$, \lean{Mutual/Consequences}{Consequences} for reversal and
+\lean{Axes/Programs}{Programs} for the independent non-isomorphism proof.
+The \href{\repo/blob/main/formal/AxiomAudit.lean}{audit} lists the checked statements.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{ru} L. R\'egnier and P. Urzyczyn.
+\href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}.
+IML report 29, 2001. ArXiv version, 2002, pp.~1--3, 15.
+\bibitem{dc} R. Di Cosmo.
+\href{https://www.dicosmo.org/Articles/SecondOrderIsos.pdf}{Second order isomorphic types}.
+1993, pp.~5--6, 9--10. See also K. B. Bruce and G. Longo,
+\href{https://doi.org/10.1145/22145.22175}{STOC 1985}, pp.~263--272.
+\bibitem{test} \href{\repo/blob/main/output/pdf/one-test.pdf}{One test for Mendler recursion in System F}.
+Companion working paper, 2026.
+\bibitem{acp} M. Abadi, L. Cardelli and G. Plotkin.
+\href{https://lucacardelli.name/Papers/Notes/scott2.pdf}{Types for the Scott numerals}.
+1993, pp.~1--2.
+\bibitem{j} C. Jenkins.
+\href{https://cwjnkins.github.io/assets/Je20-Comp.pdf}{Elaborating inductive definitions in Curry-style polymorphic type theory}.
+Comprehensive exam report, 2020, \S4.1.2.
+\bibitem{men} P. F. Mendler.
+\href{https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf\#page=42}{Inductive definition in type theory}.
+Cornell thesis 87-870, 1987. See also N. P. Mendler,
+\href{https://lics.siglog.org/1987/Mendler-RecursiveTypesandTy.html}{Recursive types and type constraints in second-order lambda calculus}.
+LICS 1987, pp.~30--36.
+\bibitem{ind} N. P. Mendler.
+\href{https://doi.org/10.1016/0168-0072(91)90069-X}{Inductive types and type constraints in the second-order lambda calculus}.
+Ann.\ Pure Appl.\ Logic 51 (1991), pp.~159--172.
+\bibitem{su} Z. Sp\l awski and P. Urzyczyn.
+\href{https://doi.org/10.1145/317636.317789}{Type fixpoints: iteration vs.\ recursion}.
+ICFP 1999, pp.~102--113, \S\S2, 5--6.
+\end{thebibliography}
+\end{document}

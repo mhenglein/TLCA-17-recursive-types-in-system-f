@@ -1,5 +1,7 @@
 # Sources and limits
 
+[Counterexamples and exact source scope](retractions.md) updates the P, case and mutual-retraction questions as of 13 December 2026. The full recursion problem remains open here.
+
 Checked 13 December 2026. No paper is redistributed. The SHA-256 values below identify the downloaded PDFs. Web-indexed text and abstract-only records have no local digest.
 
 ## Question and proposed obstruction

@@ -12,7 +12,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A002: A particular self-retraction](../research/approaches/A002.md) (completed)
   - Owner: 17-B integrator
-  - Next: Can the split maps be excluded in general?
+  - Next: Use the realized split to distinguish recovery from the full law in C048.
 
 - [A003: Separate variables after erasure](../research/approaches/A003.md) (completed)
   - Owner: 17-B integrator
@@ -112,7 +112,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A027: Use one open case instance to pass a polymorphic input along a sequence](../research/approaches/A027.md) (completed)
   - Owner: 17-AA
-  - Next: Test the same-type assumption on an arbitrary candidate successor.
+  - Next: The equal-position assumption holds by C046. Test the whole input at the Scott operator.
 
 - [A028: Force a repeated observation on masked successors](../research/approaches/A028.md) (completed)
   - Owner: 17-AB
@@ -214,15 +214,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-finite-selectors
   - Next: Compare substitution at a selector with a pattern filling to an arrow.
 
+- [A053: Test the case program against the retraction conjectures](../research/approaches/A053.md) (completed)
+  - Owner: 17-AV
+  - Next: Locate the exact remaining need for an arbitrary step.
+
+- [A054: Compare reader recovery and the pairing test](../research/approaches/A054.md) (completed)
+  - Owner: 17-AV
+  - Next: Check when the same call can replace a previous finite approximation.
+
+- [A055: Can the caller change the observation type?](../research/approaches/A055.md) (completed)
+  - Owner: 17-open-residual
+  - Next: Determine whether allowing other constructors changes the result.
+
+- [A056: Restrict arrows with independently filled domains and results](../research/approaches/A056.md) (completed)
+  - Owner: 17-selector-arrows
+  - Next: Test a binder whose input is I→Z.
+
+- [A057: Transfer the first positive choice off the result path](../research/approaches/A057.md) (completed)
+  - Owner: 17-off-spine
+  - Next: Test mixed inputs without assuming transfer for all semantic values.
+
+- [A058: Keep a value and function on the same predicate](../research/approaches/A058.md) (completed)
+  - Owner: 17-unsafe-guard
+  - Next: Check the separate endomorphism extension and the whole carrier proof.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
   - Owner: 17-B integrator
-  - Next: Exclude proper self-retractions for this construction.
+  - Next: Apply this construction to the witnesses in C047. Reversal is false.
 
 - [C002: One Mendler equation supplies the embedding](../research/claims/C002.md) (established)
   - Owner: 17-B integrator
-  - Next: Recheck source translation wording.
+  - Next: Test whether a single term can realize all steps, beyond the decoder instance.
 
 - [C003: Exclusion when all positive quantifiers lie on the spine](../research/claims/C003.md) (established)
   - Owner: 17-B integrator
@@ -294,7 +318,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C021: An open case instance at one result type implies an embedding of P when positions keep their type](../research/claims/C021.md) (established)
   - Owner: 17-AA
-  - Next: Can a successor with nonempty output at bottom be injective on the required observations?
+  - Next: Compare C046 with the arbitrary-input requirement of C025.
 
 - [C022: No open case programs at the Church type or any arrow and P body under one answer binder](../research/claims/C022.md) (established)
   - Owner: 17-AB
@@ -314,7 +338,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C026: Open inverses match spine binders and exclude an isomorphism at P](../research/claims/C026.md) (established)
   - Owner: 17-AF
-  - Next: Determine how reusing a callback affects possible binder counts for a retraction.
+  - Next: Apply the invariant to both mutual examples in C047.
 
 - [C027: One fixed inhabited type has retracts with unboundedly many used type binders](../research/claims/C027.md) (established)
   - Owner: 17-AG
@@ -390,7 +414,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C045: Selectors of any arity at both signs](../research/claims/C045.md) (established)
   - Owner: 17-finite-selectors
-  - Next: Test arrows between selectors under the same sign and safety hypotheses.
+  - Next: The selector-and-arrow extension is C051. Test non-selector quantified arguments.
+
+- [C046: Open case analysis and predecessor on a single closed type](../research/claims/C046.md) (established)
+  - Owner: 17-open-residual
+  - Next: Test cancellation on a free variable of Scott sum type.
+
+- [C047: Mutual retractions without isomorphism and failure of reversal](../research/claims/C047.md) (established)
+  - Owner: 17-AV
+  - Next: Use the full step. General reversal and the mutual implication both fail.
+
+- [C048: Two reader retractions and their full-rule exclusions](../research/claims/C048.md) (established)
+  - Owner: 17-FS
+  - Next: Try the exact simultaneous law outside the safe class.
+
+- [C049: One open pairing at every depth, even with a map to the empty type](../research/claims/C049.md) (established)
+  - Owner: 17-AV
+  - Next: Derive a restriction on repeated stages from the actual recursive slot.
+
+- [C050: The recursive call at one fixed observation and the final-variable test](../research/claims/C050.md) (established)
+  - Owner: 17-open-residual
+  - Next: Determine whether allowing other constructors changes the result.
+
+- [C051: Closed selector arrows at both signs under the negative safety test](../research/claims/C051.md) (established)
+  - Owner: 17-selector-arrows
+  - Next: Test a binder whose input is I→Z.
+
+- [C052: The fixed H₀ input excludes the full open recursion law](../research/claims/C052.md) (established)
+  - Owner: 17-off-spine
+  - Next: Test mixed inputs without assuming transfer for all semantic values.
+
+- [C053: Four-copy policy transfer for a shared value and function](../research/claims/C053.md) (established)
+  - Owner: 17-unsafe-guard
+  - Next: Check the separate endomorphism extension and the whole carrier proof.
 
 ## Experiments
 

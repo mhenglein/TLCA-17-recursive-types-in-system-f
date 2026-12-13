@@ -1,5 +1,7 @@
 # Guide to the results
 
+**The proposed test succeeds.** [The short article](../output/pdf/open-retractions.pdf) gives two closed witnesses, disproves three retraction conjectures and explains the missing recursive call. See [open cases](../research/claims/C046.md), [mutual retractions](../research/claims/C047.md), [reader recovery](../research/claims/C048.md) and [pairing](../research/claims/C049.md). Earlier exclusions below apply only to their stated classes.
+
 [Read the working paper](../output/pdf/one-test.pdf) · [Closed components](../research/claims/C039.md) · [Child readers](../research/claims/C040.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
 
 [Theorem 40](../research/claims/C045.md) allows any finite set of selector arities, including zero. [Theorem 41](../research/claims/C044.md) rules out both case equations together at one fixed word carrier. The [proof inventory](../results/selectors.md) and [coverage limits](../results/direct.md) distinguish their formal status.
@@ -78,7 +80,7 @@ The [iterator example](../formal/FrontierResearch/Height/Iterator.lean) passes t
 
 ## What would suffice for the one test?
 
-Suppose a type N has a zero, a successor and a case operation that returns the original predecessor to a branch. The rule must work even when the predecessor is an open variable. [Theorem 15](../research/claims/C021.md) uses just one result type for that operation. It stores a type and a value at the front of a sequence. The tail then goes to the original polymorphic function. If positions keep the same type N, this gives the requested pair for one carrier. The proof is conditional. It also shows why the usual Church successor fails.
+Suppose a type N has a zero, a successor and a case operation that returns the original predecessor to a branch. The rule must work even when the predecessor is an open variable. [Theorem 15](../research/claims/C021.md) uses just one result type for that operation. It stores a type and a value at the front of a sequence. The tail then goes to the original polymorphic function. If positions keep the same type N, this gives the requested pair for one carrier. [C046](../research/claims/C046.md) now meets this condition. The earlier argument also shows why the usual Church successor fails.
 
 [Theorem 16](../research/claims/C022.md) rules out every choice of the three programs at the Church numeral type. The same proof covers N = ∀A.U when U is built from variables, arrows and P and ends at A. A case operation must preserve enough information to recover the predecessor on a variable. Testing only closed numerals would miss this condition.
 
