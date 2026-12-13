@@ -114,6 +114,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AA
   - Next: Test the same-type assumption on an arbitrary candidate successor.
 
+- [A028: Force a repeated observation on masked successors](../research/approaches/A028.md) (completed)
+  - Owner: 17-AB
+  - Next: Study a polymorphic argument inside the body and test whether changing one binder at a time suffices.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -195,6 +199,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C021: An open case instance at one result type implies an embedding of P when positions keep their type](../research/claims/C021.md) (established)
   - Owner: 17-AA
   - Next: Can a successor with nonempty output at bottom be injective on the required observations?
+
+- [C022: No open case programs at the Church type or any arrow and P body under one answer binder](../research/claims/C022.md) (established)
+  - Owner: 17-AB
+  - Next: Replace the finite count when an argument is independently quantified.
 
 ## Experiments
 

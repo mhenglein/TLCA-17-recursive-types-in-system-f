@@ -70,7 +70,9 @@ The [iterator example](formal/FrontierResearch/Height/Iterator.lean) passes this
 
 ## What would suffice for the one test?
 
-Suppose a type N has a zero, a successor and a case operation that returns the original predecessor to a branch. The rule must work even when the predecessor is an open variable. [Theorem 15](research/claims/C021.md) uses just one result type for that operation. It stores a type and a value at the front of a sequence. The tail then goes to the original polymorphic function. If positions keep the same type N, this gives the requested pair for one carrier. The proof is conditional. It also shows why the usual Church successor cannot meet this requirement.
+Suppose a type N has a zero, a successor and a case operation that returns the original predecessor to a branch. The rule must work even when the predecessor is an open variable. [Theorem 15](research/claims/C021.md) uses just one result type for that operation. It stores a type and a value at the front of a sequence. The tail then goes to the original polymorphic function. If positions keep the same type N, this gives the requested pair for one carrier. The proof is conditional. It also shows why the usual Church successor fails.
+
+[Theorem 16](research/claims/C022.md) rules out every choice of the three programs at the Church numeral type. The same proof covers N = ∀A.U when U is built from variables, arrows and P and ends at A. A case operation must preserve enough information to recover the predecessor on a variable. Testing only closed numerals would miss this condition.
 
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 

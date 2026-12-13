@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. Theorem 16 excludes every such case program at the Church numeral type. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -1347,4 +1347,119 @@ precedes the Lean theorem. The embedding alone supplies no general recursor.
 \lean{Stream/Example}{caseData}, \lean{Stream/Raw}{inject},
 \lean{Stream/Raw}{separate} and \lean{Stream/Church}{impossible} check
 the example and both necessary conditions.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{23 \quad Could a different successor work?}
+At the Church numeral type, no choice of programs works. The argument
+even allows case analysis to return just the one type $E$ of Section 21.
+
+\textbf{Theorem 16.} Let $N=\forall A.U$ be closed, where $U$ is a body
+as in Section 6 with spine ending at $A$. No closed $z,s,h$ satisfy
+Theorem 15 with $M=N$.
+
+For example, take $U=(A\To A)\To A\To A$. Each law can hold by itself.
+Take Church zero and $s=\id_N$. Use $h\,a\,f\,n=a$ for the first law
+and $h\,a\,f\,n=f\,n$ for the second. The difficulty is to implement
+both with a single $h$.
+
+\textbf{Proof.} We will apply $s$ repeatedly to specially chosen inputs.
+Even the first step must give a nonempty result by Section 22. The second
+case law will let us undo each step, forcing infinitely many distinctions
+where only finitely many are available.
+
+Use binary relations as in Section 6 with just two tags. Let $H$ be the set of all tokens. This greatest value equals $[o]$,
+since $o$ entails every token by induction. Use $H$ also as a type tag.
+The baseline admits every candidate at $\bot$ and only the total
+relation at $H$. The full test also admits at $H$ a new bit relation
+\[
+                  Q(x,y)\quad\Longleftrightarrow\quad
+                       (x=\bot\ \Leftrightarrow\ y=\bot).
+\]
+Here the bit tests emptiness. Under either policy each typed term sends
+related environments to related results. Induct on typing as in Section 6.
+Type abstraction checks every allowed pair. For instantiation, a variable
+uses its assigned pair and a compound type supplies its whole relation
+at $\bot$.
+
+For any fixed assignment, the tests agree on all bodies. At $P(V)$
+the total choice already tests all pairs of inputs at each tag.
+Write $R_V$ for the relation on a body $V$ with all variables assigned $Q$.
+There are finitely many rows. A variable has two. At an arrow each
+row is a conjunction of conditions indexed by a domain row and a result
+row as in Section 6. At $P(V)$ use the arrow count with total domain and
+result $R_V$ at each tag. Precomposing with application to that tag
+preserves finiteness. Intersect the two tests.
+
+Write $r(x)=x\,H$. For any value $x$, if $r(x)=\bot$ then $x=\bot$.
+Indeed any token in $x$ supplies an application token at $H$, unfolding
+$o$ if needed. Let $m(v)$ return $v$ if its input contains $o$, and
+$\bot$ otherwise. This one-token guard gives $r(m(v))=v$. All pairs
+$m(v),m(w)$ pass the baseline at $N$. They return bottom at $\bot$,
+and at $H$ the final $A$ has the total relation. This makes the entire
+body total by working back along the spine. An arrow or a universal
+always passes when every result test passes. For any $x,y$ passing
+the baseline at $N$, the full test thus reduces to its one extra choice,
+\[
+                                R_U(r(x),r(y)).
+\]
+
+\small
+\lean{Positions/Relation}{typing}, \lean{Positions/Body}{few},
+\lean{Positions/Mask}{safe} and \lean{Positions/Mask}{combine}
+check these tests.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{24 \quad Recovering observations of the predecessor}
+Put $R=R_U$ and $d(v)=r(s\,(m(v)))$ in the raw model. Since
+$s\,\bot\ne\bot$ and application is monotone, $d(v)\ne\bot$ for all $v$.
+If $R(v,w)$ then $m(v),m(w)$ pass the full test at $N$. Typing of $s$
+therefore gives $R(d(v),d(w))$. We prove the converse.
+
+Write $v\,L$ for successive applications to a finite list $L$ of values,
+including the empty list. To establish $R(v,w)$ it suffices to show
+$Q(v\,L,w\,K)$ for all lists $L,K$ such that
+\[
+                  R(u,u')\ \Longrightarrow\ Q(u\,L,u'\,K)
+                       \qquad\text{for all }u,u'.
+\]
+For this sufficiency claim induct on the body. At a variable use empty
+lists. At an arrow fix related inputs. For each pair of lists testing
+the result, prepend these inputs. The resulting lists satisfy the premise
+by the arrow rule. The induction hypothesis now relates the results.
+At $P$ prepend the same tag on both sides followed by independent inputs.
+The same argument applies since the domain test is total.
+
+Suppose $R(d(v),d(w))$. The pair $s\,(m(v)),s\,(m(w))$ passes the baseline
+by typing of $s$, hence passes the full test by Section 23. For lists as
+above build semantic branches with
+\[
+             f_L\,x\,p=m(r(x)\,L),\qquad f_K\,y\,q=m(r(y)\,K).
+\]
+These are model values. We need no System F terms for them. By Section 4 each fixed application
+preserves finite dependence, the guard adds one request and the inner
+abstraction ignores its input.
+
+The branches are related at $N\To E$ in full. Indeed, related $x,y$ give
+$R(r(x),r(y))$. Ignore the arguments at $P(O)$. The outputs at $O$ are
+bottom at the empty tag and meet the bit test at $H$ by the choice of
+lists. Now apply $h$ on both sides, with bottom for $a$, these two
+branches and the related successors. The open equation gives related
+$f_L\,(m(v)),f_K\,(m(w))$ at $E$. Supply bottom at $P(O)$ and use the bit
+choice at $H$ in $O$. This gives $Q(v\,L,w\,K)$ as required.
+
+Finally $R(\bot,x)$ implies $x=\bot$. At a variable this is $Q$.
+At an arrow supply $H$ on each side. This pair passes every body by
+induction since $H$ ignores its arguments. At $P$ use $H$ twice, as tag
+and input. Bottom stays bottom. The result is empty by induction, so
+apply detection once at an arrow and twice at $P$ to get $x=\bot$. Set $v_0=\bot$, $v_{i+1}=d(v_i)$. Each $v_i$ relates to itself.
+Two equal rows at $i<j$ would give $R(v_i,v_j)$, hence $R(\bot,v_{j-i})$,
+contradicting nonemptiness. Finitely many rows force a repeat. \hfill$\square$
+
+\small
+\lean{Positions/Body}{observe}, \lean{Positions/Reflect}{reflect},
+\lean{Positions/Bound}{impossible} and \lean{Positions/Bound}{oneAtATime}
+check the proof and controls. The count has no general justification
+for other quantifiers inside $U$.
 \end{document}

@@ -916,6 +916,48 @@
       "reviews": [
         "reviews/stream.md"
       ]
+    },
+    {
+      "id": "A028",
+      "title": "Force a repeated observation on masked successors",
+      "status": "completed",
+      "path": "research/approaches/A028.md",
+      "owner": "17-AB",
+      "next_step": "Study a polymorphic argument inside the body and test whether changing one binder at a time suffices.",
+      "depends_on": [
+        "C013",
+        "C021"
+      ],
+      "evidence": [
+        "notes/positions.md",
+        "sources/stream.md",
+        "formal/FrontierResearch/Positions/Relation.lean",
+        "formal/FrontierResearch/Positions/Body.lean"
+      ],
+      "reviews": [
+        "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "C022",
+      "title": "No open case programs at the Church type or any arrow and P body under one answer binder",
+      "status": "established",
+      "path": "research/claims/C022.md",
+      "owner": "17-AB",
+      "next_step": "Replace the finite count when an argument is independently quantified.",
+      "depends_on": [
+        "A028"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Positions/Mask.lean",
+        "formal/FrontierResearch/Positions/Reflect.lean",
+        "formal/FrontierResearch/Positions/Bound.lean",
+        "formal/FrontierResearch.lean",
+        "results/positions.md"
+      ],
+      "reviews": [
+        "reviews/positions.md"
+      ]
     }
   ]
 }
