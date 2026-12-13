@@ -83,3 +83,8 @@ import FrontierResearch
 #print axioms FrontierResearch.iso_obstruction
 #print axioms FrontierResearch.iso_escape
 #print axioms FrontierResearch.iso_controls
+#print axioms FrontierResearch.pack_words
+#print axioms FrontierResearch.pack_unbounded
+#print axioms FrontierResearch.pack_reverse
+#print axioms FrontierResearch.pack_controls
+#print axioms FrontierResearch.pack_boundary

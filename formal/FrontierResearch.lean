@@ -1,3 +1,4 @@
+import FrontierResearch.Packing.Control
 import FrontierResearch.Axes.Example
 import FrontierResearch.Scott.Control
 import FrontierResearch.Continuation.Example
@@ -574,5 +575,41 @@ theorem iso_controls :
     Pass vacuous (Axes.E 1) ∧ ¬ Pass vacuous (Axes.E 2) ∧ ¬ Pass vacuous (Axes.E 3) ∧
     Pass (.arr (G vacuous) other) (Axes.E 2) ∧ ¬ Pass (.arr (G vacuous) other) (Axes.E 0) :=
   ⟨exchange,strict,boundaries⟩
+
+open F17.Packing in
+theorem pack_words {r} (v : Ty.ok 0 r) (m) :
+    Embeds 0 (word r m) (storeTy r) (enc r m) (dec r m) ∧
+    total (word r m) = total r + m ∧ total (storeTy r) = 3 * total r + 2 :=
+  ⟨embedding v m,Packing.count v m⟩
+
+open F17.Packing in
+/-- One fixed inhabited type has retracts with arbitrarily many
+distinct binders on their result paths and arbitrarily many leaves. -/
+theorem pack_unbounded (k : Nat) :
+    ∃ m x, k < Tags.count (word I m) ∧ k < leaves (word I m) ∧
+      direct (word I m) ∧ Has 0 [] x (word I m) ∧
+      Has 0 [] (app (enc I m) x) (storeTy I) ∧
+      Embeds 0 (word I m) (storeTy I) (enc I m) (dec I m) := by
+  obtain ⟨x,h,a⟩ := inhabit (k+1)
+  obtain ⟨b,l,w⟩ := wordStats iOk (k+1)
+  exact ⟨k+1,x,by omega,by omega,w ⟨.inr ⟨_,rfl⟩,trivial,trivial⟩,h,a,embedding iOk _⟩
+
+open F17.Packing in
+theorem pack_reverse {r} (v : Ty.ok 0 r) (h : Tags.eligible r) (m c d) :
+    ¬ Embeds 0 (storeTy r) (word r m) c d := noReverse v h m c d
+
+open F17.Packing in
+theorem pack_controls :
+    Embeds 0 (word I 10) (storeTy I) (enc I 10) (dec I 10) ∧
+    total (word I 10) = 11 ∧ total (storeTy I) = 5 ∧
+    leaves (word I 10) = 12 ∧ leaves (storeTy I) = 11 ∧
+    direct (word I 10) ∧ ¬ Axes.Isomorphic 0 (word I 10) (storeTy I) :=
+  exampleTen
+
+open F17.Packing F17.Stream F17.Stream.Church in
+theorem pack_boundary :
+    (∀ a s i, Conv (app (Packing.push O a s) (num i)) (cellAt a s i)) ∧
+    ¬ Conv (app (Packing.push O (var 0) (var 2)) (app next (var 1))) (app (var 2) (var 1)) :=
+  ⟨atNum oOk,openFails⟩
 
 end FrontierResearch
