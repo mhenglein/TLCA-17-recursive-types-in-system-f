@@ -16,3 +16,7 @@ The checker builds the Lean library, compares named declarations to [the exact a
 - [Public declarations](FrontierResearch.lean) include inhabited identity and reverse embeddings, a capture check and negative controls. The proof of separation uses a filter model instead of invoking confluence. The standard Lean axioms listed in the inventory pertain to the metatheory. There are no admitted object-language rules.
 
 The proof covers one strictly positive scheme and restricts the carrier for the negative conclusion. It does not establish non-definability for arbitrary carriers.
+
+## A nested callback
+
+[Early](FrontierResearch/Worlds/Early.lean) combines a local predicate with the full test. [Callback](FrontierResearch/Worlds/Callback.lean) proves the polarity result exported as `callback_bound`. The [single-stage counterexample](FrontierResearch/Tags/Boundary.lean) remains part of the audit. It concerns arbitrary semantic values. The two-stage theorem instead uses the typing derivation of the proposed encoder.

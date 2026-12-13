@@ -1,0 +1,7 @@
+# Review of the callback argument
+
+The mathematical reader reconstructed A007 at 66b895f. The reader agreed with the evaluation of the default tag and the late answer test. They identified substitution in impredicative instances and the direction of variance as obligations before acceptance. They distinguished arbitrary pairs from the specific ordered assignment for A.
+
+The reader's report called the typing and substitution lemmas unproved. This was an ordinary reading. In [Early](../formal/FrontierResearch/Worlds/Early.lean), `putLocal` proves substitution with the local and late predicates of the instance, and `typing` proves the two-stage typing implication. In [Callback](../formal/FrontierResearch/Worlds/Callback.lean), `vary` proves both inclusion directions under the corresponding signs. For negative K the late interpretation with the larger answer candidate is included in the one with the smaller answer candidate. The combined [fresh replay](../results/stages.md) checks these dependencies.
+
+A separate formal reviewer inspected the Lean files at 66b895f. They found no indexing, substitution, polarity or model error. The reviewer emphasized the restriction to nonpositive occurrences of the free answer parameter, the explicit exclusion of P(A) by the polarity control, and the distinction between this interpretation and a parametric model. The raw congruence is sound for this model. Its use for an impossibility result requires only that typed βη conversion implies the same raw equations. No converse is used.

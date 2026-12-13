@@ -10,3 +10,7 @@ On 13 December 2026 the first test was chosen from [Régnier and Urzyczyn, p. 3]
 ## Update after the first Lean milestone
 
 A004 now derives the embedding. A002 and A003 finish the self-map implication. A005 rules out the class with positive quantifiers confined to the spine. A006 shows why indiscriminately shrinking worlds fails. Next separate values obtainable by a typed encoder from arbitrary semantic values at a nested callback. A positive result for a single carrier would still require a general translation. A negative result for all carriers of P would suffice.
+
+## Two stages
+
+A007 exploits the typing of the encoder. This resolves the first nested example despite the counterexample to the one-stage lemma. The next test is K = P(A) in T = (K → A) → A. The larger late answer candidate enlarges K in this case, reversing the inclusion needed for the callback argument.

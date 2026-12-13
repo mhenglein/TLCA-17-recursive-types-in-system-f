@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). Arbitrary nested quantifiers remain open.
+[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). The appendix excludes another family with nested quantifiers. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -219,5 +219,59 @@ to pass, contradicting equality to $x$. \hfill$\square$
 
 \small
 \lean{Tags/Bound}{noEmbedding} proves Theorem 2. For $(I\To A)\To A$,
-the binder in $I$ is positive off the spine. The argument does not cover it.
+the binder in $I$ is positive off the spine. The appendix handles this case separately.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{5 \quad A second test for callbacks}
+
+\normalsize For $T=(I\To A)\To A$ with free $A$, the support argument really fails.
+Give $A$ the singleton candidate $\{\bot\}$. Take the private test $p$ for
+$I$ from Section 4. With only the default tag it passes $I$. Hence the
+semantic function $F(k)=k\,p$ passes $T$. With all tags,
+$k(u)=u\,[q_0]\,\bot$ passes $I\To A$, by choosing the singleton candidate
+at the binder of $I$. But $k(p)=[o]$. Thus $F$ fails a test with no spine
+tags available to record this failure. This is a
+\lean{Tags/Boundary}{semantic counterexample}. It says nothing about
+whether an encoder could produce $F$.
+
+\textbf{Theorem 3.} No embedding as in Theorem 2 exists for
+$T=(K\To A)\To A$ if $A$ is a free type parameter and every free
+occurrence of $A$ in $K$ is negative. This includes $K=I$ by absence.
+
+\textbf{Proof.} Give each type variable two candidates, first and late.
+The late test is the ordinary test with all tags and the late assignments.
+The early test requires both the late test and a local test as follows.
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item At a variable require the first candidate.
+\item At an arrow require that early inputs give early outputs.
+\item At a universal require an early result at the default tag for every
+pair of candidates assigned to the bound variable.
+\end{itemize}
+Both components contain $\bot$. To substitute a type, assign its local and
+late predicates to the variable. Induction on types proves substitution in
+both components. With all free tags set to $\bot$, typing preserves the early
+test. The late part follows from Section 4. The two abstraction rules extend
+the corresponding environments. Term application uses the local arrow
+condition, and type application uses the pair just described since every
+syntactic type argument has the default tag in this environment.
+
+Give every variable $\{\bot\}$ first and late, except that $A$ receives the
+entire model late. The private input $x$ for $P(T)$ passes early. At the
+default tag it returns $\bot$. Late, the answer at $A$ is unrestricted.
+So $C\,x$ passes early at $T$.
+
+Return to the ordinary full test with every variable assigned $\{\bot\}$.
+An early $K$ passes this test at $K$. Indeed, it passes late, and shrinking
+the candidate of $A$ enlarges the interpretation of $K$ by negativity.
+This follows by induction for both signs, comparing the same candidates
+under each binder. So every ordinary $k:K\To A$ passes early. Late its
+answer is unrestricted, and locally it sends early arguments to $\bot$.
+Thus $C\,x$ passes the ordinary full test at $T$. Applying $D$ contradicts
+the failure of $x$ there. \hfill$\square$
+
+\small
+\lean{Worlds/Early}{typing} and \lean{Worlds/Callback}{exclude} check this proof.
+The case $K=P(A)$ has positive $A$ and remains outside both tests.
 \end{document}

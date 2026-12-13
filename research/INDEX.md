@@ -30,6 +30,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-B integrator
   - Next: Use additional facts about encoders.
 
+- [A007: A two-stage test for callbacks](../research/approaches/A007.md) (completed)
+  - Owner: 17-G
+  - Next: Test a callback returning the answer parameter.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -47,6 +51,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C004: The support bound fails outside the stated class](../research/claims/C004.md) (established)
   - Owner: 17-B integrator
   - Next: Restrict the support statement to encoder outputs.
+
+- [C005: Exclude a family of nested callback types](../research/claims/C005.md) (established)
+  - Owner: 17-G
+  - Next: Test a callback returning the answer parameter.
 
 ## Experiments
 

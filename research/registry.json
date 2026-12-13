@@ -177,6 +177,43 @@
       "reviews": [
         "reviews/tag-reading.md"
       ]
+    },
+    {
+      "id": "A007",
+      "title": "A two-stage test for callbacks",
+      "status": "completed",
+      "path": "research/approaches/A007.md",
+      "owner": "17-G",
+      "next_step": "Test a callback returning the answer parameter.",
+      "depends_on": [
+        "A005",
+        "A006"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Worlds/Early.lean",
+        "formal/FrontierResearch/Worlds/Callback.lean"
+      ],
+      "reviews": [
+        "reviews/stages.md"
+      ]
+    },
+    {
+      "id": "C005",
+      "title": "Exclude a family of nested callback types",
+      "status": "established",
+      "path": "research/claims/C005.md",
+      "owner": "17-G",
+      "next_step": "Test a callback returning the answer parameter.",
+      "depends_on": [
+        "A007"
+      ],
+      "evidence": [
+        "formal/FrontierResearch.lean",
+        "results/stages.md"
+      ],
+      "reviews": [
+        "reviews/stages.md"
+      ]
     }
   ]
 }
