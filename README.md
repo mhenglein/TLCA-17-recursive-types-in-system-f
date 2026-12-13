@@ -2,7 +2,7 @@
 
 [Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
-**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation must use a positive universal quantifier inside an arrow argument. This excludes every prenex type, where all quantifiers come first. It leaves the unrestricted problem open.
+**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. It leaves the unrestricted problem open.
 
 ## What does the test ask?
 
@@ -18,7 +18,7 @@ The equation holds on a variable. It follows directly from [Mendler’s step](so
 
 ## Which boxes can we exclude?
 
-Start at T, follow each arrow to its result and enter each quantifier. This path is the spine. A quantifier is positive when its path enters an even number of arrow domains.
+Start at T, follow each arrow to its result and enter each quantifier. This path is the spine. A quantifier is positive when its path enters an even number of arrow domains. Now follow the spine from that quantifier. If it binds the final variable, we can ignore it in the count. For example ∀B. B → B binds the result, while ∀B. B → A does not.
 
 | Candidate T | Result | Reason |
 | --- | --- | --- |
@@ -27,15 +27,16 @@ Start at T, follow each arrow to its result and enter each quantifier. This path
 | ((∀B. B → B) → A) → A | Excluded | The two-stage proof covers this nested callback. |
 | ((∀B. B → A) → A) → A | Excluded | The four-input test uses the free parameter A. |
 | ∀A. ((∀B. B → A) → A) → A | Excluded | The proof pairs a tag with its allowed relations. |
-| ∀A. ((∀B. B → B) → A) → A | Open here | Now the relation of B also controls the callback input's result. |
+| ∀A. ((∀B. B → B) → A) → A | Excluded | The inner quantifier returns its own variable. |
+| ∀A. ((P(P(A)) → A) → A) | Open here | Two nested calls can observe a pair of tags. |
 
-The [proof of the bound](formal/FrontierResearch/Tags/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/tag-test.md).
+The [proof of the bound](formal/FrontierResearch/Returning/Bound.lean) lets C and D instantiate quantified types arbitrarily. It restricts only T. The argument compares how many different type arguments a failed test needs. [Read the proof](notes/returning.md).
 
-A [counterexample to the counting argument](research/claims/C004.md) shows why it fails in the third row. A [second test](research/claims/C005.md) uses the typing of the encoder to exclude that case. More generally, it excludes (K → A) → A when the free parameter A occurs only negatively in K or is absent.
+A [counterexample to the earlier counting argument](research/claims/C004.md) explains why that argument fails in the third row. The [new count](research/claims/C008.md) changes the permitted tests. A [second test](research/claims/C005.md) uses the typing of the encoder to exclude that case. More generally, it excludes (K → A) → A when the free parameter A occurs only negatively in K or is absent.
 
 The [four-input test](research/claims/C006.md) handles the fourth row. Give each answer a bit and require the first two bits to have the same sum as the last two. A callback that respects this rule can observe at most one type tag in the test.
 
-The [bound answer proof](research/claims/C007.md) handles the fifth row. At a fixed A, testing ∀B. B → A only requires access to all possible term inputs at each tag. In the last row, ∀B. B → B also tests its output at B.
+The [bound answer proof](research/claims/C007.md) handles the fifth row. At a fixed A, testing ∀B. B → A only requires access to all possible term inputs at each tag. The sixth row instead follows from the new count.
 
 A second [necessary condition](research/claims/C001.md) says that a representation would yield two maps on T whose composite is the identity in only one order. Ruling out that behavior for every T remains a conjecture.
 

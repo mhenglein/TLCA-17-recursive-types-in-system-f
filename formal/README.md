@@ -28,3 +28,7 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## Bound answers
 
 [Relation](FrontierResearch/Lattice/Relation.lean) accepts sets of tag and candidate pairs. The instantiation lemma `allowed` uses the existing pair for variables and the unrestricted default for every compound type. [Three](FrontierResearch/Binder/Three.lean) extends the selection proof to three private tags. [Bound](FrontierResearch/Binder/Bound.lean) tests arbitrary default instances and a chosen private instance separately. The root exports `bound_callback` and `bound_controls`.
+
+## Quantifiers returning their own variable
+
+[Spine](FrontierResearch/Returning/Spine.lean) tracks the final variable under arbitrary binders. A private tag is paired only with the total candidate. A binder that returns its variable needs no private tag. [Bound](FrontierResearch/Returning/Bound.lean) constructs the witness and proves the exclusion exported as `returning_bound`. The root also exports `returning_controls`. The proofs of C003 and the counterexample C004 keep their original semantics.

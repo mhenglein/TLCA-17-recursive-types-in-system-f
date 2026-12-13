@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. We rule out every prenex carrier and the wider class in Theorem 2 (p.~3). The appendix treats three further cases, including the closed type in Theorem 5. The general question remains open.
+[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. The appendix includes a closed type beyond this bound. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -128,15 +128,19 @@ to its body. Stop at a variable. Call this path the \emph{spine}. An occurrence
 is positive if its path from the root enters an even number of arrow domains.
 Otherwise it is negative.
 
-\textbf{Theorem 2.} If every universal binder outside the spine of $T$ is
-negative, no System F maps $C:P(T)\To T$ and $D:T\To P(T)$
-with no free term variables satisfy $D(C\,x)=x$ on a variable. Their internal instantiations are unrestricted.
+For each $\forall B.U$, follow the spine of $U$ to its final variable.
+Say this binder \emph{returns its own variable} if it binds that final occurrence. Use distinct names by renaming bound variables. The body may contain other variables.
+Thus $\forall B.\forall D.D\To B$ returns $B$ at the outer binder,
+but $\forall B.\forall D.B\To D$ does not.
 
-For example, $T=\forall A.\,(\forall B.\,B\To B)\To A$ has one spine binder.
-The other binder is negative. A test of $P(T)$ can request two distinct
-type arguments. Each spine test of $T$ can request only one. The point of the
-proof is to make this count valid even when programs use their arguments
-repeatedly.
+\textbf{Theorem 2.} Suppose every positive universal off the spine of $T$
+returns its own variable. No term-closed System F maps $C:P(T)\To T$ and
+$D:T\To P(T)$ satisfy $D(C\,x)=x$ on a variable. Their internal
+instantiations are unrestricted.
+
+For example, $T=\forall A.\,((\forall B.B\To B)\To A)\To A$ qualifies.
+Its inner binder is positive off the spine and returns $B$. Replacing
+$B\To B$ by $B\To A$ breaks the condition. Section 7 treats that case.
 
 \textbf{A model.} We use finite observations to interpret the raw syntax.
 A token is $o$ or $U\Rightarrow a$, where $U$ is a finite list of tokens.
@@ -180,54 +184,65 @@ both $\eta$ rules preserve meaning under arbitrary value assignments.
 \newpage
 {\color{lake}\small\textsf{TLCA 17 \quad / \quad WHY THE EXTRA ARGUMENT MATTERS}}
 
-\textbf{Typing.} Fix allowed tags $W$ including $\bot$. A candidate is any set
-of values containing $\bot$. Assign each type variable a candidate and,
-independently, a tag in $W$. Interpret variables by their candidates, arrows
-by functions taking members to members, and $\forall A.B$ by those $F$ for
-which $F\,w$ belongs to the interpretation of $B$ for every $w\in W$ and
-every candidate assigned to $A$. All interpretations contain $\bot$.
-They depend on the candidates and $W$, independently of the variable tags.
+\textbf{Typing.} A candidate is any set of values containing $\bot$. Assign
+each type variable an allowed pair of tag and candidate. Tag $\bot$ admits
+every candidate. Each other allowed tag admits only the total candidate,
+the entire model. Interpret variables by their candidates and arrows by
+functions taking members to members. Interpret $\forall A.B$ by those $F$
+for which $F\,w$ passes at $B$ for every allowed pair $(w,Q)$ assigned to
+$A$. All interpretations contain $\bot$ by induction.
 
-A typed term maps satisfying environments to members. Induct on typing.
-The term rules follow from application and abstraction. Type abstraction
-extends both assignments. For instantiation use the tag of the supplied type
-and its whole candidate. Substitution for candidates follows by induction on
-types. This includes impredicative instances.
+A typed term maps satisfying environments to members. The term rules follow
+from application and abstraction. Type abstraction extends the assignment.
+For instantiation use the supplied type's tag and its whole candidate.
+A variable uses its assigned pair. A compound type has tag $\bot$, so
+its candidate is allowed. Substitution for candidates follows by induction
+on types. This includes impredicative instances.
 
-\textbf{The extra test.} Let $n$ count the spine binders of $T$. Form
-$q_i$ by prefixing $i$ empty arrows to $[o]_{\rm list}\Rightarrow o$, where
-$[o]_{\rm list}$ is a one-element list. These tokens are pairwise incomparable.
-Inversion at the two differing positions would require the empty list to
-supply a singleton. Take $W$ to contain $\bot$ and the tags $[q_i]$ for
-$i\ge0$. Assign all free type variables the bottom tag and candidate $\{\bot\}$.
+\textbf{Counting.} At a binder returning its own variable, every nondefault
+test succeeds automatically. Follow the body to its final variable. Its
+candidate is total regardless of any intervening arguments or binders.
+Let $n$ count precisely the spine binders of $T$ that do not return their own variable. For $P(T)$
+the count is $n+1$, since its new binder is fresh.
 
-Build $x$ as the closure of one token along the spine of $P(T)$. At each
-arrow request nothing. At successive universals request one token each,
-$q_n,q_{n-1},\ldots,q_0$. End in $o$. In a set of tags missing a required tag,
-every complete test ends at $\bot$, so $x$ passes. Over $W$, choose all the
-matching tags, bottom term arguments and candidates $\{\bot\}$. The result
-$[o]$ fails the final variable test.
+Any failure at $T$ persists with just $\bot$ and at most $n$ further tags.
+Follow the failed test along the spine and retain the tags used. Every
+supplied argument still passes in the smaller set. Measure signs from the root of each type being tested. Membership
+persists under shrinking if all negative binders return their own variable,
+and under enlarging if all positive binders do. Induct simultaneously.
+Arrows swap the directions in their domains. Shrinking drops tests at
+a universal. When enlarging, the added tests succeed automatically by the
+return condition. Entering a domain on the spine reverses polarity. Thus each binder
+negative relative to that domain is positive off the spine of $T$.
+The hypothesis gives exactly the condition required for shrinking.
 
-Now $C\,x$ passes at $T$ over every subset containing $\bot$ and at most
-$n$ other tags. Any failed test over $W$ would still fail on the subset of its
-spine tags and $\bot$. Indeed each supplied argument has a domain type with
-only positive universals. Membership there persists under shrinking. This
-follows by simultaneous induction with the negative case, which reverses
-inclusion. Arrows swap directions in their domains, and a positive universal
-has fewer tests. Thus $C\,x$ passes over $W$. Typing $D$ forces $D(C\,x)$
-to pass, contradicting equality to $x$. \hfill$\square$
+\textbf{The extra test.} Prefix $i$ empty arrows to the token
+$\{o\}\Rightarrow o$ to form $q_i$. They are pairwise incomparable by
+inversion at the first differing request. Allow $\bot$ and all $[q_i]$.
+Give free variables the default tag and $\{\bot\}$. Build $x$ as the
+closure of one token along the spine of $P(T)$. At the counted binders
+request one token each, $q_n,\ldots,q_0$. Request nothing elsewhere and
+end in $o$. Missing any required tag makes every complete test return
+$\bot$. With all tags choose the matching private tags, bottom term inputs,
+and the default pair $(\bot,\{\bot\})$ at any uncounted binder.
+The final variable is free or bound by an uncounted binder. Hence $[o]$ fails.
+
+Thus $C\,x$ passes at $T$ over every set of at most $n$ private tags and
+$\bot$, hence over all tags by persistence of failure. Typing $D$ contradicts
+equality to $x$. \hfill$\square$
 
 \small
-\lean{Tags/Bound}{noEmbedding} proves Theorem 2. For $(I\To A)\To A$,
-the binder in $I$ is positive off the spine. The appendix handles this case separately.
+\lean{Returning/Bound}{exclude} uses four identical copies of the witness
+and the row version of typing in Section 6. The argument above works on a
+single copy as well.
 \newpage
 \normalsize
 {\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
 \sub{5 \quad A second test for callbacks}
 
-\normalsize For $T=(I\To A)\To A$ with free $A$, the support argument really fails.
-Give $A$ the singleton candidate $\{\bot\}$. Take the private test $p$ for
-$I$ from Section 4. With only the default tag it passes $I$. Hence the
+\normalsize Consider a test allowing every candidate at every tag.
+For $T=(I\To A)\To A$ with free $A$, the zero-tag bound then fails.
+Give $A$ the singleton candidate $\{\bot\}$. Take $p=[\{q_0\}\Rightarrow(\varnothing\Rightarrow o)]$. With only the default tag it passes $I$. Hence the
 semantic function $F(k)=k\,p$ passes $T$. With all tags,
 $k(u)=u\,[q_0]\,\bot$ passes $I\To A$, by choosing the singleton candidate
 at the binder of $I$. But $k(p)=[o]$. Thus $F$ fails a test with no spine
@@ -240,7 +255,7 @@ $T=(K\To A)\To A$ if $A$ is a free type parameter and every free
 occurrence of $A$ in $K$ is negative. This includes $K=I$ by absence.
 
 \textbf{Proof.} Give each type variable two candidates, first and late.
-The late test is the ordinary test with all tags and the late assignments.
+The late test uses all tags, all candidates at each tag and the late assignments.
 The early test requires both the late test and a local test as follows.
 \begin{itemize}
 \setlength{\itemsep}{1pt}
@@ -252,7 +267,7 @@ pair of candidates assigned to the bound variable.
 Both components contain $\bot$. To substitute a type, assign its local and
 late predicates to the variable. Induction on types proves substitution in
 both components. With all free tags set to $\bot$, typing preserves the early
-test. The late part follows from Section 4. The two abstraction rules extend
+test. The Section 4 typing argument gives the late part. The two abstraction rules extend
 the corresponding environments. Term application uses the local arrow
 condition, and type application uses the pair just described since every
 syntactic type argument has the default tag in this environment.

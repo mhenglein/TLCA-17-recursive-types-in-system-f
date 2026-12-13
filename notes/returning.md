@@ -1,6 +1,6 @@
 # When a universal returns its own variable
 
-13 December 2026 · 17-J · base 4c54d46 · proof outline
+13 December 2026 · 17-J · base 4c54d46 · ordinary proof
 
 Follow arrow results and universal bodies to the result variable. For each binder ∀X.U, check whether U ends in this occurrence of X. Count spine binders for which the answer is no. In de Bruijn syntax a binder intervening on the path increases the target index by one. P(T) adds one to the count because its binder is fresh.
 

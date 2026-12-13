@@ -288,6 +288,43 @@
       "reviews": [
         "reviews/binder.md"
       ]
+    },
+    {
+      "id": "A010",
+      "title": "Count only binders whose result lies elsewhere",
+      "status": "completed",
+      "path": "research/approaches/A010.md",
+      "owner": "17-J",
+      "next_step": "Study uniform support for ordered tuples of tags.",
+      "depends_on": [
+        "A005",
+        "A009"
+      ],
+      "evidence": [
+        "notes/returning.md",
+        "formal/FrontierResearch/Returning/Spine.lean"
+      ],
+      "reviews": [
+        "reviews/returning.md"
+      ]
+    },
+    {
+      "id": "C008",
+      "title": "Exclude carriers whose nested positive binders return their own variable",
+      "status": "established",
+      "path": "research/claims/C008.md",
+      "owner": "17-J",
+      "next_step": "Study uniform support for ordered tuples of tags.",
+      "depends_on": [
+        "A010"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Returning/Bound.lean",
+        "results/returning.md"
+      ],
+      "reviews": [
+        "reviews/returning.md"
+      ]
     }
   ]
 }

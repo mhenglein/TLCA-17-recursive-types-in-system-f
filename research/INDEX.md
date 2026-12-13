@@ -42,6 +42,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-I
   - Next: Control changes to the result of a nested binder.
 
+- [A010: Count only binders whose result lies elsewhere](../research/approaches/A010.md) (completed)
+  - Owner: 17-J
+  - Next: Study uniform support for ordered tuples of tags.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -71,6 +75,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C007: Exclusion for a closed callback carrier](../research/claims/C007.md) (established)
   - Owner: 17-I
   - Next: Control changes to the result of a nested binder.
+
+- [C008: Exclude carriers whose nested positive binders return their own variable](../research/claims/C008.md) (established)
+  - Owner: 17-J
+  - Next: Study uniform support for ordered tuples of tags.
 
 ## Experiments
 

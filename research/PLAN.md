@@ -22,3 +22,7 @@ A008 resolves K = P(A) for free A. A bound A changes the problem because a decod
 ## Binding the answer
 
 A009 handles T = ∀A. (P(A) → A) → A by allowing every candidate at the default tag and a selected extra candidate at a private tag. The fixed-answer argument depends on P(A). Test how to handle a binder whose variable is also the result of its body. Seek a uniform bound before enumerating further carrier shapes.
+
+## A stronger count
+
+A010 removes every binder returning its own variable from the count and allows such positive binders anywhere. The earlier counterexample to a stronger statement used a different set of admissible pairs. For the remaining cases, seek a uniform support lemma for nested positive binders ending at other variables. A test family is T = ∀A. ((Pⁿ(A) → A) → A), where Pⁿ denotes n iterations of P. The proof for n = 1 selects one of two private tags. For n = 2 even a projection can require an ordered pair. The bound should depend on the carrier, not on the proposed terms.
