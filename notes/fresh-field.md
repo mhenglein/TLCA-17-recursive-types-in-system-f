@@ -30,7 +30,7 @@ The first field reader is exactly [Joint.keep](../formal/FrontierResearch/Finite
 
 ## What conversion will tell us
 
-We use strong β normalization of typed System F and confluence of **untyped** βη, as in [Selinger, Lectures on the Lambda Calculus](https://www.mathstat.dal.ca/~selinger/papers/lambdanotes.pdf), Theorems 8.3 and 4.2, checked 13 December 2026. The latter application avoids assuming that every intermediate expression of the repository's [raw conversion](../formal/FrontierResearch/SystemF.lean) is well typed.
+We use strong β normalization of typed System F and confluence of **untyped** βη, as in [Peter Selinger, Lecture Notes on the Lambda Calculus](https://www.mathstat.dal.ca/~selinger/papers/lambdanotes.pdf), §8.4 Theorem 8.3 (p. 72) and §4.2 Corollary 4.1 (p. 23), read on 13 December 2026. The latter application avoids assuming that every intermediate expression of the repository's [raw conversion](../formal/FrontierResearch/SystemF.lean) is well typed.
 
 Erase ordinary abstraction annotations, but retain type arguments. Encode distinct type variables as distinct term variables disjoint from ordinary variables. Encode U→V by arr U V and ∀X.U by all (λX.U), recursively, with fresh free heads arr and all. Encode type abstraction by λ and type application by ordinary application to the type code. This translation commutes with both substitutions, by induction with fresh binders. Each generating β or η step maps to its untyped counterpart. Write ≃ for convertibility of these codes.
 
@@ -70,7 +70,11 @@ Both readings preserve typing. They commute with ordinary substitution because t
 
 ### Termination of each head computation
 
-For a forward simulation, choose the *first* expansion of Supply to use routes from the outset. Use k[N] j′ p, where j′ has the two fully applied route abstractions just described, with N as domain. Put this body under a typed abstraction applied to the displayed Supply arguments. Its β reduct is the original k[N] j p. Contract only the outer administrative redexes when simulating Supply. The result is exactly the first expansion of k[Zᵢ] jᵢ vᵢ. Likewise the three term β steps and one type β step of a route give a y with y expanded. Ordinary β steps translate directly. Each auxiliary head step now translates to one or more forward β steps in typed System F, so every individual head computation terminates. We use this first expansion throughout the proof below.
+For a forward simulation, choose the *first* expansion of Supply to use routes from the outset. Use k[N] j′ p, where j′ has the two fully applied route abstractions just described, with N as domain. Put this body under a typed abstraction applied to the displayed Supply arguments. Its β reduct is the original k[N] j p. Contract only the outer administrative redexes when simulating Supply. The result is exactly the first expansion of k[Zᵢ] jᵢ vᵢ. Likewise the three term β steps and one type β step of a route give a y with y expanded. Ordinary β steps translate directly. Each auxiliary head step now translates to one or more forward β steps in typed System F, so every individual head computation terminates. More explicitly this expansion is the application to A,h,B,g,l,k of
+
+    ΛA.λh:H A.ΛB.λg:A→B.λl:L B.λk:K B.k[N] j′ p,
+
+where both routes in j′ are the unreduced applications of ΛE.λa:E→A.λn:N.λt:H E.a (n[E] t). The saturated instruction makes this choice of expansion sufficient even if k never uses its arguments. We use it throughout the proof below. The second expansion has O, d₀ and v₀ in the corresponding places. Only conversion is needed in the second reading.
 
 ## Tracking an atomic argument
 
@@ -102,7 +106,7 @@ At the instant of that Route step in the diagnostic, the new term therefore had 
 
     Ctx[a y] : D,      a : D→Aⱼ,
 
-where Ctx is the remaining stack with a hole of type Aⱼ. It may be empty. The new y was absent from a and Ctx. Leave precisely this y free in the first reading **from that instant on**. The subsequent head calculation ending at y still translates to forward β steps by the expansion rule. It gives Ctx[a y] →* y in the ordinary typed calculus with that exception. This uses no change of a branch decision, since y was a neutral variable in the evaluator all along.
+where Ctx is the remaining stack with a hole of type Aⱼ. It consists solely of term and type applications, since no evaluation enters a binder. The new y was absent from a and Ctx. Leave precisely this y free in the first reading **from that instant on**. The subsequent head calculation ending at y still translates to forward β steps by the expansion rule. It gives Ctx[a y] →* y in the ordinary typed calculus with that exception. This uses no change of a branch decision, since y was a neutral variable in the evaluator all along.
 
 Write W for the first reading of Aⱼ. This type was fixed before D. The displayed reduction gives typed maps a:D→W and c′ = λw:W.Ctx[w] : W→D with c′(a y) →* y for fresh y. Other free variables may have types depending on D. Substitute D := W→W throughout, including in their types. With z = λw:W.(c′ w) w the term z (a z) reduces in a positive number of β steps to (c′ (a z)) (a z) and then back to z (a z). This contradicts strong normalization.
 
@@ -126,7 +130,7 @@ Let zᵢ be the interpreted second reading of eᵢ. The initial value is `Fresh.
 
     zᵢ = grow(zᵢ₊₁).
 
-This contradicts `Fresh.noTrace`. To see why its hypothesis on the initial value holds, abstract the field type, the map d, v and p as in `Fresh.param`. Every type application inside this program is at a type variable. Thus it passes the policy requiring membership of w whenever the chosen type is N. Instantiate the outside variable at O ≠ N, with bottom inputs. This proves that w itself passes. Rigidity of N now admits arbitrary instantiations for the typed recursor. The empty-list observation always succeeds. The [accessibility argument](../formal/FrontierResearch/Joins/Criterion.lean) makes the initial value accessible, excluding an infinite chain of its children.
+This contradicts `Fresh.noTrace`. To see why its hypothesis on the initial value holds, abstract the field type, the map d, v and p as in `Fresh.param`. Every type application inside this program is at a type variable. Thus it passes the policy requiring membership of w whenever the chosen type is N. Instantiate the outside variable at O ≠ N, with bottom inputs. This proves that w itself passes. Rigidity of N now admits arbitrary instantiations for the typed recursor. The empty-list test on the map always succeeds. The gate still tests the type tag. The [accessibility argument](../formal/FrontierResearch/Joins/Criterion.lean) makes the initial value accessible, excluding an infinite chain of its children.
 
 ## Extent of the claim
 
