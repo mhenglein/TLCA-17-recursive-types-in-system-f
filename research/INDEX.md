@@ -6,9 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-- [A001: Source contract and prior answers](../research/approaches/A001.md) (active)
+- [A001: Source contract and prior answers](../research/approaches/A001.md) (completed)
   - Owner: 17-A
-  - Next: Check original interpretation clauses when the full text is available.
+  - Next: Recheck later citations and the exact scope before any priority claim.
 
 - [A002: A particular self-retraction](../research/approaches/A002.md) (completed)
   - Owner: 17-B integrator
@@ -118,6 +118,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AB
   - Next: Study a polymorphic argument inside the body and test whether changing one binder at a time suffices.
 
+- [A029: Compare complete spine observations with tests missing a private tag](../research/approaches/A029.md) (completed)
+  - Owner: 17-AC
+  - Next: Identify which tests still need a finite bound when a quantified argument can itself distinguish infinitely many values.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -203,6 +207,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C022: No open case programs at the Church type or any arrow and P body under one answer binder](../research/claims/C022.md) (established)
   - Owner: 17-AB
   - Next: Replace the finite count when an argument is independently quantified.
+
+- [C023: No open case operations on prenex position types or with positive P inputs on the spine](../research/claims/C023.md) (established)
+  - Owner: 17-AC
+  - Next: Handle a spine input with its own result binder, such as the Church numeral type.
 
 ## Experiments
 

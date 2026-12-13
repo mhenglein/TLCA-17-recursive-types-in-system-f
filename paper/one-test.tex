@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. Theorem 16 excludes every such case program at the Church numeral type. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 gives a conditional construction from a single case rule. Theorems 16 and 17 exclude such programs at every prenex position type and some nested types. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -60,8 +60,10 @@ Then $D=R[P(T)]\,g:T\To P(T)$ satisfies
          =\Lambda B.\,x[B]=x.
 \]
 The last two steps use term $\eta$ and type $\eta$, respectively.
-This is why the earlier $\beta$-only obstruction [2] does not settle this test.
-The proof needs only this instance of the computation rule.
+In [2], Corollary 17 excludes Fold and Unfold by $\beta$ alone.
+Proposition 5 uses $\beta\eta$ to connect them to $R$. Our direct step
+needs just the computation above. The general $\beta\eta$ obstruction
+is their Conjecture 18.
 
 \newpage
 {\color{lake}\small\textsf{TLCA 17 \quad / \quad ONE TEST FOR MENDLER RECURSION}}
@@ -115,7 +117,7 @@ Lean uses a \lean{Model}{filter model} to separate variables. The \href{\repo/bl
 \medskip
 [1] H. Geuvers, \href{https://www.cs.ru.nl/~herman/PUBS/BRABasInf_RecTyp.pdf}{Inductive and Coinductive Types with Iteration and Recursion} (1992), pp.~20--21, giving Mendler's 1987 rules.
 
-[2] Z. Sp\l awski and P. Urzyczyn, \href{https://doi.org/10.1145/317636.317789}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See also the \href{\repo/blob/main/sources/README.md}{source audit}.
+[2] Z. Sp\l awski and P. Urzyczyn, \href{https://github.com/mietek/et-lang/blob/e43a5a8f8e4a242319d9dc3f3a62d19bbcb863cb/doc/pdf/splawski-1999.pdf}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See \href{\repo/blob/main/sources/icfp99.md}{source notes on pp.~4--5, 11}.
 
 [3] L. R\'egnier and P. Urzyczyn, \href{https://arxiv.org/abs/cs/0212005}{Retractions of Types with Many Atoms}, corrected version (2002), pp.~1--3, 13--15.
 
@@ -1123,7 +1125,7 @@ Define them by
 \]
 Both sides of $J[A]\,k\,(W\,p)=k[M]\,(J[A]\,k)\,p$ reduce to the same
 term. This is the base-kind instance of
-\href{https://www2.tcs.ifi.lmu.de/~abel/tcs04.pdf\#page=27}{Abel, Matthes and Uustalu,
+\href{https://www.cse.chalmers.se/~abela/tcs04.pdf\#page=27}{Abel, Matthes and Uustalu,
 Section 3.6, Lemma 1}. The step gets the same $p$ and the exact recursive
 call. Section 1 also requires a map $X\To M$. Could other programs
 at $M$ give a constructor with a left inverse?
@@ -1336,6 +1338,7 @@ reconstructed input to $f$. The authors explicitly note that the maps
 used there do not cancel by $\beta\eta$.
 
 \textbf{From the 1987 rule.} Take $G(X)=\forall A.A\To(X\To A)\To A$.
+The two arrow domains on the path to $X$ give positive polarity.
 With a closed carrier $N$ and constructor $C_G$, put $z=C_G\,(\Lambda A.\lambda u\,v.u)$
 and $s\,n=C_G\,(\Lambda A.\lambda u\,v.v\,n)$, where $u:A$ and $v:N\To A$.
 Set $h=\lambda a:E.\lambda f:N\To E.\,R_G[E]\,g$ with local step
@@ -1462,4 +1465,123 @@ contradicting nonemptiness. Finitely many rows force a repeat. \hfill$\square$
 \lean{Positions/Bound}{impossible} and \lean{Positions/Bound}{oneAtATime}
 check the proof and controls. The count has no general justification
 for other quantifiers inside $U$.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{25 \quad Testing several binders together}
+For $\forall A.\forall B.A\To A$ the second binder is unused. Still, supply
+two different tags. We will test both orders, keeping the answers to
+$12$ and $21$ while discarding the answers to $11$ and $02$. Tracking
+which tags were used lets us count just the tests that matter.
+
+\textbf{Theorem 17.} Follow the spine of a closed type $N$. At each arrow
+$V\To W$ on it, require $V$ to be a body as in Section 6 and all its
+quantifiers to be positive \emph{within $V$}. No closed programs satisfy
+the equations of Theorem 15 with $M=N$.
+
+This includes every prenex type. Arrows and binders may alternate.
+For example, the type
+\[
+                    \forall A.A\To\forall B.P(A)\To B\To A
+\]
+has a closed inhabitant returning the first term argument. The binder
+for $B$ lies below an arrow and is outside the grammar of Theorem 16.
+
+\textbf{Proof.} Let $k$ be the number of spine binders. Closedness implies
+$k\ge1$ since some binder supplies the final variable. Use the binary
+relations of Section 23. At tag $0=\bot$ admit every candidate. For $1\le i\le k$ write $i$ for the private tag $[q_{i-1}]$ of Section 4.
+At these tags admit only the emptiness relation
+$Q$. Write $F$ for the resulting relation at $N$. There are also $k$
+reduced policies, each omitting one private tag. They all respect typing.
+
+\textbf{Trace lemma.} Follow the spine, picking allowed tags and candidates
+at binders and related pairs of inputs at arrows. Check the final candidate.
+Every failure has such a trace by successively taking witnesses to the
+failed universal tests. Only spine choices count, even for unused binders.
+On dropping a tag absent from that list, all chosen inputs stay related.
+Indeed, a type with only positive binders keeps all related pairs under
+restriction. With only negative binders the reverse inclusion holds.
+Induct as in Section 4. A quantifier loses tests and an arrow reverses
+the direction on its domain. Fix the assignments already made.
+
+Thus if a pair passes every reduced policy, any failed test of $F$ must
+use all $k$ private tags. Call such a list of choices \emph{complete}.
+Each private tag then occurs once and $0$ never occurs. In particular,
+the final test is $Q$.
+
+Let $J$ restrict the spine choices of $F$ to private tags, still allowing
+repetitions. Keep the full test inside each arrow input. Then $J$ has
+finitely many rows. All variables assigned so far use $Q$. Each input
+body has finitely many rows by induction. A variable has two. Use the
+arrow count in Section 6. At $P(V)$ the fresh binder cannot affect the
+result test on $V$. At $0$ the total domain already tests all input
+pairs, hence implies every other choice. At private tags the domain
+is $Q$. Intersect these $k+1$ arrow tests after application to each tag.
+On the spine each binder intersects just $k$ tests. This argument would
+fail for a fresh variable also used in the result.
+
+\small
+\lean{Markers/Shape}{Shape}, \lean{Markers/Shape}{prenex},
+\lean{Markers/Count}{finite}, \lean{Markers/Trace}{trace} and
+\lean{Markers/Transfer}{upgrade} check this reduction.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{26 \quad Keeping exactly the complete observations}
+\textbf{The mask.} Each detector $d_i(V)$ is a raw model value, defined
+along the spine of $V$. At a variable it is $\bot$. At an arrow it ignores
+the argument and returns the tail detector. At a binder it does the same,
+joining $H$ to the result if its argument contains $q_{i-1}$. This takes
+one finite request. On allowed tags the guard fires just at $i$.
+Since $H$ absorbs every further application, induction on the spine gives
+$d_i(N)\,L=H$ if $i$ occurs in the tag list of the call $L$, and $\bot$
+otherwise. This includes unused binders and skips all arrow inputs.
+
+Set $m(x)=x\cap\bigcap_{i=1}^k d_i(N)$. Application distributes over
+binary intersections of closed values. Two requests for the same
+output token on one argument can be joined by concatenating their
+lists, since enlarging a request preserves membership by entailment.
+The converse uses the same request twice. Iterating along $L$ gives
+$m(x)\,L=x\,L$ for complete calls and $\bot$ otherwise. Hence $m$
+preserves $F$ and any masked pair passes every reduced policy. For a
+pair passing all reduced policies, $F$ on its masks implies $F$ on the
+pair. Any failure would be complete and survive masking.
+
+\textbf{A nonempty response.} Compare $s\,\bot$ to itself. At $(\bot,\bot)$
+admit every candidate. At positive indices $i$ pair $H$ on the left with
+tag $i$ on the right, admitting only $Q$. Typing holds since type
+variables supply assigned pairs and compound types the default pair.
+The bottom pair passes $N$ by induction. Use only indices $k,\ldots,1$
+on the spine and $H,H$ at arrows. These inputs pass by induction on
+bodies. Free variables have $Q$ and $H$ ignores arguments. Even at a
+local $P$ with arbitrary domain candidate only its result matters.
+On the left, $s\,\bot\ne\bot$ by both laws (Section 22). Induct on the
+spine. At a variable the response is unchanged. At either an arrow or
+a binder apply to $H$, preserving closure and nonemptiness by the
+single-application test of Section 23, then use the induction hypothesis.
+The right response is therefore nonempty by $Q$. These right inputs also give a complete test against
+themselves in $F$. Monotonicity gives $\neg F(\bot,m(s\,v))$ for every $v$.
+
+\textbf{Descent.} Put $v_0=\bot$, $v_{i+1}=m(s\,v_i)$. Each stage passes
+$F$ against itself by induction. Every pair passes the reduced policies
+since $m(\bot)=\bot$. Related successors give related unmasked
+successors by typing of $s$ under the reduced policies and the mask lemma.
+If the predecessors fail $F$, fix the two complete lists $L,K$ witnessing
+failure, \emph{including their type tags}. Then $F(x,y)$ implies
+$Q(x\,L,y\,K)$. Use the branches of Section 24 ignoring $P(O)$, with
+outputs at $O$ guarded by $q_0$. At private tag $1=[q_0]$ they return
+$x\,L,y\,K$. At every other allowed tag they return bottom. Thus they
+are related at $N\To E$. Apply $h$ with bottom base and these branches.
+The successor law, bottom at $P(O)$ and tag $1$ recover the failed bit.
+
+Hence related successors give related predecessors. Finiteness forces
+equal $J$ rows at $i<j$. Since $F$ implies $J$, self-relation at $j$
+gives $J(v_i,v_j)$. The reduced policies handle all remaining tests
+by Section 25, so $F(v_i,v_j)$. Descent gives $F(\bot,v_{j-i})$,
+contradicting nonemptiness. \hfill$\square$
+
+\small
+\lean{Markers/Cut}{maskCall}, \lean{Markers/Live}{live},
+\lean{Markers/Reflect}{undo}, \lean{Markers/Bound}{impossible}
+and \lean{Markers/Example}{masks} check the argument.
 \end{document}

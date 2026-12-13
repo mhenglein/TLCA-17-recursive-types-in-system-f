@@ -15,7 +15,7 @@ The checker builds the Lean library, compares named declarations to [the exact a
 - The carrier bound uses a different interpretation of type application. [Meaning](FrontierResearch/Tags/Meaning.lean) passes an extra tag. [Conversion](FrontierResearch/Tags/Conversion.lean) validates βη under arbitrary closed values. [Typing](FrontierResearch/Tags/Typing.lean) interprets all quantified instantiations. [Spine](FrontierResearch/Tags/Spine.lean) bounds the support of failure. [Witness](FrontierResearch/Tags/Witness.lean) needs one more tag. [Bound](FrontierResearch/Tags/Bound.lean) combines the results.
 - [Public declarations](FrontierResearch.lean) include inhabited identity and reverse embeddings, a capture check and negative controls. The proof of separation uses a filter model instead of invoking confluence. The standard Lean axioms listed in the inventory pertain to the metatheory. There are no admitted object-language rules.
 
-The proofs concern one strictly positive scheme. Each negative result restricts either the carrier or the two programs. No result removes both restrictions.
+The main embedding test uses the strictly positive P. The later case test also follows from the positive operator G by an [ordinary derivation](../sources/stream.md). The Lean results there begin with two open equations. The negative results leave arbitrary carriers and unrestricted programs together open.
 
 ## A nested callback
 
@@ -96,3 +96,9 @@ The proofs concern one strictly positive scheme. Each negative result restricts 
 ## Can one keep the same type of positions?
 
 [Relation](FrontierResearch/Positions/Relation.lean) checks unrestricted typing with two tags. [Body](FrontierResearch/Positions/Body.lean) counts the possible observations and shows that lists of arguments detect every failure. [Mask](FrontierResearch/Positions/Mask.lean) makes every step from bottom nonempty. [Reflect](FrontierResearch/Positions/Reflect.lean) uses the open successor law to recover any such observation. [Bound](FrontierResearch/Positions/Bound.lean) forces a repeated row. The conclusions `no_body_case` and `no_church_case` quantify over all three programs. The `case_laws_separately` control keeps the Church type, zero and step fixed while using different case programs for the two laws.
+
+## Several spine binders
+
+[Binary typing](FrontierResearch/Positions/Relation.lean) allows independent left and right tag values at a common index. The two-tag proof uses identical tags. [Shape](FrontierResearch/Markers/Shape.lean) gives the new grammar and the inclusion of all prenex types. [Cut](FrontierResearch/Markers/Cut.lean) keeps all orders of private tags. [Trace](FrontierResearch/Markers/Trace.lean) extracts a failed test. [Count](FrontierResearch/Markers/Count.lean) and [Transfer](FrontierResearch/Markers/Transfer.lean) reduce the contradiction to a finite set of rows. [Live](FrontierResearch/Markers/Live.lean) compares greatest and private tags to preserve nonemptiness. [Reflect](FrontierResearch/Markers/Reflect.lean) and [Bound](FrontierResearch/Markers/Bound.lean) conclude by descent. See `no_spine_case` and `no_prenex_case`.
+
+[Examples](FrontierResearch/Markers/Example.lean) check an unused binder, both orders of two tags, repetition, omission, a closed term with a binder under an arrow and a position type outside the grammar. See `interleaved_case_control` and `marker_control`.

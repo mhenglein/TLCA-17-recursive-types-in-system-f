@@ -4,15 +4,17 @@
     {
       "id": "A001",
       "title": "Source contract and prior answers",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A001.md",
       "owner": "17-A",
-      "next_step": "Check original interpretation clauses when the full text is available.",
+      "next_step": "Recheck later citations and the exact scope before any priority claim.",
       "depends_on": [],
       "evidence": [
         "sources/README.md",
         "research/problem.md",
-        "sources/geuvers.md"
+        "sources/geuvers.md",
+        "sources/mendler.md",
+        "sources/icfp99.md"
       ],
       "reviews": [
         "reviews/first-reading.md"
@@ -957,6 +959,53 @@
       ],
       "reviews": [
         "reviews/positions.md"
+      ]
+    },
+    {
+      "id": "A029",
+      "title": "Compare complete spine observations with tests missing a private tag",
+      "status": "completed",
+      "path": "research/approaches/A029.md",
+      "owner": "17-AC",
+      "next_step": "Identify which tests still need a finite bound when a quantified argument can itself distinguish infinitely many values.",
+      "depends_on": [
+        "C013",
+        "C021",
+        "C022"
+      ],
+      "evidence": [
+        "notes/markers.md",
+        "formal/FrontierResearch/Positions/Relation.lean",
+        "formal/FrontierResearch/Markers/Cut.lean",
+        "formal/FrontierResearch/Markers/Shape.lean",
+        "formal/FrontierResearch/Markers/Count.lean",
+        "formal/FrontierResearch/Markers/Trace.lean"
+      ],
+      "reviews": [
+        "reviews/markers.md"
+      ]
+    },
+    {
+      "id": "C023",
+      "title": "No open case operations on prenex position types or with positive P inputs on the spine",
+      "status": "established",
+      "path": "research/claims/C023.md",
+      "owner": "17-AC",
+      "next_step": "Handle a spine input with its own result binder, such as the Church numeral type.",
+      "depends_on": [
+        "A029"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Markers/Transfer.lean",
+        "formal/FrontierResearch/Markers/Live.lean",
+        "formal/FrontierResearch/Markers/Reflect.lean",
+        "formal/FrontierResearch/Markers/Bound.lean",
+        "formal/FrontierResearch/Markers/Example.lean",
+        "formal/FrontierResearch.lean",
+        "results/markers.md"
+      ],
+      "reviews": [
+        "reviews/markers.md"
       ]
     }
   ]

@@ -8,13 +8,15 @@
 
 A box holds a function. Give the function a type B and a value of that type and it returns another box. Can we pack a function and read it back unchanged, even when we know nothing about it?
 
-Régnier and Urzyczyn propose this test. Write T for the box type and P(T) for ∀B. B → T. A definition needs two System F maps
+Régnier and Urzyczyn propose this test. Write T for the finite System F type of a box and P(T) for ∀B. B → T. An implementation of the open Mendler computation gives two maps with no free term variables.
 
 ```text
 C : P(T) → T          D : T → P(T)          D (C x) =βη x
 ```
 
-The equation holds on a variable. It follows directly from [Mendler’s step](sources/geuvers.md) by using the predecessor and ignoring the recursive call. We never assume C (D y) = y.
+The equation holds on a variable. It follows directly from [Mendler’s step](sources/mendler.md) by using the predecessor and ignoring the recursive call. We never assume C (D y) = y.
+
+[Spławski and Urzyczyn 1999](sources/icfp99.md) rule out Fold and Unfold by β alone. Their translations between that system and Mendler’s recursor use βη. They state the βη obstruction as Conjecture 18. Here equality allows both term and type βη, and no extra equations.
 
 ## Which boxes can we exclude?
 
@@ -73,6 +75,8 @@ The [iterator example](formal/FrontierResearch/Height/Iterator.lean) passes this
 Suppose a type N has a zero, a successor and a case operation that returns the original predecessor to a branch. The rule must work even when the predecessor is an open variable. [Theorem 15](research/claims/C021.md) uses just one result type for that operation. It stores a type and a value at the front of a sequence. The tail then goes to the original polymorphic function. If positions keep the same type N, this gives the requested pair for one carrier. The proof is conditional. It also shows why the usual Church successor fails.
 
 [Theorem 16](research/claims/C022.md) rules out every choice of the three programs at the Church numeral type. The same proof covers N = ∀A.U when U is built from variables, arrows and P and ends at A. A case operation must preserve enough information to recover the predecessor on a variable. Testing only closed numerals would miss this condition.
+
+[Theorem 17](research/claims/C023.md) excludes every closed position type whose quantifiers all come first. It also covers some types with intervening arrows, such as ∀A.A→∀B.P(A)→B→A. The argument uses one marker per quantifier on the result spine. If a test misses a marker, we can drop it. If all markers occur, only finitely many different observations are needed.
 
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
