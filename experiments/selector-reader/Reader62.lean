@@ -1,7 +1,8 @@
-import FrontierResearch.SelectorReader.Pairing
+import FrontierResearch.SelectorReader.Control
+import FrontierResearch.FiniteSpecialisation.Joint
 import FrontierResearch.FiniteSpecialisation.Separation
 
-/-! Cross-check against #62 at 202f630ccd23d90bad70c5cc34a4f724388ec625.
+/-! Cross-check against #62 at 1a6ffa9a2140003fddf0d4f343b21278bdfa98a2.
 This test is external to the import tree. See results/selector-reader/verification.md. -/
 namespace F17.SelectorReader.Reader62
 open FiniteSpecialisation
@@ -37,6 +38,23 @@ theorem underPolicy (p : Bool) {W} (s : accepts W W) {i q} (o : Ty.ok 0 i) (h : 
   ⟨SelectorReader.typed s o h (FiniteSpecialisation.typed p).1,
    SelectorReader.typed s o h (FiniteSpecialisation.typed p).2⟩
 
+def Pass (p : Bool) (W : Policy) (i) :=
+  holds W (.arr (R p (T p)) (T p)) initial (raw i (C p)) ∧
+  holds W (.arr (T p) (R p (T p))) initial (raw i (D p))
+
+theorem beforeAfter (p : Bool) (k : Keys Carrier.M) :
+    Pass p policy k.a ∧ Pass p (after k (start k.a Programs.codeM)) k.a := by
+  have a := policies k Carrier.freeM Carrier.okM Carrier.safeM Carrier.covered Programs.codeHas
+  exact ⟨underPolicy p a.1 k.okA (outside k.freeA smallGood),
+    underPolicy p a.2.2 k.okA (admitted k.freeA k.neA smallGood)⟩
+
+/-- The later joint witness on #62 passes both weaker laws in this model.
+Its failure of safety prevents invoking noRule at this carrier. -/
+theorem joint {ξ ρ} (g : Valid ξ) (r : Valid ρ) :
+    val Joint.testD ξ ρ = ρ 0 ∧ val Joint.lhs ξ ρ = val Joint.rhs ξ ρ ∧
+    ¬ Diagonal.check true Joint.N :=
+  ⟨sound Joint.split g r,sound Joint.iterateLaw g r,Joint.unsafeCarrier.2⟩
+
 theorem quantified {c r input f} (hc : Has 0 [] c (.arr input (T true)))
     (hr : Has 0 [] r (Interaction.recursion (T true) f)) : ¬ Algebra.Law (T true) c r := by
   apply noRule _ _ _ hc hr
@@ -58,6 +76,8 @@ theorem noFullLaw (p : Bool) {c r input f} (hc : Has 0 [] c (.arr input (T p)))
 #print axioms paired
 #print axioms bothReaders
 #print axioms underPolicy
+#print axioms beforeAfter
+#print axioms joint
 #print axioms quantified
 #print axioms boolOutside
 #print axioms noFullLaw
