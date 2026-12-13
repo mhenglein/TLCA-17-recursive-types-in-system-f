@@ -2,7 +2,7 @@
 
 13 December 2026 · [issue 50](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/50) · [statement and argument](../../notes/child-transform.md) · [prior result C040](../../research/claims/C040.md)
 
-**Ordinary proof, pending integration review.** At N(W) with a word reader, even a handler transformation using n,b,l,x cannot give both open case equations in the displayed family. A direct call through l fails the successor equation alone. The builder may change the hidden type. The argument does not cover arbitrary N→N programs. It does not decide TLCA 17.
+**Ordinary proof, pending integration review.** At N(W) with a word reader, even a handler transformation using n,b,l,x cannot give both open case equations in the displayed family. A direct call through l fails the successor equation alone. The builder may change the hidden type. More generally the supplied call on fresh arguments must have the handler as its head. With an arbitrary builder, resolving that remaining case is equivalent to the question about all successors at N. This extension is also an ordinary proof. It does not decide TLCA 17.
 
 The proof tracks a single call while the outer handler is being computed. It then transfers two uses of that same handler to a case operation at W. Both steps are on paper. The Lean endpoint allows the remaining free variable of type P(O). Internal readers challenged the treatment of copied calls and the freshness of the word test in earlier drafts. The current argument records definitions at each call and uses a fresh type for each comparison. These steps still merit review.
 
@@ -14,10 +14,10 @@ Run from the repository root. The [runner](../../experiments/child-transform/che
 python3.12 experiments/child-transform/check.py
 ```
 
-Python 3.12.5 and 3.13.14 gave byte-identical output. Both comparisons agreed on all 67 fixtures, with 48 equal pairs and 19 distinct pairs. The final JSON line was
+Python 3.12.5 and 3.13.14 gave byte-identical output. Both comparisons agreed on all 84 fixtures, with 61 equal pairs and 23 distinct pairs. The final JSON line was
 
 ```json
-{"status": "PASS", "summary": "67 typed checks matched expected outcomes", "checks": 67, "contractions": 1402, "limit": 20000, "untyped_visits": 43197, "untyped_limit": 100000}
+{"status": "PASS", "summary": "84 typed checks matched expected outcomes", "checks": 84, "contractions": 1528, "limit": 20000, "untyped_visits": 47087, "untyped_limit": 100000}
 ```
 
 | Control | Open zero | Open successor |
@@ -27,10 +27,11 @@ Python 3.12.5 and 3.13.14 gave byte-identical output. Both comparisons agreed on
 | Read the word at the result type | Equal | Distinct |
 | Reader using all four inputs | Equal | Distinct |
 | Builder returning the call, identity successor | Distinct | Equal |
+| Follow a call returning b, changing the base, using n or running x at A→A | Equal | Distinct |
 
-The two-letter attempt passes on three closed children. An open word in a leaf already distinguishes the results. The full recursion attempt at G takes both maps. Its computation differs on a variable and separately on each injection, including a successor with a variable child. These are individual conversion checks. They do not prove the uniform exclusion.
+The two-letter attempt passes on three closed children. An open word in a leaf already distinguishes the results. The full recursion attempt at G takes both maps. Its computation differs on a variable and separately on each injection, including a successor with a variable child. The representation of a variable v:N→N returns v by βη. These are individual conversion checks. They do not prove the uniform exclusion.
 
-In separate in-memory copies, setting either evaluator limit to zero gave `UNKNOWN`. Requiring 68 checks gave `FAIL`. Changing the expected bypass zero answer to equality gave `FAIL`. A timeout or an exhausted bound is inconclusive.
+In separate in-memory copies, setting either evaluator limit to zero gave `UNKNOWN`. Requiring 85 checks gave `FAIL`. Changing the expected bypass zero answer to equality gave `FAIL`. A timeout or an exhausted bound is inconclusive.
 
 ## Lean checks
 

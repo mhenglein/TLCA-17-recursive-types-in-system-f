@@ -15,7 +15,7 @@ The branch advanced by fast-forward to [deff940](https://github.com/mhenglein/TL
 
 ## Result
 
-**Ordinary proof.** No successor in the family below satisfies both open case equations. The direct version fails the successor equation alone. The transformation and the word reader can each depend on the enclosing child, the call argument, the base and the original handler. There is no assumed flag, prefix, decoder or bound on instantiations. This extends parts 2 and 3 of [C040](../research/claims/C040.md) at reader type W. We do not vary that type in the exclusion.
+**Ordinary proof.** No successor in the family below satisfies both open case equations. The direct version fails the successor equation alone. The transformation and the word reader can each depend on the enclosing child, the call argument, the base and the original handler. There is no assumed flag, prefix, decoder or bound on instantiations. This extends parts 2 and 3 of [C040](../research/claims/C040.md) at reader type W. We do not vary that type in the exclusion. [Step 4](#4-how-general-can-the-supplied-call-be) also lets the call change its base and identifies the remaining head of an unrestricted call.
 
 Use Church-style System F and open term and type βη. All the programs in the statement are closed. K(A) is the channel called J(W,A) in issue 47. Here J names the program that builds a handler.
 
@@ -231,6 +231,50 @@ The two transfers give H b f z₀ = b and H b f (push w) = f w. These are exactl
 
 The Lean endpoint allows **any** extra term context Γ and any closed carrier from the grammar of C022. It uses the carrier itself as answer. At bottom values for Γ, the second equation with the identity branch makes the step reflect the full binary test. By [strictOfReflects](../formal/FrontierResearch/ChildTransform/Point.lean) any typed endomorphism reflecting that test preserves bottom. Indeed, iterate the operation that masks the input, applies the endomorphism and reads its private slice. Two stages have equal rows. Restore the missing default comparisons with the reduced policy, then descend by reflection to compare bottom with a positive stage. The empty response forces the step on bottom to be empty. Both equations together contradict this by monotonicity, using bottom as base and the greatest value as branch. The proof works even when Γ has no closing substitution.
 
+## 4. How general can the supplied call be?
+
+There is a stronger necessary condition. Replace `λx:N. x[A] b (T[A] n b l x)` in the statement by **any** `Q[A] n b l` for closed
+
+```text
+Q : ∀A.N→A→K(A)→N→A .
+```
+
+If both cases hold, the β-normal form of `Q[B] n u l x` on fresh variables must start with **l**. For direct J this is necessary for the successor equation alone. In particular, changing the base of the recursive call as well as its handler cannot help. This also covers a call headed by n in place of x, or by a child instantiated at a compound result type.
+
+Here are the changes to the proof. At the atom B the only possible heads are u, n, x and l.
+
+* The u case is exactly the constant call `λ_:N.u`. Use it directly in S, omitting q. There is then no source for the required n spine, since the residual δ was excluded independently of q. The induction on C arguments simply omits the q case.
+* In the n and x cases keep q, replacing its definition under `(*)` by `q[B] u l y ↦ Q[B] n u l y`. The head analysis is unchanged up to the length test. Either n is applied to at least three arguments or y, a neutral after substitution, gets at least three more. No such head can produce the exact f spine. To produce `n[A] b k`, the normalized body of Q must have exactly three eliminations, so its first instance is B. The instance of q must therefore be A with no further eliminations. For head x, its C argument must reduce to i. For head n, **any** C argument is possible. The reader argument excluding δ still works since every C argument under `(*)` remains neutral with head distinct from k.
+
+Thus in these last two cases the only bodies still to exclude are
+
+```text
+n[B] (U[B] n u l x) (T[B] n u l x)
+x[B] (U[B] n u l x) (T[B] n u l x)
+```
+
+with U of the same type as Q and T as in the main statement. This notation just abstracts the two argument subterms over the indicated variables.
+
+In the tracking argument stop at `rⱼ y` without reducing y. Keep the same arguments u,l recorded at the invocation. The decoded endpoint now gives `T[A] n u* l* y* = k`. The bare y may mention the fresh names of this invocation. We must keep its **fully decoded** version in this equation.
+
+For any type D put `Pₚ(D) = p[I] id_I [D]`, with I as in step 1. Specialize n to Pₚ(N), a to Pₚ(E) and f to Pₚ(N→E). Close Z as before. Write U₀,L,Y₀ for the resulting `u*,l*,y*`. All have only A,b,k,p available. The image Y₀ has neutral head p. Indeed, in the earlier induction every head i,a,f,p now gives a p head directly. A q or δ head either starts at the specialized n or applies a smaller C argument to further inputs. Thus
+
+```text
+T[A] Pₚ(N) U₀ L Y₀ = k .
+```
+
+In the **other** decoding, leave rⱼ,tⱼ free and use the constant reader as before. Replace rⱼ by `λ_:N.r c` after specializing C to N. The endpoint becomes r c regardless of the argument. The left side is
+
+```text
+(J[A] U₀ L)[N] (λ_:N.r c) (λ_:N.o) Pₚ(N) .
+```
+
+The earlier arguments U₀,L do not contain rⱼ,tⱼ. This is why the two decodings retain exactly the same L. Removing the builder still gives `L[V] R₀ D₀ y₀ = r c`. Indeed the open macro with head q or δ would still have head n after `(*)` in context B,u,l,n, and head u is still constant. For the surviving l head, specialize u to U₀ before substituting L for l. In the direct case removal needs no head test.
+
+Only the unary contradiction in step 2 needs adjustment. The p-headed inputs Pₚ(N) and Y₀ pass their tests by inertness. U₀ passes at A because it cannot equal goal, whose normal form contains the fresh x:X. If L passed, typing T would again make k pass. The two transfers and the word contradiction now apply unchanged.
+
+With unrestricted J the remaining question for an l head is equivalent to asking for **any** successor at N satisfying both equations. In one direction the displayed family already gives a successor. In the other, any successful s must have l head in `s n[B] u l` by the two Lean head exclusions. Use `Q[B] n u l x = s n[B] u l`, let J return the supplied call on its hidden argument and take any constant reader. The resulting successor equals s by βη. This does not construct a successful s.
+
 ## Examples and limits
 
 The [program checks](../experiments/child-transform/check.py) use two ways of recording a bit. The bit is true when both n and x take the zero branch of the test `t[Bool] true (ΛY.λg m y.false)`. Either child can change it. The transformation hands l a reader that packs each word together with the bit. The outer reader returns stop. The case operation on t uses `t[E] a` and a handler returning f applied to a reconstruction of t. The reconstruction runs t at A,b with a probe in place of k. On stop the probe calls its recursive argument. Otherwise it passes k the supplied reader with each code unpacked. This is the same design as the [first adapter](positive-encoding.md), except the code now depends on the child. Both examples also test a builder that passes the word as the hidden child, the identity as reader and the original call result as a constant.
@@ -238,6 +282,7 @@ The [program checks](../experiments/child-transform/check.py) use two ways of re
 * **Changed type.** Use V = ∀B.B→(W→Bool→B)→B. Take the two injections for stop and pack. Project the word by applying a code at W with default nil and branch `λw t.w`. Unpacking a marked input returns the original word even when the bit is unknown. Both open equations hold, with s:N→N(V). This is outside the theorem.
 * **Same type.** Use nil as stop. Pack w as L(L w) or L(R w) according to the bit, with the outer L outside the Boolean choice. Test emptiness by a fold. Drop the two letters with two applications of the pair fold of issue 47. Zero and three sample children pass, including the zero child. In the other two the reader is constant at nil or L(R nil). Replacing the constant with a free word fails. So does a free child. The two drops compute on closed prefixes but leave a fold on an open input.
 * **Read a word at A.** A separate attempt reaches `n[A] b` through the word. The remaining handler is `ΛY.λg m y.g y` instead of k. Another reader has a fixed left prefix and a neutral tail that uses all four inputs, including l. The prefix test succeeds and the open successor equation fails.
+* **Arbitrary call.** Use an outer handler that follows its call once to recover the child. With direct J this fails on a variable for four supplied calls. They return the base, run x with a changed base and handler, run n with a changed handler, or run x at A→A then apply the result to b. The separate representation in step 4 returns an arbitrary open v:N→N unchanged. This checks only that representation.
 * **Recursion.** At fixed N take `C p = p[N] c s`. Try to implement `R[Y] g t` by running t at Y. At zero call g at O with the two eliminations from O and the zero injection. At a successor use the recovered child as a constant map and pass the supplied recursive call. This is typed. On a variable p:G(N), the left side `R[Y] g (C p)` is headed by p. The required `g[N] id_N (R[Y] g) p` is headed by g. The two injections fail separately too. The zero instance uses O rather than N. For the open successor a constant map cannot be the identity on a fresh argument.
 
-The [verification record](../results/child-transform/README.md) separates these concrete checks from the Lean results and the ordinary proof. No successful equal-carrier program or local P retraction was found. The theorem leaves successors outside the displayed factorization open. For example, can every viable handler-headed successor at N be reduced to this form when its supplied call may instead be **any** function of the hidden input? The [original question](../research/problem.md) quantifies over other representations as well.
+The [verification record](../results/child-transform/README.md) separates these concrete checks from the Lean results and the ordinary proof. No successful equal-carrier program or local P retraction was found. The remaining question at N is whether a call headed by l can work. Even for direct J, can such a call transmit an entire handler through the new l invocation and still allow the stop case? The [original question](../research/problem.md) quantifies over other representations as well.

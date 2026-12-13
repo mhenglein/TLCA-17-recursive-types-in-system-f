@@ -52,13 +52,18 @@ def repack(q):
             lam(y, lambda x: at(k, q, const(q, call(r, x)), identity(q), call(d, x)))))))))
 
 
-def successor(q, change, read, builder=None):
+def supplied(q, make_call, read, builder=None):
     def use(a, b, k):
         return k if builder is None else at(builder, a, b, k)
 
     return lam(N, lambda n: gen(lambda a: lam(a, lambda b: lam(channel(q, a), lambda k:
-        at(use(a, b, k), N, lam(N, lambda x: at(x, a, b, at(change, a, n, b, k, x))),
+        at(use(a, b, k), N, lam(N, lambda x: make_call(a, n, b, k, x)),
            at(read, a, n, b, k), n)))))
+
+
+def successor(q, change, read, builder=None):
+    return supplied(q, lambda a, n, b, k, x: at(x, a, b, at(change, a, n, b, k, x)),
+                    read, builder)
 
 
 def cases(q, restore):
@@ -248,11 +253,49 @@ def dependent_reader():
                 successor(W, change, read, repack(W)), cases(W, restore), False)
 
 
+def follow_at(a):
+    return gen(lambda y: lam(arr(y, a), lambda r:
+               const(arr(y, W), lam(y, lambda x: call(r, x)))))
+
+
+def take_call():
+    return gen(lambda a: const(a, const(channel(W, a), follow_at(a))))
+
+
+def extended():
+    # The same handler simply follows the supplied call on its hidden input.
+    follow = take_call()
+    read = gen(lambda a: const(N, const(a, const(channel(W, a), const(N, nil)))))
+
+    def recover(t, _):
+        return gen(lambda a: lam(a, lambda b: lam(channel(W, a), lambda k:
+            at(t, a, b, at(follow, a, b, k)))))
+
+    h = cases(W, recover)
+    change = transform(W, lambda bit, w: at(bit, W, call(L, w), call(R, w)))
+    for name, make in [
+        ("constant base", lambda a, n, b, k, x: b),
+        ("changed base", lambda a, n, b, k, x:
+            at(x, a, at(n, a, b, k), at(change, a, n, b, k, x))),
+        ("enclosing child", lambda a, n, b, k, x:
+            at(n, a, b, at(change, a, n, b, k, x))),
+        ("compound answer", lambda a, n, b, k, x:
+            call(at(x, arr(a, a), identity(a), follow_at(arr(a, a))), b)),
+    ]:
+        s = supplied(W, make, read)
+        case_checks(name, N, Z, s, h, False)
+
+    # No assumptions on v. The open equation here tests the representation
+    # used in step 4, with no assertion that v has either case law.
+    ty = arr(N, N)
+    represent = lam(ty, lambda v: supplied(W, lambda a, n, b, k, x:
+                    at(call(v, n), a, b, k), read, follow))
+    check("arbitrary call represents v", represent, identity(ty), arr(ty, ty))
+
+
 def bypass():
     # J returns the supplied call applied to its hidden argument.
-    step = lambda a: gen(lambda y: lam(arr(y, a), lambda r:
-                         const(arr(y, W), lam(y, lambda x: call(r, x)))))
-    builder = gen(lambda a: const(a, const(channel(W, a), step(a))))
+    builder = take_call()
     change = gen(lambda a: const(N, const(a, lam(channel(W, a), lambda k: const(N, k)))))
     read = gen(lambda a: const(N, const(a, const(channel(W, a), const(N, nil)))))
     s = successor(W, change, read, builder)
@@ -269,7 +312,8 @@ if __name__ == "__main__":
         through_word()
         dependent_reader()
         bypass()
-        ensure(core.checks == 67, "unexpected number of checks")
+        extended()
+        ensure(core.checks == 84, "unexpected number of checks")
     except (TimeoutError, RecursionError):
         status, summary = "UNKNOWN", "Reduction or recursion limit reached"
     except ValueError as error:
