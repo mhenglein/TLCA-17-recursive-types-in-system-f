@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--32 test the map back to the carrier, including functions of any simple order. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--33 test the map back to the carrier, including higher-order functions with type choices. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -3870,4 +3870,289 @@ it with $(B\To B)\To B$ lies outside both grammars.
 \lean{Growth/Step}{advanceFin}, \lean{Growth/Exclusion}{typedCall},
 \lean{Growth/Self}{self}, \lean{Growth/Self}{unbounded},
 \lean{Growth/Exclusion}{noRule}, \lean{Growth/Control}{boundary}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{65 \quad Type choices and higher-order functions together}
+
+\textbf{Theorem 33.} Choose any finite list $L=(H_1,\ldots,H_k)$
+from the following grammar. Take $Z$ fresh at each occurrence.
+\[
+ S ::= B\mid S\To S,\qquad H ::= B\mid S\To H\mid \forall Z.Z\To H .
+\]
+Put
+\[
+\begin{aligned}
+ J(X)&=\forall B.H_1\To\cdots\To H_k\To X\To B,\\
+ V(D)&=\forall X.J(X)\To(X\To D)\To X\To D,\qquad
+ N=\forall D.V(D)\To D .
+\end{aligned}
+\]
+For every System F body $F(X)$ with at most $X$ free, no closed
+constructor and recursor at $N$ have the types and satisfy the open
+$\beta\eta$ equation of Section 42. Both types have inhabitants at
+$F(X)=X$, by the programs of Section 56. This includes the empty
+list. Only the carrier is restricted. For Theorem 31 take
+each $S=B$. For Theorem 32, follow the result spine of each simple
+type, putting each domain in an $S$ slot.
+
+\textbf{The first mixed case.} Take $L=((B\To B)\To B,\forall Z.Z\To B)$.
+Deleting an answer fails for the first input by Section 59. One fixed
+bound fails for the second by Section 64. We will allow a bound that
+grows with the number $a$ of available type tags. The first input
+needs at most a constant number of coordinates. The second can use
+a different set for each of the $a$ tags. Together they need at most
+$Ca$ coordinates. A handler can supply $a^2$ distinct answers. For
+example, a bound of $7a$ at $a=8$ would miss at least eight of the
+64 answers. We only require the bound for sufficiently large $a$.
+
+\textbf{Copies.} Work in all copies $m=0,1,\ldots$ simultaneously.
+In copy $m$ use Section 56's tuples, with main coordinate $*$ and
+one extra coordinate for every type tree. Set $a_m=m+4$. As tags
+allow $N$, $O=\forall Z.Z$ and the closed types $\forall Z.Z\To
+\cdots\To Z$ with $2$ through $m+3$ arrows. These $a_m$ tags are
+distinct by counting arrows on the result spine. Reserve the types
+with two and three arrows, denoted $T_1,T_2$. Each allowed type
+argument is a \emph{sequence} of tags, one per copy. Within copy
+$m$ supply its tag as a diagonal code as in Section 43. An answer
+word of length $e$ in copy $m$ is an arrow chain of $e$ letters from
+that alphabet, ending at $O$. Thus there are $a_m^e$ words and each
+has a distinct key. A word need not itself be an allowed tag.
+
+\small
+\lean{Arrays/Path}{shape}, \lean{Arrays/Policy}{distinct},
+\lean{Arrays/Control}{extendsFirst}, \lean{Arrays/Control}{extendsSimple},
+\lean{Arrays/Control}{mixed}, \lean{Arrays/Control}{inhabited}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{66 \quad Two kinds of bound}
+
+Say a property holds \emph{eventually} if it holds in every copy
+past some finite threshold. A budget $b$ of degree $e$ gives a
+finite set of coordinates $b_m$ in each copy, of size at most
+$Ca_m^e$ for some constant $C$ independent of $m$. Finite unions
+preserve a degree. Stages $n$ are budgets of degree zero, ordered
+by inclusion in each copy. Initially every set is empty. Order
+budgets by the same inclusion. Write $U_m(x)$ for the
+auxiliary coordinates where the tuple $x$ is nonempty in copy $m$.
+
+For $Q$ require one degree-zero budget such that eventually
+$U_m(x)$ fits in that budget. Eventually the main value must omit
+the ground token, and for each key $k(i)$ in that value, coordinate
+$i$ must contain the ground token.
+For an offset $b$, $Q_b(n)$ requires $Q$ and also
+\[
+                    U_m(x)\subseteq b_m\cup n_m
+                    \qquad\text{eventually}.
+\]
+Both candidates admit finite unions and Section 61's saturation.
+Use the arrow and universal tests of Section 60 at all later stages.
+Every sequence of letters from the allowed alphabets admits the
+total candidate. Only constant sequences can have further options.
+
+\textbf{Typing.} No proper subtree of $N$ is closed on its own.
+An ordinary domain mentions $B$ in every subtree. A new universal
+still has a suffix mentioning $B$, and $J(X)$ still mentions $X$.
+Transform the programs, preserving open conversion in
+each coordinate by Section 52. As in Section 60, if $O$ admits every
+candidate and constant $N$ admits its own interpretation, the
+transformed term passes at its original type. For type abstraction
+extend the type environment in each copy by its assigned letter,
+using the same candidate across copies. For instantiation use the
+assigned sequence for a variable and a constant $N$ or $O$ for a
+compound, paired with the original interpretation. These are all
+allowed pairs. Substitution follows by the same induction, and the
+term rules use persistence on stage inclusion.
+
+\textbf{Simple arguments.} Use $M_S,E_S$ from Section 61 in each
+copy. For tuples of values,
+\[
+ x\in S(Q_b,n)\iff x\in S(Q,n)\ \text{and}\
+ U_m(E_S(x))\subseteq b_m\cup n_m\ \text{eventually}.
+\]
+Repeat Section 62. Forward, any full argument has a degree-zero
+budget for its extraction. Adjoin that budget to the current stage.
+Backward, at each later stage, beyond both exceptional prefixes use
+the key bound of Section 61 at every coordinate outside the offset
+and that stage. The full simple test remains independent of stage.
+
+\small
+\lean{Arrays/Relation}{substitute}, \lean{Arrays/Typing}{typing},
+\lean{Arrays/Bands}{bandStable}, \lean{Arrays/Comparison}{compareAt}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{67 \quad From a bound per sequence to one bound for all}
+
+Let $e$ be the number of universals on the spine of $H$. For each
+word $s$ of length $e$ in copy $m$, test a full input $f$ at $H$ as
+follows. At each $S$ slot apply to $M_S$. At each universal use the
+next letter of $s$, followed by the greatest value in every coordinate.
+Call the result $D_m(f,s)$. Each operation uses only that copy and
+coordinate. The new $Z$ occurs only in the immediately following
+term slot.
+
+For \emph{every sequence} $(s_m)$ of such words the resulting tuple
+passes $Q$. Indeed, use the current stage throughout. Each $M_S$
+passes by Section 66. At a universal use the sequence of the next
+letters with the total candidate. The greatest argument is then
+permitted. Induction gives one degree-zero budget for this sequence.
+It bounds $|U_m(D_m(f,s_m))|$ by some $c$ for all large $m$.
+
+\textbf{Uniformity.} Say $j$ fails on $s$ if $U_m(D_m(f,s))$ has more
+than $j$ members, possibly infinitely many. In copy $m$ take the
+largest $j\in\{0,\ldots,m\}$ failing on some word. Choose such a
+word, or any word if no $j$ fails.
+Let $c$ be the eventual bound for this sequence. For all sufficiently
+large $m\ge c$, \emph{every} word has support of size at most $c$.
+Otherwise we chose a word failing at some $j\ge c$, hence at $c$.
+Constant choices could miss a moving failure. Each fixed $i$
+eventually differs from $m$, yet we can choose $i=m$ in every copy.
+
+Take $b_m$ empty over the exceptional prefix. Thereafter let $b_m$
+be the union of those supports over all $a_m^e$ words. Thus
+$|b_m|\le c a_m^e$, giving a budget of degree $e$ for all the tests.
+
+\textbf{Admission.} Suppose at a stage $n$ the tests of a full input
+are eventually supported in $b_m\cup n_m$ for all words. Then it
+passes $H$ with $Q_b$ at $n$. We can change to a smaller selection
+of allowed pairs, keeping total at every letter sequence. Induct
+down the spine. At $B$ this is the required bound. At an ordinary
+slot choose any later stage and passing input. It passes the full
+test by Section 66. Eventually, off the enlarged set, its coordinate
+lies below $M_S$ by Section 61. At a universal use the given letter
+sequence with total in the full test and bound the actual argument
+by the greatest value. In both cases the residual input still passes
+in full. To verify the other hypothesis at a later stage $r$, take
+$m$ past the exceptions for the original bound and the argument.
+At $i\notin b_m\cup r_m$ every suffix test on the residual input is
+bounded by a test on the original input. Indeed, insert $M_S$ at
+the ordinary slot, or prepend the actual letter and use greatest at
+the term slot. The remaining applications are monotone. The larger
+test is empty there since $n_m\subseteq r_m$. The exceptional prefix
+works for all suffixes, as needed for induction.
+
+\small
+\lean{Arrays/Measure}{measured}, \lean{Arrays/Uniform}{uniform},
+\lean{Arrays/Uniform}{moving}, \lean{Arrays/Bound}{budget},
+\lean{Arrays/Admission}{admitInputs}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{68 \quad The missing word may vary in every copy}
+
+Let $d$ be the maximum depth $e$ of the list, zero for an empty
+list. At each constant reserved tag allow $Q$, all $Q_b$ of degree
+$d$ and total. As in Section 62, the smaller test for $T$ removes
+the $Q$ option there. In the large test of a query at that pair,
+fix all the $H_j$ inputs and the final $X$ argument at their final
+stage. Combine the budgets of Section 67 for the actual inputs by
+union. This one degree-$d$ offset makes all of them pass the smaller
+test at the chosen stage. The query at $(T,Q_b)$ gives the needed
+result by $Q_b\subseteq Q$. At retained pairs, fewer type tests only
+weaken the $H_j$ requirements. This transfers $J(X)$. For the transfer
+at $N$ choose a reserved constant sequence different from the outer
+tag sequence at $D$. It suffices to differ in copy zero. Every
+smaller pair at $X$ remains available in the large test, so the
+argument of Section 62 applies.
+
+\textbf{The probe.} Keep only the main component of the probe in
+each copy. The other components are bottom. For each word $s$ of
+length $d$ use Section 59's selector $z_s$. It ignores the first
+type argument of $J(X)$ and uses the first $H_j$ of maximal depth.
+It applies that input to the letters of $s$ in order, supplying bottom
+after each letter and in every ordinary slot of type $S$. It ignores
+the other inputs and the final $X$. With no inputs use bottom as the
+answer. At every stage these selectors pass $J(X)$ together for any
+suffix sequence and every allowed $B$ candidate, including each
+$Q_b$. Fix the final stage, where all the given inputs still pass.
+Read the chosen input down its spine. At each universal take the
+sequence of next letters with total. Supply bottom there and in
+the ordinary slots, which bottom passes by induction on $S$.
+Each application leaves the remaining type valid at that stage,
+ending in the given candidate at $B$. With no inputs, bottom
+passes directly. Section 67 used greatest after each letter to
+bound all inputs.
+
+In copy $m$, $v_T[t]\,f$ has greatest main value just when $k(T)\in t$
+and for \emph{every} word $A s$ of length $d+1$ in this copy,
+\[
+             k(A s)\in f_*[\widehat A]\,(z_s)_*\,\bot\,\bot .
+\]
+Otherwise its main value is bottom. Each condition is finite and
+positive. This probe passes $N$ for the smaller test. A nonconstant
+outer tag sequence allows only total. At any constant tag different
+from $T$ the output is bottom. At $(T,Q_b)$ fix any stage $n$ at
+which $f$ is given. For large $m$,
+\[
+               |b_m\cup n_m|\le C a_m^d < a_m^{d+1}.
+\]
+Choose a word outside this set in each such copy and arbitrary words
+earlier. Use their first letters with total and the selectors of
+their suffixes. The resulting tuple passes $Q_b(n)$. Eventually the
+chosen key must be absent, by the link to its auxiliary coordinate.
+So the probe returns bottom eventually, enough for $Q_b(n)$.
+
+\small
+\lean{Arrays/List}{common}, \lean{Arrays/Transfer}{transfer},
+\lean{Arrays/Selector}{selectPasses}, \lean{Arrays/Probe}{missing},
+\lean{Arrays/Probe}{witnessPasses}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{69 \quad One successful copy suffices}
+
+\textbf{The full handler.} At constant $(T,Q)$ use Section 59's
+$h_T$ in each copy. Given the first letter $A$ and query $z$, apply
+$z$ at $\widehat T$ to one function per $H_j$ and a final bottom.
+Each function ignores ordinary arguments and returns the row for
+$A$ followed by its own supplied letters. Thus the main value is
+the code of that word and its only active auxiliary coordinate is
+the word itself, with greatest value. Even as the letters vary over
+copies, this gives a tuple in $Q$ with bound one. The query therefore
+returns a tuple in $Q$. For an empty list the handler returns the
+one-letter row directly. Key formation, application and abstraction
+preserve finite positive dependence by Sections 4, 55 and 59. Extra
+ordinary slots use constant functions. Thus $v_T[\widehat T]\,h_T$ has ground in the main
+coordinate in \emph{every} copy. Every passing tuple at $N$
+in the large test eventually omits ground on these arguments.
+
+\textbf{Typing the programs.} Put $w=c^*\,\bot$ in all components.
+At constant $N$ allow exactly the candidates containing $w$ or a
+$v_T$ at the initial empty stage. At constant tags outside
+$\{N,T_1,T_2\}$, including $O$, allow every candidate. Total
+is always allowed. Each smaller test admits its interpretation at
+$N$ by the probe proof. Section 66 gives $w$ at $N$ in both smaller
+tests. Transfer puts it in the large one, so the large interpretation
+is now allowed at $N$. Apply Section 66 to $r$.
+
+\textbf{The step.} Take $Y$ at constant $O$ with the candidate
+requiring eventual accessibility of the main value as in Section 44.
+Section 59's step need only be a semantic value. In each main
+coordinate it returns a node over $u\,w_*$
+just when the hidden tag contains $k(N)$ and both probes,
+after applying the map $j$ back to $N$ and then testing at their
+own $T,h_T$, show ground. Else it gives bottom. Each guard
+uses finitely many positive tests of membership in that copy.
+
+If the hidden candidate contains $w$, the recursive call gives
+eventual accessibility. This covers every nonconstant sequence,
+which has only total. At a constant tag other than $N$ the step
+gives bottom. At constant $N$ the remaining possibility is a probe
+in the candidate. Then $j$ takes it to a passing tuple at $N$, so
+the test eventually fails. This proves the step passes, by persistence
+and accessibility of bottom and the node over an accessible child.
+
+Consequently $r^*$ applied to this tag, step and $w$ gives an
+eventually accessible main result. Interpret the transformed open
+equation at bottom in any such copy. Raw application makes sense
+on all values. The identity fixes both probes even though the large
+test rejects them at $N$. Both guards therefore succeed. The result
+equals a node with itself as child, contradicting accessibility. \hfill$\square$
+
+\small
+\lean{Arrays/Handler}{handlerPasses}, \lean{Arrays/Handler}{unseen},
+\lean{Arrays/Policy}{constructorPasses}, \lean{Arrays/Exclusion}{splitTest},
+\lean{Arrays/Exclusion}{accessible}, \lean{Arrays/Exclusion}{noRule}.
 \end{document}

@@ -6,9 +6,9 @@ Can System F define Mendler’s recursive types using βη conversion? **We have
 
 ## What changed
 
-[Theorem 32, pp. 60–64](output/pdf/one-test.pdf#page=60) excludes [a family of representation types](research/claims/C036.md) that take functions of any simple order. This includes (B→B)→B, where our [earlier test](research/claims/C035.md) failed. For the identity operator X, each of the two programs exists separately. No pair satisfies the open equation.
+[Theorem 33, pp. 65–69](output/pdf/one-test.pdf#page=65) excludes [a family of representations](research/claims/C037.md) that combines higher-order functions with type choices. It covers both earlier families and their first mixed example, (B→B)→B together with ∀Z.Z→B. For the identity operator X, both program types have inhabitants. No pair satisfies the open equation.
 
-The proof lets more answers become available over time. A fixed input reveals which coordinates a function needs. A [quantified function](formal/FrontierResearch/Growth/Control.lean) can exceed every fixed bound. [Issue 45](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/45) tests types that combine both cases.
+In that example, the inputs need at most a constant times the number of available type tags. A handler can supply the square of that number of answers. The proof uses all alphabet sizes from four upward. A function taking a polymorphic argument, such as (∀Z.Z→B)→B, lies outside the new test.
 
 ## Why this test matters
 
@@ -16,11 +16,11 @@ The proof lets more answers become available over time. A fixed input reveals wh
 
 [Régnier and Urzyczyn](https://arxiv.org/pdf/cs/0212005#page=3) proposed testing the operator P(X) = ∀B. B → X. An implementation must store any function of type P(T) in its representation type T and recover the same function. The equation must hold even when the input is a variable. [Theorem 2](research/claims/C008.md) excludes every T with all quantifiers at the front, among others.
 
-[Guide to the results](docs/results.md) · [Open questions](STATE.md#remaining-gap) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Independent reviews](reviews/growth.md)
+[Guide to the results](docs/results.md) · [Open questions](STATE.md#remaining-gap) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Independent reviews](reviews/arrays.md)
 
 ## Check the result
 
-From a clean checkout with Lean 4.33.1, Git and Python 3.11 or later, run `./formal/check.sh`. It checks the [axiom inventory](formal/audit.json) and replays the proof in the kernel. See the [Lean guide](formal/README.md) and [verification record](results/growth.md).
+From a clean checkout with Lean 4.33.1, Git and Python 3.11 or later, run `./formal/check.sh`. It checks the [axiom inventory](formal/audit.json) and replays the proof in the kernel. See the [Lean guide](formal/README.md) and [verification record](results/arrays.md).
 
 ## Build the working paper
 
@@ -30,6 +30,6 @@ From the repository root with Tectonic 0.17.0, run
 SOURCE_DATE_EPOCH=1797120000 tectonic -Z deterministic-mode --outdir output/pdf paper/one-test.tex
 ```
 
-The source includes its references. Tectonic may fetch standard packages on first use. See the [current checks](results/growth.md) and [earlier branch audit](results/publication.md).
+The source includes its references. Tectonic may fetch standard packages on first use. See the [current checks](results/arrays.md) and [earlier branch audit](results/publication.md).
 
 [Citation](CITATION.cff) · [License](LICENSE) · Codex assisted with the research, writing, Lean proofs and internal reviews.

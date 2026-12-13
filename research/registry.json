@@ -1653,6 +1653,65 @@
       "reviews": [
         "reviews/growth.md"
       ]
+    },
+    {
+      "id": "A043",
+      "title": "Vary every type choice across finite alphabets",
+      "status": "completed",
+      "path": "research/approaches/A043.md",
+      "owner": "17-AS",
+      "next_step": "Test whether a quantified domain can be handled without losing the degree-zero estimate.",
+      "depends_on": [
+        "C031",
+        "C034",
+        "C035",
+        "C036"
+      ],
+      "evidence": [
+        "notes/arrays.md",
+        "sources/arrays.md",
+        "formal/FrontierResearch/Arrays/Uniform.lean",
+        "formal/FrontierResearch/Arrays/Budget.lean",
+        "formal/FrontierResearch/Arrays/Relation.lean",
+        "formal/FrontierResearch/Arrays/Typing.lean",
+        "formal/FrontierResearch/Arrays/Bands.lean",
+        "formal/FrontierResearch/Arrays/Simple.lean",
+        "formal/FrontierResearch/Arrays/Comparison.lean",
+        "formal/FrontierResearch/Arrays/Path.lean",
+        "formal/FrontierResearch/Arrays/Measure.lean",
+        "formal/FrontierResearch/Arrays/Bound.lean",
+        "formal/FrontierResearch/Arrays/Admission.lean",
+        "formal/FrontierResearch/Arrays/List.lean",
+        "formal/FrontierResearch/Arrays/Transfer.lean"
+      ],
+      "reviews": [
+        "reviews/arrays.md"
+      ]
+    },
+    {
+      "id": "C037",
+      "title": "Type choices and higher-order functions together",
+      "status": "established",
+      "path": "research/claims/C037.md",
+      "owner": "17-AS",
+      "next_step": "Seek an obstruction independent of the grammar of ordinary domains and the surrounding representation.",
+      "depends_on": [
+        "A043"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Arrays/Selector.lean",
+        "formal/FrontierResearch/Arrays/Supply.lean",
+        "formal/FrontierResearch/Arrays/Handler.lean",
+        "formal/FrontierResearch/Arrays/Probe.lean",
+        "formal/FrontierResearch/Arrays/Policy.lean",
+        "formal/FrontierResearch/Arrays/Exclusion.lean",
+        "formal/FrontierResearch/Arrays/Control.lean",
+        "formal/FrontierResearch.lean",
+        "results/arrays.md"
+      ],
+      "reviews": [
+        "reviews/arrays.md"
+      ]
     }
   ]
 }

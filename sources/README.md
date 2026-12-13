@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [The mixed test](arrays.md) separates the finite alphabets in the model from the unrestricted instances in the equation.
 - [Functions of arbitrary simple order](growth.md) identifies the source rule, the use of later stages and the quantified boundary.
 - [Functions of the answer](rows.md) separates Theorem 31’s restriction on the carrier from the source operators and records further searches.
 - [Four type tags](finite.md) links Theorem 30 to the open law and distinguishes Peng’s TLCA 5 separation of typings for unchanged terms.

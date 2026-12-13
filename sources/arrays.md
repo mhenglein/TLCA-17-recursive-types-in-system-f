@@ -1,0 +1,11 @@
+# The mixed test and prior results
+
+13 December 2026 · [issue 45](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/45) · [Theorem 33](../output/pdf/one-test.pdf#page=65)
+
+[Urzyczyn’s question](https://tlca.di.unito.it/opltlca/problem17.pdf) asks about Mendler’s recursive types. See [Mendler’s 1987 thesis, Figure 3.1](mendler.md) and [Spławski and Urzyczyn 1999, §2.5 and Propositions 5–6](icfp99.md). We test the [recursor law](diagonal.md) at a fresh result type, with the map back and recursive call supplied separately. Equality is open conversion. The β-only result for Fold and Unfold and the inductive encoding cited in Problem 17 concern different requirements. [Régnier and Urzyczyn, corrected 2002 report, pp. 2–3](https://arxiv.org/pdf/cs/0212005#page=3) suggest the weaker retraction test in the opening pages. The mixed test also uses the recursive call.
+
+Theorem 33 places the grammars for S and H inside a proposed representation type. No bound on instantiation occurs in the source or target rules. Each copy of the model has a finite alphabet. We use all copies simultaneously. The transformation from [C034](../research/claims/C034.md) still accepts arbitrary raw conversion and is checked before the typing argument. Finiteness of just one alphabet would not establish the transfer used here.
+
+See [the earlier account of Kripke relations](growth.md) and [Altenkirch, Notes on Definability and Kripke Logical Relations, 11 February 2000, §1](https://people.cs.nott.ac.uk/psztxa/publ/klr00.pdf#page=1) for distinctions between different arities of logical relations in definability results. Here the simultaneous coordinates stay fixed. Stages enlarge the set of available answers. We prove the typing and support lemmas directly and need no characterization of definable elements.
+
+I searched again on 13 December 2026 by the question, authors, βη, polymorphic retractions, recent preprints and Kripke logical relations. The [original entry](https://tlca.di.unito.it/opltlca/opltlcasu24.html) and the [retraction report](https://arxiv.org/abs/cs/0212005) remain relevant leads, with earlier [repository checks and limits](rows.md). I found no verified general solution in this search. It cannot establish priority.

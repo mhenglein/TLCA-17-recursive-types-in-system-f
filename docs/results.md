@@ -1,6 +1,6 @@
 # Guide to the results
 
-[Read the working paper](../output/pdf/one-test.pdf) · [Latest claim](../research/claims/C036.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
+[Read the working paper](../output/pdf/one-test.pdf) · [Latest claim](../research/claims/C037.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
 
 This guide preserves examples from the longer README. The [claim index](../research/INDEX.md) gives the hypotheses, status, evidence and next questions.
 
@@ -104,6 +104,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 31](../research/claims/C035.md) allows any finite list of arguments built from B by adding inputs of type B or fresh choices ∀Z.Z→⋯. A separate coordinate per answer limits the number of answers these functions can force the test to keep. Both program types are inhabited at the identity body for every list. The same counting step fails at (B→B)→B. [Example and limit](../output/pdf/one-test.pdf#page=58).
 
-[Theorem 32](../research/claims/C036.md) permits any finite list of simple types over B. This includes (B→B)→B. It replaces a permanent deletion by a bound that grows with the stage. The exact [comparison](../output/pdf/one-test.pdf#page=62) works in both directions. The quantified input ∀Z.Z→B, covered separately by Theorem 31, can require unboundedly many coordinates in this model. A list containing both examples remains open.
+[Theorem 32](../research/claims/C036.md) permits any finite list of simple types over B. This includes (B→B)→B. It replaces a permanent deletion by a bound that grows with the stage. The exact [comparison](../output/pdf/one-test.pdf#page=62) works in both directions. The quantified input ∀Z.Z→B, covered separately by Theorem 31, can require unboundedly many coordinates in this model. This leaves a list containing both examples outside that proof.
+
+[Theorem 33](../research/claims/C037.md) combines the preceding two families. At maximum depth d, the input list uses at most C·aᵈ coordinates while the handler can supply aᵈ⁺¹ answers. Here a is the alphabet size. The constant C can depend on the actual arguments. The [uniformity argument](../output/pdf/one-test.pdf#page=67) allows a different type choice in each copy. The [formal controls](../formal/FrontierResearch/Arrays/Control.lean) include the first mixed example and both earlier grammars.
 
 [The word example](../notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.

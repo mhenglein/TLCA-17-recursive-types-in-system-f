@@ -174,6 +174,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AR
   - Next: Test mixed quantified and higher-order inputs across finite alphabets.
 
+- [A043: Vary every type choice across finite alphabets](../research/approaches/A043.md) (completed)
+  - Owner: 17-AS
+  - Next: Test whether a quantified domain can be handled without losing the degree-zero estimate.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -315,6 +319,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C036: Functions of arbitrary simple order still fail](../research/claims/C036.md) (established)
   - Owner: 17-AR
   - Next: Test the list containing (B→B)→B and ∀Z.Z→B simultaneously.
+
+- [C037: Type choices and higher-order functions together](../research/claims/C037.md) (established)
+  - Owner: 17-AS
+  - Next: Seek an obstruction independent of the grammar of ordinary domains and the surrounding representation.
 
 ## Experiments
 
