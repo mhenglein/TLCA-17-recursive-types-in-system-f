@@ -138,6 +138,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AG
   - Next: Compare independent arguments with a fresh result type that scopes over a later call.
 
+- [A034: Test every natural rank against a fixed target for all finite layers](../research/approaches/A034.md) (completed)
+  - Owner: 17-AH
+  - Next: Test raw injectivity of successors beyond the ordinary iterator.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -243,6 +247,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C027: One fixed inhabited type has retracts with unboundedly many used type binders](../research/claims/C027.md) (established)
   - Owner: 17-AG
   - Next: Test an obstruction based on dependence between successive scopes instead of their number.
+
+- [C028: One fixed iterator receives every finite layer while the Scott constructor has no decoder](../research/claims/C028.md) (established)
+  - Owner: 17-AH
+  - Next: Determine whether all typed successors admitting a predecessor can separate bottom from a raw value that requires a greatest argument.
 
 ## Experiments
 

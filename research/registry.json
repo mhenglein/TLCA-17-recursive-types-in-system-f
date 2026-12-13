@@ -1189,6 +1189,55 @@
       "reviews": [
         "reviews/packing.md"
       ]
+    },
+    {
+      "id": "A034",
+      "title": "Test every natural rank against a fixed target for all finite layers",
+      "status": "completed",
+      "path": "research/approaches/A034.md",
+      "owner": "17-AH",
+      "next_step": "Test raw injectivity of successors beyond the ordinary iterator.",
+      "depends_on": [
+        "C002",
+        "C025",
+        "C027"
+      ],
+      "evidence": [
+        "notes/tower.md",
+        "sources/tower.md",
+        "formal/FrontierResearch/Tower/Action.lean",
+        "formal/FrontierResearch/Tower/Pair.lean",
+        "formal/FrontierResearch/Tower/Fold.lean",
+        "formal/FrontierResearch/Tower/State.lean"
+      ],
+      "reviews": [
+        "reviews/tower.md"
+      ]
+    },
+    {
+      "id": "C028",
+      "title": "One fixed iterator receives every finite layer while the Scott constructor has no decoder",
+      "status": "established",
+      "path": "research/claims/C028.md",
+      "owner": "17-AH",
+      "next_step": "Determine whether all typed successors admitting a predecessor can separate bottom from a raw value that requires a greatest argument.",
+      "depends_on": [
+        "A034"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tower/Rules.lean",
+        "formal/FrontierResearch/Tower/Laws.lean",
+        "formal/FrontierResearch/Tower/Layers.lean",
+        "formal/FrontierResearch/Tower/Rank.lean",
+        "formal/FrontierResearch/Tower/Option.lean",
+        "formal/FrontierResearch/Tower/Control.lean",
+        "formal/FrontierResearch/Tower/Branch.lean",
+        "formal/FrontierResearch.lean",
+        "results/tower.md"
+      ],
+      "reviews": [
+        "reviews/tower.md"
+      ]
     }
   ]
 }

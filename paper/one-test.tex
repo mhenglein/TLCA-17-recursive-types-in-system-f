@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 test the Scott operator. Theorem 20 excludes isomorphisms for $P$. Theorem 21 shows why counting all binders fails for retractions. The question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. Theorem 14 excludes the Mendler iterator carrier. Theorem 15 uses a single case rule. Theorems 16--19 test the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. The question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -2089,4 +2089,129 @@ replaces a sequence by another at an arbitrary use.
 \lean{Packing/Agree}{tailPush}, \lean{Packing/Encode}{respects},
 \lean{Packing/Split}{embedding}, \lean{Packing/Control}{exampleTen},
 \lean{Packing/Control}{openFails} and \lean{Packing/Control}{noReverse}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{35 \quad All finite layers fit into one type}
+A fresh dependency at every layer does not rescue a natural-number count.
+For example, let $G(X)=\forall A.A\To(X\To A)\To A$. Each step adds two
+arrow domains on a path to $X$. Yet all $G^m(I)$ embed in one fixed type.
+Here $I=\forall A.A\To A$ and each layer is inhabited.
+
+\textbf{Theorem 22.} Let $F(X)$ be a System F type expression closed except
+possibly for $X$. Suppose a closed term
+$M:\forall A B.(A\To B)\To F(A)\To F(B)$ preserves identities and
+composition by $\beta\eta$ for closed types and closed maps. Write $M f$
+with type arguments implicit. Given closed $e:R\To F(R)$ and $p:F(R)\To R$
+at a closed $R$, put
+\[
+ U_R=\forall X.(R\To X)\To(F(X)\To X)\To X.
+\]
+Each $F^m(R)$ embeds into $U_R$. This means closed maps $c_m:F^m(R)\To U_R$
+and $d_m:U_R\To F^m(R)$ with $d_m(c_m\,x)=_{\beta\eta}x$ on a variable,
+for each $m\ge0$. For every $F$ equipped with such an $M$,
+no function from closed types to natural numbers can be nondecreasing
+under all embeddings and strictly increasing from $T$ to $F(T)$ for every $T$.
+
+\textbf{Proof.} Write $U=U_R$. Use the ordinary Church iterator with leaves
+and the familiar pair construction for primitive recursion
+(\href{\repo/blob/main/sources/tower.md}{sources and scope}).
+For $l:R\To X$, $a:F(X)\To X$ set $H_{X,l,a}=\lambda u:U.u[X]\,l\,a$.
+Use the two constructors
+\[
+ L\,r=\Lambda X.\lambda l\,a.l\,r,\qquad
+ B\,y=\Lambda X.\lambda l\,a.a\,(M H_{X,l,a}\,y).
+\]
+Thus $L:R\To U$ and $B:F(U)\To U$. Take $J=U\times F(U)$ with
+$\langle u,v\rangle=\Lambda Z.\lambda k:U\To F(U)\To Z.k\,u\,v$.
+For the projections instantiate at the desired component type and pass
+the corresponding selector. Define
+\[
+ \begin{aligned}
+ l\,r &=\langle L\,r,M L\,(e\,r)\rangle, &
+ a\,q &=\langle B\,z,z\rangle,\quad z=M\pi_1\,q,\\
+ b &=\pi_1\circ H_{J,l,a}, & d&=\pi_2\circ H_{J,l,a}.
+ \end{aligned}
+\]
+Here $q:F(J)$ and $z:F(U)$. On the two displayed constructors,
+folding gives $l\,r$ and $a\,(M H_{J,l,a}\,y)$. Project these actual
+pairs and use composition for $M\pi_1\circ M H_{J,l,a}$ to get
+\[
+ b(L\,r)=L\,r,\quad b(B\,y)=B\,(M b\,y),\quad d(B\,y)=M b\,y.
+\]
+Set $c_0=L$, $d_0=H_{R,\id,p}$, $c_{m+1}=B\circ M c_m$ and
+$d_{m+1}=M d_m\circ d$. The types follow by induction.
+
+\textbf{Scope of the hypothesis.} For an ordinary positive body made
+from variables, arrows and quantifiers, lift $f:A\To B$ by structural
+induction in both variances. Use $f$ at the distinguished variable and
+the identity at other variables. For an arrow, precompose with the
+opposite-variance lift on its domain and postcompose with the lift
+on its codomain. Under a fresh quantifier, instantiate at its variable,
+lift the body and abstract again. These clauses type by induction.
+The same induction gives identity by $\eta$ and composition by $\beta$
+and the two smaller composition laws, in reverse order at negative sign.
+For a quantifier the intermediate abstraction cancels by type $\beta$.
+This paper argument concerns bodies with no inner fixed point.
+Lean takes the laws as premises and checks them explicitly for $G$.
+
+\small
+\lean{Tower/Action}{Action}, \lean{Tower/Pair}{leftPair},
+\lean{Tower/Rules}{atNode}, \lean{Tower/State}{viewHas},
+\lean{Tower/Laws}{outNode}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{36 \quad What the finite decoders miss}
+We prove $b(c_m\,x)=c_m\,x$ and $d_m(c_m\,x)=x$ together in context $x:F^m(R)$. Lean uses raw conversion. The two sides have type $U$ in the first equation and $F^m(R)$ in the second, by the displayed typings.
+At zero both statements follow by folding a leaf. For the step, the two
+induction hypotheses give $b\circ c_m=c_m$ and $d_m\circ c_m=\id$ by
+abstraction and $\eta$. Thus $M b\,(M c_m\,x)=M c_m\,x$ by composition.
+Applying the last two equations of Section 35 gives
+\[
+ b(c_{m+1}\,x)=B\,(M c_m\,x)=c_{m+1}\,x,\qquad
+ d(c_{m+1}\,x)=M c_m\,x.
+\]
+Now $d_{m+1}(c_{m+1}\,x)=M d_m\,(M c_m\,x)=x$ by both map laws.
+This uses no equation between $e$ and $p$.
+
+A seed always exists. Put $O=\forall X.X$, $R=U_O$, $p=B_O:F(R)\To R$ using the constructor for leaf type $O$. Fold it at $F(R)$ with leaves $\lambda u:O.u[F(R)]$ and step
+$M p:F(F(R))\To F(R)$ to obtain $e$. A rank $\rho$ as in Theorem 22
+would give $m\le\rho(F^m(R))\le\rho(U_R)$ for every $m$.
+Take $m=\rho(U_R)+1$. \hfill$\square$
+
+\textbf{Example.} For $G$, take $M f\,t=\Lambda A.\lambda u\,k.t[A]\,u\,
+(\lambda x.k(f\,x))$. At the identity, reduce $f\,x$ and contract four
+$\eta$ redexes. Two maps in succession give the branch
+$\lambda x.k(g(f\,x))$ by reduction. Take $R=I$, $e\,x=\Lambda A.\lambda u\,k.k\,x$
+and $p$ constant at the polymorphic identity. Every positive layer
+has the first injection $\Lambda A.\lambda u\,k.u$. The largest number
+of arrow domains on a path to a variable is $1+2m$ at $G^m(I)$.
+
+\textbf{No decoder for this $B$ at $G$, for any closed $R$.}
+Write $j\,x=\Lambda A.\lambda u\,k.k\,x$ at the appropriate type.
+Reduction gives
+\[
+                 B(j\,x)[X]\,l\,a=a\,(j\,(x[X]\,l\,a)).
+\]
+In the raw model of Section 4, compare $x=\bot$ with
+$x=[\,[]\Rightarrow([]\Rightarrow(\{o\}\Rightarrow o))\,]$
+where the innermost domain is the one-element list. These values differ.
+At every tag for $X$ and all $l,a$, both inner calls return $\bot$
+unless $o\in a$. In that case $a$ is greatest since $o$ entails every
+token by induction. Then $a$ applied to either argument is greatest.
+Thus the two whole outputs agree by model extensionality. A left
+inverse would recover $j\,x$, hence $x$ by supplying $U$, $B(\Lambda A.\lambda u\,k.u)$
+and $\id$. This contradicts soundness on arbitrary value assignments.
+This excludes every decoder for this particular $B$. Other constructors remain open.
+
+For general $F$, even $b\,u=u$ fails on a free variable $u:U$.
+Assign it the model identity. The type argument $J$ has tag $\bot$,
+so $u[J]$ denotes $\bot$ and all subsequent applications, including
+projection, still give $\bot$. The identity differs from $\bot$ on $[o]$.
+
+\small
+\lean{Tower/Layers}{simultaneous}, \lean{Tower/Rank}{noRank},
+\lean{Tower/Option}{action}, \lean{Tower/Control}{exampleDepth},
+\lean{Tower/Branch}{noDecoder}, \lean{Tower/Control}{notIdentity}.
 \end{document}

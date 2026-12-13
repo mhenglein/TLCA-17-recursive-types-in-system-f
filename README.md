@@ -86,6 +86,8 @@ Suppose a type N has a zero, a successor and a case operation that returns the o
 
 [Theorem 21](research/claims/C027.md) shows that even counting every binder in the target fails for a one-way embedding. One fixed inhabited type with five binders can store any finite number of independent type arguments. Different lengths use different programs. This rules out a [suggested route](sources/packing.md) to a negative answer. It leaves the original question open.
 
+[Theorem 22](research/claims/C028.md) extends the fixed target to all finite layers of the Scott operator and other operations that respect identity and composition by βη. Each depth can have its own decoder. No decoder inverts this Scott constructor on an arbitrary input.
+
 [The word example](notes/prefix.md) explains why recovering a variable matters. One typed encoder preserves all finite words in a particular test, yet Theorem 8 excludes every decoder at its carrier.
 
 ## Check the result

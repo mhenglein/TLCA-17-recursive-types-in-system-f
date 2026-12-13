@@ -13,6 +13,7 @@ Checked 13 December 2026. No paper is redistributed. The SHA-256 values below id
 
 ## Recursive and iterative presentations
 
+- [Finite layers and pairing](tower.md) compares the categorical pairing method and earlier iteration encodings with the open equations in Theorem 22.
 - Paul Francis Mendler, [Inductive Definition in Type Theory](https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf#page=40), Cornell thesis 87-870, September 1987. The [direct reading](mendler.md) of §3.1.1, reductions 1-6 and Figure 3.1, pp. 26-28, confirms the positivity condition and both computations.
 - Nax P. Mendler, [Recursive Types and Type Constraints in Second-Order Lambda Calculus](https://lics.siglog.org/1987/Mendler-RecursiveTypesandTy.html), LICS 1987, pp. 30–36. The archive abstract describes least and greatest positive solutions. It does not specify the full term syntax. A least fixed point suffices for the proposed negative test.
 - Zdzisław Spławski and Paweł Urzyczyn, [Type Fixpoints: Iteration vs. Recursion](https://doi.org/10.1145/317636.317789), ICFP 1999, pp. 102–113. The [direct source check](icfp99.md) recovers Propositions 2-6, Theorem 16, Corollary 17 and Conjecture 18 from a public copy. The β-only theorem is about λ2U. The interdefinitions with λ2R and λ2Rec use βη. Earlier notes, the working problem page and reviews predate this recovery.
