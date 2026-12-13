@@ -86,6 +86,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-T
   - Next: Study the tests needed by the binder at the application site.
 
+- [A021: Test a receiving binder with independent pairs](../research/approaches/A021.md) (completed)
+  - Owner: 17-U
+  - Next: Check a single closed argument at the Church numeral binder.
+
+- [A022: Store both halves of a Church numeral under two tags](../research/approaches/A022.md) (completed)
+  - Owner: 17-V
+  - Next: Separate the image of a constructor from the entire tested type.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -147,6 +155,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C016: Force a type application in the constructor or recursor](../research/claims/C016.md) (established)
   - Owner: 17-T
   - Next: Remove the restriction on the two programs without losing reflection.
+
+- [C017: Require a site failing both the instance and the binder test](../research/claims/C017.md) (established)
+  - Owner: 17-U
+  - Next: Use more of the programs when both tests fail.
+
+- [C018: A single closed instance forces infinitely many numeral rows](../research/claims/C018.md) (established)
+  - Owner: 17-V
+  - Next: Seek a different invariant for unrestricted programs.
 
 ## Experiments
 

@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorem 2 (p.~3) rules out every prenex carrier and many types with nested quantifiers. Theorem 7 (p.~6) excludes arbitrary nesting of arrows and $P$ under one answer binder by counting distinct tests. Theorem 8 (p.~9) treats a callback with a separate prenex argument, including Church numerals. Theorems 9 and 10 (pp.~11--12) cover every carrier under a restriction on type applications in the maps or in the original constructor and recursor. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 shows why the last proof cannot cover all programs. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -608,9 +608,11 @@ Use the arrow and variable clauses of Section 6. Put
 $M=\{(\bot,\bot),(H,H)\}$, write $\top$ for the total relation, and
 give \emph{every} free parameter tag 0 and relation $M$ in $\rho_0$.
 
-Collect all compound arguments $U$ from the two programs in a finite set $E$,
-undoing shifts under surrounding type abstractions. The fixedness hypothesis
-makes this possible. First take $L_0=\{M,\top\}$, then set
+Form $E$ from the compound arguments. Rename all binders distinctly.
+Delete the surrounding type abstractions from the context of each $U$,
+leaving its syntax untouched. This is well scoped by fixedness.
+With indices, under $k$ surrounding binders subtract $k$ from each index
+free in $U$ and leave bound indices unchanged. First take $L_0=\{M,\top\}$, then set
 \[
                 L=L_0\cup\{[U]_{L_0,\rho_0}:U\in E\}.
 \]
@@ -784,4 +786,206 @@ both sides, and at a fresh binder extend by each tag and entry as before.
 The fresh variable does not occur in the supplied type, so this extension
 leaves its interpretation unchanged. See \lean{Lattice/Relation}{substitute},
 \lean{Instances/Program}{outer} and \lean{Instances/Variance}{vary}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{14 \quad Testing the receiving quantifier}
+In $\Lambda A.\lambda f:I.\,f[A\To A]$ the argument is local. But to
+preserve $Q\supseteq M$ on a pair $(x,y)\in Q$, it suffices for the two
+values of $f$ to preserve $M\cup\{(x,y)\}$. Can we afford all these tests?
+
+\textbf{Binder condition.} For $\forall B.V$, allow either of two cases.
+In the first, all occurrences of $B$ in $V$ are negative.
+In the second, follow the result of each arrow in $V$ and pass through
+each universal until reaching a variable. Each arrow domain on this path
+must be $B$ itself (a direct input) or contain $B$ only under an odd
+number of arrow domains counted within it. Absence is allowed. For example $B\To B\To B$ qualifies,
+as does any body positive in $B$.
+
+\textbf{Theorem 11.} In either pair of programs of Theorems 9 and 10
+satisfying the respective open equation, there is a type application
+$f[U]$ failing all three tests below. Use the type $\forall B.V$ of $f$
+at the application, in its own context.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $U$ is a variable.
+\item $U$ is fixed as in Section 11 and every binder in $U$ meets the condition.
+\item The outer binder of $\forall B.V$ meets the condition. Here $U$ is arbitrary.
+\end{enumerate}
+
+\textbf{Proof.} Suppose all sites pass at least one test.
+Select one such test per site. For each binder used by test 2 or 3,
+count the direct inputs on its entire path, including below intervening
+universals. Take $m$ to be the maximum of these finitely many counts
+and zero. At each tag use the possibly infinite family
+\[
+ \mathcal{F}_m(L)=L\cup\{M\cup\{(a_s,b_s):1\le s\le k\}:0\le k\le m\}.
+\]
+Here $L$ alone is an admissible finite list. For each $k$ choose the
+two lists of $k$ values independently. Lemma 3 gives finitely many rows.
+
+At a qualifying binder we can test any binary relation $Q$ containing
+$M$ by testing just $\top$ and the added family at the same tag. In the
+negative case this follows from variance and $\top$. Otherwise follow a
+failed test at $Q$, choosing witnessing arguments at arrows and the same
+tags and relations at intervening quantifiers. Enlarge $M$ by just the
+input pairs used at direct $B$ domains. Shrinking $Q$ to
+this subrelation preserves those inputs. It enlarges each domain
+negative in $B$. Failure at the final variable persists, even at $B$.
+
+For test 2 form $E$ as in Section 11. Compute the new entries using
+$\mathcal{F}_m(L_0)$, then test with $\mathcal{F}_m(L)$. The variance induction
+of Lemma 2 works for any fixed family since it uses identical choices.
+Its second induction extends to these two families by comparing only
+the common tests above. Fixedness removes all local dependence.
+For test 3 every choice contains $M$, hence so does the relation of $U$
+under every local assignment. Induct on $U$, using that $\bot,H$ ignore
+inputs at arrows and universals.
+Apply the binder argument to that relation at tag 0 and use substitution.
+No list entry for $U$ is needed. Variables use their assigned tests.
+Thus typing, separation and the proofs of Sections 11 and 12 apply.
+Each final variable's relation is available at tag 0.
+\hfill$\square$
+
+\small
+\lean{Rectangles/Spine}{atReceiver}, \lean{Rectangles/Stable}{compare},
+\lean{Rectangles/Typing}{instantiate} and \lean{Rectangles/Bound}{programs}
+check the binder argument and transfer.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{15 \quad Counting rows with parameters}
+The family added in Section 14 can be infinite. Knowing each entry
+separately has finitely many rows would be insufficient. For example,
+all the relations requiring $x=a$ to imply $y=a$ have at most two
+rows each. Their intersection over all $a$ is equality.
+
+Call a family $S_{p,q}$ uniform here if the single relation
+\[
+                 ((p,x),(q,y))\longmapsto S_{p,q}(x,y)
+\]
+has finitely many rows. This is equivalent to being a finite union of
+Cartesian products. Group left inputs by their rows and pair each group
+with the right inputs accepted by that row. Conversely a left input
+selects a subset of the finitely many products.
+
+\textbf{Lemma 3.} Fix $m$ and an admissible list as in Section 14.
+If each variable is assigned a uniform family of binary relations, the
+interpretation of every type is uniform in the same parameters.
+
+\textbf{Proof.} We need three operations on relations with finitely many rows.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Change each input by an arbitrary function of that side alone.
+Each row is an old row composed with the change on the right.
+\item Apply a Boolean operation pointwise to two relations. A pair of old
+rows determines the new row.
+\item Quantify over two independent inputs $c,d$ in $R((a,c),(b,d))$.
+For each old row $r$ form $b\mapsto\forall d.\,r(b,d)$. The new row at $a$
+is the conjunction of those predicates for the rows occurring at $(a,c)$
+as $c$ varies. Only finitely many subsets occur.
+\end{itemize}
+
+Induct on the type, allowing any parameter space. Variables use the
+assumption. For an arrow and functions $f,g$, add arguments $u,v$ to
+the left and right inputs. Form the implication from the domain test
+on $(u,v)$ to the result test on $(f\,u,g\,v)$. For raw sets of tokens
+conjoin to the antecedent that both $u$ and $v$ are closed under
+entailment. This extra test is a single Cartesian product. Apply the
+third operation over all raw $u,v$.
+
+At a universal, fix a tag. Each fixed entry gives a uniform test of the
+body by induction and applying the tag separately to both inputs.
+For each length $k\le m$ extend the parameters by $a_1,\ldots,a_k$ on
+the left and $b_1,\ldots,b_k$ on the right. Old assignments ignore
+these parameters. The new variable has relation
+\[
+                 M(x,y)\ \lor\ \bigvee_{s=1}^{k}(x=a_s\land y=b_s).
+\]
+Every such candidate contains $M$. Repetitions are harmless and
+$k=0$ adds nothing. Each new disjunct is a Cartesian product, so the
+body test is uniform by induction. Quantify over both lists independently
+and conjoin over finitely many lengths, fixed entries and tags. This proves the lemma. \hfill$\square$
+
+Take constant assignments for Section 14. Diagonals and separation
+follow as in Lemma 1. For the next section lift \emph{only} binary
+families and assignments by $\widehat Q(a,b,c,d)\iff Q(a,b)$.
+Then $R^{(4)}_U(a,b,c,d)\iff R^{(2)}_U(a,b)$ by induction. At variables
+this is the lift. At arrows each related pair of closed inputs extends
+by repetition, and each related tuple projects to a related pair by
+induction. Apply induction to the results. At universals extend by the
+same tag and corresponding candidate, then apply induction.
+
+\small
+\lean{Rectangles/Rows}{FiniteRows.quantify}, \lean{Rectangles/Uniform}{Uniform.arrow},
+\lean{Rectangles/Extra}{extraTests} and \lean{Rectangles/All}{uniformType}
+give the uniform count.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{16 \quad A single closed instance defeats this count}
+At $N=\forall B.(B\To B)\To B\To B$, the first domain $B\To B$ fails the
+binder condition. As a fixed argument, $P(N)$ also fails. Consider
+\[
+       J=\lambda n:N.\,n[P(N)]:
+         N\To (P(N)\To P(N))\To P(N)\To P(N).
+\]
+This is well typed in System F. We ask whether it preserves the relations.
+
+\textbf{Theorem 12.} Use the raw model of Section 4. A candidate is a set
+of four-tuples containing $(\bot,\bot,\bot,\bot)$. In Section 6's arrow
+test apply four functions to four related inputs coordinatewise. At a
+universal apply one tag to all four and require the body test for every
+allowed tag and candidate. Require $(0,M)$ and some choice at each of
+tags 1 and 2. Here $M$ accepts $(a,b,c,d)$ exactly when $(a,b)$ belongs
+to Section 11's $M$. Use it for free variables.
+Write $S(x,y)$ for the test at $N$ of $(x,y,x,y)$.
+If four copies of $J$ pass their type, then on the Church numerals
+\[
+                   S(\bar i,\bar j)\quad\Longleftrightarrow\quad i=j.
+\]
+In particular $S$ has infinitely many rows.
+
+\textbf{Corollary for lifted families only.} If the choices are the lifts
+of $\mathcal{F}_m(L)$ at the four tags of Section 14, $J$ fails for every
+$m,L$. Indeed $S$ is then the binary relation at $N$ by Section 15,
+so Lemma 3 gives finitely many rows.
+
+\textbf{Proof of Theorem 12.} Each numeral ignores its tag and iterates its first argument
+on the second. Iterating related functions preserves related inputs, so
+$S(\bar i,\bar i)$ holds. To separate 0 from 1 in either order use $(0,M)$,
+the constant $H$ function and the initial value $\bot$ on each side.
+The first two outputs are different members of $\{\bot,H\}$.
+
+For values $a,b$ put $\langle a,b\rangle$ equal to the union of the
+guarded values $X_1(a),X_2(b)$ from Section 11. Application distributes over
+this union. Thus it returns $a$ at tag 1, $b$ at tag 2 and bottom elsewhere,
+ignoring the term input. Packing any two related tuples at $N$ yields a
+related tuple at $P(N)$. Conversely, on any related tuple at $P(N)$,
+read each tag with bottom inputs. Both readings are related at $N$ since
+every allowed relation contains the bottom tuple.
+
+Write $v_i=v[i]\,\bot$. Use the initial value and function
+\[
+           z=\langle\bar 0,\bar 0\rangle,\qquad
+           F(v)=\langle v_2,\operatorname{succ}(v_1)\rangle .
+\]
+Successor takes $n$ to $\Lambda B.\lambda f.\lambda x.\,f(n[B]\,f\,x)$,
+so it preserves related tuples by one more use of the arrow test. Thus $F$
+preserves all related tuples. These semantic functions exist by the finite
+tests for application and abstraction in Section 4 and the guards of
+Section 7. They need no System F definitions.
+
+Induction gives $F^i(z)=\langle\overline{\lfloor i/2\rfloor},
+\overline{\lceil i/2\rceil}\rangle$. If $S(\bar i,\bar j)$, apply the assumed
+test for $J$ to this tuple, four copies of $F$ and four copies of $z$.
+The compound type argument has tag 0. Reading both outputs gives related
+floors and related ceilings. Induct on $\max(i,j)$. Above 1 both maxima
+decrease, so the floors agree and the ceilings agree. Adding them gives
+$i=j$. Distinct numerals therefore have different rows. \hfill$\square$
+
+\small
+\lean{Halving/Pack}{packed}, \lean{Halving/Step}{stepRel},
+\lean{Halving/Descent}{pairHalves} and \lean{Halving/Bound}{exactOnCounts}
+check this limit on the method. It leaves unrestricted programs open.
 \end{document}

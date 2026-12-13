@@ -653,6 +653,91 @@
       "reviews": [
         "reviews/algebra.md"
       ]
+    },
+    {
+      "id": "A021",
+      "title": "Test a receiving binder with independent pairs",
+      "status": "completed",
+      "path": "research/approaches/A021.md",
+      "owner": "17-U",
+      "next_step": "Check a single closed argument at the Church numeral binder.",
+      "depends_on": [
+        "C013",
+        "C015",
+        "C016"
+      ],
+      "evidence": [
+        "notes/rectangles.md",
+        "formal/FrontierResearch/Rectangles/Uniform.lean",
+        "formal/FrontierResearch/Rectangles/Extra.lean",
+        "formal/FrontierResearch/Rectangles/Spine.lean"
+      ],
+      "reviews": [
+        "reviews/rectangles.md"
+      ]
+    },
+    {
+      "id": "C017",
+      "title": "Require a site failing both the instance and the binder test",
+      "status": "established",
+      "path": "research/claims/C017.md",
+      "owner": "17-U",
+      "next_step": "Use more of the programs when both tests fail.",
+      "depends_on": [
+        "A021"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Rectangles/All.lean",
+        "formal/FrontierResearch/Rectangles/Sites.lean",
+        "formal/FrontierResearch/Rectangles/Typing.lean",
+        "formal/FrontierResearch/Rectangles/Bound.lean",
+        "formal/FrontierResearch.lean",
+        "results/rectangles.md"
+      ],
+      "reviews": [
+        "reviews/rectangles.md"
+      ]
+    },
+    {
+      "id": "A022",
+      "title": "Store both halves of a Church numeral under two tags",
+      "status": "completed",
+      "path": "research/approaches/A022.md",
+      "owner": "17-V",
+      "next_step": "Separate the image of a constructor from the entire tested type.",
+      "depends_on": [
+        "C014",
+        "C017"
+      ],
+      "evidence": [
+        "notes/halving.md",
+        "formal/FrontierResearch/Halving/Pack.lean",
+        "formal/FrontierResearch/Halving/Successor.lean",
+        "formal/FrontierResearch/Halving/Step.lean"
+      ],
+      "reviews": [
+        "reviews/halving.md"
+      ]
+    },
+    {
+      "id": "C018",
+      "title": "A single closed instance forces infinitely many numeral rows",
+      "status": "established",
+      "path": "research/claims/C018.md",
+      "owner": "17-V",
+      "next_step": "Seek a different invariant for unrestricted programs.",
+      "depends_on": [
+        "A022"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Halving/Descent.lean",
+        "formal/FrontierResearch/Halving/Bound.lean",
+        "formal/FrontierResearch.lean",
+        "results/halving.md"
+      ],
+      "reviews": [
+        "reviews/halving.md"
+      ]
     }
   ]
 }
