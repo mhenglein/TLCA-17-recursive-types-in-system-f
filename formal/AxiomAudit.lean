@@ -258,3 +258,15 @@ import FrontierResearch
 #print axioms FrontierResearch.Retractions.no_finite_schedule
 #print axioms FrontierResearch.Retractions.binary_open
 #print axioms FrontierResearch.Retractions.tree_node_fails
+#print axioms FrontierResearch.CallTests.empty_pairing
+#print axioms FrontierResearch.CallTests.approximations
+#print axioms FrontierResearch.CallTests.incomparable
+#print axioms FrontierResearch.CallTests.positive_result
+#print axioms FrontierResearch.CallTests.stream_no_rule
+#print axioms FrontierResearch.CallTests.observation_types
+#print axioms FrontierResearch.CallTests.one_observation
+#print axioms FrontierResearch.CallTests.arrow_admission
+#print axioms FrontierResearch.CallTests.arrow_components
+#print axioms FrontierResearch.CallTests.h_zero
+#print axioms FrontierResearch.CallTests.h_zero_control
+#print axioms FrontierResearch.CallTests.shared_inputs

@@ -1,3 +1,14 @@
+import FrontierResearch.BooleanPairing.Unroll
+import FrontierResearch.PolymorphicMatching.Orbit
+import FrontierResearch.OpenResidual.Height
+import FrontierResearch.OpenResidual.Observed
+import FrontierResearch.SelectorArrows.Control
+import FrontierResearch.OffSpine.Rebuild
+import FrontierResearch.OffSpine.TwoEnds
+import FrontierResearch.UnsafeGuard.Blocks
+import FrontierResearch.UnsafeGuard.Shared
+import FrontierResearch.UnsafeGuard.Functional
+import FrontierResearch.UnsafeGuard.Quantified
 import FrontierResearch.Mutual.Consequences
 import FrontierResearch.Mutual.Readers
 import FrontierResearch.FiniteSelectors.Control
@@ -1660,5 +1671,72 @@ theorem tree_node_fails {d b} (hd : Has 0 [] d (.arr (tree b) (tree b))) :
     ¬ Conv (app d (node b)) (var 0) := noFirst hd
 
 end Retractions
+
+namespace CallTests
+
+open F17.BooleanPairing F17.BooleanPairing.Witness in
+theorem empty_pairing :
+    Has 0 [] emptyMap (.arr T zero) ∧
+    Pair 0 T (pack T C) (projMap 1) (projMap 0) ∧
+    Embeds 0 (F T) T C D ∧
+    Has 0 [] one (.all (body T)) ∧ equation T C one ∧
+    (∀ c r, Has 0 [] c (.arr (F T) T) → Has 0 [] r (.all (body T)) → ¬ law T c r) :=
+  BooleanPairing.Witness.separation
+
+open F17.BooleanPairing.Witness in
+theorem approximations (k) :
+    Conv (app (runAt (approx (k+1))) (app C (var 0))) (rhs (approx k)) ∧
+    ¬ Conv (runAt (approx (k+1))) (runAt (approx k)) :=
+  finiteDepth k
+
+open F17.FiniteSpecialisation in
+theorem incomparable (b) (a : Pure.Model.Tok) (i j) :
+    Pure.Model.Ent (Paths.orbit pathPair b a i) (Paths.orbit pathPair b a j) → i = j :=
+  Paths.antichain pathPair b a i j
+
+theorem positive_result {n t c r} (p : OpenResidual.PositiveResult t)
+    (hc : Has n [] c (.arr (P t) t)) (hr : Has n [] r (RType t)) :
+    ¬ Algebra.Law t c r := OpenResidual.noLaw p hc hr
+
+theorem stream_no_rule {n t c r} (hc : Has n [] c (.arr (P (Stream.box t)) (Stream.box t)))
+    (hr : Has n [] r (RType (Stream.box t))) :
+    ¬ Algebra.Law (Stream.box t) c r := OpenResidual.noBox hc hr
+
+open F17.OpenResidual.Observed in
+theorem observation_types :
+    Has 0 [] C (.arr (P T) T) ∧ Has 0 [] R rTy ∧
+    Has 2 ctx lhs (.var 1) ∧ Has 2 ctx rhs (.var 1) :=
+  ⟨cTyped, rTyped, leftTyped, rightTyped⟩
+
+open F17.OpenResidual.Observed in
+theorem one_observation : Conv lhs rhs := compute
+
+open F17.SelectorArrows F17.ProperSubtree in
+theorem arrow_admission (J) :
+    accepts (policy J) (policy J) ↔ Nested J := SelectorArrows.admission J
+
+open F17.SelectorArrows F17.ProperSubtree F17.Diagonal in
+theorem arrow_components {n c r a f} (o : Ty.ok 0 n) (g : check true n)
+    (z : covers members true n) (p : Has 0 [] c (.arr a n))
+    (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r := SelectorArrows.noRule o g z p v
+
+open F17.OffSpine in
+theorem h_zero {c r a f} (p : Has 0 [] c (.arr a N))
+    (z : Has 0 [] r (Interaction.recursion N f)) :
+    ¬ Algebra.Law N c r := Transfer.noRule p z
+
+open F17.OffSpine in
+theorem h_zero_control :
+    Has 0 [] constructor (.arr N N) ∧ ∃ r, Has 0 [] r (Interaction.recursion N (.var 0)) :=
+  Transfer.inhabited
+
+open F17.UnsafeGuard.Shared in
+theorem shared_inputs {T D : Type} (bot : D) (C : D → Prop) {W V : Policy T D}
+    (zero : C bot) (color : ∃ y, C y ∧ y ≠ bot)
+    (valid : ∀ t, tagOK bot C (W t) (V t)) : covers W V ∧ moves W V :=
+  instances bot C zero color valid
+
+end CallTests
 
 end FrontierResearch
