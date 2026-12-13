@@ -88,3 +88,9 @@ import FrontierResearch
 #print axioms FrontierResearch.pack_reverse
 #print axioms FrontierResearch.pack_controls
 #print axioms FrontierResearch.pack_boundary
+#print axioms FrontierResearch.tower_layers
+#print axioms FrontierResearch.tower_rank
+#print axioms FrontierResearch.tower_scott
+#print axioms FrontierResearch.tower_example
+#print axioms FrontierResearch.tower_loss
+#print axioms FrontierResearch.tower_no_decoder

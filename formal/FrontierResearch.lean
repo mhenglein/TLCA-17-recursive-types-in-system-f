@@ -1,3 +1,4 @@
+import FrontierResearch.Tower.Control
 import FrontierResearch.Packing.Control
 import FrontierResearch.Axes.Example
 import FrontierResearch.Scott.Control
@@ -611,5 +612,41 @@ theorem pack_boundary :
     (∀ a s i, Conv (app (Packing.push O a s) (num i)) (cellAt a s i)) ∧
     ¬ Conv (app (Packing.push O (var 0) (var 2)) (app next (var 1))) (app (var 2) (var 1)) :=
   ⟨atNum oOk,openFails⟩
+
+open F17.Tower in
+theorem tower_layers {F} (s : Seed F) (m) :
+    Embeds 0 (s.layer m) s.whole (s.code m) (s.decode m) ∧
+    Conv (app s.rebuild (app (s.code m) (var 0))) (app (s.code m) (var 0)) :=
+  s.simultaneous m
+
+open F17.Tower in
+theorem tower_rank (F : Action) (r : Ty → Nat) (h : MonotoneRank r) :
+    ¬ ∀ a, Ty.ok 0 a → r a < r (F.obj a) :=
+  noRank F r h
+
+open F17.Tower in
+theorem tower_scott (r : Ty → Nat) (h : MonotoneRank r) :
+    ¬ ∀ a, Ty.ok 0 a → r a < r (Scott.G a) :=
+  Tower.Option.noScottRank r h
+
+open F17.Tower F17.Tower.Option in
+theorem tower_example (m) :
+    ¬ LeftInv exampleSeed.down exampleSeed.up ∧
+    depth (exampleSeed.layer m) = 1 + 2*m ∧
+    Embeds 0 (exampleSeed.layer m) exampleSeed.whole (exampleSeed.code m)
+      (exampleSeed.decode m) ∧
+    ∃ x, Has 0 [] x (exampleSeed.layer m) ∧
+      Has 0 [] (app (exampleSeed.code m) x) exampleSeed.whole :=
+  ⟨notSplit,exampleDepth m,exampleSeed.allLayers m,occupied m⟩
+
+open F17.Tower in
+theorem tower_loss {F} (s : Seed F) :
+    ¬ Conv (app s.rebuild (var 0)) (var 0) :=
+  notIdentity s
+
+open F17.Tower F17.Tower.Option in
+theorem tower_no_decoder {r} (v : Ty.ok 0 r) (d) :
+    ¬ Embeds 0 (Scott.G (U action r)) (U action r) (node action r) d :=
+  noDecoder v
 
 end FrontierResearch
