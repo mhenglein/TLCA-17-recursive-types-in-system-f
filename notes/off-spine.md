@@ -2,7 +2,7 @@
 
 13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · scoped Lean checks, pending independent review
 
-**Latest result.** Lean checks [the full open-law exclusion for H₀ followed by one operation of any fixed finite arity k ≥ 2](#a-support-bound-for-every-finite-arity). Two active slots defeat ternary majority. The proof uses k−1 slots in general. See also the [binary case](#one-active-auxiliary-repairs-the-binary-case), [single H₀ result](#checked-constructor-transfer-and-open-law-exclusion) and [mixed-list boundary for the previous lift](#lifting-the-inputs-of-48).
+**Latest result.** [A fixed #48 list alongside H₀ defeats constructor transfer at every positive constant capacity](#mixed-inputs-and-a-limit-for-every-fixed-capacity) for the displayed word probes. The constructor depends on the capacity. An ordinary proof extends the exclusion to flat mixed inputs. Lean checks the minimal lift failure, the counterexample's source typing and the two counting steps. See also the [Lean open-law result for one fixed finite operation](#a-support-bound-for-every-finite-arity) and [single H₀ result](#checked-constructor-transfer-and-open-law-exclusion).
 
 ## Target and route
 
@@ -788,3 +788,143 @@ done
 A separate Lean import of `ArityLaw` and `Majority` checked the statements and definitions, including the carrier, policies, support, mask, ballot, recursion type and open law. Axiom readback for `majorityPasses`, `majorityFails`, `strictSide`, `liftOp`, `liftH`, `separate`, `missingCap`, `nested`, `constructorPasses`, `ternary` and `noRule` reported only `propext`, `Classical.choice` and `Quot.sound`. The two definitional case checks use no axioms. Full rebuild, independent kernel replay, review and integration remain with the lead.
 
 The theorem covers one operation after H₀ in the displayed order for each fixed finite k ≥ 2. It leaves arbitrary #48 lists and Problem 17 open. At the level of the operation lift there is a useful ordinary extension. For 1 ≤ j ≤ C+1 arguments at capacity C, label C+1 slots by argument positions, using each position at least once. If each omission set has more than C elements, greedily choose distinct slots from the sets of their labels. At each slot give bottom only to its label and greatest to the other inputs, with bottom everywhere else. Each input misses at least one slot and fits C. The output exceeds C. As before, make these choices in all bad copies at once. Thus one position is strict outside at most C slots eventually, and the same mask proof works. This covers the local operation lifts for a common cap at the largest arity minus one, when that arity is at least two. The list-level typing and law are not formalized here. The next question is whether a positive spine mixing an ordinary argument and a quantified choice admits a comparable lift. A choice of type tag is shared across the auxiliaries in a copy, so the independent slot assignment in this proof does not apply directly.
+
+## Mixed inputs and a limit for every fixed capacity
+
+13 December 2026 · continuation from 1f2a6029c6bc8dd438693197612934f93f451802 · ordinary proofs with scoped Lean checks, pending independent review
+
+**Result.** The fixed support bound does not extend to arbitrary #48 lists alongside H₀ by this transfer. In fact a **single list** defeats every positive constant capacity with the natural length-three probes. For each capacity there is a closed System F constructor at F(X)=X whose marked value at bottom passes both smaller policies but fails the large one. The policies here allow total at **every sequence of closed type tags**, as in `Arity.big`. The word probes ask about a finite alphabet in each copy. A compressed variant below even works with tags restricted to the carrier-specific #48 alphabet.
+
+There is a positive result for flat inputs, including the first mixed spine. The change to the auxiliary relation is necessary even there. I give the negative control, the flat repair and then the typed obstruction. The full semantic proofs in this section are ordinary arguments. Lean checks the first control, the constructor typing for all lengths and the combinatorial steps specified below.
+
+### One argument and one choice
+
+At B→∀Z.Z→B let a row return its B input if Z is the original closed tag N of `OffSpine`. Otherwise paint the slot Z→vv. Ignore the Z term. This is a closed model operation. On a raw tag t, include a token if t contains key N and the input contains the token, or if for some A ≠ N, t contains key A and the paint of A contains the token. Witnesses are finite and positive. At every legal tag this is exactly the stated branch by separation of keys. The branch is shared across a copy. A single paint passes Q_C for every C ≥ 1, so splicing these answers with the passing B input preserves linkage and the cap.
+
+Give it a paint at letter 0 and use letter 1 for Z. Fix the all-N table and the bottom environment. If the mask watches 0, vary letter 1. Otherwise vary letter 0 with letter 1 held at N. In both cases all m+4 paints can be produced with the watched entry unchanged. The reference mask has at most C active slots eventually, and the exceptions have bounded length. This is impossible. [Mixed.lean](../formal/FrontierResearch/OffSpine/Mixed.lean) proves `goodRow`, `ordinary` and `noLift` for the old auxiliary relation at all d = C−1. Reversing the argument order gives the same ordinary failure. The quantified tag is shared across a copy, so the distinct-slot test for independent ordinary inputs cannot treat it as another B argument.
+
+### Repair for flat input lists
+
+Take one or more H₀ and any finite list of spines made from B→ and ∀Z.Z→ ending at B, interleaved in any order. This includes no negative S domain among the extra inputs. Let p be the maximum of 1 and the number of choices on any one extra spine. Choose C ≥ 1 with C+1 at least the largest number of ordinary arguments on one extra spine. Write M = m+4 at copy m. Keep the [arity proof](#a-support-bound-for-every-finite-arity), replacing the private bands by bands of degree p and using word length p+1. The carrier is formed exactly as in [#48](negchoices.md) with this list and H₀. Choose the two private tags distinct from the carrier and its other tag.
+
+Here is the new mask condition. Keep actual liveness for every candidate on all legal tables. Only at Q_C impose the following extra condition. For **each** choice of nonempty sets of at most M closed letters for each coordinate of copy m, simultaneously over all m, consider the product of these sets at each m. Call it the box. There must be one closed, smooth, live Q_C mask for this box, with the following bounds in all sufficiently late copies. Constants can depend on the box and the family.
+
+* Outside O(M^p) exceptional slots per copy, the mask bounds the actual auxiliaries on the box, uniformly for **all** valid term environments, including nonpassing ones.
+* As the letters vary in the box, the vector of its auxiliary values **as functions of the whole term environment** takes O(M^p) distinct values. This counts entire vectors, with all auxiliary indices together. No bound is imposed on main. Liveness of the mask still holds on all legal tables.
+
+This is persistent and contains zero. For S lookup the old upper at the greatest term argument uses just one coordinate or a constant. At H₀ take the child's mask for the given box. Abstract it over the fresh S entry, then apply h. This maps equal vectors to equal vectors. The [same domain hull proof](#the-new-auxiliary-test) compares at each table in the box with all closed environments, using one exceptional list independent of the inserted hull. Ordinary liveness of both actual and mask uses all legal tables as before. No new letter entry is used in this abstraction.
+
+For a passing flat operation with b choices and j ordinary arguments, freeze its choice tags and use greatest for their term inputs. At any fixed final stage the resulting j-argument operation passes. More precisely, apply the ordinary spine at that stage to any j passing rows, inserting the given moving tags and greatest under total in their prescribed order. For j ≥ 1, eventually **for all tuples of legal tags in that copy** some position is strict outside at most C slots. Otherwise choose one bad tuple in each bad copy. Label C+1 slots by the j positions, using each at least once. Greedily choose distinct witnesses to non-strictness at their labels, as in the preceding section. The j test rows have bottom main, greatest at the slots not bearing their own label and bottom elsewhere. Use bottom rows and arbitrary legal tags in good copies. This single moving application contradicts the cap. For j = 0 the output with greatest term inputs has at most C active slots uniformly over legal tag tuples eventually, by the same diagonal choice.
+
+Actual liveness follows by ordinary application to the evaluated arguments. In a given box the b symbolic tags have at most M^b joint values per copy, since each is a constant or a projection. Unite all corresponding exceptional lists and the j input lists. This costs O(M^p). At j = 0 use zero as mask. Otherwise select the mask of the strict position for the current tag tuple, saturate its nonempty auxiliaries and erase main. Outside the box or before the threshold one can use zero. The output vectors lie in the union of the j saturated input ranges plus zero. This **adds** their sizes. The selector depends on the letters and copy alone. Thus smoothness in term inputs is preserved and actual domination follows by monotonicity. The mask passes on every legal table because each of finitely many input masks does, with main now bottom. Persistence to the final stage covers arbitrary curried applications.
+
+For separation, when p = 1 use the H₀ selector of the pair proof. At p > 1 choose an extra spine with p choices. The selector runs that input on the last p letters with bottom at each term argument. The large handler supplies that input as a printer of the first letter followed by the p supplied letters, ignoring ordinary arguments. Use bottom at the other inputs. One paint fits the cap. The selector passes using total at the letter projections. A degree-p band still misses a word among M^(p+1) distinct requests. At the nested query take p+1 fresh letters beyond the reader's support. Put the alphabet in those coordinates of the box and singleton sets at the original values everywhere else. At a fixed passing term environment **all** mask vectors in the box have support at most C eventually. If this failed, choose one violating table in each bad copy and use liveness on the resulting table. So the union of supports plus exceptions costs O(M^p). Choose a missing word in each late copy and use actual linkage at this one moving table. This kills the probe's main conjunction. Its auxiliaries are bottom.
+
+This proves the same nested test and constructor transfer as before. At the base the large and small tests differ only at the chosen private tag. Use the private probe for the literal carrier and the lifted inputs at their successive stages in the query. The carrier again has no proper closed subtree by the free answer variable in every input and fresh binders as above. The [accessible-tree argument](#constructor-transfer-and-the-equation) therefore excludes the full raw open law for every source body at these flat lists. This extension is an ordinary proof. The next example shows why this proof cannot simply continue through negative S domains.
+
+### A fixed list defeating every positive constant cap
+
+Use the following exact list. B is the answer variable. All type binders are fresh. G occurs five times. L, W, G and U all have the #48 grammar, with at most two positive choices on any spine. W and U have a negative S domain. The only extra input outside that grammar is H₀.
+
+```text
+S(B) = ∀Z.Z→B                           H₀(B) = (S(B)→B)→B
+L(B) = ∀C.C→∀D.D→B                      W(B)  = ∀Z.Z→S(B)→B
+G(B) = ∀Z.Z→∀Y.Y→B→B→B                  U(B)  = S(B)→B
+J(X) = ∀B.H₀(B)→L(B)→W(B)→G(B)→G(B)→G(B)→G(B)→G(B)→U(B)→X→B
+V(E) = ∀X.J(X)→(X→E)→X→E                T     = ∀E.V(E)→E
+```
+
+Fix a positive capacity b and n = b+1. Use the preceding large policy at T with Q_b meaning **the cap** in this section, and degree-two bands. At T the candidate must contain the distinguished row or a private probe at start. The two private tags are distinct from T and its other tag. At each private tag allow total, the cap and these bands. Only fixed tags have non-total options. All sequences of closed tags have total. The small policy removes the cap at one private tag and changes nothing else.
+
+Let K be the m+4 distinct closed letters of `OffSpine.keys m`. Write i(r) = A→C→D→vv for r = (A,C,D) in K³. The selector for C,D accepts all arguments of J(A) and returns l[C] 0 [D] 0 using the L input. At private tag t the probe P_t has bottom auxiliaries. In main, on tag a and reader v, return greatest exactly if a contains key t and, for every r in K³, v[A] sel(C,D) 0 0 contains key i(r). Here and below 0 in semantic tests denotes model bottom.
+
+These probes give the advertised separation independently of the attack. They pass in the small policy by the moving missing-word argument. At a band the support is confined to its degree-two offset plus a bounded stage list. Pick a triple outside their union in each late copy. Apply v at that moving A with total and the passing moving selector. Actual linkage forbids its requested key eventually. Other constant tags miss t and moving tests are total. In the large policy instantiate at t and the cap, and use the handler supplying L as the single-paint printer for [A,C,D] and all other arguments bottom. This passes as in the flat case, yet all main requests succeed. In particular identity succeeds on both observations, and a passing T output eventually omits ground on each such test.
+
+### A finite program reading commands
+
+A plan is a list of n commands. Each command names a triple in K³ and a position 1, 2 or 3. Its answer at a word r is the position in the **first** matching command, default 1. For example, at capacity one use the two commands ((A,A,D),2) and ((A,D,D),3) with A ≠ D. They return A and D respectively. For any n distinct words and any prescribed positions, listing the n commands gives one plan meeting every prescription. The number of plans per copy is finite. Give each plan and each of its n positions a distinct closed marker tag, with a spare terminal tag. These tags can lie outside K. They are legitimate moving instances at total. The program contains none of them as literals.
+
+Use the following closed model inputs in each copy.
+
+* w at W takes a marker Z and a reader s to s[next(Z)] 0. The last marker advances to the terminal. On unknown tags it returns bottom.
+* g₁,g₂,g₃ at G compare the second tag Y with the first, second or third letter in the current command at Z. Return the first B argument on a match, the second otherwise. The two further gates g₄,g₅ choose the first branch if the position in that command is 1 or 2 respectively. These last two ignore Y. Unknown marker tags may return bottom.
+* Give bottom at L in the outer query. The program replaces it for its inner query.
+
+All five comparisons are positive on raw tags. For an equality gate use the token of the named key for a match, and for a mismatch use existence of a *different* type key. At a legal code these are disjoint and exhaustive. Take unions on overlapping raw evidence. The successor and position gates use only the finite marker table. Each output token needs finite positive evidence and each output is closed on closed arguments. Every gate passes the cap since it selects a whole passing argument uniformly in a copy or returns bottom. The successor passes by total at the moving successor sequence, choosing any legal tag in inactive copies and then zeroing those whole copies. No source definability of model tests is assumed.
+
+The following is the constructor in [Routing.lean](../formal/FrontierResearch/OffSpine/Routing.lean), with binder types from the display above. Write g for the five consecutive gate arguments. Inside a command with input z₀:Z write gⱼ(Y,y,x,x′) for gⱼ[Z] z₀ [Y] y x x′. Each recursive occurrence below is finite source expansion, never a fixed point.
+
+```text
+Scan₀ = s[A] a
+Scanₖ₊₁ =
+  let rest = w[Z] z₀ (ΛZ′.λz′:Z′. Scanₖ using Z′,z′)
+      port = g₄(A,a, s[A] a, g₅(A,a, s[C] c, s[D] d))
+  in g₁(A,a, g₂(C,c, g₃(D,d, port,rest), rest), rest)
+
+dispatch = ΛC.λc:C.ΛD.λd:D. h (λs:S(B). f (ΛZ.λz₀:Z. Scanₙ))
+read     = ΛA.λz:J(A).λu:A→B.λa:A. z[B] h dispatch w g f a
+ask      = ΛB.λh.λl.λw.λg₁…λg₅.λf.λx:T. x[B] read
+buildₙ   = λp:T.ΛE.λv:V(E). v[T] ask (λx:T. x[E] v) p
+```
+
+In `dispatch` the variables A,a are in scope from `read`. Inside `Scan`, C,c and D,d come from `dispatch`. The type of rest and each branch is B. The abstraction fed to f has type S(B). The scan uses just the current type variable, the re-bound successor variable and the three endpoint variables for instantiation. The other instances in the constructor are variables or literal T. Thus marking at T preserves every relevant instance. Induction on the remaining commands shows that on the first marker of plan P the scan returns the value of s at the endpoint selected by P, with its supplied term argument. On a mismatch the successor invokes the tail. At a match the last two gates choose the indicated position. The default needs no successor read. This calculation holds also at repeated letters. Lean proves `Routing.typed n` for every n with the explicit rules.
+
+### Why both higher-order inputs pass
+
+For a plan P write P(r) for its selected position and Z_P for its initial marker. At U take f defined as follows. For an S argument q, in main include code i(r) precisely for those r satisfying
+
+```text
+∃ j ∈ {1,2,3}, ∀ plans P with P(r) = j, q[Z_P] 0 contains key i(r).
+```
+
+Take the union of the indicated codes. At auxiliary i(r) return greatest on the same test with ground instead of the key, and bottom otherwise. All other auxiliaries are bottom. This is finite positive evidence per copy. For each r,j at least one such plan exists, even by repeating its command. The result in main omits ground and has no unintended keys by key separation.
+
+For any passing q, its evaluations q[Z_P] 0 are linked and satisfy the cap **eventually for all plans in that copy**. Otherwise choose a violating plan in each bad copy and any plan elsewhere. This is one legal moving sequence at total, contradicting ordinary membership. This proves linkage of f q. If n distinct auxiliaries pass the ground test, choose a witnessing position for each. A single plan realizes all n choices. Then q at that plan has n active slots, impossible. This is the counting implication `Routing.common` in [Plans.lean](../formal/FrontierResearch/OffSpine/Plans.lean). It proves f passes at every stage without imposing a uniform threshold over all q.
+
+For h at H₀ adapt the [two-endpoint test](#a-typed-failure-for-the-padded-probes). Let s(a,i) return code i exactly at tag a, and u(a) return greatest there. Both ignore the term and return bottom on other legal tags, implemented by the positive key test. At main on argument g take the union of code i(r) over words r for which g(s(a,i(r))) contains key i(r) at **all three** endpoints a of r. At auxiliary i(r) return greatest if g(u(a)) contains ground at all three endpoints, bottom otherwise. Other auxiliaries are bottom. These tests are finite and positive. Main omits ground.
+
+For linkage, in each bad copy choose a main success with a failing endpoint. Put its s(a,i) in main, u(a) at i and bottom elsewhere, using all bottom in good copies. This passes S since each application has at most one active slot and is linked. Applying g contradicts eventual linkage if bad copies occur arbitrarily late.
+
+For support suppose n distinct auxiliary words succeed. One can choose one endpoint per word with **no letter chosen n times**. Take two different words, choose a position where they differ and use that position for both. The remaining choices are arbitrary. This also handles words like (a,a,a). In each bad copy put u(a) at each of these n slots for its chosen a, bottom everywhere else. Use bottom throughout in good copies. At any moving tag at most n−1 slots respond, so this S row passes. Now g returns ground at all n chosen slots in every bad copy. Its cap forbids arbitrarily late bad copies. See `Routing.sample`. This proof needs n ≥ 2. It does not require a system of distinct representatives for all the words.
+
+### Failure of constructor transfer
+
+Distinguish the repeated value v₀ of the marked buildₙ at bottom in the policy for T. The same constructor is used in every copy and slot. Each small policy admits its interpretation of T at the literal tag via its own probe. The other tag is free. Thus [Arrays.typed](../formal/FrontierResearch/Arrays/Typing.lean) applied to the closed constructor at bottom puts the repeated v₀ in both small T tests at every stage.
+
+In main, at either private tag t, evaluate ask[t] h 0 w g f P_t. The probe asks for every r = (A,C,D). Its selector calls the supplied dispatch at C,D with bottom terms. Inside h, test the reader on s(a,i(r)) for any endpoint a of r. Choose a position j bearing that letter. **Every** plan with P(r) = j makes the scan return code i(r). Hence f supplies key i(r). This works separately for all three tests of h, so h supplies the requested key. The probe returns greatest. In particular the ground test succeeds at both private tags in every copy.
+
+To see failure at T itself, take the free other tag for E with eventual accessible trees. Use [Observation.step](../formal/FrontierResearch/Joins/Observe.lean) at T,v₀ with the finite positive test on z that requires ground in z[t] h 0 w g f P_t for both private tags. This step passes V(E). Indeed for a passing z at J(X), if the X candidate contains the repeated v₀ at start, a passing continuation returns an eventually accessible tree there. A successful step extends that tree by one node. A silent step returns bottom. If the X tag is T and its candidate instead contains P_t, the passing inputs above and cap membership at t force eventual omission of ground on that test. Other constant tags miss T and nonconstant tags have total. The last argument is ignored. The reasoning is at each future stage separately.
+
+Applying v₀ to that tag and step invokes the step at T, ask, the continuation λx.x[E] step and bottom. Both tests succeed. Thus in every main copy the result equals its own one-child extension. [Diagonal.noFix](../formal/FrontierResearch/Diagonal/Test.lean) forbids accessibility, contradicting membership at any starting stage. This proves the large failure. The constructor depends on b through its finite scan length. The list, word length and program schema are fixed. In particular a bound computed just from the input list cannot repair this transfer.
+
+### Fitting the plans inside the probe alphabet
+
+One might hope that limiting total to the m+4 letters themselves would stop the attack. **Even this restriction fails.** For the #48 alphabet use K = T :: other(T) :: supply 1 (m+1), so it contains the literal, other and both private tags in every copy. As in [Arrays.Policy](../formal/FrontierResearch/Arrays/Policy.lean), T has width one and differs from vv, its other tag. The supplied types have width at least two. With the unrestricted policy one may also keep the original K. In either case write M = m+4.
+
+It suffices to have a family of plans that realizes every prescription on any n distinct words. There is no need to enumerate all n-command lists exactly. Use the following deterministic construction for each sufficiently late copy.
+
+1. Let k = n(n−1)/2 and fix r = nk+1. Number the M letters by different strings of r digits in base d = ⌈M^(1/r)⌉. A word now has 3r digit positions.
+2. For each list of k positions, allow commands comparing only those digits. Each of the three equality gates checks all selected digits in its own letter, with an empty check true. Include every n-command program over k-digit strings and three positions of return. The list of selected digit positions is shared by its commands.
+3. For any n different words choose one distinguishing digit per unordered pair. Their projected strings are then distinct, so listing those strings and their prescribed positions realizes the prescription. In particular the same common-plan contradiction works. Every individual endpoint is attainable, for example by repeating one command.
+4. There are at most (3r)^k · (3d^k)^n programs. Each needs n markers and they may all share the terminal. Since d ≤ 2 M^(1/r), the required count is O(M^(nk/r)) = o(M) for fixed n. Thus the markers fit in K eventually. Use bottom for the attacking rows before that threshold. Large failure needs successful observations only eventually.
+
+Within the finite alphabet the gates can use a finite union of key tests for either answer. With unrestricted legal tags, treat unlisted letters as a mismatch using positive evidence of a key outside the listed matching set. The two remaining gates, successor and source syntax are unchanged. The coincidence of a marker with a requested letter causes no conflict since these are distinct argument positions. The reader at U tests all programs in this compressed family. Every application used to prove its cap is still at a legal moving sequence. The example also shows why just counting literal command lists would give a misleading lower bound on the alphabet size.
+
+### Limits of the obstruction
+
+The negative result requires the displayed probes and large-policy options. It rules out any auxiliary proof implying this transfer, even with a different mask. It does not exclude a different policy, probe or direct proof of the open law's failure. It does not construct a recursor or change the [#62 pairing control](#positive-control-from-62). A next question is whether a capacity growing with the copy can force transfer without allowing the old union attack. The construction here has finite program length depending on the fixed capacity and proves no such result.
+
+### Evidence for the mixed cases
+
+From `formal` with the [compatible imports](#verification-and-handoff), scoped Lean 4.33.1 checks passed. The equivalent commands are
+
+```sh
+export LEAN_PATH=../results/off-spine/work LEAN_NUM_THREADS=1
+for m in Mixed Routing Plans
+do
+  p=FrontierResearch/OffSpine/$m
+  lean -j1 -o "$LEAN_PATH/$p.olean" "$p.lean" || exit 1
+done
+```
+
+Separate `lean -j1 --stdin` imports of `FrontierResearch.OffSpine.Plans` checked the definitions and exact statements, including the order of the five gates, the command recursion, the mixed type and the capacity. The axiom reports for `Arity.Mixed.goodRow`, `ordinary`, `noLift`, `Routing.typed`, `lookup`, `common` and `sample` use only subsets of `propext`, `Classical.choice` and `Quot.sound`. The Lean plan interpreter is separate from the source term. The model interpretation of the scan, the semantic rows, the transfer counterexample and the positive flat-list extension above are ordinary proofs. Independent review, fresh kernel replay and integration remain with the lead.
