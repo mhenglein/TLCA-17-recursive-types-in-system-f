@@ -22,3 +22,6 @@ import FrontierResearch
 #print axioms FrontierResearch.tuple_controls
 #print axioms FrontierResearch.mendler_restrictions
 #print axioms FrontierResearch.composition_obstruction
+#print axioms FrontierResearch.recursor_false
+#print axioms FrontierResearch.recursor_uninhabited
+#print axioms FrontierResearch.truth_controls

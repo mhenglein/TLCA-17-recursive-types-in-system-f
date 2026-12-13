@@ -197,6 +197,33 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.recursor_false",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.recursor_uninhabited",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "module": "FrontierResearch",
+      "name": "FrontierResearch.truth_controls",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
     }
   ]
 }

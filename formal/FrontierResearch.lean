@@ -1,3 +1,4 @@
+import FrontierResearch.Truth.Recursor
 import FrontierResearch.Chain.Compose
 import FrontierResearch.Tuples.Bound
 import FrontierResearch.Returning.Bound
@@ -141,5 +142,18 @@ theorem composition_obstruction (is : List Nat) :
     F17.Chain.passes Tags.allTags (F17.Chain.chain is) ∧
     ∀ W, F17.Chain.passes W (F17.Chain.chain is) → ∀ n, n+1 ∈ is → W (n+1) :=
   ⟨F17.Chain.valid is,F17.Chain.full is,fun _ h _ m => F17.Chain.requiresAll h m⟩
+
+theorem recursor_false {n t r} (hr : Has n [] r (RType t)) :
+    ∀ σ, ¬ Truth.means t σ := Truth.impossible hr
+
+theorem recursor_uninhabited {n t r m a} (hr : Has n [] r (RType t)) :
+    ¬ Has m [] a t := Truth.uninhabited hr
+
+theorem truth_controls {n r} :
+    (∀ σ, Truth.means Truth.functionBox σ) ∧
+    (∀ i σ, ¬ Truth.means (Words.carrier i) σ) ∧
+    ¬ Has n [] r (RType Truth.functionBox) :=
+  ⟨Truth.functionTrue,Truth.wordsFalse,fun h =>
+    recursor_false h (fun _ => True) (Truth.functionTrue _)⟩
 
 end FrontierResearch
