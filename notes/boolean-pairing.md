@@ -1,6 +1,113 @@
-# Boolean pairing and TLCA 5
+# Open pairing exists even with a map to the empty type
 
-13 December 2026. Issue #60. Base a3704a0b69d6427080c7dc19da27f867f9526294.
+13 December 2026. [Issue #60](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/60).
+The earlier open existence question below is now **answered positively**.
+The construction uses the live specialization in [#62](finite-specialisation.md)
+at 202f630ccd23d90bad70c5cc34a4f724388ec625. It changes the package so
+the carrier maps to the empty type. No general answer to TLCA 17 follows.
+
+## The witness
+
+Use 0 = ∀A.A and B = ∀A.A→A→A. All types are finite. All programs
+are closed after abstracting their displayed parameters.
+
+    Q A = ∀X.(X→A)→(A→X)→B→A
+    T   = ∀A.(Q A→A)→A
+    E t = t[0] (λq:Q 0. q[0] id₀ id₀ true) : 0
+
+Here id₀ is the identity function on 0. It needs no inhabitant of 0.
+In [the original construction](../formal/FrontierResearch/FiniteSpecialisation/Reader.lean)
+Q A also receives x:X before the Boolean. That extra input makes the old
+carrier inhabited. Supply ΛX.λf g x b.f x to the handler. Thus the old
+carrier cannot have the required E, even though its reader and both
+projections work. [Compare](../formal/FrontierResearch/BooleanPairing/Compare.lean)
+checks all four statements for that exact original type. Removing x makes
+the call defining E possible. Only the decoder's discarded dummy call
+and the corresponding binders and forwarding arguments disappear.
+
+For f:X→A, g:A→X and q:Q X transport the package by
+
+    M(f,g) q = ΛL.λu:L→A.λv:A→L.λb:B.
+                  f (q[L] (g ∘ u) (v ∘ f) b).
+
+The encoder and decoder have types (B→T)→T and T→B→T. Define
+
+    C m = ΛA.λh:Q A→A.
+      h (ΛX.λf:X→A.λg:A→X.λb:B.
+          f ((m b)[X] (λq:Q X. g (h (M(f,g) q)))))
+
+For a fresh r write W r = (r→r→r)→r. Put ⟨s,t⟩ = λd:r→r→r.d s t,
+δ s = ⟨s,s⟩, π w = w (λs t.s), ρ w = w (λs t.t). Then
+
+    D y b = Λr.λk:Q r→r. π (y[W r] h)
+    h p   = ⟨π (p[r] δ ρ b), k (M(π,δ) p)⟩       (p : Q (W r))
+
+There is no recursive definition of h. Its first component exposes
+the stored call. Its second component supplies k to that call.
+For an open m : B→T, reduce with fresh b,r,k.
+
+    D (C m) b [r] k
+      →* π (δ ((m b)[r] (λq.ρ (h (M(δ,ρ) q)))))
+      →* (m b)[r] (λq.k (M(π,δ) (M(δ,ρ) q))).
+
+At [L] u v z the double transport gives
+
+    π (δ (q[L] (ρ ∘ δ ∘ u) (v ∘ π ∘ δ) z)).
+
+Both π δ and ρ δ reduce to identity. Contract term η on the
+compositions and z,v,u, then type η on L. This gives q. Contract
+the remaining wrappers on q,k,r,b to recover m. All eliminated
+binders are fresh for the head being contracted.
+
+[Witness](../formal/FrontierResearch/BooleanPairing/Witness.lean)
+checks the System F typings and the open βη equation. Its proof uses
+the proof-producing normalizer from #62. A successful kernel check
+certifies the displayed conversion irrespective of the evaluation fuel.
+There is no extra conversion rule for Booleans.
+
+    pack x y = C (λb:B.b[T] x y)
+    L t = D t true                       R t = D t false
+    D (pack x y) b =βη b[T] x y
+    L (pack x y) =βη x                   R (pack x y) =βη y
+
+The equalities hold for open variables. In the code pack has context
+[y:T,x:T]. The fresh Boolean has index 2 in the extended context.
+Witness.existsPair includes E, typing of the shared pair term and both
+closed projections. The inserted #5 term at this very T typechecks in
+Witness.inserted. The unchanged #5 subject has not been retyped.
+
+## Exactly what full recursion adds
+
+Write A(Y) = ∀X.(X→T)→(X→Y)→(B→X)→Y. For g:A(Y) define
+
+    R₀[Y] g t     = g[T] id_T (λx:T.(E x)[Y]) (D t)
+    Rₙ₊₁[Y] g t   = g[T] id_T (Rₙ[Y] g) (D t).
+
+Every Rₙ has the required recursor type. R₀ even passes the particular
+step used to derive the reader. For arbitrary open g,f the next
+approximation satisfies
+
+    Rₙ₊₁[Y] g (C f) =βη g[T] id_T (Rₙ[Y] g) f.
+
+The required law has the **same program on both sides**. If the two
+successive open calls were convertible, congruence would give that law.
+[Full](../formal/FrontierResearch/BooleanPairing/Full.lean) applies
+[C045](../research/claims/C045.md) to the modified T. The selector Bool
+is the only closed proper component and its negative binder is safe.
+Lean checks the structural predicates and the bridge from our equation
+to Algebra.Law. This excludes every constructor and recursor at T.
+[Unroll](../formal/FrontierResearch/BooleanPairing/Unroll.lean) therefore
+proves adjacent open calls differ at every depth. More generally,
+adding a layer to any closed program of that type changes its open call.
+No claim about equality at arbitrary nonadjacent depths is needed.
+
+The next question for #17 is whether a carrier outside C045 can
+retain the recursive call at an arbitrary step. Neither proper
+self-retraction nor pairing with T→0 alone can exclude all carriers.
+
+## Earlier derivation and controls
+
+Initial base a3704a0b69d6427080c7dc19da27f867f9526294.
 
 ## Route
 
@@ -15,7 +122,7 @@ Only an exclusion for all finite carriers would settle the negative route.
 The open rule forces a reader retraction. Two evaluations lose information.
 Even the weaker two projections force a proper self-retraction with two
 different left inverses. The usual binary Church node fails for every leaf
-argument type. Existence for arbitrary constructors and carriers is **open**.
+argument type. The construction above uses a different carrier and constructor.
 
 Use [Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf),
 [Figure 3.1](../sources/mendler.md) and [the 1999 audit](../sources/icfp99.md).
@@ -144,16 +251,6 @@ D x=λb:B.x. These maps even cancel on constant functions, including
 the displayed constructor argument, yet fail on the identity B→B.
 This control types the modified term and fails the open rule.
 
-## Next question
-
-Can a different p at a finite T with T→0 admit both open projections?
-A positive example would still have to preserve the unsampled distinction
-above to give a reader retraction. Even that would leave the arbitrary
-step law and other source operators. A universal negative for these
-pairs with T→0 would suffice under the stated interpretation.
-
-[Verification commands and review](../reviews/boolean-pairing/checks.md)
-
 ## Follow-up route from 3854e58
 
 Test all three programs together. In the raw model, iterate pairing to
@@ -162,3 +259,99 @@ Compare a baseline policy, under which the sequence is mutually related,
 with a stronger policy, under which only equal indices are related. Try
 to force a finite set of distinct rows on that baseline set. Independently
 test the actual instantiations in all three programs by finite tables.
+
+### Finite rows
+
+[Orbit](../formal/FrontierResearch/BooleanPairing/Orbit.lean) gives a
+relative version of the test. Use equal-depth lists with a single marked
+position. A first attempt used different depths. It would have required
+a baseline comparison between bottom and a packed pair of bottoms, which
+the equations do not give. With equal depths the two projections reflect
+each coordinate. If the extra test on baseline-related values has only
+m distinct rows, m+1 marked positions contradict this bound. This
+excludes ∀A.U ending at A when U is built from variables, arrows and P.
+
+[Wide](../formal/FrontierResearch/BooleanPairing/Wide.lean) and
+[Sites](../formal/FrontierResearch/BooleanPairing/Sites.lean) give a
+different, absolute version. Here a relation may have infinitely many
+rows. It must depend only on the first two slots and contain both
+constant pairs (bottom,bottom) and (high,high). These conditions survive
+arrows and universal types. Thus every type application is admitted.
+For a carrier satisfying Rectangles.stable m at some finite m, the
+small tests in [the receiver proof](../formal/FrontierResearch/Rectangles/Spine.lean)
+already suffice. Only dependence on two slots is needed to retain a
+chosen pair when shrinking a test. Compare at every binder, then use
+the finite row theorem for the reduced tests. This argument also
+excludes an embedding of P(T) at those carriers.
+
+Concretely, each binder must use its variable only negatively or meet
+the spine rule. That rule permits a positive remainder, crossing more
+binders, skipping domains negative in the variable and taking up to m
+direct inputs of the variable. The bound is common to the finite carrier.
+For example Church Bool passes with m=2. The Church numeral binder fails
+at every m. Q in the positive example has both X→A and A→X as domains.
+The second contains X positively and is not the variable X.
+
+For arbitrary carriers, if all three programs have supported type
+applications, choose a common finite table by Rectangles.typing. In both
+arguments start the sequence at pack high bottom and continue with
+pack bottom previous. Every entry relates to itself. Two different
+indices separate after stripping common right projections and taking
+the left. Hence there must be infinitely many rows. The successful
+witness necessarily has an unsupported site in the precise sense of
+Rectangles.bad. This is a limit of those tests, not a typing error.
+
+### Why the Church numeral reader fails
+
+Put N = ∀A.(A→A)→A→A. The type N→0 maps to 0 by evaluation at zero.
+[Signal.noNatural](../formal/FrontierResearch/BooleanPairing/Natural.lean)
+rules out **all** open pairs at this closed carrier in empty type context.
+Here is the argument for this case beyond the finite row proof.
+
+Use four coordinates in the existing filter model, interpreting every
+type tag by bottom. Write 0 and 1 in a row for the absorbing least
+and greatest values. At a universal allow every candidate containing
+a specified set of constant rows, always including 0000. Every type
+contains these rows by absorption, so arbitrary instantiation is sound.
+At the empty type the observation after applying the tag lies in exactly
+the specified set. [Signal](../formal/FrontierResearch/BooleanPairing/Signal.lean)
+checks these statements. Model arguments need only be closed under token
+entailment. They need not be definable by System F programs.
+
+For either branch write M x = pack x 0 or pack 0 x. The corresponding
+projection recovers x in the raw model. Let probe n return 1 if n at
+the bottom tag, bottom step and bottom seed has the ground token, and
+0 otherwise. Thus probe distinguishes the first coordinate of 1100
+from bottom. Use the baseline {0000,1100}. The input (probe,0,0,0)
+fails at N→0, so its image under M must fail too. Yet the enlarged
+test adding 1000 accepts the input and its image. Any baseline N row
+still passes at N with this enlargement because N only tests preservation
+of candidates containing the required rows. Consequently some baseline
+N row makes the image return 1000. See [Channels](../formal/FrontierResearch/BooleanPairing/Channels.lean)
+and [Transfer.needed](../formal/FrontierResearch/BooleanPairing/Transfer.lean).
+
+For any tuple of steps and seeds, the least relation containing 0000,
+1100 and the seed and closed under the steps consists of their finite
+iterates. Use the fourth component for a [clock](../formal/FrontierResearch/BooleanPairing/Clock.lean)
+with seed 1 and tick x = λu.u x. Applying to identity inverts a tick.
+No tick is 0 or 1. This pins down a common depth k and distinguishes
+the seed from the two constant rows for every choice of the first two
+components. [Path](../formal/FrontierResearch/BooleanPairing/Path.lean)
+then gives two cases.
+
+* If the seed was used, the first component behaves exactly like numeral
+  k. Repeat that component in all slots. With only 0000 required, the
+  probe input passes and its image must return 0000, contradicting 1000.
+* Otherwise retain the first two components and use the partial numeral
+  qₖ f z = fᵏ 0 in slots three and four. This passes at N with required
+  rows {0000,1100,1010,0010}. Indeed the result is a k-fold iterate of
+  0000 or 1100. Now (probe,0,1,0) passes at N→0. The first two outputs
+  of its image are 10, forcing 1010. Thus M 1 responds on qₖ.
+
+The partial numerals increase with k. Both branches therefore respond
+at the larger of their two depths. But with required rows {0000,1000,0100}
+the two input rows 1000 and 0100 pass, and qₖ repeated passes at N.
+Their packed result cannot respond in both first positions. This is the
+contradiction. The single chain of partial numerals is essential here.
+
+[Verification and independent review](../reviews/boolean-pairing/checks.md)
