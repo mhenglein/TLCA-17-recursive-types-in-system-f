@@ -60,6 +60,8 @@ The case test is still open for arbitrary closed N. Even this new family has one
 
 ## Ownership
 
+[Issue 43](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/43) records the [publication review](results/publication.md). The current [research task](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/42) tests functions on several arguments. Session 17-AP owns the scope listed there after integration. No new theorem follows from that proposed test.
+
 [The next replay](results/stages.md) covers thirteen declarations. The checked attempts on branches codex/tlca-17-{sources,split,pure,mendler,tags,nested} are recorded in [the index](research/INDEX.md). Their individual writer assignments are released to the integrator. [Issue 1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/1) records the source recovery and its limits. The source and task records are specific to this repository.
 
 [Issue 7](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/7) uses two stages of tag availability and typing of C to exclude the original boundary example. Its branch was codex/tlca-17-worlds at base e3502c5, session 17-G.
