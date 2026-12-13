@@ -398,3 +398,112 @@ print(hcount,gates,[f[x] for x in D])
 Output was `167 4 [0, 1, 1, 7, 11]`. Thus four of the 167 tables meet (∗), including the specified witness. No finite-model sufficiency claim is needed. The proof above uses monotonicity for every closed semantic function and constructs the required witnesses explicitly.
 
 This proof does not yield a policy for arbitrary positive binders. In particular, if the reader also took a direct B seed, the E test in the strict case could lose that seed. The next question is whether the missing reader test can still be recovered with such an extra argument.
+
+## The extra B seed - four enlargements retain every seed
+
+13 December 2026 · [issue 54](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/54) · ordinary proof, pending independent review. This answers the question at the end of the preceding section.
+
+### Statement
+
+Take the closed carrier
+
+    J(Z)   = ∀A.A→∀B.(B→B)→B→Z→B
+    K(X,D) = ∀Z.(Z→Z)→Z→J(Z)→X→D→Z
+    N      = ∀X.X→∀D.(D→D)→K(X,D)→D.
+
+For every closed explicitly typed System F constructor c : F(N)→N, the new large policy below admits w = c bottom at N. Consequently **no closed typed c,r satisfy the full open law at this N** for any source body F in [C031](../research/claims/C031.md). Type applications are unrestricted. The equation is raw open term and type βη conversion. As before the membership proof works with any closed constructor input type. The same argument allows any finite number of direct B seeds following the single B→B argument.
+
+### Why the previous small tests fail
+
+Keep the preceding four keys, lower markers u₀,u₁ and incomparable maxima p₀,p₁. Thus uⱼ is the point for βⱼ and pⱼ is the union of both markers and the point for αⱼ. Write 0 for bottom, H for the greatest value, P = {0,p₀,p₁}, Pⱼ = P ∪ {uⱼ}, and E = {0}. Recall the test on a semantic function f
+
+    α₀ in f p₀,    α₁ in f p₁,    β₀ in f u₀,    β₀ in f u₁.       (∗)
+
+For the old small policy at i with just E,P₀,P₁ there, consider the semantic reader d[A] a [B] h b z returning u₀ when B shows key(i), b shows α₀ and h meets (∗). Otherwise return 0. This is a finite positive gate. It passes all old small tests, independently of the Z predicate. At E the seed b cannot trigger it. At P₀ the output u₀ is allowed. At P₁ the first two observations force h p₀ = p₀ and h p₁ = p₁. By monotonicity h u₁ must then be 0 or u₁, neither showing β₀.
+
+At the added large test B = i with P, use seed p₀, the preceding function b(x) as h, and bottom for the A and Z inputs with any legal assignments. This h preserves P and meets (∗). The answer u₀ is outside P. Thus the old reader implication itself fails. This semantic example alone says nothing about a typed constructor.
+
+### Recovering the seeded reader
+
+Order values by inclusion. Use two additional predicates on closed values
+
+    L = {x | x ≤ p₀ or x ≤ p₁}
+    U = {0} ∪ {x | p₀ ≤ x or p₁ ≤ x}.
+
+Here L denotes the lower predicate only. Call the policies large and small in this section. At each of the three private tags i the large policy allows P₀,P₁,L,U,P. Small policy i removes only P there. At the separate private tag T both policies still allow only P. The guard at N is unchanged in form, requiring w or one of the three probes defined below. All remaining tags are free. In particular E is no longer needed at i. **Every small option there contains all of P.**
+
+We have P₀ ∩ P₁ = P and L ∩ U = P. Indeed a nonzero value in the second intersection lies between two of the maxima. Incomparability forces them to be the same.
+
+Suppose h maps P into P. At least one of these two pairs is preserved by h.
+
+- If h p₀ = 0 or h p₁ = 0, both lower markers map to 0 because each lies below both maxima. Hence h preserves P₀ and P₁.
+- Otherwise each maximum maps to a maximum. An input below a maximum maps below its image, so h preserves L. An input above a maximum maps above its image, and h 0 belongs to P. Thus h preserves U as well.
+
+This split includes the case h 0 = 0 with both maximum images nonzero, where E would have lost a nonzero seed.
+
+Fix any Z predicate and a reader passing under small policy i. Test it at arbitrary large inputs d[A] a [B] h b z. At a missing A test use P₀, which contains a. A has no other occurrence in the remaining type. Keep every available B test. If the missing B test is requested, choose the preserved pair just proved. The **same seed b** belongs to both predicates, as do all seeds in the version with several. Use precisely the same tags, h and term inputs at both tests. The unique semantic reply belongs to their intersection P. This works also for A and B both tagged i because the two choices of predicates are independent. Thus small membership at J implies large membership for every Z predicate.
+
+### Why the probe still passes in the smaller policy
+
+For k define fₖ(x) = k[T] 0 0 0 x 0. The added seed is internal to the reader type. Its whole reader argument here is still bottom, which passes by [basic](../formal/FrontierResearch/Diagonal/Policy.lean). Let vᵢ[t] x [s] h k return H when t shows key(i), x shows α₀ and fₖ meets (∗), and 0 otherwise. As above these are closed semantic abstractions by finite positive observations and [finAp, closedAbs and eval](../formal/FrontierResearch/Tags/Meaning.lean).
+
+At X tag i, a passing k maps the chosen X predicate into the **fixed P** under fₖ. If (∗) holds, fₖ p₀ = p₀ and fₖ p₁ = p₁. This is impossible at all four small choices.
+
+- Each of P₀,P₁,L contains at least one lower marker. Its image must lie in P below both maxima, hence must be 0, missing β₀.
+- U contains H. Its image would have to be a member of P above both maxima. There is none.
+
+At other X tags the tag gate fails. Thus vᵢ passes N in small policy i. The x observation is now optional, but retaining it gives the same probe as before.
+
+Conversely at X tag i with P, use the same k* returning b(x) at T and 0 elsewhere, where b(x) unions pⱼ for each observed αⱼ and also u₀ if either β key is present. It ignores the entire reader argument and the two remaining Z inputs. It passes since b maps P into P, and fₖ* meets (∗). At the free result tag R with E for D the observation of ground in y[i] p₀ [R] 0 k* therefore separates vᵢ from every large member y of N.
+
+### From the reader to the chosen constructor and the open law
+
+Choose three private tags and T by [Supply](../formal/FrontierResearch/Probes/Supply.lean) after fixing both programs, just as above. The extra B leaves Z free in both quantified parts of J and adds no detached closed subtree. The [typing](../formal/FrontierResearch/Diagonal/Typing.lean) check therefore still admits every actual instance. A variable has its assigned predicate. A compound fill to a private tag or N must be literal because a replaced variable would insert a detached closed proper subtree. Width excludes private literals. For literal N in small policy i use the proved vᵢ membership. This types c and yields small membership of w in all three policies.
+
+At fixed X,D predicates, every large K input passes in small policy i. Each small Z choice is available in the large policy, and each small J argument passes there by the seeded reader proof. All remaining arguments and the result predicate agree. For a large N spine test choose i different from its X and D tags. Both choices stay legal, so the same inputs pass in this small policy and w gives the required result. This proves large membership without assuming it at any constructor instance.
+
+Now literal N is admitted by w in the large policy, so type r. Choose accessibility at R. Use [the step criterion](../formal/FrontierResearch/Joins/Criterion.lean) testing the carrier tag and the three observations on j vᵢ. If all fire, the hidden candidate contains no vᵢ since j must send each member into N. It therefore contains w and the step can grow the accessible recursive result on w. Otherwise it returns bottom. Identity fires all tests. Interpreting the raw law at p = bottom gives r[R] step w equal to its own growth, contradicting [noFix](../formal/FrontierResearch/Diagonal/Test.lean).
+
+### Finite check and limit
+
+This control checks only the marker implications. Python 3.9.6, no packages or randomness, parent 8555d6a. Use the same four-bit projection as above. For the two order predicates, check every four-bit output comparable in the required direction to a maximum image. No enumeration of all semantic functions is assumed.
+
+```python
+from itertools import product
+# Bits 1,2 are the lower keys. Bits 4,8 identify the maxima.
+u,v,p,q=1,2,7,11
+D=(0,u,v,p,q)
+W=range(16)
+P={0,p,q}
+P0,P1=P|{u},P|{v}
+def le(x,y): return x&y==x
+lo={x for x in W if le(x,p) or le(x,q)}
+hi={0}|{x for x in W if le(p,x) or le(q,x)}
+assert P0&P1==lo&hi==P
+def gate(f):
+    return bool(f[p]&4 and f[q]&8 and f[u]&1 and f[v]&1)
+counts=[0,0,0]
+for ys in product(P,W,W,P,P):
+    f=dict(zip(D,ys))
+    if not all(le(f[x],f[y]) for x,y in product(D,repeat=2) if le(x,y)):
+        continue
+    if f[p] and f[q]:
+        counts[0]+=1
+        # Any output lying below or above the specified image.
+        for t in (p,q):
+            assert all(y in lo for y in W if le(y,f[t]))
+            assert all(y in hi for y in W if le(f[t],y))
+    else:
+        counts[1]+=1
+        assert f[u]==f[v]==0
+    if gate(f):
+        counts[2]+=1
+        assert f[u] not in P and f[v] not in P
+        assert not any(le(f[p],y) and le(f[q],y) for y in P)
+        assert not all(f[x] in P1 for x in P1)
+print(counts)
+```
+
+The output was `[162, 5, 4]`. Among 167 monotone tables preserving P, 162 sent both maxima to nonzero values and five sent at least one to zero. Four met (∗). The lower and upper contradictions were checked for every one of those four. The ordinary proof uses the full inclusion order, independently of this projection.
+
+The preserved pair is chosen for **one** endomorphism. Extra direct seeds do not affect it. With two independent endomorphisms the pairs need not agree, so this does not establish that extension or the general problem.
