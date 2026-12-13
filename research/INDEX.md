@@ -62,6 +62,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-N
   - Next: Bound distinguishable observations instead of counting calls.
 
+- [A015: Count distinct tests at one private answer](../research/approaches/A015.md) (completed)
+  - Owner: 17-O
+  - Next: Study additional dependent quantifiers in the input types.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -107,6 +111,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C011: The recursor requires a false carrier](../research/claims/C011.md) (established)
   - Owner: 17-M
   - Next: Use more of the open recursor computation on false carriers.
+
+- [C013: Exclude arbitrary arrows and P at one answer](../research/claims/C013.md) (established)
+  - Owner: 17-O
+  - Next: Can the special test be finite on encoder outputs alone?
 
 ## Experiments
 

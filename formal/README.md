@@ -44,3 +44,7 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## Recursor typing
 
 [Truth](FrontierResearch/Truth/Recursor.lean) interprets arbitrary instantiations as propositions in Lean. The conclusions `recursor_false` and `recursor_uninhabited` use only the type of R. The `truth_controls` declaration proves the contrast between the closed function carrier of the composition example and the entire word family.
+
+## Arbitrary function order below one answer
+
+[Rows](FrontierResearch/Fibre/Rows.lean) proves finiteness of the set of row predicates. [Body](FrontierResearch/Fibre/Body.lean) checks the grammar and shows that the extra choice does not change its interpretation at a fixed assignment. [Window](FrontierResearch/Fibre/Window.lean) isolates one observation. [Encode](FrontierResearch/Fibre/Encode.lean) proves that decoding reflects that observation. [Bound](FrontierResearch/Fibre/Bound.lean) constructs the impossible sequence. The public declarations `finite_body` and `finite_answer` assume only the syntactic grammar and, in the second case, the result variable test. The `finite_controls` declaration checks two higher-order examples.

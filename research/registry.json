@@ -452,6 +452,46 @@
         "notes/linear.md"
       ],
       "reviews": []
+    },
+    {
+      "id": "A015",
+      "title": "Count distinct tests at one private answer",
+      "status": "completed",
+      "path": "research/approaches/A015.md",
+      "owner": "17-O",
+      "next_step": "Study additional dependent quantifiers in the input types.",
+      "depends_on": [
+        "A009",
+        "C002",
+        "C010"
+      ],
+      "evidence": [
+        "notes/fibre.md",
+        "formal/FrontierResearch/Fibre/Rows.lean",
+        "formal/FrontierResearch/Fibre/Encode.lean"
+      ],
+      "reviews": [
+        "reviews/fibre.md"
+      ]
+    },
+    {
+      "id": "C013",
+      "title": "Exclude arbitrary arrows and P at one answer",
+      "status": "established",
+      "path": "research/claims/C013.md",
+      "owner": "17-O",
+      "next_step": "Can the special test be finite on encoder outputs alone?",
+      "depends_on": [
+        "A015"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Fibre/Bound.lean",
+        "formal/FrontierResearch.lean",
+        "results/fibre.md"
+      ],
+      "reviews": [
+        "reviews/fibre.md"
+      ]
     }
   ]
 }
