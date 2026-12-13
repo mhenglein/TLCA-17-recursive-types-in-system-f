@@ -25,6 +25,17 @@ The semantic theorem starts with c and r typed at the single Observed.T, alters 
 
 For #62 the first projection uses one consumer for the reader and ignores the iterator. The second consumer selects the iterator, which passes the actual argument to k. The identity map is absent. For the stronger split I expanded the equation at U. The decoder can now be run first on an arbitrary input. Applying it to the image of the packaged step cancels on that open package. The new aggregate declaration `at_target` supplies both typed programs. Applying `Paths.Mixed.quantified` gives `mixed_targets`. The ordinary transfer to mutual retracts requires **both** retractions. It does not transport a bare full rule by changing the carrier type argument of g.
 
+### Independent challenge to the trace argument
+
+A second reader tested [the #55 proposal](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/56780e579facece63b872fe815c69265c659c74a/notes/open-residual.md#all-constructors-at-observedt) against the conditional theorem and found no typed counterexample. The reader accepted the diagonal at Q even when the argument of D uses every fresh input. The reader withheld approval of the proposed implication from the open equation to the infinite trace. I agree that four invariants need an explicit proof together.
+
+1. Definitions of names must depend only on earlier names, including the arguments suspended on the stack.
+2. A repeated request at the same actual type can receive a new local name. The simulation must still represent a stored value which the original program reuses there. The two requests must keep their different return rules.
+3. To infer independence at P, the proof must place the creation of that particular B and its argument before the four fresh test inputs. The intended order chooses K before testing K[Z] m n t. One must show that every allowed return respects this order.
+4. A literal T created in the constructor changes to O in the second reading. A T supplied by the recursor through a variable can survive. Classification must follow the origin through every alias.
+
+The [two alias examples](../notes/open-residual.md#adversarial-checks-on-the-procedure) test these points. Examples do not show that every later demand meets them. [C055](../research/claims/C055.md) retains only the conditional result.
+
 ### Restrictions on constructors and carriers
 
 - The [#65 review](boolean-pairing/unsafe.md) checks the change-of-constructor condition, including equality at bottom. The [#67 review](boolean-pairing/head.md) checks the two probes. I checked the quantifier over K against `Head.noRule`. The tested continuation always supplies u[X] K under the same j[T]. This is stricter than allowing arbitrary maps into T. The semantic proof needs no inhabitant of the empty type.

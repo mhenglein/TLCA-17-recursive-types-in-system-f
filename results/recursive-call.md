@@ -68,6 +68,10 @@ All **300** distinct names had exactly their [listed axiom sets](../formal/audit
 
 The initial test used `sel` for a selector indexed by a number in a namespace where it takes a type. On the reader side it also left the local environment folded. Qualification of the selector and expansion of that environment fixed both checks. The final [file](../formal/FrontierResearch/SharedIteration/Probes.lean) uses the original constructor unchanged.
 
+### Committed-source check with the probes
+
+At [061c397](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/061c39706878201ac0fa95b87554225c183c6208), the ordinary reproduction command verified 870 tracked inputs in a clean copy. The 35 infrastructure tests and four groups of 43, 84, 63 and 190 checks passed. The ordinary receipt reports formal as `NOT_RUN`. The three formal hashes above cover this same proof. Receipt SHA-256 was `d6362c7ce5d312c4188546a5884bfda47add9d5c4f5fbfb6d34bdddce16a5971`. The [main record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) gives the public commit, GitHub checks and readback after adding the review. Neither paper changed.
+
 ### Additional files outside the root
 
 From `formal/` after the main build, run
