@@ -1,3 +1,5 @@
+import FrontierResearch.ProperSubtree.Control
+import FrontierResearch.PositiveEncoding.Relay
 import FrontierResearch.Arrays.Control
 import FrontierResearch.Growth.Control
 import FrontierResearch.Rows.Unary
@@ -1153,5 +1155,125 @@ theorem arrays_mixed :
       (.arr (.arr (.var 0) (.var 1)) (.arr (.var 0) (.var 1))))) (.var 0)) ∧
     most pair = 1 :=
   mixed
+
+section Components
+open F17.ProperSubtree F17.Diagonal
+
+theorem components_positive {L n c r a f} (k : Components L) (u : n ∉ L)
+    (o : Ty.ok 0 n) (g : check true n) (z : covers (upward L) true n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r :=
+  positiveNoRule k u o g z p v
+
+theorem components_empty {n c r a f} (o : Ty.ok 0 n) (g : check true n)
+    (z : covers (Exact.scope vv) true n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r :=
+  Both.noRule o g z p v
+
+theorem components_identity {n c r a f} (o : Ty.ok 0 n) (g : check true n)
+    (z : covers (Exact.scope I) true n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r :=
+  Interval.noRule o g z p v
+
+theorem components_exact {k Q n c r a f} (s : Exact.Solution k Q)
+    (o : Ty.ok 0 n) (g : check true n) (z : covers (Exact.scope k) true n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r :=
+  Exact.noRule s o g z p v
+
+theorem components_recognition {L τ} (k : Recognition.complete L) (v : legal τ) (a b c)
+    (h : Recognition.same L (fill τ b 0) (fill τ c 0)) :
+    Recognition.same L (fill τ (Ty.put 0 b a) 0) (fill τ (Ty.put 0 c a) 0) :=
+  Recognition.substitute k v a b c h
+
+theorem components_interval {f} (h : Pure.Model.Closed f) :
+    Interval.U f ↔ Interval.L f :=
+  Interval.coincide h
+
+theorem components_fixed (f) :
+    Interval.L f ↔ Interval.F Interval.L Interval.L f :=
+  Interval.fixedPoint f
+
+theorem components_selector {W : Policy} (h : W vv Selector.options) :
+    ¬ Interval.stable (Diagonal.holds W Selector.K Tags.initial) :=
+  Selector.boundary h
+
+theorem components_example {c r a f} (p : Has 0 [] c (.arr a Example.N))
+    (v : Has 0 [] r (Interaction.recursion Example.N f)) :
+    ¬ Algebra.Law Example.N c r :=
+  Example.exclusion p v
+
+theorem components_mixed :
+    (∀ L, ¬ covers (upward L) true Control.mixed) ∧ ¬ Returning.eligible Control.mixed ∧
+    ¬ MIterator.Shape true Control.mixedBody ∧ (∀ ρ, ¬ Truth.means Control.mixed ρ) ∧
+    (∀ c r a f, Has 0 [] c (.arr a Control.mixed) →
+      Has 0 [] r (Interaction.recursion Control.mixed f) →
+      ¬ Algebra.Law Control.mixed c r) :=
+  Control.mixedTest
+
+theorem components_inhabited :
+    (Has 0 [] (lam Example.N (var 0)) (.arr Example.N Example.N) ∧
+     Has 0 [] (Example.reader (.var 0)) (Interaction.recursion Example.N (.var 0)) ∧
+     Has 0 [] (E Example.N) (.arr (P Example.N) Example.N) ∧
+     Has 0 [] (Example.reader (P (.var 0))) (RType Example.N)) ∧
+    (Has 0 [] (lam Control.mixed (var 0)) (.arr Control.mixed Control.mixed) ∧
+     Has 0 [] (Control.reader (.var 0)) (Interaction.recursion Control.mixed (.var 0)) ∧
+     Has 0 [] (E Control.mixed) (.arr (P Control.mixed) Control.mixed) ∧
+     Has 0 [] (Control.reader (P (.var 0))) (RType Control.mixed)) :=
+  ⟨Example.inhabited, Control.inhabited⟩
+
+open F17.Diagonal.Pattern in
+theorem components_repair :
+    ¬ agrees Control.W τ Tags.initial ∧ agrees Control.W τ Control.σ ∧
+    Control.W n (interp Control.W a Control.σ) ∧
+    ∀ ρ, agrees Control.W τ ρ → ∀ g, Diagonal.holds Control.W (.all B) ρ g →
+      Diagonal.holds Control.W (Ty.put 0 a B) ρ (Tags.ap g (Diagonal.tag a (coded τ))) :=
+  Control.application
+
+theorem components_collision :
+    Recognition.same [Example.oo] vv I ∧
+    ¬ Recognition.same [Example.oo] (Ty.put 0 vv Example.xx) (Ty.put 0 I Example.xx) ∧
+    Recognition.complete [Example.oo,vv] ∧
+    ¬ Recognition.same [Example.oo,vv] vv I :=
+  Control.finiteControl
+
+end Components
+
+section Packages
+open F17.PositiveEncoding
+
+theorem packages_live_typed {e} (v : Has 0 [] e (reader W)) :
+    Has 0 [] (live e) (.arr N N) :=
+  liveTyped v
+
+theorem packages_relay_typed {q : Ty} {p e} (ok : q.ok 0) (a : Has 0 [] p (builder q))
+    (v : Has 0 [] e (reader q)) : Has 0 [] (relay p e) (.arr N N) :=
+  relayTyped ok a v
+
+theorem packages_separate {b p d h} (body : Fibre.Body b) (closedQ : Ty.ok 0 (.all b))
+    (a : Has 0 [] p (package (.all b))) (v : Has 0 [] d (reader (.all b))) :
+    ¬ Next (packed p d) h :=
+  noPacked body closedQ a v
+
+theorem packages_live {e h} (v : Has 0 [] e (reader W)) : ¬ Next (live e) h :=
+  noLive v
+
+theorem packages_case {z e h} (v : Has 0 [] e (reader W)) :
+    ¬ F17.Stream.Case N N z (live e) h :=
+  noCase v
+
+theorem packages_single {s z h} (q : F17.Stream.Case N N z s h) {i j}
+    (p : Tags.ap (Signal.signal s) (handler i) ≠ Tags.bot)
+    (r : Tags.ap (Signal.signal s) (handler j) ≠ Tags.bot) : i = j :=
+  Signal.atMostOne q p r
+
+theorem packages_relay {t : Ty} {z p e h} (body : Fibre.Body t) (ok : Ty.ok 0 (.all t))
+    (a : Has 0 [] p (builder (.all t))) (v : Has 0 [] e (reader (.all t))) :
+    ¬ F17.Stream.Case N N z (relay p e) h :=
+  noRelay body ok a v
+
+end Packages
 
 end FrontierResearch
