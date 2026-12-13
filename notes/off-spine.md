@@ -2,6 +2,8 @@
 
 13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · ordinary proof, pending independent review
 
+**Latest result.** The [closed constructor below](#follow-up-a-closed-constructor-fails-transfer) refutes constructor transfer at degree zero. The earlier sections record how the question narrowed.
+
 ## Target and route
 
 [Problem 17](https://tlca.di.unito.it/opltlca/problem17.pdf) asks about Mendler recursion. Use the [explicit rules](../research/problem.md) and [open law](../research/claims/C031.md). For every System F body F with at most X free, the proposed exclusion concerns closed terms
@@ -150,3 +152,93 @@ Indeed use bottom at A by [basic](../formal/FrontierResearch/Arrays/Relation.lea
 The separating handler above **still passes** V(Q) under W⁺. Its proof works for every X candidate, using only x at that candidate, z at J(X), the two full private tests and P. The proof for P uses only legal letters and total. Thus the same D and handler refute membership of diag(Y) under W⁺. No closed constructor at bottom can even reproduce these main ground observations arbitrarily late, let alone equal Y. The same reasoning excludes the earlier copy-dependent witnesses as constructor outputs.
 
 This does not prove constructor transfer in general. A handler passing under the original large policy might fail the extra X=N tests of W⁺. In particular, an arbitrary candidate for X need not contain the constructor value or a probe. A remaining counterexample from a constructor would have to exploit that difference. The proof uses no assumption on the recursion body and gives no new equation in System F. The full open law remains unresolved here. The diagonal result uses degree zero, not positive-degree offsets. This follow-up has been checked by ordinary argument only.
+
+## Follow-up: a closed constructor fails transfer
+
+13 December 2026 · continuation from eb4798cd5dd0c999120ec491a214e662e9c5a01b · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56)
+
+**No.** For H₀ alone as an ordinary slot at degree zero, even the constructor's own marked value at bottom can pass both small policies and fail the original large policy built with that very value. One extra candidate at X=N blocks the separating handler. The route is to let a typed query read every one-letter request from a probe, then use the handler's X→D input on the constructor value itself.
+
+### Exact extension and typing
+
+Keep S(B), H₀(B), J(X), V(D), N from the start of this note. In the [path table](../formal/FrontierResearch/Arrays/Path.lean) extend the list by the single family H₀(B), erasing its domain G to an ordinary argument slot. The erased Rows path is therefore `.arg .stop`. This is an extension outside the #48 grammar. Use [Policy.big](../formal/FrontierResearch/Arrays/Policy.lean) with this N, the erased path for probes, degree zero, and the original two private tags. In particular the requested indices are the one-letter words [A] = A→vv, where vv = ∀Z.Z. The main probe P_t in copy m on D and v tests D for t and for every A in K_m tests
+
+```text
+v[A] select 0 0 contains key([A]).
+```
+
+It returns greatest on success, bottom otherwise. Here select[B] h x = h 0, by [Rows.select](../formal/FrontierResearch/Rows/Select.lean). All auxiliary probe slots are bottom. This specifies the actual probes even though the new family has no constructor in Arrays.Path.
+
+Take the allowed positive body F(X)=X. Use the following closed System F terms, expanding all abbreviations and renaming bound variables to avoid capture.
+
+```text
+R(B,h) = ΛA.λz:J(A).λu:A→B.λa:A. h (λs:S(B). s[A] a)
+Z      = ΛB.λh:H₀(B).λx:N. x[B] R(B,h)
+c      = λp:N.ΛD.λv:V(D). v[N] Z (λx:N. x[D] v) p
+```
+
+Indeed s[A] a : B, so the input to h has type S(B)→B. The result of R after all arguments has type B, hence R(B,h) : V(B). Then Z : J(N), and the two final inputs to v[N] after Z have types N→D and N. Thus c : N→N. Each type abstraction uses a fresh variable. No term tests a tag. The literal impredicative instance N and the variable instances A,B,D all survive [mark](../formal/FrontierResearch/Finite/Conversion.lean). Lambda annotations do not affect [val](../formal/FrontierResearch/Diagonal/Sound.lean).
+
+Write w = ap (raw N (mark N c)) bot, a single closed model value. The large policy W is big with **diag(w)** as its distinguished row. This definition is independent of any membership claim. In what follows Z and R in model calculations denote their marked interpretations.
+
+### Why both small tests pass
+
+For small policy t, P_t passes N. At any constant D tag other than t the output is bottom. Total is automatic, including all nonconstant cases. At t with a band and final stage n, choose in each sufficiently late copy a word [A] outside the offset and stage. This is possible since their union has bounded size and there are m+4 distinct words. Select passes J(X) for every X at every stage because it applies h to bottom, which passes S(B)→B. Instantiate the given handler at the resulting moving letter sequence with total, select and two bottom arguments. By band invisibility the requested key is eventually absent. Hence the probe output is eventually bottom in all slots, enough for that band. This checks the new case of [witnessPasses](../formal/FrontierResearch/Arrays/Probe.lean) without assuming admission at H₀.
+
+Consequently the interpretation of N in small policy t is allowed at N there, as it contains P_t at start. The free tag O admits every candidate. By [typed](../formal/FrontierResearch/Arrays/Typing.lean) applied to c and bottom, diag(w) passes N there at start and by persistence at every stage. This uses no restriction on type applications and makes no assumption that w passes W.
+
+### A full H₀ input exposes both probes
+
+Let S₀[A] ignore the term and give paint([A]), with code([A]) in main, greatest at auxiliary [A], and bottom elsewhere. Use [cons](../formal/FrontierResearch/Finite/Pack.lean) on the raw type argument and code(vv) followed by [component](../formal/FrontierResearch/Rows/Pack.lean) at each slot. This is closed and has finite positive dependence. On every legal sequence it gives exactly one linked row per copy, so S₀ passes S(Q) at every stage. Define h₀(g) = g S₀ pointwise. Then h₀ passes H₀(Q) by the arrow test at every stage.
+
+In main at each private t and every copy, evaluate Z[t] h₀ P_t. The probe receives the matching tag and R(t,h₀). For every requested A the main reply is
+
+```text
+R(t,h₀)[A] select 0 0 = h₀ (λs. s[A] 0) = S₀[A] 0 = code([A]).
+```
+
+Thus the result contains ground. No selector behavior is needed here because R ignores z and u. Bottom at the last input does not erase the letter. This is why the off-spine choice matters. S₀ would fail a bounded band that misses some request in each late copy, by choosing those letters. We only use it at Q.
+
+### The separating handler
+
+Take D at O with the [accessible-tree candidate](../formal/FrontierResearch/Arrays/Exclusion.lean) requiring an accessible main answer in all sufficiently late copies. Define v independently at each slot by [Observation.step](../formal/FrontierResearch/Joins/Observe.lean) with the following test. On v[X] z u x require the key of N in the supplied tag and ground in z[t] h₀ P_t for **both** private tags t. Here use the main versions of h₀ and P_t inside the local test even in auxiliary slots. Return grow(u w) on success, bottom otherwise. The tag and application observations are finite positive tests, and w is fixed before defining v. There is no recursive definition of v.
+
+Check v at V(D) under W, at all future stages. Fix any legal X tag sequence and candidate q, then passing z,u,x at their successive stages.
+
+* If q contains diag(w) at start, apply u to that row by persistence. Its result is eventually accessible in main. Adding a node preserves accessibility and bottom passes too.
+* If q contains P_t at start, apply z at t with Q, h₀ and P_t. The result passes Q so eventually omits ground in main. The conjunction eventually fails.
+* These cases cover every candidate at constant N. A different constant tag fails the N test. A nonconstant sequence has only total, already covered by the first case.
+
+In any copy let y = w[O] v in main. Evaluation of c at bottom gives
+
+```text
+y = v[N] Z (λx:N. x[O] v) 0
+  = grow(w[O] v)
+  = grow(y).
+```
+
+Both probe tests succeeded by the calculation above. [Diagonal.noFix](../formal/FrontierResearch/Diagonal/Test.lean) rules out accessibility of such a y. This happens in every copy, contradicting the required eventual accessibility if diag(w) passed N. Thus it fails W at every stage.
+
+### The exact missing option
+
+At constant X=N let q₀ contain only the all-bottom row at every stage. This is a candidate in W⁺. Use the actual arguments Z, u = λx:N. x[O] v and bottom. They pass the handler's three argument tests for q₀. Indeed the only x is bottom, so Z[B] h x and u x are bottom by application, for every B, h and future stage. Nonetheless the same main observations succeed on the probes and the output has the same inaccessible cycle. Thus adding **just q₀** at N already rejects this handler. It was genuinely absent in W: the cycle excludes w = bottom by accessibility of bottom, and the successful Z tests exclude either probe being the bottom row.
+
+The previous witness was rejected even with all N options and so could not come from a constructor. Here the test of Z uses the hidden X argument, specifically its action on each probe. Giving X the bottom-only candidate removes precisely those obligations. This explains why the earlier nonrealizability argument does not extend.
+
+### Limits and falsification
+
+* The policy depends on the actual w. Choosing a different distinguished value in the definition of W would not prove this failure. The definition of w uses neither the policy nor the testing handler.
+* A constant choice of X tag is insufficient in the proof that v passes. Sequences mixing N and other tags can trigger the gate infinitely often. Total contains diag(w) even for those sequences.
+* The ordinary path has depth zero. If a longer word is requested, R ignores the selector and cannot distinguish two suffixes for the same A with h₀ as above. This calculation makes no positive-degree claim. At the earlier G input there is also no typing for applying h to λs.s[A] a in the displayed position. The #48 theorem is unaffected.
+* This refutes a universal **transfer** assertion already at F(X)=X. It supplies no recursor, no proof of the raw open βη law, and no answer to the full problem. Neither the candidate test nor the cycle is a new conversion rule.
+
+### Scoped verification
+
+[Constructor.lean](../formal/FrontierResearch/OffSpine/Constructor.lean) checks the above result in namespace F17.OffSpine. It imports Arrays.Bands, Rows.Probe and Joins.Observe. Since H₀ is outside Arrays.Path, large and small specialize the policy formulas locally, using the same alphabet, options, candidate definition, erased probe and actual marked value. This is not a counterexample to Arrays.transfer on its own grammar.
+
+* counterexample combines the closed typing, both small memberships at all stages and large rejection at all stages. privateTags is supply 1 1, containing the two tags of Rows.reserved [].
+* comparison proves that w passes W⁺ and that the same handler passes W and fails W⁺, at each stage. extra rejects the handler under any policy admitting q₀ at N. missingOption proves its absence from W.
+* Local check PASS with Lean 4.33.1 on arm64-apple-darwin24. From formal use `lean -j1 FrontierResearch/OffSpine/Constructor.lean` with compatible compiled imports on LEAN_PATH. Used the existing TLCA-17-arrays build. Compared the 227 transitive project import sources with that checkout and checked for corresponding compiled modules. Final source was also checked via `lean -j1 --stdin` with theorem and axiom readback appended. typed uses propext. extra uses propext and Quot.sound. counterexample, comparison and missingOption use propext, Classical.choice and Quot.sound.
+* No fresh dependency build, independent review, separate kernel replay or integration audit in this attempt. Those remain with the lead.
+
+The next question is whether a different probe can prevent this typed query from supplying all answers while still admitting the probe in a smaller policy and detecting it in the large one.
