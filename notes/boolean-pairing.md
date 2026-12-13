@@ -126,7 +126,7 @@ definable inhabitants. The proof fixes the node, not just the carrier.
 
 ## What survives from Problem 5
 
-[Problem 5](https://tlca.di.unito.it/opltlca/problem5.pdf),
+[Problem 5](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/904ad2b7b4ce407d5bcdfa45cdab23a69335ced6/sources/originals/TLCA5.pdf),
 [C144](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/904ad2b7b4ce407d5bcdfa45cdab23a69335ced6/research/claims/C144.md)
 and [its four cases](https://github.com/mhenglein/TLCA-5-positive-recursive-types/blob/904ad2b7b4ce407d5bcdfa45cdab23a69335ced6/research/work/Q110/compact/identity.md)
 keep the 24-node subject unchanged. With G=T→T the inserted program is
@@ -151,3 +151,5 @@ A positive example would still have to preserve the unsampled distinction
 above to give a reader retraction. Even that would leave the arbitrary
 step law and other source operators. A universal negative for these
 pairs with T→0 would suffice under the stated interpretation.
+
+[Verification commands and review](../reviews/boolean-pairing/checks.md)
