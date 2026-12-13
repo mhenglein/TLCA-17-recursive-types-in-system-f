@@ -1,0 +1,121 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\definecolor{lake}{RGB}{0,83,109}
+\usepackage[colorlinks=true,urlcolor=lake,pdftitle={One test for Mendler recursion in System F}]{hyperref}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
+\newcommand{\lean}[2]{\href{\repo/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\sub}[1]{\par\medskip{\large\bfseries\color{lake}#1}\par\smallskip}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\To}{\rightarrow}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad RESEARCH NOTE \quad / \quad 13 DECEMBER 2026}}
+\par\medskip
+{\LARGE\bfseries One test for Mendler recursion in System F}\par
+\medskip
+Can a finite type $T$ store any polymorphic function of type
+\[
+                         P(T)=\forall B.\,B\To T
+\]
+so that reading it back returns the very same function? R\'egnier and Urzyczyn
+suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
+[3, p.~3]. We spell out a necessary consequence. The question remains open here.
+
+\textbf{Theorem.} Suppose System F terms with no free term variables implement
+Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
+the open computation rule by $\beta\eta$ conversion. Then there are two
+such terms $S,L:T\To T$ with
+\[
+             L(S\,y)=y \qquad\text{and}\qquad S(L\,y)\ne y
+\]
+for a variable $y:T$. In fact, $S$ packs a constant function and $L$ reads
+a function and tests it at the polymorphic identity.
+
+Throughout, equality means conversion in explicit System F, with term and
+type $\beta$ and $\eta$. The type $T$ may have free type parameters.
+All displayed binders are fresh. Arrows associate to the right.
+
+\sub{1 \quad Getting the function back}
+Write $C:P(T)\To T$ for the constructor. For a result type $A$, the
+Mendler recursor [1, Def.~5.3] takes a step of type
+\[
+ G(A)=\forall X.\,(X\To T)\To(X\To A)\To P(X)\To A .
+\]
+Its type is $R:\forall A.\,G(A)\To T\To A$. Its equation is
+\[
+ R[A]\,g\,(C\,x)=g[T]\,\id_T\,(R[A]\,g)\,x .
+\]
+A step can use both a map from $X$ to the carrier and a recursive call.
+Take $A=P(T)$ and ignore the recursive call. Choose
+\[
+ g=\Lambda X.\,\lambda j:X\To T.\,\lambda r:X\To P(T).\,\lambda p:P(X).
+                \,\Lambda B.\,\lambda b:B.\,j\,(p[B]\,b).
+\]
+Then $D=R[P(T)]\,g:T\To P(T)$ satisfies
+\[
+ D(C\,x)=\Lambda B.\,\lambda b:B.\,x[B]\,b
+         =\Lambda B.\,x[B]=x.
+\]
+The last two steps use term $\eta$ and type $\eta$, respectively.
+This is why the earlier $\beta$-only obstruction [2] does not settle this test.
+The proof needs only this instance of the computation rule.
+
+\newpage
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad ONE TEST FOR MENDLER RECURSION}}
+\sub{2 \quad A test that loses information}
+Let $I=\forall A.\,A\To A$ and $i=\Lambda A.\,\lambda a:A.\,a$.
+In the other direction we already have two maps
+\[
+ \begin{array}{ll}
+ K:T\To P(T), & K\,y=\Lambda B.\,\lambda b:B.\,y,\\
+ E:P(T)\To T, & E\,f=f[I]\,i .
+ \end{array}
+\]
+For example, $E(K\,y)$ reduces to $y$ without inspecting it. In contrast,
+$K(E\,f)$ returns $f[I]\,i$ for every argument.
+
+To see the difference on an open input, take distinct variables $u,v:I$
+and $f:P(T)$. If $K(E\,f)=f$, application gives
+\[
+                   f[I]\,u=f[I]\,i=f[I]\,v .
+\]
+Erase all type information. Term steps remain untyped $\beta\eta$ steps
+and type steps erase to equality. We would have $f\,u=f\,v$.
+Abstract $f$ and apply both sides to the untyped identity. This gives $u=v$,
+impossible for distinct variables by confluence of untyped $\beta\eta$
+reduction. The last substitution takes place entirely in the untyped calculus.
+It does not require an inhabitant of $T$.
+
+\sub{3 \quad Composing the maps}
+Set $S=C\circ K$ and $L=E\circ D$. Then
+$L\circ S=E\circ D\circ C\circ K=E\circ K=\id_T$.
+If $S\circ L=\id_T$, composing on the left with $D$ and on the right
+with $C$ would give
+\[
+ K\circ E=(D\circ C)\circ K\circ E\circ(D\circ C)
+          =D\circ(S\circ L)\circ C=D\circ C=\id_{P(T)} .
+\]
+Section 2 rules this out. \hfill$\square$
+
+\textbf{What is missing?} We need to exclude this particular pair for
+every finite $T$, or find a way past the test. The general self-retraction
+principle [3, Conj.~5.5] would suffice. No such principle is assumed here.
+A solution for this operator alone would leave other operators to check.
+
+\small
+\textbf{Proof guide.} \lean{SystemF}{Conv} defines conversion.
+\lean{Split}{selfEmbedding} constructs the pair.
+\lean{Split}{cancelOuter} and \lean{Split}{collapse} give the forbidden equation.
+\lean{Erase}{collision} performs the untyped substitution.
+See the \href{\repo/blob/main/formal/README.md}{check instructions}.
+
+\medskip
+[1] H. Geuvers, \href{https://www.cs.ru.nl/~herman/PUBS/BRABasInf_RecTyp.pdf}{Inductive and Coinductive Types with Iteration and Recursion} (1992), pp.~20--21, giving Mendler's 1987 rules.
+
+[2] Z. Sp\l awski and P. Urzyczyn, \href{https://doi.org/10.1145/317636.317789}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See also the \href{\repo/blob/main/sources/README.md}{source audit}.
+
+[3] L. R\'egnier and P. Urzyczyn, \href{https://arxiv.org/abs/cs/0212005}{Retractions of Types with Many Atoms}, corrected version (2002), pp.~1--3, 13--15.
+\end{document}
