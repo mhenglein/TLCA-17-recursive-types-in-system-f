@@ -109,3 +109,12 @@ import FrontierResearch
 #print axioms FrontierResearch.recursion_data
 #print axioms FrontierResearch.recursion_generated
 #print axioms FrontierResearch.recursion_controls
+#print axioms FrontierResearch.diagonal_necessary
+#print axioms FrontierResearch.diagonal_replace
+#print axioms FrontierResearch.diagonal_recursor
+#print axioms FrontierResearch.diagonal_carrier
+#print axioms FrontierResearch.diagonal_impossible
+#print axioms FrontierResearch.diagonal_example
+#print axioms FrontierResearch.diagonal_iterator
+#print axioms FrontierResearch.diagonal_pattern
+#print axioms FrontierResearch.diagonal_application

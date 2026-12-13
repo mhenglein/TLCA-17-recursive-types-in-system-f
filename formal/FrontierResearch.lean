@@ -1,3 +1,4 @@
+import FrontierResearch.Diagonal.Pattern
 import FrontierResearch.Interaction.Control
 import FrontierResearch.Hidden.Control
 import FrontierResearch.Tower.Control
@@ -761,5 +762,72 @@ theorem recursion_controls :
           Has 0 [] x M ∧ Conv (app (read M C) x) x) ∧
     ¬ LeftInv (Tower.unitFn M) (read M C) ∧ ¬ LeftInv (read M C) (Tower.unitFn M) :=
   ⟨strictSplit,inhabited⟩
+
+open F17.Diagonal in
+theorem diagonal_necessary {n a f c r} (o : Ty.ok 0 n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f))
+    (h : Algebra.Law n c r) :
+    atSite n false c ∨ atSite n true r :=
+  necessary o p v h
+
+open F17.Diagonal in
+theorem diagonal_replace {n a f c r c' r'} (o : Ty.ok 0 n)
+    (p : Has 0 [] c' (.arr a n)) (v : Has 0 [] r' (Interaction.recursion n f))
+    (h : Algebra.Law n c r) (e : Conv c c') (g : Conv r r') :
+    atSite n false c' ∨ atSite n true r' :=
+  replace o p v h e g
+
+open F17.Diagonal in
+theorem diagonal_recursor {n a f c r} (o : Ty.ok 0 n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f))
+    (h : Algebra.Law n c r) (k : check true n) :
+    atSite n true r :=
+  forced o p v h (fromType p k)
+
+open F17.Diagonal in
+theorem diagonal_carrier {n a f c r} (o : Ty.ok 0 n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f))
+    (h : Algebra.Law n c r) (b : bare n) :
+    atSite n false c ∧ ¬ check true n :=
+  restricted o p v h (unique b)
+
+open F17.Diagonal in
+theorem diagonal_impossible {n a f c r} (o : Ty.ok 0 n) (b : bare n) (k : check true n)
+    (p : Has 0 [] c (.arr a n)) (v : Has 0 [] r (Interaction.recursion n f)) :
+    ¬ Algebra.Law n c r :=
+  noRule o b k p v
+
+open F17.Diagonal F17.Diagonal.Example in
+theorem diagonal_example :
+    (∀ σ, ¬ Truth.means U σ) ∧ bare U ∧ check true U ∧
+    Has 0 [] maker (.arr U U) ∧ Has 0 [] reader (Interaction.recursion U (.var 0)) ∧
+    (∀ c r f, Has 0 [] c (.arr U U) → Has 0 [] r (Interaction.recursion U f) →
+      ¬ Algebra.Law U c r) ∧
+    (∀ c r a f, Has 0 [] c (.arr a Six.natural) →
+      Has 0 [] r (Interaction.recursion Six.natural f) → ¬ Algebra.Law Six.natural c r) :=
+  ⟨falseType,fits.1,fits.2,types.1,types.2,fun _ _ _ => blocked,fun _ _ _ _ => church⟩
+
+open F17.Diagonal in
+theorem diagonal_iterator :
+    Has 0 [] Iter.C (.arr Iter.M Iter.M) ∧
+    holds full Iter.M Tags.initial Iter.w ∧ ¬ admissible Iter.M Iter.w ∧
+    atSite Iter.M false Iter.C ∧ bare Iter.M ∧ ¬ check true Iter.M :=
+  ⟨Iter.typed,Iter.control⟩
+
+open F17.Diagonal F17.Diagonal.Pattern in
+theorem diagonal_pattern :
+    Has 0 [] c (.arr n n) ∧ start n c = w ∧
+    legal τ ∧ agrees (guard n w) τ Tags.initial ∧ fill τ a 0 = n ∧ a ≠ n ∧
+    admissible n w ∧ ¬ guard n w n (interp (guard n w) a Tags.initial) ∧
+    ¬ pattern vv (.all (.var 1)) :=
+  ⟨typed,actual,control.1,control.2.1,control.2.2.1,control.2.2.2.1,
+    passesN,control.2.2.2.2.2,mismatch⟩
+
+open F17.Diagonal F17.Diagonal.Pattern in
+theorem diagonal_application :
+    Has 1 [.all B] (.inst (.var 0) a) (Ty.put 0 a B) ∧ critical n true a B ∧
+    Pure.Model.Closed f ∧ Diagonal.holds (Diagonal.guard n w) (.all B) Tags.initial f ∧
+    ¬ Diagonal.holds (Diagonal.guard n w) (Ty.put 0 a B) Tags.initial (Tags.ap f (Diagonal.tag a (coded τ))) :=
+  ⟨site.1,site.2,cf,receiver,breaks⟩
 
 end FrontierResearch
