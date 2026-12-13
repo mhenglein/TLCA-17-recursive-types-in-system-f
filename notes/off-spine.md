@@ -2,7 +2,7 @@
 
 13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · scoped Lean checks, pending independent review
 
-**Latest result.** A [closed constructor](#follow-up-a-closed-constructor-fails-transfer) defeats the one-letter probe. The [two-letter replacement](#two-letters-restore-constructor-transfer-for-h₀-alone) passes the small test and fails the large one. Lean now checks [general constructor transfer and the full open-law exclusion](#checked-constructor-transfer-and-open-law-exclusion) for H₀ alone. The checked proof uses a second relation and induction on typing. The [mixed-list follow-up](#lifting-the-inputs-of-48) gives an ordinary proof for a subclass of #48, a sharp limit on this lift and a typed counterexample to the padded probe for the unrestricted list.
+**Latest result.** Lean checks [the full open-law exclusion for H₀ followed by B→B→B](#one-active-auxiliary-repairs-the-binary-case). The new private candidate rejects binary union. The proof covers the [same typed constructor](#a-typed-failure-for-the-padded-probes) that defeated the previous policy. The [single H₀ result](#checked-constructor-transfer-and-open-law-exclusion) and [mixed-list boundary for the previous lift](#lifting-the-inputs-of-48) remain separate results.
 
 ## Target and route
 
@@ -613,3 +613,96 @@ Scoped Lean 4.33.1, one thread, same dependency setup as the previous check. Fro
 * `noLift`, `pairBudget`, `twoPass`, `rebuildAt`, `rebuildBound` and `rebuildSmooth` use propext, Classical.choice and Quot.sound.
 
 The grammar equivalence, the extended environment induction, the list exclusion and the assembled mixed constructor separation are ordinary proofs awaiting review. No fresh full build, kernel replay or integration was run here. The #62 comparison was read-only. The unrestricted mixed-list exclusion is still open. Can a private candidate which rejects union still lift H₀ and handle the choices of #48? Such a change would need a new proof of the separating observations and of closure at all the other inputs.
+
+## One active auxiliary repairs the binary case
+
+13 December 2026 · continuation from 64b143edf715642430ac6f93a9a9fd3ecaccfde0 · scoped Lean checks, pending independent review
+
+**Result.** The old binary union attack fails. Every ordinary passing binary row now lifts, as does every closed passing H₀ row. Both separating observations survive. [SparseExclusion.lean](../formal/FrontierResearch/OffSpine/SparseExclusion.lean) proves the full open-law exclusion for the exact carrier of the preceding attack. In the following display B is the answer type and each binder is fresh.
+
+```text
+S(B)   = ∀Z.Z→B                     H₀(B) = (S(B)→B)→B
+U(B)   = B→B→B                      J₂(X) = ∀B.H₀(B)→U(B)→X→B
+V₂(D)  = ∀X.J₂(X)→(X→D)→X→D         N₂    = ∀D.V₂(D)→D
+
+F17.OffSpine.Sparse.noRule
+  Has 0 [] c (a.arr N2) →
+  Has 0 [] r (Interaction.recursion N2 f) →
+  ¬ Algebra.Law N2 c r
+```
+
+Take any System F body F with at most X free. Set a to F(N₂) and f to F(X) under Y,X with X at index zero. This excludes the original open computation at N₂. The theorem does not even require a and f to be related. Both typing premises are inhabited for F(X)=X by `inhabited`. All type instances and raw open term and type βη are retained. The #62 pairing control above still applies. The contradiction uses the full step equation.
+
+### The candidate and the first attack
+
+Keep [linkage](../formal/FrontierResearch/Arrays/Bands.lean). In all sufficiently late copies, main omits ground and a main key i requires ground at auxiliary i. Replace the unspecified constant support bound of Q by **at most one nonbottom auxiliary in each sufficiently late copy**. The active slot may change with the copy. Call this stage-independent candidate Q₁, defined as `Sparse.one` in [One.lean](../formal/FrontierResearch/OffSpine/One.lean).
+
+An isolated row has bottom main and greatest at one chosen auxiliary per copy, bottom elsewhere. It passes Q₁. Union of two such rows at distinct slots in every copy fails Q₁. Thus the very operation that passed the previous Q test fails at every stage (`unionFails`). The old degree-zero bands are still options and still admit union. The rejection is at Q₁, the test used for separation.
+
+A stronger proposed claim fails too. It is false that every passing binary row must be strict in a common input at **all** auxiliary slots of a late copy. Strict here means the answer is bottom when that input is bottom, regardless of the other input. Choose a special slot s. At s return greatest if either input is active. Elsewhere return greatest if both are active. Take bottom main. This is a closed operation by finite positive tests for nonemptiness. In a late copy the two inputs each occupy at most one slot. If s responds, no other slot can respond. Otherwise there is at most one common slot. The output passes, yet either singleton input alone can activate s.
+
+Even the old one-letter bound fails at Q₁. Use the same operation and give it a main component returning the union of codes of the keys meeting the corresponding OR or AND test on input main keys. The operation passes by linkage of both inputs. Supply independent paints at projections 0 and 1 as in the earlier binary failure, using s = N→vv and another index t = O→vv with O = other N. Fix both letters at O. The main answer includes key t. Changing either one of these letters to N makes the main answer include key s. A single-coordinate upper must ignore one of these two changes. At the fixed table it must therefore include both keys, forcing two active auxiliaries. This ordinary counterexample explains why the new candidate needs a different auxiliary relation as well.
+
+### What is true of every binary input
+
+For a passing row f in copy m let L be the indices i where fᵢ(bottom,greatest) is nonbottom. Let R be the indices j where fⱼ(greatest,bottom) is nonbottom. In every sufficiently late copy every i in L and j in R must coincide. Otherwise choose such a distinct pair in every bad copy and any pair elsewhere. Apply f to the isolated rows supported at j and i respectively. Their result would have two active slots arbitrarily late. This contradicts Q₁. This one invocation handles moving failures (`crossing`).
+
+If L is empty, monotonicity gives strictness in the left input everywhere. Otherwise choose i in L. Then R is contained in {i}, so off i monotonicity gives strictness in the right input. This proves `strictSide`. The chosen side and exceptional slot can depend on the copy and f. The conclusion holds on all raw arguments, independently of the letter and term environments. No uniform side across copies is needed.
+
+### The new auxiliary test
+
+Use the base and query worlds of [Tests.lean](../formal/FrontierResearch/OffSpine/Tests.lean). The large policy [Sparse.big](../formal/FrontierResearch/OffSpine/SparseProbe.lean) permits every sequence of closed type tags with total. Only constant sequences admit further predicates. At N₂ a candidate must include the distinguished row or one private probe at start. At each private tag allow Q₁, total and the original degree-zero bands. Each smaller policy deletes only Q₁ at its chosen tag. Other constants, including O, remain free. Unlike the former mixed test the ordinary policy ranges over **all closed tags**. The probe still requests just the finite m+4 letters in the original `OffSpine.keys m`. These are legal even though the carrier is now N₂. The two private tags differ from N₂ and its other tag by width.
+
+The auxiliary rule hides one private tag i at base. In query q it exposes i only at the answer predicate below when the large policy permits q there and q is non-total. A projection of a fresh letter always uses the unrestricted predicate. Each legal letter table can now contain any closed types, shared by the slots of each copy. Term environments supply S rows passing every valid tag sequence on every closed term row. Total at all such sequences justifies this condition.
+
+For every q require the actual family x to be live. This means every evaluation with passing term environment and legal letter table passes q at every later stage. Only at q = Q₁ require also a family X with the following properties, called a mask in [Mask.lean](../formal/FrontierResearch/OffSpine/Mask.lean).
+
+1. X itself is live at Q₁, closed on valid environments and smooth in the term environment, as needed for model abstraction.
+2. In each copy m some projection d(m) determines all auxiliary values of X as functions of the letters, with the term environment held fixed. There is no letter bound on main.
+3. There is a list b(m) of uniformly bounded length such that eventually, at every auxiliary i outside b(m), x is below X for **all** closed term environments and arbitrary letter assignments. There is no comparison at main. The exceptional list is fixed before varying the environments.
+
+This is different from pointwise domination of the whole linked row. Main keys will be controlled by linkage of the **actual** answer. It would be unsound to deduce actual membership by downward closure.
+
+**Binary lift.** Apply f ordinarily to the two actual live arguments for actual liveness. At Q₁ use `strictSide` to select one input mask in each copy. Return bottom at main. At auxiliaries give greatest exactly where that mask is nonempty. This preserves the single occupied slot and the single projection per copy. Nonemptiness is witnessed by one token, so the new family is smooth. Outside the two old lists and the one new exception, if the selected mask is empty then the corresponding actual input is empty and f is strict there. Otherwise greatest dominates. The combined list still has a uniform finite bound. [liftBinary](../formal/FrontierResearch/OffSpine/Mask.lean) holds for every ordinary passing row, including operations with no program definition.
+
+**H₀ lift.** [SparseInput.lean](../formal/FrontierResearch/OffSpine/SparseInput.lean) supplies a fresh S at index k beyond the finite support of g : S→B. Its lookup mask uses the raw projection and greatest term argument. Only the chosen type tag can contribute a letter. Actual projection uses the cleaned value, which agrees at every valid environment. For g applied to this projection, replace the fresh entry by any passing S row at any later stage. This proves ordinary membership of the actual g. Applying h : H₀ proves actual liveness.
+
+At Q₁ let X be the child mask. Abstract X over the fresh term entry. The same replacement and model β show this function passes S→B. For eventual domination off the child's list, insert the closed hull of each token domain at k. Model η then bounds g by the abstraction there (`abstractMajor`). All these hulls use the **same** exceptional list and threshold. They need not pass S. Apply h to that abstraction. The resulting family is live and smooth. At each auxiliary it uses only the projection of X in that copy, and application is monotone off the same list. No domination of g at main was required. This gives `liftH`.
+
+### Separation and the nested test
+
+Keep the pair index [A,C] = A→(C→vv). The padded selector is
+
+```text
+sel_C[B] h b x = h (λs. s[C] 0).
+```
+
+The probe Pᵢ is bottom in auxiliaries. In main it returns greatest if the supplied tag contains key i and every requested pair has key [A,C] in v[A] sel_C 0 0. Otherwise it returns bottom. The selector passes J₂ by using total at the moving second letter. At a small band some moving pair is missing eventually. Testing the handler along this pair gives eventual bottom of the whole probe. For the large test at i with Q₁ give z the H₀ input h_A(g) = g s_A where s_A[C] ignores its argument and returns paint([A,C]). Supply bottom at the binary argument and at X. Each paint occupies a single auxiliary with its own main key, also for moving letters. Hence the handler passes. Yet every request is answered, and the probe gives ground at every main slot. [SparseProbe.lean](../formal/FrontierResearch/OffSpine/SparseProbe.lean) proves `separate` for every distinguished row and stage. In particular the identity passes both observations and a passing N₂ output eventually fails each corresponding ground test.
+
+The crucial difference inside the program proof is that the reader R passes in the auxiliary relation. Pick k and k+1 beyond its support. Its symbolic child R[ℓ(k)] sel_ℓ(k+1) 0 0 passes the answer test. Fix any later stage, passing environment and legal letter table. A band uses the same missing-pair argument as before. At Q₁ take the child mask X **before** changing either coordinate.
+
+Set both coordinates to the original closed letter N. In each sufficiently late copy X at this reference table has at most one active auxiliary. Add this slot to the mask's exceptional list. If d(m) = k, hold the first letter fixed and vary the second. Otherwise hold the second fixed and vary the first. In either direction the m+4 pair indices are distinct. Their count eventually exceeds the uniform bound on this enlarged list. Choose a pair outside it in every sufficiently late copy and use any allowed pair earlier. The resulting moving table agrees with the reference table at d(m) in every copy. Thus the new mask is empty at the requested auxiliary eventually. Domination gives emptiness of the actual child there. Actual liveness and linkage rule out its main key there. This proof makes no claim that the main mask itself is constant along that line. See [missingOne](../formal/FrontierResearch/OffSpine/SparseMissing.lean).
+
+Changing the two fresh coordinates leaves R fixed. The missing key therefore kills the conjunction in main eventually. All probe auxiliaries are already bottom, so the zero family serves as its mask. This proves [nested and probePass](../formal/FrontierResearch/OffSpine/SparseNested.lean). The proof does not interchange a per-letter threshold with a threshold over all letters. It uses ordinary liveness once at the reference table and once at the chosen moving table.
+
+### Constructor transfer and the equation
+
+[The typing induction](../formal/FrontierResearch/OffSpine/SparseTyping.lean) now uses N₂ for marking. The auxiliary interpretation of literal N₂ is admitted via its own private probe. Variables retain their predicates and other compounds use O. For [transferJ](../formal/FrontierResearch/OffSpine/SparseTransfer.lean) enter the query once, lift h and then the binary operation at the respective future stages, apply to the lifted X input by persistence, and extract the actual live answer. The continuation projects at base. A handler returning at base has all preceding worlds at base, so all sound arguments there are lifted rows. At a query the outer root predicate imposes no obligation. This gives `liftV`. For each non-total outer test use a spare private tag distinct from its constant tag. Typing applied at bottom now proves `constructorPasses` for every closed constructor, every distinguished row and every stage. [repaired](../formal/FrontierResearch/OffSpine/SparseExclusion.lean) specializes it to the exact `Branching.build2` that defeated the old test.
+
+Choose the distinguished row to repeat the marked constructor at bottom. This admits the ordinary large policy's own interpretation of N₂ at N₂. Type r in that policy. At the fresh result variable use O and eventual accessible trees. The step observes the N₂ tag and both probes as above. For a passing map into N₂, if the X candidate contains the distinguished row at start, the recursive argument on that row gives accessibility. Otherwise at N₂ the X candidate contains a probe at start, forcing eventual failure of its observation. Other constants miss the carrier tag and nonconstant tests have total. This proves eventual accessibility of the answer. The closed carrier is rigid by the direct subtree check. Transport of the raw open law with the successful identity observations would make an accessible answer its own child. This gives `noRule` by [Diagonal.noFix](../formal/FrontierResearch/Diagonal/Test.lean).
+
+### Limit and checks
+
+The binary argument has a real arity limit. As an ordinary negative control, take a ternary operation with bottom main and greatest at an auxiliary exactly when at least two arguments are active there. It passes Q₁. Two different active output slots would require two intersecting sets of at least two input positions out of three, forcing some input to occupy two slots. But give it independent paints at three projections. Each paint passes with itself as mask. For any proposed output mask, fix all letters at N and in each copy vary two projections other than its controlling projection. Give those two the same legal letter. Every one of the m+4 possible indices can now be forced active. Outside the uniformly bounded exceptions the reference mask would have to occupy all of them. This contradicts Q₁. The variation is legitimate because domination is uniform in the letters, and sparsity is used only at the reference table. This refutes a ternary lift for this particular relation. It does not refute constructor transfer there. The remaining question is whether a different invariant handles such majority operations.
+
+Scoped Lean 4.33.1 checks passed. The nine new modules use the existing checked imports and work directory described in [Verification and handoff](#verification-and-handoff). From formal with the same LEAN_PATH and LEAN_NUM_THREADS, the per-module commands were
+
+```sh
+for m in One Mask SparseProbe SparseInput SparseMissing SparseNested SparseTyping SparseTransfer SparseExclusion
+do
+  p=FrontierResearch/OffSpine/$m
+  lean -j1 -o "$LEAN_PATH/$p.olean" "$p.lean" || exit 1
+done
+```
+
+A separate `lean -j1 --stdin` import of FrontierResearch.OffSpine.SparseExclusion confirmed the definitions of N₂, J₂, V₂, H₀, S, binary, the policies, Q₁, the uniform domination condition, the step type and the raw open law. Read back the statements and axioms in F17.OffSpine.Sparse. The results for `unionFails` and `inhabited` use propext and Quot.sound. The results for `strictSide`, `liftBinary`, `liftH`, `separate`, `missingOne`, `nested`, `fundamental`, `transferJ`, `constructorPasses`, `repaired` and `noRule` use propext, Classical.choice and Quot.sound. The special-slot gate and ternary negative controls above are ordinary arguments. No full rebuild, independent kernel replay, shared imports or integration audit here. The checked carrier is N₂ with the two inputs in the displayed order. The unrestricted list from #48 and Problem 17 remain open.
