@@ -1,0 +1,6 @@
+'F17.Paths.Mixed.Boundary.retract' depends on axioms: [propext, Quot.sound]
+'F17.Paths.Mixed.Boundary.strict' depends on axioms: [propext, Quot.sound]
+'F17.Paths.Mixed.Boundary.admittedSeq' depends on axioms: [propext, Quot.sound]
+'F17.Paths.Mixed.Boundary.increasingSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.Paths.Mixed.Boundary.atHandler' depends on axioms: [propext, Quot.sound]
+'F17.Paths.Mixed.Boundary.unbounded' depends on axioms: [propext, Quot.sound]
