@@ -1,0 +1,26 @@
+import FrontierResearch.BooleanPairing.Head.Law
+#print axioms F17.BooleanPairing.Head.readerHead
+#print axioms F17.BooleanPairing.Head.pairingHead
+#print axioms F17.BooleanPairing.Head.openHead
+#print axioms F17.BooleanPairing.Head.finiteReply
+#print axioms F17.BooleanPairing.Head.closedPulse
+#print axioms F17.BooleanPairing.Head.miss
+#print axioms F17.BooleanPairing.Head.lights
+#print axioms F17.BooleanPairing.Head.different
+#print axioms F17.BooleanPairing.Head.watched
+#print axioms F17.BooleanPairing.Head.dark
+#print axioms F17.BooleanPairing.Head.separates
+#print axioms F17.BooleanPairing.Head.available
+#print axioms F17.BooleanPairing.Head.freeT
+#print axioms F17.BooleanPairing.Head.atT
+#print axioms F17.BooleanPairing.Head.sameSpine
+#print axioms F17.BooleanPairing.Head.sameSelector
+#print axioms F17.BooleanPairing.Head.coverage
+#print axioms F17.BooleanPairing.Head.complete
+#print axioms F17.BooleanPairing.Head.excludes
+#print axioms F17.BooleanPairing.Head.two
+#print axioms F17.BooleanPairing.Head.blind
+#print axioms F17.BooleanPairing.Head.passes
+#print axioms F17.BooleanPairing.Head.noRule
+#print axioms F17.BooleanPairing.Head.noFull
+#print axioms F17.BooleanPairing.Head.separation
