@@ -2,13 +2,105 @@
 
 13 December 2026 · [#55](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/55) · 17-open-residual · base deff940ad87dfbfa9c63485da4499af9533a0584
 
-Ordinary argument for review. No Lean or integration claim.
+**Positive witness, 13 December 2026.** The type proposed at the end of the earlier investigation admits the two open case equations. All programs are closed. The [scoped Lean check](../results/open-residual/check.sh) also gives the P retraction via the existing stream construction. The proof below is independent of the earlier negative arguments. No full recursive interpretation is claimed.
 
-**Latest result.** With the fixed open o:O, the case equations fail for [arbitrary nesting of independent constructor fields](#several-fields-and-arbitrarily-many-layers). A [second descent](#descent-through-answer-dependent-simple-inputs) handles mixed simple inputs of arbitrary order. The [uncovered case](#remaining-question) involves a type quantified inside the handler. No general exclusion is claimed.
+## Closed cases at the two-way package
 
-**Earlier result.** The [mixed-input argument](#mixed-input-reduction-to-open-cases-on-n) reduces the requested retraction to open cases for every closed N. This excludes the mixed carrier when N meets C022, C023 or C024, including the Church numeral example. The general case remains open.
+Write
 
-**Earlier result.** The [quantified-answer proof](#quantified-answer-why-a-switch-cannot-complete-the-open-equation) rules out the retraction at T = ∀R.((P(N→R)→R)→R) for every closed N, and at the stated multiple-callback grammar. The proof uses the single-call reduction and the missing-head test below. The intermediate limits record where each earlier argument stopped. Arbitrary finite T remains open.
+    Q(A) = ∀B.(B→A)→(A→B)→B→A
+    H(A) = Q(A)→A
+    N    = ∀A.H(A)→A
+    O    = ∀X.X .
+
+The witness consists of Z:N, S:N→N, D:N→N and J:∀R.R→(N→R)→N→R. On open variables it gives
+
+    D (S n)       =βη n
+    J[R] c l Z     =βη c
+    J[R] c l (S n) =βη l n .
+
+In particular take R = O. The variable o:O is unnecessary. All programs below are pure explicit System F. Equations defining their bodies abbreviate lambdas over the displayed arguments, with square brackets for type abstraction or application. Composition u ∘ v abbreviates λx.u (v x) at the indicated domain.
+
+### The two constructors
+
+For f:B→A, g:A→B and q:Q(B), the following package has type Q(A).
+
+    lift(f,g,q)[C] u v c = f (q[C] (g ∘ u) (v ∘ f) c)
+
+Here u:C→A, v:A→C and c:C. No inverse law on arbitrary f,g is needed. With n:N and h:H(A) define body(n,h):Q(A), and then the constructors, by
+
+    body(n,h)[B] f g b = f (n[B] (λq:Q(B).g (h (lift(f,g,q)))))
+    Z[A] h             = h (ΛB.λf:B→A.λg:A→B.λb:B.f b)
+    S n[A] h           = h (ΛB.λf:B→A.λg:A→B.λb:B.f (g (h (body(n,h))))) .
+
+Zero sends b to f. Successor instead sends the result of g to f. The case program will use this distinction. The decoder uses the two calls to h and the additional call inside body to recover the child with its original open argument.
+
+### Decoding a successor
+
+Fix y:N, a fresh r and k:H(r). Let Three = ∀X.X→X→X→X. For i = 0,1,2 let tᵢ be the closed selector ΛX.λx₀:X.λx₁:X.λx₂:X.xᵢ. Put W = Three→r. Define
+
+    F : r→W         F x = λs:Three.x
+    πᵢ : W→r        πᵢ w = w tᵢ
+    d : r           d = y[r] k .
+
+For p:Q(W) set read(p):Q(r) and a:H(W) as follows.
+
+    read(p)[C] u v c = π₂ (p[C] (F ∘ u) (v ∘ π₂) c)
+    a p s = s[r] (π₀ (p[r] F π₁ d))
+                 (π₁ (p[r] F π₂ d))
+                 (k (read(p))) .
+
+This uses only y,r,k. In particular d is an ordinary term with no recursive call. Now define
+
+    D y[r] k = π₀ (y[W] a) .
+
+For arbitrary open q:Q(r) the key calculation is
+
+    read(lift(F,π₂,q))[C] u v c
+      = π₂ (F (q[C] (π₂ ∘ F ∘ u) (v ∘ π₂ ∘ F) c))
+      =βη q[C] u v c .
+
+Indeed π₂ (F x) reduces to x. Term η on the two composed functions and both η rules on the whole package give read(lift(F,π₂,q)) =βη q. This uses the actual open C,u,v,c, including both directions of the maps at C.
+
+Take y = S n and abbreviate body(n,a) by p₁. Applying the first selector to the outer package gives the first line below. The second selector enters the body, and the third returns the package to k.
+
+    D (S n)[r] k
+      =β π₀ (F (π₁ (a p₁)))
+      =β π₁ (p₁[r] F π₂ d)
+      =β n[r] (λq:Q(r).π₂ (a (lift(F,π₂,q))))
+      =β n[r] (λq:Q(r).k (read(lift(F,π₂,q))))
+      =βη n[r] k .
+
+The argument d disappears in the first two calls. Term η at k and type η at r give D (S n) =βη n. Neither n nor k was specialized to a constructor or a closed input.
+
+### Selecting a branch
+
+For c:R and l:N→R put
+
+    J[R] c l y = y[R] (λp:Q(R).p[R] (λx:R.x) (λs:R.l (D y)) c) .
+
+At Z this gives c. At S n the second function ignores its input and returns l (D (S n)), hence l n. There is no recursion: J passes the entire y to the independent decoder D. This reuse is why simply counting one call to the handler cannot prove the proposed exclusion.
+
+Two controls locate the sensitive steps. If the second route uses π₁ instead of π₂ as its backward map, the callback for n returns q[r] id id d on q, with head q instead of k. The two terms do not agree on the variable. If the outer successor package is replaced by body alone, the case selector can no longer take the success branch without inspecting n: its result has head n on the variable. In the actual witness both the outer package and the third selector are present. The first local typing check also caught a wrong de Bruijn type index in the nested package. The checked lift uses the outer A at index 2 before binding C, and the inner B at index 1 after binding C.
+
+### Consequence for the original one-sided test
+
+Set E = P(O)→O, P(X)=∀B.B→X, and T = (N→E)→O. Taking J[E] gives exactly the same-position premise of [C021](../research/claims/C021.md). To see the implication without a formal build, let pack(B,b) = λp:P(O).p[B] b. Use the maps
+
+    C x t       = t Z (ΛB.λb:B.x[B] b (λm:N.t (S m)))
+    U y[B] b f  = y (J[E] (pack(B,b)) f) .
+
+Here x:P(T), t,f:N→E and y:T. In U (C x) the fresh head uses the zero rule to give pack(B,b), and the tail returns λm:N.f m by the successor rule. Applying the pack gives x[B] b f up to η. Hence U (C x) =βη x. The carrier here is T, not N. This answers the local existence test positively. It does not produce a Mendler recursor for arbitrary positive operators. The earlier proposed universal obstruction, and any claim excluding open cases for all closed N, are false. The preceding branch's restricted negative arguments do not apply to this two-way package.
+
+### Scope of the verification
+
+[Case.lean](../formal/FrontierResearch/OpenResidual/Case.lean) defines the terms and checks Has with empty contexts. Its typed inference soundness lemma and proof-producing reduction functions use [SystemF.lean](../formal/FrontierResearch/SystemF.lean). Fuel exhaustion cannot prove an additional conversion. The normalization result for predSucc is compared to the written expansion, then shrinkQ and shrink use the raw η constructors. The separate first and next proofs use a free answer variable. [Bridge.lean](../formal/FrontierResearch/OpenResidual/Bridge.lean) checks atO on the specified open variables, samePosition at E, and boxSplit by [Stream.split](../formal/FrontierResearch/Stream/Split.lean).
+
+Run `bash results/open-residual/check.sh` from the repository root. With Lean 4.33.1 the one-thread source replay passed. It flattens the indicated source files in dependency order, omitting imports and the unrelated final Stream.falseBox lemma so the full Truth dependency is unnecessary. It leaves no Lake outputs. The printed dependencies were propext and Quot.sound for the four typing declarations, propext for predSucc, first and next, and propext, Classical.choice and Quot.sound for atO, samePosition and boxSplit. No object-language axiom was added. This is a scoped check. Normal module integration, full audit, independent review and fresh replay remain with the lead.
+
+## Earlier investigation
+
+The following sections preserve earlier arguments and failed approaches from 929074e. Their open-ended questions are historical. The [last candidate](#remaining-question) is exactly the positive witness above.
 
 ## Route and scope
 
@@ -530,6 +622,8 @@ Replace M by a nonempty list of closed types M₁,...,M_s as consecutive argumen
 * The step tuple consists of the s recovered input expressions, each abstracted over the whole list of nᵢ. The polymorphic probe returns (l n₁ ... n_s)[A]. Separate renaming of the answer still typechecks, since each Mᵢ is closed. This yields both open equations for the tuple. Consequently the tuple exclusion applies whenever all the Mᵢ belong to the recursive constructor grammar.
 
 ### Remaining question
+
+**Update.** The [closed case construction](#closed-cases-at-the-two-way-package) above answers this question positively. The following paragraph records the earlier boundary.
 
 For example put
 
