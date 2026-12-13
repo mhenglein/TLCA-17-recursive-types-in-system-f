@@ -1,3 +1,4 @@
+import FrontierResearch.Tags.Boundary
 import FrontierResearch.Mendler
 import FrontierResearch.Tags.Bound
 import FrontierResearch.Split
@@ -55,5 +56,12 @@ theorem mendler_bound {n t r c} (ht : Ty.ok n t)
       ∃ s l, Embeds n t t s l ∧ ¬ LeftInv s l := by
   have h := mendler_embedding ht hr hc law
   exact ⟨fun p => carrier_bound p h, _, _, proper_split h⟩
+
+open Tags Tags.Boundary
+
+theorem support_counterexample :
+    count carrier = 0 ∧ Pure.Model.Closed (absD feed) ∧
+    holds codes onlyZero carrier initial (absD feed) ∧
+    ¬ holds codes allTags carrier initial (absD feed) := counterexample
 
 end FrontierResearch

@@ -9,3 +9,4 @@ import FrontierResearch
 #print axioms FrontierResearch.carrier_bound
 #print axioms FrontierResearch.boundary_controls
 #print axioms FrontierResearch.mendler_bound
+#print axioms FrontierResearch.support_counterexample
