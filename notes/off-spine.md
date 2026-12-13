@@ -2,7 +2,7 @@
 
 13 December 2026 · 17-off-spine · [#56](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/56) · base 9ab9bb573cb9503bed5710848ceddc6aeda2771d · scoped Lean checks, pending independent review
 
-**Latest result.** Lean checks [the full open-law exclusion for H₀ followed by B→B→B](#one-active-auxiliary-repairs-the-binary-case). The new private candidate rejects binary union. The proof covers the [same typed constructor](#a-typed-failure-for-the-padded-probes) that defeated the previous policy. The [single H₀ result](#checked-constructor-transfer-and-open-law-exclusion) and [mixed-list boundary for the previous lift](#lifting-the-inputs-of-48) remain separate results.
+**Latest result.** Lean checks [the full open-law exclusion for H₀ followed by one operation of any fixed finite arity k ≥ 2](#a-support-bound-for-every-finite-arity). Two active slots defeat ternary majority. The proof uses k−1 slots in general. See also the [binary case](#one-active-auxiliary-repairs-the-binary-case), [single H₀ result](#checked-constructor-transfer-and-open-law-exclusion) and [mixed-list boundary for the previous lift](#lifting-the-inputs-of-48).
 
 ## Target and route
 
@@ -706,3 +706,85 @@ done
 ```
 
 A separate `lean -j1 --stdin` import of FrontierResearch.OffSpine.SparseExclusion confirmed the definitions of N₂, J₂, V₂, H₀, S, binary, the policies, Q₁, the uniform domination condition, the step type and the raw open law. Read back the statements and axioms in F17.OffSpine.Sparse. The results for `unionFails` and `inhabited` use propext and Quot.sound. The results for `strictSide`, `liftBinary`, `liftH`, `separate`, `missingOne`, `nested`, `fundamental`, `transferJ`, `constructorPasses`, `repaired` and `noRule` use propext, Classical.choice and Quot.sound. The special-slot gate and ternary negative controls above are ordinary arguments. No full rebuild, independent kernel replay, shared imports or integration audit here. The checked carrier is N₂ with the two inputs in the displayed order. The unrestricted list from #48 and Problem 17 remain open.
+
+## A support bound for every finite arity
+
+13 December 2026 · continuation from 3004def3c81d87b2162cd9b3b906ca0de16fbad0 · scoped Lean checks, pending independent review
+
+**Two slots defeat ternary majority.** In every copy choose three distinct auxiliaries a, b, c. Take bottom main and use greatest precisely at the indicated slots.
+
+| Row | a | b | c |
+| --- | --- | --- | --- |
+| First input | on | on | off |
+| Second input | on | off | on |
+| Third input | off | on | on |
+| Majority | on | on | on |
+
+Write Q_C for linkage with at most C nonbottom auxiliaries per sufficiently late copy. The inputs pass Q₂ and the output fails. With Q₁ the operation passes by the intersection argument [above](#limit-and-checks). Increasing the allowed support gives an operation **more inputs to answer**. [Majority.lean](../formal/FrontierResearch/OffSpine/Majority.lean) checks both judgments for the same closed model row `ballot` with bottom main, at all policies, assignments and stages. Each auxiliary returns greatest when at least two arguments are nonbottom, otherwise bottom. This uses finite positive evidence. No System F definition of majority is assumed.
+
+### The carrier and quantifiers
+
+Fix k = d+2 for any natural number d. Use Q_{k−1} as the extra private candidate. The index on J, V and N below is the arity k. In Lean the parameter of `carrier` and `cap` is d.
+
+```text
+U₀(B)     = B                         U_{j+1}(B) = B→U_j(B)
+S(B)      = ∀Z.Z→B                    H₀(B) = (S(B)→B)→B
+J_k(X)    = ∀B.H₀(B)→U_k(B)→X→B
+V_k(D)    = ∀X.J_k(X)→(X→D)→X→D      N_k = ∀D.V_k(D)→D
+
+F17.OffSpine.Arity.noRule d
+  Has 0 [] c (a.arr (carrier d)) →
+  Has 0 [] r (Interaction.recursion (carrier d) f) →
+  ¬ Algebra.Law (carrier d) c r
+```
+
+The binary case is definitionally the preceding N₂. At d = 1, `ternaryCase` checks B→B→B→B and `ternary` gives the requested exclusion. Take any System F body F with at most X free. Set a = F(N_k) and f = F(X) in the Y,X context with X at index zero. This rules out the [full open law](#target-and-route) with raw term and type βη. The theorem even permits independent a and f. It imposes no positivity, normal form or instantiation restriction. For F(X) = X both types are inhabited by identity and r[Y] g x = x[Y] (ΛX.λz u p.u p), as checked by `inhabited`. This witness makes no equation claim.
+
+### A necessary condition for every passing operation
+
+[Capacity.lean](../formal/FrontierResearch/OffSpine/Capacity.lean) keeps linkage. In sufficiently late copies main omits ground and every main key i forces ground at auxiliary i. In addition, the support in each such copy must fit a list of length less than k. The list can move with the copy. The test is independent of the stage.
+
+Let f pass U_k at this candidate. At copy m form E_j for each position j. It consists of the auxiliaries where f gives a nonbottom result on bottom in position j and greatest everywhere else. Suppose no E_j fits a list shorter than k. In position order pick distinct slots i_j from E_j. There are always fewer than k previously chosen slots.
+
+In each such bad copy, give input j bottom main and greatest on the chosen slots except i_j, bottom elsewhere. In other copies use a repeated dummy choice in the same construction. Each of the k resulting rows is closed and occupies at most k−1 slots in every copy. The inputs pass at one common stage. At i_j in a bad copy exactly argument j is bottom. All k selected outputs are active, so eventual output membership rules out every sufficiently late bad copy. This uses **one** application to moving rows, without any common threshold assumption for different experiments.
+
+Consequently in each late copy some j(m) has at most k−1 exceptions. Off this list, monotonicity bounds the output on arbitrary arguments with argument j(m) bottom by the bottom result of the corresponding test. This is `strictSide`. It needs neither a single fixed j for all copies nor strictness at every slot. The earlier special-slot binary example still precludes dropping the exceptions. The formal majority failure follows since every E_j for majority contains arbitrarily many distinct slots.
+
+### Lifting the inputs and separating the tests
+
+[ArityMask.lean](../formal/FrontierResearch/OffSpine/ArityMask.lean) requires actual liveness at all candidates. Only at Q_{k−1} require also a closed smooth live mask. In each copy its auxiliaries depend on at most one letter coordinate, common to all slots in that copy. Off uniformly bounded exceptional lists in sufficiently late copies it bounds the actual auxiliaries for every closed term environment and every letter assignment. It need not bound main.
+
+For `liftOp`, persist each curried argument to the final stage and use ordinary application for actual liveness. For the extra mask, unite the k input exception lists and the list from `strictSide`. Their lengths have a common constant bound in total, and finitely many thresholds have a maximum. In copy m take the mask of argument j(m), set main to bottom and replace each nonbottom auxiliary by greatest. This preserves its support and makes linkage automatic. The resulting mask is live since at a given legal table and passing environment all k input masks eventually obey the bound. It is smooth by finite positive detection of nonemptiness. Outside the union, a bottom mask forces the selected actual argument bottom and hence output bottom. A greatest mask already bounds the output. This proves the lift for **every** passing operation row.
+
+[ArityInput.lean](../formal/FrontierResearch/OffSpine/ArityInput.lean) lifts every closed passing H₀ row h. Test its argument g on a fresh S projection. Substituting arbitrary passing S rows into that entry proves ordinary membership of g, hence actual liveness of h g. At the private cap, abstract the child mask over the fresh entry. The same replacement proves membership at S→B. The comparison uses the closed hulls of token domains at that entry and model η, exactly as in the binary proof. The uniform exception list works even for closed hulls that do not pass S. Applying h to the abstraction keeps liveness, one coordinate per copy and auxiliary domination. This step never combines the supports of two masks.
+
+[ArityProbe.lean](../formal/FrontierResearch/OffSpine/ArityProbe.lean) keeps the two-letter probes. The large policy admits total at every valid moving tag and non-total tests only at fixed tags. At N_k the candidate must contain the distinguished row or a private probe at start. At private tags the options are total, the old degree-zero bands and Q_{k−1}. The small policy removes the extra option at the selected private tag. As before the selector sends h to h (λs.s[C] 0), ignoring the operation and X. At a band some moving pair is missed. At the extra option the handler supplies bottom for both ignored arguments and h_A(g) = g s_A with s_A[C] printing the single paint [A,C]. One painted slot fits since k ≥ 2. This answers every request. Thus `separate` holds at every stage and distinguished row. Identity succeeds on the observations and passing outputs eventually omit the corresponding ground.
+
+[ArityNested.lean](../formal/FrontierResearch/OffSpine/ArityNested.lean) checks the critical internal use of that probe. In the symbolic child of the reader take two fresh letter projections and fix both at the original N as a reference. Add the at most k−1 active slots of the reference mask to its exceptions in sufficiently late copies. Hold the controlling coordinate fixed. Vary one of the two fresh letters that it does not control. Along this line m+4 distinct pair indices eventually outnumber the enlarged list. Choose a missing pair per late copy, with arbitrary legal choices earlier. At this moving table the mask still omits the chosen auxiliary. Uniform domination and actual linkage exclude its main key. This is `missingCap`. Only the reference and chosen tables need liveness, each with its own threshold. Freshness keeps the reader fixed, so the missing request kills the conjunction. The band case uses the old missing-pair lemma. The probe itself has bottom auxiliaries, so the zero mask suffices.
+
+[ArityTransfer.lean](../formal/FrontierResearch/OffSpine/ArityTransfer.lean) applies the two lifts at their respective future stages in `transferJ` and extracts the actual answer. The continuation projects at base. A handler returning at base has only base predecessors, so sound arguments there are lifted rows. At a query its root result imposes no condition. This gives `liftV`. The typing induction admits the marked literal carrier by the private probe, with a spare private tag distinct from the current non-total outer tag. Total is immediate. Applying the typed constructor at bottom proves `constructorPasses` for every distinguished row and stage.
+
+[ArityLaw.lean](../formal/FrontierResearch/OffSpine/ArityLaw.lean) takes the repeated marked constructor at bottom as distinguished row, so the ordinary carrier interpretation is available to type r. The fresh result test uses eventual accessible trees. When the input candidate at N_k contains the distinguished row, the recursive argument gives accessibility there. Otherwise its private probe forces the corresponding observation of the passing map to fail eventually. Other fixed tags miss the carrier key and moving tests are total. Thus the observed result is eventually accessible. The operation type contains only arrows and B, preserving the rigidity check. Transporting the raw open law and using success at identity makes that accessible result its own child, contradicting `noFix`. The [positive pairing control](#positive-control-from-62) does not supply this step equation.
+
+### Why the size matters
+
+**Ordinary lower bound for this mask, separate from the Lean theorem.** Fix any positive capacity C. At arity C+2 take bottom main and greatest at a slot exactly when at least C+1 arguments are active there. This is a closed model operation by finite positive tests. It passes Q_C. In a late copy, C+1 output slots would require at least (C+1)² input incidences, but the C+2 rows have at most C(C+2) in total. The gap is one.
+
+Supply independent one-slot paints at C+2 distinct projections, each its own mask. Fix a passing bottom environment and the all-N reference table. In each late copy at least C+1 projections are free of the proposed output mask's controlling coordinate. Set those letters equal to force any of m+4 distinct painted slots, keeping that coordinate unchanged. Uniform domination would force the reference mask to cover all those slots outside its bounded list. Eventually this exceeds C. Thus the lift fails, including at higher arities by ignoring excess arguments. This recovers the Q₁ majority obstruction. For the single-coordinate mask and positive integer capacities, k−1 is the least capacity handling every k-ary operation. This is a limit on that method, with no implication that a typed constructor realizes the threshold operation.
+
+### Checks and scope
+
+Scoped Lean 4.33.1 checks passed against the [existing compatible imports](#verification-and-handoff). From `formal` the equivalent per-module commands are
+
+```sh
+export LEAN_PATH=../results/off-spine/work LEAN_NUM_THREADS=1
+for m in Capacity Majority ArityMask ArityProbe ArityInput ArityNested ArityTransfer ArityLaw
+do
+  p=FrontierResearch/OffSpine/$m
+  lean -j1 -o "$LEAN_PATH/$p.olean" "$p.lean" || exit 1
+done
+```
+
+A separate Lean import of `ArityLaw` and `Majority` checked the statements and definitions, including the carrier, policies, support, mask, ballot, recursion type and open law. Axiom readback for `majorityPasses`, `majorityFails`, `strictSide`, `liftOp`, `liftH`, `separate`, `missingCap`, `nested`, `constructorPasses`, `ternary` and `noRule` reported only `propext`, `Classical.choice` and `Quot.sound`. The two definitional case checks use no axioms. Full rebuild, independent kernel replay, review and integration remain with the lead.
+
+The theorem covers one operation after H₀ in the displayed order for each fixed finite k ≥ 2. It leaves arbitrary #48 lists and Problem 17 open. At the level of the operation lift there is a useful ordinary extension. For 1 ≤ j ≤ C+1 arguments at capacity C, label C+1 slots by argument positions, using each position at least once. If each omission set has more than C elements, greedily choose distinct slots from the sets of their labels. At each slot give bottom only to its label and greatest to the other inputs, with bottom everywhere else. Each input misses at least one slot and fits C. The output exceeds C. As before, make these choices in all bad copies at once. Thus one position is strict outside at most C slots eventually, and the same mask proof works. This covers the local operation lifts for a common cap at the largest arity minus one, when that arity is at least two. The list-level typing and law are not formalized here. The next question is whether a positive spine mixing an ordinary argument and a quantified choice admits a comparable lift. A choice of type tag is shared across the auxiliaries in a copy, so the independent slot assignment in this proof does not apply directly.
