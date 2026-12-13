@@ -325,6 +325,43 @@
       "reviews": [
         "reviews/returning.md"
       ]
+    },
+    {
+      "id": "A011",
+      "title": "Bound support for words of type arguments",
+      "status": "completed",
+      "path": "research/approaches/A011.md",
+      "owner": "17-K",
+      "next_step": "Test a function in the answer position.",
+      "depends_on": [
+        "A008",
+        "A009"
+      ],
+      "evidence": [
+        "notes/tuples.md",
+        "formal/FrontierResearch/Tuples/Remove.lean"
+      ],
+      "reviews": [
+        "reviews/tuples.md"
+      ]
+    },
+    {
+      "id": "C009",
+      "title": "Exclude a closed carrier family at every word length",
+      "status": "established",
+      "path": "research/claims/C009.md",
+      "owner": "17-K",
+      "next_step": "Test a function in the answer position.",
+      "depends_on": [
+        "A011"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Tuples/Bound.lean",
+        "results/tuples.md"
+      ],
+      "reviews": [
+        "reviews/tuples.md"
+      ]
     }
   ]
 }

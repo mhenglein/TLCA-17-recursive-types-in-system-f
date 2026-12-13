@@ -32,3 +32,7 @@ The proof covers one strictly positive scheme and restricts the carrier for the 
 ## Quantifiers returning their own variable
 
 [Spine](FrontierResearch/Returning/Spine.lean) tracks the final variable under arbitrary binders. A private tag is paired only with the total candidate. A binder that returns its variable needs no private tag. [Bound](FrontierResearch/Returning/Bound.lean) constructs the witness and proves the exclusion exported as `returning_bound`. The root also exports `returning_controls`. The proofs of C003 and the counterexample C004 keep their original semantics.
+
+## Words of type arguments
+
+[Words](FrontierResearch/Tuples/Words.lean) interprets spikes and profiles. [Inputs](FrontierResearch/Tuples/Inputs.lean) tests all term inputs along each word. [Events](FrontierResearch/Tuples/Events.lean) finds one tag whose event has zero change. [Remove](FrontierResearch/Tuples/Remove.lean) bounds partially tested arguments and [Bound](FrontierResearch/Tuples/Bound.lean) proves the contradiction. See `tuple_bound`, `tuple_controls` and `mendler_restrictions` in the root. The last theorem applies the exclusions directly to the source step hypothesis.

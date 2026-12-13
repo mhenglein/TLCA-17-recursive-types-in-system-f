@@ -1,0 +1,9 @@
+# Review of the word argument
+
+13 December 2026 · [issue 11](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/11) · [proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/1b17faee9f80eac16999b12dfe996b4945924492)
+
+The paper reader independently reconstructed the word count and intersection argument from the source and paper. The reader also found that the revised Theorem 2 resolved the polarity, counting and shadowing questions. Section 8 now treats the empty word explicitly and defines the lower profile by evaluating after replacement. An image under replacement would not in general be upward closed.
+
+The reader objected that an input on a smaller test can depend on term arguments at the omitted tag. The suggested upper bound by the canonical spike representative of the union profile is too strong. A value can contain extra tokens invisible to the profile. Instead the actual bound in Lean is the union of the original value and the event representative. It dominates the original and is independent of term inputs at the bit level. At a word containing the missing tag its bit is one. At other words this follows from the smaller test. Two representatives with term-independent bits and the same profile give the same change by the opposite-pair argument. The revised text explains this, the vanishing intersection change and the retained pairs at tag 3.
+
+The independent formal reader verified the spike interpretation, the induction over type instances, and the squeeze on partially related inputs. The reviewer checked length zero, the ordered arguments, and the direct combined implication from one instance of the Mendler equation. No concrete formal defect was found. The result is for the indicated family. The selected relation is a test, with no assertion that all relations classify callbacks similarly.
