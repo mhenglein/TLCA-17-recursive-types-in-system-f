@@ -1,3 +1,4 @@
+import FrontierResearch.Fibre.Bound
 import FrontierResearch.Truth.Recursor
 import FrontierResearch.Chain.Compose
 import FrontierResearch.Tuples.Bound
@@ -155,5 +156,26 @@ theorem truth_controls {n r} :
     ¬ Has n [] r (RType Truth.functionBox) :=
   ⟨Truth.functionTrue,Truth.wordsFalse,fun h =>
     recursor_false h (fun _ => True) (Truth.functionTrue _)⟩
+
+/-- Any order of arrows and P, with free type parameters allowed. -/
+theorem finite_body {n t c d} (p : Fibre.Body t) :
+    ¬ Embeds n (P t) t c d := Fibre.bodyBound p
+
+/-- A single answer binder around such a body. -/
+theorem finite_answer {n t c d} (p : Fibre.Body t) (r : Returning.endsAt 0 t = true) :
+    ¬ Embeds n (P (.all t)) (.all t) c d := Fibre.allBound p r
+
+theorem finite_controls {n c d} :
+    ¬ Embeds n (P Truth.functionBox) Truth.functionBox c d ∧
+    ¬ Embeds n (P (Fibre.callback Fibre.inner)) (Fibre.callback Fibre.inner) c d ∧
+    (∀ σ, ¬ Truth.means (Fibre.callback Fibre.inner) σ) ∧
+    ¬ Returning.eligible (Fibre.callback Fibre.inner) := by
+  refine ⟨Fibre.callbackBound (.arr (.var 0) (.var 0)),
+    Fibre.callbackBound (.arr (.arr (.var 0) (.var 0)) (.var 0)),?_,?_⟩
+  · intro σ h
+    apply h False
+    intro p
+    exact (Truth.poly _ _).mp p id
+  · simp [Returning.eligible,Returning.vary,Returning.endsAt,Fibre.callback,Fibre.inner,P,Ty.liftAt]
 
 end FrontierResearch

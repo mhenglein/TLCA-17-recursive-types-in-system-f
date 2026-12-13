@@ -25,3 +25,6 @@ import FrontierResearch
 #print axioms FrontierResearch.recursor_false
 #print axioms FrontierResearch.recursor_uninhabited
 #print axioms FrontierResearch.truth_controls
+#print axioms FrontierResearch.finite_body
+#print axioms FrontierResearch.finite_answer
+#print axioms FrontierResearch.finite_controls
