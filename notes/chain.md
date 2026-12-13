@@ -1,6 +1,6 @@
 # Why composing functions needs a different argument
 
-13 December 2026 · 17-L · base 1b17fae · proof outline
+13 December 2026 · 17-L · base 1b17fae · ordinary argument
 
 Set A to the four-bit balance relation and K = ∀B. B → A → A. A row of K passes if at every available tag and arbitrary term input the resulting row of endomorphisms sends balanced inputs to balanced outputs. Total is available at each tag.
 

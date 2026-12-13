@@ -1,6 +1,6 @@
 # Current research state
 
-**Partial negative result.** [Theorem 2](output/pdf/one-test.pdf) excludes every carrier where every positive universal off its right spine returns its own variable. The appendix also excludes [a family of nested callbacks](research/claims/C005.md), [a positive occurrence of the answer parameter](research/claims/C006.md) and [a closed callback type](research/claims/C007.md). The [original question](research/problem.md) remains open here.
+**Partial negative result.** [Theorem 2](output/pdf/one-test.pdf) excludes every carrier where every positive universal off its right spine returns its own variable. The appendix also excludes [a family of nested callbacks](research/claims/C005.md), [a positive occurrence of the answer parameter](research/claims/C006.md) and [a family of closed callback types](research/claims/C009.md). The [original question](research/problem.md) remains open here.
 
 ## What passed
 
@@ -10,7 +10,7 @@
 
 ## Remaining gap
 
-Every remaining candidate must have a positive universal under at least two arrow domains that ends at a different variable. Some such types are already excluded. A concrete test outside all the present results is T = ∀A. ((P(P(A)) → A) → A). A callback may query two tags in succession. Look for a uniform bound on the number of tag choices needed by nested tests, or disprove this route. Excluding one further carrier would still leave arbitrary T.
+Any candidate for the test must have a positive universal below at least two arrow domains that ends at a different variable. The [combined restrictions](formal/FrontierResearch.lean) also exclude several families inside this boundary. One remaining example is T = ∀A. ((P(A → A) → A) → A). A callback can use one reply as the argument to the next. [C010](research/claims/C010.md) shows this defeats a uniform bound for arbitrary callback rows. Check the actual recursor type separately. A full negative answer requires arbitrary finite T.
 
 ## Ownership
 
@@ -23,3 +23,7 @@ Every remaining candidate must have a positive universal under at least two arro
 [Issue 9](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/9) generalizes the four-input typing rule and checks the closed answer type. Session 17-I used codex/tlca-17-binder at base a878ba2. [Evidence](results/binder.md) covers seventeen public declarations. The writer releases these paths to the integrator.
 
 [Issue 10](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/10) widens the main theorem. Session 17-J used codex/tlca-17-return at base 4c54d46, then integrated ab1bdd0. [Checks](results/returning.md) cover nineteen declarations. The writer releases these paths to the integrator.
+
+[Issue 11](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/11) proves a family result for every finite word length. Session 17-K used codex/tlca-17-tuples at base 0c307f5. [Verification](results/tuples.md) covers twenty-two declarations. The writer releases these paths to the integrator.
+
+[Issue 12](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/12) tests composition. Session 17-L used codex/tlca-17-chain at base 1b17fae, incorporating 161284a. [Checks](results/chain.md) cover twenty-three declarations. The writer releases these paths to the integrator.

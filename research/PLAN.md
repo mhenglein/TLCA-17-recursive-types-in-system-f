@@ -26,3 +26,11 @@ A009 handles T = ∀A. (P(A) → A) → A by allowing every candidate at the def
 ## A stronger count
 
 A010 removes every binder returning its own variable from the count and allows such positive binders anywhere. The earlier counterexample to a stronger statement used a different set of admissible pairs. For the remaining cases, seek a uniform support lemma for nested positive binders ending at other variables. A test family is T = ∀A. ((Pⁿ(A) → A) → A), where Pⁿ denotes n iterations of P. The proof for n = 1 selects one of two private tags. For n = 2 even a projection can require an ordered pair. The bound should depend on the carrier, not on the proposed terms.
+
+## Words
+
+A011 covers all n in that family, including zero. The changes from a callback's response at bottom satisfy a sum equation on unions and intersections of profiles. This replaces the enumeration of three private tags in A009. Change the last A in Pⁿ(A) to an arrow and test whether composing the replies invalidates omission.
+
+## Composing replies
+
+A012 refutes a bound for arbitrary callbacks at K = P(A → A). Check whether the recursor type itself excludes the surrounding carrier. If so, further stress tests should require carriers that satisfy the resulting typing condition.

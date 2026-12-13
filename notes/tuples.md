@@ -1,6 +1,6 @@
 # One omitted tag in a test on words
 
-13 December 2026 · session 17-K · base 0c307f5 after a1b43fc · end-to-end proof outline
+13 December 2026 · session 17-K · base 0c307f5 after a1b43fc · ordinary argument
 
 Use the policy of A009. Give all tags the total relation, the default tag every candidate, and a dedicated private answer tag the additional balance relation. Use n+1 other private tags, called ordinary tags below. Keep the answer tag distinct from them all.
 

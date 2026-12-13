@@ -46,6 +46,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-J
   - Next: Study uniform support for ordered tuples of tags.
 
+- [A011: Bound support for words of type arguments](../research/approaches/A011.md) (completed)
+  - Owner: 17-K
+  - Next: Test a function in the answer position.
+
+- [A012: Test the tag count on composed endomorphisms](../research/approaches/A012.md) (completed)
+  - Owner: 17-L
+  - Next: Test the surrounding carrier against the full recursor type.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -79,6 +87,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C008: Exclude carriers whose nested positive binders return their own variable](../research/claims/C008.md) (established)
   - Owner: 17-J
   - Next: Study uniform support for ordered tuples of tags.
+
+- [C009: Exclude a closed carrier family at every word length](../research/claims/C009.md) (established)
+  - Owner: 17-K
+  - Next: Test a function in the answer position.
+
+- [C010: Composition can require arbitrarily many private tags](../research/claims/C010.md) (established)
+  - Owner: 17-L
+  - Next: Test the surrounding carrier against the full recursor type.
 
 ## Experiments
 
