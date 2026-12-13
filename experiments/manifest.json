@@ -18,6 +18,15 @@
       ],
       "timeout_seconds": 60,
       "mode": "acceptance"
+    },
+    {
+      "id": "E003",
+      "command": [
+        "{python}",
+        "experiments/child-transform/direct_call.py"
+      ],
+      "timeout_seconds": 60,
+      "mode": "acceptance"
     }
   ]
 }

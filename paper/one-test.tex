@@ -31,7 +31,7 @@ Can a finite type $T$ store any polymorphic function of type
 \end{equation}
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-\cite[p.~3]{regnier}. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. Theorem 36 admits negative type choices in ordinary inputs. Theorems 37 and 38 permit one or two selector arities at both signs. Theorem 39 restricts changed calls. The question remains open.
+\cite[p.~3]{regnier}. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. Theorem 36 admits negative type choices in ordinary inputs. Theorems 37, 38 and 40 treat selectors of any arity. Theorem 39 restricts calls. Theorem 41 rules out a case operation at one word carrier. The question remains open.
 \end{abstract}
 
 \begin{theorem}\label{theorem:1}
@@ -5566,8 +5566,441 @@ $Q[B]\,n\,u\,l\,x=s\,n[B]\,u\,l$, let $J$ pass the hidden child
 to the supplied call and use a constant word reader. This reproduces
 $s$ by conversion. Conversely \eqref{eq:changed} already defines a
 successor. For $G$ of Section 86 the full open law implies the two
-case equations by Section 22. We have excluded only the indicated
-implementations. The general question remains open.
+case equations by Section 22. Theorem 41 below settles this remaining case at $N(W)$.
+The general question remains open.
+
+\section{Selectors of arbitrary finite arity}\label{sec:91}
+
+Write $S_j=\forall Z.Z\To\cdots\To Z$ with $j$ inputs and
+result $Z$. Thus $S_0=O$, $S_1=I$ and $S_2=K$ in the notation
+of Section 86. We can remove the bound on arity there.
+
+\begin{theorem}\label{theorem:40}
+Let $D$ be a finite closed type. Assume that every negative
+universal is safe as in Section 42 and that every proper subtree
+closed on its own is some $S_j$. For any System F body $F(X)$
+with at most $X$ free, no closed programs at $D$ of the types
+in \eqref{eq:programs} satisfy \eqref{eq:rule}.
+\end{theorem}
+
+For a list $J=(j_1,\ldots,j_k)$, use
+\[
+ U(A)=S_{j_1}\To\cdots\To S_{j_k}\To A,\qquad
+ M=\forall A.(P(U(A)\To U(A))\To A)\To A .
+\]
+Each listed selector occurs at both signs. The terminal $A$
+prevents a larger proper subtree from being closed. The selectors
+are safe even at zero, and the two outer arrow domains make the
+binder in $P$ positive. Take $J=(0,1,2,3)$, for example.
+To inhabit $M$ it suffices to pass an identity to the handler.
+For $G$ and the injections of Section 86 take
+\[
+\begin{aligned}
+ m_0[A]\,h&=h\,(\Lambda B.\lambda b:B.\id_{U(A)}),\\
+ c\,p&=p[M]\,m_0\,\id_M,&
+ r[Y]\,g\,m&=g[Y]\,(\lambda y:Y.m)\,\id_Y\,0_Y .
+\end{aligned}
+\]
+Again $c\,0_M=m_0$ and $c\,(\mathsf{some}_M\,m)=m$ on a variable.
+These typings and conversions hold for every list, even the empty
+one. The theorem excludes the full law for every typed pair.
+
+\begin{proof}
+Let $J$ list the arities of all closed proper subtrees of $D$,
+allowing extra entries. One may take all naturals below the
+syntax size of $D$, since each $S_j$ has size greater than $j$.
+This choice includes the root arity too if $D$ is a selector. Use Section 86 with
+families indexed by all natural numbers. For $\Phi(A,B)_s$
+apply $f$ at a tag and then to $s$ closed inputs. For typing as in Section 43,
+each assignment supplies a closed type $T$ with exact code $\widehat T$
+and a separate candidate. At $T=S_j$ with $j\in J$, inputs in $A_j$ must give an output in
+$B_j$. At every other exact tag the result must be bottom or
+one of the inputs. The latter test uses the candidate consisting
+of those alternatives. At zero inputs it requires bottom.
+
+This is the arrow test by induction on $s$. Its free outputs
+still lie in a finite list for fixed inputs. An increasing sequence
+of them attains its union by taking the largest of one index for
+each attained value. Thus the stability and variance argument of
+Sections 84 and 86 applies coordinatewise, giving stable
+$L\subseteq U$ with $L=\Phi(U,L)$ and $U=\Phi(L,U)$.
+
+For the cuts use the same depth zero as in Section 85. With the
+wrapping operation $W$ of Section 86 put
+\[
+ A_0(g)=g,\qquad A_{s+1}(g)=W(g,A_s(g)).
+\]
+In $d_{n+1,s}(f)$ abstract over the tag $t$. Put $h=f\,t$,
+$r_j=A_s(d_{n,j})(h)$. Here $t$ is raw and may contain zero,
+one or several key tokens. A key is visible just when it belongs
+to $t$. Take the union of
+\[
+ \bigcup_{\substack{k(T)\in t\\ T\ne S_j\ (j\in J)}} h,
+ \qquad \bigcup_{\substack{j\in J\\k(S_j)\in t}} r_j,
+ \qquad h\cap\bigcap_{j\in J}r_j .
+\]
+The first condition compares syntax after seeing a key.
+The third contribution is unconditional. It is $h$ for the empty
+list. It has finite positive evidence by concatenating
+the evidence for $h$ with the evidence for each listed coordinate.
+By induction on $s$, wrapping preserves closedness, the bound by
+identity, ground, increase with depth and recovery up to the same
+token size, using the one-arrow proofs of Section 86. Thus the
+union stays below $h$ for closed $f$. Free exact tags give $h$.
+At a listed tag the other contributions are contained in $r_j$,
+so for closed inputs
+\[
+ (d_{n+1,s}f)[\widehat{S_j}]\,x_1\cdots x_s
+ =d_{n,j}\bigl(f[\widehat{S_j}]\,(d_{n,j}x_1)\cdots(d_{n,j}x_s)\bigr).
+\]
+The output cut remains when $s=0$.
+
+Recover tokens of size at most $n$ simultaneously for all $s$
+at depth $n$. The base is empty and ground persists. At depth
+$n+1$ an arrow token evaluated on the closure of its domain
+requires a result token of size at most $n$ in $h$. Every
+$r_j$ recovers it by the induction hypothesis and wrapping.
+The common part therefore supplies it even at a tag without keys.
+
+For closed $f\in U_s$, test at a fresh free tag with $s$ bottoms.
+The output must be bottom, ruling out ground in $f$. Thus
+$d_{0,s}f=\bot\in L_s$. At the next depth the free tests persist.
+At a listed tag the input cuts take closed members of $U_j$
+into $L_j$ by induction. The closed result is in $U_j$ and the
+output cut puts it in $L_j$. This proves the $\Phi(U,L)$ test.
+Stability and recovery give equality on closed values and hence
+$L=\Phi(L,L)$ everywhere, since only closed inputs test the
+first family.
+
+Require exactly $L_j$ at each listed tag. Each literal has its
+required interpretation by the fixed point. A compound filling
+to a listed selector must be literal since no proper subtree of
+a selector is closed. A variable uses its assigned candidate.
+This admits all instances in the first policy. If $D$ itself is
+listed, it has no closed proper subtree, so apply Section 45.
+
+Otherwise type $c$ and put $w=c\,\bot$. By Section 44, $w\ne H$
+for the greatest value $H$. At the exact tag of $D$ now require
+$w\in q$ or $H\in q$. Every selector passing before still passes.
+Conversely, for any old test at $D$ with candidate $q$, apply
+the guarded tests at $q\cup\{w\}$ and $q\cup\{H\}$ to the same
+inputs from $q$. The same output belongs to their intersection,
+which is $q$. This works even with no inputs. Thus both policies
+give the same meaning to each selector.
+
+Safety now transfers $w$ at $D$ by Section 71. In a compound
+pattern filling to $D$ each free occurrence receives a listed
+selector. Under $d$ binders the index $i\ge d$ receives the closed
+assignment at $i-d$, while smaller indices stay bound. Repeated
+occurrences use one candidate, equal to the literal meaning,
+so both directions of inclusion hold even at opposite signs.
+Section 71 therefore puts $w$ in the actual candidate at $D$.
+All other tags retain admission. This justifies every type
+application in the two programs.
+A fresh result tag avoiding $D$ and the finite list exists,
+for instance a sufficiently large selector. Section 85 now
+forces an accessible node to be its own child.
+\end{proof}
+
+The predicates must be computed together. A value returning the
+first ternary projection only at the key of $S_3$, and bottom at
+all other exact tags, passes $L_0$ exactly when $3\in J$. The
+projection preserves every candidate, whereas a free test at
+$S_3$ demands bottom. A detached arrow such as $I\To K$ is
+outside the theorem, as is an unsafe negative binder.
+
+\section{The remaining successor at the word type}\label{sec:92}
+
+Return to the open cases of Section 76. The key is to require
+\emph{one} handler to give two answers. To force the second
+answer, test a second set at the same result type. Choose its
+distinguishing input only after the handler is known.
+
+\begin{theorem}\label{theorem:41}
+For $W=\forall B.(B\To B)\To(B\To B)\To B\To B$, put
+\[
+ K(A)=\forall X.(X\To A)\To(X\To W)\To X\To A,\qquad
+ N=\forall A.A\To K(A)\To A .
+\]
+No closed $z:N$, $s:N\To N$ and $h:E\To(N\To E)\To N\To E$
+satisfy both open equations of Section 76. The successor
+equation alone is impossible if the normal body at fresh inputs
+starts with the handler, that is,
+\begin{equation}\label{eq:any-handler}
+              s\,n[B]\,u\,l=l[V]\,R_0\,D_0\,y_0 .
+\end{equation}
+Here $V$ may be any type in $B$. The three inputs may use
+$n,u,l$ arbitrarily.
+\end{theorem}
+
+In particular the direct builder in Theorem 39 fails even for
+a supplied call starting with $l$. Theorem 41 also excludes the
+full law for $G$ at this $N$, by Section 22.
+
+\begin{proof}
+Use the comparison of Section 87. At the atom $B$ the possible
+heads are $n,u,l$. A head $n$ makes $s\,\bot=\bot$
+in Section 22's model. Indeed application at the greatest type,
+base and handler gives bottom, so use detection of emptiness three
+times as in Section 88. With bottom base and constant greatest
+branch the two laws would then send bottom to greatest and $z$
+to bottom, contrary to monotonicity. A head $u$ gives the
+constant successor by abstraction and $\eta$, contradicting
+the successor law at two distinct variable children. It remains
+to treat \eqref{eq:any-handler}.
+
+\paragraph{Three tests on open terms.}
+Use Section 89 with unary sets of terms modulo conversion.
+The ambient names are distinct atoms $A,Z,X_i$ and
+\[
+ a:E,\quad f:N\To E,\quad n:N,\quad p:P(O),\quad b:A,\quad
+ k:K(A),\quad x_i:X_i,\quad w_i:W\quad(i\in\mathbb N).
+\]
+Take the three answers
+\[
+ t=n[A]\,b\,k,\qquad
+ g_i=k[X_i]\,(\lambda\_.b)\,(\lambda\_.w_i)\,x_i,\qquad
+ e=(f\,n\,p)[Z].
+\]
+Declare inert all terms with head $a,p,w_i$, those beginning with
+$n[D]$ for $D\ne A$, with $f\,v$ for $v\ne n$, or with
+$(f\,v\,q)[D]$ for $D\ne Z$. Further eliminations preserve these
+conditions. None of the three answers is inert.
+
+Let $S$ omit just $t$ at $A$, $S_i$ omit $t,g_i$, $T_i$ omit
+just $g_i$, and $U$ omit just $e$ at $Z$. A star means the total
+set. At every unlisted type allow every set containing the inert
+terms. In particular all compound types keep these choices.
+\[
+\begin{array}{c|ccc}
+       & A & Z & X_i\\ \hline
+ \text{full}& S,\ \text{all } S_j& U&\text{all allowed sets}\\
+ \text{reduced}& \text{all } S_j& U&\text{all allowed sets}\\
+ \text{third for }i& T_i,\ *& *&\text{no choice}
+\end{array}
+\]
+The rows refer to the same ambient terms modulo conversion.
+Each term or derivation uses a finite subset of the available
+names. For comparison take a finite common context and choose
+all local binders outside its support. The inert heads apply to
+all indices, including those absent from the original programs.
+An assignment sends each
+\emph{source} type variable to a type and an allowed set.
+Two source variables can use different sets at the same type.
+A typing argument uses only the finite support of its subject.
+Arguments testing the resulting function may use more names,
+even at a type with no choice. The substitution proof in
+Section 89 applies since an interpreted type argument is an
+assigned choice or has compound outer form.
+
+\paragraph{Forcing $t$.}
+In the full test $k$ passes at $S$ since it cannot give $t$.
+In both of the first two tests it fails at every $S_i$ by the
+displayed application giving $g_i$, using the total choice at
+$X_i$. Thus $n$ fails at $N$ in the full test by using $b,k$.
+In the reduced test it passes. Off $A$ its results are inert.
+At $S_i$ it cannot give $g_i$, and $t$ would require the
+inadmissible handler $k$. Hence $s\,n$ passes the reduced test.
+In the full test $f$ passes since every admitted argument differs
+from $n$. Also $a,p$ pass by inertness. If $s\,n$ passed too,
+typing $h$ and using the open successor law would put
+$(h\,a\,f\,(s\,n)\,p)[Z]=e$ in $U$.
+
+To locate this failure we must restore the missing word test
+at $A,S$. In fact every ambient word passes that single test.
+Open it at fresh $D$ with $j_0,j_1:D\To D$ and seed $r:D$.
+Strip the $j$ heads by induction on the smaller arguments,
+since their replacements preserve $S$. The seed passes. Of
+the other possible heads $a,p,f,n,w_j$, only $n$ could produce
+$t$. Its first instance must be $D$ and its handler would have
+to become $k$. Open this handler at a fresh $Y$ with
+$v:Y\To D,m:Y\To W,y:Y$. Its body would have to become
+$k[Y]\,v\,m\,y$. The heads $a,p,f,n,w_j,v,m$ remain distinct
+from $k$. The variables $b,k,x_j,y$ cannot head a result at
+the original $D$. The seed replacement is independent of $Y$.
+A replacement of a $j$ at $A\To A$ either returns its argument,
+allowing descent to the smaller body, or has fixed head. In the
+latter case even a $k$ head has first type argument independent
+of $Y$, since substitution at the atom $A$ creates no redex.
+
+Write $W_r,W_f$ for the reduced and full word predicates.
+Then $W_r\subseteq W_f$ by restoration, since the body of $W$
+uses only arrows and its variable at each retained choice.
+Conversely $W_f\subseteq W_r$ by dropping the extra test.
+For a retained result choice $(B,Q)$ take a handler passing
+the full test. Any reduced hidden choice $(Y,H)$ is also full.
+For $y\in H$, $R:H\To Q$ and $D:H\To W_r$, the same $D$
+maps $H$ into $W_f$. Hence the full handler gives a result
+in $Q$ on those arguments, proving reduced membership.
+Here the arrows between sets describe tests of term applications. Failure of $s\,n$ must occur at $A,S$. For some
+$u\in S$ and $L$ passing $K(A)$ there we have
+\begin{equation}\label{eq:force-t}
+             s\,n[A]\,u\,L=L[V]\,R_0\,D_0\,y_0=t .
+\end{equation}
+We reuse names for the specialized inputs. $V$ uses only $A$.
+
+\paragraph{Forcing $g_i$.}
+Choose $X_i,x_i,w_i$ fresh for $u,L$, and abbreviate them
+by $X,x,w$, with $g=g_i$. Since $u\in S_i$, $L$ must fail at
+$S_i$ in the reduced test. Otherwise $s\,n$ would put $t$ in
+$S_i$. For some retained choice $(Y,H)$ and $y\in H$ we have
+$R\,v\in S_i$ and $D\,v$ passing $W$ for all $v\in H$, yet
+$L[Y]\,R\,D\,y$ is $t$ or $g$. Those inputs also qualify in
+the full test at $S$, by word restoration. Thus the result is $g$.
+
+In the third test $k$ passes at $T_i$ since it cannot be tested
+at $X$. The child $n$ cannot give $g$ at $A$ and is inert
+elsewhere. Now $f$ passes even on $n$ since the final instance
+is inert off $Z$ and unrestricted there. Give all $X_j$ used
+by $L$ the total set. Thus each $x_j$ used by $L$ qualifies,
+each $w_j$ is inert, and $a,p$ are inert. Since $b\in T_i$
+and $X,x,w$ are absent, typing gives $L$ at $T_i$. Every ambient word passes the third test. Strip its
+$j$ heads as above. A head $n$ is inert unless first used at
+$A$, where it cannot give $g$. A head $f$ must reach its final
+type instance to give the fresh result. It is then inert or at
+the unrestricted $Z$. The other heads are inert or the seed.
+
+If $Y$ differs from $X,A,Z$, the hidden choice $(Y,H)$
+is still allowed. Even for $Y=X_j$ with $j\ne i$, its bound
+slot can use $H$ while the free name has the total set.
+The arguments need only meet the tests, so they may mention
+$x,w$. They would force $g\in T_i$.
+At $Y=A$ we had $H=S_j$. Use $T_i$ if $y\ne g$ and the total
+set if $y=g$. The latter case is possible for $j\ne i$. At
+$Y=Z$ use the total set. This retains $y$ and admits as new
+inputs only $t$, a $g_j$ distinct from $g$, or $e$. If $R$
+ignores its input use $R\,y\ne g$. Otherwise each new input
+survives in the long form after substitution at the atom, and
+none is a subterm of $g$. Thus $R$ still avoids $g$ and $D$
+passes by the word argument. Again this is impossible. We have
+proved
+\begin{equation}\label{eq:force-g}
+              L[X]\,R\,D\,y=g,\qquad R\,y\ne g .
+\end{equation}
+
+\section{One handler gives both word equations}\label{sec:93}
+
+Keep $A,b,p$ on the right, introduce $F:W\To A$ and set
+\[
+ k_F[Y]\,r\,d\,v=F(d\,v),\qquad c_0[B]\,u\,l=u .
+\]
+Form $L'$ by sending $k,n$ to $k_F,c_0$. Send $Z,X_j$ in its
+support to $N$, the $x_j$ to $c_0$ and the $w_j$ to the empty
+word. Use fixed closed values for $a,f$, for example
+$\lambda q:P(O).q[I]\,i_I$ and the constant function returning
+this value, with $i_I:I$ the polymorphic identity. Thus $L'$
+has only $A,b,F,p$ free. We will obtain words $z_0$ in context
+$p$ and $v$ in context $p,w$ with
+\begin{align}
+ L'[N]\,(\lambda\_.b)\,(\lambda\_.z_0)\,c_0 &= b,\label{eq:both-stop}\\
+ L'[N]\,(\lambda\_.b)\,(\lambda\_.v)\,c_0 &= F\,w .\label{eq:both-go}
+\end{align}
+
+\paragraph{The first comparison.}
+Use the binary tests of Section 89. Declare inert the left
+heads $a,p,f,x_j,w_j$ and all terms starting with $n[B]$ for
+$B\ne A$. At left $A$ allow only two choices. At $A,A$ require
+right $b$ when the left is $b$ or $t$, with all other pairs
+allowed. At $A,N$ take the total relation. Elsewhere allow all
+choices containing the inert pairs.
+
+At the first assignment $k,k_F$ match since a $k$ result cannot
+be $b$ or $t$. Also $n,c_0$ match. At $A,A$ producing $t$
+requires left base $b$, forcing right base $b$, which $c_0$
+returns. The other instances are inert or unrestricted. Thus
+$L,L'$ match. For a second assignment send $A$ to $N$ on the
+right with the total relation, $b$ to $c_0$, $k$ to the handler
+constantly $c_0$. Use the previous replacements on the entire
+support of \eqref{eq:force-t}, with total relations on $Z,X_j$.
+Keep the identity on the left. This relates each variable to
+its replacement, leaving only $p$ free on the right. Write a
+bar for this specialization.
+
+Let $\rho$ be the second assignment. At $V,N$ use
+\[
+      r\mathrel{\mathcal R}r'
+         \quad\Longleftrightarrow\quad
+      (r,\bar y_0)\in[\![V]\!]_\rho
+        \qquad(r:V,\ r':N,\ \bar y_0:V[N/A]).
+\]
+The barred argument tests eligibility on the left. The right
+argument is arbitrary. The interpretation contains all inert
+pairs, so the same holds for $\mathcal R$.
+If $V=A$ it is the required total relation. Otherwise $V$ is
+compound. Thus $y_0,c_0$ qualify by typing, and $R_0$ matches
+the constant $b$. By typing $D_0$ under the second assignment,
+its value on every such input relates at $W$ to the same
+$z_0=\bar D_0\,\bar y_0$. Since $W$ is closed this comparison
+is unchanged at the first assignment. Hence the reader matches
+the constant $z_0$. Apply $L,L'$ at these arguments.
+Equation \eqref{eq:force-t} forces \eqref{eq:both-stop}.
+
+\paragraph{The second comparison.}
+Use Section 90 with $g$ in place of $a_*$ and $F$ in place of
+its $f$. Retain $w$ on the right. On the left declare inert the
+heads $a,p,f,n$, the heads $x_j,w_j$ for $j\ne i$, and applications
+of $w$ first instantiated outside the designated fresh family
+of atoms $B$. Introduce that family and its term variables after
+$R,D,y$ have been fixed. Allow every choice containing the inert
+pairs except at those $B$ and at $X$. In particular the total
+choice at $A,N$ is available. For $A,A$ choose the relation
+requiring only that left $g$ forces right $F\,w$.
+
+At each designated left $B$ require the same right $B$ and
+protect $e_m$, $j_0\,e_m$, $j_1\,e_m$ and $w[B]\,j_0\,j_1\,e_0$ as in
+Section 90. The additional inert heads hit none of them.
+The two functions and each seed relate to themselves. To check
+$w,w$, a protected output forces both left functions and the
+seed. Each corresponding right function agrees with its left
+one on every seed. Abstract over a fresh seed and use $\eta$.
+Off this family a word application with head $w$ is inert.
+Conversely, given any right word $q$ related to $w$, choose
+$B$ and its names fresh for $q$. The protected test gives
+\[
+ q[B]\,j_0\,j_1\,e_0=w[B]\,j_0\,j_1\,e_0 .
+\]
+Restrict to finite support, abstract over the three inputs and
+then $B$, and contract both sorts of $\eta$. Thus $q=w$. At $X$ take just right $N$, allowing
+any pair whose left input $r$ satisfies $R\,r\ne g$.
+Equation \eqref{eq:force-g} admits $y,c_0$. The subterm
+argument of Section 90 still applies. The only subterm of $g$
+at type $X$ is $x$, which is not inert.
+
+Thus $k,k_F$ correspond. When the left output is $g$, the
+matched spine forces type $X$, constant reader returning $w$
+and hidden argument $x$. Applying the related readers to the
+given related arguments forces the right word to equal $w$.
+This step assumes a related pair of arguments only in that
+branch of the handler test. It does not require that $x$ have
+a mate in general. All other variables of $L$ match their
+replacements. In particular $x,w$ are absent from $L$.
+
+Now $R$ matches the constant $b$ by the choice at $X,N$.
+For $D$ add the total relation there, retaining the original
+choice. Apply typing to $D$ using the barred substitution except
+that $w$ stays $w$. The new choice relates $x,c_0$ and all
+other input pairs at $X,N$. Thus for every $r:X$ the word
+$D\,r$ relates to $v=\bar D\,c_0$ with this modified bar.
+Removing the added choice preserves the comparison at $W$
+by Section 89. Every retained body test is identical. Hence the
+reader matches the constant $v$ in the original test. Applying
+$L,L'$ to these inputs proves \eqref{eq:both-go}.
+
+Finally set $A=W$. In context $p:P(O)$ take $z_0$, the successor
+$\lambda w:W.v$ and
+\[
+ H\,b\,F\,r=L'[N]\,(\lambda\_.b)\,(\lambda\_.r)\,c_0 .
+\]
+The two equations give the impossible cases at answer $W$ of
+Section 90, which allows any additional term context.
+No closed term of type $P(O)$ is needed.
+\end{proof}
+
+The exclusion fixes the carrier $N(W)$. To repeat it for a
+different reader, one must justify the missing test at $S$,
+the third test and both transfers for that reader. In particular
+the argument stripping unary endomorphisms does not address an
+arbitrary higher-order input.
 
 \section{Lean verification}\label{sec:verification}
 
@@ -5600,6 +6033,17 @@ comparison, the common invocation and the transfers to two word
 equations are ordinary arguments. The
 \href{\repo/blob/main/experiments/records/E002.md}{program checks}
 test particular terms only.
+
+Theorem 40 is checked in Lean for every arity, including zero.
+For Theorem 41, Lean checks the direct program and its reduction,
+the two other head exclusions and the earlier endpoint at $W$.
+The three unary tests give the two answers of one handler in an
+abstract model under explicit hypotheses on normal forms, typing
+and \eqref{eq:any-handler}. A small example satisfies the hypotheses.
+The System F justification of these hypotheses and the two binary
+comparisons are ordinary proofs. The
+\href{\repo/blob/main/experiments/records/E003.md}{direct examples}
+test 63 specific comparisons.
 
 \subsection*{Guide to the declarations}
 Each entry links to the module containing the named declaration.
@@ -5938,6 +6382,29 @@ and \lean{Axes/Example}{strict}.
 \lean{ChildTransform/Head}{notBase},
 \lean{ChildTransform/Point}{strictOfReflects},
 \lean{ChildTransform/Point}{noCases},
+\lean{ChildTransform/Point}{noWordCases}.
+
+\paragraph{Section 91.}
+\lean{FiniteSelectors/Spine}{spineTest},
+\lean{FiniteSelectors/Bounds}{coupled},
+\lean{FiniteSelectors/Arrows}{arrowsRecovers},
+\lean{FiniteSelectors/Tags}{atSlot},
+\lean{FiniteSelectors/Recovery}{fixedPoint},
+\lean{FiniteSelectors/Law}{policies},
+\lean{FiniteSelectors/Law}{noRule},
+\lean{FiniteSelectors/Sets}{sameCut},
+\lean{FiniteSelectors/Carrier}{signs},
+\lean{FiniteSelectors/Programs}{inhabited},
+\lean{FiniteSelectors/Programs}{codeActs},
+\lean{FiniteSelectors/Boundary}{cross},
+\lean{FiniteSelectors/Control}{checkedSite}.
+
+\paragraph{Sections 92--93.}
+\lean{ChildTransform/DirectCall}{stepTyped},
+\lean{ChildTransform/DirectCall}{stepBody},
+\lean{ChildTransform/DirectCall}{remaining},
+\lean{ChildTransform/DirectCall}{Tests.Model.sameHandler},
+\lean{ChildTransform/DirectCall}{Tests.Control.inhabited},
 \lean{ChildTransform/Point}{noWordCases}.
 \par\endgroup
 

@@ -60,3 +60,5 @@ On 13 December 2026, GitHub README searches returned this project alone for “T
 ## Mixed components and changed calls
 
 [Two selectors](mixed-selectors.md) compares Theorem 38 with the source rule and earlier predicate construction. [Changed calls](child-transform.md) covers the ordinary proof of Theorem 39, including β normalization in explicit System F and untyped βη confluence.
+
+[Finite selector families](finite-selectors.md) records how the full rule is tested for every arity in Theorem 40. [Two open cases](direct.md) gives the source specialization and normalization assumptions of Theorem 41.

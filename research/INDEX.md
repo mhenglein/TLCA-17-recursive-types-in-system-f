@@ -200,11 +200,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A049: Change the recursive call at the word carrier](../research/approaches/A049.md) (completed)
   - Owner: 17-child-transform
-  - Next: Test the remaining handler head under the two open equations.
+  - Next: Compare with the argument for all successors in A051.
 
 - [A050: Recover two selector predicates together](../research/approaches/A050.md) (completed)
   - Owner: 17-mixed-selectors
-  - Next: Test whether a finite family of literal selectors can share one policy.
+  - Next: Apply A052 to finite sets of selectors, including zero.
+
+- [A051: Can one handler return two forced answers?](../research/approaches/A051.md) (completed)
+  - Owner: 17-direct-call
+  - Next: Test restoration for a Church reader with higher-order inputs.
+
+- [A052: Which arities can share one selector policy?](../research/approaches/A052.md) (completed)
+  - Owner: 17-finite-selectors
+  - Next: Compare substitution at a selector with a pattern filling to an arrow.
 
 ## Claims
 
@@ -370,11 +378,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C042: A successful supplied call must start with the handler at the word carrier](../research/claims/C042.md) (established)
   - Owner: 17-child-transform
-  - Next: Review the proposed extension from the direct case to arbitrary successors at this carrier.
+  - Next: Use C044 to close the remaining handler case at this N and test which steps generalize.
 
 - [C043: Two different selectors at both signs](../research/claims/C043.md) (established)
   - Owner: 17-mixed-selectors
-  - Next: Extend the simultaneous cuts to arbitrary finite positive selector arities.
+  - Next: Check the boundary of C045 at an arrow between two closed components.
+
+- [C044: No pair of open cases at the word carrier](../research/claims/C044.md) (established)
+  - Owner: 17-direct-call
+  - Next: Check where the unary test and word comparisons first fail for a different reader.
+
+- [C045: Selectors of any arity at both signs](../research/claims/C045.md) (established)
+  - Owner: 17-finite-selectors
+  - Next: Test arrows between selectors under the same sign and safety hypotheses.
 
 ## Experiments
 
@@ -385,6 +401,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [E002: Test changed calls and word readers on open inputs](../experiments/records/E002.md) (completed)
   - Owner: 17-child-transform
   - Next: Keep the variable and changed-type controls when testing new readers.
+
+- [E003: Test the direct handler on open arguments](../experiments/records/E003.md) (completed)
+  - Owner: 17-direct-call
+  - Next: Retain failures on the variable child and successes at a changed type as controls.
 
 ## Questions
 

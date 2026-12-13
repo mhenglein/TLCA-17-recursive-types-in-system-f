@@ -2,6 +2,8 @@
 
 [Read the working paper](../output/pdf/one-test.pdf) · [Closed components](../research/claims/C039.md) · [Child readers](../research/claims/C040.md) · [Open questions](../STATE.md#remaining-gap) · [Verification](../README.md#check-the-result)
 
+[Theorem 40](../research/claims/C045.md) allows any finite set of selector arities, including zero. [Theorem 41](../research/claims/C044.md) rules out both case equations together at one fixed word carrier. The [proof inventory](../results/selectors.md) and [coverage limits](../results/direct.md) distinguish their formal status.
+
 [Theorem 38](../research/claims/C043.md) combines the identity and two-input selector at both signs. [Theorem 39](../research/claims/C042.md) tests changed calls. Earlier additions include [negative choices](../research/claims/C038.md) and [the two-input selector alone](../research/claims/C041.md). The [edition comparison](../results/article.md) records how the article replaced the report.
 
 This guide preserves examples from the longer README. The [claim index](../research/INDEX.md) gives the hypotheses, status, evidence and next questions.
