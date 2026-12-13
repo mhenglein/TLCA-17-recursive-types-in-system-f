@@ -94,6 +94,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-V
   - Next: Separate the image of a constructor from the entire tested type.
 
+- [A023: Trace all constructor branches using the recursive call](../research/approaches/A023.md) (completed)
+  - Owner: 17-W
+  - Next: Test the map to the carrier and the recursive call together.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -163,6 +167,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C018: A single closed instance forces infinitely many numeral rows](../research/claims/C018.md) (established)
   - Owner: 17-V
   - Next: Seek a different invariant for unrestricted programs.
+
+- [C019: Every value passing the carrier test admits only well-founded constructor descent](../research/claims/C019.md) (established)
+  - Owner: 17-W
+  - Next: Recover the information lost when the step ignores the original predecessor.
 
 ## Experiments
 

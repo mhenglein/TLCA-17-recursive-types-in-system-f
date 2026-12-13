@@ -22,7 +22,7 @@ Can a finite type $T$ store any polymorphic function of type
 \]
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 shows why the last proof cannot cover all programs. The general question remains open.
+[3, p.~3]. Theorems 2, 7 and 8 exclude every prenex carrier and several families with nested quantifiers. Theorems 9--11 cover every carrier under restrictions on type applications in the programs. Theorem 12 limits that method. Theorem 13 forces descent through constructor inputs without restricting the programs. The general question remains open.
 
 \textbf{Theorem 1.} For the strictly positive $P(X)=\forall B.\,B\To X$, suppose System F terms with no free term variables implement
 Mendler's constructor and recursor for $\mu X.P(X)$ at a type $T$, preserving
@@ -40,7 +40,7 @@ All displayed binders are fresh. Arrows associate to the right.
 
 \sub{1 \quad Getting the function back}
 Write $C:P(T)\To T$ for the constructor. For a result type $A$, the
-Mendler recursor [1, Def.~5.3] takes a step of type
+Mendler recursor [4, Fig.~3.1] takes a step of type
 \[
  G(A)=\forall X.\,(X\To T)\To(X\To A)\To P(X)\To A .
 \]
@@ -118,6 +118,8 @@ Lean uses a \lean{Model}{filter model} to separate variables. The \href{\repo/bl
 [2] Z. Sp\l awski and P. Urzyczyn, \href{https://doi.org/10.1145/317636.317789}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See also the \href{\repo/blob/main/sources/README.md}{source audit}.
 
 [3] L. R\'egnier and P. Urzyczyn, \href{https://arxiv.org/abs/cs/0212005}{Retractions of Types with Many Atoms}, corrected version (2002), pp.~1--3, 13--15.
+
+[4] P. F. Mendler, \href{https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf\#page=40}{Inductive Definition in Type Theory}, Cornell thesis 87-870 (1987), pp.~26--28, rules 1--6 and Fig.~3.1. See also [1, Def.~5.3].
 \normalsize
 \newpage
 {\color{lake}\small\textsf{TLCA 17 \quad / \quad A RESTRICTED IMPOSSIBILITY RESULT}}
@@ -988,4 +990,119 @@ $i=j$. Distinct numerals therefore have different rows. \hfill$\square$
 \lean{Halving/Pack}{packed}, \lean{Halving/Step}{stepRel},
 \lean{Halving/Descent}{pairHalves} and \lean{Halving/Bound}{exactOnCounts}
 check this limit on the method. It leaves unrestricted programs open.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{17 \quad Descent through an arbitrary constructor}
+Section 1 ignored recursion. Now ignore the map $X\To T$. Use Section 4's
+model and typing with arbitrary closed tags $z_i$ ($z_0=\bot$) and any
+set $W$ of indices containing 0. At each $i\in W$ allow every predicate
+containing $\bot$ as a unary candidate. Give free parameters any allowed
+tags and candidates. Passing $T$ means satisfying its type test.
+
+\textbf{Theorem 13.} Assume the types and open law of Theorem 10 at any
+finite $T$, with unrestricted instantiation. Use $C,R$ also for the semantic
+values. Write $v\prec u$ ($v$ is a predecessor of $u$) if
+\[
+                C\,p\subseteq u,\qquad v\subseteq p[z_i]\,b
+\]
+for some entailment-closed $p,b$ and $i\in W$. Every closed $u$ passing
+$T$ is accessible for $\prec$. Thus no infinite descent starts there. We
+allow arbitrary token subsets as predecessors, even ones that are not
+closed. Neither $p$ nor $v$ needs to pass a type test.
+
+\textbf{Proof.} Accessible sets form the least class containing each set
+whose immediate predecessors are all in the class. We use induction on this
+rule. Read calls as trees with $\operatorname{node}(f)=\langle [o],f\rangle$
+as in Section 16. The projections apply a tree to $[q_0]$ or $[q_1]$ of
+Section 4 and then to $\bot$. Incomparability makes each guard read just
+its own field, independently of $z_i,W$. A tree is marked if its first
+projection contains $o$. Write $d$ for the second. A node is marked and
+$d(\operatorname{node}(f))=f$.
+
+A tree $y$ has a child $x$ if $y$ is marked and $x\subseteq d(y)[z_i]\,b$
+for some $i\in W$ and closed $b$. Section 4's application formula is
+monotone on all token subsets. Both projections are monotone, so a smaller
+tree has no additional children. Accessibility for this child relation
+passes to subsets. It holds at the unmarked $\bot$, giving a candidate $Y$.
+
+Take the semantic step
+\[
+       g[X]\,j\,r\,p=\operatorname{node}(\lambda^* a.\lambda^* b.\,r(p[a]\,b)).
+\]
+It is closed by finite dependence of application and packing. If $p$ passes
+$P(X)$, the total candidate at $i\in W$ admits every closed $b$, hence
+$p[z_i]\,b$ passes $X$. By $\beta$ the branch is $r(p[z_i]\,b)$, accessible
+when $r$ passes $X\To Y$. So every child is accessible and $g$ passes $G(Y)$.
+
+Put $F=R[z_0]\,g$. Typing gives accessibility of $F(u)$ as a tree.
+Section 4 validates raw conversion for arbitrary closed assignments,
+including this $g$. The open equation gives for every closed $p$
+\[
+       F(C\,p)=\operatorname{node}(\lambda^* a.\lambda^* b.\,F(p[a]\,b)).
+\]
+Thus $v\prec u$ makes $F(v)$ a child of $F(u)$ by monotonicity on both
+inclusions. Induct on the accessibility of $F(u)$. \hfill$\square$
+
+\small
+\lean{Height/Tree}{edge}, \lean{Height/Node}{step},
+\lean{Height/Transfer}{expose} and \lean{Height/Transfer}{accessible}.
+\newpage
+\normalsize
+{\color{lake}\small\textsf{TLCA 17 \quad / \quad APPENDIX}}
+\sub{18 \quad The chain and the iterator control}
+\textbf{Corollary.} Under the same assumptions set $u_0=\bot$ and
+$u_{n+1}=C(K\,u_n)$, where $K$ returns its input at every tag and argument.
+The $u_n$ all pass $T$. They increase strictly under inclusion and have
+no closed upper bound passing $T$. In particular $C\,\bot\ne\bot$.
+
+\textbf{Proof.} Use typing and induction for membership. We have
+$\bot\subseteq u_1$. Each inclusion $u_n\subseteq u_{n+1}$ gives the next
+by monotonicity of $K$ then $C$. If $C(K\,v)\subseteq v$ for closed $v$, then $v\prec v$
+by taking $p=K\,v$, index 0 and input $\bot$. The same witness makes
+$v$ a predecessor of every upper bound of $v$. So no such bound can be
+accessible, since induction on accessibility excludes a self-loop.
+This proves strictness by taking $v=u_n$. Also $K\,\bot=\bot$.
+
+For the last assertion about upper bounds let $v=\bigcup_n u_n$ in the
+raw model. It is closed under entailment. By Section 4 each token of $C(K\,v)$ is
+guaranteed by the presence of finitely many tokens of $v$.
+They all occur at one stage since the
+chain increases. The output token therefore occurs at the next stage.
+Thus $C(K\,v)\subseteq v$, and Theorem 13 excludes every passing closed
+upper bound. We never infer that the union passes. \hfill$\square$
+
+\textbf{Example.} Descent by itself leaves a real gap. Take
+\[
+  T_0=\forall A.(P(A)\To A)\To A,\qquad
+  C_0\,p[A]\,k=k\,(\Lambda B.\lambda b:B.\,p[B]\,b[A]\,k).
+\]
+This is the ordinary iterator constructor. No decoder works at $T_0$ by
+Theorem 7. Yet it passes the entire descent test. Indeed, define
+$F(u)=u[z_0]\,(\lambda^* f.\operatorname{node}(f))$.
+For the tree candidate $Y$ this argument sends $P(Y)$ into $Y$ by the
+same test as in Section 17. For any closed $p$, direct application gives
+\[
+             F(C_0\,p)=\operatorname{node}(\lambda^* a.\lambda^* b.\,F(p[a]\,b)).
+\]
+The last induction in Section 17 and the chain argument both apply.
+
+\textbf{A head-variable check.} One cannot assume the body of $R[Y]\,g\,t$
+already starts with $g$ just because $C$ does not mention $g$. Put
+$h=\lambda u:T_0.\,u[Y]\,(\lambda a:P(Y).\,a[I]\,i)$ and consider
+\[
+      R_0[Y]\,g\,t=t[Y]\,(\lambda q:P(Y).\,g[T_0]\,\id_{T_0}\,h\,(K\,t)).
+\]
+This has the required type. Substituting $C_0\,x$ for $t$ exposes $g$ at
+the head. But its last argument is $K(C_0\,x)$, independent of the two
+inputs. In the supposed raw conversion substitute
+$\Lambda X.\lambda j:I.\lambda r:I.\lambda p:I.\,p$ for $g$. This need
+not have type $G(Y)$. It projects the last arguments, giving $K(C_0\,x)=x$.
+Apply both sides at $I$ to two distinct variables. The left outputs coincide,
+contradicting Section 2 after erasure.
+
+\small
+\lean{Height/Chain}{fixed}, \lean{Height/Bound}{obstruction},
+\lean{Height/Iterator}{control}, \lean{Height/Head}{head} and
+\lean{Height/Head}{notLaw} give the chain and both controls.
 \end{document}

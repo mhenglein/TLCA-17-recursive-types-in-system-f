@@ -2,7 +2,7 @@
 
 [Paper and appendices](output/pdf/one-test.pdf) · [Lean proof](formal/README.md) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Sources](sources/README.md) · [Current frontier](STATE.md)
 
-**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. [Theorem 11](research/claims/C017.md) covers every finite carrier under a restriction on type applications in the programs. The unrestricted problem remains open.
+**A partial negative result.** For the recursive type μX.∀B. B → X, any System F representation needs a positive universal quantifier inside an arrow argument whose result variable differs from the variable it binds. This excludes every prenex type, where all quantifiers come first. A [finite count of observations](research/claims/C013.md) also excludes any combination of arrows and P below a single binder for the final answer variable. The [recursor type alone](research/claims/C011.md) rules out every carrier that is true under even one assignment of propositions to its type variables. [Theorem 11](research/claims/C017.md) covers every finite carrier under a restriction on type applications in the programs. [Theorem 13](research/claims/C019.md) proves that following constructor inputs must terminate, without any restriction on the programs. The unrestricted problem remains open.
 
 ## What does the test ask?
 
@@ -60,6 +60,12 @@ The same condition holds for the [original constructor and recursor](research/cl
 [Theorem 11](research/claims/C017.md) looks at the type of f as well. For example, if f has type ∀B. B → B, then f[A → A] works in the proof even when A is local. Some application must fail both the argument test and this more general test on the receiving quantifier.
 
 Why not just add more tests? Let N be the Church numeral type. [Theorem 12](research/claims/C018.md) shows that the single well-typed program `λn:N. n[P(N)]` forces the model to distinguish every count. The proof reads the two halves of each count. For example, 2 gives (1,1) and 3 gives (1,2). A finite count of observations at every type cannot handle that one application. This leaves the unrestricted maps open.
+
+## What does the recursive call add?
+
+Suppose that t stores p. Choose any type argument and any input, read the resulting value of p and repeat. Starting from a value that passes the carrier test in the [model](notes/height.md), this must terminate, even if each stored value contains more information than required for a single constructor. Starting at the empty value and storing one more constant function each time gives a strictly increasing sequence. No upper bound passes the carrier type test.
+
+The [iterator example](formal/FrontierResearch/Height/Iterator.lean) passes this entire descent test. It still cannot recover an open input. We next test access to the original input and its recursive result together.
 
 ## Check the result
 

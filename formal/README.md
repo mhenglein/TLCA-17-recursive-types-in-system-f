@@ -74,3 +74,9 @@ The proofs concern one strictly positive scheme. Each negative result restricts 
 ## A single instance at the Church type
 
 [Pack](FrontierResearch/Halving/Pack.lean) uses tags 1 and 2 to hold two values. [Successor](FrontierResearch/Halving/Successor.lean) and [Step](FrontierResearch/Halving/Step.lean) prove that the update preserves every related tuple. [Descent](FrontierResearch/Halving/Descent.lean) checks the closed term J, reads both halves and distinguishes zero and one in either order. [Bound](FrontierResearch/Halving/Bound.lean) concludes that each numeral needs its own row whenever J passes. See `halving_controls`, `halving_exact`, `halving_infinite` and `halving_fails`. These statements limit the method.
+
+## Following constructor inputs
+
+[Tree](FrontierResearch/Height/Tree.lean) and [Node](FrontierResearch/Height/Node.lean) implement the accessible trees and a semantic step using the recursive call. [Transfer](FrontierResearch/Height/Transfer.lean) applies the raw equation with an arbitrary closed value for the input. [Chain](FrontierResearch/Height/Chain.lean) and [Bound](FrontierResearch/Height/Bound.lean) rule out a passing upper bound for the constant-input chain. The exports are `constructor_descent`, `constructor_chain` and `constructor_live`. The first and last need only the type of R and the equation. The chain also uses the type of C.
+
+[Iterator](FrontierResearch/Height/Iterator.lean) verifies the same test for a particular iterator with no decoder. [Head](FrontierResearch/Height/Head.lean) checks a pair of typed terms where substituting the constructor exposes the correct head but the equation fails. See `iterator_descent_control` and `head_control`. The definition of `select` serves only as a raw substitution in the refutation.

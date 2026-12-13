@@ -738,6 +738,53 @@
       "reviews": [
         "reviews/halving.md"
       ]
+    },
+    {
+      "id": "A023",
+      "title": "Trace all constructor branches using the recursive call",
+      "status": "completed",
+      "path": "research/approaches/A023.md",
+      "owner": "17-W",
+      "next_step": "Test the map to the carrier and the recursive call together.",
+      "depends_on": [
+        "C002",
+        "C011",
+        "C016",
+        "C018"
+      ],
+      "evidence": [
+        "notes/height.md",
+        "sources/mendler.md",
+        "formal/FrontierResearch/Height/Tree.lean",
+        "formal/FrontierResearch/Height/Node.lean",
+        "formal/FrontierResearch/Height/Transfer.lean"
+      ],
+      "reviews": [
+        "reviews/height.md"
+      ]
+    },
+    {
+      "id": "C019",
+      "title": "Every value passing the carrier test admits only well-founded constructor descent",
+      "status": "established",
+      "path": "research/claims/C019.md",
+      "owner": "17-W",
+      "next_step": "Recover the information lost when the step ignores the original predecessor.",
+      "depends_on": [
+        "A023",
+        "C013"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/Height/Chain.lean",
+        "formal/FrontierResearch/Height/Bound.lean",
+        "formal/FrontierResearch/Height/Iterator.lean",
+        "formal/FrontierResearch/Height/Head.lean",
+        "formal/FrontierResearch.lean",
+        "results/height.md"
+      ],
+      "reviews": [
+        "reviews/height.md"
+      ]
     }
   ]
 }
