@@ -1,3 +1,4 @@
+import FrontierResearch.FreshField.Calls
 import FrontierResearch.LivePackage.Samples
 import FrontierResearch.HandlerProbes.Exclusion
 import FrontierResearch.SharedIteration.Quantified
@@ -2047,5 +2048,33 @@ theorem both_tests :
       ¬ Diagonal.holds (FiniteWatch.V N l Live.w) N Tags.initial Live.w ∧
       ¬ Diagonal.holds (Active.W l Live.w) N Tags.initial Live.w :=
   Live.control.2.2.2.2.2
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem fresh_control :
+    Has 0 [] Fresh.param Fresh.shape ∧ Fresh.onlyVars Fresh.param = true ∧
+    Has 0 [Joint.P N] Fresh.original N ∧ Has 0 [Joint.P N] (app Live.ctor (var 0)) N ∧
+    Has 0 [Joint.P N,Joint.P (Diagonal.other N),.arr (Diagonal.other N) N] (app Fresh.shadow (var 0)) N ∧
+    Conv Fresh.original (app Live.ctor (var 0)) :=
+  ⟨Fresh.typed,Fresh.uses,Fresh.inputs.1,Fresh.inputs.2.1,Fresh.inputs.2.2,Fresh.restored⟩
+
+open FiniteSpecialisation.Joint in
+theorem fresh_semantics {r} (hr : Has 0 [] r (RType N)) :
+    Diagonal.holds Fresh.W N Tags.initial Fresh.w ∧
+    Diagonal.answer.holds (Fresh.root r) ∧
+    ∀ z : Nat → Pure.Model.D, z 0 = Fresh.root r →
+      (∀ i, z i = Diagonal.grow (z (i+1))) → False :=
+  ⟨Fresh.passes,Fresh.accessible hr,Fresh.noTrace hr⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem fresh_edge :
+    Has 1 Fresh.ctx Fresh.input N ∧ Has 1 Fresh.ctx Fresh.headCall (.arr N a) ∧
+    Has 1 Fresh.ctx Fresh.tailCall (.arr N a) ∧ Fresh.link Fresh.headCall Fresh.tailCall :=
+  Fresh.oneEdge
+
+open FiniteSpecialisation.Joint in
+theorem fresh_no_calls {r} (hr : Has 0 [] r (RType N)) :
+    ¬ ∃ u : Nat → Tm, u 0 = Algebra.foldAt r ∧
+      ∀ i, ∃ f q, Conv (app (u i) Fresh.input) (Fresh.literalCall f (u (i+1)) q) :=
+  Fresh.noCalls hr
 
 end FrontierResearch.StageTests

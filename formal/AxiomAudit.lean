@@ -313,3 +313,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.sample_test
 #print axioms FrontierResearch.StageTests.live_escape
 #print axioms FrontierResearch.StageTests.both_tests
+#print axioms FrontierResearch.StageTests.fresh_control
+#print axioms FrontierResearch.StageTests.fresh_semantics
+#print axioms FrontierResearch.StageTests.fresh_edge
+#print axioms FrontierResearch.StageTests.fresh_no_calls
