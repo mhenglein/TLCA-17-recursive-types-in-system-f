@@ -6,7 +6,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 ## Approaches
 
-No records yet.
+- [A001: Source contract and prior answers](../research/approaches/A001.md) (active)
+  - Owner: 17-A
+  - Next: Verify the primary interpretation clauses and the single recursor instance.
 
 ## Claims
 

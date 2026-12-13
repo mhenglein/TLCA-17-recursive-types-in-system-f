@@ -1,37 +1,15 @@
 # Current research state
 
-This file is intentionally short. It is the first page a new researcher reads.
-Update it when the frontier changes, and keep exact evidence in the linked
-records.
+[TLCA 17](research/problem.md) asks for a definition preserving βη conversion. No resolution is claimed.
 
-## Problem
+## Evidence
 
-Replace this paragraph with the one-sentence problem from `research/problem.md`.
+[The source audit](sources/README.md) distinguishes the known β-only theorem, iterators and the open retraction test. No mathematical claim has yet been promoted.
 
-## Established
+## Next obligation
 
-- None yet. Add links to `Cxxx` records only when the record has the required evidence and independent review.
+Exclude or construct a split pair from ∀B. B → T into an arbitrary System F type T. Mutual embeddings alone do not give an inverse equation for a chosen pair.
 
-## Supported but unproved
+## Ownership
 
-- None yet.
-
-## Refuted or superseded
-
-- None yet. Preserve the reason and link the replacement or counterexample.
-
-## Open frontier
-
-- Write the current discriminating questions here.
-- Name the route that would most change the project if resolved.
-
-## Active work and ownership
-
-| Record | Owner/session | Scope | Base commit | Next obligation | Status |
-|---|---|---|---|---|---|
-| None | None | None | None | Create the first scoped investigation | READY |
-
-## Last integration
-
-No research result has been integrated yet. Record the main commit, checks,
-reviewed records, and remaining branches after the first integration.
+[Issue 1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/1) · 17-A · base 68df795 · codex/tlca-17-sources · [A001](research/approaches/A001.md). Source verification continues.

@@ -1,4 +1,19 @@
 {
   "version": 1,
-  "records": []
+  "records": [
+    {
+      "id": "A001",
+      "title": "Source contract and prior answers",
+      "status": "active",
+      "path": "research/approaches/A001.md",
+      "owner": "17-A",
+      "next_step": "Verify the primary interpretation clauses and the single recursor instance.",
+      "depends_on": [],
+      "evidence": [
+        "sources/README.md",
+        "research/problem.md"
+      ],
+      "reviews": []
+    }
+  ]
 }
