@@ -1,0 +1,24 @@
+import FrontierResearch.BooleanPairing.Unsafe.Active
+#print axioms F17.BooleanPairing.Unsafe.permitConstructor
+#print axioms F17.BooleanPairing.Unsafe.passesConstructor
+#print axioms F17.BooleanPairing.Unsafe.matchAtBottom
+#print axioms F17.BooleanPairing.Unsafe.selectorsAtBottom
+#print axioms F17.BooleanPairing.Unsafe.selectorsNeed
+#print axioms F17.BooleanPairing.Unsafe.Spine.bottom
+#print axioms F17.BooleanPairing.Unsafe.startLam
+#print axioms F17.BooleanPairing.Unsafe.Example.ok
+#print axioms F17.BooleanPairing.Unsafe.Example.outside
+#print axioms F17.BooleanPairing.Unsafe.Example.covered
+#print axioms F17.BooleanPairing.Unsafe.Example.empty
+#print axioms F17.BooleanPairing.Unsafe.Example.reader
+#print axioms F17.BooleanPairing.Unsafe.Example.openTest
+#print axioms F17.BooleanPairing.Unsafe.Example.pairing
+#print axioms F17.BooleanPairing.Unsafe.Example.noSite
+#print axioms F17.BooleanPairing.Unsafe.Example.sameStart
+#print axioms F17.BooleanPairing.Unsafe.Example.noRule
+#print axioms F17.BooleanPairing.Unsafe.Example.noFull
+#print axioms F17.BooleanPairing.Unsafe.Example.noSpine
+#print axioms F17.BooleanPairing.Unsafe.Example.activeSite
+#print axioms F17.BooleanPairing.Unsafe.Example.activeReader
+#print axioms F17.BooleanPairing.Unsafe.Example.activePair
+#print axioms F17.BooleanPairing.Unsafe.Example.noActive
