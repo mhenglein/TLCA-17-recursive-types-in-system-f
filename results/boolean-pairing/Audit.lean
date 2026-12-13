@@ -1,4 +1,4 @@
-import FrontierResearch.BooleanPairing.Empty
+import FrontierResearch.BooleanPairing.Unroll
 open F17.BooleanPairing
 #print axioms F17.BooleanPairing.typed
 #print axioms F17.BooleanPairing.reader
@@ -16,3 +16,39 @@ open F17.BooleanPairing
 #print axioms F17.BooleanPairing.toPair
 #print axioms F17.BooleanPairing.proper
 #print axioms F17.BooleanPairing.toEmpty
+#print axioms F17.BooleanPairing.Orbit.noFiniteChange
+#print axioms F17.BooleanPairing.Orbit.noBody
+#print axioms F17.BooleanPairing.Wide.full
+#print axioms F17.BooleanPairing.Wide.compare
+#print axioms F17.BooleanPairing.Wide.noP
+#print axioms F17.BooleanPairing.Sites.noStable
+#print axioms F17.BooleanPairing.Sites.site
+#print axioms F17.BooleanPairing.Clock.unique
+#print axioms F17.BooleanPairing.Signal.path
+#print axioms F17.BooleanPairing.Signal.needed
+#print axioms F17.BooleanPairing.Signal.noNatural
+#print axioms F17.BooleanPairing.Signal.control
+#print axioms F17.BooleanPairing.necessary
+#print axioms F17.BooleanPairing.fromRecursor
+#print axioms F17.BooleanPairing.Original.reader
+#print axioms F17.BooleanPairing.Original.pairing
+#print axioms F17.BooleanPairing.Original.inhabited
+#print axioms F17.BooleanPairing.Original.noEmpty
+#print axioms F17.BooleanPairing.Witness.ok
+#print axioms F17.BooleanPairing.Witness.empty
+#print axioms F17.BooleanPairing.Witness.reader
+#print axioms F17.BooleanPairing.Witness.openTest
+#print axioms F17.BooleanPairing.Witness.pairing
+#print axioms F17.BooleanPairing.Witness.existsPair
+#print axioms F17.BooleanPairing.Witness.inserted
+#print axioms F17.BooleanPairing.Witness.oneTyped
+#print axioms F17.BooleanPairing.Witness.oneLayer
+#print axioms F17.BooleanPairing.Witness.selected
+#print axioms F17.BooleanPairing.Witness.noRule
+#print axioms F17.BooleanPairing.Witness.noFull
+#print axioms F17.BooleanPairing.Witness.separation
+#print axioms F17.BooleanPairing.Witness.layerTyped
+#print axioms F17.BooleanPairing.Witness.unfoldOnce
+#print axioms F17.BooleanPairing.Witness.neverFixed
+#print axioms F17.BooleanPairing.Witness.typedAt
+#print axioms F17.BooleanPairing.Witness.finiteDepth
