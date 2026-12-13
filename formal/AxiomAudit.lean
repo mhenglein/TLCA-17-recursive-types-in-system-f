@@ -47,3 +47,8 @@ import FrontierResearch
 #print axioms FrontierResearch.halving_exact
 #print axioms FrontierResearch.halving_infinite
 #print axioms FrontierResearch.halving_fails
+#print axioms FrontierResearch.constructor_descent
+#print axioms FrontierResearch.constructor_chain
+#print axioms FrontierResearch.constructor_live
+#print axioms FrontierResearch.iterator_descent_control
+#print axioms FrontierResearch.head_control

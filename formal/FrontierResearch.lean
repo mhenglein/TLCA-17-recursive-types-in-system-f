@@ -1,3 +1,4 @@
+import FrontierResearch.Height.Head
 import FrontierResearch.Halving.Bound
 import FrontierResearch.Rectangles.Bound
 import FrontierResearch.Algebra.Typing
@@ -321,5 +322,46 @@ theorem halving_infinite {W} (w : Halving.TagsOK W)
 theorem halving_fails {l} (ok : Instances.TableOK l) (m : Nat) :
     ¬ Instances.Passes (Rectangles.allow m l) Halving.testType Halving.test :=
   Halving.fails ok m
+
+/-- No restriction on instantiation. Accessibility uses all semantic
+predecessors, including those outside the typing predicate. -/
+theorem constructor_descent {n t c r ξ ρ W z σ y}
+    (hr : Has n [] r (RType t)) (law : Algebra.Law t c r)
+    (g : Pure.Model.Valid ξ) (q : Pure.Model.Valid ρ)
+    (w : W 0) (l : Tags.Allowed z W ξ)
+    (hy : Pure.Model.Closed y) (ok : Tags.holds z W t σ y) :
+    Acc (Height.below z W (Tags.val c ξ ρ)) y :=
+  Height.accessible hr law g q w l hy ok
+
+theorem constructor_chain {n t c r ξ ρ W z}
+    (hc : Has n [] c (.arr (P t) t)) (hr : Has n [] r (RType t))
+    (law : Algebra.Law t c r) (g : Pure.Model.Valid ξ) (q : Pure.Model.Valid ρ)
+    (w : W 0) (l : Tags.Allowed z W ξ) (σ : Tags.Assignment) :
+    let C := Tags.val c ξ ρ
+    (∀ i, Pure.Model.Closed (Height.chain C i) ∧ Tags.holds z W t σ (Height.chain C i) ∧
+      Height.sub (Height.chain C i) (Height.chain C (i+1)) ∧
+      ¬ Height.sub (Height.chain C (i+1)) (Height.chain C i)) ∧
+    ¬ ∃ y, Pure.Model.Closed y ∧ Tags.holds z W t σ y ∧ ∀ i, Height.sub (Height.chain C i) y :=
+  Height.obstruction hc hr law g q w l σ
+
+theorem constructor_live {n t c r ξ ρ} (hr : Has n [] r (RType t))
+    (law : Algebra.Law t c r) (g : Pure.Model.Valid ξ) (q : Pure.Model.Valid ρ) :
+    Tags.ap (Tags.val c ξ ρ) Tags.bot ≠ Tags.bot :=
+  Height.live hr law g q
+
+open Height.Iterator in
+theorem iterator_descent_control :
+    Has 0 [] introT (.arr (P T) T) ∧
+    (∀ d, ¬ Embeds 0 (P T) T introT d) ∧
+    (∀ z W, W 0 → ∀ σ y, Pure.Model.Closed y → Tags.holds z W T σ y →
+      Acc (Height.below z W (Fibre.run introT Tags.bot)) y) :=
+  Height.Iterator.control
+
+open Height.Iterator in
+theorem head_control :
+    Has 0 [] introT (.arr (P T) T) ∧ Has 0 [] trial (RType T) ∧
+    Conv (app (Algebra.foldAt trial) (app (Algebra.under introT) (var 0)))
+      (callG (var 1) lastArg) ∧ ¬ Algebra.Law T introT trial :=
+  ⟨Height.Iterator.typed,trialTyped,head,notLaw⟩
 
 end FrontierResearch
