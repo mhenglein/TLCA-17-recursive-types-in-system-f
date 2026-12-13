@@ -20,7 +20,9 @@ The first revised proof produced a 16-point overfull line at a list of protected
 
 | File | SHA-256 |
 | --- | --- |
-| [LaTeX](../paper/one-test.tex) | `f86f66ff0182d7dea87c482af8ad1bd5ecf756e289271c0e467293c2e6c7f696` |
-| [PDF](../output/pdf/one-test.pdf) | `063da629846632ff8a5064fe1df80cb36e19bda9073f7084a4cfbe21a6a310c2` |
+| [LaTeX](../paper/one-test.tex) | `f5133dded537f37818ab662a544b871c3a4fb1f4527b3792936d13f0e7a50720` |
+| [PDF](../output/pdf/one-test.pdf) | `bec3cc4a6795020a6e1520a5a80fb0301f6193e5ea80cd867741ba8957802863` |
 
 The GitHub issues above carry the integration receipts for this edition.
+
+In an earlier clean source reproduction at [df44d70](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/df44d701fe350336e5bd58aeb466b1af4b6613a1), all 35 repository tests and 43, 84 and 63 checks in E001–E003 passed. Receipt SHA-256 `765821f832aea9d946b4543c279236b49d50ed6956cebf5cb25c236798ef2915`. The receipt lists 653 files. Its formal field is NOT_RUN. The [separate fresh Lean check](selectors.md) covers the identical proof tree. The issue receipts identify the final revision after recording the independent readings and extending the explicit list of substitutions on p. 85.
