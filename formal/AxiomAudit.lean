@@ -427,3 +427,5 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.substituted_miss
 #print axioms FrontierResearch.StageTests.reply_inputs
 #print axioms FrontierResearch.StageTests.reply_controls
+#print axioms FrontierResearch.StageTests.paired_miss
+#print axioms FrontierResearch.StageTests.paired_contexts

@@ -1,3 +1,4 @@
+import FrontierResearch.PairedRange.Controls
 import FrontierResearch.SubstitutedReply.Controls
 import FrontierResearch.OpenPayload.Controls
 import FrontierResearch.DelayedInput.Controls
@@ -2905,5 +2906,22 @@ theorem reply_controls :
     Has 1 (target (rest a)) together (Joint.H a) ∧ Has 1 (target (rest a)) (var 0) (Joint.H a) ∧
     Conv together (var 0) :=
   SubstitutedReply.controls
+
+open PairedRange FiniteSpecialisation in
+theorem paired_miss {n Γ π ζ s t j m} (h : Has (n+1) Γ m (Joint.H a))
+    (v : Layered.Good (Layered.add (Layered.name (Layered.large t)) π) Γ ζ s)
+    (slots : PairedRange.Fits π Γ s) (tag : ζ 0 = Tags.codes.get (j+2)) :
+    Tags.val m ζ s ≠ FixedPrefix.Separation.read :=
+  PairedRange.miss h v slots tag
+
+open PairedRange FiniteSpecialisation in
+theorem paired_contexts :
+    Layered.Good tests old tags env ∧ PairedRange.Fits Layered.seed old env ∧
+    Has 2 old localRead (Joint.H a) ∧
+    Tags.val localRead tags env ≠ FixedPrefix.Separation.read ∧
+    Layered.Good tests late tags env ∧ ¬ PairedRange.Fits Layered.seed late env ∧
+    Has 2 late (var 0) (Joint.H a) ∧
+    Tags.val (var 0) tags env = FixedPrefix.Separation.read :=
+  PairedRange.controls
 
 end FrontierResearch.StageTests
