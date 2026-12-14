@@ -530,6 +530,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can supplying the finite parts in the payload force an infinite observation at the same binder?
 
+- [A133: Test the exact selected traces together and after every single deletion](../research/approaches/A133.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Must a proper subexpression retain every test of the child inside the same two programs?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1035,6 +1039,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C128: An H split forces one binder to see every trial and part of the actual encoding](../research/claims/C128.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can supplying the finite parts in the payload force an infinite observation at the same binder?
+
+- [C129: One binder must observe its own selected traces together and after every single deletion](../research/claims/C129.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Must a proper subexpression retain every test of the child inside the same two programs?
 
 ## Experiments
 
