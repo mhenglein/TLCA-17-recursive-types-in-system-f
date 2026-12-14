@@ -674,3 +674,82 @@ af02d3a3e722fef12331354813377a87ad949afffa2062847f867806dce799d6  formal/Frontie
     python3 scripts/check.py --experiments
 
 PASS on the C124 records, including the organizational checks, unit tests and E001–E004. The formal field of this separate command is NOT_RUN. The proof check above was run independently.
+
+## Nested inputs and the forced off-path choice
+
+[C125](../../research/claims/C125.md) · [Review](../../reviews/nested-choices.md) · formal commit `7c1112f31094da95ed464a5297ea7b75020ca952`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS. Thirteen new public declarations use only propext, Classical.choice and Quot.sound. All 594 audited declarations passed, including kernel replay and fresh replay of the root and all imports.
+
+```
+23420416213a6e02e8a53107d6af109fec62fe05fdc3c9e28b56217c9e0d2e80  formal/FrontierResearch/NestedChoices/Blocks.lean
+467ae82c04231e986c948fc40e21d67b81b487b1f77195f54c51bb6a339f53b0  formal/FrontierResearch/NestedChoices/Body.lean
+46880b1c884c391754d3a7d567fab01d3b07d2c42b58bf010ecaa5ee6f837f5c  formal/FrontierResearch/NestedChoices/Challenge.lean
+b4c174b11baa930d737991e177a7d96ef4487317814d90d14a37c4a081c7b0a4  formal/FrontierResearch/NestedChoices/Church.lean
+f1dc50e854f6a3d14b31103a9fae0a332e7797b7c700834fe296f15752cee311  formal/FrontierResearch/NestedChoices/Codes.lean
+3f3480102fba0e1c39ebf18b21b29b9e3afb8735b781fb8f6f091b315b1b5f12  formal/FrontierResearch/NestedChoices/Coincidence.lean
+77ca22674f5c706a112be40e477f703660ce74ef3e8a9957806f39b0d78f90ac  formal/FrontierResearch/NestedChoices/Controls.lean
+133c94104e8724715b2fd97e6363401ba58b1414582062ef5fb5bb863f38077c  formal/FrontierResearch/NestedChoices/Demand.lean
+6dedd85dee6aac4f3f36babbe1a131e4e75e3460d3c133f3cd88ede49a706d5b  formal/FrontierResearch/NestedChoices/Gate.lean
+8c8d6b80188b40bf7b09f51b1fba45389f9e0052cb534ec4306f9d61e1a70687  formal/FrontierResearch/NestedChoices/Grammar.lean
+1a3095fc8168bad9cf3155f2d6e0fa2df071c72f0d15f00900ae3c03b4a10cc2  formal/FrontierResearch/NestedChoices/Inner.lean
+ce8ad751348577fbabd9838a8ac8ec570d21a8c77ed522cb2a80091392c1a67b  formal/FrontierResearch/NestedChoices/Readers.lean
+ed91e2503e2f81518b5952953f4a0f27a0a928b50248fb8a5e6b193bc53ed842  formal/FrontierResearch/NestedChoices/Spine.lean
+a500623cee3e51252f12103e41b347a3fee04fa1e6874fba7b9579e43f45c22f  formal/FrontierResearch/NestedChoices/Towers.lean
+88362054757361d1e1c303348279b5111cf22757d15eee820c97224da5ece39c  formal/FrontierResearch/NestedChoices/Unrestricted.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS on the C125 records, unit tests and E001–E004. The formal field of this separate command is NOT_RUN. The proof check above was run independently.
+
+## Rigid copies and the symmetric choice
+
+[C126](../../research/claims/C126.md) · [Review](../../reviews/empty-path.md) · formal commit `b04ecaa0e6b4413993e1135fef13535c164157c5`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS for all three. Lean 4.33.1, 605 audited declarations. Kernel replay and fresh replay of the root and imports passed. All eleven new public results report only propext, Classical.choice and Quot.sound. These checks concern the local proof revision above.
+
+```
+03456540b80d2b6aa63c7df1ea21650be698c8b595943defc92d11805ead2f12  formal/FrontierResearch/EmptyPath/Flip.lean
+2a1080e3d55e7d7544188e5ad14aeee1c65a8eb9a7cd167adfcba782f1f64cf5  formal/FrontierResearch/EmptyPath/Join.lean
+ac1bf90a525b1f75bfa6916e073dfa83c2eba1953dacbd026df985607d28eb41  formal/FrontierResearch/EmptyPath/Neutral.lean
+6092dc7fa6808e8082a2ad52d8de16e25b537745629ba5461e174251a20c976f  formal/FrontierResearch/EmptyPath/Options.lean
+43679fe377ab8324a12777bf0a54f65c4bc601f4eda92ec565d7b486c04e184b  formal/FrontierResearch/EmptyPath/Probe.lean
+14d58bd47e99a6f577bbda9af640bf245042cd0feb104c1347eb9f29c9e70950  formal/FrontierResearch/EmptyPath/Reflect.lean
+ebe8d8fc96818938c3eabd071ca1672f6e0729cfdf6e2b16a6e42fc0a74ddd05  formal/FrontierResearch/EmptyPath/Results.lean
+7d497d7240a5438e4578a9c347b81cc9eaf36c2131ddb2487aaf9ef3dc98170d  formal/FrontierResearch/EmptyPath/Spine.lean
+7b8a65a1eef3339ee5cfaa86470be7ffc00e56b48defa78fb6f9eec4a679eda9  formal/FrontierResearch/EmptyPath/Symmetry.lean
+12665bec5070e6a2b04638c45ceb30ba4d431484ef0da43540b531c9c4ff8c3b  formal/FrontierResearch/EmptyPath/Transfer.lean
+a5e2dc0599b09e97accacb1c4667ba806a3104dbc950a436e867d243d62514e5  formal/FrontierResearch/EmptyPath/Unique.lean
+```
+
+## A mixed binder that isolates individual signals
+
+[C127](../../research/claims/C127.md) · [Review](../../reviews/finite-exceptions.md) · formal commit `075ba61c73c0cc4c2bc6ebef8aabb52c85d29bf2`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS for all three. Lean 4.33.1, 617 audited declarations. Kernel replay and fresh replay of the root and imports passed. The twelve new public results use only propext, Classical.choice and Quot.sound. This is a local proof check.
+
+```
+a4f358687f206804b4a2ce26cffe2bda5ae4e202ee8e0c5c5fe2d5f1d300ea14  formal/FrontierResearch/FiniteExceptions/Body.lean
+1c65e46d186a0e2351c2e4dd88d0f7d4ace6f46bfd51f53781ba92d16f52611c  formal/FrontierResearch/FiniteExceptions/Bounds.lean
+38a7c039729d53b64e1f0f6f6c7ca630bee9b4053cf5a92161d7b2e0982f1d2b  formal/FrontierResearch/FiniteExceptions/Closure.lean
+fcfed780f0c8e866e923888f864aca337ed868736d5e69df38ede15c13424df8  formal/FrontierResearch/FiniteExceptions/Controls.lean
+c51378cab3d34b7b8d7485b8273cbea3d9ca306cd275d2e6d108cfee36b8b200  formal/FrontierResearch/FiniteExceptions/Locate.lean
+4f04995c3bb809c3b6323bd879cde5db8de8867d14280c5d5c874c58ad6d877a  formal/FrontierResearch/FiniteExceptions/Menu.lean
+ef610730e60b35d1ff298ee9051ea580bbe79c58c5f226708fd80950f2de4827  formal/FrontierResearch/FiniteExceptions/Missing.lean
+8bacf59540c2be5fe7f499a70b1f69b6b2defe1140cb52f8cea0cab152790703  formal/FrontierResearch/FiniteExceptions/Moving.lean
+5a779b68c8f56a55997c63daf6c8d9220bd7adac68caf8a9f247fb69ccd09a30  formal/FrontierResearch/FiniteExceptions/Prefix.lean
+510848524112a890e035845f644d322cef53b409a366880a8fb9222d10135929  formal/FrontierResearch/FiniteExceptions/Visits.lean
+```

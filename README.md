@@ -2,6 +2,8 @@
 
 **Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
 
+[A necessary condition for G](research/claims/C127.md) excludes both Joint.N and Binary.N and a larger family of carriers. The proof needs a binder whose behavior can isolate one choice among unboundedly many options. The [nested choice](research/claims/C125.md) and [empty path](research/claims/C126.md) results give related exclusions for F. Other representations remain open.
+
 **[Input recovery and iteration without Mendler recursion (PDF)](output/pdf/joint-carrier.pdf)** · [Editable LaTeX](paper/joint-carrier.tex) · [Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) · [Review](reviews/recursive-call.md#the-filtered-interpretation) · [Reproduce](#check-the-result)
 
 [One token](research/claims/C117.md) carries every type test in a multiset interpretation. For a split of H, sufficiently deep iteration [forces two branches to share an observation](research/claims/C118.md). The continuation example allows sharing, so this leaves the general problem open.

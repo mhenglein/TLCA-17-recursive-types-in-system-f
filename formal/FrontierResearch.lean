@@ -1,3 +1,6 @@
+import FrontierResearch.FiniteExceptions.Controls
+import FrontierResearch.EmptyPath.Results
+import FrontierResearch.NestedChoices.Controls
 import FrontierResearch.ChoiceUnions.Results
 import FrontierResearch.BinderPrices.Results
 import FrontierResearch.PairedTraces.Survive
@@ -3948,5 +3951,202 @@ theorem choice_recovery (w : Web) :
     keeps w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     keeps w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   ChoiceUnions.packages w
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_split {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (F t) t))
+    (h : Has 0 [] r (Interaction.recursion t (F a))) (law : Algebra.Law t e r) :
+    Embeds 0 (F t) t e (NestedChoices.decode t r) :=
+  NestedChoices.split o c h law
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_full {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (F t) t))
+    (h : Has 0 [] r (Interaction.recursion t (F a))) (law : Algebra.Law t e r) :
+    ∃ z, restricted z ∧ distinguishes t z :=
+  NestedChoices.full o c h law
+
+open NestedChoices in
+theorem nested_path {t e r} (s : Embeds 0 (F t) t e r) : ¬ Path 0 t :=
+  NestedChoices.noPath s
+
+open NestedChoices in
+theorem nested_record {n d t} (h : Block n d t) : uniform n d t :=
+  NestedChoices.sound h
+
+open NestedChoices ChoiceUnions in
+theorem nested_fixed {t e r} (h : increasing t)
+    (s : Embeds 0 (F (NestedChoices.church t)) (NestedChoices.church t) e r) :
+    ∃ P, persistent P ∧ ¬ stable (fun p => acts t p P) :=
+  NestedChoices.fails h s
+
+open NestedChoices in
+theorem nested_fold {t e r} (h : sign true 0 t) (b : Block 0 true t) :
+    ¬ Embeds 0 (F (church t)) (church t) e r :=
+  NestedChoices.churchBlock (increases h) b
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_towers (m : Nat) (e r) :
+    ¬ Embeds 0 (F (church (repeatH m a))) (church (repeatH m a)) e r :=
+  NestedChoices.towers m e r
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_original (m : Nat) (e r) :
+    let B := church (repeatH (m+1) a)
+    ¬ Embeds 0 (T B) B e r :=
+  NestedChoices.original m e r
+
+open NestedChoices TraceRelabeling in
+theorem nested_escape : ∃ z, PairedTraces.validAt 0 z ∧ restricted z ∧ distinguishes (W Jty) z :=
+  NestedChoices.escape
+
+open NestedChoices TraceRelabeling in
+theorem nested_challenge (z e r) :
+    ¬ ExactResources.trace forest e r (push z) (NestedChoices.inner ChoiceUnions.child) :=
+  NestedChoices.rejected z e r
+
+open NestedChoices ChoiceUnions FiniteSpecialisation in
+theorem nested_packages (p : ChoiceUnions.Pair) :
+    (ChoiceUnions.test (policy (NestedChoices.swap p)) Joint.N none observe ↔ separate p) ∧
+    (ChoiceUnions.test (policy (NestedChoices.swap p)) Binary.N none observe ↔ separate p) :=
+  NestedChoices.packages p
+
+open NestedChoices FiniteSpecialisation in
+theorem nested_variance :
+    ¬ increasing (Joint.Q a) ∧ ¬ increasing (Binary.Q a) :=
+  NestedChoices.bothFail
+
+open NestedChoices TraceRelabeling in
+theorem nested_compare (z e r) :
+    ¬ ExactResources.trace forest e r (push z) observe :=
+  NestedChoices.noObservation z e r
+
+open EmptyPath NestedChoices FiniteSpecialisation.Relative in
+theorem empty_full {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (F t) t))
+    (h : Has 0 [] r (Interaction.recursion t (F a))) (l : Algebra.Law t e r) :
+    EmptyPath.copies t e (NestedChoices.decode t r) :=
+  EmptyPath.full o c h l
+
+open EmptyPath NestedChoices in
+theorem empty_general {t e r} (a : Embeds 0 (F t) t e r) : EmptyPath.copies t e r :=
+  EmptyPath.general a
+
+open EmptyPath TraceRelabeling in
+theorem empty_compare (b : PairedTraces.Reading forest forest) (z z' : Node) :
+    b.term (EmptyPath.N z) (EmptyPath.N z') ↔ b.term ChoiceUnions.y ChoiceUnions.y ∨
+      b.label 3 3 ∧ b.term z z' :=
+  EmptyPath.compare b z z'
+
+open EmptyPath ExactResources ChargedTests TraceRelabeling in
+theorem empty_single {q : Node} {t} (a : forest.ty.arg q = 0)
+    (h : rigid forest (NestedChoices.W t) q) :
+    ∃ x, requests forest q = single x ∧ forest.tm.result x = lastNode forest q :=
+  EmptyPath.unique a h
+
+open EmptyPath ExactResources NestedChoices TraceRelabeling in
+theorem empty_factor {t e r} (h : Embeds 0 (F (W t)) (W t) e r) {z}
+    (a : ChargedTests.rigid forest (W t) z) : ∃ q x,
+    trace forest e r (EmptyPath.N z) q ∧ emptyPath q ∧ requests forest q = single x ∧
+    forest.tm.result x = lastNode forest q ∧
+    (∀ (m : ChoiceUnions.Policy forest), enabled m → ∀ i,
+      ChoiceUnions.test m (W t) i z ↔ fits (ChoiceUnions.test m t i) (forest.tm.arg x)) ∧
+    (∀ (R : Type) [Cost R] (m : ChargedTests.Menu forest R), zeroLabel m →
+      ∀ i, ChargedTests.test m (W t) z i ↔
+        supply (ChargedTests.test m t) (forest.tm.arg x) i) :=
+  EmptyPath.factor h a
+
+open EmptyPath ExactResources ChargedTests in
+theorem empty_parts {w : Web} (t : Ty) (l : Bag w.D) (r : Int)
+    (h : ∀ i, supply (ChargedTests.test (EmptyPath.free w) t) l i ↔ i = r) :
+    ∀ x, MarkedObservations.member x l → rigid w t x :=
+  EmptyPath.zeroParts t l r h
+
+open EmptyPath TraceRelabeling in
+theorem empty_separate {t e r} (a : Embeds 0 (NestedChoices.F t) t e r) :
+    ∃ z, ChargedTests.rigid forest t z ∧ separates t z :=
+  EmptyPath.separateAt a
+
+open EmptyPath TraceRelabeling in
+theorem empty_stable : EmptyPath.stable Jty := stableJ
+
+open EmptyPath NestedChoices in
+theorem empty_obstruct {t} (s : rigidStable t) (e r) : ¬ Embeds 0 (F (W t)) (W t) e r :=
+  EmptyPath.lowerObstruction s e r
+
+open NestedChoices TraceRelabeling in
+theorem empty_independent (e r) : ¬ Embeds 0 (F (W Jty)) (W Jty) e r :=
+  EmptyPath.independent e r
+
+open EmptyPath FiniteSpecialisation in
+theorem empty_controls :
+    carries (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    carries (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  EmptyPath.controls
+
+open FiniteExceptions FiniteSpecialisation.Relative in
+theorem finite_full {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (G t) t))
+    (h : Has 0 [] r (Interaction.recursion t (G a))) (l : Algebra.Law t e r) :
+    ∃ z, ExactResources.trace TraceRelabeling.forest e (FiniteExceptions.decode t r)
+      FiniteExceptions.probe z ∧ notices t z ∧ Reach 0 true t z :=
+  FiniteExceptions.full o c h l
+
+open FiniteExceptions TraceRelabeling in
+theorem finite_missing (s t) :
+    ChoiceUnions.test (FiniteExceptions.menu s) (G t) none FiniteExceptions.probe ↔ ¬ ∀ i, s i :=
+  FiniteExceptions.missed s t
+
+open FiniteExceptions in
+theorem finite_necessary {t e r} (a : Embeds 0 (G t) t e r) :
+    ∃ z, ExactResources.trace TraceRelabeling.forest e r FiniteExceptions.probe z ∧
+      notices t z ∧ Reach 0 true t z :=
+  FiniteExceptions.necessary a
+
+open FiniteExceptions in
+theorem finite_cut {t n σ z} (h : bounded (n+1) true t σ (TraceRelabeling.forest.ty.result z))
+    (a : ¬ bounded n true (.all t) σ z) :
+    FiniteExceptions.guardedAt z ∧ isolates n t σ z :=
+  FiniteExceptions.ownCut h a
+
+open FiniteExceptions in
+theorem finite_mixed {n t σ z} (h : isolates n t σ z) :
+    ¬ NestedChoices.sign true 0 t ∧ ¬ NestedChoices.sign false 0 t :=
+  FiniteExceptions.mixed h
+
+open FiniteExceptions TraceRelabeling in
+theorem finite_shared {n t σ z} (h : isolates n t σ z) :
+    ∃ i, i < n ∧ ∃ x v, Visit x (i+1) v t (forest.ty.result z) :=
+  FiniteExceptions.earlier h
+
+open FiniteExceptions in
+theorem finite_fold {t} (a : FiniteExceptions.safe 0 true t) :
+    FiniteExceptions.safe 0 true (NestedChoices.church t) :=
+  FiniteExceptions.foldSafe a
+
+open FiniteExceptions in
+theorem finite_excluded {t} (h : FiniteExceptions.safe 0 true t) (e r) :
+    ¬ Embeds 0 (G t) t e r :=
+  FiniteExceptions.excluded h e r
+
+open FiniteExceptions in
+theorem finite_block {t} (h : NestedChoices.Block 0 true t) (e r) :
+    ¬ Embeds 0 (G (NestedChoices.church t)) (NestedChoices.church t) e r :=
+  FiniteExceptions.church h e r
+
+open FiniteExceptions FiniteSpecialisation.Relative in
+theorem finite_towers (m n : Nat) (e r) :
+    let B := FiniteExceptions.wraps n (NestedChoices.church (NestedChoices.repeatH m a))
+    ¬ Embeds 0 (G B) B e r :=
+  FiniteExceptions.towers m n e r
+
+open FiniteExceptions FiniteSpecialisation in
+theorem finite_controls :
+    Embeds 0 (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    Embeds 0 (Binary.F Binary.N) Binary.N Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs ∧
+    (∀ e r, ¬ Embeds 0 (G Joint.N) Joint.N e r ∧ ¬ Embeds 0 (G Binary.N) Binary.N e r) :=
+  FiniteExceptions.controls
+
+open FiniteExceptions in
+theorem finite_sharp (t) :
+    notices (G t) FiniteExceptions.probe ∧ Reach 0 true (G t) FiniteExceptions.probe :=
+  FiniteExceptions.sharp t
 
 end FrontierResearch.StageTests
