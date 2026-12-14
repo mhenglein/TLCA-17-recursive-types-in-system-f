@@ -83,4 +83,17 @@ theorem necessary (o : n.ok (k+1)) (hc : Has (k+1) [] c (.arr (body n) n))
     (hr : Has (k+1) [] r (recTy n)) (law : Algebra.Law n c r) : ¬ separated n :=
   mixed_required (split o hc hr law)
 
+theorem necessaryLinked (o : n.ok (k+1)) (hc : Has (k+1) [] c (.arr (body n) n))
+    (hr : Has (k+1) [] r (recTy n)) (law : Algebra.Law n c r) : ¬ detached 0 n :=
+  linked_required (split o hc hr law)
+
+theorem necessaryLarge (o : n.ok (k+1)) (hc : Has (k+1) [] c (.arr (body n) n))
+    (hr : Has (k+1) [] r (recTy n)) (law : Algebra.Law n c r) : ¬ covered 0 n :=
+  large_required (split o hc hr law)
+
+theorem necessaryLogic (o : n.ok (k+1)) (hc : Has (k+1) [] c (.arr (body n) n))
+    (hr : Has (k+1) [] r (recTy n)) (law : Algebra.Law n c r) :
+    ¬ Formula (fun a => test a n) :=
+  notFirstOrder (split o hc hr law)
+
 end F17.RigidAnswer
