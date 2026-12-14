@@ -1,3 +1,4 @@
+import FrontierResearch.DelayedInput.Controls
 import FrontierResearch.RestrictedStep.Controls
 import FrontierResearch.ActualAnswers.Controls
 import FrontierResearch.SelectedAnswers.Controls
@@ -2801,5 +2802,51 @@ open RestrictedStep in
 theorem identity_fails (t) : ¬ (V t).holds
     (Tags.ap (Tags.ap (Tags.ap (Tags.ap step Tags.bot) Joins.identity) Tags.bot) pulse) :=
   badIdentity t
+
+open DelayedInput in
+theorem delayed_typing {n Γ m t} (h : Has n Γ m t) {ξ ρ σ i}
+    (g : Pure.Model.Valid ξ) (r : Pure.Model.Valid ρ)
+    (l : Tags.Allowed Tags.codes legal ξ) (p : FitsAt σ i Γ ρ) :
+    (read t σ).mem i (Tags.val m ξ ρ) :=
+  DelayedInput.typed h g r l p
+
+open DelayedInput in
+theorem delayed_feed {n t Γ m} (hm : Has n (P t :: Γ) m (.arr answers t)) :
+    ¬ Conv (use t m) (feed t) :=
+  noFeed hm
+
+open DelayedInput in
+theorem delayed_answer {n t Γ m} (hm : Has n (P t :: Γ) m (.arr answers SelectedAnswers.Y)) :
+    ¬ Conv (use t m) (target t) :=
+  DelayedInput.impossible hm
+
+open DelayedInput in
+theorem delayed_step {n t Γ m} (ht : Ty.ok (n+1) t)
+    (hm : Has (n+1) (P t :: Γ) m (.arr answers (.arr (RAlg t SelectedAnswers.Y) SelectedAnswers.Y))) :
+    ¬ Conv (use t m) (full t) :=
+  DelayedInput.unrestricted ht hm
+
+open DelayedInput in
+theorem delayed_types {n t Γ m b} (ht : Ty.ok (n+1) t)
+    (hm : Has (n+1) (P t :: Γ) m (.arr answers b)) :
+    let Δ := context t Γ
+    Has (n+1) Δ (use t m) b ∧ Has (n+1) Δ (offer t) answers ∧
+    Has (n+1) Δ (feed t) t ∧ Has (n+1) Δ (target t) SelectedAnswers.Y ∧
+    Has (n+1) [] (special t) (RAlg t SelectedAnswers.Y) ∧
+    Has (n+1) Δ (full t) (.arr (RAlg t SelectedAnswers.Y) SelectedAnswers.Y) :=
+  ⟨useTyped ht hm,(endpoints ht).1,(endpoints ht).2.1,(endpoints ht).2.2,
+    specialTyped ht,fullTyped ht⟩
+
+open DelayedInput in
+open SelectedAnswers (Z Y follow) in
+theorem delayed_controls :
+    Has 2 [P Z] follow (.arr answers Y) ∧
+    Has 2 (context Z []) chosen Y ∧ Conv (use Z follow) chosen ∧
+    ¬ Conv (use Z follow) (target Z) ∧
+    Has 2 [P Z] returnP (.arr answers Z) ∧ ¬ Conv (use Z returnP) (feed Z) ∧
+    Has 2 [P Z] supplyStep (.arr answers (.arr (RAlg Z Y) Y)) ∧
+    ¬ Conv (use Z supplyStep) (full Z) ∧
+    Has 2 (context Z []) openUse (.arr (RAlg Z Y) Y) ∧ Conv openUse (full Z) :=
+  DelayedInput.controls
 
 end FrontierResearch.StageTests

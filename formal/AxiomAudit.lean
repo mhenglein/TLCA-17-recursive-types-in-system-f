@@ -413,3 +413,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.restore_step
 #print axioms FrontierResearch.StageTests.restricted_examples
 #print axioms FrontierResearch.StageTests.identity_fails
+#print axioms FrontierResearch.StageTests.delayed_typing
+#print axioms FrontierResearch.StageTests.delayed_feed
+#print axioms FrontierResearch.StageTests.delayed_answer
+#print axioms FrontierResearch.StageTests.delayed_step
+#print axioms FrontierResearch.StageTests.delayed_types
+#print axioms FrontierResearch.StageTests.delayed_controls
