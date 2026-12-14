@@ -1,3 +1,4 @@
+import FrontierResearch.ReplyArguments.Necessary
 import FrontierResearch.ReplyFinite.Combined
 import FrontierResearch.ReplyFunctions.Examples
 import FrontierResearch.ReplyRange.Boundary
@@ -2267,5 +2268,37 @@ theorem combined_reply {m r} (h : Has 4 ΓD m (H a)) (f : Ty → Ty)
         ReplyGrowth.Bounded (f d) (Tags.val m ζ s))
     (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
   Request.noRule (f := Joint.P a) (combined h f fresh p) hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem reply_necessary {m r} (ht : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N))
+    (law : Algebra.Law N (Request.ctor m) r) (sample : Sample) :
+    ∃ d, ∀ t, d ≠ large t → ReplyArguments.Copies m sample d t :=
+  ReplyArguments.necessary (f := Joint.P a) ht hr law sample
+
+open Layered ReplyArguments in
+theorem three_tests_fail (d t) :
+    (∃ B Z ζ s, Good (add (name (large t)) (add (name Z) (add (name B) (add (name d) seed))))
+      ΓD ζ s ∧ ζ 0 = Tags.codes.get 1 ∧
+      ¬ (ReplyFinite.FiniteUse (Tags.val reply ζ s) ∨ Tags.ap (Tags.val reply ζ s) Tags.bot = Tags.bot ∨
+        ReplyGrowth.Bounded t (Tags.val reply ζ s))) ∧
+    ¬ Copies reply ReplyFinite.sample d t :=
+  gap d t
+
+open FiniteSpecialisation.Joint in
+theorem argument_exclusion {r} (hr : Has 0 [] r (RType N)) :
+    ¬ Algebra.Law N ReplyArguments.make r :=
+  ReplyArguments.excludesAgain hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem argument_control :
+    Has 4 Layered.ΓD ReplyArguments.reply (H a) ∧
+    Has 0 [] ReplyArguments.make (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] ReplyArguments.recover (Joint.P N) ∧
+    Has 1 [Joint.P N,Joint.K a] ReplyArguments.iterate a ∧
+    Conv ReplyArguments.recover (var 0) ∧ Conv ReplyArguments.iterate rhs ∧
+    Has 0 [] Probes.control (RType N) ∧ ¬ Algebra.Law N ReplyArguments.make Probes.control :=
+  ⟨ReplyArguments.typed,ReplyArguments.controls.1,ReplyArguments.controls.2.1,
+    ReplyArguments.controls.2.2.1,ReplyArguments.controls.2.2.2.1,ReplyArguments.controls.2.2.2.2,
+    Probes.inhabited,ReplyArguments.excludes Probes.inhabited⟩
 
 end FrontierResearch.StageTests

@@ -341,3 +341,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.wrapped_control
 #print axioms FrontierResearch.StageTests.all_tags
 #print axioms FrontierResearch.StageTests.combined_reply
+#print axioms FrontierResearch.StageTests.reply_necessary
+#print axioms FrontierResearch.StageTests.three_tests_fail
+#print axioms FrontierResearch.StageTests.argument_exclusion
+#print axioms FrontierResearch.StageTests.argument_control
