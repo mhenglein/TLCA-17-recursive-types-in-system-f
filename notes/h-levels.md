@@ -64,3 +64,24 @@ is correct at A alone, typing yields a contradiction. Keep the input
 independent of A and of the decoder. Test whether failure occurs at
 every sufficiently wide answer. Check separately what is true of
 all finite mixtures and their limits, and what was only proposed.
+
+## A mixed open test
+
+Use H's continuation twice inside one payload. The first call offers a
+left child and its second map makes the second call with a right child.
+Terminate the second map of that call with an O input. Fold at a pair
+of M's so that the two children are read independently. Check that
+lifting rebuilding over the payload only rebuilds the two children.
+
+If this works, arbitrarily many open inputs at **different** levels
+can be stored in one M by iterating the binary construction. Use an
+O term computed from a child at each join. State the result on an
+ordinary context of open variables, with no η law for a Church
+product. Test whether this simultaneous recovery also extends to
+a copy of M itself inside any such context.
+
+In the graph countertest each pair of markers now also indexes a
+number of leading arrows. A tagged failure preceded by that many
+constant functions works for every closed carrier, using one map
+independent of the carrier. Check the exact scope of the condition
+on arbitrary encoders separately from its failure for wrap.
