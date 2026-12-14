@@ -4958,6 +4958,50 @@
       "reviews": [
         "reviews/erased-arguments.md"
       ]
+    },
+    {
+      "id": "A118",
+      "title": "Test how far a stored identity can carry a change",
+      "status": "completed",
+      "path": "research/approaches/A118.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?",
+      "depends_on": [
+        "C113"
+      ],
+      "evidence": [
+        "notes/captured-identity.md"
+      ],
+      "reviews": [
+        "reviews/captured-identity.md"
+      ]
+    },
+    {
+      "id": "C114",
+      "title": "A stored identity transmits the loss through arbitrarily many adjacent observations",
+      "status": "established",
+      "path": "research/claims/C114.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?",
+      "depends_on": [
+        "A118",
+        "C113"
+      ],
+      "evidence": [
+        "notes/captured-identity.md",
+        "formal/FrontierResearch/CapturedIdentity/Action.lean",
+        "formal/FrontierResearch/CapturedIdentity/Compare.lean",
+        "formal/FrontierResearch/CapturedIdentity/Handler.lean",
+        "formal/FrontierResearch/CapturedIdentity/Observation.lean",
+        "formal/FrontierResearch/CapturedIdentity/Pair.lean",
+        "formal/FrontierResearch/CapturedIdentity/Projections.lean",
+        "formal/FrontierResearch/CapturedIdentity/Relay.lean",
+        "formal/FrontierResearch/CapturedIdentity/Result.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/captured-identity.md"
+      ]
     }
   ]
 }

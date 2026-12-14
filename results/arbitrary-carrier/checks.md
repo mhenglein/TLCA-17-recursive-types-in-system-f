@@ -398,3 +398,24 @@ c653b7498b336b88f874220477a1f53fd0bf7e715cdf6c7afd26f428c99bc554  formal/Frontie
 05f829bf3f563d8a6f8ab362ddc29a10a9548cf1b09641fbaae37f9f9adf5e40  formal/FrontierResearch/ErasedArguments/Switch.lean
 1e65a607e7a524c30cea65267cfb017fbab9d4eb819ef2a830fdbe17e9e3c387  formal/FrontierResearch/ErasedArguments/Term.lean
 ```
+
+## A captured identity with two different type arguments
+
+[C114](../../research/claims/C114.md) · [Review](../../reviews/captured-identity.md) · formal commit `354538e1a3845b233dcfd999eba32344ee692b11`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on Lean 4.33.1. captured_split uses propext and Quot.sound. captured_observations and captured_range also use Classical.choice. All 526 audited declarations, kernel replay and fresh replay of the root with all imports PASS. Height and width are universally quantified. No sampled heights are used as proof.
+
+```
+f6fce072bc9e1eb52215585797c3a53eefb448f6f4c2b6400c2e2edeb6799020  formal/FrontierResearch/CapturedIdentity/Action.lean
+efe25953eb60c93cc2ae0917ded9ccb27b57434cc59e4ac5f8d3b91f4ddf1f00  formal/FrontierResearch/CapturedIdentity/Compare.lean
+efab0469a793535a4a8033a6244b30263917bd099e75205b624f3e9ac07e21c5  formal/FrontierResearch/CapturedIdentity/Handler.lean
+9eb57a6509992b5404d6ac7e2968f9ca0583a0f856deb9a023606235b522d4ed  formal/FrontierResearch/CapturedIdentity/Observation.lean
+b79e1aa221392c7a89a49d7a8a85087d3686cb46ad9bb2ce0e39adf68e5a3916  formal/FrontierResearch/CapturedIdentity/Pair.lean
+10495c7fc1e5726543a9cbd895d6837cb8a9e7b5e1c411df5e62216ca268d6df  formal/FrontierResearch/CapturedIdentity/Projections.lean
+06816c5f05b8eb9b43537fbd74cf6db4301c97450bea2c24427e1f45de24563e  formal/FrontierResearch/CapturedIdentity/Relay.lean
+2c1c2c3b1ccd7d59367400ed791217c4c9b5abfa66753bceafae60f8397d9c2f  formal/FrontierResearch/CapturedIdentity/Result.lean
+```
