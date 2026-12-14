@@ -152,7 +152,7 @@ The theorem does not trace every private failure to that very occurrence.
     K(D) = L(D)→∀X.(X→D)→X→D
     N    = ∀D.K(D)→D.
 
-The constructor calls h with the field ΛB.λz b.z[B](λd.b), then
+The constructor calls h with the field `ΛB.λz b.z[B] (λd.b)`, then
 instantiates the result at N. In the recursive argument the analogous
 field just returns b. Lean checks both earlier sites, absence of a linked
 pair, the exact iterator equation for the identity body and an inhabitant
@@ -161,7 +161,7 @@ constructor, even allowing a separate step body.
 
 [Control](../formal/FrontierResearch/LinkedCalls/Control.lean) uses the
 [C032](../research/claims/C032.md) type. Here h[N] receives the field
-ΛB.λb x.x[B](constant b). A single such field can inspect every private
+`ΛB.λb x.x[B] (constant b)`. A single such field can inspect every private
 marker. [Mixed](../formal/FrontierResearch/LinkedCalls/Mixed.lean) takes
 one recording handler. Its answer predicate excludes precisely the record
 of the actual tag, field, recursive function and bottom. At any marker

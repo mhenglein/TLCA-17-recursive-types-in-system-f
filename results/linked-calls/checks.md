@@ -52,3 +52,8 @@ import FrontierResearch.LinkedCalls.Control
 The three audits on this merged tree counted 596, 193 and 200 declarations
 in 26, 9 and 10 modules respectively. Repository tests and all four
 experiments passed again. No shared import or record was changed.
+
+The first test of the final prose failed the local link check.
+Two adjacent bracketed type applications and parenthesized arguments
+looked like Markdown links. A space between those arguments fixes the
+rendering. The proof files and their checked hashes are unchanged.
