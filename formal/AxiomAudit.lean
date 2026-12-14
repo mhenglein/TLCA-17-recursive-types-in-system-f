@@ -593,3 +593,14 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.nested_packages
 #print axioms FrontierResearch.StageTests.nested_variance
 #print axioms FrontierResearch.StageTests.nested_compare
+#print axioms FrontierResearch.StageTests.empty_full
+#print axioms FrontierResearch.StageTests.empty_general
+#print axioms FrontierResearch.StageTests.empty_compare
+#print axioms FrontierResearch.StageTests.empty_single
+#print axioms FrontierResearch.StageTests.empty_factor
+#print axioms FrontierResearch.StageTests.empty_parts
+#print axioms FrontierResearch.StageTests.empty_separate
+#print axioms FrontierResearch.StageTests.empty_stable
+#print axioms FrontierResearch.StageTests.empty_obstruct
+#print axioms FrontierResearch.StageTests.empty_independent
+#print axioms FrontierResearch.StageTests.empty_controls
