@@ -2,6 +2,43 @@
 
 17-RIGID · 14 December 2026 · [Issue 106](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/106#issuecomment-7714257284) · Base f3cf2cdfa62d73b6622fb9bbbb82f52dc67c9099 · [Previous result](branch-offers.md) · [Problem](../research/problem.md)
 
+## Result
+
+For example, two packages over J cannot be recovered from one
+over M. No encoder and decoder work, even if the constructor is
+changed. The [Lean result](../formal/FrontierResearch/PackageDepth/Depth.lean)
+allows any finite heights. Write U ≤ V for closed typed maps
+U → V and V → U which recover a free variable of U by βη conversion.
+
+    P(X) = ∀Z.Z→X
+    H(U) = ∀A.(∀B.(B→U)→(B→A)→P(B)→A)→A
+    F(U) = ∀A.(H(A)→U→A)→A
+    J = ∀Y.(H(Y)→Y)→Y
+    M = ∀Y.(∀X.(X→Y)→H(X)→Y)→Y
+    N(U) = ∀Y.(∀X.(X→U)→H(X)→Y)→Y
+    B(0,U) = U
+    B(k+1,U) = N(B(k,U))
+    D(U) = F(N(U))
+
+All inserted arguments avoid capture. J ≤ M is [already known](../formal/FrontierResearch/EarlierChoice/Retract.lean).
+For closed S,T and natural numbers k ≤ n we have the following.
+
+- If J ≤ S and T ≤ M, then B(n+1,S) ≰ B(k,T).
+- If J ≤ S ≤ M, then at B(n+1,S) neither H nor F has an
+  open split or a full Mendler recursor and constructor.
+- Fix the **one** positive body D. If a closed type R admits D(R) ≤ R,
+  it has a rigid observation with empty result path distinguishing the
+  two changes from the base at **each** height n. The observation
+  can depend on n. Thus R ≰ B(k,T) for every T ≤ M and every k,
+  including zero. The [open full law](../formal/FrontierResearch/PackageDepth/Result.lean)
+  implies this same restriction. No J ≤ R hypothesis is needed.
+
+The last assertion excludes every retract of an arbitrary finite
+tower over M. We have no upper bound of this form on every closed
+System F type. This leaves [Problem 17](../research/problem.md) open.
+
+[Review](../reviews/package-depth.md) · [Reproduction](../results/package-depth/checks.md)
+
 ## Route before implementation
 
 Write P(X), H(X), F(X), J, M and N(S) as in [BranchOffers](branch-offers.md).
@@ -91,3 +128,143 @@ as map target and final result. The base copy now includes every
 common map return. Check all later worlds separately and check
 restricted answers directly. At the starting frame try the same
 implication using the least-answer calculation of BranchOffers.
+
+## How the depth comparison works
+
+A token is one observation in the multiset interpretation. In
+a [frame](../formal/FrontierResearch/PackageDepth/Frame.lean)
+the predicate for a type variable assigns a set of tokens to each
+world. Membership persists at later worlds. A function observation
+tests a finite bag of inputs and a return at every later world.
+A universal type tests each permitted choice of predicate whose
+labels cover the finite demand. An empty demand admits all
+persistent predicates. Test numbers 0, 4 and 5 index the offers.
+A [split](../formal/FrontierResearch/PackageDepth/Typing.lean)
+transports every observation along one trace, preserving membership
+in both directions for every frame and test. A rigid token admits
+exactly cost zero when all rates vanish.
+
+Say a type is stable in a frame if every token passing any test
+passes 0. A token witnesses a gap when it is rigid, passes 4
+and 5 and fails 0. Stability descends along ≤. A gap passes
+upwards. These assertions require the same trace for all three
+answers.
+
+### How to add a level
+
+The starting frame has a root below the disjointness tests of
+[BranchOffers](branch-offers.md). The two additional constant
+options at each label from 8 on leave the old comparisons valid.
+The [translation](../formal/FrontierResearch/PackageDepth/Bridge.lean)
+checks equality with the former two-part interpretation extended
+by those options, for all persistent environments.
+
+For any frame A, put a new root below **three** separate copies of A.
+One copy runs test 0. Both others run test 4. Each keeps its own
+order and all its old offers. The new root has four fresh labels
+starting at the cutoff of A. The label numbers grow with the height.
+A selection is false at the root and true on the entire subtree of
+each selected copy. The old root choices for the four labels are
+
+| Offset | Choices |
+| --- | --- |
+| 0, 1 | Select none or all |
+| 2 | Select any single copy |
+| 3 | Select all |
+
+Test 4 adds selection of the two test 4 copies at offset 0.
+Test 5 adds it at offset 1. Later offers for these labels include
+both constants. An offer still has a witness in the other test
+at the same world, possibly with a different predicate. Restricting
+assignments to a copy gives the old interpretation there, including
+under a [quantifier](../formal/FrontierResearch/PackageDepth/Restrict.lean).
+No comparison of distinct tests at the new root follows from this alone.
+
+### Lower bound
+
+At the first level take a rigid observation of S which at the
+branches recognizes exactly disjoint pairs. This follows from
+J ≤ S by [transport](../formal/FrontierResearch/BranchOffers/Result.lean).
+At later levels take the previous gap. It recognizes precisely
+the two test 4 copies among the three roots. Call the recognized
+branches good.
+
+In N(S), demand two uses of the field, with offsets 0 and 1. Each
+use needs a map and an H input. The map returns the previous token,
+so passes exactly when every selected branch is good. The
+[H observation](../formal/FrontierResearch/PackageDepth/Spot.lean)
+uses offset 2 to require a nonempty selection. At the root only the
+new option meets both conditions. With answer offset 3 the two
+requests together [pass exactly tests 4 and 5](../formal/FrontierResearch/PackageDepth/Arm.lean).
+The proof checks the later worlds separately. The
+[price calculation](../formal/FrontierResearch/PackageDepth/Price.lean)
+keeps rigidity after inserting the older token under the new binders.
+Thus B(n+1,S) has a gap at height n.
+
+### Upper bound
+
+The first frame keeps every M token stable. For an unrestricted
+answer satisfying a given bag of steps, take the least answers
+on the old stars preserving the root conclusions. This gives a
+smaller answer with the same root set satisfying the steps under
+the enlarged test. [The proof](../formal/FrontierResearch/PackageDepth/FloorStep.lean)
+also checks the two added constant offers.
+
+At the next root repeat this adjustment on the test 0 copy.
+Leave that copy unchanged in the final answer. On **each** test 4
+copy intersect the old answer there with the adjusted one.
+[Intersection](../formal/FrontierResearch/PackageDepth/Held.lean)
+preserves all step obligations. A map into the intersection works
+in either answer, so each gives its required conclusion. The new
+root is unchanged. A return present on both selected copies is
+now present on the test 0 copy. Thus a map on the new selection
+also works on the full selection. Restricted answers already have
+this property because no single copy covers both selected ones.
+The [H comparison](../formal/FrontierResearch/PackageDepth/Thin.lean)
+handles the second argument. This proves the stronger adjustment
+and stability of M at every height.
+
+If U is stable both before and after adding a root, N(U) is stable
+after adding it. For map demands with an input, the old implication
+allows the full selection in place of the new one. For empty inputs
+the U return may be tested directly at the new root. Here we need
+the second stability assumption. [Induction](../formal/FrontierResearch/PackageDepth/Iterate.lean)
+now gives stability of B(k,T) at every height n ≥ k if T ≤ M.
+This contradicts the lower bound for a split from B(n+1,S).
+
+### Splits at the same height
+
+Either an H or an F split into R [copies](../formal/FrontierResearch/PackageDepth/Copy.lean)
+every rigid R token to another rigid token at R with empty type
+demands along the result path. The copy agrees in **all** frames.
+For R = B(n+2,S) use its gap at height n+1. Rigidity and empty
+demand force the copy to have exactly one field request. One of
+the two changes leaves that request's choices unaffected. By
+[stability of the inner type](../formal/FrontierResearch/PackageDepth/Upper.lean)
+at this height, passing that change implies passing 0. This is
+impossible. The first package uses the earlier interval result.
+
+### A necessary condition at arbitrary carriers
+
+For an open split D(R) ≤ R, the F input can ignore N(R) and use
+[the disjointness observation](../formal/FrontierResearch/PackageDepth/Seed.lean).
+This gives a starting observation in R itself. Add a package to
+produce a gap in N(R). The F observation with a silent H input
+reads that gap back exactly. Transport along the split gives a
+rigid empty-path gap at R. Repeat at each higher root with the
+same two programs. The [induction](../formal/FrontierResearch/PackageDepth/Necessary.lean)
+has no height bound and assumes no form for R.
+
+Finally specialize the full rule for D to answer D(R). At abstract
+X use the supplied j : X → R, ignore the recursive answer and map
+D(X) into D(R). The F handler leaves its H argument unchanged.
+On a package, postcompose each stored map w with j. At j = id
+the new map contracts to w. Term and type η contract the package
+handler, package, F handler and outer value in turn. The
+[typed term](../formal/FrontierResearch/PackageDepth/Body.lean)
+and [conversion](../formal/FrontierResearch/PackageDepth/Equation.lean)
+are checked directly on an open variable.
+
+**Next question.** Can a fixed finite type outside the towers
+support all these gaps? Even if it can, the split must preserve
+the verdicts on the same trace as each test varies.
