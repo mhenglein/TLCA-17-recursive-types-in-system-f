@@ -438,3 +438,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.joint_exclusion
 #print axioms FrontierResearch.StageTests.joint_examples
 #print axioms FrontierResearch.StageTests.joint_trial
+#print axioms FrontierResearch.StageTests.reader_predicate
+#print axioms FrontierResearch.StageTests.reader_countable
+#print axioms FrontierResearch.StageTests.reader_iteration
+#print axioms FrontierResearch.StageTests.reader_policies
+#print axioms FrontierResearch.StageTests.reader_controls
+#print axioms FrontierResearch.StageTests.reader_limit

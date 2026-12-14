@@ -1,3 +1,4 @@
+import FrontierResearch.ArbitraryCarrier.Limit
 import FrontierResearch.PairedRange.Controls
 import FrontierResearch.PairLaw.Control
 import FrontierResearch.FilteredPairs.Admission
@@ -2980,5 +2981,42 @@ theorem joint_trial (c j) :
     ∀ x, ¬ holds (policy c) Joint.N initial Layered.seed init x
       ((Layered.CombinedCalls.trial j).probe 0) :=
   ⟨Filtered.trialPass _ _ _ _ _ _ _,outside c j⟩
+
+open ArbitraryCarrier in
+theorem reader_predicate {n : Ty} {W c r} (o : n.ok 0) (a : Ready W n)
+    (hc : Has 0 [] c (.arr (P n) n)) (hr : Has 0 [] r (RType n))
+    (law : Algebra.Law n c r) {xs} (h : ∀ i, carrier W n (xs i)) :
+    ∃ q, Trace W n c xs q ∧ inside W n q :=
+  recursionTrace o a hc hr law h
+
+open ArbitraryCarrier in
+theorem reader_countable {n : Ty} {W c r} (o : n.ok 0) (a : Ready W n)
+    (hc : Has 0 [] c (.arr (P n) n)) (hr : Has 0 [] r (RType n))
+    (law : Algebra.Law n c r) (A) : ¬ dominates W n (inside W n) A :=
+  noCountable o a hc hr law A
+
+open ArbitraryCarrier in
+theorem reader_iteration {n : Ty} {W c r} (o : n.ok 0) (a : Ready W n)
+    (hc : Has 0 [] c (.arr (P n) n)) (hr : Has 0 [] r (iterator n (P (.var 0))))
+    (law : iterLaw n c r) (A) : ¬ dominates W n (fun _ => True) A :=
+  noTraceBound o a hc hr law A
+
+open ArbitraryCarrier Diagonal in
+theorem reader_policies (n) :
+    Ready full n ∧ Ready ProperSubtree.Both.policy vv ∧
+    dominates ProperSubtree.Both.policy vv (inside ProperSubtree.Both.policy vv) (fun _ _ => False) :=
+  ⟨unrestricted n,boundedExample⟩
+
+open ArbitraryCarrier FiniteSpecialisation in
+theorem reader_controls :
+    escapeTest jointPolicy Joint.N (Joint.P a) Joint.make ∧
+    escapeTest binaryPolicy Binary.N (Binary.F a) Binary.make ∧
+    (∀ A, ¬ dominates jointPolicy Joint.N (fun _ => True) A) :=
+  ⟨jointEscape,binaryEscape,jointTraceLimit⟩
+
+open ArbitraryCarrier FiniteSpecialisation in
+theorem reader_limit (A) :
+    ¬ dominates jointPolicy Joint.N (inside jointPolicy Joint.N) A :=
+  jointLimit A
 
 end FrontierResearch.StageTests
