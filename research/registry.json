@@ -5513,6 +5513,162 @@
       "reviews": [
         "reviews/choice-unions.md"
       ]
+    },
+    {
+      "id": "A129",
+      "title": "Force a choice off the result path at every representation",
+      "status": "completed",
+      "path": "research/approaches/A129.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same tokens retain the choices and meet all raw comparisons and price equalities?",
+      "depends_on": [
+        "C124"
+      ],
+      "evidence": [
+        "notes/nested-choices.md"
+      ],
+      "reviews": [
+        "reviews/nested-choices.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "Every F carrier must retain a dependent choice off the result path",
+      "status": "established",
+      "path": "research/claims/C125.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same tokens retain the choices and meet all raw comparisons and price equalities?",
+      "depends_on": [
+        "A129",
+        "C100",
+        "C117",
+        "C122",
+        "C124"
+      ],
+      "evidence": [
+        "notes/nested-choices.md",
+        "formal/FrontierResearch/NestedChoices/Blocks.lean",
+        "formal/FrontierResearch/NestedChoices/Body.lean",
+        "formal/FrontierResearch/NestedChoices/Challenge.lean",
+        "formal/FrontierResearch/NestedChoices/Church.lean",
+        "formal/FrontierResearch/NestedChoices/Codes.lean",
+        "formal/FrontierResearch/NestedChoices/Coincidence.lean",
+        "formal/FrontierResearch/NestedChoices/Controls.lean",
+        "formal/FrontierResearch/NestedChoices/Demand.lean",
+        "formal/FrontierResearch/NestedChoices/Gate.lean",
+        "formal/FrontierResearch/NestedChoices/Grammar.lean",
+        "formal/FrontierResearch/NestedChoices/Inner.lean",
+        "formal/FrontierResearch/NestedChoices/Readers.lean",
+        "formal/FrontierResearch/NestedChoices/Spine.lean",
+        "formal/FrontierResearch/NestedChoices/Towers.lean",
+        "formal/FrontierResearch/NestedChoices/Unrestricted.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/nested-choices.md"
+      ]
+    },
+    {
+      "id": "A130",
+      "title": "Test whether an inner fold can supply every copy with an empty result path",
+      "status": "completed",
+      "path": "research/approaches/A130.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?",
+      "depends_on": [
+        "C125"
+      ],
+      "evidence": [
+        "notes/empty-path.md"
+      ],
+      "reviews": [
+        "reviews/empty-path.md"
+      ]
+    },
+    {
+      "id": "C126",
+      "title": "Every F split forces rigid copies with empty type demands along the result path",
+      "status": "established",
+      "path": "research/claims/C126.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?",
+      "depends_on": [
+        "A130",
+        "C117",
+        "C119",
+        "C122",
+        "C124",
+        "C125"
+      ],
+      "evidence": [
+        "notes/empty-path.md",
+        "formal/FrontierResearch/EmptyPath/Flip.lean",
+        "formal/FrontierResearch/EmptyPath/Join.lean",
+        "formal/FrontierResearch/EmptyPath/Neutral.lean",
+        "formal/FrontierResearch/EmptyPath/Options.lean",
+        "formal/FrontierResearch/EmptyPath/Probe.lean",
+        "formal/FrontierResearch/EmptyPath/Reflect.lean",
+        "formal/FrontierResearch/EmptyPath/Results.lean",
+        "formal/FrontierResearch/EmptyPath/Spine.lean",
+        "formal/FrontierResearch/EmptyPath/Symmetry.lean",
+        "formal/FrontierResearch/EmptyPath/Transfer.lean",
+        "formal/FrontierResearch/EmptyPath/Unique.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/empty-path.md"
+      ]
+    },
+    {
+      "id": "A131",
+      "title": "Force a test that notices every one of infinitely many single deletions",
+      "status": "completed",
+      "path": "research/approaches/A131.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the two correlated choices be forced to stay together even in the presence of unrestricted intermediate assignments?",
+      "depends_on": [
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "notes/finite-exceptions.md"
+      ],
+      "reviews": [
+        "reviews/finite-exceptions.md"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "A G representation must isolate individual choices at a mixed positive binder",
+      "status": "established",
+      "path": "research/claims/C127.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the two correlated choices be forced to stay together even in the presence of unrestricted intermediate assignments?",
+      "depends_on": [
+        "A131",
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "notes/finite-exceptions.md",
+        "formal/FrontierResearch/FiniteExceptions/Body.lean",
+        "formal/FrontierResearch/FiniteExceptions/Bounds.lean",
+        "formal/FrontierResearch/FiniteExceptions/Closure.lean",
+        "formal/FrontierResearch/FiniteExceptions/Controls.lean",
+        "formal/FrontierResearch/FiniteExceptions/Locate.lean",
+        "formal/FrontierResearch/FiniteExceptions/Menu.lean",
+        "formal/FrontierResearch/FiniteExceptions/Missing.lean",
+        "formal/FrontierResearch/FiniteExceptions/Moving.lean",
+        "formal/FrontierResearch/FiniteExceptions/Prefix.lean",
+        "formal/FrontierResearch/FiniteExceptions/Visits.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/finite-exceptions.md"
+      ]
     }
   ]
 }
