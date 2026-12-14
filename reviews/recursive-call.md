@@ -30,6 +30,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#81](../research/claims/C075.md) | A full law requires one earlier description per sample. One reply evades all three sufficient tests and still fails the necessary condition. | Its local call uses a constant first map. More general uses of this argument remain open. |
 | [#82](../research/claims/C076.md) | Every reply avoiding the outer h fails in the fixed constructor, even with unrestricted child and input. | A single h can fail transfer at all fresh tags at one choice of the hidden domain. |
 | [#83](../research/claims/C077.md) | The same k,l,g,f,h,p must work for every legal t at a given sample, with p bottom. | A single sample separates this from the previous condition. Neither test gives sufficiency. |
+| [#84](../research/claims/C078.md) | One choice works before all named targets, positive tags and closed passing lower handlers. Every legal tag sends the child to bottom. | The child may act differently outside the legal tags. No obstruction for all uses of h. |
 
 ### Fresh versus fixed answers
 
@@ -153,6 +154,23 @@ The separate Lean review at [66c9d7a](https://github.com/mhenglein/TLCA-17-recur
 The reader checked both examples, the direction of the classical implication and the variable shifts under binders. One sentence of the review called the second sample test upper. Its exact statement in [Separation.passes](../formal/FrontierResearch/FixedPrefix/Separation.lean) is **lower** H D. The upper policy uses that lower sample to test the probe. No rule turns the model equality into βη conversion.
 
 The first example escapes the earlier certificate by copying F with nonbottom p. The second comparison is for one sample. Neither proves that any reply passes the old requirement for all samples. Eventual transfer failure for a single h is a necessary consequence, with no contradiction yet.
+
+## One choice before every handler
+
+14 December 2026 · [Claim](../research/claims/C078.md) · [Ordinary proof](../notes/paired-probes.md) · [Checks](../results/recursive-call.md#one-choice-before-every-handler)
+
+An independent reader reconstructed the proof from the problem and ordinary notes before seeing any Lean or reviews. The reader confirmed the negation of the proposed quantifiers. For each fixed earlier choice one missing trial suffices. There is no need to implement a selection algorithm or to change the policy at k[N]. The two tests at the same description let us avoid the structural type at A even if A has the very description being requested.
+
+The reader initially made acceptance conditional on four clarifications. The revision fixes the upper output by evaluating the constructor before introducing any predicate. It spells out the singleton test at each legal tag, gives the recursive definition of the closed marker, and [expands the open step](../notes/paired-probes.md#test-the-recursive-call). In particular the upper answer excludes one record. The recursive map in that record is the very call applied to the two constructor values. The same equality is used twice, first to prove passage of the step and then to contradict typing of the recursor. The reader reread the revised note and accepted both the necessary condition and the syntactic exclusion. The argument depends on the cited soundness, admission, rigidity and projection results.
+
+A different reader checked the [Lean sources at d08a046](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/d08a0460d623be2d53fc3942c1221c727bdd3c5a/formal/FrontierResearch/PairedProbes). The reader confirmed the order in `Required`, the restriction to legal tags in `Silent`, the open types of the controls and the syntactic scope of the exclusion. The review flagged a distinction now explicit in the statement. The lower T may have arbitrary free indices, all interpreted at the tree predicate. Only the structural marker must be closed. W is a closed graph value, without a requirement that a term denote it. The worked example separates the tests for a single sample. The example has both open computations and fails full recursion. This is internal review.
+
+Two exploratory tests address the [wrapped reply](../notes/reply-growth.md#a-limit-of-constant-packages). Neither is an extra Lean claim.
+
+1. Reproducing every constant package leaves a specific failure. At D tagged j+1 the wrapped reply uses q only through q[j+1] id id l'. Use a closed nonbottom point z. Let q₀ always return z after its tag and three arguments. Let q₁ return z after those arguments if its tag contains the token for j+1, with bottom otherwise. This is a positive one-token test. At j+1 both give z on every choice of l'. At zero the [reader](../formal/FrontierResearch/Layered/Lower.lean) gives z on q₀ and bottom on q₁. Equality of whole functions permits these closed graph inputs without a typing premise. An earlier proposal to respond only at tag zero fails by monotonicity, since the zero tag is bottom.
+2. A fixed list of tags is unnecessary for the [finite dependence test](../notes/reply-finite.md). F defeats any finite list, even one chosen for the particular passing environment. But an argument under a type abstraction can relay a fresh tag to q, as in [the local example](../notes/reply-arguments.md). A count of written type applications therefore gives no general exclusion.
+
+Only p is fixed at bottom among the earlier inputs. The [off-tag example](../formal/FrontierResearch/PairedProbes/Control.lean) leaves calls at a locally bound type outside the new syntactic test. [Issue 85](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/85) asks whether another choice of lower predicates can require n itself to be bottom. The other constructors and representations remain open.
 
 ## Fresh field readings
 

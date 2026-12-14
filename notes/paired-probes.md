@@ -15,7 +15,7 @@ Then **one choice of the six earlier inputs must cover every lower handler**. In
           n[i] = ⊥ for every legal lower tag i,
           m = W as whole graph values.
 
-Only the later extension can depend on T,j,W. A description is a finite System F type with all its free variables interpreted at the tree predicate. W may be bottom. It need only pass at this T. A graph value is closed if it is closed under token entailment. It need not come from a term.
+Only the later extension can depend on T,j,W. The index j starts at zero. Legal lower tags include zero. A description is a finite type expression with arbitrary free indices. The lower interpretation assigns the tree predicate to each free index. Only the structural type used for the upper test must be closed. W may be bottom. It need only pass at this T. A graph value is closed if it is closed under token entailment. It need not come from a term.
 
 Here P X = ∀Z.Z→X, K X = ∀Y.(Y→X)→P Y→X, L X = P X→(K X→X)→X, Q X = ∀J.(J→X)→(X→J)→L J→X, H X = Q X→X and N = ∀A.H A→A. The reply m:H D is in [ΓD](cofinal.md#the-exact-setting). The [previous condition](fixed-prefix.md) fixed a sample W first and used only tag 1 and a restricted family of descriptions. Its quantifiers cannot simply be exchanged.
 
@@ -27,17 +27,24 @@ An upper application takes a lower argument and then an upper argument. The uppe
 
 Write R₀(W,x) for the four-field record of code(N), W, x and ⊥. [Projection](../formal/FrontierResearch/ExactStep/Record.lean) recovers the fields. The code ensures even R₀(⊥,⊥) differs from ⊥. The predicate Apart consists of values different from every R₀(y,y). Thus it contains bottom and accepts R₀(W,x) exactly when x ≠ W. The graph operation only builds a record. The equality test occurs solely in the mathematical predicate.
 
-A trial consists of T,j,W as in the theorem. Give it a second index b and the closed arrow type
+A trial consists of T,j,W as in the theorem. Give it a second index e and the closed arrow type
 
-    mark(T,b) = stamp(T → var b).
+    mark(T,e) = stamp(T → var e).
 
-The [stamp](../formal/FrontierResearch/Layered/Probe.lean) is injective on its entire syntactic argument. Thus the marks for b = 0,1 differ and both determine T. The probe X checks for the positive tag j+1 and the structural code of mark(T,b). It tests one token in each. On a hit its next application to lower x and upper y returns R₀(W,x), independently of y. On a miss it yields bottom. This operation uses finite evidence at each token and gives a closed graph value for every closed W. See [Record](../formal/FrontierResearch/PairedProbes/Record.lean).
+For precision, Sᵢ is ∀X.X→⋯→X with i arguments. Encode syntax recursively by
+
+    E(var i) = Sᵢ
+    E(U → V) = (S₀ → E(U)) → E(V)
+    E(∀U)    = S₀ → E(U)
+    stamp(U) = S₀ → E(U).
+
+The index e is data in this code. No variable remains free in the stamp. Its outer arrow distinguishes it from N. The three code forms are disjoint by their outer symbol and, for arrows, the domain's outer symbol. The number of arrows in Sᵢ recovers i. By induction the [stamp](../formal/FrontierResearch/Layered/Probe.lean) is injective on its entire syntactic argument. Thus the marks for e = 0,1 differ and both determine T. The probe X checks for the positive tag j+1 and the structural code of mark(T,e). It tests one token in each. On a hit its next application to lower x and upper y returns R₀(W,x), independently of y. On a miss it yields bottom. This operation uses finite evidence at each token and gives a closed graph value for every closed W. See [Record](../formal/FrontierResearch/PairedProbes/Record.lean).
 
 ### Use a single policy
 
-Fix v, the actual upper output of Cₘ on the two bottom inputs. Impose the following [rules](../formal/FrontierResearch/PairedProbes/Policy.lean) on all type choices at once.
+Fix v, the actual upper output of Cₘ on the two bottom inputs. Graph evaluation uses no predicate or membership test. Thus v is fixed before choosing a policy. Impose the following [rules](../formal/FrontierResearch/PairedProbes/Policy.lean) on all type choices at once.
 
-1. At **any positive lower tag**, the structural type must be mark(T,b) for some b with T the chosen lower description. The upper predicate must contain every R₀(w,x) with w ≠ x.
+1. At **any positive lower tag**, the structural type must be mark(T,e) for some e with T the chosen lower description. The upper predicate must contain every R₀(w,x) with w ≠ x.
 2. At structural type N, either the lower predicate equals ⟦N⟧ and the upper one contains v, or the upper one contains some trial probe.
 
 The two restrictions are disjoint since N starts with a universal. Every trial probe fails the upper N test. Instantiate it at its own mark, positive tag and T, with Apart as the upper predicate. Supply lower W and upper bottom as handlers. Both pass, and the probe returns the excluded R₀(W,W). In particular any upper predicate admitted at N and contained in the upper N test on closed values must take the first alternative.
@@ -50,13 +57,23 @@ Suppose the asserted order of choices fails. At every passing earlier choice wit
 
 Follow the [actual constructor](reply-functions.md#statement) through the outer handler, package and iterator field. Its reader field returns bottom. At k[N] the earlier lower inputs k,l,g,f,h,p and type choices for A,B have arrived. Choose a missing trial. Of its two marks choose one unequal to the structural type at A. Use this probe X in the **second** alternative at N. Choose the upper predicate {⊥,X} and lower description ∀X.X.
 
-Every lower n in this last predicate returns bottom at every legal tag. At each tag we can test the universal with the predicate {⊥}. In particular n passes N. Hence the actual lower view, already typed from N to B, also works on these children. Both bottom inputs pass at the new reader type. There is no need for the lower predicate to equal ⟦N⟧ in the probe alternative, since this alternative already prevents containment in upper N.
+Membership in ⟦∀X.X⟧ means that for each legal tag i and every predicate S containing bottom, n[i] belongs to S. Set S = {⊥} at each i. Thus n[i] = ⊥, and applying it to any handler still gives bottom. This proves that n passes N. Hence the actual lower view, already typed from N to B, also works on these children. Both bottom inputs pass at the new reader type. There is no need for the lower predicate to equal ⟦N⟧ in the probe alternative, since this alternative already prevents containment in upper N.
 
-The [upper view](../formal/FrontierResearch/PairedProbes/View.lean) receives upper child ⊥ or X. Its direct call at A returns bottom because the mark differs. The indirect call through the request introduces Z,z and then D,a,b,l'. At a miss it gives bottom. On a hit the tag is j+1 and injectivity gives description T. Dropping D,Z and l',b,a,z,n from the two stacks recovers precisely the earlier environments. Thus the lower reply differs from W. The output record passes by rule 1. The remaining applications use the arrow clauses on the actual lower and upper arguments.
+The [upper view](../formal/FrontierResearch/PairedProbes/View.lean) receives upper child ⊥ or X. Its direct call at A returns bottom because the mark differs. The indirect call through the request introduces Z,z and then D,a,b,l'. At a miss it gives bottom. On a hit the tag is j+1 and injectivity gives description T. Write ζ,s for the earlier stacks of tags and values. Adding D,Z above ζ and l',b,a,z,n above s gives ζ'(i+2) = ζ(i) and s'(i+5) = s(i) for every i. This includes the unused tail. Thus the lower reply differs from W. The output record passes by rule 1. The remaining applications use the arrow clauses on the actual lower and upper arguments.
 
 The [application at k](../formal/FrontierResearch/PairedProbes/Admission.lean) uses just one instance of a universal hypothesis already given. For each permitted choice, if the view and input pass, the **same** graph application at code(N) and tag zero passes B. No graph program computes the choice of trial. Neither the policy nor the arguments change. This proves that v passes.
 
-Now the [open-step criterion](layered.md#use-the-open-equation) applies. The separate answer type at tag zero is unrestricted. The identity in the required record forces containment in upper N. The probe calculation forces the first alternative, supplying both constructor values to the very same recursive call. The open equation contradicts the answer predicate. Classical negation gives the theorem.
+### Test the recursive call
+
+Here is the [open-step criterion](layered.md#use-the-open-equation) in this case. Choose a closed answer type different from N at tag zero. Give s the bottom lower value and the upper operation that records its structural code and its three upper arguments. Set both values of p to bottom. Let c be the lower output of Cₘ and let U be the upper value of R[Y] s on these choices. With I the upper identity, soundness of the open equation gives
+
+    U applied to lower c and upper v = record(code(N), I, U, ⊥).
+
+At the answer type take the upper predicate excluding just this record. It contains bottom because of the first field. Rule 1 does not apply at zero and rule 2 does not apply at the answer type.
+
+To check the upper step, suppose passing arguments produced the excluded record. Projection forces the structural type N, the map I and the very same U. Apply I to lower bottom and each closed member y of the selected upper domain. The result is y, so this domain is contained in upper N on closed values. Every probe is closed and fails there. Rule 2 therefore gives the lower predicate ⟦N⟧ and an upper domain containing v. By lower typing c belongs to ⟦N⟧. Since the supplied recursive map U passes, its result on c and v must belong to the answer predicate. This contradicts the displayed equality, proving that the step passes.
+
+Finally apply upper typing to R itself with this step and the passing constructor values c,v. The result must again belong to the answer predicate, contradicting the same equality. Classical negation gives the theorem.
 
 ## A new exclusion
 
