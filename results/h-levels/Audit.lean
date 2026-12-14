@@ -18,7 +18,7 @@ open Lean
     IO.println s!"{mod} {names.size} declarations"
     count := count + names.size
     modules := modules + 1
-  unless count > 0 && modules == 12 do throwError "incomplete audit"
+  unless count > 0 && modules == 15 do throwError "incomplete audit"
   IO.println s!"Checked {count} declarations in {modules} modules"
 
 #print axioms F17.HLevels.viewHas
@@ -54,3 +54,11 @@ open Lean
 #print axioms F17.HLevels.noTerm
 #print axioms F17.HLevels.independent
 #print axioms F17.HLevels.contrast
+#print axioms F17.HLevels.Control.retract
+#print axioms F17.HLevels.Control.pair
+#print axioms F17.HLevels.Control.first
+#print axioms F17.HLevels.Control.second
+#print axioms F17.HLevels.Control.distinct
+#print axioms F17.HLevels.Control.encFails
+#print axioms F17.HLevels.Control.collision
+#print axioms F17.HLevels.comparison

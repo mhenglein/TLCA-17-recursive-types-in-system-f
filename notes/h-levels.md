@@ -2,6 +2,27 @@
 
 14 December 2026 · [Issue 106](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/106#issuecomment-7707407445) · Base `ef4da4209127ea85e256b8159a4dc740ce148946`
 
+## Result
+
+One value of the standard Mendler iterator type M can store any
+nonempty finite list of open terms, even at different depths.
+For example, put x : O and y : H(H(O)) in the same context. One
+M term stores both. The first projection followed by the depth 0
+decoder returns x. The second followed by the depth 2 decoder
+returns y. Both equations are βη conversions on the open variables.
+
+This works at a type where [every H split fails](iterator-h.md).
+Even jointly, finitely many levels cannot store an arbitrary M.
+In the graph model, E is injective. A **single** graph passing H(M)
+under the unrestricted policy defeats every closed typed decoder
+of E. Conversely, one cyclic graph decodes correctly but fails M.
+
+[Lean results](../formal/FrontierResearch/HLevels/Result.lean) · [Review](../reviews/h-levels.md) · [Checks](../results/h-levels/checks.md)
+
+The general question in [Problem 17](../research/problem.md) remains
+open. The restriction on arbitrary carriers below is necessary.
+We verify its failure at the specific constructor E at M.
+
 ## Route before formalization
 
 Use P(X) = ∀D.D→X and H(X) = ∀A.(∀Z.(Z→X)→(Z→A)→P(Z)→A)→A.
@@ -97,3 +118,205 @@ and puts one node back. Select exactly the finite approximants as
 the candidate for the result. A fixed point of adding a node cannot
 be a finite approximant if the node is injective and always nonempty.
 This test separates graph recovery from membership in the type.
+
+## Open equations
+
+Write O = ∀Z.Z and E = wrap. Use the types H and M above. In the
+[fold](../formal/FrontierResearch/HLevels/Fold.lean), take the
+Church pair S of M and H(M). The same functions L and D are used
+at every depth.
+
+    view m = m[S] (ΛX.λf z. let v = H(first ∘ f) z in pair (E v) v)
+    L      = first ∘ view
+    D      = second ∘ view
+    D(E t) = H(L)t
+    L(E t) = E(H(L)t)
+
+H(f) acts by composing f with the first map sent to a handler.
+The let is notation for substitution. Only the two pair projections
+are used. The [levels](../formal/FrontierResearch/HLevels/Levels.lean)
+start with B₀ y = E (ΛA.λk.y[A]). The proposed O seed works because
+the handler is ignored. Lifted action does not change that payload.
+After D, use the handler from the plan and type η.
+
+For n ≥ 0, set Bₙ₊₁ = E ∘ H(Bₙ) and Qₙ₊₁ = H(Qₙ) ∘ D, with Q₀
+as above. Functoriality and the two displayed equations give by induction
+
+    Qₙ (Bₙ x)       = x
+    L (Bₙ x)        = Bₙ x
+    D (E (H(Bₙ) t)) = H(Bₙ) t.
+
+Here x : Hⁿ(O) and t : Hⁿ⁺¹(O). Only Qₙ depends on the depth when
+reading back all the way to x. D alone recovers the whole lifted payload.
+
+### Mixed depths
+
+The [join](../formal/FrontierResearch/HLevels/Join.lean) of two M terms
+x and y uses two calls in one payload. Use I = ∀Z.Z→Z. For a handler
+s at answer A, write
+
+    offer s u v = s[I] (λ_.u) (λ_.v) (ΛB.λ_.id)
+    two x y z   = ΛA.λs. offer s x (offer s y (z[A])).
+
+Here z : O. Set z = toEmpty y using the closed M→O program from
+[IteratorH](../formal/FrontierResearch/IteratorH/Control.lean).
+Applying H(L) to two x y z yields two (L x) (L y) z.
+Consequently E (two x y z) is fixed by L if both children are.
+D then returns the payload. Read it at the pair of M's, using
+the handler sending j, r, p to the pair
+
+    (j w, first (r w))    with w = p[I] id.
+
+The first and second projections yield x and y. The terminal value
+is discarded. No η for a Church product enters either equation.
+
+[Family.together](../formal/FrontierResearch/HLevels/Family.lean)
+uses a right-associated list of such joins. Entries are Bₙ x. A final
+unused position repeats any one stored value, so the list must be
+nonempty. A fixed number of right projections, one left and Qₙ recover
+each entry. Its decoder depends only on the index and the entry's
+depth. The terms may use a common term context with no free type
+variables. There is no claim about representing a neutral Church list.
+
+### Why no finite number suffices for the reverse
+
+Suppose closed typed f,g : M→M gave g(L(f x)) = x on a variable.
+Then H(f) followed by E and D followed by H(g) would split H(M)
+into M, since D ∘ E acts by H(L). This contradicts the
+[earlier exclusion](iterator-h.md). See
+[noFactor](../formal/FrontierResearch/HLevels/Boundary.lean).
+
+More generally, allow any finite list of open terms vᵢ : H raised to nᵢ on O
+in context x : M and any closed curried decoder consuming these
+types to M. If the decoder returned x on those terms, store them
+jointly in f x. Use B₀ (toEmpty x) to fill the unused position,
+also for an empty list. Build g by feeding the projections to
+the decoder. Since L fixes the storage, this contradicts noFactor.
+This is Family.noTuple. It makes no comparison between two
+distinct finite levels.
+
+## A single input against all decoders
+
+The [raw term](../formal/FrontierResearch/HLevels/Raw.lean)
+
+    λm:M. m[H(M)] (ΛX.λf z.z)
+
+recovers t from E t by β reduction. The step would need to return
+H(M) given H(X). The open exclusion forbids this typing. Raw
+soundness proves injectivity on all closed graphs. The collision
+in [C104](../research/claims/C104.md) therefore cannot work here.
+
+In the [structural model](../formal/FrontierResearch/Diagonal/Policy.lean)
+a policy lists permitted predicates at each closed type label. Every
+predicate contains bottom. Full allows all such predicates. A graph can
+pass full without being the denotation of a typed term.
+
+Use the selector Lₖ = ∀Z.Z→⋯→Z with k arguments. Thus L₀ = O, L₁ = I.
+Write w(t) for the number of arrows on the path through results and
+universal bodies and b(t) = the selector of index w(t)+1. Let n count only
+the initial arrows of N, stopping at its first universal. A closed N
+must reach such a universal. The [map j](../formal/FrontierResearch/HLevels/Question.lean)
+is fixed once for all N. At bottom it gives bottom. On the two markers
+of widths 2n and 2n+1, j returns n constant abstractions followed by
+a graph failing at O and I respectively. The latter graph responds at
+its one label with the point generated by the ground token and at all
+other type codes with bottom. At that label allow the bottom-only
+predicate. The ground point still returns itself on all closed arguments,
+so it fails every remaining type in the initial environment.
+
+Use **one graph** q. At the code of t and any closed s it returns
+
+    q[t] s = s[b(t)] j ⊥ ⊥.
+
+Full admits q at H(X) for every interpretation of X. The hidden
+candidate can contain bottom alone. The first map preserves bottom,
+and both remaining inputs are bottom.
+
+For any closed answer t of width at least one, modify just the
+choices at b(t). Permit exactly the two predicates containing bottom
+and one of the two markers for n. Under this policy the answer at t
+can exclude the exact record (b(t), j, ⊥, ⊥). The recording handler
+then passes. A legal call producing that record would have to send one
+of the two markers through j into N, which the previous test forbids.
+But q produces precisely the excluded record.
+
+The [literal test](../formal/FrontierResearch/HLevels/Counter.lean)
+uses the rigidity of b(t). A compound type expression instantiating
+to b(t) must already be b(t). A variable instantiation is handled by
+the agreement of its assigned predicate with the policy. Thus, for
+a closed decoder d : N→H(N) with no literal instantiation at b(t),
+every passing input gives a passing output. Already its observation
+at t under the recording handler must differ from q's. A closed
+decoder has only finitely many literal instantiations. The open
+[context variant](../formal/FrontierResearch/HLevels/Result.lean)
+requires all free term arguments to pass their assigned types in this
+specific policy and uses the indicated initial type assignment.
+
+For any hypothetical split e,d at N, the **same** e q must therefore
+pass full at N and fail every one of these separate tests whose literal
+is missing from d. No size bound on e is needed. This implication has
+no special hypothesis on closed N. The syntax bound concerns literal
+type arguments in d, including under binders.
+
+At M, n = 0. The graph E q passes each such test. At any outer answer,
+use the branch whose failure is at a different label. The payload passes each [C109 local test](../formal/FrontierResearch/LimitChoices/Iteration.lean)
+omitting its bad label, and the two branches together cover all answers.
+This proves failure for every typed d on E q at every legal t of positive
+width at least the largest literal width in d. Each test is a separate
+policy. The graph q itself is outside the denotations of closed typed
+terms of H(N), by the same fresh-label test. Its use here is legitimate
+because open conversion implies graph equality at every closed assignment.
+
+## Mixed graphs and limits
+
+A [tree](../formal/FrontierResearch/HLevels/Mixed.lean) may be bottom,
+a closed graph stored at any level, E applied to a request whose first
+map sends every closed input into the trees, or the union of any
+nonempty directed family of trees. Directed means that two members
+always have a common upper member under inclusion. Finite supports
+of graph application lie in single stages. Hence rebuilding commutes
+with these unions. Every tree is closed and fixed by L. For such a request s[b] j ⊥ p, D recovers the hidden tag b,
+the map j, the bottom second map and the payload p unchanged. Under the fresh-label hypotheses of C100 the precise
+predicate-choice test therefore applies to these requests.
+
+[Least fixed points](../formal/FrontierResearch/HLevels/Limit.lean)
+of finitary graph operations preserving trees are trees. In particular
+take node x to be E applied to the request with hidden I, constant
+first map returning x, and bottom in the remaining fields. The union
+of its iterates from bottom is a nonempty loop. D recovers its request.
+On the other hand E applied even to bottom is nonempty. Thus the
+simpler rebuilding E ∘ D proposed at the start would lose strictness.
+
+[Membership](../formal/FrontierResearch/HLevels/Membership.lean)
+fails at this loop, although each finite approximation passes full
+at M. A node is injective by raw recovery and the recording handler,
+and always nonempty. The candidate of precisely the finite approximants
+therefore has no fixed point of node. A legal step reads a child by
+applying the first map to bottom. It applies the given recursive
+function to that child, then adds a node. On the loop this would be
+a fixed point in the candidate, a contradiction.
+
+In the other direction E q passes full at M. If L fixed it, the fold
+equation and raw injectivity would give D(E q) = q. Hence E q lies
+outside the trees. These are graph facts. No divergent term is used.
+
+## Next question
+
+Which other closed carriers can pass all the tests on q's encoding
+by choosing the omitted label separately at each outer observation?
+The necessary condition alone does not exclude arbitrary encoders.
+
+## Falsification plan for arbitrary encoders
+
+Try to satisfy every required failure in Experiment.necessary on the
+same M using a different encoder, even though M has no H split.
+Take δ m = ΛA.m[A] (ΛX.λf z.z[A] (ΛZ.λj r p.f (j (p[I] id)))).
+On B₀ y this should reduce to y by type η. Put E′ = B₁ ∘ H(δ)
+and D′ = H(B₀) ∘ Q₁. Thus E′ D′ E′ should recover E′ on a variable,
+and D′ E′ D′ should recover D′. Since Q₁ should have literal width
+at most one, passing E′ q would imply passing H(δ) q at H(O).
+But δ still fails separately at both bad labels of the two markers.
+Finally compare q with D′ (E′ q). Its first map sends bottom to an
+actual B₀ value, always nonempty. Check both sides under full and
+each modified policy. A collision on two such values would refute
+sufficiency at the very same M.
