@@ -61,3 +61,16 @@ open Lean
 #print axioms F17.FamilyPrices.controls
 #print axioms F17.FamilyPrices.required
 #print axioms F17.FamilyPrices.sharp
+
+-- A bare pair of encoder entries would not suffice. The decoder
+-- evidence at the first entry lets C117 exclude this particular pair.
+open F17 F17.FamilyPrices.Fold
+example : ¬LeftInv dec enc := by
+  intro law
+  have h : Embeds 0 (FiniteSpecialisation.Relative.T TraceRelabeling.Jty)
+      TraceRelabeling.Jty enc dec :=
+    ⟨FiniteSpecialisation.Check.ok rfl,FiniteSpecialisation.Check.ok rfl,
+      typed.1,typed.2,law⟩
+  obtain ⟨p,q,v,_,ne,_,_,_,tr,u⟩ :=
+    F17.FamilyPrices.Fold.collision TraceRelabeling.forest (TraceRelabeling.leaf 0)
+  exact ne (ExactResources.singleEq ((ExactResources.costOnly h tr _).mp u)).symm
