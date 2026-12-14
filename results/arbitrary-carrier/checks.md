@@ -324,3 +324,25 @@ f6f954ce2dfdcec74f69abe44ec827ac8e8e26e88c97dd6f17cefd0f16947663  formal/Frontie
 149b327ae62d515b3cdeacc7697c4aef3dade351f0a8e2c0ecdcc727ed64bc42  formal/FrontierResearch/SimultaneousRetractions/Through.lean
 690e98028723d775bd993a910f9d54e471b214d3b4d9d1dfff602838ce4b4d75  formal/FrontierResearch/SimultaneousRetractions/Transport.lean
 ```
+
+## Hidden refinement
+
+[C111](../../research/claims/C111.md) · [Review](../../reviews/hidden-refinement.md) · formal commit `02a176eb58897b0a9f717fb8291ab76e05f238a3`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS 510 audited declarations, kernel replay and fresh replay. The five additions use propext and Quot.sound, with Classical.choice in all except refinement_readers.
+
+```
+2b87a94b18805ddbb4d118ddee348ee56cc1fb3685191db4c2ed385967b9caf6  formal/FrontierResearch/HiddenRefinement/Amplify.lean
+71693f24723dadd40edeb3bf281e1770f66989d6a10657465d5f5cc8a2298466  formal/FrontierResearch/HiddenRefinement/Breach.lean
+774cb3cf1363b3e9051b20339265dfee3b88181b3205d3bf6e3b90fd12633765  formal/FrontierResearch/HiddenRefinement/Controls.lean
+a8214326715bd96bf53252a386cf0617735b3606dfc9fd898971d0dcbe0f54b1  formal/FrontierResearch/HiddenRefinement/Detector.lean
+29fc4a5ec4f8f195d5bba9f77bd8a4c219df9aff4be7d82250a90429505e6feb  formal/FrontierResearch/HiddenRefinement/Menus.lean
+6c472e1f3c84e7c7b7244c65fc63a018b35156a2431620c5ca5c666438b2ee74  formal/FrontierResearch/HiddenRefinement/Policy.lean
+1db5f75f87031785b46236ea8f0098e316fd338faccd303498cd8f11bff4eae8  formal/FrontierResearch/HiddenRefinement/Restore.lean
+551bcd3c3169de4c38a67f9604ae8c63c232aa52f2c066327fcfe4568b04cc73  formal/FrontierResearch/HiddenRefinement/Select.lean
+38f65d66874e14d70c76684e96dbfe0154be470e7a65feafd67256df20970de2  formal/FrontierResearch/HiddenRefinement/Typing.lean
+```

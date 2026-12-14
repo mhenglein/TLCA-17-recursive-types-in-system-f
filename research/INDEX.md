@@ -458,6 +458,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can varying the hidden type preserve the output test for arbitrary encoders?
 
+- [A115: Delete the exact lower choice at a hidden type](../research/approaches/A115.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can repeated use of the first map force a growing requirement on a single finite T?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -891,6 +895,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C110: Countably combined tests and an obstruction to simultaneous retractions](../research/claims/C110.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can varying the hidden type preserve the output test for arbitrary encoders?
+
+- [C111: A hidden choice excludes every H split at the simultaneous package](../research/claims/C111.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can repeated use of the first map force a growing requirement on a single finite T?
 
 ## Experiments
 

@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[No H split at the simultaneous package](research/claims/C111.md).** This removes the encoder restriction of C110. At any carrier an H split must detect deletion of a single exact lower choice. [Two H layers](formal/FrontierResearch/HiddenRefinement/Controls.lean) already reproduce the pattern without a split. Can repeated use of the same split force an increasing requirement?
+
 **[One handler can combine countably many failures](research/claims/C110.md).** The proposed encoder at a new recovery and iteration package still fails for alternatives indexed by all sets of naturals. [Three coordinates](formal/FrontierResearch/SimultaneousRetractions/Rigidity.lean) preclude simultaneous retractions. A [typed variant](notes/simultaneous-retractions.md#why-the-class-matters) breaks this particular argument.
 
 **[One limit tests countably many relaxations at once](research/claims/C109.md).** For every proposed full representation of H, one input passes all these weakened tests, yet its parent fails. A [free parameter](formal/FrontierResearch/LimitChoices/Parameter.lean) preserves the entire carrier membership question on such limits. [Iteration alone](formal/FrontierResearch/LimitChoices/Iteration.lean) permits a different answer. Can one legal handler reproduce all the individual failures simultaneously?

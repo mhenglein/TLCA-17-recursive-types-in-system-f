@@ -4802,6 +4802,57 @@
       "reviews": [
         "reviews/simultaneous-retractions.md"
       ]
+    },
+    {
+      "id": "A115",
+      "title": "Delete the exact lower choice at a hidden type",
+      "status": "completed",
+      "path": "research/approaches/A115.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can repeated use of the first map force a growing requirement on a single finite T?",
+      "depends_on": [
+        "C069",
+        "C100",
+        "C110"
+      ],
+      "evidence": [
+        "notes/hidden-refinement.md"
+      ],
+      "reviews": [
+        "reviews/hidden-refinement.md"
+      ]
+    },
+    {
+      "id": "C111",
+      "title": "A hidden choice excludes every H split at the simultaneous package",
+      "status": "established",
+      "path": "research/claims/C111.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can repeated use of the first map force a growing requirement on a single finite T?",
+      "depends_on": [
+        "A115",
+        "C069",
+        "C100",
+        "C110",
+        "C097",
+        "C062"
+      ],
+      "evidence": [
+        "notes/hidden-refinement.md",
+        "formal/FrontierResearch/HiddenRefinement/Amplify.lean",
+        "formal/FrontierResearch/HiddenRefinement/Breach.lean",
+        "formal/FrontierResearch/HiddenRefinement/Controls.lean",
+        "formal/FrontierResearch/HiddenRefinement/Detector.lean",
+        "formal/FrontierResearch/HiddenRefinement/Menus.lean",
+        "formal/FrontierResearch/HiddenRefinement/Policy.lean",
+        "formal/FrontierResearch/HiddenRefinement/Restore.lean",
+        "formal/FrontierResearch/HiddenRefinement/Select.lean",
+        "formal/FrontierResearch/HiddenRefinement/Typing.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/hidden-refinement.md"
+      ]
     }
   ]
 }
