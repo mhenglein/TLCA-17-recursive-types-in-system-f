@@ -536,3 +536,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.exact_instance
 #print axioms FrontierResearch.StageTests.exact_full
 #print axioms FrontierResearch.StageTests.exact_packages
+#print axioms FrontierResearch.StageTests.marked_required
+#print axioms FrontierResearch.StageTests.marked_full
+#print axioms FrontierResearch.StageTests.marked_example
+#print axioms FrontierResearch.StageTests.marked_packages

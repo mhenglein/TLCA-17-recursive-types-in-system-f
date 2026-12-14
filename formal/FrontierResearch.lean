@@ -1,3 +1,4 @@
+import FrontierResearch.MarkedObservations.Result
 import FrontierResearch.ExactResources.Results
 import FrontierResearch.FiniteObservations.Controls
 import FrontierResearch.ReplacementValues.Result
@@ -3667,5 +3668,29 @@ theorem exact_packages (w : Web) :
     carries w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     carries w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   ExactResources.packages w
+
+open MarkedObservations FiniteSpecialisation.Relative in
+theorem marked_required (H : Heads) {t e d} (h : Embeds 0 (T t) t e d) :
+    requirement H t e d :=
+  needed H h
+
+open MarkedObservations FiniteSpecialisation.Relative in
+theorem marked_full (H : Heads) {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    requirement H t e (CarrierAmplification.Full.decode t r) :=
+  MarkedObservations.full H o c h law
+
+open MarkedObservations in
+theorem marked_example (H : Heads) {s : Ty} (h : s.ok 0) (p) :
+    Embeds 0 s (C s) (encode s) (decode s) ∧
+    ExactResources.trace H.w (encode s) (decode s) p (wrapped H p) ∧
+    ¬ apart H (fun i => i = H.name p) (C s) (wrapped H p) :=
+  ⟨ctrl h,tracked H s p,overlaps H p s rfl⟩
+
+open MarkedObservations FiniteSpecialisation in
+theorem marked_packages (H : Heads) :
+    transmits H (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    transmits H (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  MarkedObservations.packages H
 
 end FrontierResearch.StageTests
