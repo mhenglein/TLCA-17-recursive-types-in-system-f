@@ -487,3 +487,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.raw_least_carrier
 #print axioms FrontierResearch.StageTests.raw_least_law
 #print axioms FrontierResearch.StageTests.raw_least_gap
+#print axioms FrontierResearch.StageTests.choice_bodies
+#print axioms FrontierResearch.StageTests.choice_query
+#print axioms FrontierResearch.StageTests.choice_recognize
+#print axioms FrontierResearch.StageTests.choice_diagonal
+#print axioms FrontierResearch.StageTests.choice_packages
+#print axioms FrontierResearch.StageTests.choice_least

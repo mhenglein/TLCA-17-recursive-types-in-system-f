@@ -1,3 +1,4 @@
+import FrontierResearch.PredicateChoices.Controls
 import FrontierResearch.MenuDiagonal.Gap
 import FrontierResearch.HiddenChoices.Escape
 import FrontierResearch.ContinuumRequests.Field
@@ -3331,5 +3332,46 @@ open MenuDiagonal MenuDiagonal.Raw Diagonal Pure.Model in
 theorem raw_least_gap {W : Policy} {i : Ty} (o : i.ok 0) (m : W i Tags.tiny) :
     Closed z ∧ (∀ n : Ty, n.ok 0 → J W n z) ∧ ∀ F σ, ¬ (least W F σ).holds z :=
   MenuDiagonal.Raw.gap o m
+
+open PredicateChoices FiniteSpecialisation in
+theorem choice_bodies (m u) :
+    (F m a).ok 1 ∧ Instances.sign true 0 (F m a) ∧
+    Ty.put 0 u (F m a) = F m u ∧ F 0 u = Relative.T u :=
+  ⟨(positive m).1,(positive m).2,PredicateChoices.substitute m u,PredicateChoices.first u⟩
+
+open PredicateChoices MenuDiagonal in
+theorem choice_query {W d K} (w : exactLabels W d K) (u : ∀ q, W Diagonal.vv q)
+    (m n z σ) :
+    Diagonal.holds W (F m n) σ (PredicateChoices.query d m (z : Value).1) ↔
+      ∀ A, move K z m A :=
+  (PredicateChoices.universal w u m n z σ).trans (expanded _ _ _)
+
+open PredicateChoices in
+theorem choice_recognize {m d} {n : Ty} {c r}
+    (o : n.ok 0) (hc : Has 0 [] c (.arr (F m n) n)) (t : solves m n c r)
+    (l : Probes.limit c ≤ d) (v : Probes.limit r ≤ d) (K z) :
+    MenuDiagonal.J (policy d K) n (encoded n c d m (z : Value).1) ↔ demand K m z :=
+  PredicateChoices.recognize o hc t l v K z
+
+open PredicateChoices Pure.Model in
+theorem choice_diagonal {m d} {n : Ty} {c r}
+    (o : n.ok 0) (hc : Has 0 [] c (.arr (F m n) n)) (t : solves m n c r)
+    (l : Probes.limit c ≤ d) (v : Probes.limit r ≤ d) (K) {f : D} (h : Closed f) :
+    ¬ (∀ x : Value, ¬ MenuDiagonal.J (policy d K) n x.1 ↔
+      demand K m ⟨Tags.ap f x.1,Tags.closedAp h _⟩) :=
+  PredicateChoices.obstruction o hc t l v K h
+
+open PredicateChoices Pure.Model FiniteSpecialisation in
+theorem choice_packages (d) :
+    ∃ f g : D, Closed f ∧ Closed g ∧ ∀ W M, exactLabels W d M → (∀ q, W Diagonal.vv q) →
+      ∀ z : Value, (MenuDiagonal.J W Joint.N (Tags.ap f z.1) ↔ demand M 0 z) ∧
+      (MenuDiagonal.J W Binary.N (Tags.ap g z.1) ↔ demand M 0 z) :=
+  PredicateChoices.Field.reductions d
+
+open PredicateChoices MenuDiagonal.Raw FiniteSpecialisation in
+theorem choice_least {W d M} (w : exactLabels W d M) (u : ∀ q, W Diagonal.vv q)
+    (m σ) (z : Value) :
+    (least W (F m a) σ).holds (Tags.ap C (PredicateChoices.query d m z.1)) ↔ demand M m z :=
+  leastDemand w u m σ z
 
 end FrontierResearch.StageTests
