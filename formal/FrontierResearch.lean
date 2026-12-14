@@ -1,3 +1,4 @@
+import FrontierResearch.ChildChoices.Results
 import FrontierResearch.TraceSubsets.Results
 import FrontierResearch.SuccessorStep.Results
 import FrontierResearch.FiniteExceptions.Controls
@@ -4258,5 +4259,89 @@ theorem subsets_controls :
     keeps Joint.make Joint.decode ∧ keeps Binary.make Binary.decode ∧
     Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
   TraceSubsets.controls
+
+open ChildChoices FiniteSpecialisation.Relative in
+theorem children_full {t e d} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] d (Interaction.recursion t (T a))) (k : Algebra.Law t e d) :
+    ChildChoices.Requirement t e (CarrierAmplification.Full.decode t d) :=
+  ChildChoices.recursion o c h k
+
+open ChildChoices FiniteSpecialisation.Relative in
+theorem children_split {t e d} (o : Ty.ok 0 t) (a : Embeds 0 (T t) t e d) :
+    ChildChoices.Requirement t e d :=
+  ChildChoices.split o a
+
+open ChildChoices SuccessorStep in
+theorem children_copy (m K t σ x) :
+    (SuccessorStep.interp (ChildChoices.menu m K) t σ).holds (ChildChoices.up t x) ↔
+      (SuccessorStep.interp m t σ).holds x :=
+  ChildChoices.independent m K t σ x
+
+open ChildChoices SuccessorStep FiniteSpecialisation.Relative in
+theorem children_matrix {m t B} :
+    ¬ (J (ChildChoices.narrow m t) (T t)).holds (ChildChoices.input t B) ↔
+      ∃ r, picks B r ∧ reflects (J m t) r :=
+  ChildChoices.failIff
+
+open ChildChoices SuccessorStep FiniteSpecialisation.Relative in
+theorem children_thin {t e d f} (a : Embeds 0 (T t) t e d) (g : TraceSubsets.Select e d f) (m B) :
+    ¬ (J (ChildChoices.narrow m t) t).holds (TraceSubsets.thin e f (ChildChoices.input t B)) ↔
+      ∃ r, picks B r ∧ reflects (J m t) r :=
+  reflectAt a g m B
+
+open ChildChoices SuccessorStep FiniteSpecialisation.Relative in
+theorem children_cover {t e d f B} (a : Embeds 0 (T t) t e d) (g : TraceSubsets.Select e d f)
+    (k : ∀ x, responds t e f (ChildChoices.fixed t f) (ChildChoices.result t) B x) (m : Policy) :
+    ∃ r, picks B r ∧ reflects (J m t) r :=
+  everyCover a g k m
+
+open ChildChoices SuccessorStep FiniteSpecialisation.Relative in
+theorem children_read {t e d f} (a : Embeds 0 (T t) t e d) (g : TraceSubsets.Select e d f) :
+    (∀ x, ¬ readBack t e f (ExactResources.nothing _) x) ∧
+    (∀ Y, sub Y (readBack t e f Y)) ∧
+    (∀ m Y, (J m t).holds (readBack t e f Y) ↔ (J m t).holds Y) :=
+  ⟨ChildChoices.silent a g,ChildChoices.included g t,ChildChoices.universal a g⟩
+
+open ChildChoices SuccessorStep FiniteSpecialisation.Relative in
+theorem children_legal {t e d f m v b R} (a : Embeds 0 (T t) t e d) (g : TraceSubsets.Select e d f)
+    (h : TraceSubsets.Drive (ChildChoices.narrow m t) t base v b R)
+    (u : ¬ R.holds (TraceSubsets.project v b (ChildChoices.test t e f))) :
+    TraceSubsets.Drive (ChildChoices.narrow m t) t base (ChildChoices.fixed t f) (ChildChoices.result t) R ∧
+    sub (ChildChoices.fixed t f) v :=
+  ChildChoices.trim a g h u
+
+open ChildChoices SuccessorStep FiniteSpecialisation.Relative in
+theorem children_identity {t e d f} (o : Ty.ok 0 t) (a : Embeds 0 (T t) t e d)
+    (g : TraceSubsets.Select e d f) {D : Nat → SetD} (k : ∀ n, sparse.holds (D n)) (i z) :
+    readBack t e f (lines t D) (ChildChoices.line t i z) ↔ D i z :=
+  partialIdentity o a g k i z
+
+open ChildChoices FiniteSpecialisation.Relative in
+theorem children_square {t e d f} (o : Ty.ok 0 t) (a : Embeds 0 (T t) t e d)
+    (g : TraceSubsets.Select e d f) (i j x y) (l : ¬ (i = j ∧ x = y)) :
+    let p := ChildChoices.line t i x
+    let r := ChildChoices.line t j y
+    ¬ square t (q t f p p) (q t f p r) (q t f r p) (q t f r r) :=
+  notSquare o a g i j x y l
+
+open ChildChoices FiniteSpecialisation.Relative in
+theorem children_joint {t e d z} (o : Ty.ok 0 t) (a : Embeds 0 (T t) t e d)
+    (k : ExactResources.trace TraceRelabeling.forest e d (sample t) z)
+    {i j : ChildChoices.Key} (w : i ≠ j) :
+    belowSpine (mixed (exchange t i i) (exchange t i j) (exchange t j i) (exchange t j j)) t z :=
+  ChildChoices.joint o a k w
+
+open ChildChoices SuccessorStep in
+theorem children_first (m t) :
+    ¬ (iteratorStep (ChildChoices.narrow m t) ChildChoices.missing).holds (ChildChoices.forget t) :=
+  ChildChoices.noMap m t
+
+open ChildChoices FiniteSpecialisation in
+theorem children_controls :
+    ChildChoices.transfer (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    ChildChoices.transfer (Binary.F Binary.N) Binary.N Binary.make Binary.decode ∧
+    TraceSubsets.keeps Joint.make Joint.decode ∧ TraceSubsets.keeps Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
+  ChildChoices.controls
 
 end FrontierResearch.StageTests

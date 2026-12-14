@@ -635,3 +635,16 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.subsets_return
 #print axioms FrontierResearch.StageTests.subsets_label
 #print axioms FrontierResearch.StageTests.subsets_controls
+#print axioms FrontierResearch.StageTests.children_full
+#print axioms FrontierResearch.StageTests.children_split
+#print axioms FrontierResearch.StageTests.children_copy
+#print axioms FrontierResearch.StageTests.children_matrix
+#print axioms FrontierResearch.StageTests.children_thin
+#print axioms FrontierResearch.StageTests.children_cover
+#print axioms FrontierResearch.StageTests.children_read
+#print axioms FrontierResearch.StageTests.children_legal
+#print axioms FrontierResearch.StageTests.children_identity
+#print axioms FrontierResearch.StageTests.children_square
+#print axioms FrontierResearch.StageTests.children_joint
+#print axioms FrontierResearch.StageTests.children_first
+#print axioms FrontierResearch.StageTests.children_controls
