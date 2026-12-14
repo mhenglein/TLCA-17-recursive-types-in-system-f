@@ -292,7 +292,9 @@ Suppose (1) holds. Let a:R(B)→Y be an auxiliary term with θa =βη h,
 using neither e nor e_A. It may have extra parameters, for example
 binders around a subterm. We derive a contradiction.
 
-We use a separate syntax test here, with **no** rule (3).
+The term a belongs to the original auxiliary grammar. It contains
+none of z, b* or read. In the separate test below only (7) introduces
+a new read node. Substitution can copy existing nodes. Rule (3) is absent.
 Keep the free variables of B as parameters. Choose a new free p′:P T
 on the System F side. On the auxiliary side add the rigid constants
 
