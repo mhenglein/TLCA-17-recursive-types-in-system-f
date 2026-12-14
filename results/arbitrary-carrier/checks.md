@@ -373,3 +373,28 @@ dc2fcdafe109b4dfe5b6d6e89a1da42cab61fff8b0c305c09924153007898a6f  formal/Frontie
 67f3f7416692da10a8a331e405834ca95d5890d60c247cec6f66345db8d12c49  formal/FrontierResearch/SwappedModels/Trace.lean
 81f33cd76d2876935d1ae71a77f06929ebfb3b159613fc6238b8ff5b04995ed2  formal/FrontierResearch/SwappedModels/Typing.lean
 ```
+
+## What the actual decoder must lose
+
+[C113](../../research/claims/C113.md) · [Review](../../reviews/erased-arguments.md) · formal commit `98176b628338011b9a5f30e223e7e1175d64d111`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS under Lean 4.33.1. All six new public declarations report propext, Classical.choice and Quot.sound. All 523 audited declarations and kernel replay PASS. Fresh replay of the root with all imports PASS. No new assumptions, external oracle or bounded search. Read the distinction between the typed open transformation and its semantic arguments in the review.
+
+```
+9d7adcc7131449f580e413547ca95e1087592130cb8d4d77f954bc11e792c481  formal/FrontierResearch/ErasedArguments/Change.lean
+e5edeb597db04be94aac3114c8cf31f71b35d94aea2f6a6267b4ede2e331c278  formal/FrontierResearch/ErasedArguments/Controls.lean
+3ab04c541cdb32f7027667e5afa6cf3a2f8800b3da3d5912295e50496acfde35  formal/FrontierResearch/ErasedArguments/Decoder.lean
+af93b86a3f763d20d337bbd8aaf7cad472fcbed08186b8dd48a767557ca02aa3  formal/FrontierResearch/ErasedArguments/Experiment.lean
+4316c3beed7ffae63c17fa299518cb8563267c3e2d78cbdb9f71f1df7504b935  formal/FrontierResearch/ErasedArguments/Fields.lean
+6c4a2f9a45eaf20a200a29d53c38e2ff87f02e10309760bc561cc181896b92d5  formal/FrontierResearch/ErasedArguments/Intervals.lean
+e0e5bbf87c1b43b024dd04c2a45b92ad1fd10ef928a986c5c67a80c196f786c4  formal/FrontierResearch/ErasedArguments/Intervene.lean
+7d6da46b8a6b63a7ee2eb0eb8d38b4caaece50163e2bd2337a6250513ecd36aa  formal/FrontierResearch/ErasedArguments/Mask.lean
+c653b7498b336b88f874220477a1f53fd0bf7e715cdf6c7afd26f428c99bc554  formal/FrontierResearch/ErasedArguments/Menus.lean
+0e4716a89d6b8fd4eace1ffe332fb91a78ca67934c8d4b3e809195239a855012  formal/FrontierResearch/ErasedArguments/Reduce.lean
+05f829bf3f563d8a6f8ab362ddc29a10a9548cf1b09641fbaae37f9f9adf5e40  formal/FrontierResearch/ErasedArguments/Switch.lean
+1e65a607e7a524c30cea65267cfb017fbab9d4eb819ef2a830fdbe17e9e3c387  formal/FrontierResearch/ErasedArguments/Term.lean
+```
