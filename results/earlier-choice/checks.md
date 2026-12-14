@@ -65,3 +65,13 @@ HLevels, FamilyTraces, FamilyPrices, ChildRequests and EarlierChoice
 passed with 596, 193, 200, 221, 183, 339, 453, 435, 318 and 276
 declarations. `lake env leanchecker --fresh EcCurrent` passed.
 Shared imports, indexes and audit inventories were unchanged.
+
+## Reproduction
+
+In a clean clone at records revision
+`cb7f02fd6dd228d6534f489c056c80281cd69a83`, with the same formal
+tree, all 35 workflow tests passed. E001 through E004 passed with
+43, 84, 63 and 190 checks. Clean reproduction passed with the
+installed runtimes. The optional formal field was `NOT_RUN`.
+The separate build, audit and kernel replay above cover the Lean
+proof. None of the four experiments is used as a proof premise.
