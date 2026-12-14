@@ -2,7 +2,7 @@
 
 **Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
 
-[One positive body excludes all retracts of finite package towers over M](research/claims/C151.md). Yet [one fixed closed type passes the observation test at every depth](research/claims/C152.md) and lies outside all those towers. [The remaining question](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/108) concerns what the same two programs must preserve across depths.
+[One positive body excludes all retracts of finite package towers over M](research/claims/C151.md). [One finite type passes every depth test](research/claims/C152.md). [One typed pair carries the tests at all depths](research/claims/C153.md), yet no closed decoder can recover an arbitrary input from this constructor.
 
 [The package over the Mendler iterator supports H iteration but cannot recover its input](research/claims/C150.md). This holds for every choice of encoder and decoder. The [twelve studies](research/approaches/A150.md) include a [combined Lean check](results/rigid/check.sh).
 

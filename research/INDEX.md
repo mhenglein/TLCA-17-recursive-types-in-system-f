@@ -554,6 +554,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-RIGID
   - Next: Can the same typed maps transport the actual family of tests at all heights?
 
+- [A153: Fix the programs as well as the carrier across all package depths](../research/approaches/A153.md) (completed)
+  - Owner: 17-RIGID
+  - Next: Can arbitrary constructors keep both child requests separate at every depth?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1083,6 +1087,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C152: A fixed finite type passes every depth test and escapes every finite tower over M](../research/claims/C152.md) (established)
   - Owner: 17-RIGID
   - Next: Can the same typed maps transport the actual family of tests at all heights?
+
+- [C153: One typed pair carries all package depths but its constructor admits no closed decoder](../research/claims/C153.md) (established)
+  - Owner: 17-RIGID
+  - Next: Can arbitrary constructors keep both child requests separate at every depth?
 
 ## Experiments
 

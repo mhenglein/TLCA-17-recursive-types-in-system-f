@@ -2,7 +2,7 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
-[A fixed finite type meets the depth test at every height](research/claims/C152.md). It escapes [all finite package towers over M](research/claims/C151.md). The smaller example V also escapes, but fails a price test for D. Can [one pair of programs](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/108) carry the same family of requests at every height?
+**[One typed pair carries every depth test](research/claims/C153.md).** The same two programs reuse the previous output twice. The outputs are distinct, yet every closed decoder fails for this constructor. Can another constructor keep the two child requests separate at every depth? [The tower bound](research/claims/C151.md) and [the first escaping type](research/claims/C152.md) remain in force.
 
 **[A fixed tuple of proper arguments determines the whole carrier test](research/claims/C131.md)** as a least solution. One negative variable occurrence must also register every sequence of failing child sets. A free variable given the carrier test can do the latter. Can the enclosing tuple enforce this assignment without testing the carrier elsewhere?
 

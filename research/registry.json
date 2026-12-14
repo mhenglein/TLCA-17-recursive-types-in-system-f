@@ -6051,6 +6051,57 @@
       "reviews": [
         "reviews/partial-selection.md"
       ]
+    },
+    {
+      "id": "A153",
+      "title": "Fix the programs as well as the carrier across all package depths",
+      "status": "completed",
+      "path": "research/approaches/A153.md",
+      "owner": "17-RIGID",
+      "next_step": "Can arbitrary constructors keep both child requests separate at every depth?",
+      "depends_on": [
+        "C151",
+        "C152"
+      ],
+      "evidence": [
+        "notes/church-depth.md",
+        "results/church-depth/checks.md"
+      ],
+      "reviews": [
+        "reviews/church-depth.md"
+      ]
+    },
+    {
+      "id": "C153",
+      "title": "One typed pair carries all package depths but its constructor admits no closed decoder",
+      "status": "established",
+      "path": "research/claims/C153.md",
+      "owner": "17-RIGID",
+      "next_step": "Can arbitrary constructors keep both child requests separate at every depth?",
+      "depends_on": [
+        "A153",
+        "C117",
+        "C119",
+        "C150",
+        "C151"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ChurchDepth/Action.lean",
+        "formal/FrontierResearch/ChurchDepth/Chain.lean",
+        "formal/FrontierResearch/ChurchDepth/Sequence.lean",
+        "formal/FrontierResearch/ChurchDepth/Growth.lean",
+        "formal/FrontierResearch/ChurchDepth/Collision.lean",
+        "formal/FrontierResearch/ChurchDepth/Post.lean",
+        "formal/FrontierResearch/ChurchDepth/Choices.lean",
+        "formal/FrontierResearch/ChurchDepth/Separate.lean",
+        "formal/FrontierResearch/ChurchDepth/Result.lean",
+        "notes/church-depth.md",
+        "results/church-depth/checks.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/church-depth.md"
+      ]
     }
   ]
 }
