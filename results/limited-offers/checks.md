@@ -59,3 +59,17 @@ HLevels, FamilyTraces, FamilyPrices, ChildRequests, EarlierChoice and LimitedOff
 passed with 596, 193, 200, 221, 183, 339, 453, 435, 318, 276 and 183
 declarations. `lake env leanchecker --fresh LoCurrent` passed.
 Shared imports, indexes and audit inventories were unchanged.
+
+## Clean proof and reproduction
+
+In a clean clone of the proof commit the build passed 649 Lake jobs.
+The audit passed with 183 declarations in 14 modules and fresh
+kernel replay passed for the result and its imports.
+
+The separate clean clone at records commit
+`fc2940d875e41b2e6edbe2f3490afe5386f1ee4e` had the same formal tree.
+All 35 workflow tests and E001 through E004 passed with 43, 84, 63
+and 190 experiment checks respectively. Clean reproduction passed
+with installed runtimes. The optional formal field was `NOT_RUN`.
+The separate Lean checks above cover this proof. No experiment
+result is a premise of the proof.
