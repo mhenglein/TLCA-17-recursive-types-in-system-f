@@ -534,6 +534,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Must a proper subexpression retain every test of the child inside the same two programs?
 
+- [A134: Vary all children and read them through one fixed observation](../research/approaches/A134.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can a proper argument carrying both coordinates be forced to preserve the entire carrier test without an assignment supplying that test?
+
+- [A135: Recover the carrier judgment from tests at proper arguments](../research/approaches/A135.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1043,6 +1051,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C129: One binder must observe its own selected traces together and after every single deletion](../research/claims/C129.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Must a proper subexpression retain every test of the child inside the same two programs?
+
+- [C130: One fixed observation preserves every child verdict and one proper demand must mix both coordinates](../research/claims/C130.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can a proper argument carrying both coordinates be forced to preserve the entire carrier test without an assignment supplying that test?
+
+- [C131: Proper domains determine a least test and one variable occurrence must register every failing stream](../research/claims/C131.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?
 
 ## Experiments
 
