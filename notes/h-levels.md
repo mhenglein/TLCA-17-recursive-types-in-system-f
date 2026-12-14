@@ -17,6 +17,10 @@ In the graph model, E is injective. A **single** graph passing H(M)
 under the unrestricted policy defeats every closed typed decoder
 of E. Conversely, one cyclic graph decodes correctly but fails M.
 
+A second encoder on this **same M** has the full pattern of failures
+required of a split by this test. It identifies two distinct graphs
+passing H(M). Thus this test alone cannot decide the problem.
+
 [Lean results](../formal/FrontierResearch/HLevels/Result.lean) · [Review](../reviews/h-levels.md) · [Checks](../results/h-levels/checks.md)
 
 The general question in [Problem 17](../research/problem.md) remains
@@ -186,7 +190,7 @@ into M, since D ∘ E acts by H(L). This contradicts the
 [earlier exclusion](iterator-h.md). See
 [noFactor](../formal/FrontierResearch/HLevels/Boundary.lean).
 
-More generally, allow any finite list of open terms vᵢ : H raised to nᵢ on O
+More generally, allow any finite list of open terms vᵢ : H^(nᵢ)(O)
 in context x : M and any closed curried decoder consuming these
 types to M. If the decoder returned x on those terms, store them
 jointly in f x. Use B₀ (toEmpty x) to fill the unused position,
@@ -259,7 +263,8 @@ no special hypothesis on closed N. The syntax bound concerns literal
 type arguments in d, including under binders.
 
 At M, n = 0. The graph E q passes each such test. At any outer answer,
-use the branch whose failure is at a different label. The payload passes each [C109 local test](../formal/FrontierResearch/LimitChoices/Iteration.lean)
+use the branch whose failure is at a different label. The payload passes each
+[C109 local test](../formal/FrontierResearch/LimitChoices/Iteration.lean)
 omitting its bad label, and the two branches together cover all answers.
 This proves failure for every typed d on E q at every legal t of positive
 width at least the largest literal width in d. Each test is a separate
@@ -275,8 +280,10 @@ map sends every closed input into the trees, or the union of any
 nonempty directed family of trees. Directed means that two members
 always have a common upper member under inclusion. Finite supports
 of graph application lie in single stages. Hence rebuilding commutes
-with these unions. Every tree is closed and fixed by L. For such a request s[b] j ⊥ p, D recovers the hidden tag b,
-the map j, the bottom second map and the payload p unchanged. Under the fresh-label hypotheses of C100 the precise
+with these unions. Every tree is closed and fixed by L. For such a
+request s[b] j ⊥ p, D recovers the hidden tag b, the map j, the bottom
+second map and the payload p unchanged. Under the fresh-label
+hypotheses of C100 the precise
 predicate-choice test therefore applies to these requests.
 
 [Least fixed points](../formal/FrontierResearch/HLevels/Limit.lean)
@@ -300,12 +307,6 @@ In the other direction E q passes full at M. If L fixed it, the fold
 equation and raw injectivity would give D(E q) = q. Hence E q lies
 outside the trees. These are graph facts. No divergent term is used.
 
-## Next question
-
-Which other closed carriers can pass all the tests on q's encoding
-by choosing the omitted label separately at each outer observation?
-The necessary condition alone does not exclude arbitrary encoders.
-
 ## Falsification plan for arbitrary encoders
 
 Try to satisfy every required failure in Experiment.necessary on the
@@ -320,3 +321,56 @@ Finally compare q with D′ (E′ q). Its first map sends bottom to an
 actual B₀ value, always nonempty. Check both sides under full and
 each modified policy. A collision on two such values would refute
 sufficiency at the very same M.
+
+### Counterexample to sufficiency
+
+The [second pair](../formal/FrontierResearch/HLevels/Control.lean)
+works as planned. Its outer step takes f : X→A and z : H(X).
+The inner step takes j : Z→X, r : Z→A and p : P(Z). Thus the
+inner step returns f (j (p[I] id)) : A. The outer step returns
+z[A] applied to the inner step, and δ m has type O. Consequently
+
+    δ ∘ B₀ = id
+    Q₁ ∘ B₁ = id
+    D′ ∘ E′ = H(B₀) ∘ H(δ)
+    E′ ∘ D′ ∘ E′ = E′
+    D′ ∘ E′ ∘ D′ = D′.
+
+These are open term equations. The final two only express recovery
+on the respective images.
+
+To check the [graph action](../formal/FrontierResearch/HLevels/Action.lean),
+compare q with q′ = D′ (E′ q). Both request the same hidden b(t)
+at every answer t. The new first map sends bottom to a value in
+the image of E, which is always nonempty. The original sends bottom
+to bottom. The exact recording step distinguishes q and q′, but
+E′ identifies them. Both inputs and their common output pass full.
+
+[The collision proof](../formal/FrontierResearch/HLevels/Collision.lean)
+also checks every modified policy above. If E′ q passed, Q₁ would
+send it to H(δ) q passing at H(O). On a bad marker the first map
+of the latter gives δ applied to a tagged failure. At the matching
+answer label δ gets the ground point and applies it to a closed
+handler. This still gives the ground point. Neither marker works
+for O. The exact recording step therefore refutes membership.
+The common output fails. Since E′ is also typed under each modified
+policy, both inputs fail there too. The literal widths of Q₁, E′
+and D′ are all at most one. This covers every positive width of t.
+
+| Graph | Full policy | Each of the modified policies |
+| --- | --- | --- |
+| q and q′ at H(M) | pass | fail |
+| E q at M | pass | pass |
+| E′ q = E′ q′ at M | pass | fail |
+
+The [comparison](../formal/FrontierResearch/HLevels/Result.lean)
+changes only the encoder in the last two rows. Passing like E q
+precludes a typed decoder. Failing like E′ q leaves a collision
+possible. The example makes no iterator-law claim for E′.
+
+## Next question
+
+Can the literal test be made to retain the whole first map through
+both programs, even if the encoder can test each marker separately?
+The answer must distinguish genuine recovery from projection through
+a smaller type. The two controls above separate the two requirements.
