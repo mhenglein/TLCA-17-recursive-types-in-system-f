@@ -85,3 +85,15 @@ number of leading arrows. A tagged failure preceded by that many
 constant functions works for every closed carrier, using one map
 independent of the carrier. Check the exact scope of the condition
 on arbitrary encoders separately from its failure for wrap.
+
+## Test membership at a directed limit
+
+A tree closed under directed unions admits least fixed points of
+continuous graph operations preserving it. Use one node that always
+replies with its predecessor. Check if every finite stage passes M
+but their limit fails M even while the decoder still works. Try a
+Mendler step that reads one child at bottom, uses the recursion map
+and puts one node back. Select exactly the finite approximants as
+the candidate for the result. A fixed point of adding a node cannot
+be a finite approximant if the node is injective and always nonempty.
+This test separates graph recovery from membership in the type.
