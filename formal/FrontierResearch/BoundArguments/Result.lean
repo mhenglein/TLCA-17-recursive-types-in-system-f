@@ -27,7 +27,7 @@ theorem trace {U t σ x} (p : ¬ holds U t σ x) :
     exact w j o q ⟨v,fun e => u (by simp [e])⟩
 
 theorem constructor {b c a w} (e : endsAt 0 b) (p : Form true 0 [] c (.arr a (.all b)))
-    (quiet : ¬ exposed 0 [] c) :
+    (quiet : ¬ exposed (.all b) 0 [] c) :
     holds (big (.all b) w (tests (.all b) c)) (.all b) initial (start (.all b) c) := by
   let n := Ty.all b
   apply Classical.byContradiction
@@ -45,16 +45,25 @@ theorem constructor {b c a w} (e : endsAt 0 b) (p : Form true 0 [] c (.arr a (.a
   obtain ⟨_,r,lt,_,z⟩ := properties v
   have ok : agrees (big n w (tests n c)) (base n) initial :=
     fun _ eq => False.elim ((differs _).2 eq)
-  have a := beginAt e v r p rfl lt quiet (legalBase n) ok (fun _ _ eq => z eq.symm)
-    Stream.Raw.valid (by intro j t k; simp at k)
-  exact y _ outside (a bot cb (basic _ _ _))
+  cases p with
+  | input _ len => simp at len
+  | lam _ body =>
+    apply y _ outside
+    unfold start raw
+    rw [val,Tags.eval (finVal _ (Tags.fixed _) (Tags.change _)) cb]
+    apply beginAt e v r body rfl lt quiet (legalBase n) ok (fun _ _ eq => z eq.symm)
+      (Stream.Raw.valid.pushD cb) ⟨0,rfl,rfl⟩
+    intro j t g
+    cases j with
+    | zero => exact basic _ _ _
+    | succ j => simp at g
 
 /-- No shape test on the inputs of the carrier. A remaining alternative
 is an unsafe proper match in the recursor, in the sense of C031. -/
 theorem necessary {b c a r f} (o : Ty.ok 0 (.all b)) (e : endsAt 0 b)
     (p : Form true 0 [] c (.arr a (.all b))) (z : Has 0 [] r (recursion (.all b) f))
     (law : Algebra.Law (.all b) c r) :
-    exposed 0 [] c ∨ atSite (.all b) true r := by
+    exposed (.all b) 0 [] c ∨ atSite (.all b) true r := by
   apply Classical.byContradiction
   intro no
   have h := constructor (w := start (.all b) c) e p (fun k => no (.inl k))
@@ -62,7 +71,7 @@ theorem necessary {b c a r f} (o : Ty.ok 0 (.all b)) (e : endsAt 0 b)
 
 theorem required {b c a r f} (o : Ty.ok 0 (.all b)) (e : endsAt 0 b) (u : bare (.all b))
     (p : Form true 0 [] c (.arr a (.all b))) (z : Has 0 [] r (recursion (.all b) f))
-    (law : Algebra.Law (.all b) c r) : exposed 0 [] c :=
+    (law : Algebra.Law (.all b) c r) : exposed (.all b) 0 [] c :=
   (necessary o e p z law).resolve_right (impossible (Diagonal.unique u) r 0 [])
 
 end F17.BoundArguments
