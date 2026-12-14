@@ -1,6 +1,5 @@
 import FrontierResearch.HLevels.Family
-import FrontierResearch.HLevels.Counter
-import FrontierResearch.HLevels.Membership
+import FrontierResearch.HLevels.Collision
 
 /-! At one actual iterator type, a mixed tree can fail membership and
 a passing value can lie outside the trees. The latter defeats every
@@ -65,5 +64,20 @@ theorem noTerm {N : Ty} (on : N.ok 0) {m} (p : Has 0 [] m (T N)) :
   intro h
   exact context (t := t) (ArbitraryCarrier.legalLabel _) (by rw [w]; omega) on p a
     Stream.Raw.valid (by intro i q g; simp at g) (congrArg (Experiment.observe t) h)
+
+/-- Compare two genuine maps out of H(M) at the same input. Every
+required failure holds for the second map, including at the very
+policies in which the original map's output passes. -/
+theorem comparison :
+    Has 0 [] Control.enc (.arr body M) ∧ Has 0 [] Control.dec (.arr M body) ∧
+    Control.profile body question ∧ Control.profile body Control.other ∧
+    Control.other ≠ question ∧ ap (raw I Control.enc) Control.other =
+      ap (raw I Control.enc) question ∧ Control.profile M Control.encoded ∧
+    ∀ t : Ty, t.ok 0 → 1 ≤ Probes.width t →
+      holds (Experiment.restrict 0 t) M initial image ∧
+      ¬ holds (Experiment.restrict 0 t) M initial Control.encoded := by
+  obtain ⟨a,b,c,d,e⟩ := Control.collision
+  exact ⟨Control.encHas,Control.decHas,a,b,c,d,e,
+    fun t o u => ⟨Experiment.imagePass t u,e.2.2 t o u⟩⟩
 
 end F17.HLevels
