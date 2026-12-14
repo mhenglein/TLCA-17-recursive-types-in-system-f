@@ -462,6 +462,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can repeated use of the first map force a growing requirement on a single finite T?
 
+- [A116: Interchange lower tests and follow an actual difference](../research/approaches/A116.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the actual encoder and decoder transmit these observations with the earlier tests retained?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -899,6 +903,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C111: A hidden choice excludes every H split at the simultaneous package](../research/claims/C111.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can repeated use of the first map force a growing requirement on a single finite T?
+
+- [C112: An H split forces arbitrarily long jumps in tests of one finite carrier](../research/claims/C112.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the actual encoder and decoder transmit these observations with the earlier tests retained?
 
 ## Experiments
 

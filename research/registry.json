@@ -4853,6 +4853,60 @@
       "reviews": [
         "reviews/hidden-refinement.md"
       ]
+    },
+    {
+      "id": "A116",
+      "title": "Interchange lower tests and follow an actual difference",
+      "status": "completed",
+      "path": "research/approaches/A116.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the actual encoder and decoder transmit these observations with the earlier tests retained?",
+      "depends_on": [
+        "C100",
+        "C111"
+      ],
+      "evidence": [
+        "notes/swapped-models.md"
+      ],
+      "reviews": [
+        "reviews/swapped-models.md"
+      ]
+    },
+    {
+      "id": "C112",
+      "title": "An H split forces arbitrarily long jumps in tests of one finite carrier",
+      "status": "established",
+      "path": "research/claims/C112.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the actual encoder and decoder transmit these observations with the earlier tests retained?",
+      "depends_on": [
+        "A116",
+        "C100",
+        "C111",
+        "C097",
+        "C062"
+      ],
+      "evidence": [
+        "notes/swapped-models.md",
+        "formal/FrontierResearch/SwappedModels/Control.lean",
+        "formal/FrontierResearch/SwappedModels/Exchange.lean",
+        "formal/FrontierResearch/SwappedModels/Initial.lean",
+        "formal/FrontierResearch/SwappedModels/Interpret.lean",
+        "formal/FrontierResearch/SwappedModels/Meaning.lean",
+        "formal/FrontierResearch/SwappedModels/Operators.lean",
+        "formal/FrontierResearch/SwappedModels/Pointer.lean",
+        "formal/FrontierResearch/SwappedModels/Readers.lean",
+        "formal/FrontierResearch/SwappedModels/Rectangle.lean",
+        "formal/FrontierResearch/SwappedModels/Reflect.lean",
+        "formal/FrontierResearch/SwappedModels/Row.lean",
+        "formal/FrontierResearch/SwappedModels/Sound.lean",
+        "formal/FrontierResearch/SwappedModels/Trace.lean",
+        "formal/FrontierResearch/SwappedModels/Typing.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/swapped-models.md"
+      ]
     }
   ]
 }
