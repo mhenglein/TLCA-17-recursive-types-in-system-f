@@ -92,3 +92,27 @@ All four passed. The first build reported 257 jobs. In FrontierResearch.StageTes
 a0f9946d66e4dd5fc65504985a421c1ad39b8c50d946bda4742b440157b5db50  formal/FrontierResearch/PositiveRequests/Spine.lean
 b269f023c702b5e1d3d4667ce8574d44c3a4fbeb2e3b08db7d75e7b7f4d7fddc  formal/FrontierResearch/PositiveRequests/Syntax.lean
 ```
+
+## Staged binder tests
+
+[C103](../../research/claims/C103.md) · [Review](../../reviews/staged-requests.md) · formal commit `24b8a3b7839af487e1fddbdd03cce562f463d2cd` on parent `b740318`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS. The combined check covered 464 audited declarations, including C101, kernel replay and fresh replay of the root and all imports. In FrontierResearch.StageTests the four exports staged_choice, staged_union, staged_binders and staged_exclusion use propext, Classical.choice and Quot.sound. The staged_sample theorem uses propext and Quot.sound. The staged_packages theorem uses only propext.
+
+```
+93af1e62142f976b4a96074559d5f32b12781000af300a559336b2003e05dd2b  formal/FrontierResearch/StagedRequests/Change.lean
+fb22fb28c56db52e49d3a48e46ebcdca14fe1a4791dba36b63a1a0b56a5466b0  formal/FrontierResearch/StagedRequests/Controls.lean
+a064cc38c3aaa6482ade0cc0659386f82c80978aa25362a3e43fdb11b0f378ea  formal/FrontierResearch/StagedRequests/Negative.lean
+5c0475560840ff4798dfa046fdc43fe93516f0d972dc3df368afd73c9412eb1c  formal/FrontierResearch/StagedRequests/Positive.lean
+915637eed8d8709483f147232c96216cdf4d38074e6680ea8122fc728377bc77  formal/FrontierResearch/StagedRequests/Request.lean
+27b627417be5221dc5f5cdf368aa7d30cc80ff9e9b7ec43c09fb8784d798ab6a  formal/FrontierResearch/StagedRequests/Selection.lean
+6979868e8f50a14531a0d1aa039d672c6131a27305127cbc242d0aab8d7058cb  formal/FrontierResearch/StagedRequests/Spine.lean
+64da235a2e50ba909d02b26ac984edcb5a816e476e2e173faac7940f742f70df  formal/FrontierResearch/StagedRequests/Split.lean
+dc253e3ce11da231b3963230b4a1b67bfc4fed57460ced1a1ded6c62af8be6e9  formal/FrontierResearch/StagedRequests/Transfer.lean
+ee989b3172aa670939b869c791e6655dc3a596df7cc58e40fd30101dcab271cf  formal/FrontierResearch/StagedRequests/Trial.lean
+b9e8054f1207748a014703411ae8699a52b668ecfaf537bccf6b365e57b16b80  formal/FrontierResearch/StagedRequests/Union.lean
+```

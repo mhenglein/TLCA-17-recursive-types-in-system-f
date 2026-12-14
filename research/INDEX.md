@@ -422,6 +422,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the positive test handle all simple types over the bound variable?
 
+- [A107: Increasing tuple tests for requests at arbitrary carriers](../research/approaches/A107.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the test handle an argument from an independent outer type into the bound variable?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -819,6 +823,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C101: The full H law also forces a single mixed positive binder away from the spine](../research/claims/C101.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the positive test handle all simple types over the bound variable?
+
+- [C103: Both required binders go beyond simple types of every order](../research/claims/C103.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the test handle an argument from an independent outer type into the bound variable?
 
 ## Experiments
 

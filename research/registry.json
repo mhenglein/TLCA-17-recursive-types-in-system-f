@@ -4325,6 +4325,57 @@
       "reviews": [
         "reviews/positive-requests.md"
       ]
+    },
+    {
+      "id": "A107",
+      "title": "Increasing tuple tests for requests at arbitrary carriers",
+      "status": "completed",
+      "path": "research/approaches/A107.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the test handle an argument from an independent outer type into the bound variable?",
+      "depends_on": [
+        "C036",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "notes/staged-requests.md"
+      ],
+      "reviews": [
+        "reviews/staged-requests.md"
+      ]
+    },
+    {
+      "id": "C103",
+      "title": "Both required binders go beyond simple types of every order",
+      "status": "established",
+      "path": "research/claims/C103.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the test handle an argument from an independent outer type into the bound variable?",
+      "depends_on": [
+        "A107",
+        "C036",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "notes/staged-requests.md",
+        "formal/FrontierResearch/StagedRequests/Split.lean",
+        "formal/FrontierResearch/StagedRequests/Request.lean",
+        "formal/FrontierResearch/StagedRequests/Union.lean",
+        "formal/FrontierResearch/StagedRequests/Transfer.lean",
+        "formal/FrontierResearch/StagedRequests/Change.lean",
+        "formal/FrontierResearch/StagedRequests/Spine.lean",
+        "formal/FrontierResearch/StagedRequests/Selection.lean",
+        "formal/FrontierResearch/StagedRequests/Trial.lean",
+        "formal/FrontierResearch/StagedRequests/Negative.lean",
+        "formal/FrontierResearch/StagedRequests/Positive.lean",
+        "formal/FrontierResearch/StagedRequests/Controls.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/staged-requests.md"
+      ]
     }
   ]
 }
