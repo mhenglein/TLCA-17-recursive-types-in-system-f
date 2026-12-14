@@ -35,4 +35,26 @@ theorem normalControl :
   intro ξ ζ ρ s h
   simp only [normalA,val,h,run,Tags.apBot]
 
+/-- Contracting the final η-redex leaves q[N] as the whole body. -/
+def short := Tm.gen (.gen (.lam arg (.inst (.var 0) N)))
+
+theorem contracted : Has 0 [] short ty ∧ Conv term short :=
+  ⟨FiniteSpecialisation.Check.sound rfl,
+    .gen (.gen (.lam arg (.eta (.arr N (.var 1)) (.inst (.var 0) N))))⟩
+
+theorem shortTest {R v} (cv : Closed v) :
+    passes R v ty (raw N short) ↔ passes R v N v := by
+  have eq : raw N term = raw N short :=
+    Layered.sound contracted.2 (Diagonal.valid _) ce ce ce
+  rw [← eq]
+  exact equivalence cv
+
+theorem readyTest {R v} (cv : Closed v) :
+    passes R v ty (raw N short) ↔ Rows.ready (Rows.policy R v) := by
+  refine ⟨fun h => Rows.readyAt ((shortTest cv).mp h),fun h => ?_⟩
+  have initialOK : Rows.choices (Rows.policy R v) (base N) Stream.Raw.empty initial seed init :=
+    fun _ => ⟨0,.var 0,rfl,rfl,Rows.other _ _ _⟩
+  exact Rows.typing (fun p => p.1) h contracted.1 (Diagonal.legalBase _) initialOK .nil
+    ⟨0,fun _ _ => rfl⟩ ce ⟨start,fun _ => start⟩ (by intro i a h; simp at h)
+
 end F17.Layered.LiteralTest
