@@ -525,3 +525,6 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.captured_split
 #print axioms FrontierResearch.StageTests.captured_observations
 #print axioms FrontierResearch.StageTests.captured_range
+#print axioms FrontierResearch.StageTests.replacement_forced
+#print axioms FrontierResearch.StageTests.replacement_agreement
+#print axioms FrontierResearch.StageTests.replacement_survival

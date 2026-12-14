@@ -474,6 +474,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?
 
+- [A119: Restore admissible values at erased arguments](../research/approaches/A119.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Which information in a successful decoding is absent from every admissible replacement?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -923,6 +927,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C114: A stored identity transmits the loss through arbitrarily many adjacent observations](../research/claims/C114.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?
+
+- [C115: All admissible replacements force loss at matching types and one restores both controls](../research/claims/C115.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Which information in a successful decoding is absent from every admissible replacement?
 
 ## Experiments
 
