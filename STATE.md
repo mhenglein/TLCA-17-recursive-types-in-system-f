@@ -24,7 +24,7 @@
 
 ## Remaining gap
 
-For this reader, the immediate question is whether an alternative constructor can avoid factoring the lower reply on constant packages through the earlier answer type. [C069](research/claims/C069.md) uses this factorization and the precise call sites. It leaves the carrier open.
+[C071](research/claims/C071.md) computes the lower reader with a different typed reply. It reconstructs a function point by point using A→A. Test a larger private choice against this entire function. [C069](research/claims/C069.md) uses a specific final map and call sites. It leaves the carrier open.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

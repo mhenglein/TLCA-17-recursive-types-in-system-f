@@ -23,6 +23,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#74](../research/claims/C068.md) | A modified input permits individual calls but cannot sustain an infinite sequence of them. | The argument extracting the sequence from the full rule for [one constructor](../research/claims/C069.md) lies outside Lean. |
 | [#75](../research/claims/C070.md) | A passing output at any closed carrier requires an allowed subpredicate omitting an entire family of outputs. | The policy has to admit actual substitutions and the chosen constructor result. |
 | [#76](../research/claims/C069.md) | The actual live constructor fails the full law for every typed recursor. Both open controls still hold. | The constant-package computation uses this precise reply. Other constructors at N are open. |
+| [#77](../research/claims/C071.md) | A typed reply computes the exact lower reader at a private hit. Any reply with range in one fixed b from the earlier predicate still differs. | The hit concerns a local test. A different choice at k[N] could still prove passage. |
 
 ### Fresh versus fixed answers
 
@@ -74,6 +75,16 @@ The first reader challenged the [initial outline](https://github.com/mhenglein/T
 The second reader compared the formal statement to the open source rule. [Live.ctor](../formal/FrontierResearch/LivePackage/Term.lean) has type P N → N, where [P](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean) is the quantified reader. Specializing `Layered.noRule` to `Joint.P a` gives the root theorem at RType N. In [Algebra.Law](../formal/FrontierResearch/Algebra/Law.lean) the fresh result variable is at type index zero. The step is at term index one and the input at zero. Both occurrences of the recursive call are `foldAt r`. The conversion is raw term and type βη. No claim follows for another constructor merely from the type of the callback.
 
 A fresh reader reconstructed the argument from the [source question](https://tlca.di.unito.it/opltlca/problem17.pdf) and ordinary notes. Their report also discusses formal names, so this is not a documented blind review of the entire proof. They accepted the identity argument on closed values, the private-marker collision test and the constant-package diagonal. They emphasized the difference between an injected syntactic label and a possibly repeated semantic predicate, and that the original one-page question does not spell out the [working convention](../research/problem.md#working-interpretation). These distinctions are now explicit. The reader's main limit is still open. An arbitrary constructor need not expose this particular handler, and admission at the original input needs its own proof.
+
+## The pointwise reply
+
+In [bd69b1c](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/bd69b1c965dcd897b6a12e6ae15b89b068830166) a different reply reconstructs its result as a function of the earlier answer. Its equality to read is semantic. The two [open equations](../formal/FrontierResearch/ReplyRange/Terms.lean) concern actual System F programs.
+
+One reader questioned the type of the final argument v o under two lambdas. [Q and L](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean) resolve this. Given q:Q D, applying q[E] to the two maps leaves a function L E→D. Its last argument therefore has type L E, which ends in E. Inserting another map from E to D here would be a type error. After checking the declarations the reader withdrew the objection. The two type variables are independent in the syntax, although their lower candidates can coincide at different tags. In particular the lower universal clause permits choosing that candidate at zero.
+
+The reader confirmed [good, permitted, equal and fails](../formal/FrontierResearch/ReplyRange/Witness.lean). The diagnostic rejects the result of using this particular probe. That fact alone supplies no counterexample to admission of the whole constructor. The [range argument](../formal/FrontierResearch/ReplyRange/Boundary.lean) covers any well-typed reply returning b u at this site. The replacement instead ends by applying tab to a function.
+
+A second reader checked both uses of the operation at L D, the admissibility of the lower h and equality on untyped graph inputs. The proof uses graph η to recover both moves and the full reply. The dummy in the final argument uses p[A] x, while the outside default uses p[Z] z. Taking p at bottom suffices for the calculation. We make no claim that it is necessary. Both readers agreed that the fixed-map range restriction remains valid.
 
 ## Fresh field readings
 

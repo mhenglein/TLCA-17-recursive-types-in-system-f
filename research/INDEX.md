@@ -304,7 +304,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A075: Let the probe see the lower handler](../research/approaches/A075.md) (completed)
   - Owner: 17-AV
-  - Next: Test which other constructors have to factor their answer on constant packages through the earlier type.
+  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
+
+- [A076: Change the reply while keeping both open equations](../research/approaches/A076.md) (completed)
+  - Owner: 17-AV
+  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
 
 ## Claims
 
@@ -578,11 +582,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C069: No full recursor at the live constructor](../research/claims/C069.md) (established)
   - Owner: 17-AV
-  - Next: Test which other constructors have to factor their answer on constant packages through the earlier type.
+  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
 
 - [C070: One allowed predicate omits a family of constructor outputs](../research/claims/C070.md) (established)
   - Owner: 17-AV
   - Next: Test admission at arbitrary constructor outputs separately from the record argument.
+
+- [C071: A typed reply computes the lower reader](../research/claims/C071.md) (established)
+  - Owner: 17-AV
+  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
 
 ## Experiments
 

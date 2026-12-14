@@ -29,7 +29,7 @@ In the request we have a:D→A, b:A→D and l:L D. Use this as the D triple. For
         get_D(q[E] (λy:E.move_ED(y)) (λy:D.move_DE(y))
                          (λr:P E.λs:K E→E.v o), x))).
 
-The E triple is u,v,j. The [checked term](../formal/FrontierResearch/ReplyRange/Terms.lean) uses x as the unused default in the two inner moves and (p[A] x)[A] h for the final dummy. Both dummy computations involving p give bottom. Neither the child n nor an equality of the two type variables is used in this reply.
+The E triple is u,v,j. After the two maps, q[E] has type L E→D. Its final argument has type L E, so the body v o returns E. The [checked term](../formal/FrontierResearch/ReplyRange/Terms.lean) uses x as the unused default in the two inner moves and (p[A] x)[A] h for the final dummy. Both dummy computations involving p give bottom. Neither the child n nor an equality of the two type variables is used in this reply.
 
 ## Lower values
 
