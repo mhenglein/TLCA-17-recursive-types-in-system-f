@@ -422,6 +422,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the positive test handle all simple types over the bound variable?
 
+- [A106: Test the two-tag observation on an iterator section](../research/approaches/A106.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can any unrestricted encoder retain all first-map observations as well as a fresh second map?
+
 - [A107: Increasing tuple tests for requests at arbitrary carriers](../research/approaches/A107.md) (completed)
   - Owner: 17-ARBITRARY
   - Next: Can the test handle an argument from an independent outer type into the bound variable?
@@ -827,6 +831,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C101: The full H law also forces a single mixed positive binder away from the spine](../research/claims/C101.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the positive test handle all simple types over the bound variable?
+
+- [C102: A typed iterator simulation passes the union test without a common witness](../research/claims/C102.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can any unrestricted encoder retain all first-map observations as well as a fresh second map?
 
 - [C103: Both required binders go beyond simple types of every order](../research/claims/C103.md) (established)
   - Owner: 17-ARBITRARY

@@ -138,3 +138,22 @@ d7c9ce24f5d2eac705f8bc9a88bbde1583dcb7f8e47b840d7f5d218259d7ecf6  formal/Frontie
 249251fcd98d2d61f779c718c85e59377301a5bc07fe6a1d178dc84b64a47b80  formal/FrontierResearch/LayerRecovery/Signal.lean
 7506c1ae41c6a7d0934ee334faecc76b1e634afde924706a909052a96bcec306  formal/FrontierResearch/LayerRecovery/Trees.lean
 ```
+
+## Iterator section and two failures
+
+[C102](../../research/claims/C102.md) · [Review](../../reviews/iterator-section.md) · formal commit `0b911e785dab8eece702f956d5ff2fabe3b33263`. Same pinned distribution and one thread.
+
+    ./formal/check.sh
+
+PASS on the combined C099 through C104 imports. 472 audited declarations, kernel replay and fresh replay of root and all imports. All three new public exports use propext, Classical.choice and Quot.sound.
+
+```
+f2bdceba5253aa29d351d8b4fecae4905f0bf98eff911c6fd8c85471a7dc3e86  formal/FrontierResearch/IteratorSection/Alternatives.lean
+af387a9c393ca73af7da3971c0096c4d885b8d9476d5cac81c8ef08dbf7c1996  formal/FrontierResearch/IteratorSection/Controls.lean
+c605961db25c37885c689e34e6f64ab9c9dc5c6f8c50c29974eaccd43ed8225b  formal/FrontierResearch/IteratorSection/Core.lean
+b564f2013b1b73e1fbfd1d2ab90c7142eaff6c0c7f6943722cc17c6d0e1ae60a  formal/FrontierResearch/IteratorSection/Encoder.lean
+c292432eb586a7c71ba30f93df1ece67ffaefe929942794251f6fee48a0dd4ac  formal/FrontierResearch/IteratorSection/Record.lean
+bd89acc18de9106c9d594544b2f822905d9a49b445312aa9bb34727074753876  formal/FrontierResearch/IteratorSection/Section.lean
+bf5bef2d509108817bb11679ae274571934d2640ec82d8aae97430650fbb95b6  formal/FrontierResearch/IteratorSection/Single.lean
+5775364943657bc00cc050f53b7743528378f2a3bd21c526d5439b3afd9de1b8  formal/FrontierResearch/IteratorSection/Union.lean
+```

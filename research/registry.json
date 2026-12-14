@@ -4422,6 +4422,54 @@
       "reviews": [
         "reviews/layer-recovery.md"
       ]
+    },
+    {
+      "id": "A106",
+      "title": "Test the two-tag observation on an iterator section",
+      "status": "completed",
+      "path": "research/approaches/A106.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can any unrestricted encoder retain all first-map observations as well as a fresh second map?",
+      "depends_on": [
+        "C097",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "notes/iterator-section.md"
+      ],
+      "reviews": [
+        "reviews/iterator-section.md"
+      ]
+    },
+    {
+      "id": "C102",
+      "title": "A typed iterator simulation passes the union test without a common witness",
+      "status": "established",
+      "path": "research/claims/C102.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can any unrestricted encoder retain all first-map observations as well as a fresh second map?",
+      "depends_on": [
+        "A106",
+        "C097",
+        "C100",
+        "C101"
+      ],
+      "evidence": [
+        "notes/iterator-section.md",
+        "formal/FrontierResearch/IteratorSection/Section.lean",
+        "formal/FrontierResearch/IteratorSection/Encoder.lean",
+        "formal/FrontierResearch/IteratorSection/Core.lean",
+        "formal/FrontierResearch/IteratorSection/Record.lean",
+        "formal/FrontierResearch/IteratorSection/Union.lean",
+        "formal/FrontierResearch/IteratorSection/Alternatives.lean",
+        "formal/FrontierResearch/IteratorSection/Single.lean",
+        "formal/FrontierResearch/IteratorSection/Controls.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/iterator-section.md"
+      ]
     }
   ]
 }
