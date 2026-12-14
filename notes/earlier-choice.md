@@ -5,17 +5,22 @@
 ## Result
 
 [ChildRequests](child-requests.md) ruled out a specific projection.
-**No closed typed map at all** works in its place. Both for the
-Mendler iterator M and the Church iterator J, one fixed input defeats
-every such map and every typed decoder. The encoder can still give
+**No closed typed map at all** works in its place. For each of the two iterators, Mendler M and Church J, a single
+input defeats every such map and every typed decoder. The encoder can still give
 each input its own output. At M the previous choice still gives the
-iteration law. See [the theorem](../formal/FrontierResearch/EarlierChoice/Result.lean).
+iteration law. Here N(S) means [box S](../formal/FrontierResearch/EarlierChoice/Box.lean).
+See [Boundary.lost and noLaw, applied at J](../formal/FrontierResearch/EarlierChoice/Target.lean)
+and [storage at M](../formal/FrontierResearch/EarlierChoice/Result.lean).
+Only M uses the iteration example from ChildRequests.
 
 A second result applies to **any** closed finite carrier for the F
 body of [C125](../research/claims/C125.md). It must have a single
 observation that detects disjointness of arbitrary sets of bit strings
 at an earlier world but passes on the whole later frame for all such
-sets. Both iterators fail this condition. The package N(S) meets it
+sets. [required](../formal/FrontierResearch/EarlierChoice/Necessary.lean)
+derives this for every full F law. The exclusion applies to
+carriers satisfying Simple. Both iterators are Simple.
+The package N(S) meets the observation condition
 for S equal to J or M. Other constructors at N(S) are not excluded
 by this work. The general problem remains open.
 
