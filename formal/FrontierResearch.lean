@@ -1,3 +1,6 @@
+import FrontierResearch.AddressPrices.Results
+import FrontierResearch.TraceRelabeling.Result
+import FrontierResearch.ChargedTests.Result
 import FrontierResearch.MarkedObservations.Result
 import FrontierResearch.ExactResources.Results
 import FrontierResearch.FiniteObservations.Controls
@@ -3692,5 +3695,114 @@ theorem marked_packages (H : Heads) :
     transmits H (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     transmits H (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   MarkedObservations.packages H
+
+open ChargedTests in
+theorem charged_transport (w : ExactResources.Web) {s t e d} (a : Embeds 0 s t e d) :
+    ChargedTests.carries w s t e d :=
+  carriesOf w a
+
+open ChargedTests FiniteSpecialisation.Relative in
+theorem charged_full (H : MarkedObservations.Heads) {t e r} (o : Ty.ok 0 t)
+    (c : Has 0 [] e (.arr (T t) t)) (h : Has 0 [] r (Interaction.recursion t (T a)))
+    (law : Algebra.Law t e r) :
+    needs H t e (CarrierAmplification.Full.decode t r) :=
+  ChargedTests.full H o c h law
+
+open ChargedTests in
+theorem charged_padding {w : ExactResources.Web} (a : acyclic w) {p} (l : List w.D)
+    (o : ∀ q ∈ l, validClause w p q) : ¬ rigid w V (wrapped w p (ExactResources.bag l)) :=
+  impossible a l o
+
+open ChargedTests FiniteSpecialisation.Relative in
+theorem charged_contrast (k : ExactResources.Bag model.w.L) (u : k ≠ 0) (z) :
+    (∀ m : ExactResources.Policy model.w,
+      ExactResources.interp m (T V) (ExactResources.init model.w) (tiny model.w k z) ↔
+      ExactResources.interp m V (ExactResources.init model.w) (proposed model.w k z)) ∧
+    (∀ g : ExactResources.Grade model.w,
+      g.term (proposed model.w k z) = g.term (tiny model.w k z)) ∧
+    rigid model.w (T V) (tiny model.w k z) ∧ ¬ rigid model.w V (proposed model.w k z) :=
+  contrast ChargedTests.distinct u z
+
+open ChargedTests FiniteSpecialisation in
+theorem charged_packages (w : ExactResources.Web) :
+    carries w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    carries w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  ChargedTests.packages w
+
+open TraceRelabeling in
+theorem trace_uniform (w : ExactResources.Web) {s t e d} (k : Embeds 0 s t e d) :
+    uniform w s t e d :=
+  every w k
+
+open TraceRelabeling FiniteSpecialisation.Relative in
+theorem trace_full (w : ExactResources.Web) {t e r} (o : Ty.ok 0 t)
+    (c : Has 0 [] e (.arr (T t) t)) (h : Has 0 [] r (Interaction.recursion t (T a)))
+    (law : Algebra.Law t e r) :
+    uniform w (T t) t e (CarrierAmplification.Full.decode t r) :=
+  TraceRelabeling.full w o c h law
+
+open TraceRelabeling FiniteSpecialisation.Relative in
+theorem trace_collision (k u x y i z a b : Nat) (j : u ≠ k) (h : i ≠ k) (e : a ≠ b) :
+    let p := input forest (ExactResources.single k) (ExactResources.single u) (leaf x)
+      (leaf y) (ExactResources.single i) (leaf z)
+    let q := output forest (ExactResources.single k) (ExactResources.single u) (leaf x)
+      (leaf y) (ExactResources.single i) (leaf z) (leaf a) (leaf b)
+    agrees forest p q ∧ ¬ recognises forest (merge.term p) (merge.term q) ∧
+    ∀ c d, Embeds 0 (T Jty) Jty c d → ¬ ExactResources.trace forest c d p q :=
+  TraceRelabeling.witness k u x y i z a b j h e
+
+open TraceRelabeling in
+theorem trace_resistant {v : ExactResources.Web} (m : Link forest v) (k u x y i z j) :
+    agrees v (m.term (input forest k u x y i (leaf z)))
+      (m.term (output forest k u x y i (leaf z) (ask forest (leaf z) (leaf z)) (leaf j))) :=
+  resistant m k u x y i z j
+
+open TraceRelabeling FiniteSpecialisation in
+theorem trace_packages (w : ExactResources.Web) :
+    uniform w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    uniform w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  TraceRelabeling.packages w
+
+open AddressPrices in
+theorem raw_preserved {w : ExactResources.Web} {R : Type} [ExactResources.Cost R]
+    (b : Reading w R) {e d p q} (h : ExactResources.trace w e d p q) : b.obs p = b.obs q :=
+  bothWays b h
+
+open AddressPrices in
+theorem raw_forced {k u x y p a e d} (j : x ≠ y)
+    (r : freeFor k u x y p) (s : freeFor k u x y a) (t : witnessed k u x y p a e d) :
+    same p a :=
+  necessary j r s t
+
+open AddressPrices TraceRelabeling in
+theorem raw_excluded (k u i x y z j : Nat) (e d : Tm) :
+    ¬ ExactResources.trace forest e d
+      (input forest (ExactResources.single k) (ExactResources.single u) (leaf x) (leaf y) (ExactResources.single i) (leaf z))
+      (output forest (ExactResources.single k) (ExactResources.single u) (leaf x) (leaf y) (ExactResources.single i) (leaf z)
+        (ask forest (leaf z) (leaf z)) (leaf j)) :=
+  AddressPrices.excluded _ _ _ _ _ _ _ _ _
+
+open AddressPrices TraceRelabeling in
+theorem raw_repairs (k u i x y z : Nat) (n : x ≠ z) :
+    let p := start forest (ExactResources.single i) (leaf z)
+    let q := require forest (ExactResources.single u) (leaf x)
+    (survives (source forest k u (leaf x) (leaf y) p)
+      (target forest k u (leaf x) (leaf y) p (stored forest p))) ∧
+    (survives (source forest k u (leaf x) (leaf y) p)
+      (target forest k u (leaf x) (leaf y) p (stored forest q))) ∧
+    ¬ same p (stored forest q) :=
+  ⟨old _ _ _ _ _ _,recent _ _ _ _ _ _,notSame _ _ _ _ n⟩
+
+open AddressPrices FiniteSpecialisation.Relative in
+theorem raw_full (w : ExactResources.Web) {t e r} (o : Ty.ok 0 t)
+    (c : Has 0 [] e (.arr (T t) t)) (h : Has 0 [] r (Interaction.recursion t (T a)))
+    (law : Algebra.Law t e r) :
+    carries w e (CarrierAmplification.Full.decode t r) :=
+  AddressPrices.full w o c h law
+
+open AddressPrices FiniteSpecialisation in
+theorem raw_packages (w : ExactResources.Web) :
+    carries w Joint.make Joint.decode ∧ carries w Binary.make Binary.decode :=
+  AddressPrices.packages w
 
 end FrontierResearch.StageTests

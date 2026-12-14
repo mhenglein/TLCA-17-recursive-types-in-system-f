@@ -513,3 +513,79 @@ a4bf2f2ea4e6fcf199f46de3ecabbd6ea48fb2f06525073396ded32a1bf769f0  formal/Frontie
 272a6b6aa9966645e58345302b1b262c6543748c38adfd879307d5f6d32db7b0  formal/FrontierResearch/MarkedObservations/Typing.lean
 3ec2abbc8f7fcfa68de65fe8dfff829067920f49cc2af7cef167676b55ed758f  formal/FrontierResearch/MarkedObservations/Universal.lean
 ```
+
+## Charging every occurrence
+
+[C119](../../research/claims/C119.md) · [Review](../../reviews/charged-tests.md) · formal commit `5399dd3df55dd61702b824b61a9856c82f93e0e2`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 546 audited declarations, kernel replay and fresh replay of the root and imports passed. The five additions use propext, Classical.choice and Quot.sound only. The ordinary Boolean compilation, unpadded repair and Church simulation are outside this audit.
+
+```
+9dcf81146dc6c72dc20bcc996c68ba14264da0a8df7c1d27c67557ff27a4e92d  formal/FrontierResearch/ChargedTests/Acyclic.lean
+ea35bf6e771e7f22c5f08b52e6f6fa9a79b222a1a791a3f4f62b58e40ae97822  formal/FrontierResearch/ChargedTests/Balance.lean
+f45546442d880a9a4b78168c348dc18c913b061757a1e0e6fa03a2f88739921a  formal/FrontierResearch/ChargedTests/Boolean.lean
+8dc0e22b0832d525891cfc1deea008b430a20ed595415fdf074b0bd4a987bb50  formal/FrontierResearch/ChargedTests/Chain.lean
+8d9ed2a05aaa77e71536dcd22caffc426c403d284ff7a790099a6cd5256ace2a  formal/FrontierResearch/ChargedTests/Literals.lean
+538a8010fd8d4b76de21b15c34155ceccd1254e61fd1a34bd47897a22579fbfd  formal/FrontierResearch/ChargedTests/Menu.lean
+d72c15d968a8507def96ebe2e353de233d1e85ed1809b4760643084bb1c88c4f  formal/FrontierResearch/ChargedTests/Pad.lean
+6a985c5004b65f91f6a3de4bafa37146903fa3cba7c0b1f13f5a5a4afa81b445  formal/FrontierResearch/ChargedTests/Rates.lean
+7a2b69ad64494c66ad354433583bd70c7ab93ff7e60a1519c9299ecdaa539a24  formal/FrontierResearch/ChargedTests/Result.lean
+6280e74c4e276ac9cf4ea9878b2372b90f901e18c1632f5adce5853a1e1be199  formal/FrontierResearch/ChargedTests/Shift.lean
+27002eddc65981d90c8829e484d32ec97743ff3d4d97bdc7a3e1acc08af2046a  formal/FrontierResearch/ChargedTests/Translation.lean
+d69ba1c2850be234a0b7ef924d73fb38a6e646eb46efc6621feccad976e0c836  formal/FrontierResearch/ChargedTests/Transport.lean
+027ed3c12c592787dfcb09dd53d3a8b68a7a61cc75f52e33cb9c8b8afc4dc32e  formal/FrontierResearch/ChargedTests/Typing.lean
+```
+
+## Identification of trace addresses
+
+[C120](../../research/claims/C120.md) · [Review](../../reviews/trace-relabeling.md) · formal commit `678e167a3225b80b659d4e4c5d77ef0f4d401e39`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 551 audited declarations, kernel replay and fresh replay of the root and imports passed. The five new declarations use propext, Classical.choice and Quot.sound only.
+
+```
+e9ec6889c317638ae18160bad35aef735bda97a8a7dbeefef58321568625f48d  formal/FrontierResearch/TraceRelabeling/Action.lean
+12cc7b41d87bc94fe2a985e5c987b7e3ec4a88a5527756fd7809299d1d114aea  formal/FrontierResearch/TraceRelabeling/Bags.lean
+c31fc06793b61260d67e5a29c1aac7d6ad1062a30eb21a30eb22181e5144ce67  formal/FrontierResearch/TraceRelabeling/Collision.lean
+e060ff79735e21ed8c1da1285741615ddb744810eeb93c2f926cf576bb367bf3  formal/FrontierResearch/TraceRelabeling/Fold.lean
+36b3472e5256755b1fb174adc8c78bc350e8f58dc9ebf872168672ca0ce1cd36  formal/FrontierResearch/TraceRelabeling/Forest.lean
+574fa934e7094f24d88d3d7d17f840465d73e6f7d12935395f0b55121ec9d4e5  formal/FrontierResearch/TraceRelabeling/Link.lean
+ae38d9298b6f7aa10a38620205d57c325976d2aaf32ee17080fbf88237e20511  formal/FrontierResearch/TraceRelabeling/Ranked.lean
+5220c5cf085c30d6801260e7cac6c92624629b2ff0b6f5b9fbf72d1eeafdc2d7  formal/FrontierResearch/TraceRelabeling/Result.lean
+660a8e102f296ac8f5059318523c9bf2f394131fbfa23dfd037eaafe1b64dc6c  formal/FrontierResearch/TraceRelabeling/Step.lean
+f6a6cfc9fc7649fb22404dc5b1854b2f2b329a26407feba639d5641bbbb65b37  formal/FrontierResearch/TraceRelabeling/Test.lean
+5822c37e62bfeba34e3f410afacef82eb5886529fbfb119b30ea5c80e7352118  formal/FrontierResearch/TraceRelabeling/Two.lean
+ba57158a0cc422bd7784ba8c6fe749d0ddfa83657fa6e023469ef52f457dc099  formal/FrontierResearch/TraceRelabeling/Uniform.lean
+```
+
+## Prices through unrestricted variables
+
+[C121](../../research/claims/C121.md) · [Review](../../reviews/address-prices.md) · formal commit `9259a95c37e540fed0fb805946eae41fb67a883f`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 557 audited declarations, kernel replay and fresh replay of the root and imports passed. The six new declarations use propext and Quot.sound. All except raw_preserved also use Classical.choice. The preliminary export build had a syntax error in two local opens. Qualifying the name and rebuilding resolved it before committing.
+
+```
+65a7548d85eb32ba5f4010363d63a0bc86be2dcde957c87b7d7cd43117041b97  formal/FrontierResearch/AddressPrices/Choice.lean
+1d1deffe0a0c51e52ecfefefe651d3c9ad18816efe913bb9ee5ea24e7dc15eb0  formal/FrontierResearch/AddressPrices/Diagram.lean
+c6cbf4aaf345ab08ceed6902a3773acfb6c0543af0b0d69839c3c8f167bfeec9  formal/FrontierResearch/AddressPrices/Forest.lean
+1b411ade820cec215f16544944d7806915e633794a467124622197dd3f0e59c3  formal/FrontierResearch/AddressPrices/Fresh.lean
+7060a557534a5d68d8c4f5b5fee087756ba128a45cc3f1e927445822b5aa470e  formal/FrontierResearch/AddressPrices/Lift.lean
+6db45cceb54bccd66179613fde73cf6bc62fe1f4c0e07c7c3cb32bbb45c51808  formal/FrontierResearch/AddressPrices/Meaning.lean
+fe8a32cc32cb0742a88d5bb6310806a6c2a2b466bc989d2d14e4bae86c3f5044  formal/FrontierResearch/AddressPrices/Probe.lean
+ea79f00d9d23bbc078208831f098bab1109df781f4e8b88965590f8e9f4e7868  formal/FrontierResearch/AddressPrices/Pullback.lean
+516e7cd1d74a5c9862c57516119eea04d7f1617399c3064ea1d850af6b0c3451  formal/FrontierResearch/AddressPrices/Repairs.lean
+e8c01e6b6d91d3fef8f24408cc261ca9b3795492e9f83cf68d2fd655e263e86e  formal/FrontierResearch/AddressPrices/Results.lean
+d333ef5f5a813fac79c36b339f2eefc9057712c66befa9d3893eab85f434db77  formal/FrontierResearch/AddressPrices/Spine.lean
+1e4eef22473606bacc52f34b8ea4145a6a906ff387eeca47503ff920f18a2ed5  formal/FrontierResearch/AddressPrices/Support.lean
+```
