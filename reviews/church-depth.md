@@ -73,3 +73,10 @@ The example for an arbitrary Q in [the audit](../results/church-depth/Audit.lean
 instead applies `everyDecoder` with its trace-chain premise.
 The same review confirmed that the unrestricted upper bound was
 needed to exclude every decoder.
+
+A separate read at 34c428ccbec41e3447ceb2facfbbb8f2b7f20d1e
+checked Supply, Direction, Post and Reduce. In particular the
+bound works for arbitrary webs, costs, environments and input
+events. The slot calculation and both directions through each
+domain were checked against the actual D action. No hidden
+typing or closure premise was found in that bound.

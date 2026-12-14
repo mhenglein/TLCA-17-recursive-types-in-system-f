@@ -35,3 +35,20 @@ because the arithmetic tactic did not identify the indices
 written as sums with numeral indices. The audit now rewrites
 at explicit indices and checks the resulting integer equality.
 No theorem changed in this fix.
+
+**Combined PASS.** The supplemental script with the Church
+entry added to [the list](../rigid/check.sh) completed 1,277
+build jobs. The fifteen audits covered 4,516 declarations in
+277 modules. Fresh kernel replay of RigidCombined with the
+default library passed. This build reused dependencies. The
+standalone clone above built its dependencies from source.
+
+**Research PASS.** At af115dabeef499d319047983e5422af7eec0718c,
+the two research commands passed 43 tests and E001 through
+E004 with 43, 84, 63 and 190 checks. The second command used
+a fresh checkout. Its optional formal step was NOT RUN. Lean
+checks ran separately. The repository checker reports the 277
+supplemental modules outside its default import roots and the
+existing length of STATE.md. These modules are included in the
+joint check above. The review and verification addenda do not
+change any Lean file or build script.
