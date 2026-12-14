@@ -804,3 +804,36 @@ f97703fdc729dff1cae97481f5bc261f2e6beb8ff70735fa084860ada7d5e8f2  formal/Frontie
 430663ac32447cd5cc4746d396e3aac868a26ee842c023f0894c4332d1785a35  formal/FrontierResearch/TraceSubsets/Thin.lean
 5e2acca96e46e9b3deeca3672eaa00faa7aa908c00db6840c4019ae1974a7e5e  formal/FrontierResearch/TraceSubsets/Watch.lean
 ```
+
+## Policy-independent child observations and joint demands
+
+[C130](../../research/claims/C130.md) · [Review](../../reviews/child-choices.md) · formal commit `17ef598e93998d2c9dbf3c2add368ff2a9a77ab6`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS at v4.33.1 for 649 audited declarations, kernel replay and fresh replay of the root and all imports. The thirteen new declarations report propext, Classical.choice and Quot.sound. The identity split used as a boundary check in the note is an ordinary argument.
+
+```
+276f1fa52875c1fccdb6a142cfcd24e1063288eae7468d4d467bac5ffeb623b7  formal/FrontierResearch/ChildChoices/Balance.lean
+d2824ede10ebf71e6c8d7da7f7e8cd71861a4113bb9296598e0923e5f3b6786f  formal/FrontierResearch/ChildChoices/Canonical.lean
+31f9ca886546d71c2968443a53b5e0d3047fbf6256000a21303d5631b0055214  formal/FrontierResearch/ChildChoices/Copy.lean
+ab1e59884a57b7f1eb1344e16f978edbafe71e15412850f1023652ac8b5e7973  formal/FrontierResearch/ChildChoices/Cost.lean
+84299f0629730632e92659f94d35329c6d71c0d52f31ff38d6f63d7ccc8158d2  formal/FrontierResearch/ChildChoices/Cover.lean
+1c0f95a93109723e049965c41bfe98b2a462d7407452cbe095b47a6802cddfd8  formal/FrontierResearch/ChildChoices/Drive.lean
+88f277d1c6b34e5ffc70e86ad0de6a17b7434933332d2c5c63aecab1435fda23  formal/FrontierResearch/ChildChoices/Identity.lean
+bd91321882b75b98f9b0b0f72e367e0280c24333ebf5453b15e1bb45eb4bc3d4  formal/FrontierResearch/ChildChoices/Joint.lean
+14298dc2333be5109f5093a2b870195e006682f2a365f0ede8e39c7bdbd023fc  formal/FrontierResearch/ChildChoices/Maps.lean
+ae3bc5e944b202e86049a0cacf362184db053a4299713cd4387f154d2a8b4aae  formal/FrontierResearch/ChildChoices/Matrix.lean
+5aaec15cb704ee81aeddfc5c1f4d75fd1b73d0b3fc117224b1e823f5ba299c17  formal/FrontierResearch/ChildChoices/Menu.lean
+d0d04a17f5b74fbfbb4c340bed11a50252d96fbb44338917dbd030db451b24a9  formal/FrontierResearch/ChildChoices/Reflect.lean
+79b471a29dcc3e32d8d0f53f6cb925b8afa4c2fefe7d75d49e477e6c4b37f95f  formal/FrontierResearch/ChildChoices/Results.lean
+7b5097133f1851c5072e790cd0675cd3baeee8f165b8f7a819f83fa55e1fdd7f  formal/FrontierResearch/ChildChoices/Selection.lean
+491308d12d516ded655f0fde68b94ea2cd6f4905ad53e4b20eb9f958a9189a9e  formal/FrontierResearch/ChildChoices/Signals.lean
+a0f23725208c92635b5516983e0012b6b8c324da464e4dab62ef6e7321f9c281  formal/FrontierResearch/ChildChoices/Square.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS for 35 tests and E001 through E004. The organizational command omits Lean, which passed separately above.

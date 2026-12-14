@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[One observation of the encoder must preserve every child verdict](research/claims/C130.md).** Its arguments are fixed before the policy is chosen. A single demand in a proper domain must vary with both row and child. Can such a domain be forced to preserve the entire test?
+
 **[One H binder must observe the entire selected set and its single deletions](research/claims/C129.md).** Each selected trace supplies its own return on one common test. A raw example can imitate the verdicts with a merged map. Can the same typed programs also preserve every test on the child?
 
 **[One negative binder must see every trial and part of the actual H encoding](research/claims/C128.md).** A whole value changes verdict while every finite part passes both tests. Another type exhibits the same pattern. Can a payload force the part seen there to be infinite?
