@@ -126,7 +126,6 @@ def bound_use(term, var, bound=()):
     return any(bound_use(a, var, bound) for a in term[1:] if isinstance(a, tuple))
 
 
-
 # Translate a type application to an application with an extra witness.
 # A variable forwards its witness. A compound uses its site's label.
 def lift(a):
@@ -151,7 +150,7 @@ def mark(t, label, env):
         return ('gen', a, lam(('T', a), lambda v: mark(t[2], label, env | {a: v})))
     ensure(op == 'at', 'bad term')
     a = t[2]
-    witness = env[a[1]] if a[0] == 'T' else at(label, lift(a))
+    witness = env[a[1]] if a[0] == 'T' else at(label(a), lift(a))
     return at(mark(t[1], label, env), lift(a), witness)
 
 
@@ -163,7 +162,7 @@ def origins(t, it, r, tail):
     local = {a: lift(b) for a, b in ctx.items()}
     local.update(fromH=f.O, fromC=f.O, d=Y)
     carrier = lift(N)
-    value = mark(nf(t), cmark, env)
+    value = mark(nf(t), lambda _: cmark, env)
 
     def expect(a, b, label):
         for u in (a, b):
@@ -172,14 +171,50 @@ def origins(t, it, r, tail):
         ensure(alpha(nf(a)) == alpha(nf(b)), label + ' result')
         f.passed(label)
 
-    m = mark(nf(it), hmark, env)
+    m = mark(nf(it), lambda _: hmark, env)
     expect(call(m, value), at(k, carrier, at(cmark, carrier), m, p),
            'iterator gets its instance from C and returns itself')
-    tagged = mark(nf(r), hmark, env)
+    tagged = mark(nf(r), lambda _: hmark, env)
     out = nf(call(tagged, value))
-    residual = mark(nf(tail), hmark, env)
+    residual = mark(nf(tail), lambda _: hmark, env)
     expect(out, at(s, carrier, at(hmark, carrier), identity(carrier), residual, p),
            'relay gets its instance from the observer')
+
+    # Substitute in the translated context. The new variable v has no
+    # source counterpart. The resulting call uses the observer's label.
+    l = ('v', 'l')
+    local['l'] = arr(Y, Y)
+    step = gen(lambda u: lam(u, lambda v: lam(arr(u, carrier), lambda _:
+        lam(arr(u, Y), lambda b: lam(lift(P(u)), lambda _: call(l, call(b, v)))))))
+    ensure(alpha(f.infer(step, types, local)) == alpha(local['s']), 'translated step')
+    expect(f.sub(call(tagged, value), 's', step),
+           call(l, call(f.sub(residual, 's', step), at(hmark, carrier))),
+           'arbitrary translated step receives the original label')
+
+    # Adversarial reductions. The mark depends on the original operand only.
+    # An incoming [N] has a different label from a body site [X -> X].
+    o, join, sink = [('v', name) for name in ('oracle', 'join', 'sink')]
+    local.update(oracle=lift(all_t(lambda _: Y)), join=arr(Y, Y, Y), sink=arr(carrier, Y))
+
+    def source(a):
+        return cmark if alpha(a) == alpha(N) else hmark
+
+    exposed = at(o, carrier, at(cmark, carrier))
+    expect(mark(at(gen(lambda u: at(o, u)), N), source, env), exposed,
+           'variable forwards the incoming label')
+    a = arr(carrier, carrier)
+    pattern = mark(at(gen(lambda u: at(o, arr(u, u))), N), source, env)
+    expect(pattern, at(o, a, at(hmark, a)), 'compound keeps the body label')
+    ensure(alpha(nf(pattern)) != alpha(at(o, a, at(cmark, a))), 'marks collapsed')
+    duplicate = call(lam(Y, lambda u: call(join, u, u)), at(o, N))
+    expect(mark(duplicate, source, env), call(join, exposed, exposed),
+           'two outputs share one original label')
+    erase = call(lam(Id, lambda i: call(sink, at(i, N, x))), gen(identity))
+    expect(mark(erase, source, env), call(sink, x), 'a labelled use can disappear')
+    eta = mark(gen(lambda u: at(o, u)), source, env)
+    ensure(alpha(f.infer(eta, types, local)) == alpha(local['oracle']), 'eta typing')
+    ensure(nf(eta) == o, 'type eta')
+    f.passed('type eta removes the extra witness by term eta')
 
 
 def test():
