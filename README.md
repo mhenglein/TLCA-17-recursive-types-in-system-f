@@ -10,6 +10,8 @@
 
 **[All selected answers still miss a fresh answer](notes/selected-answers.md).** At any carrier, a program given only these answers about an arbitrary h cannot recover h x for a fresh child x. [Lean proof](formal/FrontierResearch/SelectedAnswers/Recovery.lean) · [Scope](research/claims/C084.md). Even [the actual recursive answer](notes/actual-answers.md) cannot be recovered this way if the step is hidden. [Conditional theorem](research/claims/C085.md) · [Lean proof](formal/FrontierResearch/ActualAnswers/Actual.lean).
 
+**[How much of the step is enough?](notes/restricted-step.md)** A program can use the step repeatedly, at any type. With [only a forward map](formal/FrontierResearch/RestrictedStep/Head.lean) in the specified interface it cannot reproduce the open rule. Adding [a reverse map](formal/FrontierResearch/RestrictedStep/Reverse.lean) recovers the entire step. [Exact scope](research/claims/C086.md).
+
 ## What changed
 
 - [One test rules out finite combinations of whole child calls](notes/combined-calls.md) in a specified constructor field, under [two restrictions](research/claims/C081.md). [Lean proof](formal/FrontierResearch/CombinedCalls/Admission.lean). [One closed term](notes/literal-test.md) explains a limit of this method. [Scope](research/claims/C082.md) · [Lean proof](formal/FrontierResearch/LiteralTest/Equivalence.lean).

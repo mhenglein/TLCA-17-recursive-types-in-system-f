@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dd9cc72fb93cba81430b19b20b81757f95af501c) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/85db42685b72fde6769730545c6f96516b3492ed) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C085](../research/claims/C085.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C086](../research/claims/C086.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -459,6 +459,29 @@ e2132485e42c7747e0b35120ac755bcde53d3f3ac23dc6d3f964159443d2b65a  formal/Frontie
 2087b1cc47c0ab47466025ea0be1aefe09ce2822001d6e39d30947cb943287a1  formal/FrontierResearch/ActualAnswers/Observation.lean
 f67c9c63f875059dfe6ed52c1b38cd4b217999f40f2f40a1ec6ee083a9e859ae  formal/FrontierResearch/ActualAnswers/Typing.lean
 2f5cac82e85a12bf0547c299b89f62ad3da92d4a3ac6e584006fe367f17728af  formal/FrontierResearch/SelectedAnswers/Typing.lean
+```
+
+### Restricted first maps
+
+[Release #92](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/92#issuecomment-7688239749) at [bbfea60](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/bbfea60df6911d328cb328e04cef49b5a3bb68de) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/85db42685b72fde6769730545c6f96516b3492ed) · [Review](../reviews/recursive-call.md#restricted-first-maps) · [Public verification](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
+
+PASS on Lean 4.33.1 in the clean verification clone advanced from [dd9cc72](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dd9cc72fb93cba81430b19b20b81757f95af501c). The eight focused modules compiled separately. I checked the nine release digests and ran `lake build +FrontierResearch` in `formal/` with `LEAN_NUM_THREADS=1`. The root and new modules built. The exact audit from `lake env lean -j1 AxiomAudit.lean` matched **414** declarations, with no sorryAx. Three use no axioms, 12 use propext alone, 50 use propext and Quot.sound, and 349 also use Classical.choice. The two new controls `restricted_examples` and `identity_fails` are in the third group. The other six additions are in the last group. `lake env leanchecker --fresh FrontierResearch` passed. The tree stayed clean.
+
+The initial adapter proof tried to cancel two weakenings directly. The inner lift was at the wrong index. [Reverse](../formal/FrontierResearch/RestrictedStep/Reverse.lean) now commutes the lifts before cancellation. The forward example and failed identity test exercise both sides of the range restriction. No full pair is exhibited.
+
+```text
+0f3fdf0c3271f296581638f6a63d0a9c91fa0cf4ccd508da5dea4189461a6b10  formal/FrontierResearch.lean
+f74c671c2f27f240254919a9e2e5c5af87ffe4776cc061d70c179e3ac87e4da1  formal/AxiomAudit.lean
+dac4b5989fc8c808754b4d0869a68fcf8513aacf2fcd4e70789beb84c4aee5b1  formal/audit.json
+6301f550e1be7be43759c82c5145ea0723927ad0e84378f9a7e94d00783c07fc  notes/restricted-step.md
+e245dcdcc8b05432939e29e9a36ae1b248194ea11b5b03e005f31848f64756db  formal/FrontierResearch/RestrictedStep/Answers.lean
+566054348e30fad8ad33fb8f0fb3eab9c6adf907dbc5642d82a9d045ed9be58a  formal/FrontierResearch/RestrictedStep/Controls.lean
+21c02109a635a8901611840ed9dc5406401b645124d809b41fdb5b4b8eeaf831  formal/FrontierResearch/RestrictedStep/Head.lean
+0e15c386958d24511d42232b9271fb123f4828bb3bf7175678d1a70364d8e4f6  formal/FrontierResearch/RestrictedStep/Interface.lean
+e1cadf251c00ac36cd8261abd9c8b400fbb3de9779b1ead54b3588720d382364  formal/FrontierResearch/RestrictedStep/Pass.lean
+88b8d2037b65cf38428a19ea669775b61c1f0157c68f611178c186d5e527f556  formal/FrontierResearch/RestrictedStep/Pulse.lean
+fa806949beb842c3c8390c42778dbbba67830dd13cdb13a1e2b0673e45ad3589  formal/FrontierResearch/RestrictedStep/Reverse.lean
+a073381f8248c7dcf93d22bcb926e77ddc25dbb123a0d57abeb8872cf0bd45ae  formal/FrontierResearch/RestrictedStep/Typing.lean
 ```
 
 ### Additional files outside the root

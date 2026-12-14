@@ -46,7 +46,9 @@
 
 [C085](research/claims/C085.md) covers the actual function R[Y] g of any putative full pair. The step g must be hidden except through the selected answers. If g is available directly the program can form R[Y] g itself. This is a necessary condition, with no general exclusion of carriers or constructors.
 
-**Next question for 17-AV.** [Issue 92](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/92) allows access to g with arbitrary constant first maps. Test whether this still forces a contradiction by taking the answer predicate to be the interpretation of T.
+**Access to the step.** [C086](research/claims/C086.md) allows arbitrary uses of the step with a constant first map or one built from a polymorphic function with a forward map. Neither suffices to reproduce the open head, even before assuming recursion. Adding a reverse map recovers g. We have no reason to require a general implementation to use either restriction.
+
+**Next question for 17-AV.** [Issue 93](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/93) asks whether a program given all selected answers can form h (p[T→Y] h) for a fresh h. Here the payload itself receives the recursive function.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

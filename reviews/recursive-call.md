@@ -38,6 +38,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#89](../research/claims/C083.md) | The same call works for every selected child with the identity and payload unchanged. | The second step argument has domain Sel, not X. A fresh variable cannot be selected from variable p. |
 | [#90](../research/claims/C084.md) | A typed program can use all selected answers together. | It cannot return h x for arbitrary h given only this access to h. A particular recursive function is a separate case. |
 | [#91](../research/claims/C085.md) | A full pair would have to preserve the actual call at x. | All selected answers alone cannot supply it. The argument assumes no separate access to g. |
+| [#92](../research/claims/C086.md) | At any carrier give the program access to g in one of three ways. | Constant and forward first maps fail. A reverse map restores g. A general recursor need not use either restriction. |
 
 ### Fresh versus fixed answers
 
@@ -242,6 +243,16 @@ I compared both root statements against [C080](../research/claims/C080.md). The 
 **Source reading.** The independent Lean reader checked that [depends](../formal/FrontierResearch/ActualAnswers/Observation.lean) makes the denotation of the closed R independent of the supplied input. The open law applies to both the bottom graph and the test point of P T. No System F term for the latter is needed. The controls and the [typing proof](../formal/FrontierResearch/ActualAnswers/Typing.lean) preserve the context g,x,p,Γ with p shifted to 3 under the selector binder. The only change to the earlier shift lemma makes it public. The reader confirmed that the two [controls](../formal/FrontierResearch/ActualAnswers/Controls.lean) cover a selected child and direct access to g at a recursor type with an inhabitant that fails the law. This reading involved no build.
 
 **Ordinary reading.** Before opening any Lean files the other reader obtained H ⊥ = ⊥ by monotonicity and H (C w) ≠ ⊥ by external observation. The reader emphasized that the step may have an untyped graph value, so it would be invalid to apply the typing theorem to R at this step. Two details matter in using that reading. The [step](../formal/FrontierResearch/Algebra/Step.lean) uses the first map f on the observation. It disappears only at f = id in the open law. Also we reuse the reasoning of #90 after proving the two values of H. Direct substitution into its nonconversion would be invalid. Both readers retained the qualification that the program lacks separate access to g.
+
+## Restricted first maps
+
+14 December 2026 · [#92](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/92#issuecomment-7688239749) · [Release bbfea60](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/bbfea60df6911d328cb328e04cef49b5a3bb68de) · [Claim](../research/claims/C086.md)
+
+**Ordinary reading.** A reader reconstructed the three results from the [original question](https://tlca.di.unito.it/opltlca/problem17.pdf), [contract](../research/problem.md) and [proof note](../notes/restricted-step.md) before consulting Lean. PASS. The reader checked rejection of ground for arbitrary T, the total predicate at the inner binder, repeated queries and both choices of p. In the first comparison the observer ignores h. Only the second theorem needs the law, with the same H at both inputs. The third uses the reverse argument followed by the two η rules. The reader also pointed out that giving the program an unrestricted map X→T would defeat the range test immediately at X = T.
+
+**Lean reading.** A separate reader checked the types, weakening across Y, the order of variables and the use of the unrestricted interpretation at the forward binder. The observation step is a closed graph. Its typing is never assumed. The reader checked both arguments in [Answers](../formal/FrontierResearch/RestrictedStep/Answers.lean) and the conversion and typing of [the reverse adapter](../formal/FrontierResearch/RestrictedStep/Reverse.lean). The [example](../formal/FrontierResearch/RestrictedStep/Controls.lean) can store both values. At X = T→T the unrestricted map λz.z x need not satisfy the range test. This limits the method.
+
+**Clarification.** The reader asked to distinguish H (C ⊥) = ⊥ from H ⊥ = ⊥ in the [ordinary proof](../notes/restricted-step.md#the-actual-call). The former follows by evaluating the law. The latter follows since ⊥ is below C ⊥ and application is monotone. [The lemma `strict`](../formal/FrontierResearch/RestrictedStep/Pulse.lean) proves this implication directly by transporting a finite test. No equality of the two inputs is assumed. The direct exclusion requires the proposed factorization. Neither reader derives that hypothesis for arbitrary recursors.
 
 ## Fresh field readings
 
