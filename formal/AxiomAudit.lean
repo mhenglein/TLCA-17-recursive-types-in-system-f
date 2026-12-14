@@ -400,3 +400,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.selected_typing
 #print axioms FrontierResearch.StageTests.selected_reader
 #print axioms FrontierResearch.StageTests.selected_controls
+#print axioms FrontierResearch.StageTests.actual_hidden
+#print axioms FrontierResearch.StageTests.actual_observations
+#print axioms FrontierResearch.StageTests.actual_typing
+#print axioms FrontierResearch.StageTests.actual_visible
+#print axioms FrontierResearch.StageTests.actual_controls

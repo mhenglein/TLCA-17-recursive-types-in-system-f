@@ -1,3 +1,4 @@
+import FrontierResearch.ActualAnswers.Controls
 import FrontierResearch.SelectedAnswers.Controls
 import FrontierResearch.LiteralTest.Control
 import FrontierResearch.CombinedCalls.Admission
@@ -2698,5 +2699,49 @@ theorem selected_controls :
     Has 2 Δ again Y ∧ Conv again target ∧
     Has 2 Δ (app visible (offer (P Y) Z)) Y ∧ Conv (app visible (offer (P Y) Z)) target :=
   controls
+
+open SelectedCalls (Sel) in
+open SelectedAnswers (Y) in
+theorem actual_hidden {n t c r m Γ} (hc : Has n [] c (.arr (P t) t))
+    (hr : Has n [] r (RType t)) (law : Algebra.Law t c r)
+    (hm : Has (n+1) (t.liftAt 0 :: P (t.liftAt 0) :: Γ) m (.arr (.arr Sel Y) Y)) :
+    ¬ Conv (ActualAnswers.left r m (t.liftAt 0)) (ActualAnswers.right r) :=
+  ActualAnswers.impossible hc hr law hm
+
+open ActualAnswers in
+theorem actual_observations {n t c r} (hc : Has n [] c (.arr (P t) t))
+    (hr : Has n [] r (RType t)) (law : Algebra.Law t c r) :
+    Tags.holds Tags.codes Tags.Boundary.onlyZero t SelectedCalls.unrestricted
+      (input c (probe t)) ∧
+    Tags.ap (call t r) Tags.bot = Tags.bot ∧
+    Tags.ap (call t r) (input c (probe t)) ≠ Tags.bot :=
+  ⟨admitted hc,strict hr law,visible hr law⟩
+
+open SelectedCalls (Sel) in
+open SelectedAnswers (Y) in
+open ActualAnswers in
+theorem actual_typing {n t r m Γ} (ht : Ty.ok n t) (hr : Has n [] r (RType t))
+    (hm : Has (n+1) (t.liftAt 0 :: P (t.liftAt 0) :: Γ) m (.arr (.arr Sel Y) Y)) :
+    let u := t.liftAt 0
+    let Δ := context u Γ
+    Has (n+1) Δ (available r u) (.arr Sel Y) ∧
+    Has (n+1) Δ (left r m u) Y ∧ Has (n+1) Δ (right r) Y :=
+  ActualAnswers.typed ht hr hm
+
+open ActualAnswers in
+theorem actual_visible {n t r} (hr : Has n [] r (RType t)) (Γ) (v : Tm) :
+    Has (n+1) (context (t.liftAt 0) Γ) (direct r)
+      (.arr (.arr SelectedCalls.Sel SelectedAnswers.Y) SelectedAnswers.Y) ∧
+    Conv (app (direct r) v) (right r) :=
+  visibleStep hr Γ v
+
+open FiniteSpecialisation.Joint ActualAnswers in
+theorem actual_controls :
+    Has 0 [] Probes.control (RType N) ∧
+    Has 1 [N,F17.P N] SelectedAnswers.follow (.arr (.arr SelectedCalls.Sel SelectedAnswers.Y) SelectedAnswers.Y) ∧
+    Has 1 (context N []) ask SelectedAnswers.Y ∧ Has 1 (context N []) chosen SelectedAnswers.Y ∧
+    Conv ask chosen ∧ Has 1 (context N []) shown SelectedAnswers.Y ∧
+    Conv shown (right Probes.control) ∧ ¬ Algebra.Law N make Probes.control :=
+  ActualAnswers.controls
 
 end FrontierResearch.StageTests
