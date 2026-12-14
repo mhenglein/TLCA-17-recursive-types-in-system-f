@@ -1,12 +1,12 @@
 # TLCA 17 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/ba6946c62218a08819a0ed4b24407d47b4afc8ae) · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/584ab4092978759daffea69c3ebd4152e3eb40cd)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/db10d59d581b7224e95f41c37ff241f171518be2) · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/0ff6947ab6ea633b509d5f08cad1f784924489cf)
 
-Main includes the verified work through `f55df004146f3e56a0ee8ebcbe61b8f0c5d079c1` and supersedes the earlier draft for those results. This snapshot uses research revision `f55df004146f3e56a0ee8ebcbe61b8f0c5d079c1` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `fd6fa213d653edbcd67f2ee75088c7b3d305f98f` and supersedes the earlier draft for those results. This snapshot uses research revision `1d19895dc107664b1440077f90e63473c79c1c9d`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-C118 forces shared names on branches, but the continuation example allows sharing. Test whether the simulated answer must pay for the demands it makes. Check this against actual recovery and continuation examples before using the new ChargedTests modules as an obstruction. TLCA 17 remains open.
+C121 requires agreement of price sets under the stated freshness hypotheses. Compare requests across the same two program traces, including structured returns. Audit the paired trace modules and test the positive controls. Neither surviving address gives an actual representation.
 
 ## Verification
 
@@ -20,8 +20,19 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/FrontierResearch/ChargedTests/Menu.lean`
-- `formal/FrontierResearch/ChargedTests/Shift.lean`
-- `formal/FrontierResearch/ChargedTests/Transport.lean`
-- `formal/FrontierResearch/ChargedTests/Typing.lean`
-- `notes/charged-tests.md`
+- `formal/AxiomAudit.lean`
+- `formal/FrontierResearch.lean`
+- `formal/FrontierResearch/PairedTraces/Block.lean`
+- `formal/FrontierResearch/PairedTraces/Compare.lean`
+- `formal/FrontierResearch/PairedTraces/Fields.lean`
+- `formal/FrontierResearch/PairedTraces/Pairs.lean`
+- `formal/FrontierResearch/PairedTraces/Raw.lean`
+- `formal/FrontierResearch/PairedTraces/Read.lean`
+- `formal/FrontierResearch/PairedTraces/Result.lean`
+- `formal/FrontierResearch/PairedTraces/Spine.lean`
+- `formal/FrontierResearch/PairedTraces/Survive.lean`
+- `formal/audit.json`
+- `notes/paired-traces.md`
+- `research/approaches/A126.md`
+- `research/claims/C122.md`
+- `reviews/paired-traces.md`

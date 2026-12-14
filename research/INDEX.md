@@ -490,6 +490,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the actual programs restrict how the required observations are shared?
 
+- [A123: Charge for every occurrence in a type test](../research/approaches/A123.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same programs realize the required assignment at arbitrary inputs?
+
+- [A124: Relabel an entire resource trace at once](../research/approaches/A124.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can a structured address carry the earlier test through the actual programs?
+
+- [A125: Force the price of an independent intermediate address](../research/approaches/A125.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can comparing requests jointly constrain other intermediate addresses?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -955,6 +967,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C118: Single-token transport forces shared observations across branches](../research/claims/C118.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the actual programs restrict how the required observations are shared?
+
+- [C119: Actual traces preserve every admissible cost](../research/claims/C119.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same programs realize the required assignment at arbitrary inputs?
+
+- [C120: The same program trace must survive identification of names](../research/claims/C120.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can a structured address carry the earlier test through the actual programs?
+
+- [C121: An independent address must carry the whole earlier price set](../research/claims/C121.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can comparing requests jointly constrain other intermediate addresses?
 
 ## Experiments
 
