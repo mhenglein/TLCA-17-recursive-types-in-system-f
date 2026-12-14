@@ -1,3 +1,4 @@
+import FrontierResearch.IteratorSection.Controls
 import FrontierResearch.LayerRecovery.Signal
 import FrontierResearch.StagedRequests.Controls
 import FrontierResearch.PositiveRequests.Controls
@@ -3190,5 +3191,28 @@ theorem fixed_layer_admissible {W} (a : CarrierAmplification.menu W LayerRecover
       x ≠ y ∧ Tags.ap (Diagonal.raw I LayerRecovery.make) x =
         Tags.ap (Diagonal.raw I LayerRecovery.make) y :=
   lost a
+
+open IteratorSection FiniteSpecialisation.Relative in
+theorem iterator_simulation {u η π} (s : Embeds 0 M u η π) :
+    Has 0 [] (encoder u η π) (.arr (T u) u) ∧
+    (∀ {W b c}, Ty.ok 0 b → Ty.ok 0 c → CarrierAmplification.menu W (encoder u η π) π →
+      (Diagonal.holds W u Tags.initial (CarrierAmplification.query (encoder u η π) b c) ↔
+        CarrierAmplification.represented W b c)) ∧
+    ∀ d, ¬ Embeds 0 (T u) u (encoder u η π) d :=
+  ⟨encoderHas s,fun hb hc a => IteratorSection.observes s hb hc a,
+    fun _ => Alternatives.noDecoder s⟩
+
+open IteratorSection in
+theorem iterator_gaps {u η π} (s : Embeds 0 M u η π) :
+    ∃ b, misreads (Alternatives.policy b) u η π b (Alternatives.maps η) ∧
+      misreads (Single.policy b) u η π b (Single.childMap η b) :=
+  bothFailures s
+
+open IteratorSection FiniteSpecialisation.Joint FiniteSpecialisation.Relative in
+theorem joint_section :
+    Embeds 0 M N inject project ∧ Has 0 [] actual (.arr (T N) N) ∧
+    (∀ d, ¬ Embeds 0 (T N) N actual d) ∧ Conv testD (.var 0) ∧
+    Conv FiniteSpecialisation.Joint.lhs FiniteSpecialisation.Joint.rhs :=
+  IteratorSection.control
 
 end FrontierResearch.StageTests

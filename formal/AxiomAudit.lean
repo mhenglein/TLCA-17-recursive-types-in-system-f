@@ -468,3 +468,6 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.fixed_layer_limit
 #print axioms FrontierResearch.StageTests.fixed_layer_collision
 #print axioms FrontierResearch.StageTests.fixed_layer_admissible
+#print axioms FrontierResearch.StageTests.iterator_simulation
+#print axioms FrontierResearch.StageTests.iterator_gaps
+#print axioms FrontierResearch.StageTests.joint_section
