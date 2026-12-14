@@ -454,6 +454,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can a single legal handler reproduce every chosen failure of a child?
 
+- [A114: Combine countable tests and obstruct simultaneous retractions](../research/approaches/A114.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can varying the hidden type preserve the output test for arbitrary encoders?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -883,6 +887,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C109: Full recursion preserves the whole carrier test on limits of relaxed inputs](../research/claims/C109.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can a single legal handler reproduce every chosen failure of a child?
+
+- [C110: Countably combined tests and an obstruction to simultaneous retractions](../research/claims/C110.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can varying the hidden type preserve the output test for arbitrary encoders?
 
 ## Experiments
 

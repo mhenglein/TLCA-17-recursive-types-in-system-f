@@ -4750,6 +4750,58 @@
       "reviews": [
         "reviews/limit-choices.md"
       ]
+    },
+    {
+      "id": "A114",
+      "title": "Combine countable tests and obstruct simultaneous retractions",
+      "status": "completed",
+      "path": "research/approaches/A114.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can varying the hidden type preserve the output test for arbitrary encoders?",
+      "depends_on": [
+        "C100",
+        "C105",
+        "C109"
+      ],
+      "evidence": [
+        "notes/simultaneous-retractions.md"
+      ],
+      "reviews": [
+        "reviews/simultaneous-retractions.md"
+      ]
+    },
+    {
+      "id": "C110",
+      "title": "Countably combined tests and an obstruction to simultaneous retractions",
+      "status": "established",
+      "path": "research/claims/C110.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can varying the hidden type preserve the output test for arbitrary encoders?",
+      "depends_on": [
+        "A114",
+        "C100",
+        "C105",
+        "C109",
+        "C062",
+        "C097"
+      ],
+      "evidence": [
+        "notes/simultaneous-retractions.md",
+        "formal/FrontierResearch/SimultaneousRetractions/Challenge.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Count.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Exclusion.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Lift.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Package.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Records.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Rigidity.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Structure.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Through.lean",
+        "formal/FrontierResearch/SimultaneousRetractions/Transport.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/simultaneous-retractions.md"
+      ]
     }
   ]
 }

@@ -301,3 +301,26 @@ f62c4ab6bde0bb0e96d7b4e667c2cab54a342413368beb12f7e7cbac1ab95e70  formal/Frontie
 6c75cc884f9dc05dbbf0dd56aa3f3acdb6dc61328ce89bc9cfc7d3b96e07082e  formal/FrontierResearch/LimitChoices/Readers.lean
 e0dd9b418d1138e1b250422cfd034547a37af14ae63fd3ca2e8333e7b3a6ac9c  formal/FrontierResearch/LimitChoices/Relaxation.lean
 ```
+
+## Simultaneous retractions
+
+[C110](../../research/claims/C110.md) · [Review](../../reviews/simultaneous-retractions.md) · formal commit `6e08b9d6809c90b7145315d5a41f80e7e1d30a1c`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS including all 505 audited declarations and both kernel replays. Five new exports. The package uses propext and Quot.sound. The other four also use Classical.choice. The countable product and modified field in the note are ordinary arguments.
+
+```
+7050a2aeecb61a1da79ddfe68997e6ef9a1c39daf1af30c2534cedb52bb376d7  formal/FrontierResearch/SimultaneousRetractions/Challenge.lean
+3fcd94c00dec38239de3db70cad4ce052bbd7ff83c17fb015c72a47c74b0c594  formal/FrontierResearch/SimultaneousRetractions/Count.lean
+99d3cf66356b09f5d4f8c878a55e37d5016b801668f9191453de16bb81342f2b  formal/FrontierResearch/SimultaneousRetractions/Exclusion.lean
+3506f66324a5aa20c765deac4210cebc614b8d3c3f55924da669fab1daf63279  formal/FrontierResearch/SimultaneousRetractions/Lift.lean
+06b9aec1bc37c535e8dbc65627269eb2a9e84db78b29d46b3d7645d576d533ee  formal/FrontierResearch/SimultaneousRetractions/Package.lean
+c7b82321a658e01f3d95e1bd939a4074f2408fcf1ef15f87120df058074c6b4f  formal/FrontierResearch/SimultaneousRetractions/Records.lean
+f6f954ce2dfdcec74f69abe44ec827ac8e8e26e88c97dd6f17cefd0f16947663  formal/FrontierResearch/SimultaneousRetractions/Rigidity.lean
+4f23c34efc498ba6ada84a51797d56fe5ed5b6a5eebb9d7e59e338d4bab44f58  formal/FrontierResearch/SimultaneousRetractions/Structure.lean
+149b327ae62d515b3cdeacc7697c4aef3dade351f0a8e2c0ecdcc727ed64bc42  formal/FrontierResearch/SimultaneousRetractions/Through.lean
+690e98028723d775bd993a910f9d54e471b214d3b4d9d1dfff602838ce4b4d75  formal/FrontierResearch/SimultaneousRetractions/Transport.lean
+```
