@@ -5150,6 +5150,54 @@
       "reviews": [
         "reviews/exact-resources.md"
       ]
+    },
+    {
+      "id": "A122",
+      "title": "Delete named observations on the same resource token",
+      "status": "completed",
+      "path": "research/approaches/A122.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the actual programs restrict how the required observations are shared?",
+      "depends_on": [
+        "C117"
+      ],
+      "evidence": [
+        "notes/marked-observations.md"
+      ],
+      "reviews": [
+        "reviews/marked-observations.md"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "Single-token transport forces shared observations across branches",
+      "status": "established",
+      "path": "research/claims/C118.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the actual programs restrict how the required observations are shared?",
+      "depends_on": [
+        "A122",
+        "C117",
+        "C112",
+        "C100"
+      ],
+      "evidence": [
+        "notes/marked-observations.md",
+        "formal/FrontierResearch/MarkedObservations/Bit.lean",
+        "formal/FrontierResearch/MarkedObservations/Example.lean",
+        "formal/FrontierResearch/MarkedObservations/Menu.lean",
+        "formal/FrontierResearch/MarkedObservations/Paths.lean",
+        "formal/FrontierResearch/MarkedObservations/Probe.lean",
+        "formal/FrontierResearch/MarkedObservations/Prune.lean",
+        "formal/FrontierResearch/MarkedObservations/Read.lean",
+        "formal/FrontierResearch/MarkedObservations/Result.lean",
+        "formal/FrontierResearch/MarkedObservations/Typing.lean",
+        "formal/FrontierResearch/MarkedObservations/Universal.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/marked-observations.md"
+      ]
     }
   ]
 }

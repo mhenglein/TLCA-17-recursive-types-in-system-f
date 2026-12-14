@@ -486,6 +486,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?
 
+- [A122: Delete named observations on the same resource token](../research/approaches/A122.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the actual programs restrict how the required observations are shared?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -947,6 +951,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C117: A single resource token transports the entire type test](../research/claims/C117.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?
+
+- [C118: Single-token transport forces shared observations across branches](../research/claims/C118.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the actual programs restrict how the required observations are shared?
 
 ## Experiments
 

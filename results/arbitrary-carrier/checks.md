@@ -490,3 +490,26 @@ cf228d566feed9d7c2852c090e31c396cdae2b192606f1cdc8d63ab3f548dda1  formal/Frontie
 a4d1ff83324f6b5b9697fd5c42271e23d025290e8ca0221990ed955664ef98e9  formal/FrontierResearch/ExactResources/Typing.lean
 167f35f5ed440f72f448655f48ae9af582b5acd240e656a2e6bfb538bde5c52f  formal/FrontierResearch/ExactResources/Weight.lean
 ```
+
+## Shared observations on one token
+
+[C118](../../research/claims/C118.md) · [Review](../../reviews/marked-observations.md) · formal commit `4d66c8ee689d5abd2bf8a0c3e8ab7887f38389c0`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof commit for the full check. All 541 audited declarations, kernel replay and fresh replay of the root and imports passed. The preliminary build and audit identified the axiom sets before freezing the manifest. The new continuation example uses propext and Quot.sound. The other three new declarations also use Classical.choice.
+
+```
+3053dd6603ee7f6a1357e8578ad62228146e01bc597262cca52e1f7c59ee13bb  formal/FrontierResearch/MarkedObservations/Bit.lean
+9a25f77a382e4c1daf672fb3be7eee99bc41c7b8a03ea82eb7a82dbcd9fc6543  formal/FrontierResearch/MarkedObservations/Example.lean
+e2f01ab7420ee4682b654496843d8ef2e18692491cf9cb0f43cc9f49c9640f98  formal/FrontierResearch/MarkedObservations/Menu.lean
+a4bf2f2ea4e6fcf199f46de3ecabbd6ea48fb2f06525073396ded32a1bf769f0  formal/FrontierResearch/MarkedObservations/Paths.lean
+8cbd035a7a8ede604d682b8757b7898dd9a2259a96e06907b0b158877985d21c  formal/FrontierResearch/MarkedObservations/Probe.lean
+330d954793187ab5de5aad9fcefb4cffad946ef51858b15477093b69fd1616e9  formal/FrontierResearch/MarkedObservations/Prune.lean
+94f28722e8ae54852bf298d529a5492e467c540a6cd2a9b089eeed0cc32338df  formal/FrontierResearch/MarkedObservations/Read.lean
+5955efce18078995ad446c50a48f668d073031f51999837838fd42d7eb10038c  formal/FrontierResearch/MarkedObservations/Result.lean
+272a6b6aa9966645e58345302b1b262c6543748c38adfd879307d5f6d32db7b0  formal/FrontierResearch/MarkedObservations/Typing.lean
+3ec2abbc8f7fcfa68de65fe8dfff829067920f49cc2af7cef167676b55ed758f  formal/FrontierResearch/MarkedObservations/Universal.lean
+```
