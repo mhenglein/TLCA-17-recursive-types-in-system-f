@@ -28,6 +28,8 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#79](../research/claims/C073.md) | A direct package call fails at any type, even when all arguments depend on the package. | A surrounding L D operation can imitate each test on all constant packages. |
 | [#80](../research/claims/C074.md) | Finite dependence suffices to exclude that surrounding operation in the displayed example. The combined test still excludes the pointwise reply. | A locally bound type permits essential dependence on infinitely many tags. No classification of replies follows. |
 | [#81](../research/claims/C075.md) | A full law requires one earlier description per sample. One reply evades all three sufficient tests and still fails the necessary condition. | Its local call uses a constant first map. More general uses of this argument remain open. |
+| [#82](../research/claims/C076.md) | Every reply avoiding the outer h fails in the fixed constructor, even with unrestricted child and input. | A single h can fail transfer at all fresh tags at one choice of the hidden domain. |
+| [#83](../research/claims/C077.md) | The same k,l,g,f,h,p must work for every legal t at a given sample, with p bottom. | A single sample separates this from the previous condition. Neither test gives sufficiency. |
 
 ### Fresh versus fixed answers
 
@@ -125,6 +127,32 @@ For the second half, the reader checked [the two packages](../formal/FrontierRes
 The second reader independently checked the exact [typing and controls](../formal/FrontierResearch/ReplyArguments/Term.lean), [environment](../formal/FrontierResearch/ReplyArguments/Operation.lean) and [order of choices](../formal/FrontierResearch/ReplyArguments/Necessary.lean). Fix a sample first, then choose one d. The witnesses for each allowed t can vary with t. A single bad environment refutes the earlier disjunction at that pair. To rule out a copy requires failure in **every** passing environment there. The comparison proves the latter even for arbitrary term values. Taking t = d then suffices by size. Neither reader found a remaining objection within this scope.
 
 The [open equation](../formal/FrontierResearch/Algebra/Law.lean) repeats the same call under the result binder and supplies the identity at N. The result concerns the exact constructor with this reply. Other replies can use their first map differently. Graph equality in the necessary condition supplies no βη conversion in the reverse direction.
+
+## One fresh tag
+
+14 December 2026 · [Claim](../research/claims/C076.md) · [Ordinary argument](../notes/cofinal.md) · [Combined evidence](../results/recursive-call.md#one-fresh-tag)
+
+An independent reader used only the problem and ordinary notes. They reconstructed the choice of F first, d next, then t = d by syntactic size. The copying environment fixes four type tags. A different positive tag suffices. The reader requested detail on the reader image, persistence of failed finite demands, the exact child witnessing the diagonal and the status of the identity test. These are now explicit.
+
+One qualification matters. The predicate Y' consists of bottom and actual closed reader outputs. Its elements are closed under entailment. We do not close the predicate under arbitrary subsets or unions. The tag used by the iterator stays fixed. No structural description enters this lower application. F's graph function can apply the test package to identities even when a particular tagged instantiation does not pass the restricted typing test.
+
+A separate formal reader checked the countable bound, finite evidence, substitution at compound and variable instances, the direction of transfer for K,Q,H,N and slot 9. They found no missing hypothesis. The certificate is sufficient. Its failure on the pointwise example prevents inferring the result for every reply mentioning h. The new example defeats the three sufficient tests and distinguishes the two packages of C075. These controls do not by themselves establish an exclusion.
+
+Taking both connecting maps to be identities in the old live reply would require a split at S = A, forbidden by [noSplit](../formal/FrontierResearch/Layered/Lower.lean). For a diagonal through a hidden argument one must also establish membership of the value used. In the graph model c(⊥) itself reduces to ⊥. This does not extend to c(x) for arbitrary x. The proof above uses only the actual reader image.
+
+## Fixed earlier inputs
+
+14 December 2026 · [Claim](../research/claims/C077.md) · [Ordinary argument](../notes/fixed-prefix.md) · [Evidence](../results/recursive-call.md#fixed-earlier-inputs)
+
+The independent ordinary reader accepted the quantifier negation and questioned whether the policy can choose a different probe after each prefix. That was missing from the first exposition. The [revised argument](../notes/fixed-prefix.md#where-to-choose-t) writes out the universal implication supplied by an already passing k. The consequent is the very same B judgment at every choice of predicate for N. Thus it suffices to discharge the antecedent for one permitted probe after fixing the prefix. No program has to compute the choice. In Lean this is the application of pk after block in [Shape.passes](../formal/FrontierResearch/Layered/Exclusion.lean).
+
+The reader also requested explicit environment tails, the difference between the lower tag and the structural code, and an actual nonbottom package. The note now specifies all three. On rereading the revision the ordinary reader confirmed these points and withdrew the objection to the order of choices. I added their suggested reminder that the actual view and both bottom inputs stay fixed.
+
+The separate Lean review at [66c9d7a](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/66c9d7aee8e19c4ad0dee738209216b751df1c50) traced all six earlier values to ΓK. The lower p is slot 5 there. Adding two types and five terms gives slots 9 for h and 10 for p in ΓD. An exceptional hit fixes the description of D and tag 1. The miss is uniform over just those extensions that retain the original prefix. The direct call uses the same earlier description. All original theorem interfaces remain available. I also compared the 17 pre-existing theorem headers in the three shared modules and rebuilt all dependents.
+
+The reader checked both examples, the direction of the classical implication and the variable shifts under binders. One sentence of the review called the second sample test upper. Its exact statement in [Separation.passes](../formal/FrontierResearch/FixedPrefix/Separation.lean) is **lower** H D. The upper policy uses that lower sample to test the probe. No rule turns the model equality into βη conversion.
+
+The first example escapes the earlier certificate by copying F with nonbottom p. The second comparison is for one sample. Neither proves that any reply passes the old requirement for all samples. Eventual transfer failure for a single h is a necessary consequence, with no contradiction yet.
 
 ## Fresh field readings
 

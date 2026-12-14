@@ -28,7 +28,11 @@
 
 [C075](research/claims/C075.md) gives one typed reply that defeats all three sufficient tests at every private domain. Comparing the first map with the identity still rules out every recursor for this constructor. [The argument](notes/reply-arguments.md) also gives a necessary condition for every typed reply in that same position.
 
-**Next question for 17-AV.** Can any typed reply copy the sample F for all allowed later descriptions t at a single earlier description d? The passing environment can change with t. Test the first map when it uses its argument at the locally bound type. A copy would show a limit of this sample. Even excluding all replies would leave other constructors open.
+[C076](research/claims/C076.md) excludes all replies in this position that avoid the outer handler h. The child and open input can be used arbitrarily. The [proof](notes/cofinal.md) restricts the hidden predicate at one fresh tag. A [nonconstant first map](notes/cofinal.md#a-worked-example) distinguishes both packages of C075 and still fails the full law.
+
+[C077](research/claims/C077.md) fixes the two earlier type descriptions and tags and **all six earlier inputs** before choosing t for each sample. The forced input p = ⊥ excludes even replies using h inside arguments to calls headed by p, provided every use of h has this form. A [worked example](notes/fixed-prefix.md#a-reply-outside-the-earlier-certificate) copies F with nonbottom p. A different example separates the conditions of C075 and C077 for one sample.
+
+**Next question for 17-AV.** Can the same h and earlier inputs support copies of F at every legal t? [Issue 84](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/84) asks whether the inputs can be fixed even before the sample. The proposed probe records the requested and actual replies together. The [pointwise example](notes/reply-finite.md#the-limit-and-the-combined-argument) already supports a copy at one t with p = ⊥. Failure of the restricted test at all sufficiently large tags alone gives no contradiction. Even settling all replies leaves other constructors open.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

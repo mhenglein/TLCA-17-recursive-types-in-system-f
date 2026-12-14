@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/a051434b9ba3237b0b48cdaa0ff8f4f1f788db29) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/cdb91782b27a8e586fdb819861a27aae3815e318) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C075](../research/claims/C075.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C077](../research/claims/C077.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -224,6 +224,59 @@ f48b6e6a270b9e5b34db1cd0c2452c3b0195281d175293cb5f5a9307646d44db  formal/Frontie
 0c6af9cac6f360be67a8860d7d5f3eae0252b898fce910f4a4217a62ae915416  formal/FrontierResearch/ReplyArguments/Separate.lean
 c4a5b7d93058e9071a3c9136ef48b94092820c103fcc94ae8eb5b815938fd71d  formal/FrontierResearch/ReplyArguments/Term.lean
 ec974bff93a04d6c2e994245382ca4caf2ee2c30300e88492263996eefd6e701  notes/reply-arguments.md
+```
+
+### One fresh tag
+
+I verified all ten SHA-256 hashes in the [#82 handoff](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/82#issuecomment-7685174757) at [433938e](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/433938e82898c770f9238301041caa5fa27e8f30). The [independent readings](../reviews/recursive-call.md#one-fresh-tag) led to clarifications in the note after the release. The formal edits for this stage are the nine new modules and the six statements, audit and guide added at [9d823d8](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/9d823d86ba10021466b8a89fb13b8251c6ec0fde).
+
+PASS from the clean clone advanced from [a051434](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/a051434b9ba3237b0b48cdaa0ff8f4f1f788db29). With Lean 4.33.1 and `LEAN_NUM_THREADS=1` I ran `lake build +FrontierResearch`, `lake env lean -j1 AxiomAudit.lean` and `lake env leanchecker --fresh FrontierResearch` in `formal/`. This reused unchanged imports, built the new modules and replayed the whole import tree. The checkout stayed clean.
+
+All **352** names matched their exact axiom lists. Two use none, 12 use only propext, 38 use propext and Quot.sound, and 300 use propext, Classical.choice and Quot.sound. Each new export uses the last set. No placeholder axiom appeared. Initial checks needed an explicit case split in `atFan` and more precise congruence and rewrite steps under binders. No claim relies on bounded testing.
+
+```text
+2b884f49f6c1145739e8caa9d594c46186e91b2e2d8ac06b6f6d10508b1f0901  formal/FrontierResearch.lean
+e7894f6860fcfb2001b33a30f666cb83788ac27e9248972ecac86ee415f05ef4  formal/AxiomAudit.lean
+f43f994bf64c8cf9ede17efc6198b7277b16ffcab652c6fdaf79364e81455511  formal/audit.json
+88bd09ef97393f3e9ffac2858b7b449f4d6bcc5d475980b755e29520967691dd  formal/FrontierResearch/Cofinal/Bounds.lean
+ac0c10e2994301160a2fbc3352ec26cdb208083733fe41612534c779401e48e1  formal/FrontierResearch/Cofinal/Context.lean
+8ddf705d6cee737455682cb43c9809e6793454e309e0a691b6ff9ac8e3db8e68  formal/FrontierResearch/Cofinal/Control.lean
+4959bddb548f088c70a5f8113982607d86adc89e5f6909213cfac9b56b1b22e2  formal/FrontierResearch/Cofinal/Example.lean
+f5ecc8f01422450d65b40609091e7b57f5189a5b2b92d2c1037b70fd78b182ab  formal/FrontierResearch/Cofinal/Exclusion.lean
+d00a1d1f19d67b6ebaafb7a2ea1056a93246dfed4eeffbe94e6ca83bd2cb5a0a  formal/FrontierResearch/Cofinal/Policy.lean
+95cca5bebc1c12dcdd4011665a642bd6e1a4907752060027f963c3a8eeb66a8f  formal/FrontierResearch/Cofinal/Probe.lean
+b7d5dbcbcfd4f030ac35e7a3353138897800737b5221a45611fce9d387dc7309  formal/FrontierResearch/Cofinal/Signal.lean
+cf87702166b8c072009a4548adec6f721f4b7602a49f26277c36d3f6c8ccbf2e  formal/FrontierResearch/Cofinal/Transfer.lean
+c4e27742863a83cf7d2730f1078a87c8d16234aaa331acc2f62e013c95c900ec  notes/cofinal.md
+```
+
+### Fixed earlier inputs
+
+I verified all eight SHA-256 hashes in the [#83 handoff](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/83#issuecomment-7685384843) at [66c9d7a](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/66c9d7aee8e19c4ad0dee738209216b751df1c50). The three generalized modules keep the earlier tests available. The four new modules and six exports extend this tree at [cdb9178](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/cdb91782b27a8e586fdb819861a27aae3815e318). See the [two readings](../reviews/recursive-call.md#fixed-earlier-inputs). The proof changes at this stage include the shared modules, so the previous result was rechecked along with all its dependents.
+
+PASS on the clean clone advanced from [9d823d8](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/9d823d86ba10021466b8a89fb13b8251c6ec0fde), using the three commands above. Lake rebuilt the affected imports, including all nine modules from #82. Fresh kernel replay covered the full import tree. The checkout stayed clean. For the combined tree all **358** names matched the [exact lists](../formal/audit.json). Two use none, 12 use only propext, 38 use propext and Quot.sound, and 306 use propext, Classical.choice and Quot.sound. The six new exports use those three. No placeholder axiom appeared.
+
+The initial example passed an extra argument to `Conv.refl`. The second example needed the exact closed graph value in the nonbottom test. Both focused checks passed after those changes. [Issue 64](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) records the committed-source reproduction, public main comparison and CI result.
+
+```text
+36ddf3e10abb61ba2fdd3fa8b9279887eba4a84c30ecb60bcbd70eba84759408  formal/FrontierResearch.lean
+b94145b0c7a8115f1c90829cee294757d1fe832fa59e68ec1046606c75a8d11d  formal/AxiomAudit.lean
+0c60e66af07837fc1f419d7f9759e979a6ae42217df58cfeb7aa6610b1a3c800  formal/audit.json
+71d0f328442078709424678cfc4d9a5d80daba6c1be3f892e3c31e8692fa824c  formal/FrontierResearch/ReplyFunctions/Shell.lean
+379e35e7f58a6c3c1f53ddfc243680df7fa31acd47df5e0188af3df139304db0  formal/FrontierResearch/Layered/View.lean
+993dedfc58dca1b6403c5efbb17f625a095e4cb9797887d1a72b63b91675b97e  formal/FrontierResearch/Layered/Exclusion.lean
+20d3137ca21166e8be5f54d0b6d69513d3f991754dce3df1a280de869c14e9e1  formal/FrontierResearch/FixedPrefix/Example.lean
+3a3824d8f5822d59f1e6e0d9cafa03cbb67b324d1e12374e1822703720b34970  formal/FrontierResearch/FixedPrefix/Forced.lean
+4107505a73e37de92e8b35fe8803c1234bde14e73b5d2380051745de80ad22ce  formal/FrontierResearch/FixedPrefix/Masked.lean
+662d162633b52cebff219eb336ee97dca4d8f4f0a467568e472e8915083a6bc5  formal/FrontierResearch/FixedPrefix/Separation.lean
+ae53fb5428ed343ea2ef699d6b9b4399e4ee18373463f90e9885c0a89783cdda  notes/fixed-prefix.md
+```
+
+The hash lists above describe the respective proof revisions. The integration clarifies both ordinary arguments after review without changing the Lean files. The final notes have these hashes.
+
+```text
+cbdb571659ab7650e206626fd4aa54afe75de8a08d65619b5e18533759154403  notes/cofinal.md
+f4cddd3639d5fe0fb51489a32b19fbec4bae494ba04ad09024aee7068e9b5bde  notes/fixed-prefix.md
 ```
 
 ### Additional files outside the root

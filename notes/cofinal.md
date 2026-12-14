@@ -23,7 +23,7 @@ The constructor uses a fixed reader and a fixed direct call. Its indirect reques
     l':L D, b:A→D, a:D→A, z:Z, n:N, k:K B, l:L B,
     g:A→B, f:B→A, h:H A, p:P N.
 
-The [earlier necessary condition](reply-arguments.md#a-necessary-condition-for-any-reply) applies to **any** typed reply. In particular take the [sample F](reply-finite.md#one-handler-for-every-finite-set). At D = S→trees, F(q)(x) is a marked tree whose child i is q[i] id id ⊥ x, ignoring an extra argument. Here i denotes a lower type tag. A full law requires one earlier description d for A such that for each description t naming S with d ≠ t⁺, some passing environment has m equal to F as whole graph values. The description t⁺ names S→trees. In particular t = d is allowed by size.
+The [earlier necessary condition](reply-arguments.md#a-necessary-condition-for-any-reply) applies to **any** typed reply. In particular take the [sample F](reply-finite.md#one-handler-for-every-finite-set). At D = S→trees, F(q)(x) is a marked tree whose child i is q[i] id id ⊥ x, ignoring an extra argument. Here i denotes a lower type tag. A full law requires one earlier description d for A such that for each description t naming S with d ≠ t⁺, some passing environment has m equal to F as whole graph values. The description t⁺ names S→trees. Descriptions B,Z and the term inputs in this condition may depend on t. In particular t = d is allowed by the syntactic size of d, regardless of any semantic equality.
 
 We show that an absent h prevents **any** such copy. We work entirely in the lower graph model until applying the necessary condition. Graph values are sets of tokens. Closed means closed under entailment. Write ≤ for inclusion. Application is monotone in both arguments. Graph equality is used to test the consequence of the open equation, never to infer conversion.
 
@@ -38,7 +38,7 @@ Fix any passing environment. Take a tag j+1 unequal to the four tags of A,B,Z,D.
 Write “old” for the unrestricted test and “new” for the restricted one. At any predicate X the following transfers hold.
 
 1. P X is unchanged. At each tag, testing the reader on the total predicate covers every closed input.
-2. K X is unchanged. Old implies new by restriction and step 1. For the reverse direction take arbitrary old arguments u:Y→X and r:P Y at a tag. Use the smaller predicate Y' consisting of ⊥ and all r[i] v for every tag i and closed v. These belong to Y by step 1. For each i the closed value r[i] ⊤ bounds all r[i] v, by monotonicity. Hence Y' is small. The same u and r pass at Y', so the new test gives the old result. No argument is changed in the graph application.
+2. K X is unchanged. Old implies new by restriction and step 1. For the reverse direction take arbitrary old arguments u:Y→X and r:P Y at a tag. Use the smaller predicate Y' consisting of ⊥ and all r[i] v for every tag i and closed v. The outputs are already closed under entailment, since r is closed. These values belong to Y by step 1. For each i the closed value r[i] ⊤ bounds all r[i] v, by monotonicity. Hence Y' is small. Keep the very same tag of the hidden argument. The lower graph application takes this tag, u and r as inputs. It never receives the predicate. The same u and r pass at Y', so the new test gives the old result. No argument is changed in the graph application.
 3. L X is unchanged by the first two steps. Consequently old Q X implies new Q X, so **new H X implies old H X**. The direction reverses at the arrow.
 4. Old N implies new N. Any handler supplied by the new test passes the old one by step 3. Old P N also implies new P N by the reader clause.
 
@@ -56,7 +56,7 @@ These positive graph observations are defined on all tokens, including those who
 
     z ≤ f(yᵢ) ⊥.
 
-Each tree on the right is accessible since ⊥ belongs to S. Form a marked tree z with child zero equal to ⊥ and child i+1 equal to f(yᵢ) ⊥. This tree is closed and accessible. The bound above would make z a subtree of itself in the accessibility relation. This proves the [diagonal contradiction](../formal/FrontierResearch/Cofinal/Bounds.lean).
+Each tree on the right is accessible since ⊥ belongs to S. Form a marked tree z with child zero equal to ⊥ and child i+1 equal to f(yᵢ) ⊥. This tree is closed and accessible. For the i chosen by cofinality, z is included in its own child i+1. Hence z is an immediate predecessor of itself in the accessibility relation, which is impossible. This proves the [diagonal contradiction](../formal/FrontierResearch/Cofinal/Bounds.lean).
 
 ### Turning the demands into a graph value
 
@@ -66,13 +66,13 @@ Let T₀ = ⊥ and Tₙ₊₁ = grow(Tₙ), a marked tree with Tₙ at every chi
 
     signal(f,g) = union of Tₙ over n whose list of demands succeeds.
 
-An output token needs just one such n and the finite evidence for that list. If a demand fails at stage n, the signal is below Tₙ and is accessible. For the two identities every demand succeeds. The signal then contains a marker and its first child contains the signal itself. It is not accessible. See [Signal](../formal/FrontierResearch/Cofinal/Signal.lean).
+An output token needs just one such n and the finite evidence for that list. If a demand fails at stage n, it remains in every later list. Therefore the signal is below Tₙ and is accessible. For the two identities every demand succeeds. The signal then contains a marker and its first child contains the signal itself. It is not accessible. See [Signal](../formal/FrontierResearch/Cofinal/Signal.lean).
 
 At the fresh tag return the package body
 
     λf g l x. signal(f,g).
 
-Use the positive token test for j, which is true at tag j+1 and false at every other legal tag. At a miss return bottom. This defines a [closed graph package](../formal/FrontierResearch/Cofinal/Probe.lean). On a hit the hidden predicate is small and some demand fails, so this package passes the new Q D. Yet F applied to this package at ⊥ has the nonaccessible signal for two identities as child j+1. Thus F fails the new H D. This proves the required inequality and the theorem.
+Use the positive token test for j, which is true at tag j+1 and false at every other legal tag. At a miss return bottom. This defines a [closed graph package](../formal/FrontierResearch/Cofinal/Probe.lean). On a hit the hidden predicate is small and some demand fails, so this package passes the new Q D. The graph function F evaluates this same package on the two identities at j+1. This is a calculation on graph values. The identity call need not be among the legal instantiations of the restricted test. The resulting tree at ⊥ has the nonaccessible signal as child j+1. Thus F fails the new H D. This proves the required inequality and the theorem.
 
 ## A worked example
 
@@ -92,4 +92,4 @@ The [general statement](../formal/FrontierResearch/Cofinal/Exclusion.lean) also 
 
 For any reply, in any environment copying F, the **same** h must fail the new H A test for **every** fresh tag. Otherwise the original environment would pass in full. This necessary condition cannot be dismissed. At d = t naming trees, the [pointwise reply](reply-finite.md#the-limit-and-the-combined-argument) copies F and so realizes this simultaneous failure. Its fixed final map still excludes it at another choice of S.
 
-The remaining question is whether h can enable copies at all permitted t for a single d. The environments may vary with t. The argument leaves the rest of the constructor fixed. It gives no classification of every constructor at N or of arbitrary representations in the [original problem](../research/problem.md).
+The remaining question is whether h can enable copies at all permitted t for a single d. The [next result](fixed-prefix.md) fixes all six earlier inputs before t varies. The argument leaves the rest of the constructor fixed. It gives no classification of every constructor at N or of arbitrary representations in the [original problem](../research/problem.md).
