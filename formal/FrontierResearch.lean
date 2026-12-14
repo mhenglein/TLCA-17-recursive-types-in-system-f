@@ -1,3 +1,4 @@
+import FrontierResearch.AddressPrices.Results
 import FrontierResearch.TraceRelabeling.Result
 import FrontierResearch.ChargedTests.Result
 import FrontierResearch.MarkedObservations.Result
@@ -3761,5 +3762,47 @@ theorem trace_packages (w : ExactResources.Web) :
     uniform w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     uniform w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   TraceRelabeling.packages w
+
+open AddressPrices in
+theorem raw_preserved {w : ExactResources.Web} {R : Type} [ExactResources.Cost R]
+    (b : Reading w R) {e d p q} (h : ExactResources.trace w e d p q) : b.obs p = b.obs q :=
+  bothWays b h
+
+open AddressPrices in
+theorem raw_forced {k u x y p a e d} (j : x ≠ y)
+    (r : freeFor k u x y p) (s : freeFor k u x y a) (t : witnessed k u x y p a e d) :
+    same p a :=
+  necessary j r s t
+
+open AddressPrices TraceRelabeling in
+theorem raw_excluded (k u i x y z j : Nat) (e d : Tm) :
+    ¬ ExactResources.trace forest e d
+      (input forest (ExactResources.single k) (ExactResources.single u) (leaf x) (leaf y) (ExactResources.single i) (leaf z))
+      (output forest (ExactResources.single k) (ExactResources.single u) (leaf x) (leaf y) (ExactResources.single i) (leaf z)
+        (ask forest (leaf z) (leaf z)) (leaf j)) :=
+  AddressPrices.excluded _ _ _ _ _ _ _ _ _
+
+open AddressPrices TraceRelabeling in
+theorem raw_repairs (k u i x y z : Nat) (n : x ≠ z) :
+    let p := start forest (ExactResources.single i) (leaf z)
+    let q := require forest (ExactResources.single u) (leaf x)
+    (survives (source forest k u (leaf x) (leaf y) p)
+      (target forest k u (leaf x) (leaf y) p (stored forest p))) ∧
+    (survives (source forest k u (leaf x) (leaf y) p)
+      (target forest k u (leaf x) (leaf y) p (stored forest q))) ∧
+    ¬ same p (stored forest q) :=
+  ⟨old _ _ _ _ _ _,recent _ _ _ _ _ _,notSame _ _ _ _ n⟩
+
+open AddressPrices FiniteSpecialisation.Relative in
+theorem raw_full (w : ExactResources.Web) {t e r} (o : Ty.ok 0 t)
+    (c : Has 0 [] e (.arr (T t) t)) (h : Has 0 [] r (Interaction.recursion t (T a)))
+    (law : Algebra.Law t e r) :
+    carries w e (CarrierAmplification.Full.decode t r) :=
+  AddressPrices.full w o c h law
+
+open AddressPrices FiniteSpecialisation in
+theorem raw_packages (w : ExactResources.Web) :
+    carries w Joint.make Joint.decode ∧ carries w Binary.make Binary.decode :=
+  AddressPrices.packages w
 
 end FrontierResearch.StageTests

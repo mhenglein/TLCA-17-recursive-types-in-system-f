@@ -550,3 +550,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.trace_collision
 #print axioms FrontierResearch.StageTests.trace_resistant
 #print axioms FrontierResearch.StageTests.trace_packages
+#print axioms FrontierResearch.StageTests.raw_preserved
+#print axioms FrontierResearch.StageTests.raw_forced
+#print axioms FrontierResearch.StageTests.raw_excluded
+#print axioms FrontierResearch.StageTests.raw_repairs
+#print axioms FrontierResearch.StageTests.raw_full
+#print axioms FrontierResearch.StageTests.raw_packages
