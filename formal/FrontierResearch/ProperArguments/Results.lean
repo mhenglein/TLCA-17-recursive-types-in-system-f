@@ -34,21 +34,22 @@ def projections (m : Policy) (t : Ty) (f : Node → Node) (W : SetD)
     (minimal (J m t) (Y i) → row t f W (ρ i) = Y i)
 
 structure Single (m : Policy) (t : Ty) (e : Tm) (f : Node → Node)
-    (u : Ty) (j : Nat) (τ : Assign) (y : SetD) (ρ : Nat → Nat) (r : Address) : Prop where
+    (u : Ty) (j : Nat) (τ : Assign) (y : SetD) (ρ : Nat → Nat) (r : Address)
+    (ambient : Policy := outer m t) : Prop where
   place : r ∈ addresses u
   separate : Function.Injective ρ
-  admits : (interp (outer m t) u (add j (J (several m) t) τ)).holds y
+  admits : (interp ambient u (add j (J (several m) t) τ)).holds y
   criterion : ∀ Y : Rows, (∃ i, (J m t).holds (Y i)) ↔ ∀ Z : Rows, (∀ i, Z (ρ i) = Y i) →
-    (interp (outer m t) u (add j (widen m t e f Z) τ)).holds y
+    (interp ambient u (add j (widen m t e f Z) τ)).holds y
   along : ∀ Y, allBad (J m t) Y → ∃ Z W, (∀ i, Z (ρ i) = Y i) ∧
-    Guided (outer m t) W j false u r (add j (widen m t e f Z) τ)
+    Guided ambient W j false u r (add j (widen m t e f Z) τ)
       (add j (J (several m) t) τ) y ∧
     sub W (pack t e f Z) ∧ ¬ (J (several m) t).holds W ∧ projections m t f W ρ Y
 
-theorem singleRule (a : Embeds 0 (T t) t e d) (g : Select e d f)
-    (h : recorded m t e f b k σ x ρ) {r : Address} (c : r ∈ addresses b)
-    (p : spans (J m t) (atAddress m t e f b k σ x r) ρ) : Single m t e f b k σ x ρ r := by
-  refine ⟨c,distinct h,h.1,streamTest a g h,?_⟩
+theorem singleRuleAt {ambient : Policy} (a : Embeds 0 (T t) t e d) (g : Select e d f)
+    (h : recordAt ambient m t e f b k σ x ρ) {r : Address} (c : r ∈ addresses b)
+    (p : spans (J m t) (atAddressIn ambient m t e f b k σ x r) ρ) : Single m t e f b k σ x ρ r ambient := by
+  refine ⟨c,distinctAt h,h.1,streamTestAt a g h,?_⟩
   intro Y u
   obtain ⟨Z,z,W,w⟩ := p Y u
   obtain ⟨v,n⟩ := (guidedFacts w).2.1
@@ -58,6 +59,11 @@ theorem singleRule (a : Embeds 0 (T t) t e d) (g : Select e d f)
   obtain ⟨r,l⟩ := badProjection a g s n (ρ i)
   rw [z] at r
   exact ⟨r,l,fun q => q.2 _ r l⟩
+
+theorem singleRule (a : Embeds 0 (T t) t e d) (g : Select e d f)
+    (h : recorded m t e f b k σ x ρ) {r : Address} (c : r ∈ addresses b)
+    (p : spans (J m t) (atAddress m t e f b k σ x r) ρ) : Single m t e f b k σ x ρ r :=
+  singleRuleAt a g h c p
 
 theorem inner (a : Embeds 0 (T t) t e d) (g : Select e d f)
     (h : Site (several m) (J (several m) t) b x σ) :

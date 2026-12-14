@@ -542,6 +542,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?
 
+- [A136: Follow one marker change through both programs](../research/approaches/A136.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the fixed negative binder have other label demands or a nonzero signed contribution from its bound variable?
+
+- [A137: Price one switched universal independently](../research/approaches/A137.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can an edit of the key itself reach the exact variable occurrence that sees all the rows?
+
+- [A150: When can a package recover its input in System F?](../research/approaches/A150.md) (completed)
+  - Owner: 17-RIGID
+  - Next: Can changing the test at each level exclude arbitrary finite iterations of N?
+
+- [A151: Compare carriers at different package depths](../research/approaches/A151.md) (completed)
+  - Owner: 17-RIGID
+  - Next: Can a fixed closed type exhibit the required gaps at every height without a split?
+
+- [A152: Test the depth condition on a single finite type](../research/approaches/A152.md) (completed)
+  - Owner: 17-RIGID
+  - Next: Can the same typed maps transport the actual family of tests at all heights?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1059,6 +1079,26 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C131: Proper domains determine a least test and one variable occurrence must register every failing stream](../research/claims/C131.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?
+
+- [C132: A single edit fixes the negative binder before all stream tests](../research/claims/C132.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the fixed negative binder have other label demands or a nonzero signed contribution from its bound variable?
+
+- [C133: One negative binder charges a key required by every failing stream](../research/claims/C133.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can an edit of the key itself reach the exact variable occurrence that sees all the rows?
+
+- [C150: No open H or F split at a package between the Church and Mendler iterators](../research/claims/C150.md) (established)
+  - Owner: 17-RIGID
+  - Next: Can changing the test at each level exclude arbitrary finite iterations of N?
+
+- [C151: One positive body excludes all retracts of finite package towers over M](../research/claims/C151.md) (established)
+  - Owner: 17-RIGID
+  - Next: Can a fixed closed type exhibit the required gaps at every height without a split?
+
+- [C152: A fixed finite type passes every depth test and escapes every finite tower over M](../research/claims/C152.md) (established)
+  - Owner: 17-RIGID
+  - Next: Can the same typed maps transport the actual family of tests at all heights?
 
 ## Experiments
 

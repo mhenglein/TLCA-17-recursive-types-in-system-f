@@ -141,22 +141,29 @@ theorem chooseOne {R : A → Rows → Prop} {l : List A}
     obtain ⟨r',g,j,a⟩ := ih w
     exact ⟨r',.tail _ g,(fun i => 2*i+1) ∘ j,a⟩
 
-noncomputable def atAddress (m : Policy) (t : Ty) (e f b k σ x) (r : Address) (Z : Rows) :=
-  ∃ W, Guided (outer m t) W k false b r (add k (widen m t e f Z) σ)
+noncomputable def atAddressIn (ambient : Policy) (m : Policy) (t : Ty) (e f b k σ x) (r : Address) (Z : Rows) :=
+  ∃ W, Guided ambient W k false b r (add k (widen m t e f Z) σ)
     (add k (J (several m) t) σ) x
 
-theorem common (h : recorded m t e f b k σ x ρ) :
-    ∃ r ∈ addresses b, ∃ φ, recorded m t e f b k σ x φ ∧
-      spans (J m t) (atAddress m t e f b k σ x r) φ := by
-  have p : spans (J m t) (fun Z => ∃ r ∈ addresses b, atAddress m t e f b k σ x r Z) ρ := by
+noncomputable abbrev atAddress (m t) := atAddressIn (outer m t) m t
+
+theorem commonAt {ambient : Policy} (h : recordAt ambient m t e f b k σ x ρ) :
+    ∃ r ∈ addresses b, ∃ φ, recordAt ambient m t e f b k σ x φ ∧
+      spans (J m t) (atAddressIn ambient m t e f b k σ x r) φ := by
+  have p : spans (J m t) (fun Z => ∃ r ∈ addresses b, atAddressIn ambient m t e f b k σ x r Z) ρ := by
     intro Y u
     obtain ⟨Z,q,l⟩ := h.2 Y u
-    exact ⟨Z,q,guided (m:=outer m t) (t:=b) (x:=x) (p:=false)
+    exact ⟨Z,q,guided (m:=ambient) (t:=b) (x:=x) (p:=false)
       (larger k (J (several m) t) (pack t e f Z) σ) ⟨h.1,l⟩⟩
-  obtain ⟨r,q,ψ,v⟩ := chooseOne (R:=atAddress m t e f b k σ x) p
+  obtain ⟨r,q,ψ,v⟩ := chooseOne (R:=atAddressIn ambient m t e f b k σ x) p
   refine ⟨r,q,_,⟨h.1,?_⟩,v⟩
   intro Y u
   obtain ⟨Z,z,W,w⟩ := v Y u
   exact ⟨Z,z,(guidedFacts w).2.2.2⟩
+
+theorem common (h : recorded m t e f b k σ x ρ) :
+    ∃ r ∈ addresses b, ∃ φ, recorded m t e f b k σ x φ ∧
+      spans (J m t) (atAddress m t e f b k σ x r) φ :=
+  commonAt h
 
 end F17.ProperArguments

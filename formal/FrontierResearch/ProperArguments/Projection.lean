@@ -39,10 +39,10 @@ theorem fromSite (a : Embeds 0 (T t) t e d) (g : Select e d f)
     obtain ⟨i,p⟩ := (disjunction a g m _).mp v
     exact l _ p,.inr (fun _ q => q)⟩
 
-theorem streamTest (a : Embeds 0 (T t) t e d) (g : Select e d f)
-    (h : recorded m t e f b k σ x ρ) (Y : Rows) :
+theorem streamTestAt {ambient : Policy} (a : Embeds 0 (T t) t e d) (g : Select e d f)
+    (h : recordAt ambient m t e f b k σ x ρ) (Y : Rows) :
     (∃ i, (J m t).holds (Y i)) ↔ ∀ Z, (∀ i, Z (ρ i) = Y i) →
-      (interp (outer m t) b (add k (widen m t e f Z) σ)).holds x := by
+      (interp ambient b (add k (widen m t e f Z) σ)).holds x := by
   constructor
   · rintro ⟨i,c⟩ Z p
     have v := (disjunction a g m Z).mpr ⟨ρ i,by rwa [p]⟩
@@ -54,7 +54,13 @@ theorem streamTest (a : Embeds 0 (T t) t e d) (g : Select e d f)
   obtain ⟨Z,u,q⟩ := h.2 Y (fun i w => n ⟨i,w⟩)
   exact q (z Z u)
 
-theorem distinct (h : recorded m t e f b k σ x ρ) : Function.Injective ρ := by
+theorem streamTest (a : Embeds 0 (T t) t e d) (g : Select e d f)
+    (h : recorded m t e f b k σ x ρ) (Y : Rows) :
+    (∃ i, (J m t).holds (Y i)) ↔ ∀ Z, (∀ i, Z (ρ i) = Y i) →
+      (interp (outer m t) b (add k (widen m t e f Z) σ)).holds x :=
+  streamTestAt a g h Y
+
+theorem distinctAt {ambient : Policy} (h : recordAt ambient m t e f b k σ x ρ) : Function.Injective ρ := by
   intro i j v
   let Y := fun n => trial (if n = i then 0 else 1)
   obtain ⟨_,u,_⟩ := h.2 Y (fun n p => noLeaf _ _ p _ rfl)
@@ -66,6 +72,9 @@ theorem distinct (h : recorded m t e f b k σ x ρ) : Function.Injective ρ := b
   have w : trial 0 (leaf 1) := l ▸ (show trial 1 (leaf 1) from rfl)
   have : (1:Nat) = 0 := congrArg Prod.fst (show leaf 1 = leaf 0 from w)
   contradiction
+
+theorem distinct (h : recorded m t e f b k σ x ρ) : Function.Injective ρ :=
+  distinctAt h
 
 def minimal (U : Test) (x : SetD) :=
   ¬ U.holds x ∧ ∀ y, sub y x → ¬ U.holds y → y = x

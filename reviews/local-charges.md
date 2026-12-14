@@ -1,0 +1,11 @@
+# Review of the single-binder charge
+
+14 December 2026 · 17-ARBITRARY · [C133](../research/claims/C133.md) · [Issue 105](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105#issuecomment-7715283009)
+
+* Rechecked the split premise through C100 and the distinction between a C132 bridge and two traces. Only the encoder at the new endpoint is used for the local sum implication. Initial trace existence follows from the selector.
+* A raw source has no 3. The map replacing 3 by 1 therefore fixes it. The old output after the hidden edits has no **type-visible** 3. Hidden labels elsewhere are allowed. The old demand at the slot consists of 1 and a bag with no 3.
+* Nonempty mixed demands at the edited slot make every price admissible there. The domain rule changes the direction of the shift implication, so at the root this would force every shift of an actual new price to be a free price of the old output. Rigidity precludes that. With the singleton established, the source price is the negative of the local sum. The shifted old price is zero. Independent readback confirmed the sign and the exact identity for arbitrary integer prices.
+* The row v supplies the actual first-map request removed from the background. The special predicate tests the inverse image under a genuinely injective map, whose image excludes the common key. The disjunction and disjoint-trial arguments include constants via the C131 projection. Checked the simultaneous direction for all failing rows, the exact result for minimal failures, and availability of an input at every closed T.
+* Independent review confirmed the binder is fixed before both selectors and the policy. Only after these choices does the second address become fixed for all streams. Every observed W contains the shared key. No condition guarantees γ(v) in W. The unchanged rows have the shared demand as well. The [reader controls](../formal/FrontierResearch/LocalCharges/Controls.lean) exercise the generic proof and keep both original laws.
+
+No defect found on readback. [Checks](../results/arbitrary-carrier/checks.md) are local. The next question is whether changing the key itself can identify its origin at the actual terminal.

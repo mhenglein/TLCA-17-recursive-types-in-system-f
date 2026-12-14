@@ -865,3 +865,87 @@ aecfd5d8245007a674b4c8d575fd404380641cbb13f29bcdc23655c8e971ca8f  formal/Frontie
     python3 scripts/check.py --experiments
 
 PASS for 35 tests and E001 through E004. Lean was checked separately above.
+
+## One fixed negative binder across the stream tests
+
+[C132](../../research/claims/C132.md) · [Review](../../reviews/marker-changes.md) · formal commit `84f684d0c8dd070288a7872c024de467f641baa7`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS · Lean v4.33.1. The seven new marker declarations use propext, Classical.choice and Quot.sound. Rebuilt the prior C131 entry points. 668 declarations audited, kernel replay and fresh replay of the root and all imports passed. No new axioms. The later LocalCharges sources are outside this import closure.
+
+Generalized C131 modules
+
+```
+3f68fa52370f624a234412a7cb470dbf90cc36ddc954da08b9a6c5494b6756c7  formal/FrontierResearch/ProperArguments/Stream.lean
+494cd89fea415d8561f3342fb0cc45df2e34a370d0baa6207ccff93aef476c69  formal/FrontierResearch/ProperArguments/Projection.lean
+a651ee9bbb44e1d83f982395b09d5ea68b1722b3cd812ffbd3a311619a33d1ae  formal/FrontierResearch/ProperArguments/Address.lean
+4b48a0f0aa1c9bc2010c0ceaab43ded0c10ba186c7ef30c1ad445ed30f2611a1  formal/FrontierResearch/ProperArguments/Results.lean
+```
+
+New modules
+
+```
+017ef28eb5becb87c8b2728ecf70ff01b4513a14b5c8ce3667f90f3abcb0717c  formal/FrontierResearch/MarkerChanges/Background.lean
+81896bc1b7360cd71c173a6fcc85b0c165440f88269c800bc106736f5ad48cd2  formal/FrontierResearch/MarkerChanges/Bag.lean
+826e4339deaa8e9763a4710436f969c14eeb78fab20cb9dbfceacf30c56b743b  formal/FrontierResearch/MarkerChanges/Controls.lean
+02393adb77c86e0792a377cd525f1350cc2c665897b4e942032446225a44abdb  formal/FrontierResearch/MarkerChanges/Count.lean
+040a05c9e25bd8385a9cb7459b30716b525cd5aad59c0434a1618c8654d77acb  formal/FrontierResearch/MarkerChanges/Decrease.lean
+c62b7ffb7f3c03f81b550317c6b77898960e70663b07bff301f5c4bb56cb10e9  formal/FrontierResearch/MarkerChanges/Forest.lean
+753c75372f2b9a41989e3eaf61564fd8c5b84ba2d8674f170bc38900f7be65b8  formal/FrontierResearch/MarkerChanges/Invariant.lean
+5ad85f976a1ee068537892e06646c3075d9eccc69e24235db2c60f77c6636969  formal/FrontierResearch/MarkerChanges/Members.lean
+837e5eadabf05c5780577980d55f9bf2726b68742353cf14df6a3ec5311a308d  formal/FrontierResearch/MarkerChanges/Move.lean
+928dc49417085273d8a0428dae96b8bfc159de099af1bc15a318da89262e210c  formal/FrontierResearch/MarkerChanges/Prices.lean
+8f8bf6962219fdfa0995816f6e967651030e053c9c0fd2fbb7cf2f3f5b24ba60  formal/FrontierResearch/MarkerChanges/Results.lean
+28e656983a72d4674dc556cc51fabe06c6d3a30d9c8e54d46a1b39ea498ed27a  formal/FrontierResearch/MarkerChanges/Route.lean
+6da499640b0a7f8ce43fc58a693d7eb18e508779eb3feb525a67447792cae325  formal/FrontierResearch/MarkerChanges/Signals.lean
+9198af1b04e27972a2b0cbefd74f1d4d2149bbd68a8ea0118800581130f7227c  formal/FrontierResearch/MarkerChanges/Single.lean
+79929b529d42c925e01664945077615c974e43eb68627c8a0d3504b68d04ccbc  formal/FrontierResearch/MarkerChanges/Slot.lean
+53f47d670c53a5e3c79c23b3febef3c5540cbe088e9fdb7418e1cd40737789a3  formal/FrontierResearch/MarkerChanges/Streams.lean
+fa72d0b8e3a16e66a8ad2f8778978a77a58ea041a09d1c6eebdca7c09785d0ff  formal/FrontierResearch/MarkerChanges/Supply.lean
+0f54a212980d0f11163b57ad1ea40eb9fec0e45e44d9d150e92f6e9e91953331  formal/FrontierResearch/MarkerChanges/Switch.lean
+cc3d7bed7a337993b2c7e7162266afe125d9cb55785de9d0a0a1bf15f8d03137  formal/FrontierResearch/MarkerChanges/Target.lean
+7fb5e25e1ce614182e0f19bc3fadea88c4743624fbc6c38d44c90b11df81cc41  formal/FrontierResearch/MarkerChanges/Terms.lean
+a5276bf4c5810d00e2b5c5fb68b6f4f2d0d86674df22c381f8990e3bc7b0a253  formal/FrontierResearch/MarkerChanges/Transfer.lean
+a4d6f7af9eeebf7cf1514537876898e99b64b87dd097a5d72aa948bdb00035fb  formal/FrontierResearch/MarkerChanges/Visible.lean
+86cefdd5799a21811b7e6db726bf92f06ab912fb4d248063f4535ddc7289dddc  formal/FrontierResearch/MarkerChanges/Walk.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS · 35 tests, registry and index, E001–E004. The experiment gate is separate from the proof check.
+
+## A separate charge on the same negative binder
+
+[C133](../../research/claims/C133.md) · [Review](../../reviews/local-charges.md) · formal commit `cd16c726747403aa43720276720ece52092aeaaf`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS · Lean v4.33.1. Six new public declarations, each using propext, Classical.choice and Quot.sound. 674 audited declarations, kernel replay and fresh replay of the root and all imports passed. Later KeyChanges sources are outside this import closure.
+
+```
+5d3488700611a976d617f05e232d183acf0edd5dd30970c7510220748a87dffd  formal/FrontierResearch/LocalCharges/Balance.lean
+e18e6f698b681cb602fb984d4897d290ac54d06aba297e18bf3422425abfffa0  formal/FrontierResearch/LocalCharges/Clean.lean
+8b4852d7ad671f340d7b30ff7e6ce128b298d3d05a92c3cad29614cdf219e494  formal/FrontierResearch/LocalCharges/Common.lean
+362b34333e29b764c595e8a08236562d272e16bee00a249cc70eee4c7ce53b1a  formal/FrontierResearch/LocalCharges/Controls.lean
+b297188d10532b3210248e23cf58060663b2d98f1b7f4798d93dfce43c450038  formal/FrontierResearch/LocalCharges/Diagonal.lean
+cdc2701502d135327971241c8dbebeff5ff358376a78f983eb73d12604068e53  formal/FrontierResearch/LocalCharges/Family.lean
+66396fb5142213261f817c99db21ef9e8acb6841ace60c2a6d4340dfcd73a0aa  formal/FrontierResearch/LocalCharges/Fresh.lean
+3e0782a2e391436b5a77024b61a5fde52a375a8d55a9c2830e641ad9932f9973  formal/FrontierResearch/LocalCharges/Offers.lean
+d4a8f7cf2104860dd4ff35c3ee49bc5e6e6b59cf8981e384c919ca5fae557c19  formal/FrontierResearch/LocalCharges/Pair.lean
+ed014ee0ae352dc5867a169aaf33269ad7feecb67ea2938f2e19ceed004b7123  formal/FrontierResearch/LocalCharges/Results.lean
+25bd5051e50ef57f948a5150eb09b07271cf2c4397c886b0402be0f026a9a3f1  formal/FrontierResearch/LocalCharges/RowKey.lean
+1036e55533e5036380f20bede996690b78d1a160fce9582c878d611ef33b858a  formal/FrontierResearch/LocalCharges/Same.lean
+d5a52f918529ab35c6e57c55d64131465127ddc59af0b1d350edaa14cbe96a68  formal/FrontierResearch/LocalCharges/Shift.lean
+12f1d71961ac5221a9a076e241e4a56b031d83e39ee6531cdbef4cec7f0b2616  formal/FrontierResearch/LocalCharges/ShiftAt.lean
+336634c7f384b7a6f2de8e119bb5eaf7eaf2d1964a6858e796ae1c261de313d0  formal/FrontierResearch/LocalCharges/Source.lean
+00f75304cae56cb58c2687de003d7f1248772073b5dba562f247fa2b1fddca2d  formal/FrontierResearch/LocalCharges/Witness.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS · 35 tests, registry and index, E001–E004. Separate from the proof check.

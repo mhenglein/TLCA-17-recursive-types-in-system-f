@@ -2,6 +2,12 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+[A fixed finite type meets the depth test at every height](research/claims/C152.md). It escapes [all finite package towers over M](research/claims/C151.md). The smaller example V also escapes, but fails a price test for D. Can [one pair of programs](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/108) carry the same family of requests at every height?
+
+**[One negative binder charges a key required in every failing stream](research/claims/C133.md).** It has exactly one label demand. Can changing the key itself force its delivery by the edited token to the same variable occurrence that sees all the rows?
+
+**[One marker change fixes a negative binder before all stream tests](research/claims/C132.md).** The decoder and encoder constrain opposite sides of the change. At that binder one fixed token must turn passage into failure for the carrier predicate. Can the same binder still have other label demands or an unbalanced contribution from its variable?
+
 **[A fixed tuple of proper arguments determines the whole carrier test](research/claims/C131.md)** as a least solution. One negative variable occurrence must also register every sequence of failing child sets. A free variable given the carrier test can do the latter. Can the enclosing tuple enforce this assignment without testing the carrier elsewhere?
 
 **[One observation of the encoder must preserve every child verdict](research/claims/C130.md).** Its arguments are fixed before the policy is chosen. A single demand in a proper domain must vary with both row and child. Can such a domain be forced to preserve the entire test?

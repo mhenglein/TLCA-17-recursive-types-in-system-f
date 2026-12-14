@@ -5887,6 +5887,304 @@
       "reviews": [
         "reviews/proper-arguments.md"
       ]
+    },
+    {
+      "id": "A136",
+      "title": "Follow one marker change through both programs",
+      "status": "completed",
+      "path": "research/approaches/A136.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the fixed negative binder have other label demands or a nonzero signed contribution from its bound variable?",
+      "depends_on": [
+        "C112",
+        "C119",
+        "C131"
+      ],
+      "evidence": [
+        "notes/marker-changes.md"
+      ],
+      "reviews": [
+        "reviews/marker-changes.md"
+      ]
+    },
+    {
+      "id": "C132",
+      "title": "A single edit fixes the negative binder before all stream tests",
+      "status": "established",
+      "path": "research/claims/C132.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the fixed negative binder have other label demands or a nonzero signed contribution from its bound variable?",
+      "depends_on": [
+        "A136",
+        "C100",
+        "C117",
+        "C119",
+        "C120",
+        "C128",
+        "C129",
+        "C130",
+        "C131"
+      ],
+      "evidence": [
+        "notes/marker-changes.md",
+        "formal/FrontierResearch/MarkerChanges/Background.lean",
+        "formal/FrontierResearch/MarkerChanges/Bag.lean",
+        "formal/FrontierResearch/MarkerChanges/Controls.lean",
+        "formal/FrontierResearch/MarkerChanges/Count.lean",
+        "formal/FrontierResearch/MarkerChanges/Decrease.lean",
+        "formal/FrontierResearch/MarkerChanges/Forest.lean",
+        "formal/FrontierResearch/MarkerChanges/Invariant.lean",
+        "formal/FrontierResearch/MarkerChanges/Members.lean",
+        "formal/FrontierResearch/MarkerChanges/Move.lean",
+        "formal/FrontierResearch/MarkerChanges/Prices.lean",
+        "formal/FrontierResearch/MarkerChanges/Results.lean",
+        "formal/FrontierResearch/MarkerChanges/Route.lean",
+        "formal/FrontierResearch/MarkerChanges/Signals.lean",
+        "formal/FrontierResearch/MarkerChanges/Single.lean",
+        "formal/FrontierResearch/MarkerChanges/Slot.lean",
+        "formal/FrontierResearch/MarkerChanges/Streams.lean",
+        "formal/FrontierResearch/MarkerChanges/Supply.lean",
+        "formal/FrontierResearch/MarkerChanges/Switch.lean",
+        "formal/FrontierResearch/MarkerChanges/Target.lean",
+        "formal/FrontierResearch/MarkerChanges/Terms.lean",
+        "formal/FrontierResearch/MarkerChanges/Transfer.lean",
+        "formal/FrontierResearch/MarkerChanges/Visible.lean",
+        "formal/FrontierResearch/MarkerChanges/Walk.lean",
+        "formal/FrontierResearch/ProperArguments/Stream.lean",
+        "formal/FrontierResearch/ProperArguments/Projection.lean",
+        "formal/FrontierResearch/ProperArguments/Address.lean",
+        "formal/FrontierResearch/ProperArguments/Results.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/marker-changes.md"
+      ]
+    },
+    {
+      "id": "A137",
+      "title": "Price one switched universal independently",
+      "status": "completed",
+      "path": "research/approaches/A137.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can an edit of the key itself reach the exact variable occurrence that sees all the rows?",
+      "depends_on": [
+        "C119",
+        "C131",
+        "C132"
+      ],
+      "evidence": [
+        "notes/local-charges.md"
+      ],
+      "reviews": [
+        "reviews/local-charges.md"
+      ]
+    },
+    {
+      "id": "C133",
+      "title": "One negative binder charges a key required by every failing stream",
+      "status": "established",
+      "path": "research/claims/C133.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can an edit of the key itself reach the exact variable occurrence that sees all the rows?",
+      "depends_on": [
+        "A137",
+        "C100",
+        "C119",
+        "C120",
+        "C123",
+        "C128",
+        "C129",
+        "C130",
+        "C131",
+        "C132"
+      ],
+      "evidence": [
+        "notes/local-charges.md",
+        "formal/FrontierResearch/LocalCharges/Balance.lean",
+        "formal/FrontierResearch/LocalCharges/Clean.lean",
+        "formal/FrontierResearch/LocalCharges/Common.lean",
+        "formal/FrontierResearch/LocalCharges/Controls.lean",
+        "formal/FrontierResearch/LocalCharges/Diagonal.lean",
+        "formal/FrontierResearch/LocalCharges/Family.lean",
+        "formal/FrontierResearch/LocalCharges/Fresh.lean",
+        "formal/FrontierResearch/LocalCharges/Offers.lean",
+        "formal/FrontierResearch/LocalCharges/Pair.lean",
+        "formal/FrontierResearch/LocalCharges/Results.lean",
+        "formal/FrontierResearch/LocalCharges/RowKey.lean",
+        "formal/FrontierResearch/LocalCharges/Same.lean",
+        "formal/FrontierResearch/LocalCharges/Shift.lean",
+        "formal/FrontierResearch/LocalCharges/ShiftAt.lean",
+        "formal/FrontierResearch/LocalCharges/Source.lean",
+        "formal/FrontierResearch/LocalCharges/Witness.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/local-charges.md"
+      ]
+    },
+    {
+      "id": "A150",
+      "title": "When can a package recover its input in System F?",
+      "status": "completed",
+      "path": "research/approaches/A150.md",
+      "owner": "17-RIGID",
+      "next_step": "Can changing the test at each level exclude arbitrary finite iterations of N?",
+      "depends_on": [
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "notes/rigid-answer.md",
+        "notes/bound-arguments.md",
+        "notes/linked-calls.md",
+        "notes/rule-tests.md",
+        "notes/iterator-h.md",
+        "notes/h-levels.md",
+        "notes/family-traces.md",
+        "notes/family-prices.md",
+        "notes/child-requests.md",
+        "notes/earlier-choice.md",
+        "notes/limited-offers.md",
+        "notes/branch-offers.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/rigid-answer.md",
+        "reviews/bound-arguments.md",
+        "reviews/linked-calls.md",
+        "reviews/rule-tests.md",
+        "reviews/iterator-h.md",
+        "reviews/h-levels.md",
+        "reviews/family-traces.md",
+        "reviews/family-prices.md",
+        "reviews/child-requests.md",
+        "reviews/earlier-choice.md",
+        "reviews/limited-offers.md",
+        "reviews/branch-offers.md"
+      ]
+    },
+    {
+      "id": "C150",
+      "title": "No open H or F split at a package between the Church and Mendler iterators",
+      "status": "established",
+      "path": "research/claims/C150.md",
+      "owner": "17-RIGID",
+      "next_step": "Can changing the test at each level exclude arbitrary finite iterations of N?",
+      "depends_on": [
+        "A150",
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BranchOffers/Result.lean",
+        "formal/FrontierResearch/ChildRequests/Package.lean",
+        "notes/branch-offers.md",
+        "results/branch-offers/checks.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/branch-offers.md",
+        "reviews/limited-offers.md"
+      ]
+    },
+    {
+      "id": "A151",
+      "title": "Compare carriers at different package depths",
+      "status": "completed",
+      "path": "research/approaches/A151.md",
+      "owner": "17-RIGID",
+      "next_step": "Can a fixed closed type exhibit the required gaps at every height without a split?",
+      "depends_on": [
+        "C150"
+      ],
+      "evidence": [
+        "notes/package-depth.md",
+        "results/package-depth/checks.md"
+      ],
+      "reviews": [
+        "reviews/package-depth.md"
+      ]
+    },
+    {
+      "id": "C151",
+      "title": "One positive body excludes all retracts of finite package towers over M",
+      "status": "established",
+      "path": "research/claims/C151.md",
+      "owner": "17-RIGID",
+      "next_step": "Can a fixed closed type exhibit the required gaps at every height without a split?",
+      "depends_on": [
+        "A151",
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126",
+        "C150"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PackageDepth/Depth.lean",
+        "formal/FrontierResearch/PackageDepth/Necessary.lean",
+        "formal/FrontierResearch/PackageDepth/Body.lean",
+        "formal/FrontierResearch/PackageDepth/Equation.lean",
+        "formal/FrontierResearch/PackageDepth/Result.lean",
+        "notes/package-depth.md",
+        "results/package-depth/checks.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/package-depth.md"
+      ]
+    },
+    {
+      "id": "A152",
+      "title": "Test the depth condition on a single finite type",
+      "status": "completed",
+      "path": "research/approaches/A152.md",
+      "owner": "17-RIGID",
+      "next_step": "Can the same typed maps transport the actual family of tests at all heights?",
+      "depends_on": [
+        "C151"
+      ],
+      "evidence": [
+        "notes/partial-selection.md",
+        "results/partial-selection/checks.md"
+      ],
+      "reviews": [
+        "reviews/partial-selection.md"
+      ]
+    },
+    {
+      "id": "C152",
+      "title": "A fixed finite type passes every depth test and escapes every finite tower over M",
+      "status": "established",
+      "path": "research/claims/C152.md",
+      "owner": "17-RIGID",
+      "next_step": "Can the same typed maps transport the actual family of tests at all heights?",
+      "depends_on": [
+        "A152",
+        "C119",
+        "C150",
+        "C151"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PartialSelection/Witness.lean",
+        "formal/FrontierResearch/PartialSelection/Escape.lean",
+        "formal/FrontierResearch/PartialSelection/Cost.lean",
+        "formal/FrontierResearch/PartialSelection/Injection.lean",
+        "formal/FrontierResearch/PartialSelection/Result.lean",
+        "notes/partial-selection.md",
+        "results/partial-selection/checks.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/partial-selection.md"
+      ]
     }
   ]
 }

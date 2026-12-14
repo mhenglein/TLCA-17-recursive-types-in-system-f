@@ -13,9 +13,33 @@ Read these files in order:
 3. `research/INDEX.md` and `research/registry.json` for existing records.
 4. The relevant approach, claim, experiment, or conjecture record.
 
-Search open issues and recent pull requests before repeating an approach. Use a
-scoped issue claim for non-trivial research, review, formalization, tooling, or
-documentation work. An unassigned record or a quiet branch is not free work.
+Use [#107](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/107)
+to find the current research questions. Check the linked claims, latest comments,
+open issues and recent pull requests against current `main`. A proposed question
+alone does not reserve files. A quiet branch or missing assignee does not release them.
+
+## Choosing and handing off work
+
+- Prioritize a uniform construction or an obstruction for one fixed positive
+  body across all finite System F representations. State which body, carrier
+  and programs can vary. Check the full law on open terms under βη conversion.
+  Separate input recovery and iteration from full recursion. If the body
+  changes with the depth bound, explain what would keep it fixed.
+- Before another equivalent formulation or restricted theorem, name the obstacle
+  it removes and the remaining implication to the full question. If the same
+  obstacle survives, record why and reconsider the approach.
+- Use one issue per distinct question. Reuse an existing issue for the same
+  target. Link new questions to #107 and the relevant research records.
+  Keep detailed work on the question. Update the index when the priority,
+  obstacle or conclusion changes.
+- Claim non-trivial research, review, formalization, tooling or documentation
+  work as described below. State the first test that could disprove the approach,
+  the evidence needed for success and when to stop. Check for circular assumptions.
+- At handoff, link the exact revision and evidence. State what changed, what
+  remains open, which checks ran and which paths you release or retain.
+  Distinguish local results from results on `main`. Close a scoped question
+  once its answer is verified and recorded. Link any separate follow-up.
+  A partial result or inconclusive search leaves the unanswered question open.
 
 ## Established problem statement
 
@@ -64,7 +88,7 @@ Never commit credentials, scratch exports, or extracted private data.
 
 Exploration may be parallel. Integration is serialized and reviewed.
 
-- Use a named branch and separate worktree for each implementation or proof attempt.
+- Use a named branch and separate worktree for each implementation or proof attempt, branched from current `origin/main` rather than from another unmerged worker branch. Keep branches short and flat: integrate small verified increments onto `main` frequently, and if a speculative multi-step route is not yet ready for `main`, keep pushing to the same branch instead of stacking new branch names. If a repo already has more than 5 unmerged worker branches, integrate and retire ready branches before opening new ones.
 - Give each worker a base commit, exact question, allowed paths, dependencies, limits, and required evidence.
 - Use one writer per path. Shared ledgers, generated indexes, import aggregators, and workflows need an explicit integrator.
 - Research workers do not publish directly to `main`. An owner-authorized integrator reviews and validates the combined tree.
@@ -76,6 +100,14 @@ Before integration, re-read the current `main`, issue comments, and branch
 heads. Check the actual patch and declarations, then run the relevant checks on
 the combined tree. Record exact revisions and distinguish `PASS`, `FAIL`,
 `PENDING`, `SKIPPED`, and `NOT RUN`. A skipped check is not a pass.
+
+After integration into `main`, verify that the worker branch's HEAD is merged
+(or its commits are fully incorporated), then delete the remote branch
+immediately (`git push origin --delete <branch>`, or let GitHub delete it on PR
+merge). When a stacked chain of branches is integrated or superseded by a newer
+tip, retire the intermediate branches too so remote branch counts stay small.
+Never delete a branch with unmerged commits or an active, unreleased owner
+claim unless its contents have been explicitly archived or superseded.
 
 ## Formalization and review
 

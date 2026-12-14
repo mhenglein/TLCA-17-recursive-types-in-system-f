@@ -1,3 +1,6 @@
+import FrontierResearch.KeyChanges.Greatest
+import FrontierResearch.LocalCharges.Results
+import FrontierResearch.MarkerChanges.Results
 import FrontierResearch.ProperArguments.Results
 import FrontierResearch.ChildChoices.Results
 import FrontierResearch.TraceSubsets.Results
@@ -4428,5 +4431,145 @@ theorem proper_controls :
     TraceSubsets.keeps Joint.make Joint.decode ∧ TraceSubsets.keeps Binary.make Binary.decode ∧
     Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
   ProperArguments.controls
+
+open MarkerChanges TraceRelabeling in
+theorem marker_channel {i j} (a : i ≠ j) (t) :
+    Live (Change i j) (many (Change i j)) (ExactResources.table forest t) :=
+  MarkerChanges.channel a t
+
+open MarkerChanges TraceRelabeling in
+theorem marker_bridge {s t e d i j u u' v}
+    (a : Embeds 0 s t e d) (b : Input i j s u u') (n : count j u = 0)
+    (r : ExactResources.trace forest e d u v) :
+    ∃ x y k, Bridge i j s t e d u u' v x y k :=
+  MarkerChanges.connect a b n r
+
+open MarkerChanges FiniteSpecialisation.Relative in
+theorem marker_recursion {t e d} (o : t.ok 0) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] d (Interaction.recursion t (T a))) (k : Algebra.Law t e d) :
+    MarkerChanges.Requirement t e (CarrierAmplification.Full.decode t d) :=
+  MarkerChanges.recursion o c h k
+
+open MarkerChanges FiniteSpecialisation.Relative in
+theorem marker_split {t e d} (a : Embeds 0 (T t) t e d) :
+    MarkerChanges.Requirement t e d :=
+  MarkerChanges.split a
+
+open MarkerChanges FiniteSpecialisation.Relative SuccessorStep in
+theorem marker_change (m t) :
+    (¬ (J (env m (J m t)) (T t)).holds (query t 1)) ∧
+    (J (env m (J m t)) (T t)).holds (query t 3) :=
+  ⟨rejects m t,accepts m t⟩
+
+open MarkerChanges FiniteSpecialisation.Relative in
+theorem marker_streams {t e d m b w z y τ L} (a : Embeds 0 (T t) t e d)
+    (h : Boundary (ProperArguments.several m) (SuccessorStep.J (ProperArguments.several m) t)
+      b w z y τ L) :
+    tests m t e d b τ (plus (SuccessorStep.atType y L) z) :=
+  MarkerChanges.streams a h
+
+open MarkerChanges FiniteSpecialisation in
+theorem marker_controls :
+    exercise (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    exercise (Binary.F Binary.N) Binary.N Binary.make Binary.decode ∧
+    TraceSubsets.keeps Joint.make Joint.decode ∧ TraceSubsets.keeps Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
+  MarkerChanges.controls
+
+open LocalCharges TraceRelabeling MarkerChanges in
+theorem local_isolate {s t e y u' u x a q l b w z r}
+    (f : Has 0 [] e (.arr s t)) (m : ExactResources.table forest e y (ExactResources.single u'))
+    (j : ChargedTests.rigid forest s u) (g : ChargedTests.rigid forest t x)
+    (o : clean s u) (n : clean t x)
+    (p : Place a 0 q true s u u' l) (d : Place b w z true t x y r) :
+    w = 0 ∧ ∀ h, localBill b z h = localBill a q h :=
+  LocalCharges.isolate f m j g o n p d
+
+open LocalCharges FiniteSpecialisation.Relative in
+theorem local_recursion {t e d} (o : t.ok 0) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] d (Interaction.recursion t (T a))) (k : Algebra.Law t e d) :
+    LocalCharges.Requirement t e (CarrierAmplification.Full.decode t d) :=
+  LocalCharges.recursion o c h k
+
+open LocalCharges FiniteSpecialisation.Relative in
+theorem local_split {t e d} (o : t.ok 0) (a : Embeds 0 (T t) t e d) :
+    LocalCharges.Requirement t e d :=
+  LocalCharges.split o a
+
+open LocalCharges FiniteSpecialisation.Relative TraceRelabeling in
+theorem local_row {t e d v q} (o : t.ok 0) (a : Embeds 0 (T t) t e d) (g : Ready t v)
+    (c : ExactResources.trace forest e d (chosen t v 1) q) :
+    ∃ u u' l b z r, Match t e d v (wash.term q) u u' l b z r :=
+  atRow o a g c
+
+open LocalCharges FiniteSpecialisation.Relative in
+theorem local_occurrence {t e d f m b k σ x ρ r} (a : Embeds 0 (T t) t e d)
+    (g : TraceSubsets.Select e d f)
+    (c : Common (active m t) m t (candidate m t) (locked t e f) b k σ x ρ r) :
+    combined m t e f b k σ x ρ r :=
+  sameKey a g c
+
+open LocalCharges FiniteSpecialisation in
+theorem local_controls :
+    exercise (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    exercise (Binary.F Binary.N) Binary.N Binary.make Binary.decode ∧
+    TraceSubsets.keeps Joint.make Joint.decode ∧ TraceSubsets.keeps Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
+  LocalCharges.controls
+
+open KeyChanges TraceRelabeling in
+theorem key_delivery {s t e d u u' x y v} (a : Embeds 0 s t e d) (b : Request s u u' x y)
+    (i : ExactResources.trace forest e d u v) :
+    ∃ z z' k w r, Delivery s t e d u u' x y v z z' k w r :=
+  KeyChanges.deliver a b i
+
+open KeyChanges FiniteSpecialisation.Relative in
+theorem key_recursion {t e d} (o : t.ok 0) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] d (Interaction.recursion t (T a))) (k : Algebra.Law t e d) :
+    KeyChanges.Requirement t e (CarrierAmplification.Full.decode t d) :=
+  KeyChanges.recursion o c h k
+
+open KeyChanges FiniteSpecialisation.Relative in
+theorem key_split {t e d} (o : t.ok 0) (a : Embeds 0 (T t) t e d) :
+    KeyChanges.Requirement t e d :=
+  KeyChanges.split o a
+
+open KeyChanges FiniteSpecialisation.Relative TraceRelabeling in
+theorem key_match {t e d v q} (o : t.ok 0) (a : Embeds 0 (T t) t e d) (p : Pivot t e d v)
+    (i : ExactResources.trace forest e d (old t v) q) :
+    ∃ z z' k w r, Match t e d v q z z' k w r :=
+  KeyChanges.atKey o a p i
+
+open KeyChanges FiniteSpecialisation.Relative SuccessorStep in
+theorem key_pack {t e d f v} (a : Embeds 0 (T t) t e d)
+    (g : TraceSubsets.Select e d f) (p : Pivot t e d v) (m B) :
+    (J (mid m) t).holds (pack t e f v B) ↔ ∃ i, (J m t).holds (B i) :=
+  KeyChanges.packed a g p m B
+
+open KeyChanges FiniteSpecialisation.Relative SuccessorStep in
+theorem key_agreement {t e d v q z z' k w r f R}
+    (h : Match t e d v q z z' k w r) (s : TraceSubsets.Select e d f)
+    (m K) (b : treatsAlike R) :
+    let U := J (outer m R) t
+    let u := sound (J m t) R v (key 1) K
+    (U.holds (stage t e f v K z) ↔ u) ∧ (U.holds (stage t e f v K z') ↔ u) :=
+  h.agreement _ s m K R b
+
+open KeyChanges FiniteSpecialisation in
+theorem key_controls :
+    exercise (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    exercise (Binary.F Binary.N) Binary.N Binary.make Binary.decode ∧
+    TraceSubsets.keeps Joint.make Joint.decode ∧ TraceSubsets.keeps Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
+  KeyChanges.controls
+
+open KeyChanges SuccessorStep in
+theorem key_greatest {t e d v q z z' k w r f}
+    (h : Match t e d v q z z' k w r) (s : TraceSubsets.Select e d f) (m R) :
+    let U := J (outer m (liftTest v R)) t
+    let b := included R (J m t)
+    (U.holds (stage t e f v everyNode z) ↔ b) ∧
+      (U.holds (stage t e f v everyNode z') ↔ b) :=
+  KeyChanges.greatest h s m R
 
 end FrontierResearch.StageTests

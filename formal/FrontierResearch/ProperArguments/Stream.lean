@@ -65,11 +65,13 @@ theorem larger (k : Nat) (U : Test) (x σ) :
   rw [addSame,addSame]
   exact fun _ => Or.inl
 
-def recorded (m : Policy) (t : Ty) (e : Tm) (f : Node → Node)
+def recordAt (ambient : Policy) (m : Policy) (t : Ty) (e : Tm) (f : Node → Node)
     (b : Ty) (k : Nat) (σ : Assign) (x : SetD) (ρ : Nat → Nat) :=
-  (interp (outer m t) b (add k (J (several m) t) σ)).holds x ∧
+  (interp ambient b (add k (J (several m) t) σ)).holds x ∧
   ∀ Y, allBad (J m t) Y → ∃ Z, (∀ i, Z (ρ i) = Y i) ∧
-    ¬ (interp (outer m t) b (add k (widen m t e f Z) σ)).holds x
+    ¬ (interp ambient b (add k (widen m t e f Z) σ)).holds x
+
+noncomputable abbrev recorded (m t) := recordAt (outer m t) m t
 
 inductive AtArgument (l : Policy) (U : Test) (b : Ty) (k : Nat) (σ : Assign) (x : SetD) :
     Ty → Nat → Assign → SetD → Prop where
@@ -98,12 +100,12 @@ theorem noLast (a : Embeds 0 (T t) t e d) (g : Select e d f) (c : free D ρ)
   have : (0:Nat) = 1 := congrArg Prod.fst eq
   contradiction
 
-theorem descend (a : Embeds 0 (T t) t e d) (g : Select e d f) (c : free D ρ)
-    (n : ¬ (interp (outer m t) b (add k (J (several m) t) σ)).holds x)
+theorem descendAt {ambient : Policy} (a : Embeds 0 (T t) t e d) (g : Select e d f) (c : free D ρ)
+    (n : ¬ (interp ambient b (add k (J (several m) t) σ)).holds x)
     (h : ∀ Y, allBad (J m t) Y →
-      (interp (outer m t) b (add k (widen m t e f (D Y)) σ)).holds x) :
-    ∃ u j τ y φ, AtArgument (outer m t) (J (several m) t) u j τ y b k σ x ∧
-      recorded m t e f u j τ y φ := by
+      (interp ambient b (add k (widen m t e f (D Y)) σ)).holds x) :
+    ∃ u j τ y φ, AtArgument ambient (J (several m) t) u j τ y b k σ x ∧
+      recordAt ambient m t e f u j τ y φ := by
   induction b generalizing D ρ k σ x with
   | var i =>
     rw [interp] at n
@@ -131,10 +133,10 @@ theorem descend (a : Embeds 0 (T t) t e d) (g : Select e d f) (c : free D ρ)
     obtain ⟨q,v⟩ := Classical.not_imp.mp p
     let z := trim x y
     have o := (interp _ _ _).smaller (x:=z) (fun _ e => e.1) q
-    have l : ¬ (interp (outer m t) b (add k (J (several m) t) σ)).holds (call x z) :=
+    have l : ¬ (interp ambient b (add k (J (several m) t) σ)).holds (call x z) :=
       by unfold z;rwa [trimmed]
     by_cases r : ∀ Y, allBad (J m t) Y → ∃ Z, allBad (J m t) Z ∧
-        ¬ (interp (outer m t) u (add k (widen m t e f (D (weave Y Z))) σ)).holds z
+        ¬ (interp ambient u (add k (widen m t e f (D (weave Y Z))) σ)).holds z
     · refine ⟨u,k,σ,z,fun i => ρ (2*i),.now (fun _ k => k.2) l,o,?_⟩
       intro Y good
       obtain ⟨Z,_,p⟩ := r Y good
@@ -146,5 +148,13 @@ theorem descend (a : Embeds 0 (T t) t e d) (g : Select e d f) (c : free D ρ)
     obtain ⟨d,j,τ,w,φ,l',s⟩ := ih c' l (fun Z b =>
       h _ (mixed v' b) _ (Classical.byContradiction (fun bad => p' ⟨Z,b,bad⟩)))
     exact ⟨d,j,τ,w,φ,.later (fun _ e => e.2) o l',s⟩
+
+theorem descend (a : Embeds 0 (T t) t e d) (g : Select e d f) (c : free D ρ)
+    (n : ¬ (interp (outer m t) b (add k (J (several m) t) σ)).holds x)
+    (h : ∀ Y, allBad (J m t) Y →
+      (interp (outer m t) b (add k (widen m t e f (D Y)) σ)).holds x) :
+    ∃ u j τ y φ, AtArgument (outer m t) (J (several m) t) u j τ y b k σ x ∧
+      recorded m t e f u j τ y φ :=
+  descendAt a g c n h
 
 end F17.ProperArguments
