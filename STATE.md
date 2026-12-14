@@ -48,7 +48,9 @@
 
 **Access to the step.** [C086](research/claims/C086.md) allows arbitrary uses of the step with a constant first map or one built from a polymorphic function with a forward map. Neither suffices to reproduce the open head, even before assuming recursion. Adding a reverse map recovers g. We have no reason to require a general implementation to use either restriction.
 
-**Next question for 17-AV.** [Issue 93](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/93) asks whether a program given all selected answers can form h (p[T→Y] h) for a fresh h. Here the payload itself receives the recursive function.
+**The payload can take h.** [C087](research/claims/C087.md) gives the program full access to g but keeps h fresh. One step can pass h to the payload and then apply h to its result. All selected answers together cannot reproduce that expression. The proof uses [a test input available at a later stage](notes/delayed-input.md). Substituting an actual call for the fresh function may destroy this separation.
+
+**Next question for 17-AV.** [Issue 94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) tests H (C p) = j p (H (p[T→Y] H)) with H = R[Y] j for one open j at the joint constructor. Without j p the existing iterator suffices. The original p and both occurrences of H must be present together.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

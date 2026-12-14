@@ -304,71 +304,75 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A075: Let the probe see the lower handler](../research/approaches/A075.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A076: Change the reply while keeping both open equations](../research/approaches/A076.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A077: Test the whole input of the final map](../research/approaches/A077.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A078: Change the handler to test arbitrary package calls](../research/approaches/A078.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A079: Test the package at every lower tag](../research/approaches/A079.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A080: Test the first map at a locally bound type](../research/approaches/A080.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A081: Restrict one fresh tag to predicates with countable cofinal families](../research/approaches/A081.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A082: Choose the test after the earlier handler](../research/approaches/A082.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A083: Fix the earlier inputs before selecting the handler](../research/approaches/A083.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A084: Test one lower graph under two assignments](../research/approaches/A084.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A085: Require one choice to pass a family of predicates](../research/approaches/A085.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A086: Combine whole child calls in one request](../research/approaches/A086.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A087: Test the need for permission at the literal carrier](../research/approaches/A087.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A088: Return the recursive call at every selected child](../research/approaches/A088.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A089: Test access to all selected answers](../research/approaches/A089.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A090: Test the actual call when the step is hidden](../research/approaches/A090.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [A091: Vary the first map supplied to the step](../research/approaches/A091.md) (completed)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
+
+- [A092: Test a recursive function passed to its own payload](../research/approaches/A092.md) (completed)
+  - Owner: 17-AV
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 ## Claims
 
@@ -642,7 +646,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C069: No full recursor at the live constructor](../research/claims/C069.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C070: One allowed predicate omits a family of constructor outputs](../research/claims/C070.md) (established)
   - Owner: 17-AV
@@ -650,67 +654,71 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C071: A typed reply computes the lower reader](../research/claims/C071.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C072: Two reply families exclude every full recursor](../research/claims/C072.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C073: Direct calls at any type and a limit of constant packages](../research/claims/C073.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C074: Finite observations and a reply that copies all tags](../research/claims/C074.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C075: A necessary condition for replies and a failure of all three sufficient tests](../research/claims/C075.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C076: The fixed constructor requires the outer handler](../research/claims/C076.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C077: Six earlier inputs must work across all later choices](../research/claims/C077.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C078: One earlier choice must cover every lower handler](../research/claims/C078.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C079: The child can be fixed to bottom](../research/claims/C079.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C080: Every reply at the indirect request fails the full law](../research/claims/C080.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C081: One test excludes finite combinations of whole child calls](../research/claims/C081.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C082: One closed term tests admission of the output](../research/claims/C082.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C083: The joint constructor recurses on selected children](../research/claims/C083.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C084: All selected answers still miss a fresh answer](../research/claims/C084.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C085: The actual call cannot be recovered when the step is hidden](../research/claims/C085.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 - [C086: Two restrictions on the first map exclude the open head](../research/claims/C086.md) (established)
   - Owner: 17-AV
-  - Next: Test whether selected answers can supply the recursive function as an argument to the payload, as in issue 93.
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
+
+- [C087: Selected answers cannot replace a fresh function passed to the payload](../research/claims/C087.md) (established)
+  - Owner: 17-AV
+  - Next: At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.
 
 ## Experiments
 

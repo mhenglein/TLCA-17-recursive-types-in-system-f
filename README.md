@@ -14,6 +14,8 @@
 
 ## What changed
 
+- [The payload can take the function itself](notes/delayed-input.md). Even with the full step, selected answers cannot replace a fresh function h in g[T] id h p. [Lean proof](formal/FrontierResearch/DelayedInput/Step.lean) · [Scope](research/claims/C087.md). The actual recursive call can depend on g.
+
 - [One test rules out finite combinations of whole child calls](notes/combined-calls.md) in a specified constructor field, under [two restrictions](research/claims/C081.md). [Lean proof](formal/FrontierResearch/CombinedCalls/Admission.lean). [One closed term](notes/literal-test.md) explains a limit of this method. [Scope](research/claims/C082.md) · [Lean proof](formal/FrontierResearch/LiteralTest/Equivalence.lean).
 - The earlier [result for every reply m in a (n[D] m)](notes/all-predicates.md) includes replies that reuse the outer handler. [Exact statement](research/claims/C080.md) · [Lean proof](formal/FrontierResearch/AllPredicates/Exclusion.lean) · [Proof with one observation](formal/FrontierResearch/AllPredicates/Single.lean).
 - [Régnier and Urzyczyn](https://arxiv.org/pdf/cs/0212005#page=3) proposed testing P(X) = ∀B.B→X. We can store an arbitrary P(T) in a finite T and recover the original open variable. [The two types cannot be isomorphic](research/claims/C047.md). The examples refute Conjectures 1.1, 5.4 and 5.5 under [their definitions](sources/retractions.md).

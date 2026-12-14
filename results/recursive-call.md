@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/85db42685b72fde6769730545c6f96516b3492ed) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/3b0027433044c40d8f18f3b7174cb0eee9c1743c) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C086](../research/claims/C086.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -482,6 +482,26 @@ e1cadf251c00ac36cd8261abd9c8b400fbb3de9779b1ead54b3588720d382364  formal/Frontie
 88b8d2037b65cf38428a19ea669775b61c1f0157c68f611178c186d5e527f556  formal/FrontierResearch/RestrictedStep/Pulse.lean
 fa806949beb842c3c8390c42778dbbba67830dd13cdb13a1e2b0673e45ad3589  formal/FrontierResearch/RestrictedStep/Reverse.lean
 a073381f8248c7dcf93d22bcb926e77ddc25dbb123a0d57abeb8872cf0bd45ae  formal/FrontierResearch/RestrictedStep/Typing.lean
+```
+
+### Passing the function to the payload
+
+[Release #93](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/93#issuecomment-7688555242) at [998bc2e](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/998bc2e5418b1bff585ac382f9dca08ca3e62be0) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/3b0027433044c40d8f18f3b7174cb0eee9c1743c) · [Review](../reviews/recursive-call.md#passing-the-function-to-the-payload) · [Public verification](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
+
+PASS on Lean 4.33.1 in the clean verification clone advanced from [85db426](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/85db42685b72fde6769730545c6f96516b3492ed). Five modules and six proposed exports passed focused checks. I matched all six release digests. With `LEAN_NUM_THREADS=1` in `formal/`, `lake build +FrontierResearch` compiled the new modules and root. `lake env lean -j1 AxiomAudit.lean` matched the exact inventory of **420** declarations with no sorryAx. Three use no axioms, 12 use propext alone, 51 use propext and Quot.sound, and 354 also use Classical.choice. The type check `delayed_types` is in the third group and the other five additions are in the last. `lake env leanchecker --fresh FrontierResearch` replayed the imports and root. Git stayed clean.
+
+The initial payload reduction needed the closedness proof at the named graph hval. The typing proof for the special step needed the exact type in the lambda rule. The positive control reduces a variable scope test to 1 < 2 before deciding it. No normalization or confluence theorem enters these six exports.
+
+```text
+04d66528c201643f0a003a0359e5546bf81203125b12af75851bccb7be46cc24  formal/FrontierResearch.lean
+b9cb36b3609497d8dc5e0b322f08d062437acfb90493bf349b831f9c32af5021  formal/AxiomAudit.lean
+a61a8692a8a4d80b225e28ca6c64f0a30ca51321d44d882317342ad595d24b05  formal/audit.json
+add13b51ca1a839b87a01ad756cbe738816b4e3cdef5a6b8840541ca4cf92f41  notes/delayed-input.md
+0f9f0dfa3a426a728755ed6a88f99c26cb12d90d19ae57ee0788c046c3742b2b  formal/FrontierResearch/DelayedInput/Candidates.lean
+8eda1531b8e6640be69205fc18cde48fe7493591ac83c250668ceaf79c4d9c3d  formal/FrontierResearch/DelayedInput/Controls.lean
+400e1c58098e246e6880d340252e73018cd80630e6d2ccc15e00c821e547be91  formal/FrontierResearch/DelayedInput/Payload.lean
+5c7153ca0d308947a3a2e1db3fd9074bf3497cc09a9d0d6fdf0b8ee401624e5a  formal/FrontierResearch/DelayedInput/Step.lean
+4d7b889abc948eeaf95fdee923f3bd6cba0024d874ed9b14e217f7cca7858528  formal/FrontierResearch/DelayedInput/Typing.lean
 ```
 
 ### Additional files outside the root
