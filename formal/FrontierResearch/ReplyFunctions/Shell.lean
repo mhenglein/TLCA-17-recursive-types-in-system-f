@@ -31,8 +31,14 @@ structure Test (m : Tm) where
       (extendAt 0 (name dZ) (extendAt 0 (name dB) (extendAt 0 (name d) seed)))) ΓD ζ s →
     ζ 0 = codes.get 1 → Tags.val m ζ s ≠ sample.value
 
-namespace Test
-variable {m} (u : Test m)
+/-- The typing of the surrounding program is independent of when
+the target is selected. -/
+structure Shape (m : Tm) where
+  sample : Sample
+  typed : Has 4 ΓD m (H a)
+
+namespace Shape
+variable {m} (u : Shape m)
 include u
 
 def world := u.sample.withOutput (output m)
@@ -69,6 +75,33 @@ theorem packageType : Has 1 ΓA (package m) (Q a) :=
 theorem ctorType : Has 0 [] (ctor m) (.arr (P N) N) :=
   .lam (FiniteSpecialisation.Check.ok rfl) (.gen (.lam (FiniteSpecialisation.Check.ok rfl)
     (.app (.var rfl) u.packageType)))
+
+end Shape
+
+namespace Test
+variable {m} (u : Test m)
+include u
+
+def shape : Shape m := ⟨u.sample,u.typed⟩
+def world := u.sample.withOutput (output m)
+
+theorem callType : Has 4 ΓD (app (inst (var 4) a) m) a := u.shape.callType
+
+theorem queryType : Has 3 ΓZ (query m) (Q (.var 2)) := u.shape.queryType
+
+theorem supplied : Has 3 ΓZ (app (var 6) (query m)) (.var 2) := u.shape.supplied
+
+theorem askType : Has 2 ΓN (ask m) (P a) := u.shape.askType
+
+theorem viewType : Has 2 ΓK (view m) (.arr N a) := u.shape.viewType
+
+theorem fieldType : Has 2 ΓB (Probes.field (view m)) (.arr (FiniteSpecialisation.Joint.K a) a) := u.shape.fieldType
+
+theorem contentType : Has 2 ΓB (content m) a := u.shape.contentType
+
+theorem packageType : Has 1 ΓA (package m) (Q a) := u.shape.packageType
+
+theorem ctorType : Has 0 [] (ctor m) (.arr (P N) N) := u.shape.ctorType
 
 end Test
 

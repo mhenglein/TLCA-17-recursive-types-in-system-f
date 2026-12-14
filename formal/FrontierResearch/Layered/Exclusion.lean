@@ -15,10 +15,16 @@ def content := Tm.app (.app (.var 0) keep) (Probes.field Live.view)
 def package := pack a (.app (.var 2) content)
 
 namespace Request
-variable {m} (test : Test m)
+namespace Shape
+variable {m} (test : Shape m)
 include test
 
-theorem passes : holds test.world N initial seed (output m) := by
+/-- Select the private domain only when k[N] is reached. All six
+older terms, including the bottom input, are now in scope. -/
+def Stops := ∀ {d e ζ s}, Good (add (name e) (add (name d) seed)) ΓK ζ s →
+  s 5 = bot → ∃ target, d ≠ large target ∧ Miss test d e target ζ s
+
+theorem passes (block : test.Stops) : holds test.world N initial seed (output m) := by
   rw [output,input,raw,ctor,Probes.shell,lam _ _ _ _ _ _ cb cb]
   intro A o i d U perm h₀ ch₀ ph₀ h ch ph
   have ca : Closed (code A) := cp _
@@ -71,16 +77,33 @@ theorem passes : holds test.world N initial seed (output m) := by
   rw [eq]
   have vk := vb.tm (FiniteSpecialisation.Joint.K a) ck₀ pk₀
   have rk := rb.pushD ck
-  refine pk N closedN 0 N (chosen (test.target d)) (test.sample.allowProbe _ _) _ (Tags.closedVal _ vk.g vk.r)
+  obtain ⟨target,fresh,miss⟩ := block vk rfl
+  refine pk N closedN 0 N (chosen target) (test.sample.allowProbe _ _) _ (Tags.closedVal _ vk.g vk.r)
     (vk.get 2 (.arr N a) _ test.viewType) _ (closed _ gb vk.g rk vk.r)
     ?_ bot cb (Tags.basic _ _ _ _) bot cb (basic _ _ _ _)
   intro x₀ cx₀ px₀ x cx z
-  exact images test (dB := e) (B := S) perm gb vk rk rfl rfl ph pg pl cx₀ px₀ cx z
+  exact images test (dB := e) (B := S) fresh miss perm gb vk rk rfl rfl ph pg pl cx₀ px₀ cx z
+
+theorem noRule (block : test.Stops) {r f} (hr : Has 0 [] r (Interaction.recursion N f)) :
+    ¬ Algebra.Law N (ctor m) r :=
+  criterion closedN hr (test.sample.readyAt (passes test block)) (test.sample.allowOther _) (lowerInput test.ctorType)
+    (passes test block) (test.sample.separateAt test.ctorType)
+
+end Shape
+
+variable {m} (test : Test m)
+include test
+
+theorem uniform : test.shape.Stops := by
+  intro d e ζ s _ _
+  exact ⟨test.target d,test.fresh d,fun v h _ => test.different v h⟩
+
+theorem passes : holds test.world N initial seed (output m) :=
+  test.shape.passes (uniform test)
 
 theorem noRule {r f} (hr : Has 0 [] r (Interaction.recursion N f)) :
     ¬ Algebra.Law N (ctor m) r :=
-  criterion closedN hr (test.sample.readyAt (passes test)) (test.sample.allowOther _) (lowerInput test.ctorType)
-    (passes test) (test.sample.separateAt test.ctorType)
+  test.shape.noRule (uniform test) hr
 
 end Request
 
