@@ -367,18 +367,18 @@ two maps simplify by $\pi\delta=\rho\delta=\id$. Then term and type
 $\eta$ give $D_0(C_0\,p)\beq p$.
 
 \section{Lean verification}
-The public \href{\repo/blob/main/formal/FrontierResearch.lean}{\texttt{joint\_exclusion}}
-has only the two closed typing premises. The open equation is
-\lean{Algebra/Law}{Law}. Term and type $\beta\eta$ are the raw
-congruence in \lean{SystemF}{Conv}. No observational equality or
-parametricity rule is used.
+\href{\repo/blob/main/formal/FrontierResearch.lean}{\texttt{joint\_exclusion}}
+assumes only the two closed typings. The open \lean{Algebra/Law}{Law}
+uses raw term and type $\beta\eta$ in \lean{SystemF}{Conv}.
+Lifting enforces $\eta$ freshness. Raw conversion permits untyped steps,
+so its failure rules out typed conversion. No parametric or observational equations enter.
 
-See \lean{FiniteSpecialisation/Joint}{split} and
-\lean{FiniteSpecialisation/Joint}{iterateLaw} for the examples.
-The lower and upper soundness proofs are
+In \texttt{Joint}, $C_0,D_0,J$ are \texttt{make}, \texttt{decode}, \texttt{runI}. See \lean{FiniteSpecialisation/Joint}{split}
+and \lean{FiniteSpecialisation/Joint}{iterateLaw}.
+Soundness uses
 Tags.\lean{Tags/Conversion}{sound} and Layered.\lean{Layered/Sound}{sound}.
-The signal uses \lean{Cofinal/Signal}{runs} and \lean{AllPredicates/Miss}{passes}. The first policy yields
-\lean{PairLaw/Criterion}{criterion}. The second proves
+The signal uses \lean{Cofinal/Signal}{runs} and \lean{AllPredicates/Miss}{passes}. Lemma~\ref{crit} is
+\lean{PairLaw/Criterion}{criterion}. The second test uses
 \lean{FilteredPairs/Policy}{trialPass},
 \lean{FilteredPairs/Typing}{closedTerm},
 \lean{FilteredPairs/Lift}{iter} and
@@ -387,13 +387,12 @@ The signal uses \lean{Cofinal/Signal}{runs} and \lean{AllPredicates/Miss}{passes
 \lean{FilteredPairs/Admission}{exclusion}.
 This proof uses no normalization theorem.
 
-With Lean 4.33.1 run
+In Lean 4.33.1 run
 \texttt{LEAN\_NUM\_THREADS=1 ./formal/check.sh}.
 The \href{\repo/blob/main/formal/audit.json}{axiom inventory}
-for the theorem lists \texttt{propext}, \texttt{Classical.choice}
-and \texttt{Quot.sound}. The check includes fresh kernel replay.
-The theorem fixes $T$. A negative answer to Problem~17 by this route
-would have to exclude every possible representation for one source body.
+lists \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The kernel rechecks the proof.
+The theorem fixes $T$. A negative solution by this route must exclude all types for one body.
 
 \appendix
 \section{The graph calculations}\label{graphs}
