@@ -2660,12 +2660,12 @@ theorem selected_fresh {n Γ t s} (h : Has n (t :: P t :: Γ) s Sel) :
 
 open FiniteSpecialisation.Joint SelectedCalls in
 theorem selected_examples :
-    Has 0 [] diagonal Sel ∧ Has 1 [FiniteSpecialisation.a] fixed Sel ∧
+    Has 0 [] SelectedCalls.diagonal Sel ∧ Has 1 [FiniteSpecialisation.a] fixed Sel ∧
     Has 0 [F17.P N] diagonalInput N ∧ Conv diagonalInput (app (inst (var 0) (F17.P N)) (var 0)) ∧
     Has 1 [FiniteSpecialisation.a,F17.P N] fixedInput N ∧
     Conv fixedInput (app (inst (var 1) FiniteSpecialisation.a) (var 0)) ∧
-    Has 0 [N] (child diagonal N constantInput) N ∧
-    Conv (child diagonal N constantInput) (var 0) :=
+    Has 0 [N] (child SelectedCalls.diagonal N constantInput) N ∧
+    Conv (child SelectedCalls.diagonal N constantInput) (var 0) :=
   selectors
 
 open SelectedAnswers in
