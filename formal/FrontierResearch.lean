@@ -1,3 +1,4 @@
+import FrontierResearch.HiddenRefinement.Controls
 import FrontierResearch.SimultaneousRetractions.Exclusion
 import FrontierResearch.LimitChoices.Readers
 import FrontierResearch.PredicateChoices.Controls
@@ -3465,5 +3466,34 @@ theorem simultaneous_encoder :
     Has 0 [] encoder (.arr (FiniteSpecialisation.Relative.T N) N) ∧
     factors encoder ∧ ∀ d, ¬ Embeds 0 (FiniteSpecialisation.Relative.T N) N encoder d :=
   ⟨typeE,factorsEncoder,noDecoder⟩
+
+open HiddenRefinement FiniteSpecialisation.Relative in
+theorem refinement_deletions {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (u : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    ∀ (f : Ty → Ty) S, tests (menu (fun i => images e (f i)) S) t (parent e) ↔ ∃ i, S (f i) :=
+  fullTest o c u law
+
+open HiddenRefinement FiniteSpecialisation.Relative in
+theorem refinement_necessary {t e d} (p : Embeds 0 (T t) t e d) : ¬ localized t :=
+  needed p
+
+open HiddenRefinement SimultaneousRetractions FiniteSpecialisation in
+theorem refinement_exclusion :
+    localized N ∧ (∀ e d, ¬ Embeds 0 (Relative.T N) N e d) ∧
+      ∀ e r, Has 0 [] e (.arr (Relative.T N) N) →
+        Has 0 [] r (Interaction.recursion N (Relative.T a)) → ¬ Algebra.Law N e r :=
+  ⟨localN,HiddenRefinement.noSplit,fun _ _ => HiddenRefinement.noLaw⟩
+
+open HiddenRefinement FiniteSpecialisation in
+theorem refinement_readers (d) :
+    exposes d (Joint.L a) ∧ exposes d (Binary.L a) :=
+  packages d
+
+open HiddenRefinement FiniteSpecialisation.Relative in
+theorem refinement_limit (t) :
+    ¬ localized (T (T t)) ∧ ∀ (f : Ty → Ty) S,
+      tests (menu (fun i => Layered.probe (f i)) S) (T (T t)) (query Layered.identUp) ↔
+      ∃ i, S (f i) :=
+  ⟨HiddenRefinement.limit t,twice t⟩
 
 end FrontierResearch.StageTests

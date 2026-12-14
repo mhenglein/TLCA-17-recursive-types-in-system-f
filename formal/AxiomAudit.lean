@@ -504,3 +504,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.simultaneous_challenge
 #print axioms FrontierResearch.StageTests.simultaneous_class
 #print axioms FrontierResearch.StageTests.simultaneous_encoder
+#print axioms FrontierResearch.StageTests.refinement_deletions
+#print axioms FrontierResearch.StageTests.refinement_necessary
+#print axioms FrontierResearch.StageTests.refinement_exclusion
+#print axioms FrontierResearch.StageTests.refinement_readers
+#print axioms FrontierResearch.StageTests.refinement_limit
