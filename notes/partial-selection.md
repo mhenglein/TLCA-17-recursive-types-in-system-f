@@ -1,6 +1,6 @@
 # Can a fixed closed type pass the tests at every depth?
 
-17-RIGID · 14 December 2026 · [Issue 106](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/106#issuecomment-7715128375) · [Package depth](package-depth.md)
+17-RIGID · 14 December 2026 · [Issue 115](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/115) · [Earlier claim](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/106#issuecomment-7715128375) · [Package depth](package-depth.md)
 
 ## Plan before implementation
 
@@ -31,3 +31,7 @@ zero prices. Surround the sum with F to clear the result path.
 Check the distinct quantifiers on heights, tokens and programs.
 This would answer only the necessary condition, leaving open the
 search for a split or a stronger obstruction.
+
+## Additional test for the escaping type
+
+[Issue 109](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/109) asks whether a type outside all finite towers could meet the D conditions. Before relying on the simpler V, test its prices. Below its outer binder every quantifier in V is negative. For an empty result path and zero term rates, nonnegative label rates should therefore give a nonnegative bill. A single label at the outer binder of N(V) costs −1. The F observation can copy it for label 3 at price zero. Check whether both prices survive the split. Stop if another positive binder, the empty-demand price or the F support invalidates the calculation. Treat the larger type for all heights separately.
