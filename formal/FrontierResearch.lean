@@ -1,3 +1,4 @@
+import FrontierResearch.ReplyFinite.Combined
 import FrontierResearch.ReplyFunctions.Examples
 import FrontierResearch.ReplyRange.Boundary
 import FrontierResearch.Layered.Exclusion
@@ -2182,5 +2183,89 @@ theorem factor_boundary :
     (∀ T e u, ¬ Layered.Request.Factors simple T e u) ∧
     ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N (Layered.Request.ctor simple) r :=
   ⟨simpleTyped,fun _ _ _ => noFactor,fun _ => simpleExcludes⟩
+
+open FiniteSpecialisation.Joint in
+theorem growth_criterion {m r f} (h : ReplyGrowth.Covers m)
+    (hr : Has 0 [] r (Interaction.recursion N f)) :
+    ¬ Algebra.Law N (Layered.Request.ctor m) r :=
+  ReplyGrowth.exclude h hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem package_call {m E x y l r} (ht : Has 4 Layered.ΓD m (H a))
+    (e : Conv m (ReplyGrowth.direct E x y l)) (hr : Has 0 [] r (RType N)) :
+    ¬ Algebra.Law N (Layered.Request.ctor m) r :=
+  ReplyGrowth.allTypes (body := Joint.P a) ht e hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint ReplyGrowth in
+theorem compound_example :
+    Has 4 Layered.ΓD exampleReply (H a) ∧
+    Has 0 [] exampleCtor (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] recover (Joint.P N) ∧
+    Has 1 [Joint.P N,Joint.K a] iterate a ∧
+    Conv recover (var 0) ∧ Conv iterate rhs ∧
+    (∀ T e u, ¬ Layered.Request.Factors exampleReply T e u) ∧
+    (∀ f g l, ¬ Conv exampleReply (direct a f g l)) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N exampleCtor r :=
+  ⟨typed,equations.1,equations.2.1,equations.2.2.1,equations.2.2.2.1,
+    equations.2.2.2.2,outside.1,outside.2,fun _ => excludes⟩
+
+open Pure.Model FiniteSpecialisation FiniteSpecialisation.Joint ReplyGrowth in
+theorem constant_limit (sample : Layered.Sample) (t d B Z) :
+    Has 4 Layered.ΓD wrapped (H a) ∧
+    Layered.Good (Layered.add (Layered.name (Layered.large t))
+      (Layered.add Z (Layered.add B (Layered.add (Layered.name d) Layered.seed))))
+      Layered.ΓD tags (env sample.value) ∧
+    (∀ z, Closed z → Tags.ap (Tags.val wrapped tags (env sample.value)) (Layered.constant z) =
+      Tags.ap sample.value (Layered.constant z)) ∧
+    (Covers wrapped → False) :=
+  ⟨wrappedTyped,good sample t d B Z,fun _ => agrees sample.legal,noCoverage⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered ReplyFinite in
+theorem finite_reply {m r} (h : Has 4 ΓD m (H a))
+    (p : ∀ {d B Z ζ s}, Good (add (name (large d))
+      (add (name Z) (add (name B) (add (name d) seed)))) ΓD ζ s →
+      ζ 0 = Tags.codes.get 1 → FiniteUse (Tags.val m ζ s))
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
+  exclusion (body := Joint.P a) h p hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem reply_syntax {m b r} (h : Has 4 Layered.ΓD m (H a))
+    (e : Conv m (lam (Q a) b)) (p : ReplyFinite.check 0 0 b = true)
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Layered.Request.ctor m) r :=
+  ReplyFinite.excludes (body := Joint.P a) h e p hr
+
+open FiniteSpecialisation.Joint in
+theorem wrapped_exclusion {r} (hr : Has 0 [] r (RType N)) :
+    ¬ Algebra.Law N (Layered.Request.ctor ReplyGrowth.wrapped) r ∧
+    ¬ Algebra.Law N (Layered.Request.ctor ReplyFinite.older) r :=
+  ⟨ReplyFinite.wrapped hr,ReplyFinite.olderExclusion hr⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint ReplyFinite in
+theorem wrapped_control :
+    Has 0 [] (Layered.Request.ctor ReplyGrowth.wrapped) (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] recover (Joint.P N) ∧
+    Has 1 [Joint.P N,Joint.K a] iterate a ∧
+    Conv recover (var 0) ∧ Conv iterate rhs ∧
+    Has 0 [] Probes.control (RType N) ∧
+    ¬ Algebra.Law N (Layered.Request.ctor ReplyGrowth.wrapped) Probes.control :=
+  controls
+
+open ReplyFinite in
+theorem all_tags :
+    Layered.Good ReplyRange.assignment Layered.ΓD ReplyRange.tags Pointwise.env ∧
+    Tags.val ReplyRange.reply ReplyRange.tags Pointwise.env = handler ∧
+    ¬ FiniteUse (Tags.val ReplyRange.reply ReplyRange.tags Pointwise.env) :=
+  ⟨Pointwise.good,Pointwise.equal,Pointwise.infinite⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered ReplyFinite in
+theorem combined_reply {m r} (h : Has 4 ΓD m (H a)) (f : Ty → Ty)
+    (fresh : ∀ d, d ≠ large (f d))
+    (p : ∀ {d B Z ζ s}, Good (add (name (large (f d)))
+      (add (name Z) (add (name B) (add (name d) seed)))) ΓD ζ s →
+      ζ 0 = Tags.codes.get 1 →
+      FiniteUse (Tags.val m ζ s) ∨ Tags.ap (Tags.val m ζ s) Tags.bot = Tags.bot ∨
+        ReplyGrowth.Bounded (f d) (Tags.val m ζ s))
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
+  Request.noRule (f := Joint.P a) (combined h f fresh p) hr
 
 end FrontierResearch.StageTests

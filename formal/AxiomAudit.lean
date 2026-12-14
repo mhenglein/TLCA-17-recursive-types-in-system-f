@@ -331,3 +331,13 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.pointwise_control
 #print axioms FrontierResearch.StageTests.reply_tag
 #print axioms FrontierResearch.StageTests.factor_boundary
+#print axioms FrontierResearch.StageTests.growth_criterion
+#print axioms FrontierResearch.StageTests.package_call
+#print axioms FrontierResearch.StageTests.compound_example
+#print axioms FrontierResearch.StageTests.constant_limit
+#print axioms FrontierResearch.StageTests.finite_reply
+#print axioms FrontierResearch.StageTests.reply_syntax
+#print axioms FrontierResearch.StageTests.wrapped_exclusion
+#print axioms FrontierResearch.StageTests.wrapped_control
+#print axioms FrontierResearch.StageTests.all_tags
+#print axioms FrontierResearch.StageTests.combined_reply
