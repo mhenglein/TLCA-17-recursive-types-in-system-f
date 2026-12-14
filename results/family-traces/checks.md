@@ -4,6 +4,7 @@
 
 * Main base `4fa7c9940f6b89be36282acfc7905187466924f7`
 * Proof and checks `04de5fcfbac30f32cea639b97dc18e3e9b78bb6a`
+* Repository checks and clean reproduction `5ba0b32d472d5113c9b4720f9eeced2a9e18f3d1`, same proof tree
 * Git tree of `formal/FrontierResearch/FamilyTraces` · `ea8777a1ac26f29733473c17c101cbc5f17f0124`
 * [Audit.lean](Audit.lean) SHA-256 `e72838367e881d29833c62b52a2b46a95cc2611aba27301b0ad010eecda2d983`
 * [check.sh](check.sh) SHA-256 `fca1a36dd61d8d69c44025a1e68a8a2c6b410e9bf4290fef3b6c9d7cd9c82841`
@@ -22,13 +23,15 @@ python3.12 scripts/reproduce.py --output "$(dirname "$PWD")/ft-repro"
 | Clean Lean build | PASS | FrontierResearch.FamilyTraces.Result, 422 Lake jobs |
 | Axiom audit | PASS | 453 declarations across all 24 new modules |
 | Fresh kernel replay | PASS | Result and imports |
-| Repository tests and experiments | PENDING | Clean committed records |
-| Reproduction | PENDING | Clean committed records |
+| Repository tests | PASS | 35 tests |
+| E001 through E004 | PASS | 43, 84, 63 and 190 checks respectively |
+| Reproduction | PASS | All four experiments in a clean checkout using installed runtimes |
 
 The axiom audit follows each declaration's dependencies and allows
 only `propext`, `Classical.choice` and `Quot.sound`. The script
 runs `lake env leanchecker --fresh` separately. The Python experiment
-harness does not include this separate Lean run.
+harness reports `NOT_RUN` for its formal step. The clean Lean run
+above is separate. None of the four experiments is a proof premise.
 
 ## Combined local imports
 
