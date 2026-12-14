@@ -1,3 +1,4 @@
+import FrontierResearch.SwappedModels.Readers
 import FrontierResearch.HiddenRefinement.Controls
 import FrontierResearch.SimultaneousRetractions.Exclusion
 import FrontierResearch.LimitChoices.Readers
@@ -3495,5 +3496,44 @@ theorem refinement_limit (t) :
       tests (menu (fun i => Layered.probe (f i)) S) (T (T t)) (query Layered.identUp) ↔
       ∃ i, S (f i) :=
   ⟨HiddenRefinement.limit t,twice t⟩
+
+open SwappedModels FiniteSpecialisation.Relative in
+theorem swapped_reflect {s t e d x} (p : Embeds 0 s t e d) (h : Pure.Model.Closed x) (n W) :
+    SwappedModels.top n W t SwappedModels.init (mapTerm e (fill zero n x) n) ↔
+    SwappedModels.top n W s SwappedModels.init x :=
+  liftTest p h n W
+
+open SwappedModels FiniteSpecialisation.Relative in
+theorem swapped_inclusions {t e d} (p : Embeds 0 (T t) t e d) (n R Q) :
+    J (n+1) (branch n R Q) t (value t e (n+1)) ↔ ¬ ∀ b, contains n (R b) t (Q b) :=
+  amplifies p n R Q
+
+open SwappedModels FiniteSpecialisation.Relative in
+theorem swapped_pointer {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    ∀ n f, J n (tree t e n f) t (value t e n) ↔ follow n f = true :=
+  pointer o c h law
+
+open SwappedModels FiniteSpecialisation.Relative in
+theorem swapped_trace {t e d} (p : Embeds 0 (T t) t e d) (m n) (g : m * depth t < n) :
+    Trace t e m n true t SwappedModels.init (value t e n) :=
+  trace p m n g
+
+open SwappedModels FiniteSpecialisation.Relative in
+theorem swapped_shortcut {t e d} (p : Embeds 0 (T t) t e d) (m) :
+    route t e (m+1) t (fun _ => False) :=
+  shortcut p m
+
+open SwappedModels FiniteSpecialisation.Relative in
+theorem swapped_control (t e n b) :
+    (Pure.Model.Closed (readAt (n+1)) ∧
+      hit t e (n+1) b SwappedModels.test (exchange (assign (n+1) (!b))) (readAt (n+1))) ∧
+    route t e (n+1) small (fun _ => False) ∧ ∀ d, ¬ Embeds 0 (T small) small e d :=
+  ⟨control t e n b,simpleControl t e n,limited e⟩
+
+open SwappedModels FiniteSpecialisation in
+theorem swapped_readers (t e m) :
+    route t e (m+1) Joint.N (fun _ => False) ∧ route t e (m+1) Binary.N (fun _ => False) :=
+  readers t e m
 
 end FrontierResearch.StageTests

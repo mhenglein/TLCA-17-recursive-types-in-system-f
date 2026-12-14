@@ -346,3 +346,30 @@ a8214326715bd96bf53252a386cf0617735b3606dfc9fd898971d0dcbe0f54b1  formal/Frontie
 551bcd3c3169de4c38a67f9604ae8c63c232aa52f2c066327fcfe4568b04cc73  formal/FrontierResearch/HiddenRefinement/Select.lean
 38f65d66874e14d70c76684e96dbfe0154be470e7a65feafd67256df20970de2  formal/FrontierResearch/HiddenRefinement/Typing.lean
 ```
+
+## Interchanged tests
+
+[C112](../../research/claims/C112.md) · [Review](../../reviews/swapped-models.md) · formal commit `8766ab2da3f065ed66a3b6da8102d74548cc4883`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    nice -n 15 ./formal/check.sh
+
+PASS 517 audited declarations, kernel replay and fresh replay. All seven additions use propext, Classical.choice and Quot.sound. This includes the counterexample to agreement and the two original package controls.
+
+```
+54aa49bc2c3f91d3fecc8df8a91abc62df688a2758507b8c8768c50f8f7beccb  formal/FrontierResearch/SwappedModels/Control.lean
+71a05be02fdb90e534d59d9839cacff2d3a4829264971cf706a299848885e877  formal/FrontierResearch/SwappedModels/Exchange.lean
+83334f1b108a50c63516935e882da3fbb13515d45f4d4c151e84159246805b61  formal/FrontierResearch/SwappedModels/Initial.lean
+4c29c76669c519a9d41a6e2b6cdaa7e663fefe2f4e14ad4aa6b4dc3931dcc459  formal/FrontierResearch/SwappedModels/Interpret.lean
+3624d59b3680b13a15b846e4d365a59a35499fd2bbfa27923957d2e2e1654e16  formal/FrontierResearch/SwappedModels/Meaning.lean
+1f1c9c52278985fb4ce3ef12aa4a190762d20dee9405c958e91a71ebf9793474  formal/FrontierResearch/SwappedModels/Operators.lean
+8c5c2d931082dda4843f9e99e8cdcf63df065ab12d7aa45d54128a1a4b201e4c  formal/FrontierResearch/SwappedModels/Pointer.lean
+d61bdb5b2ba23f67b4559fd75f63e11110b8e6d3adf661387cbe5559f994e1a2  formal/FrontierResearch/SwappedModels/Readers.lean
+8f419e613500894e3349ce37c8fae8ba7f186d4d20bdc5b579b279c500c840be  formal/FrontierResearch/SwappedModels/Rectangle.lean
+9aebf841d166e1980360f482e04b250a124bcd5c73ac4ade85abc179243468a0  formal/FrontierResearch/SwappedModels/Reflect.lean
+dc2fcdafe109b4dfe5b6d6e89a1da42cab61fff8b0c305c09924153007898a6f  formal/FrontierResearch/SwappedModels/Row.lean
+8062a39543ae3202da8f7b83374169f82d2a1a4cc222b76b3df3803d380060bc  formal/FrontierResearch/SwappedModels/Sound.lean
+67f3f7416692da10a8a331e405834ca95d5890d60c247cec6f66345db8d12c49  formal/FrontierResearch/SwappedModels/Trace.lean
+81f33cd76d2876935d1ae71a77f06929ebfb3b159613fc6238b8ff5b04995ed2  formal/FrontierResearch/SwappedModels/Typing.lean
+```

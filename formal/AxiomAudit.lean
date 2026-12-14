@@ -509,3 +509,10 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.refinement_exclusion
 #print axioms FrontierResearch.StageTests.refinement_readers
 #print axioms FrontierResearch.StageTests.refinement_limit
+#print axioms FrontierResearch.StageTests.swapped_reflect
+#print axioms FrontierResearch.StageTests.swapped_inclusions
+#print axioms FrontierResearch.StageTests.swapped_pointer
+#print axioms FrontierResearch.StageTests.swapped_trace
+#print axioms FrontierResearch.StageTests.swapped_shortcut
+#print axioms FrontierResearch.StageTests.swapped_control
+#print axioms FrontierResearch.StageTests.swapped_readers
