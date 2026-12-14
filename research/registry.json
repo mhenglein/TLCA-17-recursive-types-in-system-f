@@ -5300,6 +5300,57 @@
       "reviews": [
         "reviews/trace-relabeling.md"
       ]
+    },
+    {
+      "id": "A125",
+      "title": "Force the price of an independent intermediate address",
+      "status": "completed",
+      "path": "research/approaches/A125.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can comparing requests jointly constrain other intermediate addresses?",
+      "depends_on": [
+        "C120"
+      ],
+      "evidence": [
+        "notes/address-prices.md"
+      ],
+      "reviews": [
+        "reviews/address-prices.md"
+      ]
+    },
+    {
+      "id": "C121",
+      "title": "An independent address must carry the whole earlier price set",
+      "status": "established",
+      "path": "research/claims/C121.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can comparing requests jointly constrain other intermediate addresses?",
+      "depends_on": [
+        "A125",
+        "C117",
+        "C119",
+        "C120",
+        "C100"
+      ],
+      "evidence": [
+        "notes/address-prices.md",
+        "formal/FrontierResearch/AddressPrices/Choice.lean",
+        "formal/FrontierResearch/AddressPrices/Diagram.lean",
+        "formal/FrontierResearch/AddressPrices/Forest.lean",
+        "formal/FrontierResearch/AddressPrices/Fresh.lean",
+        "formal/FrontierResearch/AddressPrices/Lift.lean",
+        "formal/FrontierResearch/AddressPrices/Meaning.lean",
+        "formal/FrontierResearch/AddressPrices/Probe.lean",
+        "formal/FrontierResearch/AddressPrices/Pullback.lean",
+        "formal/FrontierResearch/AddressPrices/Repairs.lean",
+        "formal/FrontierResearch/AddressPrices/Results.lean",
+        "formal/FrontierResearch/AddressPrices/Spine.lean",
+        "formal/FrontierResearch/AddressPrices/Support.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/address-prices.md"
+      ]
     }
   ]
 }

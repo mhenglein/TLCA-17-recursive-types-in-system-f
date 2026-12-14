@@ -564,3 +564,28 @@ f6a6cfc9fc7649fb22404dc5b1854b2f2b329a26407feba639d5641bbbb65b37  formal/Frontie
 5822c37e62bfeba34e3f410afacef82eb5886529fbfb119b30ea5c80e7352118  formal/FrontierResearch/TraceRelabeling/Two.lean
 ba57158a0cc422bd7784ba8c6fe749d0ddfa83657fa6e023469ef52f457dc099  formal/FrontierResearch/TraceRelabeling/Uniform.lean
 ```
+
+## Prices through unrestricted variables
+
+[C121](../../research/claims/C121.md) · [Review](../../reviews/address-prices.md) · formal commit `9259a95c37e540fed0fb805946eae41fb67a883f`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 557 audited declarations, kernel replay and fresh replay of the root and imports passed. The six new declarations use propext and Quot.sound. All except raw_preserved also use Classical.choice. The preliminary export build had a syntax error in two local opens. Qualifying the name and rebuilding resolved it before committing.
+
+```
+65a7548d85eb32ba5f4010363d63a0bc86be2dcde957c87b7d7cd43117041b97  formal/FrontierResearch/AddressPrices/Choice.lean
+1d1deffe0a0c51e52ecfefefe651d3c9ad18816efe913bb9ee5ea24e7dc15eb0  formal/FrontierResearch/AddressPrices/Diagram.lean
+c6cbf4aaf345ab08ceed6902a3773acfb6c0543af0b0d69839c3c8f167bfeec9  formal/FrontierResearch/AddressPrices/Forest.lean
+1b411ade820cec215f16544944d7806915e633794a467124622197dd3f0e59c3  formal/FrontierResearch/AddressPrices/Fresh.lean
+7060a557534a5d68d8c4f5b5fee087756ba128a45cc3f1e927445822b5aa470e  formal/FrontierResearch/AddressPrices/Lift.lean
+6db45cceb54bccd66179613fde73cf6bc62fe1f4c0e07c7c3cb32bbb45c51808  formal/FrontierResearch/AddressPrices/Meaning.lean
+fe8a32cc32cb0742a88d5bb6310806a6c2a2b466bc989d2d14e4bae86c3f5044  formal/FrontierResearch/AddressPrices/Probe.lean
+ea79f00d9d23bbc078208831f098bab1109df781f4e8b88965590f8e9f4e7868  formal/FrontierResearch/AddressPrices/Pullback.lean
+516e7cd1d74a5c9862c57516119eea04d7f1617399c3064ea1d850af6b0c3451  formal/FrontierResearch/AddressPrices/Repairs.lean
+e8c01e6b6d91d3fef8f24408cc261ca9b3795492e9f83cf68d2fd655e263e86e  formal/FrontierResearch/AddressPrices/Results.lean
+d333ef5f5a813fac79c36b339f2eefc9057712c66befa9d3893eab85f434db77  formal/FrontierResearch/AddressPrices/Spine.lean
+1e4eef22473606bacc52f34b8ea4145a6a906ff387eeca47503ff920f18a2ed5  formal/FrontierResearch/AddressPrices/Support.lean
+```
