@@ -1,3 +1,4 @@
+import FrontierResearch.FiniteExceptions.Controls
 import FrontierResearch.EmptyPath.Results
 import FrontierResearch.NestedChoices.Controls
 import FrontierResearch.ChoiceUnions.Results
@@ -4079,5 +4080,73 @@ theorem empty_controls :
     carries (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     carries (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   EmptyPath.controls
+
+open FiniteExceptions FiniteSpecialisation.Relative in
+theorem finite_full {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (G t) t))
+    (h : Has 0 [] r (Interaction.recursion t (G a))) (l : Algebra.Law t e r) :
+    ∃ z, ExactResources.trace TraceRelabeling.forest e (FiniteExceptions.decode t r)
+      FiniteExceptions.probe z ∧ notices t z ∧ Reach 0 true t z :=
+  FiniteExceptions.full o c h l
+
+open FiniteExceptions TraceRelabeling in
+theorem finite_missing (s t) :
+    ChoiceUnions.test (FiniteExceptions.menu s) (G t) none FiniteExceptions.probe ↔ ¬ ∀ i, s i :=
+  FiniteExceptions.missed s t
+
+open FiniteExceptions in
+theorem finite_necessary {t e r} (a : Embeds 0 (G t) t e r) :
+    ∃ z, ExactResources.trace TraceRelabeling.forest e r FiniteExceptions.probe z ∧
+      notices t z ∧ Reach 0 true t z :=
+  FiniteExceptions.necessary a
+
+open FiniteExceptions in
+theorem finite_cut {t n σ z} (h : bounded (n+1) true t σ (TraceRelabeling.forest.ty.result z))
+    (a : ¬ bounded n true (.all t) σ z) :
+    FiniteExceptions.guardedAt z ∧ isolates n t σ z :=
+  FiniteExceptions.ownCut h a
+
+open FiniteExceptions in
+theorem finite_mixed {n t σ z} (h : isolates n t σ z) :
+    ¬ NestedChoices.sign true 0 t ∧ ¬ NestedChoices.sign false 0 t :=
+  FiniteExceptions.mixed h
+
+open FiniteExceptions TraceRelabeling in
+theorem finite_shared {n t σ z} (h : isolates n t σ z) :
+    ∃ i, i < n ∧ ∃ x v, Visit x (i+1) v t (forest.ty.result z) :=
+  FiniteExceptions.earlier h
+
+open FiniteExceptions in
+theorem finite_fold {t} (a : FiniteExceptions.safe 0 true t) :
+    FiniteExceptions.safe 0 true (NestedChoices.church t) :=
+  FiniteExceptions.foldSafe a
+
+open FiniteExceptions in
+theorem finite_excluded {t} (h : FiniteExceptions.safe 0 true t) (e r) :
+    ¬ Embeds 0 (G t) t e r :=
+  FiniteExceptions.excluded h e r
+
+open FiniteExceptions in
+theorem finite_block {t} (h : NestedChoices.Block 0 true t) (e r) :
+    ¬ Embeds 0 (G (NestedChoices.church t)) (NestedChoices.church t) e r :=
+  FiniteExceptions.church h e r
+
+open FiniteExceptions FiniteSpecialisation.Relative in
+theorem finite_towers (m n : Nat) (e r) :
+    let B := FiniteExceptions.wraps n (NestedChoices.church (NestedChoices.repeatH m a))
+    ¬ Embeds 0 (G B) B e r :=
+  FiniteExceptions.towers m n e r
+
+open FiniteExceptions FiniteSpecialisation in
+theorem finite_controls :
+    Embeds 0 (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    Embeds 0 (Binary.F Binary.N) Binary.N Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs ∧
+    (∀ e r, ¬ Embeds 0 (G Joint.N) Joint.N e r ∧ ¬ Embeds 0 (G Binary.N) Binary.N e r) :=
+  FiniteExceptions.controls
+
+open FiniteExceptions in
+theorem finite_sharp (t) :
+    notices (G t) FiniteExceptions.probe ∧ Reach 0 true (G t) FiniteExceptions.probe :=
+  FiniteExceptions.sharp t
 
 end FrontierResearch.StageTests

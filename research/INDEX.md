@@ -522,6 +522,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?
 
+- [A131: Force a test that notices every one of infinitely many single deletions](../research/approaches/A131.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the two correlated choices be forced to stay together even in the presence of unrestricted intermediate assignments?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1019,6 +1023,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C126: Every F split forces rigid copies with empty type demands along the result path](../research/claims/C126.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?
+
+- [C127: A G representation must isolate individual choices at a mixed positive binder](../research/claims/C127.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the two correlated choices be forced to stay together even in the presence of unrestricted intermediate assignments?
 
 ## Experiments
 

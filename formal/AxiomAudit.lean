@@ -604,3 +604,15 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.empty_obstruct
 #print axioms FrontierResearch.StageTests.empty_independent
 #print axioms FrontierResearch.StageTests.empty_controls
+#print axioms FrontierResearch.StageTests.finite_full
+#print axioms FrontierResearch.StageTests.finite_missing
+#print axioms FrontierResearch.StageTests.finite_necessary
+#print axioms FrontierResearch.StageTests.finite_cut
+#print axioms FrontierResearch.StageTests.finite_mixed
+#print axioms FrontierResearch.StageTests.finite_shared
+#print axioms FrontierResearch.StageTests.finite_fold
+#print axioms FrontierResearch.StageTests.finite_excluded
+#print axioms FrontierResearch.StageTests.finite_block
+#print axioms FrontierResearch.StageTests.finite_towers
+#print axioms FrontierResearch.StageTests.finite_controls
+#print axioms FrontierResearch.StageTests.finite_sharp
