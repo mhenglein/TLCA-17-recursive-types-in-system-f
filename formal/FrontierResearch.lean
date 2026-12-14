@@ -1,3 +1,4 @@
+import FrontierResearch.PairedProbes.Control
 import FrontierResearch.FixedPrefix.Separation
 import FrontierResearch.Cofinal.Control
 import FrontierResearch.ReplyArguments.Necessary
@@ -2387,5 +2388,55 @@ theorem single_sample :
     Has 4 ΓD gate (H a) ∧ (∀ d t, ReplyArguments.Copies gate sample d t) ∧
     ¬ FixedPrefix.Required gate sample :=
   ⟨typed,copies,misses⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem every_handler {m r} (h : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N))
+    (law : Algebra.Law N (Request.ctor m) r) :
+    ∃ d B ζ s, Good (add (name B) (add (name d) seed)) ΓK ζ s ∧ s 5 = Tags.bot ∧
+      ∀ T j w, Pure.Model.Closed w → low (H a) (add (name T) seed) w →
+        Paired.Extends m d B ζ s T j w :=
+  Paired.necessary (f := Joint.P a) h hr law
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem child_arguments {m u r} (h : Has 4 ΓD m (H a)) (e : Conv m u)
+    (hu : Has 4 ΓD u (H a)) (p : Paired.Guard.covered 9 4 10 0 u = true)
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
+  Paired.Guard.excludes h e hu p hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Paired.Choice in
+theorem selecting_child :
+    Has 4 ΓD reply (H a) ∧ Paired.Guard.covered 9 4 10 0 reply = true ∧
+    Has 0 [] (Request.ctor reply) (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] recover (Joint.P N) ∧
+    Has 1 [Joint.P N, Joint.K a] iterate a ∧
+    Conv recover (var 0) ∧ Conv iterate rhs ∧
+    Has 0 [] Probes.control (RType N) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N (Request.ctor reply) r :=
+  ⟨typed,rfl,controls.1,controls.2.1,controls.2.2.1,controls.2.2.2.1,controls.2.2.2.2,
+    Probes.inhabited,fun _ h => excluded h⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Paired.Choice in
+theorem child_scope :
+    ReplyArguments.Copies reply ReplyFinite.sample a a ∧
+    ¬ Cofinal.Via reply (H a) ∧
+    ¬ ∃ u, Conv reply u ∧ Has 4 ΓD u (H a) ∧ FixedPrefix.masked 9 10 u = true :=
+  outside
+
+open Layered Paired.Choice in
+theorem old_sample :
+    FixedPrefix.Required reply FixedPrefix.Separation.sample ∧
+    (∀ d B ζ s T, ¬ Paired.Extends reply d B ζ s T 0 FixedPrefix.Separation.sample.value) ∧
+    ¬ Paired.Required reply :=
+  ⟨previousTest,fun _ _ _ _ _ => failsAt,excludedTest⟩
+
+open Layered FiniteSpecialisation.Joint in
+theorem tag_limit :
+    ∃ n, Pure.Model.Closed n ∧ Paired.Silent n ∧ low N seed n ∧ Tags.ap n Fibre.hi ≠ Tags.bot :=
+  Paired.leak
+
+open Layered FiniteSpecialisation.Joint in
+theorem bottom_probe (t j v b) :
+    ¬ holds (Paired.policy v) N Tags.initial seed ((Paired.emptyTrial t j).probe b) :=
+  Paired.bottomControl _ _ _ _
 
 end FrontierResearch.StageTests

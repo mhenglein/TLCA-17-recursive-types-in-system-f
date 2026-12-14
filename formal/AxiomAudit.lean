@@ -357,3 +357,10 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.gated_control
 #print axioms FrontierResearch.StageTests.outside_transfer
 #print axioms FrontierResearch.StageTests.single_sample
+#print axioms FrontierResearch.StageTests.every_handler
+#print axioms FrontierResearch.StageTests.child_arguments
+#print axioms FrontierResearch.StageTests.selecting_child
+#print axioms FrontierResearch.StageTests.child_scope
+#print axioms FrontierResearch.StageTests.old_sample
+#print axioms FrontierResearch.StageTests.tag_limit
+#print axioms FrontierResearch.StageTests.bottom_probe
