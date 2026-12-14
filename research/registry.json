@@ -5618,6 +5618,57 @@
       "reviews": [
         "reviews/empty-path.md"
       ]
+    },
+    {
+      "id": "A131",
+      "title": "Force a test that notices every one of infinitely many single deletions",
+      "status": "completed",
+      "path": "research/approaches/A131.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the two correlated choices be forced to stay together even in the presence of unrestricted intermediate assignments?",
+      "depends_on": [
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "notes/finite-exceptions.md"
+      ],
+      "reviews": [
+        "reviews/finite-exceptions.md"
+      ]
+    },
+    {
+      "id": "C127",
+      "title": "A G representation must isolate individual choices at a mixed positive binder",
+      "status": "established",
+      "path": "research/claims/C127.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the two correlated choices be forced to stay together even in the presence of unrestricted intermediate assignments?",
+      "depends_on": [
+        "A131",
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "notes/finite-exceptions.md",
+        "formal/FrontierResearch/FiniteExceptions/Body.lean",
+        "formal/FrontierResearch/FiniteExceptions/Bounds.lean",
+        "formal/FrontierResearch/FiniteExceptions/Closure.lean",
+        "formal/FrontierResearch/FiniteExceptions/Controls.lean",
+        "formal/FrontierResearch/FiniteExceptions/Locate.lean",
+        "formal/FrontierResearch/FiniteExceptions/Menu.lean",
+        "formal/FrontierResearch/FiniteExceptions/Missing.lean",
+        "formal/FrontierResearch/FiniteExceptions/Moving.lean",
+        "formal/FrontierResearch/FiniteExceptions/Prefix.lean",
+        "formal/FrontierResearch/FiniteExceptions/Visits.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/finite-exceptions.md"
+      ]
     }
   ]
 }

@@ -730,3 +730,26 @@ ebe8d8fc96818938c3eabd071ca1672f6e0729cfdf6e2b16a6e42fc0a74ddd05  formal/Frontie
 12665bec5070e6a2b04638c45ceb30ba4d431484ef0da43540b531c9c4ff8c3b  formal/FrontierResearch/EmptyPath/Transfer.lean
 a5e2dc0599b09e97accacb1c4667ba806a3104dbc950a436e867d243d62514e5  formal/FrontierResearch/EmptyPath/Unique.lean
 ```
+
+## A mixed binder that isolates individual signals
+
+[C127](../../research/claims/C127.md) · [Review](../../reviews/finite-exceptions.md) · formal commit `075ba61c73c0cc4c2bc6ebef8aabb52c85d29bf2`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS for all three. Lean 4.33.1, 617 audited declarations. Kernel replay and fresh replay of the root and imports passed. The twelve new public results use only propext, Classical.choice and Quot.sound. This is a local proof check.
+
+```
+a4f358687f206804b4a2ce26cffe2bda5ae4e202ee8e0c5c5fe2d5f1d300ea14  formal/FrontierResearch/FiniteExceptions/Body.lean
+1c65e46d186a0e2351c2e4dd88d0f7d4ace6f46bfd51f53781ba92d16f52611c  formal/FrontierResearch/FiniteExceptions/Bounds.lean
+38a7c039729d53b64e1f0f6f6c7ca630bee9b4053cf5a92161d7b2e0982f1d2b  formal/FrontierResearch/FiniteExceptions/Closure.lean
+fcfed780f0c8e866e923888f864aca337ed868736d5e69df38ede15c13424df8  formal/FrontierResearch/FiniteExceptions/Controls.lean
+c51378cab3d34b7b8d7485b8273cbea3d9ca306cd275d2e6d108cfee36b8b200  formal/FrontierResearch/FiniteExceptions/Locate.lean
+4f04995c3bb809c3b6323bd879cde5db8de8867d14280c5d5c874c58ad6d877a  formal/FrontierResearch/FiniteExceptions/Menu.lean
+ef610730e60b35d1ff298ee9051ea580bbe79c58c5f226708fd80950f2de4827  formal/FrontierResearch/FiniteExceptions/Missing.lean
+8bacf59540c2be5fe7f499a70b1f69b6b2defe1140cb52f8cea0cab152790703  formal/FrontierResearch/FiniteExceptions/Moving.lean
+5a779b68c8f56a55997c63daf6c8d9220bd7adac68caf8a9f247fb69ccd09a30  formal/FrontierResearch/FiniteExceptions/Prefix.lean
+510848524112a890e035845f644d322cef53b409a366880a8fb9222d10135929  formal/FrontierResearch/FiniteExceptions/Visits.lean
+```
