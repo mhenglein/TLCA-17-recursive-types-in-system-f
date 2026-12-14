@@ -1,3 +1,4 @@
+import FrontierResearch.AllPredicates.Control
 import FrontierResearch.BottomChild.Control
 import FrontierResearch.PairedProbes.Control
 import FrontierResearch.FixedPrefix.Separation
@@ -2486,5 +2487,60 @@ theorem off_tag_change :
     Tags.ap (Tags.val reply ReplyRange.tags (env Tags.bot)) outer = Tags.bot ∧
     Tags.val reply ReplyRange.tags (env Layered.read) ≠ Tags.val reply ReplyRange.tags (env Tags.bot) :=
   ⟨original,changed,silent,rfl,rfl,oc,evaluate original.r,evaluate changed.r,different⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem arbitrary_reply {m r} (h : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N)) :
+    Has 0 [] (Request.ctor m) (.arr (Joint.P N) N) ∧ ¬ Algebra.Law N (Request.ctor m) r :=
+  ⟨(show Request.Shape m from ⟨reader,h⟩).ctorType,Rows.exclusion h hr⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem one_observation {m r} (h : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N)) :
+    ¬ Rows.Required id m ∧ ¬ Algebra.Law N (Request.ctor m) r :=
+  ⟨Rows.allImpossible h,Rows.byOne h hr⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem extension_family (R : Tags.Can → Tags.Can) {m r} (h : Has 4 ΓD m (H a))
+    (hr : Has 0 [] r (RType N)) (law : Algebra.Law N (Request.ctor m) r) :
+    Rows.Required R m :=
+  Rows.necessary (f := Joint.P a) R h hr law
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem shared_maps {d s} (h : Rows.Extra id d s) :
+    (∀ x, Pure.Model.Closed x → (name d).holds (Tags.ap (s 2) x)) ∧
+    (∀ x, Pure.Model.Closed x → (name d).holds x → Tags.ap (s 1) x = Tags.bot) ∧
+    (∀ X, low (Joint.L a) (add X seed) (s 0)) :=
+  Rows.projections h
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem total_map_test {t π ζ s m} (ht : Has 4 ΓD m (H a))
+    (v : Good (add (name (large t)) π) ΓD ζ s) (f : Refine.TotalMap π s)
+    (pn : s 10 = Tags.bot) (nn : s 4 = Tags.bot) :
+    Tags.val m ζ s ≠ ReplyFinite.handler :=
+  Refine.misses ht v f pn nn
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem pointwise_limit :
+    Has 4 ΓD ReplyRange.reply (H a) ∧
+    Good ReplyRange.assignment ΓD ReplyRange.tags ReplyFinite.Pointwise.env ∧ ReplyFinite.Pointwise.env 4 = Tags.bot ∧ ReplyFinite.Pointwise.env 10 = Tags.bot ∧
+    Tags.val ReplyRange.reply ReplyRange.tags ReplyFinite.Pointwise.env = ReplyFinite.handler ∧
+    ¬ Refine.TotalMap (add (name a) (add (name a) (add (name a) seed))) ReplyFinite.Pointwise.env :=
+  Rows.pointwise
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem shell_controls :
+    Has 0 [] (Request.ctor ReplyRange.reply) (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] ReplyRange.read (Joint.P N) ∧
+    Has 1 [Joint.P N,FiniteSpecialisation.Joint.K a] ReplyRange.fold a ∧
+    Conv ReplyRange.read (.var 0) ∧ Conv ReplyRange.fold rhs ∧
+    Has 0 [] Probes.control (RType N) ∧
+    ¬ Algebra.Law N (Request.ctor ReplyRange.reply) Probes.control :=
+  Rows.controls
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem row_inhabited :
+    Good ReplyRange.assignment ΓD ReplyRange.tags Stream.Raw.empty ∧
+    Refine.TotalMap (add (name a) (add (name a) (add (name a) seed))) Stream.Raw.empty ∧
+    Rows.Extra id a Stream.Raw.empty :=
+  Rows.inhabited
 
 end FrontierResearch.StageTests

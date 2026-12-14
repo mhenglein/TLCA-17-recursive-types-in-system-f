@@ -370,3 +370,11 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.local_child
 #print axioms FrontierResearch.StageTests.local_separation
 #print axioms FrontierResearch.StageTests.off_tag_change
+#print axioms FrontierResearch.StageTests.arbitrary_reply
+#print axioms FrontierResearch.StageTests.one_observation
+#print axioms FrontierResearch.StageTests.extension_family
+#print axioms FrontierResearch.StageTests.shared_maps
+#print axioms FrontierResearch.StageTests.total_map_test
+#print axioms FrontierResearch.StageTests.pointwise_limit
+#print axioms FrontierResearch.StageTests.shell_controls
+#print axioms FrontierResearch.StageTests.row_inhabited
