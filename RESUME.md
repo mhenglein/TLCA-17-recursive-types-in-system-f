@@ -1,14 +1,14 @@
 # TLCA 17 · Research checkpoint
 
-14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Earlier snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/95e4266379ab06474a4b87d27d34eae5a2c8f6f8)
+14 December 2026 · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Earlier snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/ddf1babd9e22437fc90c42ea7f306fd3eccd7e4f)
 
 This is an archive of work on the earlier [baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/58c5e6cb101e26e5fbcbe55e6c6c10b4cd7a4a99). [Current main](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/0a3fe9889b5bce34754072e4b61f9fb354c2ef05) supersedes this branch for active research. The original issue was parked during the transition to exploration mode. Follow the current STATE.md and global-route issues. Keep the freeze on new Lean files and LaTeX work. Do not merge this snapshot.
 
 ## Verification and limits
 
-C133 isolates the common key for the negative binder. The later C134 source follows the terminal under a key change. Local C133 verification covers the core tree. No arbitrary-carrier exclusion follows.
+C134 forces one charged terminal to see all selected rows. The local verification record covers 682 declarations on the worker tree. It does not identify an arbitrary representation or provide a contradiction for every carrier.
 
-This snapshot includes work through `113db3f723415cce0daa4ae16ec61a0231016bde` with 4 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
+This snapshot includes work through `bdc7f64d938e860c3cd86f4328ef69abeb2e9183` with 0 additional selected working files. Integration checks covered file integrity and scope. The full provisional tree has not been certified.
 
 ## Next test
 

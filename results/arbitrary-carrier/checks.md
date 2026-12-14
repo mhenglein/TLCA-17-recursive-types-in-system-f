@@ -949,3 +949,43 @@ d5a52f918529ab35c6e57c55d64131465127ddc59af0b1d350edaa14cbe96a68  formal/Frontie
     python3 scripts/check.py --experiments
 
 PASS · 35 tests, registry and index, E001–E004. Separate from the proof check.
+
+## One charged terminal for all rows and inclusion under fixed tests
+
+[C134](../../research/claims/C134.md) · [Review](../../reviews/key-changes.md) · formal commit `113db3f723415cce0daa4ae16ec61a0231016bde`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS with Lean 4.33.1. Kernel replay with 682 audited declarations and fresh replay of the root and all imports passed. The eight new public declarations beginning with key_ use propext, Classical.choice and Quot.sound. Later KeyBinding work is outside this import closure.
+
+```
+a165a00fdfa5a766239e8b63f1bf2741a43e236a51eaf74b3123a72c1f057f55  formal/FrontierResearch/KeyChanges/Agreement.lean
+b6800513d0c8bc5520f84be87301671f97433ea7dd6183c1284893f193488a28  formal/FrontierResearch/KeyChanges/Choice.lean
+2e592144b209a88671628aded9778ca845d7d4ed08736b941a58f3da84c222c4  formal/FrontierResearch/KeyChanges/Connect.lean
+5bc991f1133d134655b687621359aa3022227e3d469922866c6ee16db3a4e9a8  formal/FrontierResearch/KeyChanges/Construct.lean
+2bdf522cdf8113362e5eba9bedd813bbecfb8a754c5347a0e736b43995cfff8f  formal/FrontierResearch/KeyChanges/Controls.lean
+d94070fbc62f9acf5410c0f79b973e96ae4653c9d3b6001019cd869d897f19c0  formal/FrontierResearch/KeyChanges/Copy.lean
+b1ce58850c192b1404e4f8112d7c9adbadce40b1268d0e7bc6686bd435cde410  formal/FrontierResearch/KeyChanges/Data.lean
+0f50ad567735ab4f57da36f0dd7b9d9698868117d8366c3dfbaea8479cd2ea2e  formal/FrontierResearch/KeyChanges/Forced.lean
+824bd472b1680a3aea6932333af7a25384b9d8a2b64b18a38be92aeea3a292cd  formal/FrontierResearch/KeyChanges/Greatest.lean
+49adc00027b1e310222ba97d0a4719f870d0ac36dea1b0ef1d4d0ed3f7b990fd  formal/FrontierResearch/KeyChanges/Outer.lean
+14025c9be608f9a77d10a7da540d3dbeb4ee6f47462b5a5c7a80701e3b2ca803  formal/FrontierResearch/KeyChanges/Policy.lean
+207b5c5bb1e7eeebf2c2a2cdd761ddf04846c6e684e6e73f7edc6e1a382887bd  formal/FrontierResearch/KeyChanges/Project.lean
+f3681c39c9b950cbc1a5a74e5fd30645e0acd76006ec14d2d80b90bfc94226f0  formal/FrontierResearch/KeyChanges/Read.lean
+2fcf5d6e9c696df4109feac1547aa0d439e4b34e166e3dcc71fe3ad5605a24ac  formal/FrontierResearch/KeyChanges/Recolor.lean
+38369d7f8f93ece533788af29fdfdc26e55f43616ce0869120e8577c2b1e85c4  formal/FrontierResearch/KeyChanges/Request.lean
+d9daecc7862d36093cfc5089007f62b0abb83c63e64f7e689a35f6d613dc4671  formal/FrontierResearch/KeyChanges/Results.lean
+b90421a922b07f627d76589befe58444cb2b2f58542b0cea87e6984b8e44eae9  formal/FrontierResearch/KeyChanges/Route.lean
+c192d5d102cb08f00045e1eda4c9a6ca59bf85ab8c622471ef7c5c918ef1fb6a  formal/FrontierResearch/KeyChanges/Rows.lean
+f580d753d2ab8fa1635b11a1e32c007a6504b52ede1fe3e59868b9a2c1007578  formal/FrontierResearch/KeyChanges/Signal.lean
+9e7213853ba7d6a08e1301a041f87a3b083b9a5b03267561a2165b65b6ab7f19  formal/FrontierResearch/KeyChanges/Source.lean
+cf5977b394772232cc96eb7ec240d90d3e58e8b1d13a81c36f8768801ad0d878  formal/FrontierResearch/KeyChanges/Stable.lean
+addd71520c06abf9296cdc383048f030bb2009abaf6a7221189d7cd4b801d235  formal/FrontierResearch/KeyChanges/Streams.lean
+64285d038cc230e0342132a2c79684938a908d199132067c0b259bbb826c5d0f  formal/FrontierResearch/KeyChanges/Walk.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS on the local C134 records, 35 tests and E001–E004. No bounded run establishes the theorem.
