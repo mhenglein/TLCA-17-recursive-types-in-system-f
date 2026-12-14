@@ -625,3 +625,13 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.successor_iterator
 #print axioms FrontierResearch.StageTests.successor_controls
 #print axioms FrontierResearch.StageTests.successor_boundary
+#print axioms FrontierResearch.StageTests.subsets_full
+#print axioms FrontierResearch.StageTests.subsets_split
+#print axioms FrontierResearch.StageTests.subsets_restore
+#print axioms FrontierResearch.StageTests.subsets_preserved
+#print axioms FrontierResearch.StageTests.subsets_direct
+#print axioms FrontierResearch.StageTests.subsets_delete
+#print axioms FrontierResearch.StageTests.subsets_event
+#print axioms FrontierResearch.StageTests.subsets_return
+#print axioms FrontierResearch.StageTests.subsets_label
+#print axioms FrontierResearch.StageTests.subsets_controls

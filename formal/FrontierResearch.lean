@@ -1,3 +1,4 @@
+import FrontierResearch.TraceSubsets.Results
 import FrontierResearch.SuccessorStep.Results
 import FrontierResearch.FiniteExceptions.Controls
 import FrontierResearch.EmptyPath.Results
@@ -4199,5 +4200,63 @@ theorem successor_controls :
 open SuccessorStep in
 theorem successor_boundary : SuccessorStep.Pattern Small.shape Small.value :=
   Small.samePattern
+
+open TraceSubsets FiniteSpecialisation.Relative in
+theorem subsets_full {t e d} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] d (Interaction.recursion t (T a))) (k : Algebra.Law t e d) :
+    let r := CarrierAmplification.Full.decode t d
+    (∃ f, Select e r f) ∧ ∀ f, Select e r f → TraceSubsets.Challenge t e f :=
+  TraceSubsets.full o c h k
+
+open TraceSubsets FiniteSpecialisation.Relative in
+theorem subsets_split {t e d f} (a : Embeds 0 (T t) t e d) (g : Select e d f) :
+    TraceSubsets.Challenge t e f :=
+  TraceSubsets.challenge a g
+
+open TraceSubsets SuccessorStep in
+theorem subsets_restore {s t e d f} (a : Embeds 0 s t e d) (g : Select e d f) (x) :
+    call (closed d) (thin e f x) = x :=
+  TraceSubsets.restore a g x
+
+open TraceSubsets SuccessorStep in
+theorem subsets_preserved {s t e d f} (a : Embeds 0 s t e d) (g : Select e d f) (m x) :
+    (J m t).holds (thin e f x) ↔ (J m s).holds x :=
+  TraceSubsets.preserved a g m x
+
+open TraceSubsets in
+theorem subsets_direct {e d f} (g : Select e d f) (i) :
+    ExactResources.trace TraceRelabeling.forest e d (source f (chosen f) i) (chosen f i) :=
+  TraceSubsets.direct g i
+
+open TraceSubsets SuccessorStep FiniteSpecialisation.Relative in
+theorem subsets_delete {t e d f} (a : Embeds 0 (T t) t e d) (g : Select e d f) (S) :
+    (J (narrow (chosen f)) t).holds (TraceSubsets.output e (chosen f) S) ↔ ∃ i, ¬ S i :=
+  TraceSubsets.restricted a g S
+
+open TraceSubsets SuccessorStep in
+theorem subsets_event {q t x σ C} (h : TraceSubsets.lost q t x σ C) :
+    (∀ y, C.holds y ↔ TraceSubsets.proper q y) ∧ Observe (family q) 0 true t x ∧
+    (∀ z, ¬ family q z → Observe (one z) 0 true t x) ∧
+    ∀ i, Observe (TraceSubsets.remove q i) 0 false t x :=
+  ⟨TraceSubsets.unique (TraceSubsets.excluded h),exactly h,fun _ => outsider h,deletions h⟩
+
+open TraceSubsets SuccessorStep FiniteSpecialisation.Relative in
+theorem subsets_return {t e d f v b R} (a : Embeds 0 (T t) t e d) (g : Select e d f)
+    (h : Drive (narrow (chosen f)) t base v b R)
+    (u : ¬ R.holds (project v b (TraceSubsets.output e (chosen f) TraceSubsets.all))) (i) :
+    v (chosen f i) ∧ (b (chosen f i)).1 = i ∧
+    ¬ project v b (TraceSubsets.output e (chosen f) (fun j => j ≠ i)) (b (chosen f i)) :=
+  privateReturn a g h u i
+
+open TraceSubsets SuccessorStep in
+theorem subsets_label {m X L} (a : (TraceSubsets.menu m).permits L X) {i j : Nat} {z y}
+    (u : atType (TraceSubsets.probe i) L z) (v : atType (TraceSubsets.probe j) L y) : i = j :=
+  TraceSubsets.fixedLabel a u v
+
+open TraceSubsets FiniteSpecialisation in
+theorem subsets_controls :
+    keeps Joint.make Joint.decode ∧ keeps Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
+  TraceSubsets.controls
 
 end FrontierResearch.StageTests
