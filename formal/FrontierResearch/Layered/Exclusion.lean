@@ -18,7 +18,7 @@ namespace Request
 variable {m} (test : Test m)
 include test
 
-theorem passes : holds (policy m) N initial seed (output m) := by
+theorem passes : holds test.world N initial seed (output m) := by
   rw [output,input,raw,ctor,Probes.shell,lam _ _ _ _ _ _ cb cb]
   intro A o i d U perm h₀ ch₀ ph₀ h ch ph
   have ca : Closed (code A) := cp _
@@ -71,7 +71,7 @@ theorem passes : holds (policy m) N initial seed (output m) := by
   rw [eq]
   have vk := vb.tm (FiniteSpecialisation.Joint.K a) ck₀ pk₀
   have rk := rb.pushD ck
-  refine pk N closedN 0 N (chosen (test.target d)) (allowProbe _ _) _ (Tags.closedVal _ vk.g vk.r)
+  refine pk N closedN 0 N (chosen (test.target d)) (test.sample.allowProbe _ _) _ (Tags.closedVal _ vk.g vk.r)
     (vk.get 2 (.arr N a) _ test.viewType) _ (closed _ gb vk.g rk vk.r)
     ?_ bot cb (Tags.basic _ _ _ _) bot cb (basic _ _ _ _)
   intro x₀ cx₀ px₀ x cx z
@@ -79,8 +79,8 @@ theorem passes : holds (policy m) N initial seed (output m) := by
 
 theorem noRule {r f} (hr : Has 0 [] r (Interaction.recursion N f)) :
     ¬ Algebra.Law N (ctor m) r :=
-  criterion closedN hr (readyAt (passes test)) (allowOther _) (lowerInput test.ctorType)
-    (passes test) (separateAt test.ctorType)
+  criterion closedN hr (test.sample.readyAt (passes test)) (test.sample.allowOther _) (lowerInput test.ctorType)
+    (passes test) (test.sample.separateAt test.ctorType)
 
 end Request
 

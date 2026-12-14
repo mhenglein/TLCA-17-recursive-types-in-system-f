@@ -20,7 +20,7 @@ include test
 theorem queryOK {d dB dZ A ξ ζ ρ s}
     (g : Valid ξ) (v : Good (add (name dZ) (add (name dB) (add (name d) seed))) ΓZ ζ s)
     (r : Valid ρ) (z : (chosen (test.target d)).holds (ρ 1)) :
-    holds (policy m) (Q a) (add A initial) (add (name d) seed) (val (query m) ξ ζ ρ s) := by
+    holds test.world (Q a) (add A initial) (add (name d) seed) (val (query m) ξ ζ ρ s) := by
   intro t _ i D q perm f₀ cf₀ pf₀ f cf pf b₀ cb₀ pb₀ b cb' _ l₀ cl₀ pl₀ l cl _
   have ct : Closed (code t) := cp _
   rw [query,pack,gen _ _ _ _ _ (codes.valid i) ct,lam _ _ _ _ _ _ cf₀ cf,
@@ -34,19 +34,19 @@ theorem queryOK {d dB dZ A ξ ζ ρ s}
     (vd.get 4 a _ test.callType)
     _ (closed _ (g.pushD ct) vd.g rd vd.r) ?_
   rw [val,val,val]
-  apply respond (d := test.target d) perm (g.pushD ct) vd rd z
+  apply respond (sample := test.sample) (d := test.target d) perm (g.pushD ct) vd rd z
   intro hi e
   subst D
   subst i
   exact test.different vd rfl
 
 theorem images {d dB A B ξ ζ ρ s i t}
-    (perm : policy m t i d A) (g : Valid ξ)
+    (perm : test.world t i d A) (g : Valid ξ)
     (v : Good (add (name dB) (add (name d) seed)) ΓK ζ s)
     (r : Valid ρ) (lo : ζ 1 = codes.get i) (hi : ξ 1 = code t)
-    (hh : holds (policy m) (H a) (add A initial) (add (name d) seed) (ρ 4))
-    (pg : holds (policy m) (.arr (.var 1) a) (add B (add A initial)) (add (name dB) (add (name d) seed)) (ρ 2))
-    (pl : holds (policy m) (FiniteSpecialisation.Joint.L a) (add B (add A initial)) (add (name dB) (add (name d) seed)) (ρ 1))
+    (hh : holds test.world (H a) (add A initial) (add (name d) seed) (ρ 4))
+    (pg : holds test.world (.arr (.var 1) a) (add B (add A initial)) (add (name dB) (add (name d) seed)) (ρ 2))
+    (pl : holds test.world (FiniteSpecialisation.Joint.L a) (add B (add A initial)) (add (name dB) (add (name d) seed)) (ρ 1))
     {x₀} (cx₀ : Closed x₀) (px₀ : low N (add (name dB) (add (name d) seed)) x₀)
     {x} (cx : Closed x) (z : (chosen (test.target d)).holds x) :
     B.holds (run (val (view m) ξ ζ ρ s) x₀ x) := by
@@ -80,7 +80,7 @@ theorem images {d dB A B ξ ζ ρ s i t}
   change x = bot ∨ x = probe (test.target d) at z
   rcases z with rfl|rfl
   · simp only [run,Tags.apBot]; exact A.base
-  rw [silent perm (test.fresh d)]
+  rw [test.sample.silent perm (test.fresh d)]
   simp only [run,Tags.apBot]
   exact A.base
 

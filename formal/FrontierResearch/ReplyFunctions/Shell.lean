@@ -23,16 +23,19 @@ def output (m) := input N (ctor m)
 def policy (m) := withOutput (output m)
 
 structure Test (m : Tm) where
+  sample : Sample := reader
   typed : Has 4 ΓD m (H a)
   target : Ty → Ty
   fresh : ∀ d, d ≠ large (target d)
   different : ∀ {d dB dZ ζ s}, Good (extendAt 0 (name (large (target d)))
       (extendAt 0 (name dZ) (extendAt 0 (name dB) (extendAt 0 (name d) seed)))) ΓD ζ s →
-    ζ 0 = codes.get 1 → Tags.val m ζ s ≠ read
+    ζ 0 = codes.get 1 → Tags.val m ζ s ≠ sample.value
 
 namespace Test
 variable {m} (u : Test m)
 include u
+
+def world := u.sample.withOutput (output m)
 
 theorem callType : Has 4 ΓD (app (inst (var 4) a) m) a :=
   .app (a := H a) (FiniteSpecialisation.Check.sound rfl) u.typed

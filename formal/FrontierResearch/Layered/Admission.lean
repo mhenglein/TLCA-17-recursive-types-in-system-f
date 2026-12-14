@@ -14,15 +14,30 @@ set_option maxHeartbeats 4000000
 
 def w := input N Live.ctor
 
+def chosen (d) := Diagonal.extra Tags.tiny (probe d)
+
+/-- A test can use any fixed closed lower handler that passes at the
+private instances. It need not be a definable term. -/
+structure Sample where
+  value : D
+  live : value ≠ bot
+  legal : Closed value
+  passes : ∀ d, low (H a) (extendAt 0 (name (large d)) seed) value
+
+def reader : Sample := ⟨read,readLive,readClosed,fun _ => readPass _ _⟩
+
+namespace Sample
+variable (sample : Sample)
+include sample
+
 def withOutput (v : D) : Policy := fun t i d q =>
-  (i = 1 → ∃ z, t = stamp z ∧ d = large z ∧ ∀ y, y ≠ read → q.holds y) ∧
+  (i = 1 → ∃ z, t = stamp z ∧ d = large z ∧ ∀ y, y ≠ sample.value → q.holds y) ∧
   (t = N → name d = name N ∧ (q.holds v ∨ ∃ z, q.holds (probe z)))
 
-def chosen (d) := Diagonal.extra Tags.tiny (probe d)
-theorem allowProbe (v d) : withOutput v N 0 N (chosen d) :=
+theorem allowProbe (v d) : sample.withOutput v N 0 N (chosen d) :=
   ⟨fun e => by contradiction,fun _ => ⟨rfl,.inr ⟨d,.inr rfl⟩⟩⟩
 
-theorem silent {v t i d q z} (p : withOutput v t i d q) (ne : d ≠ large z) :
+theorem silent {v t i d q z} (p : sample.withOutput v t i d q) (ne : d ≠ large z) :
     run (probe z) (codes.get i) (code t) = bot := by
   rw [picks,if_neg]
   intro h
@@ -31,35 +46,37 @@ theorem silent {v t i d q z} (p : withOutput v t i d q) (ne : d ≠ large z) :
   subst y
   exact ne u
 
-def diagnostic : Can := ⟨fun x => x ≠ read,Ne.symm readLive⟩
+def diagnostic : Can := ⟨fun x => x ≠ sample.value,Ne.symm sample.live⟩
 
-theorem outside (v t) : ¬ holds (withOutput v) N initial seed (probe t) := by
+theorem outside (v t) : ¬ holds (sample.withOutput v) N initial seed (probe t) := by
   intro h
-  have p : withOutput v (stamp t) 1 (large t) diagnostic :=
+  have p : sample.withOutput v (stamp t) 1 (large t) sample.diagnostic :=
     ⟨fun _ => ⟨t,rfl,rfl,fun _ e => e⟩,by intro e; contradiction⟩
-  have bad := h _ (stampOk t) _ _ _ p _ readClosed (readPass _ _) bot cb (basic _ _ _ _)
-  rw [picks,if_pos ⟨rfl,rfl⟩,give readClosed cb] at bad
+  have bad := h _ (stampOk t) _ _ _ p _ sample.legal (sample.passes t) bot cb (basic _ _ _ _)
+  rw [picks,if_pos ⟨rfl,rfl⟩,give sample.legal cb] at bad
   exact bad rfl
 
 theorem separateAt {m t} (p₀ : Has 0 [] m (.arr t N)) :
-    separates (withOutput (input N m)) N m := by
+    separates (sample.withOutput (input N m)) N m := by
   intro i d q p sub
   obtain ⟨e,c⟩ := p.2 rfl
   rw [e]
   refine ⟨lowerInput p₀,?_⟩
   rcases c with b | ⟨z,h⟩
   · exact b
-  exact False.elim (outside _ z (sub _ (probeClosed z) h))
+  exact False.elim (sample.outside _ z (sub _ (probeClosed z) h))
 
-theorem allowOther (v q) : withOutput v (Diagonal.other N) 0 (.var 0) q :=
+theorem allowOther (v q) : sample.withOutput v (Diagonal.other N) 0 (.var 0) q :=
   ⟨fun e => by contradiction,fun e => False.elim ((Diagonal.differs N).2 e)⟩
+
+end Sample
 
 theorem lowFixed {π} (v : Named π) : lowCan N π = name N := by
   induction v with
   | nil => rfl
   | cons _ _ ih => exact Eq.trans rfl ih
 
-theorem readyAt {x} (pass : holds (withOutput x) N initial seed x) : ready (withOutput x) := by
+theorem Sample.readyAt (sample : Sample) {x} (pass : holds (sample.withOutput x) N initial seed x) : ready (sample.withOutput x) := by
   intro τ σ π l v t u
   obtain ⟨d,e⟩ := describe v t
   refine ⟨d,e,fun h => by contradiction,?_⟩
@@ -67,9 +84,22 @@ theorem readyAt {x} (pass : holds (withOutput x) N initial seed x) : ready (with
   have et := rigidN t ⟨u,τ,l,eq⟩
   subst t
   refine ⟨e.trans (lowFixed v),.inl ?_⟩
-  change holds (withOutput x) N σ π x
-  rw [fixed closedN (withOutput x) σ π initial seed]
+  change holds (sample.withOutput x) N σ π x
+  rw [fixed closedN (sample.withOutput x) σ π initial seed]
   exact pass
+
+def withOutput := reader.withOutput
+def diagnostic := reader.diagnostic
+
+theorem allowProbe (v d) : withOutput v N 0 N (chosen d) := reader.allowProbe v d
+theorem silent {v t i d q z} (p : withOutput v t i d q) (ne : d ≠ large z) :
+    run (probe z) (codes.get i) (code t) = bot := reader.silent p ne
+theorem outside (v t) : ¬ holds (withOutput v) N initial seed (probe t) := reader.outside v t
+theorem separateAt {m t} (p₀ : Has 0 [] m (.arr t N)) :
+    separates (withOutput (input N m)) N m := reader.separateAt p₀
+theorem allowOther (v q) : withOutput v (Diagonal.other N) 0 (.var 0) q := reader.allowOther _ _
+theorem readyAt {x} (pass : holds (withOutput x) N initial seed x) : ready (withOutput x) :=
+  reader.readyAt pass
 
 -- The original live constructor and original choice of description.
 def W := withOutput w
