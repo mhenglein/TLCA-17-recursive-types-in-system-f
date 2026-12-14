@@ -1,3 +1,4 @@
+import FrontierResearch.OpenPayload.Controls
 import FrontierResearch.DelayedInput.Controls
 import FrontierResearch.RestrictedStep.Controls
 import FrontierResearch.ActualAnswers.Controls
@@ -2848,5 +2849,33 @@ theorem delayed_controls :
     ¬ Conv (use Z supplyStep) (full Z) ∧
     Has 2 (context Z []) openUse (.arr (RAlg Z Y) Y) ∧ Conv openUse (full Z) :=
   DelayedInput.controls
+
+open OpenPayload in
+theorem payload_separate {n s Γ g a b}
+    (hg : Has (n+1) Γ g (.arr (Ty.liftAt 0 b) atom))
+    (ha : Has (n+1) (more s Γ) a (Ty.liftAt 0 b)) :
+    Has (n+1) (more s Γ) (left g a) atom ∧ Has (n+1) (more s Γ) right atom ∧
+    ¬ Conv (left g a) right :=
+  ⟨(endpoints hg ha).1, (endpoints hg ha).2, separate hg ha⟩
+
+open OpenPayload in
+theorem payload_controls :
+    Has 1 old (var 0) (.arr I atom) ∧ Has 1 (more I old) ident I ∧
+    ¬ Conv (left (var 0) ident) right ∧
+    Has 1 [] loose (.arr atom atom) ∧ Has 1 (more I []) right atom ∧
+    Has 1 (more I []) (left loose right) atom ∧ Conv (left loose right) right :=
+  OpenPayload.controls
+
+open OpenPayload FiniteSpecialisation.Joint in
+theorem payload_isolated :
+    Has 1 [] h0 (.arr N atom) ∧ Has 1 [F17.P N] start atom ∧
+    Has 1 [F17.P N] nextCall atom ∧ Conv start nextCall :=
+  isolated
+
+open OpenPayload FiniteSpecialisation.Joint in
+theorem payload_step :
+    Has 1 ctx step (RAlg N atom) ∧ Has 1 ctx specialize atom ∧
+    Has 1 ctx required atom ∧ Conv specialize required :=
+  stepTest
 
 end FrontierResearch.StageTests

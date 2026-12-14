@@ -419,3 +419,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.delayed_step
 #print axioms FrontierResearch.StageTests.delayed_types
 #print axioms FrontierResearch.StageTests.delayed_controls
+#print axioms FrontierResearch.StageTests.payload_separate
+#print axioms FrontierResearch.StageTests.payload_controls
+#print axioms FrontierResearch.StageTests.payload_isolated
+#print axioms FrontierResearch.StageTests.payload_step
