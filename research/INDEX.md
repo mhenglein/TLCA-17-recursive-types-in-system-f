@@ -304,39 +304,43 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A075: Let the probe see the lower handler](../research/approaches/A075.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A076: Change the reply while keeping both open equations](../research/approaches/A076.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A077: Test the whole input of the final map](../research/approaches/A077.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A078: Change the handler to test arbitrary package calls](../research/approaches/A078.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A079: Test the package at every lower tag](../research/approaches/A079.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A080: Test the first map at a locally bound type](../research/approaches/A080.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A081: Restrict one fresh tag to predicates with countable cofinal families](../research/approaches/A081.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A082: Choose the test after the earlier handler](../research/approaches/A082.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [A083: Fix the earlier inputs before selecting the handler](../research/approaches/A083.md) (completed)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
+
+- [A084: Test one lower graph under two assignments](../research/approaches/A084.md) (completed)
+  - Owner: 17-AV
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 ## Claims
 
@@ -610,7 +614,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C069: No full recursor at the live constructor](../research/claims/C069.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C070: One allowed predicate omits a family of constructor outputs](../research/claims/C070.md) (established)
   - Owner: 17-AV
@@ -618,35 +622,39 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C071: A typed reply computes the lower reader](../research/claims/C071.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C072: Two reply families exclude every full recursor](../research/claims/C072.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C073: Direct calls at any type and a limit of constant packages](../research/claims/C073.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C074: Finite observations and a reply that copies all tags](../research/claims/C074.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C075: A necessary condition for replies and a failure of all three sufficient tests](../research/claims/C075.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C076: The fixed constructor requires the outer handler](../research/claims/C076.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C077: Six earlier inputs must work across all later choices](../research/claims/C077.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 - [C078: One earlier choice must cover every lower handler](../research/claims/C078.md) (established)
   - Owner: 17-AV
-  - Next: Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
+
+- [C079: The child can be fixed to bottom](../research/claims/C079.md) (established)
+  - Owner: 17-AV
+  - Next: Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.
 
 ## Experiments
 

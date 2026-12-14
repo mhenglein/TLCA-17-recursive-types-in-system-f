@@ -34,7 +34,9 @@
 
 [C078](research/claims/C078.md) forces a single earlier choice **before** the later description, positive tag and closed passing lower handler. The [proof](notes/paired-probes.md) includes bottom and forces n to return bottom at all legal tags. One typed example passes the previous test for a single sample and fails the new test for it. This broadens the exclusion to calls through the child at compound types or original type variables.
 
-**Next question for 17-AV.** Can we force n itself to be bottom? The [off-tag example](formal/FrontierResearch/PairedProbes/Control.lean) shows that this needs a new argument. [Issue 85](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/85) tests a lower predicate with exactly one member. The general question for this reply position is whether the later inputs can encode an arbitrary passing handler with one fixed earlier h. Even a negative result at this position would leave alternative constructors open.
+[C079](research/claims/C079.md) fixes n to the bottom graph using [two typings of one lower argument](notes/bottom-child.md). Every original description remains available. The syntactic exclusion now covers newly bound type variables. A typed reply separates these two syntactic tests.
+
+**Next question for 17-AV.** For Wₖ(q) = q[k+1] id id ⊥, can we require one extension that passes at every predicate for D? [Issue 86](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/86) proposes using a family of lower assignments. This could restrict both maps between A and D. No argument excludes unrestricted use of h, other constructors or all representations yet.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

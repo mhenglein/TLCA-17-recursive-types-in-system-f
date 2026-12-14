@@ -3041,7 +3041,7 @@
       "status": "completed",
       "path": "research/approaches/A075.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C070",
         "C067"
@@ -3061,7 +3061,7 @@
       "status": "established",
       "path": "research/claims/C069.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A075",
         "C067"
@@ -3083,7 +3083,7 @@
       "status": "completed",
       "path": "research/approaches/A076.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C069"
       ],
@@ -3100,7 +3100,7 @@
       "status": "established",
       "path": "research/claims/C071.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A076"
       ],
@@ -3121,7 +3121,7 @@
       "status": "completed",
       "path": "research/approaches/A077.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C069",
         "C071"
@@ -3139,7 +3139,7 @@
       "status": "established",
       "path": "research/claims/C072.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A077"
       ],
@@ -3160,7 +3160,7 @@
       "status": "completed",
       "path": "research/approaches/A078.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C072"
       ],
@@ -3177,7 +3177,7 @@
       "status": "established",
       "path": "research/claims/C073.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A078"
       ],
@@ -3199,7 +3199,7 @@
       "status": "completed",
       "path": "research/approaches/A079.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C073"
       ],
@@ -3216,7 +3216,7 @@
       "status": "established",
       "path": "research/claims/C074.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A079",
         "C071"
@@ -3240,7 +3240,7 @@
       "status": "completed",
       "path": "research/approaches/A080.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C074"
       ],
@@ -3257,7 +3257,7 @@
       "status": "established",
       "path": "research/claims/C075.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A080",
         "C069"
@@ -3281,7 +3281,7 @@
       "status": "completed",
       "path": "research/approaches/A081.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C075"
       ],
@@ -3298,7 +3298,7 @@
       "status": "established",
       "path": "research/claims/C076.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A081",
         "C074"
@@ -3325,7 +3325,7 @@
       "status": "completed",
       "path": "research/approaches/A082.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C075",
         "C076"
@@ -3343,7 +3343,7 @@
       "status": "established",
       "path": "research/claims/C077.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A082",
         "C076"
@@ -3368,7 +3368,7 @@
       "status": "completed",
       "path": "research/approaches/A083.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "C077",
         "C070"
@@ -3386,7 +3386,7 @@
       "status": "established",
       "path": "research/claims/C078.md",
       "owner": "17-AV",
-      "next_step": "Can the child be forced to be bottom even on locally bound arguments? Test the singleton predicate at the iterator field in issue 85.",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
       "depends_on": [
         "A083",
         "C076",
@@ -3401,6 +3401,54 @@
         "formal/FrontierResearch/PairedProbes/Guard.lean",
         "formal/FrontierResearch/PairedProbes/Choice.lean",
         "formal/FrontierResearch/PairedProbes/Control.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A084",
+      "title": "Test one lower graph under two assignments",
+      "status": "completed",
+      "path": "research/approaches/A084.md",
+      "owner": "17-AV",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
+      "depends_on": [
+        "C078",
+        "C070"
+      ],
+      "evidence": [
+        "notes/bottom-child.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C079",
+      "title": "The child can be fixed to bottom",
+      "status": "established",
+      "path": "research/claims/C079.md",
+      "owner": "17-AV",
+      "next_step": "Can one extension at D pass every predicate there for a handler that passes them all? Test a family of lower typings in issue 86.",
+      "depends_on": [
+        "A084",
+        "C076",
+        "C078"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BottomChild/Two.lean",
+        "formal/FrontierResearch/BottomChild/Typing.lean",
+        "formal/FrontierResearch/BottomChild/Criterion.lean",
+        "formal/FrontierResearch/BottomChild/Policy.lean",
+        "formal/FrontierResearch/BottomChild/View.lean",
+        "formal/FrontierResearch/BottomChild/Admission.lean",
+        "formal/FrontierResearch/BottomChild/Forced.lean",
+        "formal/FrontierResearch/BottomChild/Guard.lean",
+        "formal/FrontierResearch/BottomChild/Local.lean",
+        "formal/FrontierResearch/BottomChild/Observation.lean",
+        "formal/FrontierResearch/BottomChild/Control.lean",
         "results/recursive-call.md"
       ],
       "reviews": [

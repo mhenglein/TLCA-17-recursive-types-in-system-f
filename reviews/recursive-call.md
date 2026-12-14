@@ -31,6 +31,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#82](../research/claims/C076.md) | Every reply avoiding the outer h fails in the fixed constructor, even with unrestricted child and input. | A single h can fail transfer at all fresh tags at one choice of the hidden domain. |
 | [#83](../research/claims/C077.md) | The same k,l,g,f,h,p must work for every legal t at a given sample, with p bottom. | A single sample separates this from the previous condition. Neither test gives sufficiency. |
 | [#84](../research/claims/C078.md) | One choice works before all named targets, positive tags and closed passing lower handlers. Every legal tag sends the child to bottom. | The child may act differently outside the legal tags. No obstruction for all uses of h. |
+| [#85](../research/claims/C079.md) | Both n and p can be fixed to bottom in the original conditions. The exclusion includes local variables. | A reply may still use h outside these arguments. |
 
 ### Fresh versus fixed answers
 
@@ -171,6 +172,20 @@ Two exploratory tests address the [wrapped reply](../notes/reply-growth.md#a-lim
 2. A fixed list of tags is unnecessary for the [finite dependence test](../notes/reply-finite.md). F defeats any finite list, even one chosen for the particular passing environment. But an argument under a type abstraction can relay a fresh tag to q, as in [the local example](../notes/reply-arguments.md). A count of written type applications therefore gives no general exclusion.
 
 Only p is fixed at bottom among the earlier inputs. The [off-tag example](../formal/FrontierResearch/PairedProbes/Control.lean) leaves calls at a locally bound type outside the new syntactic test. [Issue 85](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/85) asks whether another choice of lower predicates can require n itself to be bottom. The other constructors and representations remain open.
+
+## The child can be fixed to bottom
+
+14 December 2026 · [Claim](../research/claims/C079.md) · [Ordinary proof](../notes/bottom-child.md) · [Checks](../results/recursive-call.md#the-child-can-be-fixed-to-bottom)
+
+An initial challenge to the proposed method identified the substitution and typing obligations. Intersecting predicates on variables and then forming the arrow would generally give a different test. [Two](../formal/FrontierResearch/BottomChild/Two.lean) keeps both ordinary typings of the same lower argument. [Typing](../formal/FrontierResearch/BottomChild/Typing.lean) proves substitution is available at every actual instance. The underlying graph evaluation and its βη soundness are unchanged.
+
+The independent ordinary reader reconstructed the two tests at k[N], the missing trial and the final contradiction. The reader asked how the use of ∀X.X in the earlier [#84 proof](../notes/paired-probes.md#make-the-child-return-bottom-at-every-legal-tag) fits here. It belongs only to that proof. The [revised note](../notes/bottom-child.md#a-permitted-choice-at-the-iterator) distinguishes the roles explicitly, details permission for the singleton and identifies both canonical predicates at the step. It gives the substitution formula and follows both stacks through all seven new entries. The scope is stated before the proof. On rereading the revision the reader withdrew the objections and suggested distinguishing the bottom field of the excluded record from bottom itself. The [final wording](../notes/bottom-child.md#the-open-equation) makes explicit that the predicate contains bottom.
+
+The independent Lean reader checked the [released code](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/95d886610ad70b8246312c218ea5f3522e39b3f2/formal/FrontierResearch/BottomChild). The reader traced slots 9, 4 and 10 to h, n and p, checked the substitution in the second assignment, the instance at k[N], the implication to the previous condition, the open controls and the failure of the previous syntactic test even up to typed conversion. The reader found no logical objection. On a wording point, the second ordinary typing does give the view on all N, as witnessed by `second` in [Admission](../formal/FrontierResearch/BottomChild/Admission.lean). Only its application to bottom is used. The revised note now distinguishes these facts.
+
+A separate exploratory reader also proposed passing a local type abstraction to a graph argument that uses a nonlegal tag. The checked example uses the simpler type ∀J.J→J. Its inner observation extracts the second map applied to bottom, recovering the value h. The outer observation supplies the ground point as an argument to the local type abstraction. This comparison concerns whole graph values. It does not turn those observations into typed System F programs.
+
+One suggestion was to restrict the earlier h by excluding a structural code reserved for a fresh tag. In this interpretation the lower graph receives only a tag. It cannot see a structural code. Restricting all choices at a lower tag would also risk losing the very handler required at a positive marker. [Issue 86](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/86#issuecomment-7686332922) records a different proposal, using a second typing of the map from D to A. It has no role in this proof.
 
 ## Fresh field readings
 

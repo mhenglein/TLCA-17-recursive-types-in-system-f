@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/f901706f22d9ed36b5c503593ee8d7d2eef1830a) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dbaad1e79ef5143c5b153bc23e688e30c99c3c58) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C078](../research/claims/C078.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C079](../research/claims/C079.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -305,6 +305,36 @@ fa2534d177c1afb53fa15516f2db425ef4b0470d5e540be8ba58984677115359  notes/paired-p
 ```
 
 The hashes above refer to the proof and its original note. The [revised note](../notes/paired-probes.md) after review has SHA-256 `cbfc2f78f7e017f147ae0890aba82d225a83c90833496bff3ced54f18dcc81f2`. Only the exposition changed. All formal files match the combined proof.
+
+### The child can be fixed to bottom
+
+I checked the twelve SHA-256 hashes of the [#85 release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/85#issuecomment-7686222270) at [95d8866](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/95d886610ad70b8246312c218ea5f3522e39b3f2). The [combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dbaad1e79ef5143c5b153bc23e688e30c99c3c58) adds the six exports, exact audit entries and the guide. [Independent readings](../reviews/recursive-call.md#the-child-can-be-fixed-to-bottom) · [Public checks and committed-source receipt](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
+
+PASS in the clean local clone advanced from [f901706](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/f901706f22d9ed36b5c503593ee8d7d2eef1830a). With Lean 4.33.1 and `LEAN_NUM_THREADS=1` I ran `lake build +FrontierResearch`, `lake env lean -j1 AxiomAudit.lean` and `lake env leanchecker --fresh FrontierResearch` in `formal/`. The incremental build compiled eleven new modules and the root. Fresh replay covered all imports. The tree was clean after checking.
+
+The [inventory](../formal/audit.json) matches **371** declarations. Two use no axioms, 12 use propext alone, 41 use propext and Quot.sound, and 316 use those two and Classical.choice. The projection `keep_descriptions` uses the pair. The five other new statements use all three. No placeholder occurred in the final audit.
+
+The first focused compile could not resolve unchanged imports from a partial output directory. Linking the checked imports into its private build path fixed this. An early view draft extended the wrong environment. The corrected statement of the missing trial uses only the original typing. The query carries both until the hit. A test file resolved several syntax names as semantic functions, and the first trial export left `make` ambiguous. Explicit names resolved these errors. Only the final passing exports were integrated.
+
+```text
+627b82a6bff3eb4f7e5a366b6f0e8176c58678ff95bb0a1166c0b40904d77df2  formal/FrontierResearch.lean
+2b75a1b657a93a2a46dee71fe82472f0b3853cfb3eaf6b2530e779f71748d763  formal/AxiomAudit.lean
+7d9457029ef16ba75f52da1f1d136860baa82a7cd006527101d613b7f8adea6f  formal/audit.json
+7aa91e68602752933f2af8d8daa59736823de4b01d64d9362edf6985b95b7a27  formal/FrontierResearch/BottomChild/Admission.lean
+026792adda27b27af569062fd28860bfcc0f4fe2becf68b5864fc1fbb33b9571  formal/FrontierResearch/BottomChild/Control.lean
+d1d5f298f35236cc96a1c2fd75b13a946e16a7d5aa93c1ecd51891ef87d955fd  formal/FrontierResearch/BottomChild/Criterion.lean
+c69c90d6fbe1aa81cb3f35a965e13fd3f711079aa4d05d18416535f7484b58d2  formal/FrontierResearch/BottomChild/Forced.lean
+e0059a5bf1063b6099cf3a600ccdbf2d1e6a2acf4767d9f778845ab6df5ee14c  formal/FrontierResearch/BottomChild/Guard.lean
+f6446fb24fe14011c3a5bbeb4f7a4b973656ceb53df3d4130ad61ea7236d68b5  formal/FrontierResearch/BottomChild/Local.lean
+01ac8529adf941db87a2ffe9a38407f75c1111cd7e400523a77b18dafcfbcb6e  formal/FrontierResearch/BottomChild/Observation.lean
+77866ce9a2189f81b29e1b6b278c9d445d9977c71536e22d2d2b1f216d4385e8  formal/FrontierResearch/BottomChild/Policy.lean
+6df83e28443d7f66b281a4405565bdb4984e9a2d7dcd81a9bb9a4e5865dbe16d  formal/FrontierResearch/BottomChild/Two.lean
+de59ab804383e09d858ada477794af32b4db6c2c9cc9fcaccbf3644ceb1fba56  formal/FrontierResearch/BottomChild/Typing.lean
+0d6b8eae909636eed13a2f74209d1669cd45bc2fb566dfb4619cefda0ddc1501  formal/FrontierResearch/BottomChild/View.lean
+b6b51d203d83f3000291a393d05ecea388b6d81223508144defbbffdffb216f1  notes/bottom-child.md
+```
+
+The list gives the hash of the released note. After clarifications on substitution, the second view and the open step, the [integrated note](../notes/bottom-child.md) has SHA-256 `e68296c4e46f74f09b6e568e8ba000e19095162d1d65e175d5d79f15d9bce32b`. No formal files changed after the combined proof.
 
 ### Additional files outside the root
 
