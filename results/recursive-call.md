@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/37974f3a33d69586c4461796ab3b64dc8bf4dba3) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/af29c43376d5c4eb41e804f10489245a7aecb60c) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. [C092](../research/claims/C092.md) separates a new checked comparison from its ordinary consequence. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. [C092](../research/claims/C092.md) separates a new checked comparison from its ordinary consequence. [C093](../research/claims/C093.md) supplies a Lean lemma for the ordinary theorem [C094](../research/claims/C094.md). The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -571,4 +571,21 @@ ba05a43c9adc6d1d87a5f6eeeab46eae93e637caa661e5ee67830830cde1ff91  notes/open-pay
 c6f2cc49ea7395eb328f0f26cd11baca03b5349d58982ec790af0ac536069cd8  formal/FrontierResearch/SubstitutedReply/Controls.lean
 d76531d668b98ae389a93eda9537c5e319f0893a4deae0cfab923ae421feaefe  formal/FrontierResearch/SubstitutedReply/Handler.lean
 25b89dfbc50f5b9a4d508a8db6643f7a450b0ac4763a74591acada8631e653b3  formal/FrontierResearch/SubstitutedReply/Substitution.lean
+```
+
+### The paired range test
+
+14 December 2026 · [Released sources](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/99#issuecomment-7690401959) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/af29c43376d5c4eb41e804f10489245a7aecb60c) · [C093](../research/claims/C093.md) · [C094](../research/claims/C094.md) · [Adversarial reading](../reviews/recursive-call.md#the-paired-range-test)
+
+On a clean verification checkout of the combined proof, Lean 4.33.1 on arm64 macOS, one thread, `lake build +FrontierResearch` passed using the existing checked dependencies. `lake env lean -j1 AxiomAudit.lean` and the exact comparison with audit.json matched **430** entries, including 159 stage tests. Three use no axioms, 12 use only propext, 53 add Quot.sound and 362 also use Classical.choice. No sorryAx. `lake env leanchecker --fresh FrontierResearch` passed.
+
+The two new exports `paired_miss` and `paired_contexts` use all three axioms. The initial check resolved unqualified K and L to unrelated definitions. The final declarations use Joint.K and Joint.L. They give a lower inequality for the listed slots and two controls. In each control W occurs in the input. Only in the later position can a variable return W at the marked handler type. No Lean theorem here derives the slot conditions from all constructors, interprets pairs at every type, or proves the auxiliary reduction terminates. The [carrier theorem](../notes/paired-range.md) relies on ordinary arguments for these steps.
+
+```text
+dc46a08f13a9529eafb6bc9249fd7c8d7ceeeceb009a98c3c68f77136ab084ad  formal/FrontierResearch.lean
+c6c4628d417e5507e6299610873e7123a48a278a76c314743114cb916d330362  formal/AxiomAudit.lean
+bb97039a05365f667f2b1b6bf0a3a9fbf3c2fc1ac13d1440a53c310b9e9a9a1b  formal/audit.json
+7c39734764ce0425a037c29ddeb8a71e5d96b0a8fe245bc3420f147887eecab4  formal/FrontierResearch/PairedRange/Controls.lean
+d946133a8127ecf1928b4d70a8c38b6e084b13fca060bf5c5ed5678b856d6a45  formal/FrontierResearch/PairedRange/Slots.lean
+e1e95421f42ba0704c786ea92afdff8a98861afb25d0c8a6707f54b251e7c24d  notes/paired-range.md
 ```

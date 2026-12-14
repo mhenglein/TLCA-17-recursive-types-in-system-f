@@ -56,7 +56,9 @@
 
 **Later choices.** [C091](research/claims/C091.md) lets the program choose the type after receiving the child. A changed first map still blocks identity. [C092](research/claims/C092.md) gives a Lean theorem for arbitrary replies in ΓD after substitution. B and Z may depend on the fresh result type D, but A cannot. The child and payload must stay variables. Applying it to the enlarged constructor class is ordinary mathematics. [Review and limits](reviews/recursive-call.md#later-observations-and-substitution).
 
-**Next question for 17-AV.** [Issue 98](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/98) permits an arbitrary request in the joint family with no ordinary instance at literal T. Can it expose the child under new binders, including as an argument to another function? No proof puts every such request into the observation syntax.
+**All constructors at the joint type.** [C094](research/claims/C094.md) rules out the full law on Joint.N for arbitrary closed constructors and recursors. The [ordinary proof](notes/paired-range.md) tests the same reader call in both evaluations, even under new binders and at the literal carrier. [C093](research/claims/C093.md) checks the lower comparison in Lean. This also answers [issue 98](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/98) about the request family.
+
+**Next question for 17-AV.** [Issue 100](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/100) asks for a Lean proof that membership of the constructor pair implies failure of the full law. The proof of membership by terminating tests is a separate formal gap. For TLCA 17 we still need to handle other carriers for P or to find a construction for all positive bodies.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

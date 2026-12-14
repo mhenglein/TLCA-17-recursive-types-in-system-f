@@ -2,7 +2,7 @@
 
 14 December 2026 · 17-AV · [Issue 99](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/99) · [First proposal](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/98#issuecomment-7690165035) · [Base](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b414d0c0b10d688b8b6b892fd36c569b151222a0)
 
-**Theorem under review.** For [the joint type T](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean)
+**Ordinary theorem.** For [the joint type T](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean)
 below, there do not exist closed System F terms C and R of the following
 types with the displayed open conversion. Both programs are arbitrary.
 
@@ -156,7 +156,9 @@ without any claim that the two components can be mixed independently.
 
 First, no pair (x,Uᵢ) belongs to the relation at T, for any x.
 Test T at rule 3 with index i and choose the relation which rejects
-exactly the pairs with upper entry pair(w,w) for any w. Injectivity
+exactly the pairs with upper entry pair(w,w) for any w. In symbols
+it is {(x,X) | ∀w, X ≠ pair(w,w)}, with **no** condition on x.
+Injectivity
 and nonzeroness make this legal. Supply (W,0) at the handler type.
 The lower tests pass in every row. The arrow relation passes since
 every output has upper entry 0. The result of applying Uᵢ has upper
@@ -200,7 +202,9 @@ Consider terms of **atomic result**, meaning a type variable, in the
 following enlarged contexts. All atoms have permitted choices. All
 letters stand for distinct variables or rigid names, with as many
 copies as needed. Except for the indicated special child, all entries
-must pass their types, including every ordinary row.
+must pass their types. This means **both** the binary relation and
+every lower test, primary and rows. In particular this is required
+of each rigid h, a, b, l and κ. No other free inputs are allowed.
 
 | Input | Permitted type or value |
 | --- | --- |
@@ -311,23 +315,60 @@ Rigid atoms are distinct from bound type variables, so a rule at
 a rigid atom persists under substitution, as does the one at closed T.
 
 Use candidates of raw terms as in the [termination proof](open-payload.md#a-terminating-auxiliary-reduction),
-with **no restriction** on an instance. Every atom has candidate SN.
-At a quantifier test every closed type tag and every candidate. Exclude
-from neutral expansion introductions and proper prefixes of a displayed
-left side, including κ[E] F. This retains the arrow and universal
-candidate proofs. Silent symbols, special children, atomic input names
-and map symbols are inert. They belong to every candidate.
-A saturated test is neutral. When testing a rigid symbol on candidate
-arguments, induct on reductions of its arguments, one at a time.
-Only its root steps remain.
+with **no restriction** on an instance. Here SN means the raw terms
+with no infinite reduction in this enlarged system. A candidate is a
+subset of SN closed under reduction and containing every neutral whose
+one-step reducts it contains. Neutrals are all terms except abstractions
+of either kind and h, l, l p, κ, κ[E], κ[E] F. Thus adding one
+elimination to a neutral creates no new root step. A saturated test
+is itself neutral. Every candidate contains the inert symbols and
+variables since they have no reducts.
 
-1. For κ:K J the requested result is at atomic J. At any tag E
-   with candidate X, F maps X to SN. Each silent argument belongs
+This interpretation concerns syntax alone. It has no graph values,
+rows, or relation V. Assign a bound type variable a pair (D,X) of a
+closed type (possibly with rigid atoms) and **any** candidate. Use
+X for the variable and SN for each rigid atom. Interpret D₁→D₂ by
+terms mapping every member of the first candidate into the second.
+Interpret ∀X.B by terms u such that u[D] belongs to the interpretation
+of B for every assigned pair at X. Both operations give candidates.
+
+* Apply an arrow member to an inert variable to see it is in SN.
+  A step of the member induces a step on each application, proving
+  closure. To expand a neutral, apply it to any candidate argument.
+  Induct on that argument's reductions. A step in the neutral is
+  covered by the assumption on its reducts. A step in the argument
+  uses induction. The application is neutral and has no root step.
+* At a universal, test one rigid atom and SN to get normalization.
+  For closure use reduction under type application. For expansion
+  the applied neutral has only the reducts from its function part.
+
+The application clauses directly account for partial prefixes.
+In particular, to prove κ[E] F in the arrow candidate, prove
+κ[E] F q in SN for every q in the specified reader candidate.
+Do not use neutral expansion at the partial prefix. For each of
+the following saturated terms induct on the lexicographic product
+of the reductions of its candidate arguments. A step inside an
+argument uses closure and this induction. The only other steps
+are at the root.
+
+1. To prove the **symbol** κ belongs to the candidate for K J the
+   goal, by definition, is the following implication for each closed
+   tag E, candidate X and raw terms F,q.
+
+       F ∈ X⇒SN   and   q ∈ ⟦∀Z.Z→X⟧   imply   κ[E] F q ∈ SN.
+
+   Here X⇒SN denotes all terms mapping X into SN. The second premise
+   means q[D] z ∈ X for every tag D, candidate Y and z ∈ Y. In this
+   paragraph the brackets denote a syntactic candidate, not a pair
+   of graphs. Thus F maps X to SN **by hypothesis**. It is not
+   inferred from typing at E→J. Each silent argument belongs
    to X, as do the possible y and n. Also q[Z] z belongs to X by
    the universal test at Z and SN. Thus every root reduct belongs
    to SN.
 2. For l:L J both root reducts are in SN. The first uses P J at Z
-   and the second uses the just-proved membership of κ.
+   and the second uses the just-proved membership of every such
+   κ. In particular r κ is already in SN, including sequences that
+   expose another iterator test after β steps.
 3. For h:H A test the package at the new atom J and SN. The maps
    are inert and l passes by step 2. The result belongs to SN.
 
@@ -342,13 +383,85 @@ unchanged if erased. In the latter case the argument decreases.
 Type β needs just the contractum. In each case neutral expansion
 proves membership of the redex. The ordinary candidate substitution
 lemma for types follows by structural induction with unrestricted
-pairs. This proves the termination lemma.
+pairs. More explicitly, for B[E/X] assign X the closed type obtained
+from E and its candidate. The variable case reads this assignment,
+arrows use the two equalities, and a renamed quantifier ranges over
+the same unrestricted pairs. Thus the typing induction substitutes
+candidate members for term variables and closed type tags for type
+variables. The abstraction cases use the expansion argument above,
+and elimination uses the defining clauses and type substitution.
+The cases of rigid symbols were just proved. In particular when
+the typing induction reaches an actual κ[E] F q, instantiate κ's
+universal candidate with the **canonical syntactic candidate for E**
+under the current assignment. The two argument induction hypotheses
+supply precisely the two premises above for that candidate. We never
+need an arbitrary well-typed F:E→J to take members of an unrelated
+candidate to SN. The noncanonical relation chosen later for the
+graph test plays no role in termination.
+
+Assign free term variables to themselves. Free type names in our
+tests are already rigid. This proves the termination lemma.
 
 It is also legitimate to pass to proper subterms. An infinite chain
 using reductions and taking subterms either ends in an impossible
 infinite descent by size or contains infinitely many reductions.
 In the latter case retain the discarded contexts and perform those
 reductions inside them, contradicting strong normalization.
+
+## Which contexts occur
+
+The following closure check is essential. An arbitrary subterm of
+a constructor can occur under a binder of type H J and need not
+satisfy the lower comparison. We only visit certain sequents,
+meaning a context and a complete term with its result type.
+Start with C p[A] h at result A. The closed C contributes no free
+variables. The context consists of A, the silent p and the passing h.
+From any visited sequent take only the following successors.
+
+| Current expression | Next complete term | New free inputs |
+| --- | --- | --- |
+| Any ordinary β step anywhere | the whole reduct | none |
+| Map applied to u | u | none |
+| h v | v[J] a b l | J, maps to and from the original A, l:L J |
+| l p r | p[Z] z or r κ | Z,z:Z or κ:K J |
+| κ[E] F q | F (q[Z] z) or F silent_E | Z,z:Z or the silent input |
+| κ[E] F q at an atom E | F y or q[Z] z | y:E or Z,z:Z |
+| κ[T] F q | F n | the special child |
+| n[J] m at a hit | no successor | apply the lower comparison in the current context |
+
+The other heads have no successors. All successors have atomic
+result. The first row uses subject reduction in the **unchanged**
+outer context. Every other row is a displayed test or a proper
+subterm of the term or test, with exactly the free parameters
+shown. In the last row m is an argument at the outermost spine.
+Its judgment has exactly the context of n[J] m, even if m contains
+new abstractions. No judgment for the body of such an abstraction
+is used as a successor. These observations prove by induction on
+the number of visits that every visited context has only the listed
+inputs. The fresh names take passing pairs supplied by the test,
+except for n with its prescribed value. The silent symbols pass by
+bottom. The cases below verify the list of heads and the particular
+successors needed.
+
+In particular, at compound E no successor replaces an arbitrary
+argument by a fresh name of type E. To check this for a range
+element, its witness is a choice for Z and a passing pair for z.
+Take fresh Z,z with that assignment. The **original** q is still
+a subterm of the current application. Its free variables have the
+same values in the extended context, so q[Z] z denotes the witness
+pair. The test is literally F (q[Z] z). For the other two alternatives
+the terms are F silent_E and, only at T, F n with the prescribed
+value. The case using arbitrary y occurs only at an atom. This
+exhausts the definition of the range below and proves the required
+restriction at the only place a general E is tested.
+
+Thus, if the last row is reached, the original A has tag less than
+i and cannot be J. The only possibly nonzero free handler is h:H A.
+The same holds even if many tests have introduced atoms with tag i.
+No arbitrary H J, Q J, P J or higher function is introduced. For
+example a redex (λk:H J.n[J] k) u is tested after contraction as
+n[J] u in the original context. Testing its body with an arbitrary
+value for k would be invalid, precisely as the control above shows.
 
 ## The atomic result lemma
 
@@ -359,6 +472,31 @@ available, take it. Its graph values agree and typing is preserved.
 Otherwise the term is neutral. Since its type is atomic, the following
 cases exhaust the possible heads.
 
+The induction assertion ranges over **atomic results in the listed
+contexts only**. The order used for induction is defined on all terms.
+It is never necessary to assert the induction hypothesis for all
+subterms. In particular, no recursive call here strips a λ and puts
+an arbitrary bound variable in the table. For example the body of
+λr:E→J.r t could have the extra head r. When this abstraction is F,
+the proof first forms F u for one of the specified u. In this
+example the reduct is u t. If the body instead wraps r t in an
+old map b, the reduct b (u t) is handled by the map case below,
+which calls induction on u t. Similarly a bound head in λu:∀X.X→J.u[J] y
+is dealt with by application, never by assuming this body in a context
+extended with an arbitrary u. Reducing under a binder by ordinary β
+uses soundness for the entire term. It needs no relation for its body.
+
+Write ⟦u⟧ for the pair of graph values of u. At each rigid head
+other than a special child we have the **input hypothesis** that
+its pair passes. In particular, for a passing function f:D→E,
+
+    if ⟦u⟧ passes D, then ⟦f u⟧ = ⟦f⟧ · ⟦u⟧ belongs at E.
+
+This is the arrow clause and the definition of evaluation. The
+smaller tests establish the antecedent. No rule for a rigid head
+identifies the pair on the left of a test step with the pair on
+its right. In particular a constant function is allowed.
+
 * An atomic input has no elimination and is already related. A silent
   symbol with any eliminations gives the bottom pair. A map must have
   exactly one argument of atomic type. Use induction on that argument
@@ -366,9 +504,19 @@ cases exhaust the possible heads.
 * At h v the needed input test for v is Q A. Choose an arbitrary
   instance J and any passing a,b,l at the displayed types. The
   smaller test v[J] a b l gives exactly the required relation at A.
-  At l p r the two obligations are P J and K J→J. Use p[Z] z for
-  arbitrary passing z and r κ for arbitrary passing κ. In both
-  cases all lower obligations have already been proved by typing.
+  Evaluation of this test is the application of ⟦v⟧ to those
+  four arguments in order. The universal and three arrow clauses
+  thus give the relation for ⟦v⟧ at Q A. Lower typing supplies
+  its remaining tests. **Now apply the arrow hypothesis on h** to
+  ⟦v⟧, obtaining the relation for ⟦h v⟧.
+* At l p r the two obligations are P J and K J→J. Use p[Z] z at
+  every permitted Z with every passing z to establish the universal
+  and arrow clauses for ⟦p⟧. Use r κ for every passing κ to establish
+  the arrow clause for ⟦r⟧. Lower typing supplies all ordinary
+  obligations. Apply the two arrow clauses on ⟦l⟧ to these inputs.
+  The names supplied by induction in these cases have arbitrary
+  passing values. We can choose fresh names since the term and
+  context are finite.
 * At a special n, the result must begin n[E] m. The lower evaluation
   is 0 throughout. Unless both tags match, the upper evaluation is
   0 after the type application and stays 0. On a match E is an
@@ -382,7 +530,24 @@ cases exhaust the possible heads.
 
 ### Choosing the relation for the iterator
 
-If E is an atom, use its assigned choice. Test F on any passing y:E
+**Elimination at K.** Write U for any permitted choice with the same
+two tags as E. In the extended assignment X↦U assume ⟦F⟧ passes
+X→J and ⟦q⟧ passes P X. Then ⟦κ[E] F q⟧ belongs at J. Indeed the
+universal clause on the given pair ⟦κ⟧ supplies the relation at
+(X→J)→P X→J in this assignment. Applying the two arrow clauses
+gives membership at J. Because J is an old atom, its relation is
+unchanged. The evaluated application uses precisely the tags of E
+and the two argument pairs, regardless of the choice of U. This
+is a direct consequence of the type K J. It would not give the
+same conclusion at a result type depending on X.
+
+Use this lemma below. We never infer that the new relation at X
+agrees with the canonical relation at E. Only the **ordinary lower**
+substitution equalities are needed to transfer lower typing.
+
+If E is an atom, use its assigned choice, **even when its structural
+type is T**. The syntax remains atomic. The assigned relation may
+include values far outside the range of q. Test F on any passing y:E
 using the smaller test F y. Test q on a fresh Z,z by taking the
 subterm q[Z] z of the reduct F (q[Z] z). Its result E is atomic.
 These are exactly the arrow and universal obligations.
@@ -394,8 +559,10 @@ substitution. For the relation at the instance choose the following
 set V of **pairs**, instead of taking the canonical relation at E.
 
 1. Include (0,0).
-2. For each permitted choice at a fresh Z and every passing input z
-   at Z, include the evaluated pair of q[Z] z.
+2. For each permitted choice at a fresh Z and **every** passing
+   input pair z = (x,X) at Z, include ⟦q[Z]⟧ · (x,X). The pair
+   z can be supplied by a rigid name. There is no definability
+   requirement. Both components must use this same choice and input.
 3. If E is literally T, include (0,Uᵢ) with the single index chosen
    before the induction.
 
@@ -436,13 +603,37 @@ returns J. An arbitrary u:E could expose a whole T. The range test
 instead requires F on the silent symbol and on q[Z] z.
 In the first case b receives bottom and its arrow test suffices.
 In the second the term reduces to b (n[A] h), a miss at the
-original A. At literal E=T with F = λu:T.b (u[A] h) the extra case
-is exactly this same miss. These calculations test F. They do not
-claim that κ reduces by System F conversion to either answer.
+original A. For a separate example at literal E=T take
+
+    q′ = ΛZ.λz:Z.n          : P T
+    F′ = λu:T.b (u[A] h)    : T→J.
+
+The extra test F′ n is exactly this same miss. These calculations
+test F and F′. They do not claim that κ reduces by System F
+conversion to either answer.
+
+A reader suggested another check. Use a:J→A, b:A→J and
+
+    E = I→A
+    q = ΛX.λx:X.λi:I.n[A] h
+    F = λu:E.b (u ι)
+    e = a (κ[E] F q).
+
+No literal instance at T is written. Substituting the iterator
+ΛX.λf:X→J.λp:P X.f (p[Z] z) exposes a (b (n[A] h)).
+Substituting T for A in the syntax could now expose n[T]. Our
+test never assumes that an instance written as a variable stays
+different from T in the structural evaluation. Even when A and J
+both have structural type T and the maps pass as identities,
+the original tag of A differs from i by choice. The trial on n
+still misses at A. For arbitrary κ the range test requires only
+F on bottom and on the actual paired outputs of q. In this example
+the latter reduce to the same use of n[A] h. Any additional
+application with E a variable uses its given choice as above.
 
 The [request family](../formal/FrontierResearch/CombinedCalls/Family.lean)
 is covered whenever it is typed, including an arbitrary request
-under new binders. This would resolve the restricted question of
+under new binders. This resolves the restricted question of
 [issue 98](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/98) as well. [C082](literal-test.md)
 tests blanket permission before establishing membership. Here
 permission for all compounds is proved only after the atomic test,
