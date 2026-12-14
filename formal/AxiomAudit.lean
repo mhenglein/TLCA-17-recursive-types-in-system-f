@@ -475,3 +475,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.powerset_obstruction
 #print axioms FrontierResearch.StageTests.powerset_full
 #print axioms FrontierResearch.StageTests.powerset_fields
+#print axioms FrontierResearch.StageTests.hidden_first_map
+#print axioms FrontierResearch.StageTests.hidden_observations
+#print axioms FrontierResearch.StageTests.hidden_obstruction
+#print axioms FrontierResearch.StageTests.hidden_full
+#print axioms FrontierResearch.StageTests.hidden_escape

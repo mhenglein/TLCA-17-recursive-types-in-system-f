@@ -1,3 +1,4 @@
+import FrontierResearch.HiddenChoices.Escape
 import FrontierResearch.ContinuumRequests.Field
 import FrontierResearch.IteratorSection.Controls
 import FrontierResearch.LayerRecovery.Signal
@@ -3241,5 +3242,39 @@ theorem powerset_fields {W σ s r} (u : free W) (v : (s : Palette) r) :
     (holds W (Binary.L a) (extendAt 0 (full s) σ) Field.store ∧
       ¬ holds W (Binary.L a) (extendAt 0 (minus s r) σ) Field.store) :=
   Field.both u v
+
+open HiddenChoices ContinuumRequests in
+theorem hidden_first_map {n : Ty} {W : Policy} (o : n.ok 0) (a : free W)
+    (f : HiddenChoices.finite W) :
+    good gate ∧ maps W n hidden gate ∧
+    (∀ p, good p → reads W hidden p → ∃ q, competitor q ∧ reads W q p) ∧
+    ∀ q, competitor q → ¬ maps W n q gate :=
+  HiddenChoices.separation o a f
+
+open HiddenChoices ContinuumRequests in
+theorem hidden_observations {W i s u f p} (a : prepared W) (c : good f)
+    (g : good p) (h : tested W i s u f p) (t) :
+    ∃ y, good y ∧ agrees f y ∧ tested W i t u y p :=
+  imitate a c g h t
+
+open HiddenChoices FiniteSpecialisation.Relative in
+theorem hidden_obstruction {n : Ty} {e d} (o : n.ok 0) (h : Embeds 0 (T n) n e d) :
+    ¬ easy n := HiddenChoices.obstruction o h
+
+open HiddenChoices FiniteSpecialisation.Relative in
+theorem hidden_full {n : Ty} {c r} (o : n.ok 0) (g : easy n)
+    (hc : Has 0 [] c (.arr (T n) n)) (hr : Has 0 [] r (Interaction.recursion n (T a))) :
+    ¬ Algebra.Law n c r :=
+  HiddenChoices.exclusion o g hc hr
+
+open HiddenChoices ContinuumRequests FiniteSpecialisation in
+theorem hidden_escape {W σ} {s u : Palette} {b r} (w : free W)
+    (h : s b) (v : s r) (m : ¬ u r) :
+    good (Counter.challenge b) ∧
+    (holds W (Joint.L a) (extendAt 0 (allOf s) σ) (Counter.challenge b) ∧
+      ¬ holds W (Joint.L a) (extendAt 0 (V s u) σ) (Counter.challenge b)) ∧
+    (holds W (Binary.L a) (extendAt 0 (allOf s) σ) (Counter.challenge b) ∧
+      ¬ holds W (Binary.L a) (extendAt 0 (V s u) σ) (Counter.challenge b)) :=
+  Counter.both w h v m
 
 end FrontierResearch.StageTests
