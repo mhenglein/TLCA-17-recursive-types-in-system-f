@@ -67,8 +67,8 @@ theorem Rows.first (w : Rows W) (h : allow W j t i p e b d q) (s) :
   w.alter h.1 fun _ _ k => ⟨k.2.2.1,k.2.2⟩
 
 theorem Rows.inner (w : Rows W) (h : allow W j t i p e b d q) (s) :
-    W t i p (edit i e s (meet b d)) (filterPair b d q) :=
-  w.alter h.1 fun _ _ k => ⟨⟨k.2.2.1,k.2.2.2.1⟩,k.2.2⟩
+    W t i p (edit i e s (meet (e s) (meet b d))) (filterPair b d q) :=
+  w.alter h.1 fun _ _ k => ⟨⟨k.2.1 s,k.2.2.1,k.2.2.2.1⟩,k.2.2⟩
 
 theorem Rows.fromFirst (w : Rows W) (h : allow W j t i p e b d q)
     (u : spare s) {x} (v : b.holds x) (z : d.holds x) : (edit i e s b s).holds x := by
@@ -81,10 +81,11 @@ theorem Rows.fromFirst (w : Rows W) (h : allow W j t i p e b d q)
   exact (h.2.2 n a).1 ▸ v
 
 theorem Rows.intoInner (w : Rows W) (h : allow W j t i p e b d q)
-    (u : spare s) {x} (v : (edit i e s (meet b d) s).holds x) :
+    (u : spare s) {x} (v : (edit i e s (meet (e s) (meet b d)) s).holds x) :
     b.holds x ∧ d.holds x := by
   by_cases n : i = 0
-  · simpa [Second.edit,n,meet] using v
+  · rw [show edit i e s (meet (e s) (meet b d)) s = meet (e s) (meet b d) from if_pos ⟨n,rfl⟩] at v
+    exact v.2
   rw [same n,w.atSpare h.1 n u] at v
   by_cases a : i = j+2
   · obtain ⟨_,_,rfl,_⟩ := w.fixed h.1 n
@@ -130,5 +131,14 @@ theorem Rows.outer (w : Rows W) (h : W t i p e q) (m : i ≠ j+2) :
     allow W j t i p e p total q :=
   ⟨w.keep h (fun _ _ k => ⟨k.1,trivial,k.2.2⟩),fun a => False.elim (m a),
     fun _ _ => ⟨rfl,.inr rfl⟩⟩
+
+theorem retain {u : Nat} {x} (v : (edit i e s (meet (e s) (meet b d)) u).holds x) :
+    (e u).holds x := by
+  simp only [Second.edit] at v
+  split at v
+  · next h =>
+      rw [h.2]
+      exact v.1
+  exact v
 
 end F17.Layered.IteratorH.Second
