@@ -528,3 +528,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.replacement_forced
 #print axioms FrontierResearch.StageTests.replacement_agreement
 #print axioms FrontierResearch.StageTests.replacement_survival
+#print axioms FrontierResearch.StageTests.finite_observation
+#print axioms FrontierResearch.StageTests.finite_game
+#print axioms FrontierResearch.StageTests.finite_colouring
+#print axioms FrontierResearch.StageTests.finite_packages

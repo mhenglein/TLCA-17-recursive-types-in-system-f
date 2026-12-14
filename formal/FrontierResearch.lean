@@ -1,3 +1,4 @@
+import FrontierResearch.FiniteObservations.Controls
 import FrontierResearch.ReplacementValues.Result
 import FrontierResearch.CapturedIdentity.Result
 import FrontierResearch.ErasedArguments.Controls
@@ -3620,5 +3621,28 @@ theorem replacement_survival (m n) (p : 1 ≤ m) :
     observe pad true m n = (if m*6 < n+1 then Tags.bot else Tags.codes.get 1) ∧
     ∀ s, observe patch s m n = Tags.codes.get 1 ∧ observe patch s 0 n = Tags.bot :=
   ⟨delay m n p,fun s => ⟨repaired s m n p,dropped s n⟩⟩
+
+open FiniteObservations in
+theorem finite_observation {s t e d} (l : Embeds 0 s t e d) :
+    certificate s t e d :=
+  exactly l
+
+open FiniteObservations FiniteSpecialisation.Relative in
+theorem finite_game {t e d} (l : Embeds 0 (T t) t e d) (k) :
+    ∃ ts, track t e d k ts ∧ ∀ {ι : Type} (W : Plan ι), admits (2*k) W t ts ↔ game k W :=
+  games l k
+
+open FiniteObservations FiniteSpecialisation.Relative in
+theorem finite_colouring :
+    FiniteObservations.I.ok 0 ∧ (∀ e d, ¬ Embeds 0 (T FiniteObservations.I) FiniteObservations.I e d) ∧
+    ∀ (k : Nat) {ι : Type} (W : Plan ι),
+      test (2*k) W FiniteObservations.I init (query (2*k)) ↔ game k W :=
+  insufficient
+
+open FiniteObservations FiniteSpecialisation in
+theorem finite_packages :
+    certificate (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    certificate (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  FiniteObservations.packages
 
 end FrontierResearch.StageTests
