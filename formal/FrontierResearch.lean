@@ -1,3 +1,4 @@
+import FrontierResearch.ReplacementValues.Result
 import FrontierResearch.CapturedIdentity.Result
 import FrontierResearch.ErasedArguments.Controls
 import FrontierResearch.SwappedModels.Readers
@@ -3600,5 +3601,24 @@ open CapturedIdentity in
 theorem captured_range (m n) (l : m * SwappedModels.depth T < n+1) :
     before true n ≠ changed true m n ∧ changed true m n = Tags.bot :=
   inRange m n l
+
+open ReplacementValues ErasedArguments SwappedModels FiniteSpecialisation.Relative in
+theorem replacement_forced (P : Rule) {t e d m n} (o : Ty.ok 0 t)
+    (c : Has 0 [] e (.arr (T t) t)) (h : Has 0 [] d (.arr t (T t)))
+    (l : m * depth t < n+1) (aP : admissible P (pairedTest t e d) m (n+1)) :
+    remaining t e d n (recover d n (replaceTop P m (n+1) t (coded e n))) = Tags.bot :=
+  forces P o c h l aP
+
+open ReplacementValues SwappedModels in
+theorem replacement_agreement :
+    (∀ W m n, admissible pad W m n ∧ admissible patch W m n) ∧
+    ∀ i u W σ x r, top i W u σ x → patch.atGap u r i x = pad.atGap u r i x :=
+  ⟨fun W m n => ⟨accepted W m n,passes W m n⟩,fun _ _ _ _ _ r h => legal r h⟩
+
+open ReplacementValues in
+theorem replacement_survival (m n) (p : 1 ≤ m) :
+    observe pad true m n = (if m*6 < n+1 then Tags.bot else Tags.codes.get 1) ∧
+    ∀ s, observe patch s m n = Tags.codes.get 1 ∧ observe patch s 0 n = Tags.bot :=
+  ⟨delay m n p,fun s => ⟨repaired s m n p,dropped s n⟩⟩
 
 end FrontierResearch.StageTests
