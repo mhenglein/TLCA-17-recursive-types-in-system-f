@@ -351,3 +351,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.handler_limit
 #print axioms FrontierResearch.StageTests.nonconstant_pair
 #print axioms FrontierResearch.StageTests.cofinal_control
+#print axioms FrontierResearch.StageTests.fixed_prefix
+#print axioms FrontierResearch.StageTests.fixed_handler
+#print axioms FrontierResearch.StageTests.masked_handler
+#print axioms FrontierResearch.StageTests.gated_control
+#print axioms FrontierResearch.StageTests.outside_transfer
+#print axioms FrontierResearch.StageTests.single_sample

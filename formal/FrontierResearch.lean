@@ -1,3 +1,4 @@
+import FrontierResearch.FixedPrefix.Separation
 import FrontierResearch.Cofinal.Control
 import FrontierResearch.ReplyArguments.Necessary
 import FrontierResearch.ReplyFinite.Combined
@@ -2344,5 +2345,47 @@ theorem cofinal_control :
     ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N (Request.ctor reply) r :=
   ⟨typed,rfl,controls.1,controls.2.1,controls.2.2.1,controls.2.2.2.1,controls.2.2.2.2,
     Probes.inhabited,fun _ h => exclude h⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem fixed_prefix {m r} (h : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N))
+    (law : Algebra.Law N (Request.ctor m) r) (sample : Sample) :
+    FixedPrefix.Required m sample :=
+  FixedPrefix.necessary (f := Joint.P a) h hr law sample
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem fixed_handler {m r} (h : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N))
+    (law : Algebra.Law N (Request.ctor m) r) :
+    FixedPrefix.Persistent m :=
+  FixedPrefix.persist h (fixed_prefix h hr law ReplyFinite.sample)
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem masked_handler {m u r} (h : Has 4 ΓD m (H a)) (e : Conv m u)
+    (hu : Has 4 ΓD u (H a)) (p : FixedPrefix.masked 9 10 u = true)
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
+  FixedPrefix.excludes h e hu p hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered FixedPrefix.Example in
+theorem gated_control :
+    Has 4 ΓD gate (H a) ∧ FixedPrefix.masked 9 10 gate = true ∧
+    Has 0 [] (Request.ctor gate) (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] recover (Joint.P N) ∧
+    Has 1 [Joint.P N, Joint.K a] iterate a ∧
+    Conv recover (var 0) ∧ Conv iterate rhs ∧
+    Has 0 [] Probes.control (RType N) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N (Request.ctor gate) r :=
+  ⟨typed,rfl,controls.1,controls.2.1,controls.2.2.1,controls.2.2.2.1,controls.2.2.2.2,
+    Probes.inhabited,fun _ h => exclude h⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint FixedPrefix.Example in
+theorem outside_transfer :
+    ReplyArguments.Copies gate ReplyFinite.sample a a ∧
+    ¬ Cofinal.Via gate (H a) ∧ ¬ FixedPrefix.Required gate ReplyFinite.sample :=
+  outside
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered FixedPrefix.Separation in
+theorem single_sample :
+    Has 4 ΓD gate (H a) ∧ (∀ d t, ReplyArguments.Copies gate sample d t) ∧
+    ¬ FixedPrefix.Required gate sample :=
+  ⟨typed,copies,misses⟩
 
 end FrontierResearch.StageTests
