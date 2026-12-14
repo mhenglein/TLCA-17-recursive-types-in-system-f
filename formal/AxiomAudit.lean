@@ -323,3 +323,6 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.layered_control
 #print axioms FrontierResearch.StageTests.live_exclusion
 #print axioms FrontierResearch.StageTests.live_inhabited
+#print axioms FrontierResearch.StageTests.reply_control
+#print axioms FrontierResearch.StageTests.reply_read
+#print axioms FrontierResearch.StageTests.reply_range

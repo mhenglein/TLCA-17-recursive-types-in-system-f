@@ -1,3 +1,4 @@
+import FrontierResearch.ReplyRange.Boundary
 import FrontierResearch.Layered.Exclusion
 import FrontierResearch.ExactStep.Samples
 import FrontierResearch.FreshField.Calls
@@ -2119,5 +2120,32 @@ theorem live_inhabited :
     Has 0 [] Probes.control (RType N) ∧ ¬ Algebra.Law N Live.ctor Probes.control ∧
     Conv Live.read (var 0) ∧ Conv Live.fold rhs :=
   ⟨Probes.inhabited,live_exclusion Probes.inhabited,Live.recover,Live.iterate⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem reply_control :
+    Has 4 Layered.ΓD ReplyRange.reply (H a) ∧
+    Has 0 [] ReplyRange.ctor (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] ReplyRange.read (Joint.P N) ∧
+    Has 1 [Joint.P N,Joint.K a] ReplyRange.fold a ∧
+    Conv ReplyRange.read (var 0) ∧ Conv ReplyRange.fold rhs :=
+  ⟨ReplyRange.replyTyped,ReplyRange.typed,ReplyRange.equations⟩
+
+open FiniteSpecialisation ReplyRange in
+theorem reply_read :
+    Layered.Good assignment Layered.ΓD tags env ∧ env 4 = Tags.bot ∧ env 10 = Tags.bot ∧
+    Layered.W (Layered.stamp a) 1 (Layered.large a) Layered.diagnostic ∧
+    Tags.val reply tags env = Layered.read ∧
+    ∀ y, Pure.Model.Closed y → ¬ Layered.diagnostic.holds
+      (Layered.run (Layered.run (Layered.probe a) (Tags.codes.get 1)
+        (Diagonal.code (Layered.stamp a))) (Tags.val reply tags env) y) :=
+  ⟨good,rfl,rfl,permitted,equal,fun _ cy => fails cy⟩
+
+open Pure.Model Layered in
+theorem reply_range {t : Ty} {b v} (c : Closed b)
+    (e : ∀ y, Closed y → (name t).holds y → (name (large t)).holds (Tags.ap b y))
+    (image : ∀ z, Closed z → (name (large t)).holds z →
+      ∃ y, Closed y ∧ (name t).holds y ∧ Tags.ap v (constant z) = Tags.ap b y) :
+    v ≠ Layered.read :=
+  ReplyRange.bounded c e image
 
 end FrontierResearch.StageTests
