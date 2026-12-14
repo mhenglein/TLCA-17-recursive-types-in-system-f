@@ -556,3 +556,10 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.raw_repairs
 #print axioms FrontierResearch.StageTests.raw_full
 #print axioms FrontierResearch.StageTests.raw_packages
+#print axioms FrontierResearch.StageTests.paired_preserved
+#print axioms FrontierResearch.StageTests.paired_leaf
+#print axioms FrontierResearch.StageTests.paired_repairs
+#print axioms FrontierResearch.StageTests.paired_fields
+#print axioms FrontierResearch.StageTests.paired_unary
+#print axioms FrontierResearch.StageTests.paired_full
+#print axioms FrontierResearch.StageTests.paired_packages

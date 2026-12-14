@@ -1,3 +1,4 @@
+import FrontierResearch.PairedTraces.Survive
 import FrontierResearch.AddressPrices.Results
 import FrontierResearch.TraceRelabeling.Result
 import FrontierResearch.ChargedTests.Result
@@ -3804,5 +3805,52 @@ open AddressPrices FiniteSpecialisation in
 theorem raw_packages (w : ExactResources.Web) :
     carries w Joint.make Joint.decode ∧ carries w Binary.make Binary.decode :=
   AddressPrices.packages w
+
+open PairedTraces TraceRelabeling ExactResources in
+theorem paired_preserved {w v : Web}
+    (b : Reading w v) {e d p q x y} (a : ExactResources.trace w e d p q) (c : ExactResources.trace v e d x y) :
+    b.term p x ↔ b.term q y :=
+  PairedTraces.compare b a c
+
+open PairedTraces TraceRelabeling ExactResources in
+theorem paired_leaf (k : Nat) {e d q p b z t i j} {u : Nat} (l : u ≠ k) (x : Node) (y r : Nat)
+    (v : hasBoth q (request i z (leaf r)) (request j t b)) (m : i ≠ k ∨ j ≠ k) :
+    ¬ ExactResources.trace forest e d (nextNode forest (single k) (single u) x (leaf y) p) q :=
+  PairedTraces.noLeaf k l x y r v m
+
+open PairedTraces TraceRelabeling AddressPrices ExactResources in
+theorem paired_repairs (k u i x y z : Nat) (h : u ≠ k) (j : i ≠ k) (e d : Tm) :
+    let p := start forest (single i) (leaf z)
+    let q := require forest (single u) (leaf x)
+    let s := source forest k u (leaf x) (leaf y) p
+    let t := target forest k u (leaf x) (leaf y) p
+    survives s (t (stored forest p)) ∧ survives s (t (stored forest q)) ∧
+      ∀ a, ¬ ExactResources.trace forest e d s (t a) :=
+  PairedTraces.repairs k u i x y z h j e d
+
+open PairedTraces TraceRelabeling ExactResources in
+theorem paired_fields {w v r s : Web} (m : Link w r) (n : Link v s) (b : Reading r s)
+    (k u x y p l t i j q) :
+    b.term (m.term (nextNode w k u x y p)) (n.term (nextNode v l t i j q)) ↔
+    b.term (m.term (fields w k u x y p)) (n.term (fields v l t i j q)) :=
+  PairedTraces.bothLinks m n b k u x y p l t i j q
+
+open PairedTraces TraceRelabeling ExactResources in
+theorem paired_unary (k u i : Nat) (x y z : Node) :
+    let p := start forest (single i) z
+    AddressPrices.survives (AddressPrices.source forest k u x y p)
+      (fields forest (single k) (single u) x y p) :=
+  PairedTraces.survivesFields k u i x y z
+
+open PairedTraces TraceRelabeling ExactResources FiniteSpecialisation.Relative in
+theorem paired_full (w : Web) {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    PairedTraces.carries w e (CarrierAmplification.Full.decode t r) :=
+  PairedTraces.full w o c h law
+
+open PairedTraces TraceRelabeling ExactResources FiniteSpecialisation in
+theorem paired_packages (w : Web) :
+    PairedTraces.carries w Joint.make Joint.decode ∧ PairedTraces.carries w Binary.make Binary.decode :=
+  PairedTraces.packages w
 
 end FrontierResearch.StageTests
