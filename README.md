@@ -4,6 +4,8 @@
 
 **[Input recovery and iteration without Mendler recursion (PDF)](output/pdf/joint-carrier.pdf)** · [Editable LaTeX](paper/joint-carrier.tex) · [Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) · [Review](reviews/recursive-call.md#the-filtered-interpretation) · [Reproduce](#check-the-result)
 
+**Interim results · 14 December 2026.** [C111](research/claims/C111.md) rules out all encoder and decoder pairs for H on the specific package of C110. The [boxed-constructor proof](supplements/proof.md) treats a weaker open equation. Other representations remain possible.
+
 For the reader P(X) = ∀Z.Z→X proposed by [Régnier and Urzyczyn](https://arxiv.org/abs/cs/0212005), one type supports both input recovery and iteration with the same constructor. **Lean now rules out full recursion for every constructor on that type.** [The exact statement](research/claims/C097.md) leaves other types open. The [proof map](notes/filtered-pairs.md) explains why testing one input twice works.
 
 **[No fixed depth of alternating universal binders suffices for every positive body.](research/claims/C108.md)** For each depth we give a body requiring that many binders along one path of its carrier. [Lean checks the reduction](formal/FrontierResearch/PredicateChoices/Diagonal.lean) and an [ordinary proof](notes/predicate-choices.md#from-the-diagonal-to-a-syntax-bound) gives the depth bound. Whether one body excludes every finite carrier remains open.
