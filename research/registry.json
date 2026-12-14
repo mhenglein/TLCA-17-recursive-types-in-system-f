@@ -5834,6 +5834,59 @@
       "reviews": [
         "reviews/child-choices.md"
       ]
+    },
+    {
+      "id": "A135",
+      "title": "Recover the carrier judgment from tests at proper arguments",
+      "status": "completed",
+      "path": "research/approaches/A135.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?",
+      "depends_on": [
+        "C109",
+        "C129",
+        "C130"
+      ],
+      "evidence": [
+        "notes/proper-arguments.md"
+      ],
+      "reviews": [
+        "reviews/proper-arguments.md"
+      ]
+    },
+    {
+      "id": "C131",
+      "title": "Proper domains determine a least test and one variable occurrence must register every failing stream",
+      "status": "established",
+      "path": "research/claims/C131.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?",
+      "depends_on": [
+        "A135",
+        "C100",
+        "C117",
+        "C128",
+        "C129",
+        "C130"
+      ],
+      "evidence": [
+        "notes/proper-arguments.md",
+        "formal/FrontierResearch/ProperArguments/Address.lean",
+        "formal/FrontierResearch/ProperArguments/Boundary.lean",
+        "formal/FrontierResearch/ProperArguments/Greatest.lean",
+        "formal/FrontierResearch/ProperArguments/Locate.lean",
+        "formal/FrontierResearch/ProperArguments/Menu.lean",
+        "formal/FrontierResearch/ProperArguments/Projection.lean",
+        "formal/FrontierResearch/ProperArguments/Restriction.lean",
+        "formal/FrontierResearch/ProperArguments/Results.lean",
+        "formal/FrontierResearch/ProperArguments/Rows.lean",
+        "formal/FrontierResearch/ProperArguments/Spine.lean",
+        "formal/FrontierResearch/ProperArguments/Stream.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/proper-arguments.md"
+      ]
     }
   ]
 }

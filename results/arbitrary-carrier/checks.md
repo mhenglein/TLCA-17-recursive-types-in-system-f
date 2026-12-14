@@ -837,3 +837,31 @@ a0f23725208c92635b5516983e0012b6b8c324da464e4dab62ef6e7321f9c281  formal/Frontie
     python3 scripts/check.py --experiments
 
 PASS for 35 tests and E001 through E004. The organizational command omits Lean, which passed separately above.
+
+## One fixed variable occurrence for all sequences of failing sets
+
+[C131](../../research/claims/C131.md) · [Review](../../reviews/proper-arguments.md) · formal commit `0a42439912a9b0f3c0a833dd4e23554396e3d28b`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS at v4.33.1 for 661 audited declarations, kernel replay and fresh replay of the root and all imports. The twelve new declarations report propext, Classical.choice and Quot.sound. Includes the two boundary examples and both reader controls.
+
+```
+63128ba792a892e5fbca5a2fec6b4c3598d75e8483ae865ba25561f86109ded6  formal/FrontierResearch/ProperArguments/Address.lean
+ca95e7454ac43e4a4aa6981996d6968afb66de98d78bc8cc6fc3225c75cf3276  formal/FrontierResearch/ProperArguments/Boundary.lean
+aea1ea2d5627ed8ea72f431d503c7271a6df62d70327f4382e1ece11caa7c5f9  formal/FrontierResearch/ProperArguments/Greatest.lean
+07078b341a1a3e152d26e3e09c06c1d4f7cba84ec654e47cd29b464647f6e049  formal/FrontierResearch/ProperArguments/Locate.lean
+92075e1d256bea826dbcf0bc97675a453ec311af55be67e54a970f0e2ba963a1  formal/FrontierResearch/ProperArguments/Menu.lean
+604ca74d1e3c534540919ff0af9a6c31e22aec1028eb4ddbaaf1bb21ed83ce87  formal/FrontierResearch/ProperArguments/Projection.lean
+55be889e293627510d6955969c8077cf5ce7777d7bc688809f7f1b9bef7487a5  formal/FrontierResearch/ProperArguments/Restriction.lean
+896f6ce0fb043021fa4ab7473833cd8ebe083a529fdeab65657e8ce881ba9412  formal/FrontierResearch/ProperArguments/Results.lean
+b6b9b52d602f9d4e0b7f0f35767c5a3b1a16cc403fe3a42f73fa1ec0da64fd80  formal/FrontierResearch/ProperArguments/Rows.lean
+913bd83c9e67fc8aedcd404d50f85a602ecef9fdd22659d143b3f098ccbad80a  formal/FrontierResearch/ProperArguments/Spine.lean
+aecfd5d8245007a674b4c8d575fd404380641cbb13f29bcdc23655c8e971ca8f  formal/FrontierResearch/ProperArguments/Stream.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS for 35 tests and E001 through E004. Lean was checked separately above.
