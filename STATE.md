@@ -2,6 +2,10 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[One H binder must observe the entire selected set and its single deletions](research/claims/C129.md).** Each selected trace supplies its own return on one common test. A raw example can imitate the verdicts with a merged map. Can the same typed programs also preserve every test on the child?
+
+**[One negative binder must see every trial and part of the actual H encoding](research/claims/C128.md).** A whole value changes verdict while every finite part passes both tests. Another type exhibits the same pattern. Can a payload force the part seen there to be infinite?
+
 **[Any G carrier must isolate individual choices at a mixed positive binder](research/claims/C127.md).** One observation notices every single deletion. This rules out both mixed reader carriers for G and allows repeated independent folds in the exclusion. G(U) itself has such an observation. Can a single requirement force the two correlated choices to stay together?
 
 **[Every F split must copy rigid choices with an empty result path](research/claims/C126.md).** At W(S) = ∀A.(S→A)→A each copy of a rigid observation factors as one conjunction of rigid tests at S. Two symmetric choices exclude W(J), the independent fold from C125. Can an input that itself uses A restore every such observation?
