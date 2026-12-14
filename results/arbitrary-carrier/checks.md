@@ -753,3 +753,26 @@ ef610730e60b35d1ff298ee9051ea580bbe79c58c5f226708fd80950f2de4827  formal/Frontie
 5a779b68c8f56a55997c63daf6c8d9220bd7adac68caf8a9f247fb69ccd09a30  formal/FrontierResearch/FiniteExceptions/Prefix.lean
 510848524112a890e035845f644d322cef53b409a366880a8fb9222d10135929  formal/FrontierResearch/FiniteExceptions/Visits.lean
 ```
+
+## Trial leaves and the whole H encoding
+
+[C128](../../research/claims/C128.md) · [Review](../../reviews/successor-step.md) · formal commit `d0af4df46a5255b2cf8dd2751a98dd5052c0df04`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+    python3 scripts/check.py --experiments
+
+PASS for 35 workflow tests and E001 through E004. PASS for v4.33.1, 626 audited declarations, kernel replay and fresh replay of the root and all imports. All nine new audit entries report propext, Classical.choice and Quot.sound. The example excluding the projected step is specific to that step. The paired comparison in the review is an ordinary check.
+
+```
+e7e54351a3ef0424db918b9ca32bb6510ae7d3fd3d9ceb1b585bc1769fdc44f2  formal/FrontierResearch/SuccessorStep/Boundary.lean
+cb80172f362a6eff68fec774ea8815bd0c7ea9b328ba43997740a9580d5276c7  formal/FrontierResearch/SuccessorStep/Descent.lean
+b6e3953dfb229204b4ed450381fa6d241035c96471f030c4d1675e8f7531b322  formal/FrontierResearch/SuccessorStep/Fragments.lean
+c26b44212b70217f8244b87aad6689c30cb842c0ec228f11dda66f8c453c605a  formal/FrontierResearch/SuccessorStep/Input.lean
+a001af35014d2e6f3069c1a0c9dc09b5742c5421047c68d4428428afd55966e3  formal/FrontierResearch/SuccessorStep/Results.lean
+f31a23e9a2bd719ef12df52ca41710689b4239121f64900aca9cd64ecbb28272  formal/FrontierResearch/SuccessorStep/Site.lean
+abb2382b87807dbd36106b586671aaaffc5ffe65986272d135274314be1b26ee  formal/FrontierResearch/SuccessorStep/Step.lean
+82d92fedaf8ef302abc046db422d00eafc3d5449858ef947dd3d6e9cbf870d46  formal/FrontierResearch/SuccessorStep/Typing.lean
+5304ecaae7ac23388338e67f087d26cdbdc60f061ea67095a4e204b11ba81266  formal/FrontierResearch/SuccessorStep/Values.lean
+```
