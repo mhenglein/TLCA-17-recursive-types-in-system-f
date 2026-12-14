@@ -69,3 +69,25 @@ Check separately whether the condition alone excludes every type.
    kernel replay. Review independently. Check with the current
    main imports and reproduce from a clean commit before pushing
    the verified result on personal branches.
+
+## Correction during the proof
+
+Step 5 also needs stability of U at the **new** root. For example,
+a map demanding no X input still tests its U return there. The
+two-copy design has a second defect. Selecting just the first copy
+at the third label gives the answer in M exactly the predicate
+needed to recognize the new option. Duplicate the test 4 branch.
+Now the new option selects both test 4 copies. At the third label
+one can still choose any single copy. No such choice covers both.
+
+To propagate stability of M, keep a stronger implication. For any
+bag l and persistent initial answer satisfying all step requests
+in l under test 0, find a smaller persistent answer with the same
+root set satisfying l under test 4. At a new root, keep the base
+copy unchanged. Intersect the answer on one test 4 copy with the
+smaller answer obtained from the base copy. The intersection
+should still meet the steps because the two answers occur only
+as map target and final result. The base copy now includes every
+common map return. Check all later worlds separately and check
+restricted answers directly. At the starting frame try the same
+implication using the least-answer calculation of BranchOffers.
