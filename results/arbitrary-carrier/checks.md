@@ -184,3 +184,43 @@ ae07f9bcce921d4f620da81b51a5249d8381b29d942185714beadeecde6a68f9  formal/Frontie
 e2680e0ce9973ecfe76b4287933b1340be0566730cab01132b8f30a96ff10969  formal/FrontierResearch/ContinuumRequests/Trial.lean
 b5c7c14a04b4ad29377efa5bb8e0799a687cb3adda2a9002064700dd0cee1321  formal/FrontierResearch/ContinuumRequests/Witness.lean
 ```
+
+## Hidden choices and the actual extra field
+
+[C106](../../research/claims/C106.md) · [Review](../../reviews/hidden-choices.md) · formal commit `bc47e253d3ff6869168aeaf71f082be6e1d00f08`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch.HiddenChoices.Escape)
+    (cd formal && lake env leanchecker --fresh FrontierResearch.HiddenChoices.Escape)
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS after the export qualification recorded in review. 353 jobs in the targeted build. All five hidden exports use propext, Classical.choice and Quot.sound. Combined inventory of 481 declarations, kernel replay and fresh replay of root and all imports passed on the commit.
+
+```
+a5c2abed8bb36fab6225abad30d5a73e79c52902e1623c525f1c1b1684fdbc6b  formal/FrontierResearch/HiddenChoices/Accept.lean
+a01bf056cada352c7baa649e3f8237d0d8ebe87c0a4b0611d84bdb3bf9dfcec6  formal/FrontierResearch/HiddenChoices/Alternatives.lean
+3d23dd089776615fb53d63da90d4bda0c6217c1b3af3283da8b0f4cd4bff993f  formal/FrontierResearch/HiddenChoices/Boundary.lean
+10b45ee0ce10fda2e5679bee6c63b63ebc7b1a05e970016c4b779b73ab583c1e  formal/FrontierResearch/HiddenChoices/Closure.lean
+bfc8f66175bb5b45a9129d86a72fc5c3dd4aded205d9995ee68cf7c234788b41  formal/FrontierResearch/HiddenChoices/Cloud.lean
+707c1450f61a4e131ef9ffd47a6a8016d4459ab72321a8d9e5c4e2c0a8ed1af9  formal/FrontierResearch/HiddenChoices/Controls.lean
+fd429e4ac51af5dac276e4971e139a593e23af625a93d2a76693906f4c698695  formal/FrontierResearch/HiddenChoices/Count.lean
+f20afdef900634c0d18bb714f2457833463fc3749938a54750598676dfa6c7ac  formal/FrontierResearch/HiddenChoices/Escape.lean
+89b5b579ff22297cb81ba79b457e5a9e2402fa582a9dd49de17fd22bd1bce261  formal/FrontierResearch/HiddenChoices/Failure.lean
+7f365cfe1d2d30b0d91a208bb0cb479397d90429f8166e232a5dd80906c58d80  formal/FrontierResearch/HiddenChoices/First.lean
+2fe805db27676fbb8f9772b6faec12ad5c487189ff07c476b255fc916f9afc37  formal/FrontierResearch/HiddenChoices/Handler.lean
+d84ccb689820b1c946f53aed054bded42ee9ad6bbcc0c4534fff18b2235b8e1f  formal/FrontierResearch/HiddenChoices/Input.lean
+47352e5d4d3ed8386e83f247dc83f8ccaadc576a6aef267bcb4ca7268deab652  formal/FrontierResearch/HiddenChoices/Menu.lean
+c7f5f97a4f9b6c9411d0244d8f8e407e1d260596ace5d6f25713e0a67dcdb05c  formal/FrontierResearch/HiddenChoices/Observe.lean
+8c9549edffbddefcffb4049e4621282371a0e9708f064095229bfa97b2810922  formal/FrontierResearch/HiddenChoices/Operation.lean
+1515d17c22a2fc28cb008c705972590c41e5af6314b2f2f472cc06335df15434  formal/FrontierResearch/HiddenChoices/Policy.lean
+a2c2fd1e50e445fa77292f1214feda8c3dca9e0abfc63b61ec104e389c7aa296  formal/FrontierResearch/HiddenChoices/Project.lean
+bca6f65c85e55aef0f7acd6fea5e1085c6f9936ac3f6a3aa5305a7ca42de6a76  formal/FrontierResearch/HiddenChoices/Reader.lean
+09c212e0b5c69093e974fbd8e81d7b986febdfcbc5e6be508b6fdfbc28ff8ec9  formal/FrontierResearch/HiddenChoices/Readers.lean
+3475f37685eada2454e3c7da4de81239d493a50052a0571997e8aa0b49af2027  formal/FrontierResearch/HiddenChoices/Relabel.lean
+31a7f18598903e4cf66e0e4e5bcfa221e475198dbaf7cf35f19e93db73e6d579  formal/FrontierResearch/HiddenChoices/Slots.lean
+cf9678c075c30dfe660505f97eca388d2b4f456be1ce2b06bb8c9e40d5ccd19e  formal/FrontierResearch/HiddenChoices/Supply.lean
+fa07bce226a2a5a66892a5a1a18425e02be1bf2d28e99b464657bf9ccfbaae74  formal/FrontierResearch/HiddenChoices/Trace.lean
+c1cf8a068eba285dc5ad21d17b0c3b55bcba1bed73be000030dab4fe3e3caeb8  formal/FrontierResearch/HiddenChoices/Trial.lean
+681655135da55c25cda2c8cd51b18dc6e691bbe00edbb841d0eaf8489b4b3dbf  formal/FrontierResearch/HiddenChoices/Trigger.lean
+```

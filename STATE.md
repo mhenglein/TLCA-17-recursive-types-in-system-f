@@ -4,7 +4,7 @@
 
 **[Two different binders beyond arbitrary simple orders are necessary at H](research/claims/C103.md).** One is negative, the other positive away from the result path. This strengthens [C100](research/claims/C100.md) and [C101](research/claims/C101.md) without restricting proper closed subtrees. The [staged query](notes/staged-requests.md#the-time-of-the-witness) requires one predicate for every later stage.
 
-**[One test detects a powerset of deletions](research/claims/C105.md).** This treats domains such as A→Z, P Z and Bool→Z when A is fixed on the outer result path. An [extra field shared by Joint and Binary](notes/continuum-requests.md#controls-and-the-remaining-obstruction) defeats the same argument. Can the first map remove hidden choices that still admit every reader?
+**[A first map distinguishes choices invisible to a reader](research/claims/C106.md).** This strengthens the [powerset test](research/claims/C105.md). Even an entire iterator step K(Z) as a supplied argument can be covered. A [single value of the extra field](notes/hidden-choices.md#the-next-obstacle-occurs-on-the-actual-fields) defeats the extension to consumers of K in both recovery and iteration packages. How can we prevent the relabelling used there?
 
 **[The iterator simulates the two-tag query](research/claims/C102.md).** At every carrier with a section for the iterator, including Joint.N, a typed encoder passes the union observation for every menu. The [first map](notes/iterator-section.md#just-one-choice) can still fail even with one permitted predicate. No decoder works for this encoder.
 

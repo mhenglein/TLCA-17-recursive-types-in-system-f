@@ -8,6 +8,8 @@ For the reader P(X) = ∀Z.Z→X proposed by [Régnier and Urzyczyn](https://arx
 
 For a [positive body H](research/claims/C103.md), any representation must contain two kinds of universal binder. At each, some argument must use the bound variable positively and go beyond arrows on that variable alone. The [Lean proof](formal/FrontierResearch/StagedRequests/Controls.lean) allows arbitrary closed types. [Both recovery and iteration examples](notes/staged-requests.md#controls-and-boundary) still pass these necessary tests.
 
+The [first map in the full rule](research/claims/C106.md) distinguishes hidden choices that every reader can miss. The stronger test at H covers a whole iterator step as a supplied argument. Both examples have [an extra field that defeats this comparison](notes/hidden-choices.md#the-next-obstacle-occurs-on-the-actual-fields).
+
 At [any proposed representation](research/claims/C099.md), full recursion for this reader requires a permitted predicate inside the carrier that contains every child in a countable sequence and omits their parent. The [Lean proof](formal/FrontierResearch/ArbitraryCarrier/Countable.lean) also shows what iteration alone requires. [Both examples](notes/arbitrary-carrier.md#actual-controls-and-a-failed-converse) separate the tests.
 
 The proposed retraction test has a positive answer. Two closed constructions disprove the implication from mutual polymorphic retractions to isomorphism. [Short paper (PDF)](output/pdf/open-retractions.pdf) · [LaTeX](paper/open-retractions.tex) · [Review](reviews/retractions.md) · [Checks](results/retractions.md)

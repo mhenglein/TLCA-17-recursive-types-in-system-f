@@ -4520,6 +4520,71 @@
       "reviews": [
         "reviews/continuum-requests.md"
       ]
+    },
+    {
+      "id": "A110",
+      "title": "Separate hidden choices by a guard on the first map",
+      "status": "completed",
+      "path": "research/approaches/A110.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a relation prevent relabelling while preserving the projected observations of all iterator inputs?",
+      "depends_on": [
+        "C100",
+        "C103",
+        "C105"
+      ],
+      "evidence": [
+        "notes/hidden-choices.md"
+      ],
+      "reviews": [
+        "reviews/hidden-choices.md"
+      ]
+    },
+    {
+      "id": "C106",
+      "title": "The first map distinguishes a choice that every iterator reader can miss",
+      "status": "established",
+      "path": "research/claims/C106.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a relation prevent relabelling while preserving the projected observations of all iterator inputs?",
+      "depends_on": [
+        "A110",
+        "C100",
+        "C103",
+        "C105"
+      ],
+      "evidence": [
+        "notes/hidden-choices.md",
+        "formal/FrontierResearch/HiddenChoices/Accept.lean",
+        "formal/FrontierResearch/HiddenChoices/Alternatives.lean",
+        "formal/FrontierResearch/HiddenChoices/Boundary.lean",
+        "formal/FrontierResearch/HiddenChoices/Closure.lean",
+        "formal/FrontierResearch/HiddenChoices/Cloud.lean",
+        "formal/FrontierResearch/HiddenChoices/Controls.lean",
+        "formal/FrontierResearch/HiddenChoices/Count.lean",
+        "formal/FrontierResearch/HiddenChoices/Escape.lean",
+        "formal/FrontierResearch/HiddenChoices/Failure.lean",
+        "formal/FrontierResearch/HiddenChoices/First.lean",
+        "formal/FrontierResearch/HiddenChoices/Handler.lean",
+        "formal/FrontierResearch/HiddenChoices/Input.lean",
+        "formal/FrontierResearch/HiddenChoices/Menu.lean",
+        "formal/FrontierResearch/HiddenChoices/Observe.lean",
+        "formal/FrontierResearch/HiddenChoices/Operation.lean",
+        "formal/FrontierResearch/HiddenChoices/Policy.lean",
+        "formal/FrontierResearch/HiddenChoices/Project.lean",
+        "formal/FrontierResearch/HiddenChoices/Reader.lean",
+        "formal/FrontierResearch/HiddenChoices/Readers.lean",
+        "formal/FrontierResearch/HiddenChoices/Relabel.lean",
+        "formal/FrontierResearch/HiddenChoices/Slots.lean",
+        "formal/FrontierResearch/HiddenChoices/Supply.lean",
+        "formal/FrontierResearch/HiddenChoices/Trace.lean",
+        "formal/FrontierResearch/HiddenChoices/Trial.lean",
+        "formal/FrontierResearch/HiddenChoices/Trigger.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/hidden-choices.md"
+      ]
     }
   ]
 }

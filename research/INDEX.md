@@ -438,6 +438,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the first map remove hidden choices that still admit every reader?
 
+- [A110: Separate hidden choices by a guard on the first map](../research/approaches/A110.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can a relation prevent relabelling while preserving the projected observations of all iterator inputs?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -851,6 +855,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C105: One test separates a powerset of deletions at every possible H split](../research/claims/C105.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the first map remove hidden choices that still admit every reader?
+
+- [C106: The first map distinguishes a choice that every iterator reader can miss](../research/claims/C106.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can a relation prevent relabelling while preserving the projected observations of all iterator inputs?
 
 ## Experiments
 
