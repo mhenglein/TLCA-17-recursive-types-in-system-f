@@ -5049,6 +5049,155 @@
       "reviews": [
         "reviews/replacement-values.md"
       ]
+    },
+    {
+      "id": "A120",
+      "title": "Track a finite demand through the actual split",
+      "status": "completed",
+      "path": "research/approaches/A120.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can exact use counts force membership to be transported by a single token of the actual encoder?",
+      "depends_on": [
+        "C115",
+        "A014"
+      ],
+      "evidence": [
+        "notes/finite-observations.md"
+      ],
+      "reviews": [
+        "reviews/finite-observations.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Every split transports finite tests and has an exact token for each observation",
+      "status": "established",
+      "path": "research/claims/C116.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can exact use counts force membership to be transported by a single token of the actual encoder?",
+      "depends_on": [
+        "A120",
+        "C112",
+        "C100",
+        "C113"
+      ],
+      "evidence": [
+        "notes/finite-observations.md",
+        "formal/FrontierResearch/FiniteObservations/Bounds.lean",
+        "formal/FrontierResearch/FiniteObservations/Colour.lean",
+        "formal/FrontierResearch/FiniteObservations/Controls.lean",
+        "formal/FrontierResearch/FiniteObservations/Copy.lean",
+        "formal/FrontierResearch/FiniteObservations/Game.lean",
+        "formal/FrontierResearch/FiniteObservations/Plans.lean",
+        "formal/FrontierResearch/FiniteObservations/Tests.lean",
+        "formal/FrontierResearch/FiniteObservations/Typing.lean",
+        "formal/FrontierResearch/FiniteObservations/Witness.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/finite-observations.md"
+      ]
+    },
+    {
+      "id": "A121",
+      "title": "Transfer one observation by exact resource use",
+      "status": "completed",
+      "path": "research/approaches/A121.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?",
+      "depends_on": [
+        "C116",
+        "A014"
+      ],
+      "evidence": [
+        "notes/exact-resources.md"
+      ],
+      "reviews": [
+        "reviews/exact-resources.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "A single resource token transports the entire type test",
+      "status": "established",
+      "path": "research/claims/C117.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?",
+      "depends_on": [
+        "A121",
+        "C100",
+        "C113",
+        "C110"
+      ],
+      "evidence": [
+        "notes/exact-resources.md",
+        "formal/FrontierResearch/ExactResources/Application.lean",
+        "formal/FrontierResearch/ExactResources/Bags.lean",
+        "formal/FrontierResearch/ExactResources/Conversion.lean",
+        "formal/FrontierResearch/ExactResources/Count.lean",
+        "formal/FrontierResearch/ExactResources/Gather.lean",
+        "formal/FrontierResearch/ExactResources/Instance.lean",
+        "formal/FrontierResearch/ExactResources/Meaning.lean",
+        "formal/FrontierResearch/ExactResources/One.lean",
+        "formal/FrontierResearch/ExactResources/Programs.lean",
+        "formal/FrontierResearch/ExactResources/Relation.lean",
+        "formal/FrontierResearch/ExactResources/Results.lean",
+        "formal/FrontierResearch/ExactResources/Types.lean",
+        "formal/FrontierResearch/ExactResources/Typing.lean",
+        "formal/FrontierResearch/ExactResources/Weight.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/exact-resources.md"
+      ]
+    },
+    {
+      "id": "A122",
+      "title": "Delete named observations on the same resource token",
+      "status": "completed",
+      "path": "research/approaches/A122.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the actual programs restrict how the required observations are shared?",
+      "depends_on": [
+        "C117"
+      ],
+      "evidence": [
+        "notes/marked-observations.md"
+      ],
+      "reviews": [
+        "reviews/marked-observations.md"
+      ]
+    },
+    {
+      "id": "C118",
+      "title": "Single-token transport forces shared observations across branches",
+      "status": "established",
+      "path": "research/claims/C118.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the actual programs restrict how the required observations are shared?",
+      "depends_on": [
+        "A122",
+        "C117",
+        "C112",
+        "C100"
+      ],
+      "evidence": [
+        "notes/marked-observations.md",
+        "formal/FrontierResearch/MarkedObservations/Bit.lean",
+        "formal/FrontierResearch/MarkedObservations/Example.lean",
+        "formal/FrontierResearch/MarkedObservations/Menu.lean",
+        "formal/FrontierResearch/MarkedObservations/Paths.lean",
+        "formal/FrontierResearch/MarkedObservations/Probe.lean",
+        "formal/FrontierResearch/MarkedObservations/Prune.lean",
+        "formal/FrontierResearch/MarkedObservations/Read.lean",
+        "formal/FrontierResearch/MarkedObservations/Result.lean",
+        "formal/FrontierResearch/MarkedObservations/Typing.lean",
+        "formal/FrontierResearch/MarkedObservations/Universal.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/marked-observations.md"
+      ]
     }
   ]
 }

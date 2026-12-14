@@ -1,3 +1,6 @@
+import FrontierResearch.MarkedObservations.Result
+import FrontierResearch.ExactResources.Results
+import FrontierResearch.FiniteObservations.Controls
 import FrontierResearch.ReplacementValues.Result
 import FrontierResearch.CapturedIdentity.Result
 import FrontierResearch.ErasedArguments.Controls
@@ -3620,5 +3623,74 @@ theorem replacement_survival (m n) (p : 1 ≤ m) :
     observe pad true m n = (if m*6 < n+1 then Tags.bot else Tags.codes.get 1) ∧
     ∀ s, observe patch s m n = Tags.codes.get 1 ∧ observe patch s 0 n = Tags.bot :=
   ⟨delay m n p,fun s => ⟨repaired s m n p,dropped s n⟩⟩
+
+open FiniteObservations in
+theorem finite_observation {s t e d} (l : Embeds 0 s t e d) :
+    certificate s t e d :=
+  exactly l
+
+open FiniteObservations FiniteSpecialisation.Relative in
+theorem finite_game {t e d} (l : Embeds 0 (T t) t e d) (k) :
+    ∃ ts, track t e d k ts ∧ ∀ {ι : Type} (W : Plan ι), admits (2*k) W t ts ↔ game k W :=
+  games l k
+
+open FiniteObservations FiniteSpecialisation.Relative in
+theorem finite_colouring :
+    FiniteObservations.I.ok 0 ∧ (∀ e d, ¬ Embeds 0 (T FiniteObservations.I) FiniteObservations.I e d) ∧
+    ∀ (k : Nat) {ι : Type} (W : Plan ι),
+      test (2*k) W FiniteObservations.I init (query (2*k)) ↔ game k W :=
+  insufficient
+
+open FiniteObservations FiniteSpecialisation in
+theorem finite_packages :
+    certificate (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    certificate (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  FiniteObservations.packages
+
+open ExactResources in
+theorem exact_resources (w : Web) {s t e d} (l : Embeds 0 s t e d) :
+    carries w s t e d :=
+  transports w l
+
+open ExactResources in
+theorem exact_instance (labels : Nat → Int) (z : Int) :
+    ∃ p : (web labels).D, (signed labels).term p = z :=
+  nontrivial labels z
+
+open ExactResources FiniteSpecialisation.Relative in
+theorem exact_full (w : Web) {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    carries w (T t) t e (CarrierAmplification.Full.decode t r) :=
+  required w o c h law
+
+open ExactResources FiniteSpecialisation in
+theorem exact_packages (w : Web) :
+    carries w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    carries w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  ExactResources.packages w
+
+open MarkedObservations FiniteSpecialisation.Relative in
+theorem marked_required (H : Heads) {t e d} (h : Embeds 0 (T t) t e d) :
+    requirement H t e d :=
+  needed H h
+
+open MarkedObservations FiniteSpecialisation.Relative in
+theorem marked_full (H : Heads) {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    requirement H t e (CarrierAmplification.Full.decode t r) :=
+  MarkedObservations.full H o c h law
+
+open MarkedObservations in
+theorem marked_example (H : Heads) {s : Ty} (h : s.ok 0) (p) :
+    Embeds 0 s (C s) (encode s) (decode s) ∧
+    ExactResources.trace H.w (encode s) (decode s) p (wrapped H p) ∧
+    ¬ apart H (fun i => i = H.name p) (C s) (wrapped H p) :=
+  ⟨ctrl h,tracked H s p,overlaps H p s rfl⟩
+
+open MarkedObservations FiniteSpecialisation in
+theorem marked_packages (H : Heads) :
+    transmits H (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    transmits H (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  MarkedObservations.packages H
 
 end FrontierResearch.StageTests

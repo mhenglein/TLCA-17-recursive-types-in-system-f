@@ -441,3 +441,75 @@ dafe7e52e41fbae91ac61f9f4dce7dc3c7120b9e5bda23f8e72295c0ef201ed9  formal/Frontie
 0f9bdd4e15215196e48b488c2a8f57edf94de54dbf4ad477a4477ea6c35e6119  formal/FrontierResearch/ReplacementValues/Result.lean
 75927c773abc51901d3190e8b42803171d2bfac56c9c5fd827d184a9a80fa19f  formal/FrontierResearch/ReplacementValues/Transfer.lean
 ```
+
+## Finite decoder demands and exact occurrences
+
+[C116](../../research/claims/C116.md) · [Review](../../reviews/finite-observations.md) · formal commit `8b131e5b128384f2e850bfd00778952089a7985b`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof commit. All 533 audited declarations, kernel replay and fresh replay of the root and imports passed. The four new public declarations use propext, Classical.choice and Quot.sound only.
+
+```
+6b59bce4f59a1ceb3bf2359774dc7b2249c3b20405b83ce626f78de29f10b48c  formal/FrontierResearch/FiniteObservations/Bounds.lean
+4364a746d8587c9be87dd34ea38ff363c5ce66f07211a8d8cdbf83be0fd59902  formal/FrontierResearch/FiniteObservations/Colour.lean
+bff9354af26382a90353cf77027d94fd5c4e9310f4f96f4f92d712bbeae8c6b2  formal/FrontierResearch/FiniteObservations/Controls.lean
+d4a00ca99b9b5d07e7ceccdf6460ee07ad66562d70b395edb947fb37d0d59f3f  formal/FrontierResearch/FiniteObservations/Copy.lean
+fd82c4bcc50b86605209ed1da641fb8a96fa0232316a737e4b34b13042fa132b  formal/FrontierResearch/FiniteObservations/Game.lean
+98305021dee620c2864222d3bacdbbded394b5d47bba966ec5fc2a51c4128010  formal/FrontierResearch/FiniteObservations/Plans.lean
+3c4667eb6d96f149488765b2b5bb66e0e97f64ac7c6eb81dabecda427fdec072  formal/FrontierResearch/FiniteObservations/Tests.lean
+50a5583c0f9e5f77ec88257ae6d0a68d603b0722722ced44d09811663491f948  formal/FrontierResearch/FiniteObservations/Typing.lean
+28d1fc08ede33fb91fa779ef00b13e19a4462caacc6f5ab297549372a4e4c9e3  formal/FrontierResearch/FiniteObservations/Witness.lean
+```
+
+## A single token with exact resource use
+
+[C117](../../research/claims/C117.md) · [Review](../../reviews/exact-resources.md) · formal commit `e6aa9f0dfe261d840940e92e54dbb0d335739373`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof commit. All 537 audited declarations, kernel replay and fresh replay of the root and imports passed. The four new public declarations use propext, Classical.choice and Quot.sound only.
+
+```
+c8ef4fb4ec92338979377afaa35c677eef40b6fc2d92b5d08affde86205ce702  formal/FrontierResearch/ExactResources/Application.lean
+9e2691880d39a0ea2d8922a5ce24453b995a868777e74534d2471b404fed1e71  formal/FrontierResearch/ExactResources/Bags.lean
+b8247b982a95ee0920030fc52cbe6e2849edbf022c089cf2d5e1602003e21e7a  formal/FrontierResearch/ExactResources/Conversion.lean
+fadbf2feb5897f2c5a72596156999262db737da5a18e58510f3c9059f9e9f363  formal/FrontierResearch/ExactResources/Count.lean
+1628ce75e93ffb4b839aaefb65c08bc756e83ab11e101211360a2d667db0d744  formal/FrontierResearch/ExactResources/Gather.lean
+6b364597cf5c3754d51bf9bd645561561eb0483c4ffef320a7801f062e7b9bae  formal/FrontierResearch/ExactResources/Instance.lean
+4b60c1a482edcf35c9385aa5d023321b70f15d35e5ab02850a5465174a38637e  formal/FrontierResearch/ExactResources/Meaning.lean
+28325d3fca4140d1755d4f70d507c9aecdf0e8d14b4ef6e2f8721e572695fb46  formal/FrontierResearch/ExactResources/One.lean
+cf228d566feed9d7c2852c090e31c396cdae2b192606f1cdc8d63ab3f548dda1  formal/FrontierResearch/ExactResources/Programs.lean
+61ba8ae7afa737f784e1684d3bbdc1e2edc619ffa8646ac4542e0aa1f0a61fe8  formal/FrontierResearch/ExactResources/Relation.lean
+7000bd31fcd5e708c3860331c9b8e97005ae4f9b117780401bcec7ac763c793d  formal/FrontierResearch/ExactResources/Results.lean
+5bf2bc79716458856ad5f1ae4dccb26bcbb07bd7b0edca88c65cc1b0eaf617e5  formal/FrontierResearch/ExactResources/Types.lean
+a4d1ff83324f6b5b9697fd5c42271e23d025290e8ca0221990ed955664ef98e9  formal/FrontierResearch/ExactResources/Typing.lean
+167f35f5ed440f72f448655f48ae9af582b5acd240e656a2e6bfb538bde5c52f  formal/FrontierResearch/ExactResources/Weight.lean
+```
+
+## Shared observations on one token
+
+[C118](../../research/claims/C118.md) · [Review](../../reviews/marked-observations.md) · formal commit `4d66c8ee689d5abd2bf8a0c3e8ab7887f38389c0`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof commit for the full check. All 541 audited declarations, kernel replay and fresh replay of the root and imports passed. The preliminary build and audit identified the axiom sets before freezing the manifest. The new continuation example uses propext and Quot.sound. The other three new declarations also use Classical.choice.
+
+```
+3053dd6603ee7f6a1357e8578ad62228146e01bc597262cca52e1f7c59ee13bb  formal/FrontierResearch/MarkedObservations/Bit.lean
+9a25f77a382e4c1daf672fb3be7eee99bc41c7b8a03ea82eb7a82dbcd9fc6543  formal/FrontierResearch/MarkedObservations/Example.lean
+e2f01ab7420ee4682b654496843d8ef2e18692491cf9cb0f43cc9f49c9640f98  formal/FrontierResearch/MarkedObservations/Menu.lean
+a4bf2f2ea4e6fcf199f46de3ecabbd6ea48fb2f06525073396ded32a1bf769f0  formal/FrontierResearch/MarkedObservations/Paths.lean
+8cbd035a7a8ede604d682b8757b7898dd9a2259a96e06907b0b158877985d21c  formal/FrontierResearch/MarkedObservations/Probe.lean
+330d954793187ab5de5aad9fcefb4cffad946ef51858b15477093b69fd1616e9  formal/FrontierResearch/MarkedObservations/Prune.lean
+94f28722e8ae54852bf298d529a5492e467c540a6cd2a9b089eeed0cc32338df  formal/FrontierResearch/MarkedObservations/Read.lean
+5955efce18078995ad446c50a48f668d073031f51999837838fd42d7eb10038c  formal/FrontierResearch/MarkedObservations/Result.lean
+272a6b6aa9966645e58345302b1b262c6543748c38adfd879307d5f6d32db7b0  formal/FrontierResearch/MarkedObservations/Typing.lean
+3ec2abbc8f7fcfa68de65fe8dfff829067920f49cc2af7cef167676b55ed758f  formal/FrontierResearch/MarkedObservations/Universal.lean
+```
