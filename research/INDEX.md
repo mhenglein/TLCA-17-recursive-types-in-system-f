@@ -502,6 +502,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can comparing requests jointly constrain other intermediate addresses?
 
+- [A126: Compare all requests of the same function](../research/approaches/A126.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can typed programs preserve arbitrary demands on the child’s handler?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -979,6 +983,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C121: An independent address must carry the whole earlier price set](../research/claims/C121.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can comparing requests jointly constrain other intermediate addresses?
+
+- [C122: A pair of traces preserves every all-pairs reading in both directions](../research/claims/C122.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can typed programs preserve arbitrary demands on the child’s handler?
 
 ## Experiments
 

@@ -589,3 +589,25 @@ e8c01e6b6d91d3fef8f24408cc261ca9b3795492e9f83cf68d2fd655e263e86e  formal/Frontie
 d333ef5f5a813fac79c36b339f2eefc9057712c66befa9d3893eab85f434db77  formal/FrontierResearch/AddressPrices/Spine.lean
 1e4eef22473606bacc52f34b8ea4145a6a906ff387eeca47503ff920f18a2ed5  formal/FrontierResearch/AddressPrices/Support.lean
 ```
+
+## Two traces of one program pair
+
+[C122](../../research/claims/C122.md) · [Review](../../reviews/paired-traces.md) · formal commit `1d19895dc107664b1440077f90e63473c79c1c9d`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 564 audited declarations, kernel replay and fresh replay of the root and imports passed. The seven new declarations use propext and Quot.sound. All except paired_preserved and paired_fields also use Classical.choice. No formal dependency on the informal raw selector terms.
+
+```
+1c651ddb2c361eeff0e194f8b70083c16069808e3d9aae034771cd147690ff4b  formal/FrontierResearch/PairedTraces/Block.lean
+742400de9982cd35e15422f2991267527087ed829a6ced97b5351f7e3e736419  formal/FrontierResearch/PairedTraces/Compare.lean
+5f50ca26d8209c00e92f07e048f9358724272925819d3d89ae09c3fe29f2af49  formal/FrontierResearch/PairedTraces/Fields.lean
+41238ab597e8a35282fb0f2df8c600a25659a79998527d5166ff3fe60d80a103  formal/FrontierResearch/PairedTraces/Pairs.lean
+6658787b40b483eec4b89a5b4844f20c59e88c44683cb5225c0e8882290cebb8  formal/FrontierResearch/PairedTraces/Raw.lean
+473b2701442e9f186c6eaab82cd62fc5b4486ada9d8ac159614b63aa58281b57  formal/FrontierResearch/PairedTraces/Read.lean
+6c45be163be99e6aea772add99292ed464f36569aad04fae5a920430f701d8e4  formal/FrontierResearch/PairedTraces/Result.lean
+25f5ed04b5ffa36dceca2e75434b1b3b3ea52f5aa9bfe7bf20fa2bb7ecbc1fa7  formal/FrontierResearch/PairedTraces/Spine.lean
+686241d36b3b88a2d9a455fe3286e561eaaf21f0bfbd90ed8c818009c8062744  formal/FrontierResearch/PairedTraces/Survive.lean
+```

@@ -1,0 +1,11 @@
+# Readback of C122
+
+14 December 2026 · 17-ARBITRARY · [Proof](../formal/FrontierResearch/PairedTraces/) · [Claim](../research/claims/C122.md)
+
+I read back the two slot conditions, exact cost interpretation, both directions and the use of the full law via [C100](../research/claims/C100.md). The induction proves relatedness across two evaluations of the **same raw syntax**. It cannot be applied to two different encoders. The proof only needs the input bag to vanish in the auxiliary supplies. No zero-sum assumption is made about costs in the two general evaluations. In the all-pairs test a repeated member is checked even against itself.
+
+An independent read-only review found no defect in the arbitrary-address theorem or the cross-web result. It confirmed the roles of the two label inequalities in the diagram and the leaf condition on the second request, independent of the last result. When the terminal relation is constantly false the output must fail its self-comparison. Thus every premise on the spine holds, including **all** pairs in each demand. The formal construction needs descent on the left index only. The proof covers a stationary left slot with an arbitrarily long right continuation.
+
+Two independent raw reductions supplied the same projection mechanism. I checked the extra two handler arguments in the displayed H action pass through, and retained the empty second argument of the first selector so the calculation works even for a nonstationary result. The selector diagrams must keep their different first demand shapes. Applying the same trace transformation to both returns instead would preserve the incompatible comparison by Block.uniformWrap. The ordinary reduction does not type the two programs. In the displayed typed change to E, the new fold passes an actual element of X obtained by applying v to the identity at I. The calculation uses no demand on that fold.
+
+The comparison is new evidence about the actual programs. Its universal positive control compares two instances of the specified transformation. There is no claim it agrees against every unrelated trace or that the C120 type test works with arbitrary old children. Existing claims through C121 retain their stated hypotheses, in particular their positive results concern separate tests.

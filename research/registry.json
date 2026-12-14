@@ -5351,6 +5351,54 @@
       "reviews": [
         "reviews/address-prices.md"
       ]
+    },
+    {
+      "id": "A126",
+      "title": "Compare all requests of the same function",
+      "status": "completed",
+      "path": "research/approaches/A126.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can typed programs preserve arbitrary demands on the child’s handler?",
+      "depends_on": [
+        "C121"
+      ],
+      "evidence": [
+        "notes/paired-traces.md"
+      ],
+      "reviews": [
+        "reviews/paired-traces.md"
+      ]
+    },
+    {
+      "id": "C122",
+      "title": "A pair of traces preserves every all-pairs reading in both directions",
+      "status": "established",
+      "path": "research/claims/C122.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can typed programs preserve arbitrary demands on the child’s handler?",
+      "depends_on": [
+        "A126",
+        "C117",
+        "C120",
+        "C121",
+        "C100"
+      ],
+      "evidence": [
+        "notes/paired-traces.md",
+        "formal/FrontierResearch/PairedTraces/Block.lean",
+        "formal/FrontierResearch/PairedTraces/Compare.lean",
+        "formal/FrontierResearch/PairedTraces/Fields.lean",
+        "formal/FrontierResearch/PairedTraces/Pairs.lean",
+        "formal/FrontierResearch/PairedTraces/Raw.lean",
+        "formal/FrontierResearch/PairedTraces/Read.lean",
+        "formal/FrontierResearch/PairedTraces/Result.lean",
+        "formal/FrontierResearch/PairedTraces/Spine.lean",
+        "formal/FrontierResearch/PairedTraces/Survive.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/paired-traces.md"
+      ]
     }
   ]
 }
