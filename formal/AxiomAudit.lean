@@ -345,3 +345,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.three_tests_fail
 #print axioms FrontierResearch.StageTests.argument_exclusion
 #print axioms FrontierResearch.StageTests.argument_control
+#print axioms FrontierResearch.StageTests.without_outer_handler
+#print axioms FrontierResearch.StageTests.earlier_results
+#print axioms FrontierResearch.StageTests.handler_necessary
+#print axioms FrontierResearch.StageTests.handler_limit
+#print axioms FrontierResearch.StageTests.nonconstant_pair
+#print axioms FrontierResearch.StageTests.cofinal_control

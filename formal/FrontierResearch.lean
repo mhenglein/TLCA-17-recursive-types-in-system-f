@@ -1,3 +1,4 @@
+import FrontierResearch.Cofinal.Control
 import FrontierResearch.ReplyArguments.Necessary
 import FrontierResearch.ReplyFinite.Combined
 import FrontierResearch.ReplyFunctions.Examples
@@ -2300,5 +2301,48 @@ theorem argument_control :
   ⟨ReplyArguments.typed,ReplyArguments.controls.1,ReplyArguments.controls.2.1,
     ReplyArguments.controls.2.2.1,ReplyArguments.controls.2.2.2.1,ReplyArguments.controls.2.2.2.2,
     Probes.inhabited,ReplyArguments.excludes Probes.inhabited⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem without_outer_handler {m u r} (h : Has 4 ΓD m (H a)) (e : Conv m u)
+    (hu : Has 4 ΓD u (H a)) (p : Cofinal.avoid 9 u = true)
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
+  Cofinal.avoids h e hu p hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem earlier_results {m r} (h : Has 4 ΓD m (H a)) (p : Cofinal.Via m (H a))
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
+  Cofinal.excludes h p hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem handler_necessary {m r} (h : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N))
+    (law : Algebra.Law N (Request.ctor m) r) :
+    ∃ d, ∀ t, d ≠ large t → Cofinal.witness m d t :=
+  Cofinal.necessary h hr law
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem handler_limit : Cofinal.witness ReplyRange.reply a a ∧
+    ¬ Cofinal.Via ReplyRange.reply (H a) :=
+  Cofinal.limitation
+
+open Layered Cofinal.Example in
+theorem nonconstant_pair (t d : Ty) :
+    Good (add (name (large t)) (add (name FiniteSpecialisation.a)
+      (add (name FiniteSpecialisation.a) (add (name d) seed)))) ΓD ReplyGrowth.tags env ∧
+    ¬ (ReplyFinite.FiniteUse actual ∨ Tags.ap actual Tags.bot = Tags.bot ∨
+      ReplyGrowth.Bounded t actual) ∧
+    Tags.ap actual (ReplyArguments.inspect Tags.bot) ≠ Tags.ap actual (ReplyArguments.inspect yes) :=
+  ⟨good t d, Cofinal.Example.none t, distinguishes⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Cofinal.Example in
+theorem cofinal_control :
+    Has 4 ΓD reply (H a) ∧ Cofinal.avoid 9 reply = true ∧
+    Has 0 [] (Request.ctor reply) (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] recover (Joint.P N) ∧
+    Has 1 [Joint.P N, Joint.K a] iterate a ∧
+    Conv recover (var 0) ∧ Conv iterate rhs ∧
+    Has 0 [] Probes.control (RType N) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N (Request.ctor reply) r :=
+  ⟨typed,rfl,controls.1,controls.2.1,controls.2.2.1,controls.2.2.2.1,controls.2.2.2.2,
+    Probes.inhabited,fun _ h => exclude h⟩
 
 end FrontierResearch.StageTests
