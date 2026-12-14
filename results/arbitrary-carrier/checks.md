@@ -674,3 +674,35 @@ af02d3a3e722fef12331354813377a87ad949afffa2062847f867806dce799d6  formal/Frontie
     python3 scripts/check.py --experiments
 
 PASS on the C124 records, including the organizational checks, unit tests and E001–E004. The formal field of this separate command is NOT_RUN. The proof check above was run independently.
+
+## Nested inputs and the forced off-path choice
+
+[C125](../../research/claims/C125.md) · [Review](../../reviews/nested-choices.md) · formal commit `7c1112f31094da95ed464a5297ea7b75020ca952`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS. Thirteen new public declarations use only propext, Classical.choice and Quot.sound. All 594 audited declarations passed, including kernel replay and fresh replay of the root and all imports.
+
+```
+23420416213a6e02e8a53107d6af109fec62fe05fdc3c9e28b56217c9e0d2e80  formal/FrontierResearch/NestedChoices/Blocks.lean
+467ae82c04231e986c948fc40e21d67b81b487b1f77195f54c51bb6a339f53b0  formal/FrontierResearch/NestedChoices/Body.lean
+46880b1c884c391754d3a7d567fab01d3b07d2c42b58bf010ecaa5ee6f837f5c  formal/FrontierResearch/NestedChoices/Challenge.lean
+b4c174b11baa930d737991e177a7d96ef4487317814d90d14a37c4a081c7b0a4  formal/FrontierResearch/NestedChoices/Church.lean
+f1dc50e854f6a3d14b31103a9fae0a332e7797b7c700834fe296f15752cee311  formal/FrontierResearch/NestedChoices/Codes.lean
+3f3480102fba0e1c39ebf18b21b29b9e3afb8735b781fb8f6f091b315b1b5f12  formal/FrontierResearch/NestedChoices/Coincidence.lean
+77ca22674f5c706a112be40e477f703660ce74ef3e8a9957806f39b0d78f90ac  formal/FrontierResearch/NestedChoices/Controls.lean
+133c94104e8724715b2fd97e6363401ba58b1414582062ef5fb5bb863f38077c  formal/FrontierResearch/NestedChoices/Demand.lean
+6dedd85dee6aac4f3f36babbe1a131e4e75e3460d3c133f3cd88ede49a706d5b  formal/FrontierResearch/NestedChoices/Gate.lean
+8c8d6b80188b40bf7b09f51b1fba45389f9e0052cb534ec4306f9d61e1a70687  formal/FrontierResearch/NestedChoices/Grammar.lean
+1a3095fc8168bad9cf3155f2d6e0fa2df071c72f0d15f00900ae3c03b4a10cc2  formal/FrontierResearch/NestedChoices/Inner.lean
+ce8ad751348577fbabd9838a8ac8ec570d21a8c77ed522cb2a80091392c1a67b  formal/FrontierResearch/NestedChoices/Readers.lean
+ed91e2503e2f81518b5952953f4a0f27a0a928b50248fb8a5e6b193bc53ed842  formal/FrontierResearch/NestedChoices/Spine.lean
+a500623cee3e51252f12103e41b347a3fee04fa1e6874fba7b9579e43f45c22f  formal/FrontierResearch/NestedChoices/Towers.lean
+88362054757361d1e1c303348279b5111cf22757d15eee820c97224da5ece39c  formal/FrontierResearch/NestedChoices/Unrestricted.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS on the C125 records, unit tests and E001–E004. The formal field of this separate command is NOT_RUN. The proof check above was run independently.

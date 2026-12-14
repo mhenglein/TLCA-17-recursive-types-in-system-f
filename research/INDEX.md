@@ -514,6 +514,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can an inner fold reproduce the correlations lost on the result path?
 
+- [A129: Force a choice off the result path at every representation](../research/approaches/A129.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same tokens retain the choices and meet all raw comparisons and price equalities?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1003,6 +1007,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C124: No open H split exists at the Church carrier](../research/claims/C124.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can an inner fold reproduce the correlations lost on the result path?
+
+- [C125: Every F carrier must retain a dependent choice off the result path](../research/claims/C125.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same tokens retain the choices and meet all raw comparisons and price equalities?
 
 ## Experiments
 

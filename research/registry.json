@@ -5513,6 +5513,60 @@
       "reviews": [
         "reviews/choice-unions.md"
       ]
+    },
+    {
+      "id": "A129",
+      "title": "Force a choice off the result path at every representation",
+      "status": "completed",
+      "path": "research/approaches/A129.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same tokens retain the choices and meet all raw comparisons and price equalities?",
+      "depends_on": [
+        "C124"
+      ],
+      "evidence": [
+        "notes/nested-choices.md"
+      ],
+      "reviews": [
+        "reviews/nested-choices.md"
+      ]
+    },
+    {
+      "id": "C125",
+      "title": "Every F carrier must retain a dependent choice off the result path",
+      "status": "established",
+      "path": "research/claims/C125.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same tokens retain the choices and meet all raw comparisons and price equalities?",
+      "depends_on": [
+        "A129",
+        "C100",
+        "C117",
+        "C122",
+        "C124"
+      ],
+      "evidence": [
+        "notes/nested-choices.md",
+        "formal/FrontierResearch/NestedChoices/Blocks.lean",
+        "formal/FrontierResearch/NestedChoices/Body.lean",
+        "formal/FrontierResearch/NestedChoices/Challenge.lean",
+        "formal/FrontierResearch/NestedChoices/Church.lean",
+        "formal/FrontierResearch/NestedChoices/Codes.lean",
+        "formal/FrontierResearch/NestedChoices/Coincidence.lean",
+        "formal/FrontierResearch/NestedChoices/Controls.lean",
+        "formal/FrontierResearch/NestedChoices/Demand.lean",
+        "formal/FrontierResearch/NestedChoices/Gate.lean",
+        "formal/FrontierResearch/NestedChoices/Grammar.lean",
+        "formal/FrontierResearch/NestedChoices/Inner.lean",
+        "formal/FrontierResearch/NestedChoices/Readers.lean",
+        "formal/FrontierResearch/NestedChoices/Spine.lean",
+        "formal/FrontierResearch/NestedChoices/Towers.lean",
+        "formal/FrontierResearch/NestedChoices/Unrestricted.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/nested-choices.md"
+      ]
     }
   ]
 }
