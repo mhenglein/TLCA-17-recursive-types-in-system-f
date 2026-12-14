@@ -514,6 +514,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can an inner fold reproduce the correlations lost on the result path?
 
+- [A129: Force a choice off the result path at every representation](../research/approaches/A129.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same tokens retain the choices and meet all raw comparisons and price equalities?
+
+- [A130: Test whether an inner fold can supply every copy with an empty result path](../research/approaches/A130.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1003,6 +1011,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C124: No open H split exists at the Church carrier](../research/claims/C124.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can an inner fold reproduce the correlations lost on the result path?
+
+- [C125: Every F carrier must retain a dependent choice off the result path](../research/claims/C125.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same tokens retain the choices and meet all raw comparisons and price equalities?
+
+- [C126: Every F split forces rigid copies with empty type demands along the result path](../research/claims/C126.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?
 
 ## Experiments
 
