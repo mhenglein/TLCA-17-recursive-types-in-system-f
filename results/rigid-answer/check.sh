@@ -4,7 +4,7 @@ set -eu
 cd "$(dirname "$0")/../../formal"
 export LEAN_NUM_THREADS=1
 lean --version
-module=FrontierResearch.RigidAnswer.Boundary
+module=FrontierResearch.RigidAnswer.Control
 lake build "$module"
 lake env lean ../results/rigid-answer/Audit.lean
 lake env leanchecker --fresh "$module"

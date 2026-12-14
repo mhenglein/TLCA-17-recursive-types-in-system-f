@@ -1,5 +1,5 @@
 import Lean
-import FrontierResearch.RigidAnswer.Boundary
+import FrontierResearch.RigidAnswer.Control
 
 open Lean
 #eval show CoreM Unit from do
@@ -18,7 +18,7 @@ open Lean
     IO.println s!"{mod} {names.size} declarations"
     count := count + names.size
     modules := modules + 1
-  unless count > 0 && modules == 14 do throwError "incomplete audit"
+  unless count > 0 && modules == 26 do throwError "incomplete audit"
   IO.println s!"Checked {count} declarations in {modules} modules"
 
 #print axioms F17.RigidAnswer.necessaryLogic
@@ -33,3 +33,13 @@ open Lean
 #print axioms F17.RigidAnswer.atLaw
 #print axioms F17.RigidAnswer.noIdentityInstance
 #print axioms F17.RigidAnswer.Church.boundary
+#print axioms F17.RigidAnswer.Bounds.equation
+#print axioms F17.RigidAnswer.Bounds.exactAt
+#print axioms F17.RigidAnswer.Bounds.noRule
+#print axioms F17.RigidAnswer.Polarity.unfoldMenu
+#print axioms F17.RigidAnswer.Polarity.activeRequired
+#print axioms F17.RigidAnswer.Polarity.iteratorActive
+#print axioms F17.RigidAnswer.Spikes.noRule
+#print axioms F17.RigidAnswer.Spikes.noFullIterator
+#print axioms F17.RigidAnswer.Spikes.Example.retract
+#print axioms F17.RigidAnswer.Spikes.Example.boundary

@@ -215,9 +215,9 @@ theorem positive {t z} (g : ProperSubtree.positive z t) (d) : testable z d t := 
   | arr _ _ u v => exact .inr ⟨u g.1 _,v g.2 _⟩
   | all _ ih => exact .inr ⟨.inl g.1,ih g.2 _⟩
 
-theorem sameRead (p : Atom b) (t d σ x) (s : sizeOf t < sizeOf b)
+theorem sameReadWith (W : Policy) (p : Atom b) (t d σ x) (s : sizeOf t < sizeOf b)
     (h : ∀ i, σ (i+d) = topCan) :
-    read b (menu b) (fill (same b) t d) σ x ↔ holds (menu b) t σ x := by
+    read b W (fill (same b) t d) σ x ↔ holds W t σ x := by
   induction t generalizing d σ x with
   | var i =>
     rw [fill,holds]
@@ -245,6 +245,6 @@ theorem allChoices {n x} (p : Atom b) (s : sizeOf n < sizeOf b)
     (g : testable true 0 n) (u : holds (menu b) n total x)
     {q} (v : menu b (label b n) q) : q.holds x := by
   apply ((unfoldMenu _ _ _).mp v) (literal p g) x
-  exact (sameRead p n 0 total _ s (fun _ => rfl)).mpr u
+  exact (sameReadWith _ p n 0 total _ s (fun _ => rfl)).mpr u
 
 end F17.RigidAnswer.Polarity
