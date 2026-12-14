@@ -1,5 +1,26 @@
 # Research operating rules
 
+## Active Exploration Mode (Lean & LaTeX Frozen)
+
+This repository is in **fast exploration mode** (mechanically enforced by
+`.exploration-mode` in `scripts/check.py`) to avoid incremental micro-lemma
+sprawl and converge on a full solution to the target problem:
+
+- **No new `.tex` papers or PDF builds** until an end-to-end solution or
+  counterexample is found and verified informally.
+- **No new `.lean` files** for exploratory micro-lemmas. Only open Lean (and
+  remove `.exploration-mode`) once either (a) an end-to-end informal proof
+  sketch of the full target theorem has survived adversarial critique, or
+  (b) a concrete counterexample is ready to certify.
+- **Work in fast media:** concise proof sketches in `notes/` and fast
+  computational search / falsification scripts in `experiments/`.
+- **Keep `STATE.md` <= 120 lines** (enforced by `scripts/check.py`): treat it
+  as a 1-page Global Attack Board, not a chronological log. Archive detail to
+  `notes/`.
+- **Kill switch:** If an approach has not produced a complete informal proof
+  sketch or decisively shrunk the global gap after 5-8 attempts, freeze it,
+  record a 1-line obstruction under `Killed canyons` in `STATE.md`, and pivot.
+
 The repository is the shared memory of the project. A chat, notebook, local
 branch, or issue comment may contain useful context, but an important result is
 not part of the project until it is recorded here.
