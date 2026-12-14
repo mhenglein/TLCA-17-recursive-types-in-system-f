@@ -6006,6 +6006,51 @@
       "reviews": [
         "reviews/package-depth.md"
       ]
+    },
+    {
+      "id": "A152",
+      "title": "Test the depth condition on a single finite type",
+      "status": "completed",
+      "path": "research/approaches/A152.md",
+      "owner": "17-RIGID",
+      "next_step": "Can the same typed maps transport the actual family of tests at all heights?",
+      "depends_on": [
+        "C151"
+      ],
+      "evidence": [
+        "notes/partial-selection.md",
+        "results/partial-selection/checks.md"
+      ],
+      "reviews": [
+        "reviews/partial-selection.md"
+      ]
+    },
+    {
+      "id": "C152",
+      "title": "A fixed finite type passes every depth test and escapes every finite tower over M",
+      "status": "established",
+      "path": "research/claims/C152.md",
+      "owner": "17-RIGID",
+      "next_step": "Can the same typed maps transport the actual family of tests at all heights?",
+      "depends_on": [
+        "A152",
+        "C119",
+        "C150",
+        "C151"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PartialSelection/Witness.lean",
+        "formal/FrontierResearch/PartialSelection/Escape.lean",
+        "formal/FrontierResearch/PartialSelection/Cost.lean",
+        "formal/FrontierResearch/PartialSelection/Injection.lean",
+        "formal/FrontierResearch/PartialSelection/Result.lean",
+        "notes/partial-selection.md",
+        "results/partial-selection/checks.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/partial-selection.md"
+      ]
     }
   ]
 }
