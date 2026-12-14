@@ -457,3 +457,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.continuation_either
 #print axioms FrontierResearch.StageTests.continuation_positive_sample
 #print axioms FrontierResearch.StageTests.continuation_remaining
+#print axioms FrontierResearch.StageTests.staged_choice
+#print axioms FrontierResearch.StageTests.staged_union
+#print axioms FrontierResearch.StageTests.staged_binders
+#print axioms FrontierResearch.StageTests.staged_exclusion
+#print axioms FrontierResearch.StageTests.staged_sample
+#print axioms FrontierResearch.StageTests.staged_packages

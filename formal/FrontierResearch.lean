@@ -1,3 +1,4 @@
+import FrontierResearch.StagedRequests.Controls
 import FrontierResearch.PositiveRequests.Controls
 import FrontierResearch.CarrierAmplification.Controls
 import FrontierResearch.ArbitraryCarrier.Limit
@@ -3108,5 +3109,46 @@ theorem continuation_remaining :
     Conv Joint.testD (var 0) ∧ Conv Joint.lhs Joint.rhs ∧
     Conv Binary.testD (var 0) ∧ Conv Binary.lhs Binary.rhs :=
   PositiveRequests.Controls.packages
+
+open StagedRequests FiniteSpecialisation.Relative in
+theorem staged_choice {n e d b W m j p} (h : Embeds 0 (T n) n e d)
+    (o : Ty.ok 0 b) (u : free W) (hj : Growth.good j) (hp : Growth.good p) :
+    Growth.holds W n Growth.initial m (encode e (request b j p)) ↔ fits W n b m j p :=
+  exactChoice h o u hj hp
+
+open StagedRequests FiniteSpecialisation.Relative in
+theorem staged_union {n e d b c W m} (h : Embeds 0 (T n) n e d)
+    (o : Ty.ok 0 b) (v : Ty.ok 0 c) (u : free W) :
+    Growth.holds W n Growth.initial m (query e b c) ↔ represented W b c m :=
+  observes h o v u
+
+open StagedRequests FiniteSpecialisation.Relative in
+theorem staged_binders {n e d} (h : Embeds 0 (T n) n e d) :
+    (¬ check lower true n) ∧ ¬ easy n :=
+  both h
+
+open StagedRequests FiniteSpecialisation.Relative in
+theorem staged_exclusion {n : Ty} {c r} (o : n.ok 0)
+    (g : check lower true n ∨ easy n)
+    (hc : Has 0 [] c (.arr (T n) n)) (hr : Has 0 [] r (Interaction.recursion n (T a))) :
+    ¬ Algebra.Law n c r :=
+  exclusion o g hc hr
+
+open StagedRequests StagedRequests.Controls FiniteSpecialisation.Relative in
+theorem staged_sample :
+    sample.ok 0 ∧ ¬ Diagonal.bare sample ∧
+    ¬ CarrierAmplification.check true sample ∧ ¬ PositiveRequests.easy sample ∧
+    check lower true sample ∧ easy sample ∧
+    Has 0 [] StagedRequests.Controls.make (.arr (T sample) sample) ∧
+    Has 0 [] recursor (Interaction.recursion sample (T a)) :=
+  ⟨shape.1,shape.2.1,shape.2.2.1,shape.2.2.2.1,shape.2.2.2.2.1,shape.2.2.2.2.2,inhabited⟩
+
+open StagedRequests FiniteSpecialisation in
+theorem staged_packages :
+    (¬ check lower true Joint.N) ∧ (¬ check lower true Binary.N) ∧
+    (¬ easy Joint.N) ∧ (¬ easy Binary.N) ∧
+    Conv Joint.testD (var 0) ∧ Conv Joint.lhs Joint.rhs ∧
+    Conv Binary.testD (var 0) ∧ Conv Binary.lhs Binary.rhs :=
+  StagedRequests.Controls.packages
 
 end FrontierResearch.StageTests
