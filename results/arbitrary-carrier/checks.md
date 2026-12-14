@@ -419,3 +419,25 @@ b79e1aa221392c7a89a49d7a8a85087d3686cb46ad9bb2ce0e39adf68e5a3916  formal/Frontie
 06816c5f05b8eb9b43537fbd74cf6db4301c97450bea2c24427e1f45de24563e  formal/FrontierResearch/CapturedIdentity/Relay.lean
 2c1c2c3b1ccd7d59367400ed791217c4c9b5abfa66753bceafae60f8397d9c2f  formal/FrontierResearch/CapturedIdentity/Result.lean
 ```
+
+## Replacing erased arguments
+
+[C115](../../research/claims/C115.md) · [Review](../../reviews/replacement-values.md) · formal commit `9e2e1f0bb4a126b4ad0196b858bbc332d8326dde`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof commit. All 529 audited declarations, kernel replay and fresh replay of the root and imports passed. The three new public declarations use propext, Classical.choice and Quot.sound only.
+
+```
+2d0584a734b9e6f3ecad28899541fa43fca75a233b949ed6b900387f89fa3336  formal/FrontierResearch/ReplacementValues/Agreement.lean
+71bd3f219d0d4445fce177c3d236ff4062c1bf0f399d625fa51f7aa3deaccfd4  formal/FrontierResearch/ReplacementValues/Delay.lean
+6d0c4a403d2198cda2c510e14c8e6daa0ea8df41a1a0e237a1d4c731a0b03ec7  formal/FrontierResearch/ReplacementValues/Operator.lean
+28e6c71152b143285afaafc4776e653c394b3c3e2ef640b9d9e524991b67aa82  formal/FrontierResearch/ReplacementValues/Pad.lean
+dafe7e52e41fbae91ac61f9f4dce7dc3c7120b9e5bda23f8e72295c0ef201ed9  formal/FrontierResearch/ReplacementValues/Pair.lean
+4063acede18881f44f584c4af34dbafefca48e005c7a1f186cec82fd49d6e67e  formal/FrontierResearch/ReplacementValues/Probe.lean
+5d4c7452b5fcc0cd828c809070a048f7dc5b73859aba4969b6b222a738cb7a4a  formal/FrontierResearch/ReplacementValues/Restore.lean
+0f9bdd4e15215196e48b488c2a8f57edf94de54dbf4ad477a4477ea6c35e6119  formal/FrontierResearch/ReplacementValues/Result.lean
+75927c773abc51901d3190e8b42803171d2bfac56c9c5fd827d184a9a80fa19f  formal/FrontierResearch/ReplacementValues/Transfer.lean
+```

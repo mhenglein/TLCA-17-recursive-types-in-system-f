@@ -1,35 +1,28 @@
 # TLCA 17 · Research checkpoint
 
-14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/a5c9bacf03a8fd1a9e2855e8abc87a2cee5b74dc) · [Coordination issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/d7b6fc627fa300d19d7580d7d5846b7d3a801d5e)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/fb6385c68fda855f55f106c39b45576b3e530153) · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/787dc0ff20e2c72cb08129a5a8381b73f7a38124)
 
-Main now includes work through `837c28a2ccf57be6ef4763bab165ba7b8043a812` and supersedes the earlier snapshot for that work. This draft uses source revision `9e2e1f0bb4a126b4ad0196b858bbc332d8326dde` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
+Main includes the verified work through `6b387a7c5628024876039f999a44ad428b465ccd` and supersedes the earlier draft for those results. This snapshot uses research revision `6b387a7c5628024876039f999a44ad428b465ccd` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-C114 has different types B and T. Test replacement values in the linked decoder experiment for the required same-type split. Check admissibility, the restored controls, and the full Lean audit before drawing any conclusion.
+C115 controls admissible replacements at matching types. Check whether finite observations of the actual encoder and decoder force a strict increase in test complexity. Quantifiers can label an entire subtree. No arbitrary-type obstruction is established.
 
 ## Verification
 
-Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
+Read the latest issue and check ownership before editing. Use the pinned tools from a clean checkout.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
+Only file integrity was checked for the unfinished changes. Confirm the imports, proof assumptions, coverage and review records before integration. Rebuild any manuscripts from source. Carry verified changes onto a fresh branch from main and keep RESUME.md off main.
 
-## Differences from main
+## Differences from the baseline
 
-- `formal/AxiomAudit.lean`
-- `formal/FrontierResearch.lean`
-- `formal/FrontierResearch/ReplacementValues/Agreement.lean`
-- `formal/FrontierResearch/ReplacementValues/Delay.lean`
-- `formal/FrontierResearch/ReplacementValues/Operator.lean`
-- `formal/FrontierResearch/ReplacementValues/Pad.lean`
-- `formal/FrontierResearch/ReplacementValues/Pair.lean`
-- `formal/FrontierResearch/ReplacementValues/Probe.lean`
-- `formal/FrontierResearch/ReplacementValues/Restore.lean`
-- `formal/FrontierResearch/ReplacementValues/Result.lean`
-- `formal/FrontierResearch/ReplacementValues/Transfer.lean`
-- `formal/audit.json`
-- `notes/replacement-values.md`
+- `formal/FrontierResearch/FiniteObservations/Bounds.lean`
+- `formal/FrontierResearch/FiniteObservations/Copy.lean`
+- `formal/FrontierResearch/FiniteObservations/Plans.lean`
+- `formal/FrontierResearch/FiniteObservations/Typing.lean`
+- `formal/FrontierResearch/FiniteObservations/Witness.lean`
+- `notes/finite-observations.md`
