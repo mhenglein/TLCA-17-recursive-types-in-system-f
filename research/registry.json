@@ -4585,6 +4585,56 @@
       "reviews": [
         "reviews/hidden-choices.md"
       ]
+    },
+    {
+      "id": "A111",
+      "title": "Diagonalize against first maps and accessible predicates",
+      "status": "completed",
+      "path": "research/approaches/A111.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the dependence of a finite carrier on its predicate arguments be bounded in a way that separates the least semantic predicate?",
+      "depends_on": [
+        "C099",
+        "C100"
+      ],
+      "evidence": [
+        "notes/menu-diagonal.md"
+      ],
+      "reviews": [
+        "reviews/menu-diagonal.md"
+      ]
+    },
+    {
+      "id": "C107",
+      "title": "One passing value escapes a family of required images",
+      "status": "established",
+      "path": "research/claims/C107.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the dependence of a finite carrier on its predicate arguments be bounded in a way that separates the least semantic predicate?",
+      "depends_on": [
+        "A111",
+        "C100",
+        "C062",
+        "C097"
+      ],
+      "evidence": [
+        "notes/menu-diagonal.md",
+        "formal/FrontierResearch/MenuDiagonal/Code.lean",
+        "formal/FrontierResearch/MenuDiagonal/Controls.lean",
+        "formal/FrontierResearch/MenuDiagonal/Field.lean",
+        "formal/FrontierResearch/MenuDiagonal/Gap.lean",
+        "formal/FrontierResearch/MenuDiagonal/Least.lean",
+        "formal/FrontierResearch/MenuDiagonal/Loop.lean",
+        "formal/FrontierResearch/MenuDiagonal/Negative.lean",
+        "formal/FrontierResearch/MenuDiagonal/Omission.lean",
+        "formal/FrontierResearch/MenuDiagonal/Range.lean",
+        "formal/FrontierResearch/MenuDiagonal/Raw.lean",
+        "formal/FrontierResearch/MenuDiagonal/Test.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/menu-diagonal.md"
+      ]
     }
   ]
 }

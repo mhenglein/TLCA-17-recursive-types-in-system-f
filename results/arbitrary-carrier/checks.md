@@ -224,3 +224,27 @@ fa07bce226a2a5a66892a5a1a18425e02be1bf2d28e99b464657bf9ccfbaae74  formal/Frontie
 c1cf8a068eba285dc5ad21d17b0c3b55bcba1bed73be000030dab4fe3e3caeb8  formal/FrontierResearch/HiddenChoices/Trial.lean
 681655135da55c25cda2c8cd51b18dc6e691bbe00edbb841d0eaf8489b4b3dbf  formal/FrontierResearch/HiddenChoices/Trigger.lean
 ```
+
+## A simultaneous diagonal and a raw least predicate
+
+[C107](../../research/claims/C107.md) · [Review](../../reviews/menu-diagonal.md) · formal commit `fddc8ce1d42a2ee1217754af5580f03dbcec8064`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS after the local open correction in review. Six exports and 487 declarations passed both replays before the separation was added. All seven exports then passed on the commit with 488 audited declarations, kernel replay and fresh replay of the entire root. The package control and raw equation use propext and Quot.sound. The other five also use Classical.choice.
+
+```
+b1b46930afff7929310189ce103090f22a9cea1f3a7e64495ac5dbf5657c0ef9  formal/FrontierResearch/MenuDiagonal/Code.lean
+cf94b580226b6ec7c557e9c8debbcef93d2999c48d86d008a4d2f2fe362076c2  formal/FrontierResearch/MenuDiagonal/Controls.lean
+0757d8906d03a5aa4eeac08767e7a1ba7d55a1a6411edfc4866ef64763952550  formal/FrontierResearch/MenuDiagonal/Field.lean
+3d8ab7d2a307d434d38c24a8f05c507185ed11eff10396ae14535d8a74b65684  formal/FrontierResearch/MenuDiagonal/Gap.lean
+44cb262836c4a889957b440ebe3d9bcf3d33784dc62ae22997a0cce9bfaaa6ce  formal/FrontierResearch/MenuDiagonal/Least.lean
+a96d626934f08919d96dbaedbe88bac27bb504153e51bb4dcfe10ce3e9a47095  formal/FrontierResearch/MenuDiagonal/Loop.lean
+901b06288bb60660dcd3a36753ab3fd70f131ac871d8c3ab9a001ca6945900c5  formal/FrontierResearch/MenuDiagonal/Negative.lean
+f8d6c86768777acf96203b155e469254d1c512ca24e8e607d2ed51749fcae10c  formal/FrontierResearch/MenuDiagonal/Omission.lean
+a9c6806a16c1b85fa3e9319446bd33d9e31f589062db0225aed0e95ed9ae93c7  formal/FrontierResearch/MenuDiagonal/Range.lean
+aa55f778c5ecdaaf50c85c6bd5f607a4a24c05c2a3c466f487185da2c195ed3a  formal/FrontierResearch/MenuDiagonal/Raw.lean
+2b4b04a575bdaec4b8d9f55b349b953ec6aeaa0c6ad61c60f4018977378f7096  formal/FrontierResearch/MenuDiagonal/Test.lean
+```

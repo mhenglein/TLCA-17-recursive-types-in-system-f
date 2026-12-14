@@ -442,6 +442,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can a relation prevent relabelling while preserving the projected observations of all iterator inputs?
 
+- [A111: Diagonalize against first maps and accessible predicates](../research/approaches/A111.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the dependence of a finite carrier on its predicate arguments be bounded in a way that separates the least semantic predicate?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -859,6 +863,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C106: The first map distinguishes a choice that every iterator reader can miss](../research/claims/C106.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can a relation prevent relabelling while preserving the projected observations of all iterator inputs?
+
+- [C107: One passing value escapes a family of required images](../research/claims/C107.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the dependence of a finite carrier on its predicate arguments be bounded in a way that separates the least semantic predicate?
 
 ## Experiments
 

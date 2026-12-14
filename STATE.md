@@ -6,6 +6,8 @@
 
 **[A first map distinguishes choices invisible to a reader](research/claims/C106.md).** This strengthens the [powerset test](research/claims/C105.md). Even an entire iterator step K(Z) as a supplied argument can be covered. A [single value of the extra field](notes/hidden-choices.md#the-next-obstacle-occurs-on-the-actual-fields) defeats the extension to consumers of K in both recovery and iteration packages. How can we prevent the relabelling used there?
 
+**[One carrier value escapes a whole family of images](research/claims/C107.md).** This diagonal works for every hypothetical H split, with choices required only at failing inputs. The [raw graph construction](notes/menu-diagonal.md#what-raw-graphs-can-already-do) supports the full law for every positive body on a least predicate. A finite System F type and typed programs are still missing.
+
 **[The iterator simulates the two-tag query](research/claims/C102.md).** At every carrier with a section for the iterator, including Joint.N, a typed encoder passes the union observation for every menu. The [first map](notes/iterator-section.md#just-one-choice) can still fail even with one permitted predicate. No decoder works for this encoder.
 
 **[Recovering layers is insufficient](research/claims/C104.md).** One fixed pair for H recovers mixed well-founded inputs and a raw cyclic limit. Two distinct passing requests nonetheless have the same encoding. The [collision](notes/layer-recovery.md#two-admissible-inputs-that-no-decoder-can-recover) uses the same algebra to observe the child and consume the result.
