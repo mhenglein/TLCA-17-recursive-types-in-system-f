@@ -429,3 +429,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.reply_controls
 #print axioms FrontierResearch.StageTests.paired_miss
 #print axioms FrontierResearch.StageTests.paired_contexts
+#print axioms FrontierResearch.StageTests.paired_law
+#print axioms FrontierResearch.StageTests.paired_inhabited
+#print axioms FrontierResearch.StageTests.paired_outside
+#print axioms FrontierResearch.StageTests.paired_free
+#print axioms FrontierResearch.StageTests.paired_mixed

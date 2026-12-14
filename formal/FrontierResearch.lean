@@ -1,4 +1,5 @@
 import FrontierResearch.PairedRange.Controls
+import FrontierResearch.PairLaw.Control
 import FrontierResearch.SubstitutedReply.Controls
 import FrontierResearch.OpenPayload.Controls
 import FrontierResearch.DelayedInput.Controls
@@ -2923,5 +2924,35 @@ theorem paired_contexts :
     Has 2 late (var 0) (Joint.H a) ∧
     Tags.val (var 0) tags env = FixedPrefix.Separation.read :=
   PairedRange.controls
+
+open Layered.PairLaw FiniteSpecialisation in
+theorem paired_law {c r} (hc : Has 0 [] c (.arr (Joint.P Joint.N) Joint.N))
+    (hr : Has 0 [] r (Interaction.recursion Joint.N (Joint.P a))) (p : Member c) :
+    ¬ Algebra.Law Joint.N c r :=
+  criterion hc hr p
+
+open Layered.PairLaw FiniteSpecialisation in
+theorem paired_inhabited :
+    Has 0 [] selectOne (.arr (Joint.P Joint.N) Joint.N) ∧ Member selectOne :=
+  inhabited
+
+open Layered.PairLaw FiniteSpecialisation in
+theorem paired_outside (c j x) :
+    ¬ holds (policy c) Joint.N initial Layered.seed init x ((Layered.CombinedCalls.trial j).probe 0) :=
+  outside c j x
+
+open Layered.PairLaw FiniteSpecialisation in
+theorem paired_free (c) :
+    policy c (Diagonal.other Joint.N) 0 (Layered.name a) (uniform (Layered.name a))
+      (upper Cofinal.total) ∧ ∀ x y, (upper Cofinal.total).holds x y :=
+  trueControl c
+
+open Layered.PairLaw Pure.Model in
+theorem paired_mixed (c) :
+    Closed lowQ ∧ Closed highQ ∧
+    Response c lowQ highQ (Tags.codes.get 2) (Tags.codes.get 2) ∧
+    Response c lowQ highQ (Tags.codes.get 3) (Tags.codes.get 3) ∧
+    ¬ (range c marked 0 lowQ highQ).holds (Tags.codes.get 2) (Tags.codes.get 3) :=
+  mixed c
 
 end FrontierResearch.StageTests
