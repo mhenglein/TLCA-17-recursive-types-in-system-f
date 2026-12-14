@@ -248,3 +248,32 @@ a9c6806a16c1b85fa3e9319446bd33d9e31f589062db0225aed0e95ed9ae93c7  formal/Frontie
 aa55f778c5ecdaaf50c85c6bd5f607a4a24c05c2a3c466f487185da2c195ed3a  formal/FrontierResearch/MenuDiagonal/Raw.lean
 2b4b04a575bdaec4b8d9f55b349b953ec6aeaa0c6ad61c60f4018977378f7096  formal/FrontierResearch/MenuDiagonal/Test.lean
 ```
+
+## Alternating predicate choices
+
+[C108](../../research/claims/C108.md) · [Review](../../reviews/predicate-choices.md) · formal commit `b643bf5a4f7deb0049431937514ec3c8adc2cafa`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS · 494 audited declarations and both kernel replays. All six added exports use only propext, Classical.choice and Quot.sound. No new axioms. The logical coding and resulting syntax bound are ordinary mathematics.
+
+```
+1e220dfcee6b0d4c3e40ea4d33d5133b9d85c4583c5efcf106adee1ac9a0d157  formal/FrontierResearch/PredicateChoices/Body.lean
+18a0804de7ec2effcc8d8f9c9e62748d37b1a2dcdb7711aa3ab0ac48ca836945  formal/FrontierResearch/PredicateChoices/Choices.lean
+6ef0b8447691a9190eb0178fe3d6a5fc0c32be5512a1f66b2e835948fa7ee853  formal/FrontierResearch/PredicateChoices/Controls.lean
+2927c5bbd6411b9d057111faacdd4ba96e7be24d4fecb65f99b860f2db1fcaaf  formal/FrontierResearch/PredicateChoices/Diagonal.lean
+1ee4bccc0212ed682af327cdfb5478209d9ae4d4ba31c41020e05e840620dc4d  formal/FrontierResearch/PredicateChoices/Field.lean
+ac4ae6fa412f968240553addd42cddcd11448fa80a6be51cb04948ef83f0796f  formal/FrontierResearch/PredicateChoices/Least.lean
+fd61eba4e67ea3223f2a04f50cd42fd4286a40047d60e693b88f9dff0141e1e5  formal/FrontierResearch/PredicateChoices/Menu.lean
+70aa4884ccf2c25bd7082f20c26c7e35b0f6dcda02478162cfb86844590c4a56  formal/FrontierResearch/PredicateChoices/Outer.lean
+4494fa2f0bd37b214f057c2de35474eab81507d9956e3c4d6530bedb6d4d8470  formal/FrontierResearch/PredicateChoices/Packages.lean
+bf5a3b39da05ed2aa770e0b85f2be086b55a4c1bd1356babf67d96b64606a125  formal/FrontierResearch/PredicateChoices/Payload.lean
+44164e561640c10049e0c40e386175afdd70e682bb512add4a35dcec5411d219  formal/FrontierResearch/PredicateChoices/Policy.lean
+6a9c849d4d48ecb26a9812d7030ddee304760c8fe7f4872b66334fa6554644f0  formal/FrontierResearch/PredicateChoices/Prefix.lean
+aa0387542bac87fead1d39f1613ad10d56b61debc6f31f60cf8b05f45fb79db9  formal/FrontierResearch/PredicateChoices/Program.lean
+ec0d4a445e40e19c8c13a5e810dd017e099ba079d6fc8f8d0cddb29a4254d7cd  formal/FrontierResearch/PredicateChoices/Query.lean
+b49169834906dabe087a378b400006d93c95b41c2641e5393248fd4a1ce5797b  formal/FrontierResearch/PredicateChoices/Record.lean
+69b5deb2de830a12b97bce2df3f49e36efa8f81de6b4e413662193f4240b833a  formal/FrontierResearch/PredicateChoices/Step.lean
+```

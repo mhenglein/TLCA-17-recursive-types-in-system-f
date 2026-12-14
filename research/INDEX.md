@@ -446,6 +446,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the dependence of a finite carrier on its predicate arguments be bounded in a way that separates the least semantic predicate?
 
+- [A112: Force dependent predicate choices at an arbitrary carrier](../research/approaches/A112.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the full first map force a dependence on the whole carrier at one fixed body?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -867,6 +871,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C107: One passing value escapes a family of required images](../research/claims/C107.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the dependence of a finite carrier on its predicate arguments be bounded in a way that separates the least semantic predicate?
+
+- [C108: No fixed alternation depth suffices for carriers of all positive bodies](../research/claims/C108.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the full first map force a dependence on the whole carrier at one fixed body?
 
 ## Experiments
 

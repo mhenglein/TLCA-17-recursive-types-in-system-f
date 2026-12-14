@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[There is no uniform bound on alternating binders](research/claims/C108.md).** For each k ≥ 2 a positive body forces k alternating universal binders along one path of any carrier. [Lean](formal/FrontierResearch/PredicateChoices/Program.lean) checks the reduction to dependent choices. The syntax consequence uses [ordinary logic](notes/predicate-choices.md#from-the-diagonal-to-a-syntax-bound). Iteration alone already forces this bound. Can the first map force a stronger restriction for one fixed body?
+
 **[Two different binders beyond arbitrary simple orders are necessary at H](research/claims/C103.md).** One is negative, the other positive away from the result path. This strengthens [C100](research/claims/C100.md) and [C101](research/claims/C101.md) without restricting proper closed subtrees. The [staged query](notes/staged-requests.md#the-time-of-the-witness) requires one predicate for every later stage.
 
 **[A first map distinguishes choices invisible to a reader](research/claims/C106.md).** This strengthens the [powerset test](research/claims/C105.md). Even an entire iterator step K(Z) as a supplied argument can be covered. A [single value of the extra field](notes/hidden-choices.md#the-next-obstacle-occurs-on-the-actual-fields) defeats the extension to consumers of K in both recovery and iteration packages. How can we prevent the relabelling used there?

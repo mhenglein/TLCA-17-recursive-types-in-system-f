@@ -6,6 +6,8 @@
 
 For the reader P(X) = ∀Z.Z→X proposed by [Régnier and Urzyczyn](https://arxiv.org/abs/cs/0212005), one type supports both input recovery and iteration with the same constructor. **Lean now rules out full recursion for every constructor on that type.** [The exact statement](research/claims/C097.md) leaves other types open. The [proof map](notes/filtered-pairs.md) explains why testing one input twice works.
 
+**[No fixed depth of alternating universal binders suffices for every positive body.](research/claims/C108.md)** For each depth we give a body requiring that many binders along one path of its carrier. [Lean checks the reduction](formal/FrontierResearch/PredicateChoices/Diagonal.lean) and an [ordinary proof](notes/predicate-choices.md#from-the-diagonal-to-a-syntax-bound) gives the depth bound. Whether one body excludes every finite carrier remains open.
+
 For a [positive body H](research/claims/C103.md), any representation must contain two kinds of universal binder. At each, some argument must use the bound variable positively and go beyond arrows on that variable alone. The [Lean proof](formal/FrontierResearch/StagedRequests/Controls.lean) allows arbitrary closed types. [Both recovery and iteration examples](notes/staged-requests.md#controls-and-boundary) still pass these necessary tests.
 
 The [first map in the full rule](research/claims/C106.md) distinguishes hidden choices that every reader can miss. The stronger test at H covers a whole iterator step as a supplied argument. Both examples have [an extra field that defeats this comparison](notes/hidden-choices.md#the-next-obstacle-occurs-on-the-actual-fields).

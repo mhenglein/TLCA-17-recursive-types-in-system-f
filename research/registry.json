@@ -4635,6 +4635,66 @@
       "reviews": [
         "reviews/menu-diagonal.md"
       ]
+    },
+    {
+      "id": "A112",
+      "title": "Force dependent predicate choices at an arbitrary carrier",
+      "status": "completed",
+      "path": "research/approaches/A112.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the full first map force a dependence on the whole carrier at one fixed body?",
+      "depends_on": [
+        "C099",
+        "C100",
+        "C107"
+      ],
+      "evidence": [
+        "notes/predicate-choices.md"
+      ],
+      "reviews": [
+        "reviews/predicate-choices.md"
+      ]
+    },
+    {
+      "id": "C108",
+      "title": "No fixed alternation depth suffices for carriers of all positive bodies",
+      "status": "established",
+      "path": "research/claims/C108.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the full first map force a dependence on the whole carrier at one fixed body?",
+      "depends_on": [
+        "A112",
+        "C099",
+        "C100",
+        "C107",
+        "C062",
+        "C097",
+        "C103",
+        "C106"
+      ],
+      "evidence": [
+        "notes/predicate-choices.md",
+        "formal/FrontierResearch/PredicateChoices/Body.lean",
+        "formal/FrontierResearch/PredicateChoices/Choices.lean",
+        "formal/FrontierResearch/PredicateChoices/Controls.lean",
+        "formal/FrontierResearch/PredicateChoices/Diagonal.lean",
+        "formal/FrontierResearch/PredicateChoices/Field.lean",
+        "formal/FrontierResearch/PredicateChoices/Least.lean",
+        "formal/FrontierResearch/PredicateChoices/Menu.lean",
+        "formal/FrontierResearch/PredicateChoices/Outer.lean",
+        "formal/FrontierResearch/PredicateChoices/Packages.lean",
+        "formal/FrontierResearch/PredicateChoices/Payload.lean",
+        "formal/FrontierResearch/PredicateChoices/Policy.lean",
+        "formal/FrontierResearch/PredicateChoices/Prefix.lean",
+        "formal/FrontierResearch/PredicateChoices/Program.lean",
+        "formal/FrontierResearch/PredicateChoices/Query.lean",
+        "formal/FrontierResearch/PredicateChoices/Record.lean",
+        "formal/FrontierResearch/PredicateChoices/Step.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/predicate-choices.md"
+      ]
     }
   ]
 }
