@@ -480,3 +480,10 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.hidden_obstruction
 #print axioms FrontierResearch.StageTests.hidden_full
 #print axioms FrontierResearch.StageTests.hidden_escape
+#print axioms FrontierResearch.StageTests.menu_simultaneous
+#print axioms FrontierResearch.StageTests.menu_escape
+#print axioms FrontierResearch.StageTests.menu_strict
+#print axioms FrontierResearch.StageTests.menu_controls
+#print axioms FrontierResearch.StageTests.raw_least_carrier
+#print axioms FrontierResearch.StageTests.raw_least_law
+#print axioms FrontierResearch.StageTests.raw_least_gap

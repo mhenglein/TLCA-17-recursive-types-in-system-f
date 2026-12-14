@@ -1,3 +1,4 @@
+import FrontierResearch.MenuDiagonal.Gap
 import FrontierResearch.HiddenChoices.Escape
 import FrontierResearch.ContinuumRequests.Field
 import FrontierResearch.IteratorSection.Controls
@@ -3276,5 +3277,59 @@ theorem hidden_escape {W σ} {s u : Palette} {b r} (w : free W)
     (holds W (Binary.L a) (extendAt 0 (allOf s) σ) (Counter.challenge b) ∧
       ¬ holds W (Binary.L a) (extendAt 0 (V s u) σ) (Counter.challenge b)) :=
   Counter.both w h v m
+
+open MenuDiagonal Diagonal CarrierAmplification Pure.Model FiniteSpecialisation.Relative in
+theorem menu_simultaneous {W n a b c e d f p} (h : Embeds 0 (T n) n e d)
+    (m : menu W e d) (o : Ty.ok 0 c) (k : separates W c) (r : Ty.ok 0 a) (l : Ty.ok 0 b)
+    (v : Closed f) (g : Closed p)
+    (t : ∀ w, Closed w → ¬ J W n w → supportedAt W n a b f p w) :
+    let x := witness e a b c f p
+    Closed x ∧ J W n x ∧ omittedAt W n a b f p x :=
+  MenuDiagonal.simultaneous h m o k r l v g t
+
+open MenuDiagonal CarrierAmplification Pure.Model FiniteSpecialisation.Relative in
+theorem menu_escape {W n a c e d f} (h : Embeds 0 (T n) n e d)
+    (m : menu W e d) (o : Ty.ok 0 c) (k : separates W c) (r : Ty.ok 0 a)
+    (v : Closed f)
+    (z : ∀ x, Closed x → ¬ J W n x → ∀ y, Closed y → covers W a y → J W n (MenuDiagonal.run f x y)) :
+    ∃ x, Closed x ∧ J W n x ∧ ∀ y, Closed y → covers W a y → x ≠ MenuDiagonal.run f x y :=
+  MenuDiagonal.escape h m o k r v z
+
+open MenuDiagonal CarrierAmplification Pure.Model FiniteSpecialisation.Relative in
+theorem menu_strict {W n b c e d f} (h : Embeds 0 (T n) n e d)
+    (m : menu W e d) (o : Ty.ok 0 c) (k : separates W c) (l : Ty.ok 0 b)
+    (v : Closed f) :
+    (∃ x, Closed x ∧ (J W n x ↔ ¬ covers W b (Tags.ap f x))) ∧
+    (∃ x, Closed x ∧ (J W n x ↔ ¬ common W b (Tags.ap f x))) :=
+  MenuDiagonal.strict h m o k l v
+
+open MenuDiagonal CarrierAmplification Pure.Model FiniteSpecialisation in
+theorem menu_controls {b c : Ty} (o : c.ok 0) (l : b.ok 0) {f} (v : Closed f) :
+    ∃ x, Closed x ∧ ∀ W, separates W c →
+      (J W Joint.N x ↔ ¬ covers W b (Tags.ap f x)) ∧
+      (J W Binary.N x ↔ ¬ covers W b (Tags.ap f x)) :=
+  MenuDiagonal.packages o l v
+
+open MenuDiagonal.Raw Diagonal Pure.Model in
+theorem raw_least_carrier {W : Policy} {F i : Ty} (s : Instances.sign true 0 F)
+    (σ) (o : i.ok 0) (k : ∀ q, W i q) :
+    Closed C ∧ Closed decoder ∧ Closed (R i) ∧
+    holds W (.arr F (.var 0)) (env W F σ) C ∧
+    holds W (.arr (.var 0) F) (env W F σ) decoder ∧
+    holds W (recursor F) (env W F σ) (R i) :=
+  MenuDiagonal.Raw.typed s σ o k
+
+open MenuDiagonal.Raw Diagonal Pure.Model in
+open Tags (ap) in
+theorem raw_least_law (i) {y p g} (w : Closed y) (u : Closed p) (v : Closed g) :
+    ap decoder (ap C p) = p ∧
+    ap (ap (ap (R i) y) g) (ap C p) =
+      ap (ap (ap (ap g (code i)) Joins.identity) (ap (ap (R i) y) g)) p :=
+  ⟨MenuDiagonal.Raw.read u,MenuDiagonal.Raw.law i w u v⟩
+
+open MenuDiagonal MenuDiagonal.Raw Diagonal Pure.Model in
+theorem raw_least_gap {W : Policy} {i : Ty} (o : i.ok 0) (m : W i Tags.tiny) :
+    Closed z ∧ (∀ n : Ty, n.ok 0 → J W n z) ∧ ∀ F σ, ¬ (least W F σ).holds z :=
+  MenuDiagonal.Raw.gap o m
 
 end FrontierResearch.StageTests
