@@ -639,7 +639,7 @@ tests blanket permission before establishing membership. Here
 permission for all compounds is proved only after the atomic test,
 which made its own choices at κ. A literal instance is allowed.
 
-The existing Lean proofs cover graph operations and conversion
+The [second proof in Lean](filtered-pairs.md) establishes the entire theorem without relying on the auxiliary reductions in this note. The existing Lean proofs cover graph operations and conversion
 soundness, ordinary lower typing, rigidity, the trial calculations,
 the extra predicate typing and transfer lemmas, and the signal
 calculation. The extension of the lower comparison to many slots is

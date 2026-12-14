@@ -93,11 +93,11 @@ fails the range test at the marker. Separate coordinate projections
 would accept it. This control is a pair of closed graphs. It asserts
 no definability of those graphs by closed System F terms.
 
-For the carrier theorem the missing Lean step remains
+At the [original checkpoint](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/e48e22072542b7e06479eab90d083320b5fa3568) the remaining Lean step was
 
     ∀ C, Has 0 [] C (P T → T) → Member C.
 
 In particular the [test reduction](paired-range.md#justifying-the-induction-on-tests),
 its termination, the [context restriction](paired-range.md#which-contexts-occur),
 and the induction proving the obligations on F remain ordinary arguments.
-Even a formal proof of this step concerns T alone.
+[The filtered interpretation](filtered-pairs.md) now proves the step in Lean by a different argument. This concerns T alone.

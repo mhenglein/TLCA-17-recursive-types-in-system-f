@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b5e9c559fea534cde7c93af05c8e451081d7d8e0) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/475ff163c1ec5eb319f2ed9c6dd3db903482c924) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. [C092](../research/claims/C092.md) separates a new checked comparison from its ordinary consequence. [C093](../research/claims/C093.md) supplies a Lean lemma for the ordinary theorem [C094](../research/claims/C094.md). [C095](../research/claims/C095.md) and [C096](../research/claims/C096.md) formalize its conditional implication and the iterator test. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. [C092](../research/claims/C092.md) separates a new checked comparison from its ordinary consequence. [C093](../research/claims/C093.md) supplies a Lean lemma for the ordinary theorem [C094](../research/claims/C094.md). [C095](../research/claims/C095.md) and [C096](../research/claims/C096.md) formalize its conditional implication and the iterator test. [C097](../research/claims/C097.md) supplies the previously missing premise in Lean. [The new paper](../output/pdf/joint-carrier.pdf) gives the proof. The two earlier [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -613,3 +613,42 @@ d88280731ae6f2b00d8253e9b1215aaaab0c2701534d5066e4429d42967f867b  formal/Frontie
 79ada99b0952145522bff10576addb5d4886c238ad4c3c99419aefea24cd3573  formal/FrontierResearch/PairLaw/Typing.lean
 fa2a38fcc0a94e748a2d25267959bd461dbd6419024ac69acece9f16797e1ff4  notes/paired-range.md
 ```
+
+### The filtered interpretation
+
+14 December 2026 · [Lean release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/101#issuecomment-7691130493) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/475ff163c1ec5eb319f2ed9c6dd3db903482c924) · [C097](../research/claims/C097.md) · [Independent readings](../reviews/recursive-call.md#the-filtered-interpretation)
+
+The clean local verification checkout moved by fast-forward from [b5e9c55](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b5e9c559fea534cde7c93af05c8e451081d7d8e0) to the combined proof. On Lean 4.33.1, arm64 macOS, one thread, `lake build +FrontierResearch` built the six new modules and root over checked dependencies. `lake env lean -j1 AxiomAudit.lean` and the exact comparison with audit.json matched all 439 declarations, 168 in StageTests. Three use no axioms, 12 only propext, 57 propext and Quot.sound, and 367 also Classical.choice. No sorryAx. `lake env leanchecker --fresh FrontierResearch` passed.
+
+The four new exports `joint_membership`, `joint_exclusion`, `joint_examples`, `joint_trial` use all three. The first two statements are unconditional apart from closed typing. The third checks the original input recovery and iterator laws for the same constructor. The last accepts the trial in the second relation while rejecting it in the first with every possible lower partner. An initial elaboration failed because the result type Binary did not determine the parameters of pred. The final definition annotates them explicitly.
+
+```text
+9a921869c26a213b72a92707ea26a2dcf81abca3257fdfb5afc9798aa618249e  formal/FrontierResearch.lean
+83adff40b274867c647e63afe3605241cab82d3cebaa627f61ebde2edc3d3ceb  formal/AxiomAudit.lean
+615dcf05fb31e2418bf0be723d861776e6908818fae6eb750be785b1ffd4f3ec  formal/audit.json
+8529580245a3698b444447eee9a30531b3959a3007ba19f815a6b8df40ad6d03  notes/filtered-pairs.md
+1c8c742b8abf9de74e209a81d2e0684c3484a9b360a7db227688e051d6e2299b  formal/FrontierResearch/FilteredPairs/Admission.lean
+8df53724e2fed30944a26c9e36cb09334fc1a1b8b23f105b0e0ac74bcc9d22f3  formal/FrontierResearch/FilteredPairs/Lift.lean
+7fc30ac57a23b4f6e21b720ea2a6d8e22e9d93615900bee07712a68256fbce43  formal/FrontierResearch/FilteredPairs/Policy.lean
+917cbb5f0796603fea6265e30927b33cbbb7ccb371875dacb69e420817b2c54d  formal/FrontierResearch/FilteredPairs/Relation.lean
+66716f94430408f6d6380c388bc0bca6217273982aec7f6de1cc167cbe8eb2c8  formal/FrontierResearch/FilteredPairs/Transfer.lean
+5bc1755043a1759d0ef5595cb51aeceb3130b3a01687ff7a375c0af0aa4adb73  formal/FrontierResearch/FilteredPairs/Typing.lean
+```
+
+
+[Paper release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/102#issuecomment-7691611465) at [f30b57c](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/f30b57c9b210a87c1ebb61af771421c22a2fb432) · [Seven pages](../output/pdf/joint-carrier.pdf) · [Standalone source](../paper/joint-carrier.tex). SHA-256 follows.
+
+```text
+47ad993a19c2a60c4d106bc7a45535bbbae2267e78bae2f98cca54a2e55aa173  paper/joint-carrier.tex
+badc1f574f9336d96b193e49e0649ea5ae2875fb616f85d9f0ea9d27bfce6c7e  output/pdf/joint-carrier.pdf
+```
+
+Two separate empty directories each received just the source. With Tectonic 0.17.0 the following produced identical 81,076-byte files. The build had no layout or reference warnings. I rendered all pages with Poppler and checked text, equations, references and margins. I also rebuilt all three articles from a clean archive of [f30b57c](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/f30b57c9b210a87c1ebb61af771421c22a2fb432) with [the documented epochs](../README.md#build-the-working-paper). The outputs matched all three tracked PDFs, including the 90-page scoreboard copy and six-page retractions article.
+
+```sh
+SOURCE_DATE_EPOCH=1797206400 RAYON_NUM_THREADS=1 tectonic -Z deterministic-mode joint-carrier.tex
+```
+
+All 17 named Lean links in the new article resolve to declarations in the target modules. The root theorem and audit links also resolve. Of the 25 URI annotations, 21 point into this repository. The original statement, LICS record and arXiv page returned HTTP 200. The ICFP DOI resolved to ACM, which returned HTTP 403. Crossref confirmed the citation. The [source comparison](../sources/icfp99.md) links the separate text used for page checks. This check makes no priority claim. The earlier hashes for paired-range.md and paired-law.md refer to the versions at [e48e220](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/e48e22072542b7e06479eab90d083320b5fa3568) before status updates and forward links.
+
+The [integration issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) records the public main revision, clean reproduction receipt, remote checks, link counts and any remaining limits.

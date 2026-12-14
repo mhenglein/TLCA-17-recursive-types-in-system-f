@@ -1,10 +1,14 @@
 # TLCA 17 · Recursive types in System F
 
-**Can System F define Mendler’s recursive types with βη conversion?** The general question remains open here. **The proposed retraction test has a positive answer.** We give two closed constructions. They disprove the proposed implication from mutual polymorphic retractions to isomorphism.
+**Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
 
-**[Read the short paper (PDF)](output/pdf/open-retractions.pdf)** · [Editable LaTeX](paper/open-retractions.tex) · [Lean results](formal/FrontierResearch.lean) · [Original problem](https://tlca.di.unito.it/opltlca/problem17.pdf)
+**[Input recovery and iteration without Mendler recursion (PDF)](output/pdf/joint-carrier.pdf)** · [Editable LaTeX](paper/joint-carrier.tex) · [Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) · [Review](reviews/recursive-call.md#the-filtered-interpretation) · [Reproduce](#check-the-result)
 
-[Detailed working paper (PDF)](output/pdf/one-test.pdf) · [Editable LaTeX](paper/one-test.tex) · [Proof map](formal/README.md) · [Independent review](reviews/retractions.md) · [Checks](results/retractions.md)
+For the reader P(X) = ∀Z.Z→X proposed by [Régnier and Urzyczyn](https://arxiv.org/abs/cs/0212005), one type supports both input recovery and iteration with the same constructor. **Lean now rules out full recursion for every constructor on that type.** [The exact statement](research/claims/C097.md) leaves other types open. The [proof map](notes/filtered-pairs.md) explains why testing one input twice works.
+
+The proposed retraction test has a positive answer. Two closed constructions disprove the implication from mutual polymorphic retractions to isomorphism. [Short paper (PDF)](output/pdf/open-retractions.pdf) · [LaTeX](paper/open-retractions.tex) · [Review](reviews/retractions.md) · [Checks](results/retractions.md)
+
+[Detailed working paper (PDF)](output/pdf/one-test.pdf) · [LaTeX](paper/one-test.tex) · [Lean declarations](formal/FrontierResearch.lean) · [Lean guide](formal/README.md)
 
 **[The same recursive call works at every selected child](notes/selected-calls.md).** For P(X) = ∀Z.Z→X, the step may choose any polymorphic selector u and get the recursive answer at u[T] p. [Lean verifies](formal/FrontierResearch/SelectedCalls/Law.lean) that the same constructor fails the unrestricted rule. [Exact statement](research/claims/C083.md).
 
@@ -14,7 +18,7 @@
 
 ## What changed
 
-- **[Every constructor on the joint type fails the full open rule](notes/paired-range.md).** This type supports input recovery and iteration. The [ordinary proof](research/claims/C094.md) allows both programs to vary. Lean checks the [lower handler comparison](formal/FrontierResearch/PairedRange/Slots.lean), [its limits](research/claims/C093.md) and the [iterator test](research/claims/C096.md). The [conditional proof](formal/FrontierResearch/PairLaw/Criterion.lean) leaves [one membership judgment](notes/paired-law.md) to formalize. Other representations remain open.
+- [The earlier ordinary proof](notes/paired-range.md) tests a reader on its actual inputs. [Its scope](research/claims/C094.md) is unchanged. [The conditional Lean proof](formal/FrontierResearch/PairLaw/Criterion.lean) isolates [one membership judgment](notes/paired-law.md). [The new proof](formal/FrontierResearch/FilteredPairs/Transfer.lean) closes it without auxiliary reductions. [First test](formal/FrontierResearch/PairedRange/Slots.lean) · [Its limits](research/claims/C093.md) · [Iterator test](research/claims/C096.md)
 
 - [Lean now rules out copying a fresh handler](formal/FrontierResearch/SubstitutedReply/Handler.lean) after substituting open arguments in a reply. [The control](formal/FrontierResearch/SubstitutedReply/Controls.lean) shows why one type must be fixed earlier. [The proof](notes/substituted-reply.md) extends an [ordinary exclusion for later observations](notes/late-observation.md) to more constructors. [Exact scope](research/claims/C092.md).
 
@@ -54,10 +58,12 @@ Run `python3.12 scripts/check.py --experiments` for the repository checks and fo
 
 ## Build the working paper
 
-For either paper, run its command with Tectonic 0.17.0 from the repository root.
+For each paper, run its command with Tectonic 0.17.0 from the repository root.
 
 ```sh
-export SOURCE_DATE_EPOCH=1797120000 RAYON_NUM_THREADS=1
+export RAYON_NUM_THREADS=1
+SOURCE_DATE_EPOCH=1797206400 tectonic -Z deterministic-mode --outdir output/pdf paper/joint-carrier.tex
+export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode --outdir output/pdf paper/open-retractions.tex
 tectonic -Z deterministic-mode --outdir output/pdf paper/one-test.tex
 ```
