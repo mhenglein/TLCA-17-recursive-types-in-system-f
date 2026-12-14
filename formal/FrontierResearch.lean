@@ -1,3 +1,4 @@
+import FrontierResearch.SimultaneousRetractions.Exclusion
 import FrontierResearch.LimitChoices.Readers
 import FrontierResearch.PredicateChoices.Controls
 import FrontierResearch.MenuDiagonal.Gap
@@ -3434,5 +3435,35 @@ theorem limit_readers (d M) {L R : Nat → Tags.Can}
     (J (menu d M) Joint.N).holds (Tags.ap (raw Joint.N Joint.make) x) ∧
     (J (menu d M) Binary.N).holds (Tags.ap (raw Binary.N Binary.make) y) :=
   LimitChoices.readers d M u v w kl kr cx cy px py
+
+open SimultaneousRetractions ContinuumRequests in
+theorem simultaneous_impossible {B : Colour → Can} (p : ∀ i, Presents i (B i)) (A : Can) :
+    ¬ ∀ i, ∃ f g, through (B i) A f g := noCommon p A
+
+open SimultaneousRetractions in
+theorem simultaneous_package :
+    Has 0 [] make (.arr (P N) N) ∧ Has 0 [] decode (.arr N (P N)) ∧
+    Has 0 [] iter (ArbitraryCarrier.iterator N (P FiniteSpecialisation.a)) ∧
+    Conv (app decode (app make (var 0))) (var 0) ∧ ArbitraryCarrier.iterLaw N make iter :=
+  ⟨typeC,typeD,typeI,recovers,law⟩
+
+open SimultaneousRetractions ContinuumRequests in
+theorem simultaneous_challenge {h : Colour → Row} (u : ∀ i, good (h i))
+    (t : ∀ i, holds (menu h) (K FiniteSpecialisation.a) (point h i) (h i))
+    {e d} (p : Embeds 0 (FiniteSpecialisation.Relative.T N) N e d) :
+    ¬ holds (menu h) N initial (encode e (query active)) :=
+  SimultaneousRetractions.challenge u t p
+
+open SimultaneousRetractions in
+theorem simultaneous_class {e r} (h : factors e)
+    (u : Has 0 [] e (.arr (FiniteSpecialisation.Relative.T N) N))
+    (t : Has 0 [] r (Interaction.recursion N (FiniteSpecialisation.Relative.T FiniteSpecialisation.a))) :
+    ¬ Algebra.Law N e r := noLaw h u t
+
+open SimultaneousRetractions in
+theorem simultaneous_encoder :
+    Has 0 [] encoder (.arr (FiniteSpecialisation.Relative.T N) N) ∧
+    factors encoder ∧ ∀ d, ¬ Embeds 0 (FiniteSpecialisation.Relative.T N) N encoder d :=
+  ⟨typeE,factorsEncoder,noDecoder⟩
 
 end FrontierResearch.StageTests

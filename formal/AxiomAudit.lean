@@ -499,3 +499,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.limit_cost
 #print axioms FrontierResearch.StageTests.limit_iterator
 #print axioms FrontierResearch.StageTests.limit_readers
+#print axioms FrontierResearch.StageTests.simultaneous_impossible
+#print axioms FrontierResearch.StageTests.simultaneous_package
+#print axioms FrontierResearch.StageTests.simultaneous_challenge
+#print axioms FrontierResearch.StageTests.simultaneous_class
+#print axioms FrontierResearch.StageTests.simultaneous_encoder
