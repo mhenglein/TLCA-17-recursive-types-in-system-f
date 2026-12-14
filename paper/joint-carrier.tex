@@ -1,0 +1,509 @@
+% Standalone source. No external bibliography, figures or style files.
+% SOURCE_DATE_EPOCH=1797206400 RAYON_NUM_THREADS=1 tectonic -Z deterministic-mode joint-carrier.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks,pdftitle={Input recovery and iteration without Mendler recursion}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
+\newcommand{\lean}[2]{\href{\repo/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\To}{\rightarrow}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\beq}{=_{\beta\eta}}
+\newcommand{\All}{\mathsf{All}}
+\newcommand{\rec}{\mathsf{rec}}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\co}[1]{\ulcorner #1\urcorner}
+\newcommand{\tagg}[1]{\tau_{#1}}
+\newcommand{\pred}[1]{\mathcal O(#1)}
+\newcommand{\pair}[1]{\langle #1\rangle}
+\newcommand{\pol}{\mathcal P}
+\newcommand{\fil}{\mathcal F}
+\newcommand{\base}{\mathcal B}
+\newcommand{\ext}{\mathcal D}
+\newcommand{\app}{\mathbin{\cdot}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE Input recovery and iteration without Mendler recursion\par}
+\medskip
+TLCA 17 \quad Working paper \quad 14 December 2026
+\end{center}
+\begin{abstract}
+A single finite System F type admits a constructor with both an open
+left inverse and an iterator. We prove that no constructor on this type
+admits the open Mendler recursion rule. We restrict the inputs of a polymorphic iterator while
+retaining every output of its reader.
+The result is checked in Lean. Other representations remain open.
+\end{abstract}
+
+\section{The separation}
+
+Use explicit System F with impredicative instantiation and term and type $\beta\eta$-conversion. Following the test of R\'egnier and
+Urzyczyn~\cite{ru}, put $P X=\forall Z.Z\To X$, with $Z$ fresh. Fix
+\begin{align*}
+ K B &=\forall X.(X\To B)\To P X\To B,&
+ L B &=P B\To(K B\To B)\To B,\\
+ Q A &=\forall B.(B\To A)\To(A\To B)\To L B\To A,&
+ H A &= Q A\To A,\\
+ T &=\forall A.H A\To A.
+\end{align*}
+This is \lean{FiniteSpecialisation/Joint}{N} in the project's \href{\repo/blob/main/notes/finite-specialisation.md}{joint construction}.
+Each proper subtree of $T$ mentions a variable bound above it.
+Thus if substitution of closed types into a nonvariable type yields
+$T$, that type was already $T$. We call this property rigidity.
+
+\begin{theorem}\label{thm}
+There are no closed terms
+\[
+ C:P T\To T,\qquad
+ R:\forall Y.(\forall X.(X\To T)\To(X\To Y)\To P X\To Y)\To T\To Y
+\]
+satisfying, with $Y,s,p$ free and $\id_T=\lambda x:T.x$,
+\begin{equation}\label{goal}
+ R[Y]\,s\,(C\,p)\beq s[T]\,\id_T\,(R[Y]\,s)\,p .
+\end{equation}
+\end{theorem}
+
+The first map in~\eqref{goal} distinguishes recursion from iteration.
+A special $C_0$ admits both input recovery and iteration, as shown in
+Section~\ref{example}. The theorem even allows $C$ to be redesigned.
+It concerns the recursive rule of Mendler~\cite{men,su}. The $\beta$-only obstruction for Fold and Unfold~\cite{su} and the
+inductive encoding of Geuvers and Sp\l awski~\cite{tlca} leave the
+$\beta\eta$ recursion question open.
+Other types for $P$ remain open.
+
+\section{A test for the identity map}
+
+We give the proof first with the graph operations of Appendix~\ref{graphs}.
+A graph is a set of finite observations closed under entailment.
+Write $0$ for the empty graph and $fx$ for application, with $0x=0$.
+A term has a lower and an upper value. Application uses
+\[
+ (f,F)\app(x,X)=(fx,FxX).
+\]
+A type choice supplies a numerical tag $\tagg i$ and the code $\co t$
+of a closed type. A type variable uses its choice. A compound type
+uses $\tagg0=0$ and its code after substitution. Both evaluations
+respect conversion. The graphs supplied as arguments need not be
+denotations of closed terms.
+
+\paragraph{Lower tests.}
+An ordinary predicate contains $0$. Write $\pred E$ for the ordinary
+interpretation. Arrows require a passing result on every passing
+argument. A universal tests all tags and all ordinary predicates
+independently. Each variable has a primary predicate $d$ and a sequence
+$e_n$ eventually equal to $d$. Use $\pred E$ once at the primary
+assignment and once at each row. Thus one lower value must pass all
+these tests. Every type has eventually constant rows since it uses
+finitely many variables. Write $\All$ for all graphs.
+
+\paragraph{Pair tests.}
+A choice $(t,i,d,e,V)$ also gives a relation $V$ containing $(0,0)$.
+A pair \emph{passes} if it is related and its lower value passes the
+ordinary tests. Variables use $V$. At an arrow, relatedness means
+that application to every passing pair gives a related pair at the
+result. At a universal, application to the tags of each permitted
+choice must give a related pair in the body under that choice.
+The lower tests are separate. The bottom pair passes every type.
+
+Fix $C$ and let $v=(v_0,v_1)$ be the value of $C\,p$ at $p=(0,0)$.
+Its lower value passes $\pred T$ by ordinary typing. Fix a marker
+type $M\ne T$ of arrow shape. Let $\TT$ be the predicate of accessible
+trees and $S=\TT\To\TT$ the corresponding function predicate.
+Write $Wq=q\,\tagg1\,\id\,\id\,0$. For each $m\ge2$ let $U_m$ be
+the upper graph with the following behaviour on type arguments.
+It returns $0$ unless $(i,t)=(m,M)$. On a match, applied further to
+a handler pair $(w,w')$, it returns an injective nonzero record
+$\pair{W,w}$. Appendix~\ref{graphs} constructs these operations.
+
+The first policy $\pol$ permits exactly the following choices.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item At $i=0$ and $t\ne T$ there is no extra condition.
+\item At $i=0$ and $t=T$, require either $d=e_n=\pred T$ for all $n$
+and $v\in V$, or $(0,U_m)\in V$ for some $m\ge2$.
+\item At $i\ge2$ require $t=M$, $d=S$, $e_{i-1}=\All$, all other
+rows $S$, and $(0,\pair{W,w})\in V$ whenever $w\ne W$.
+\end{enumerate}
+Tag $1$ is absent from this policy. It remains available to ordinary tests.
+
+\begin{lemma}\label{crit}
+If $v$ is related at $T$ under $\pol$, then~\eqref{goal} fails.
+\end{lemma}
+\begin{proof}
+To instantiate a polymorphic term at the expression $E$, use the
+choice consisting of its actual tags, the ordinary interpretations
+of $E$ in the primary and each row, and the relation obtained by
+recursion on $E$. Call this its canonical choice. A variable reuses
+its assignment. For a compound giving code $\co T$, rigidity gives
+literal $T$, so the lemma's hypothesis gives the first alternative.
+All other compounds are unrestricted.
+
+We recall the typing argument for any fixed policy with canonical
+choices. Induct on the judgment in environments assigning passing
+pairs to the free variables. Ordinary typing follows separately at
+each lower assignment by the same induction with unrestricted
+ordinary choices. The variable case reads the environment. For an
+abstraction extend it by an arbitrary passing argument, and use the
+body judgment. Application uses precisely the arrow clause above.
+Type abstraction extends the assignment by \emph{any} permitted
+choice, since existing variables have types independent of the fresh
+binder. Type application at $E$ uses only the \emph{canonical} choice
+of $E$. Indeed interpreting $B[E/X]$ equals interpreting $B$ with
+that choice at $X$. Induct on $B$. At a variable this is the definition.
+At an arrow use the two induction hypotheses and ordinary substitution
+on the same lower input. Under a renamed binder both sides quantify
+over the same permitted choices, since $v$ is fixed.
+
+For every $x$, the pair $(x,U_m)$ fails at $T$. Use the marker choice
+at $m$ with the relation rejecting exactly the upper values
+$\pair{w,w}$. Supply $(W,0)$ at $H A$. Its lower tests pass by
+testing each package at tag 1 with the current predicate, both
+identities and bottom. Its upper output is always zero. But the
+trial returns $\pair{W,W}$.
+
+Suppose~\eqref{goal} holds. Use tag zero and a closed type other
+than $T$ for $Y$, with primary and all rows $\TT$. For $s$ use
+$(0,G)$, where $G$ records the structural code and the three upper
+arguments. Let $r$ be the upper value of $R[Y]\,s$ and $I$ the upper
+identity, $IxX=X$. Choose the relation for $Y$ rejecting just the
+upper value
+\[
+        b=\rec(\co T,I,r,0).
+\]
+This is legal since $b\ne0$ and $r$ depends only on tags and values.
+By soundness, $r v_0 v_1=b$.
+
+We must show that $(0,G)$ passes at the type of $s$. Its lower
+tests hold by bottom. Fix any permitted choice for $X$ and any
+passing pairs $(a_0,a_1)$ at $X\To T$, $(f_0,f_1)$ at $X\To Y$
+and $(p_0,p_1)$ at $P X$. We must prove
+\[
+          \rec(\co t,a_1,f_1,p_1)\ne b .
+\]
+Suppose equality. Injectivity forces $t=T$, $a_1=I$ and $f_1=r$.
+If $(0,U_m)$ belongs to $V_X$ it passes at $X$ by bottom in every
+lower test. Then $a$ sends it to $(a_0 0,U_m)$, impossible at $T$.
+Otherwise the first alternative for $X$ gives $v\in V_X$ and all its
+lower tests. Thus $f$ sends $v$ to a related pair at $Y$, impossible
+since $f_1 v_0 v_1=b$. This proves the inequality. Neither argument
+assumes that the identity and recursive call actually pass at $X$.
+
+We now know that the step passes. By typing, $R$ passes, so apply it
+at the chosen $Y$ to $(0,G)$ and $v$ at $T$. This requires the upper
+output $r v_0 v_1$ to differ from $b$, a contradiction.
+\end{proof}
+
+\section{A second interpretation}
+
+The premise of Lemma~\ref{crit} cannot simply be assumed in typing $C$.
+Fix an arbitrary $\pol$-choice for $A$ and a passing handler at $H A$.
+Choose $m\ge2$ strictly above its tag with row $m-1$ at $A$ equal to
+its primary predicate. We will prove that the output on these
+arguments is related at $A$.
+
+Give each variable two further predicates $B,D$. Use $B$ for an
+additional ordinary interpretation $\base$. The refined lower test
+$\ext$ uses $D$ on variables. At arrows it tests arguments passing
+both $\base$ and $\ext$ and requires $\ext$ at the result. At a
+universal it tests every tag and every pair $B,D$, requiring $B=D$
+only at tag 1.
+
+The second policy $\fil$ adds both lower tests to the definition of
+passing. It allows $(t,i,d,e,B,D,V)$ exactly when
+\begin{align*}
+ &(t,i,d,e,V^*)\text{ is permitted by }\pol,\qquad
+ V^*=\{(x,y)\in V:x\in B\cap D\},\\
+ &i=m\ \Longrightarrow\ (B,D)=(\All,S).
+\end{align*}
+Use $V$ itself at the variable. The filter $V^*$ is used in the check
+of permission. No choice has tag 1.
+
+\begin{lemma}\label{allow}
+Every actual type instance is permitted by $\fil$. Hence every closed
+typed term passes the second interpretation.
+\end{lemma}
+\begin{proof}
+We first show that $(0,U_m)$ is related at $T$ in the second
+interpretation. A miss yields the bottom pair. On a hit the extra
+predicates for the argument type are $\All,S$. A passing handler has
+lower value $w\ne W$ by Lemma~\ref{signal} below. Its output pair
+$(0,\pair{W,w})$ is in $V^*$ by the first policy, hence in $V$.
+
+For a variable reuse its choice. For a compound take its canonical
+choice including both extra lower interpretations. Its tag is zero.
+If its code is $\co T$, rigidity gives literal $T$. Its canonical
+relation is the second relation computed recursively at $T$, which
+we have just shown contains $(0,U_m)$. That pair survives filtering
+because $0$ passes both lower tests. Thus this very choice satisfies
+the trial alternative. This proves permission of the canonical choice
+without assuming anything about $v$.
+
+It is important that the same code can label different choices.
+If a bound variable $X$ has code $\co T$ and its only nonzero pair
+is the trial, we do \emph{not} infer that $C\,p$ passes at $X$.
+The conclusion of typing for $C\,p:T$ concerns the relation at the
+literal type $\forall A.H A\To A$. That relation tests each permitted
+$A$ with its own handlers.
+
+Apply the typing induction from the proof of
+Lemma~\ref{crit}, now using the second policy. In detail, the two new lower interpretations commute
+with substitution by induction, with both input tests retained at an
+arrow. A variable instance never uses tag 1 and a compound uses zero.
+Thus the extra compatibility condition for refined instantiation is
+automatic. At term application all lower obligations follow on the
+same evaluated input.
+\end{proof}
+
+\begin{lemma}\label{transfer}
+The fixed handler passes the second test at the lifted choice for $A$.
+\end{lemma}
+\begin{proof}
+Lift any first choice unchanged except for adding $D=d$ and
+$B=d$ if $i\ne m$, $B=\All$ otherwise. This is legal. At $T$ the
+ordinary typing of $v_0$ preserves the first alternative. Every required
+pair in the other alternatives has lower entry zero. At any lifted
+variable a passing pair for the first test passes the second.
+
+Here $X,J$ denote variables. At $P X$ we can go back from the second test to the first.
+For an arbitrary first choice of $Z$, lift it and supply the same
+passing argument to the reader. The result relation at $X$ is unchanged.
+The same primary and row tests hold.
+
+At $K J$ we check that an iterator related by the first test is
+related by the second. Given a second
+choice for $X$, instantiate the first iterator at $V^*$. A function
+tested on second inputs works on every first input at $V^*$, exactly
+because filtering requires both extra tests. The reader also works.
+On any first input lift its choice as above. Its output lies in $V$.
+The two further lower tests on the reader, instantiated at the given
+tag with both predicates $\All$, put that same lower output in
+$B\cap D$. Thus the response lies in $V^*$ and the result at $J$
+is unchanged.
+
+We spell out the lower obligations at a lifted $J$. For $K J$ the
+additional ordinary test either agrees with the primary or has total
+result. For the refined test choose $B\cap D$ at the hidden variable
+in the original ordinary test of the iterator. A function with the two
+input tests accepts this intersection. The reader produces values in
+the intersection by the same two total instantiations. This proves
+the refined test even with different predicates at $J$.
+
+For $L J$, the additional ordinary test again agrees or has total
+result. At a hit the refined test follows from the primary one.
+Indeed a refined reader passes the primary test by using two total
+predicates, and every primary iterator passes the two extra tests just
+proved. Thus the second argument of $L J$ works on all primary
+iterators. Away from a hit the ordinary input requirements already
+suffice for the refined result. For the pair test apply the first
+operation to the reader by the preceding reader argument. Its
+continuation works on every first iterator by the $K J$ argument.
+
+Finally consider any second package at $Q A$. Test it at the lift of
+each first choice $J$. Both maps have unchanged pair tests on the
+original inputs. The map $A\To J$ has the required extra lower tests
+since $A$ is fixed and $B$ at $J$ can only enlarge. For $J\To A$ the
+only difficulty is a hit. Row $m-1$ then already sends \emph{every}
+graph into the original predicate at $A$. This gives both extra tests.
+The preceding argument supplies $L J$. Thus the package passes the
+first test. Apply the given handler. Its own extra ordinary test at
+$A$ is unchanged and its refined test follows by the ordinary input
+requirement. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+By Lemma~\ref{allow}, $C$ passes the second test. Apply it to the
+bottom pair, the lifted $A$ and the handler of Lemma~\ref{transfer}.
+The resulting relation at $A$ is the original one. As $A$ and the
+handler were arbitrary, $v$ is related at $T$ for $\pol$.
+Lemma~\ref{crit} applies.
+\end{proof}
+
+\section{What the same input can do}\label{example}
+We give closed $C_0:P T\To T$, $D_0:T\To P T$ and
+$J:\forall Y.K Y\To T\To Y$. All local equations abstract their
+displayed arguments. Write $M(f,g)q[S]\,u\,w\,l=
+f(q[S]\,(g\circ u)\,(w\circ f)\,l)$ for $f:B\To A$, $g:A\To B$ and
+$q:Q B$. With type and term abstraction implicit in equations, set
+\begin{align*}
+ C_0\,p[A]\,h &= h\,q_0, &
+ q_0[B]\,f\,g\,l &= f(l\,d\,e),\\
+ d[Z]\,z&=(p[Z]\,z)[B]\,(\lambda q.g(h(M(f,g)q))),&
+ e\,k&= k[T]\,(\lambda n.g(n[A]\,h))\,p .
+\end{align*}
+Here $q_0:Q A$ uses $p:P T,A,h:H A$. Its fields $d:P B$ and
+$e:K B\To B$ also use $B,f:B\To A,g:A\To B$. The last bound
+argument is $l:L B$. Put
+$J[Y]\,k\,y=y[Y]\,h_k$ where
+$h_k q=q[Y]\,\id\,\id\,(\lambda d\,e.e\,k)$. Using $B=Y$ and two identities, substitution gives
+\[
+ J[Y]\,k\,(C_0\,p)\beq h_k q_0 \beq e\,k
+ \beq k[T]\,(\lambda n.n[Y]\,h_k)\,p \beq k[T]\,(J[Y]\,k)\,p .
+\]
+The variable $k:K Y$ gets the recursive call but no first map $X\To T$.
+
+For the decoder let $V_R=(R\To R\To R)\To R$ and
+$\pair{x,y}=\lambda b.b\,x\,y$ with projections $\pi,\rho$ selecting
+the first and second entry. Put $\delta x=\pair{x,x}$.
+Define $D_0\,y[Z]\,z[R]\,k=\pi(y[V_R]\,h)$, where
+\[
+ h\,q=\pair{\pi(q[R]\,\delta\,\rho\,(\lambda d\,e.d[Z]\,z)),
+              k(M(\pi,\delta)q)} .
+\]
+Here $z:Z$, $k:H R$, $h:H V_R$ and $q:Q V_R$. With $B=R$,
+$f=\delta$ and $g=\rho$ in the fields of $q_0$, we get
+\begin{align*}
+ D_0(C_0\,p)[Z]\,z[R]\,k
+ &\beq \pi(h q_0) \beq \pi(\delta(d[Z]\,z)) \beq d[Z]\,z\\
+ &\beq (p[Z]\,z)[R]\,(\lambda q.\rho(h(M(\delta,\rho)q)))\\
+ &\beq (p[Z]\,z)[R]\,(\lambda q.k(M(\pi,\delta)(M(\delta,\rho)q)))\\
+ &\beq (p[Z]\,z)[R]\,k .
+\end{align*}
+For the last equality expand $M$ twice. The outer result and the
+two maps simplify by $\pi\delta=\rho\delta=\id$. Then term and type
+$\eta$ give $D_0(C_0\,p)\beq p$.
+
+\section{Lean verification}
+The public \href{\repo/blob/main/formal/FrontierResearch.lean}{\texttt{joint\_exclusion}}
+has only the two closed typing premises. The open equation is
+\lean{Algebra/Law}{Law}. Term and type $\beta\eta$ are the raw
+congruence in \lean{SystemF}{Conv}. No observational equality or
+parametricity rule is used.
+
+See \lean{FiniteSpecialisation/Joint}{split} and
+\lean{FiniteSpecialisation/Joint}{iterateLaw} for the examples.
+The lower and upper soundness proofs are
+Tags.\lean{Tags/Conversion}{sound} and Layered.\lean{Layered/Sound}{sound}.
+The signal uses \lean{Cofinal/Signal}{runs} and \lean{AllPredicates/Miss}{passes}. The first policy yields
+\lean{PairLaw/Criterion}{criterion}. The second proves
+\lean{FilteredPairs/Policy}{trialPass},
+\lean{FilteredPairs/Typing}{closedTerm},
+\lean{FilteredPairs/Lift}{iter} and
+\lean{FilteredPairs/Transfer}{handler}, giving
+\lean{FilteredPairs/Admission}{member} and
+\lean{FilteredPairs/Admission}{exclusion}.
+This proof uses no normalization theorem.
+
+With Lean 4.33.1 run
+\texttt{LEAN\_NUM\_THREADS=1 ./formal/check.sh}.
+The \href{\repo/blob/main/formal/audit.json}{axiom inventory}
+for the theorem lists \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The check includes fresh kernel replay.
+The theorem fixes $T$. A negative answer to Problem~17 by this route
+would have to exclude every possible representation for one source body.
+
+\appendix
+\section{The graph calculations}\label{graphs}
+We include the construction to specify the semantic assumptions.
+Tokens are $\ast$ and $U\Rightarrow a$ for a finite list of tokens
+$U$ and a token $a$. Read $\ast$ as $\varnothing\Rightarrow\ast$ when taking
+domain and codomain. Entailment is the least preorder closed under
+the rule that $U\Rightarrow a$ entails $V\Rightarrow b$ if each
+member of $U$ is entailed by a member of $V$ and $a$ entails $b$.
+The rule also uses the indicated reading of $\ast$. Inversion follows
+by induction, composing the covers in the transitive case. Denote
+entailment closure by brackets. For closed sets put
+\[
+ a\in fx\ \Longleftrightarrow\
+ \exists U\subseteq x.\ (U\Rightarrow a)\in f,\qquad
+ b\in\lambda F\ \Longleftrightarrow\
+ \operatorname{cod}(b)\in F([\operatorname{dom}(b)]) .
+\]
+All the functions we abstract are monotone. Each output token is
+witnessed by finite input subsets, so depends only on their closures. These properties follow
+for application by combining finite witnesses, and for abstraction by
+fixing the displayed finite domain. Inversion gives closure of the
+abstraction. Finite support gives $(\lambda F)x=F(x)$, and closure
+gives $\lambda(x\mapsto fx)=f$ by the entailment rule in both directions.
+
+Use private tokens $u_0=\{\ast\}\Rightarrow\ast$ (singleton domain)
+and $u_{n+1}=\varnothing\Rightarrow u_n$. They are pairwise incomparable by
+inversion. Set $\tagg0=0$, $\tagg{n+1}=[\{u_n\}]$.
+Use $\{a\}\Rightarrow b$ to code an ordered pair of tokens. Pair a
+distinct constructor token with the index token of a variable,
+the pair of child keys of an arrow, or the body key of a universal,
+respectively. Use de Bruijn indices. Inversion by induction gives
+incomparable keys for different types. Their principal closures
+are the codes. Test a code by its key.
+
+For structural tags, a type variable reads its graph unchanged. For a compound collect the
+keys of all trees obtained by filling its free occurrences with closed
+trees whose keys occur in their assigned graphs, then take closure.
+Local indices stay literal. This is a finite-witness operation.
+On code inputs it gives exactly the substituted code. Reading a
+substituted subtree is equivalent to reading its key in that subtree's
+graph, by incomparability. Thus filling in two stages commutes with
+substitution, also for arbitrary graph inputs.
+
+Lower abstractions bind one graph, upper abstractions two, lower
+first. This applies to both kinds of binder. The preceding substitution
+facts and abstraction laws give both $\beta$ and both $\eta$ rules.
+For a record of two graphs use the function of a tag and a dummy
+argument which returns the union of the first field if $u_0$ is
+present and the second if $u_1$ is present. The two tags project
+the fields. Nest these records for $\rec$ with four fields. Use
+$\pair{w,x}=\rec(\co T,w,x,0)$ for trials, so it is always nonzero.
+Use $G$ returning $\rec$ of the four upper inputs, ignoring the lower
+ones. To implement $U_m$ require both $u_{m-1}$ and the marker key,
+then return the stated function of the handler. Each test uses
+positive finite information only. One may take the fixed arrow code
+\lean{PairLaw/Policy}{marked}.
+
+\paragraph{Accessible trees.}
+Use the two projections above as a mark field and a branch field.
+A graph is marked if its mark field contains $\ast$. Its children
+are all subgraphs of its branch field applied to any numerical tag
+and graph argument, provided it is marked. Let $\TT$ consist of
+graphs with no infinite child chain. This predicate is downward closed,
+contains $0$, and omits the full graph $\top$, which is its own child.
+Put $t_0=0$. Form $t_{n+1}$ with mark $[\{\ast\}]$ and constant
+branch value $t_n$ at every tag and input. These trees increase by
+inclusion and belong to $\TT$. Their union is its own child by
+monotonicity.
+
+\begin{lemma}\label{signal}
+At $A$ with $(B,D)=(\All,S)$, $W$ fails the refined test of $H A$.
+\end{lemma}
+\begin{proof}
+Supply a package at $Q A$ active only on tag 1. On maps $f,g$ it
+ignores its operation and returns a constant function with value
+$z(f,g)$. To construct $z$, exhaust the tokens by increasing finite
+lists $U_n$. Include $t_n$ in a union if, for every $a\in U_n$,
+\[
+         a\in f(g(\operatorname{const}[\{a\}]))\,0 .
+\]
+This is a finite-witness construction. With identity maps the union
+is the infinite tree. If a token fails, the union is bounded by a
+finite tree. The package passes $\base$ since the result test is
+total. For $\ext$, at tag 1 write $E$ for the common hidden predicate.
+The arrow premises give $g:\All\To E$ in $\base$, so $g(\top)\in E$.
+This is both tests on the hidden variable. The $\ext$ premise on
+$f$ therefore gives $f(g(\top))\in S$. If every test succeeded,
+then for every token $a$ the graph $\operatorname{const}[\{a\}]$
+returning the principal closure of $a$ on every input is contained
+in $\top$. Monotonicity twice puts $a$ in $f(g(\top))\,0$. This
+makes $f(g(\top))\,0=\top$, impossible since $0\in\TT$.
+Thus the result function maps $\TT$ into $\TT$. Other tags give zero.
+But $W$ uses two identities at tag 1 and returns the failing function.
+\end{proof}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{tlca} P. Urzyczyn.
+\href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Can recursive types be defined in system F?}
+TLCA Problem 17, submitted 1999, statement updated 2014.
+\bibitem{men} N. P. Mendler.
+\href{https://lics.siglog.org/1987/Mendler-RecursiveTypesandTy.html}{Recursive types and type constraints in second-order lambda calculus}.
+LICS 1987, pp.~30--36.
+\bibitem{su} Z. Sp\l awski and P. Urzyczyn.
+\href{https://doi.org/10.1145/317636.317789}{Type fixpoints: iteration vs.\ recursion}.
+ICFP 1999, pp.~102--113, \S\S2.4--2.5, Corollary 17.
+\href{\repo/blob/main/sources/icfp99.md}{Source notes and page references}.
+\bibitem{ru} L. R\'egnier and P. Urzyczyn.
+\href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}.
+IML report 29, 2001. ArXiv version, 2002, pp.~1--3.
+\end{thebibliography}
+\end{document}
