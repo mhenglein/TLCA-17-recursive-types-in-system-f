@@ -123,9 +123,19 @@ turn p[X] a into a new redex.
 **Candidates.** Work with raw terms, possibly open, up to renaming.
 The two rules preserve typing on typed terms. Every existing step
 persists under term and type substitution. In (3) the tag U and t
-are closed, p is a constant, and substituting in the index A on the
-left gives the same index on the right. Substitution acts inside obs
-and its index. The converse fails and will not be used.
+are closed. The letters p, b, e and the indexed e are rigid constants.
+For any type substitution σ the extra clauses are
+
+    R(A)σ       = R(Aσ)           b_A σ = b_(Aσ)
+    obs_A(x)σ   = obs_(Aσ)(xσ)    e_A σ = e_(Aσ).
+
+Term substitution enters only the argument of obs in these clauses.
+Both sides of (3) therefore change indices together. The converse
+to persistence fails and will not be used.
+
+The translation θ is needed only on terms without e or e_A. We
+do not translate (3) into a conversion. In the final descent we
+select the proper subterm a t, leaving the inert constant outside.
 
 Write SN for the terms strongly normalizing under these rules.
 A candidate is a subset of SN closed under reduction and containing
@@ -190,7 +200,9 @@ strictly decreases the first height. An argument step gives zero or
 more steps in the contractum, one at each copy, and decreases the
 second height. Use reduct closure, then neutral expansion at the
 redex. For a type abstraction fix a permitted pair, using a fresh
-binder for all term images. There are no tag steps. Induct just on
+binder for all term images. Apply the induction hypothesis to the
+body at this extended assignment, so its tests use the concrete
+tag even when it is U. There are no tag steps. Induct just on
 the contractum height. This uses persistence of existing steps only,
 never preservation of normality or candidate membership by substitution.
 
@@ -281,8 +293,9 @@ using neither e nor e_A. It may have extra parameters, for example
 binders around a subterm. We derive a contradiction.
 
 Introduce a fresh constant z:R(B) and a fresh copy p′, b′ of p, b.
-Translate z to C p′ and p′, b′ to a fresh free p′. Use **only** β
-and the test rule
+This is a separate test. Rule (3) is absent. No use of (5) is needed
+for its termination. Translate z to the displayed expanded term for
+C p′ and p′, b′ to a fresh free p′. Use **only** β and the test rule
 
     obs_B(z) → t′[B]                                              (7)
 
@@ -292,11 +305,12 @@ every direct observation of z must be B by typing. All free variables
 of B are kept as parameters, with bound names chosen fresh. Neither B
 nor z is substituted in the test.
 
-Translation respects β. Rule (7) preserves the translation up to
-the initial constructor and type contractions. Equivalently translate
-z from the outset to the expanded, β-normal body of C p′. Then (7)
-also maps to a β step. Strong normalization of the typed translation
-therefore suffices for termination. A normal result translates to
+Translation respects β. The left of (7) translates to a type
+application of the expanded constructor ΛA.λl.… to θB. Its one type
+contraction gives exactly the translation of the right side.
+Thus **every** step of this separate test maps to a β step. Strong
+normalization in ordinary System F proves termination here. A normal
+result translates to
 a β-normal term. Indeed z itself now translates to an introduction,
 but z has opaque type. It cannot occur as the function of an ordinary
 application. The only new redex it could cause is at obs_B(z), and

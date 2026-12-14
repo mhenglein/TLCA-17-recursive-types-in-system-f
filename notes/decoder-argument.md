@@ -8,7 +8,7 @@ Put P X = ∀Z.Z→X. At a fixed carrier T and constructor C, ask for a term-clo
 
 in fresh Y, j:P T→Y→Y and p:P T. The same h occurs twice on the right. The step j also sees the entire original input.
 
-**Status.** This is a necessary test of [full recursion](../research/problem.md). Below we consider one form of h for the [joint programs](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean). The question for unrestricted H at this constructor is open here.
+**Status.** This is a necessary test of [full recursion](../research/problem.md). Below we consider one form of h for the [joint programs](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean). A [separate proof](open-payload.md) now treats unrestricted H at this same constructor.
 
 ## Why (1) is necessary
 

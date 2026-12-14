@@ -52,7 +52,9 @@
 
 **One step with both inputs.** [Issue 94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) asks for h (C p) = j p (h (p[T→Y] h)) at the joint constructor. The iterator already computes the isolated call. [C088](research/claims/C088.md) rules out one uniform calculation with an independent binary function. [C089](research/claims/C089.md) treats the actual iterator when h t = I[P T→Y] k t (D t) for arbitrary k. Both are ordinary arguments. The second uses the fact that D (C p) reduces to a variable.
 
-**Next question for 17-AV.** Try h t = I[T→Y] k t t. Can normalizing k[X] f q (C p) at independent X and f rebuild the handler containing k? The earlier size bound may fail because C p is a term with binders. The case of arbitrary h is wider still.
+[C090](research/claims/C090.md) now excludes every h for this equation at Joint.make. It gives each opening of the iterator a type recording its permitted observation. A repeated call would contradict termination, unless the program could read a fresh payload through a fixed observation. The [ordinary proof](notes/open-payload.md) rules that out. Lean covers the first-map test and controls.
+
+**Next question for 17-AV.** [Issue 96](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/96) returns to the full equation. Allow the observer to choose its type after the child, with the first map changed as in the joint reader. Test any surrounding program that admits this description. It is unknown whether every constructor has such a description.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

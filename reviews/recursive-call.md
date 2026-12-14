@@ -42,6 +42,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#93](../research/claims/C087.md) | All carriers. The program receives the full step and selected answers about fresh h. | One step passes h to the payload. The answer is inaccessible this way. The actual call need not be fresh. |
 | [#95](../research/claims/C088.md) | A fresh F:T→T→Y at any T. | Supplying i:X→T as the identity at T defeats this uniform test. |
 | [#94](../research/claims/C089.md) | An actual iterator with result P T→Y at the joint constructor. | The last argument reduces to p. The substitution of C p is outside this proof. |
+| [#94, all h](../research/claims/C090.md) | Every h in Y,j at the exact joint constructor. | The fixed observation and the changed first map are specific to this constructor. |
 
 ### Fresh versus fixed answers
 
@@ -270,6 +271,18 @@ I compared both root statements against [C080](../research/claims/C080.md). The 
 **Lean reading.** The separate implementation review of [the five modules](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/998bc2e5418b1bff585ac382f9dca08ca3e62be0/formal/FrontierResearch/DelayedInput) found no mismatch. The reader checked the two legal tags, arbitrary candidates at a binder, structural lift and substitution, the concrete evaluation and the positive control with h visible. The full-step comparison permits arbitrarily many uses of the step. The type T may mention Y, though the example uses a distinct free type. This proof is independent of the syntax challenge.
 
 **Limit.** In the open comparison with g, take h = R[Y] g for any available R at the required type. A program containing R can ignore K and supply R[Y] g directly. This is why the fresh-function result cannot close the gap by substitution. Even the isolated step r (q[X→Y] r) has an implementation by the [joint iterator](../notes/finite-specialisation.md) alone. [#94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) tests the simultaneous use of j p.
+
+## The original payload and the actual call
+
+14 December 2026 · [First outline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94#issuecomment-7689157799) · [Released proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/5064b0232ad52c6fb24704be817650e4c32ab5aa) · [Integrated note](../notes/open-payload.md) · [Evidence](../results/recursive-call.md#the-original-payload-and-the-actual-call)
+
+**Normalization challenge.** One reader objected that p[X] a can acquire a root step when X becomes U. The judgment on an open neutral does not survive an arbitrary substitution. The proof reruns the induction on the body at the concrete permitted pair. It checks saturated p and b directly there. The preliminary induction uses only variable and opaque instances. It establishes membership of t at T, stronger than normalization of t alone. No candidate at U is assumed to accept every argument.
+
+**Two reductions.** The same reader asked for an interpretation of the inert constants and termination for the fresh copy. The two tests are separate. The first uses (3) to decrease a natural number. It translates only the inner subterm a t, with neither inert constant. No conversion law for (3) is used. The second has β and (7) alone. Translate the fresh constant z to the expanded constructor. Every step including (7) then maps to a System F β step. The integrated text gives the indexed substitution equations and fixes the constants as rigid.
+
+**Head challenge.** A second reader pointed out that the opaque value can be fed to a map and reach D without direct observation. This refutes a statement about all uses of the value. The comparison only needs the head of a final β-normal term. A map remaining at the head is the wrong variable. If it reduces, inspect what survives. For the required head b′ the next elimination after its two arguments must pass through obs at the fixed index. For the reader head p′ all four eliminations were present when introduced. Shortening can delete eliminations, never create them. Testing the first input of j with fresh Z,u,D,k forces the full spine before comparison.
+
+**Lean readback.** The fresh-map proof uses one valuation of term variables and tags. It changes the predicate for D. The old type is weakened across D, so the same value passes at both predicates. Allowing that type to be D makes the identity work, as the example checks. The isolated iterator comparison still contains both occurrences of the actual call. The step comparison uses a free recursive argument and both η rules. The rest of [C090](../research/claims/C090.md) is ordinary mathematics. No test forces an arbitrary constructor to have these two fields.
 
 ## The two diagonal tests
 

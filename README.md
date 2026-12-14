@@ -14,6 +14,8 @@
 
 ## What changed
 
+- [The original payload and the actual call](notes/open-payload.md) can each be recovered separately. At the joint constructor no program gives both to a free step when the payload itself receives the recursive function. [C090](research/claims/C090.md) is an ordinary proof. Lean checks the [map comparison](formal/FrontierResearch/OpenPayload/Relay.lean) and [controls](formal/FrontierResearch/OpenPayload/Controls.lean).
+
 - Two ordinary proofs test [a function given the same variable in both positions](notes/diagonal-argument.md) and [the actual iterator applied to the decoded input](notes/decoder-argument.md). The first takes a fresh function. The second concerns one form of program at the joint constructor. [Exact limits](research/claims/C089.md). Neither proof is in Lean.
 - [The payload can take the function itself](notes/delayed-input.md). Even with the full step, selected answers cannot replace a fresh function h in g[T] id h p. [Lean proof](formal/FrontierResearch/DelayedInput/Step.lean) · [Scope](research/claims/C087.md). The actual recursive call can depend on g.
 
