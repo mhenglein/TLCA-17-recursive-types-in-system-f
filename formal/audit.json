@@ -3981,6 +3981,48 @@
       "allowed_axioms": [
         "propext"
       ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.continuation_choices",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.continuation_binders",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.continuation_either",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.continuation_positive_sample",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.continuation_remaining",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext"
+      ]
     }
   ]
 }

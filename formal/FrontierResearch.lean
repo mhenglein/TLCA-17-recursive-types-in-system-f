@@ -1,3 +1,4 @@
+import FrontierResearch.PositiveRequests.Controls
 import FrontierResearch.CarrierAmplification.Controls
 import FrontierResearch.ArbitraryCarrier.Limit
 import FrontierResearch.PairedRange.Controls
@@ -3071,5 +3072,41 @@ theorem continuation_packages :
     Conv Joint.testD (var 0) ∧ Conv Joint.lhs Joint.rhs ∧
     Conv Binary.testD (var 0) ∧ Conv Binary.lhs Binary.rhs :=
   CarrierAmplification.Controls.packages
+
+open PositiveRequests FiniteSpecialisation.Relative Pure.Model in
+theorem continuation_choices {n e d b W s f} (h : Embeds 0 (T n) n e d)
+    (hb : CarrierAmplification.wide e d b) (m : CarrierAmplification.menu W e d)
+    (a : chooses W b s) (hf : ∀ i, Closed (f i)) :
+    Diagonal.holds W n Tags.initial (choose e b f) ↔
+    ∃ i, s i ∧ Diagonal.holds W n Tags.initial (f i) :=
+  anyPass h hb m a hf
+
+open PositiveRequests FiniteSpecialisation.Relative in
+theorem continuation_binders {n e d} (h : Embeds 0 (T n) n e d) :
+    (¬ easy n) ∧ ¬ CarrierAmplification.check true n :=
+  both h
+
+open PositiveRequests FiniteSpecialisation.Relative in
+theorem continuation_either {n : Ty} {c r} (o : n.ok 0)
+    (g : easy n ∨ CarrierAmplification.check true n)
+    (hc : Has 0 [] c (.arr (T n) n)) (hr : Has 0 [] r (Interaction.recursion n (T a))) :
+    ¬ Algebra.Law n c r :=
+  exclusion o g hc hr
+
+open PositiveRequests PositiveRequests.Controls FiniteSpecialisation.Relative in
+theorem continuation_positive_sample :
+    sample.ok 0 ∧ easy sample ∧ ¬ CarrierAmplification.check true sample ∧
+    ¬ Diagonal.bare sample ∧ ¬ Probes.allowed sample ∧
+    Has 0 [] PositiveRequests.Controls.make (.arr (T sample) sample) ∧
+    Has 0 [] recursor (Interaction.recursion sample (T a)) :=
+  ⟨shape.1,shape.2.1,shape.2.2.1,shape.2.2.2.1,shape.2.2.2.2,inhabited⟩
+
+open PositiveRequests FiniteSpecialisation in
+theorem continuation_remaining :
+    (¬ easy Joint.N) ∧ (¬ easy Binary.N) ∧
+    (¬ CarrierAmplification.check true Joint.N) ∧ (¬ CarrierAmplification.check true Binary.N) ∧
+    Conv Joint.testD (var 0) ∧ Conv Joint.lhs Joint.rhs ∧
+    Conv Binary.testD (var 0) ∧ Conv Binary.lhs Binary.rhs :=
+  PositiveRequests.Controls.packages
 
 end FrontierResearch.StageTests
