@@ -423,3 +423,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.payload_controls
 #print axioms FrontierResearch.StageTests.payload_isolated
 #print axioms FrontierResearch.StageTests.payload_step
+#print axioms FrontierResearch.StageTests.reply_substitution
+#print axioms FrontierResearch.StageTests.substituted_miss
+#print axioms FrontierResearch.StageTests.reply_inputs
+#print axioms FrontierResearch.StageTests.reply_controls

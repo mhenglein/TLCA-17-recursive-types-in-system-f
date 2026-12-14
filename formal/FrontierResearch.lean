@@ -1,3 +1,4 @@
+import FrontierResearch.SubstitutedReply.Controls
 import FrontierResearch.OpenPayload.Controls
 import FrontierResearch.DelayedInput.Controls
 import FrontierResearch.RestrictedStep.Controls
@@ -2877,5 +2878,32 @@ theorem payload_step :
     Has 1 ctx step (RAlg N atom) ∧ Has 1 ctx specialize atom ∧
     Has 1 ctx required atom ∧ Conv specialize required :=
   stepTest
+
+open SubstitutedReply in
+theorem reply_substitution (τ ρ ξ r m) :
+    Tags.val (SubstitutedReply.subst τ ρ m) ξ r = Tags.val m (labels τ ξ) (values ρ ξ r) :=
+  evaluate τ ρ ξ r m
+
+open SubstitutedReply FiniteSpecialisation in
+theorem substituted_miss {n Δ τ ρ m} (u : Inputs n Δ τ ρ)
+    (hm : Has 4 Layered.ΓD m (Joint.H a)) :
+    ¬ Conv (SubstitutedReply.subst τ ρ m) (var 0) :=
+  SubstitutedReply.miss u hm
+
+open SubstitutedReply FiniteSpecialisation in
+theorem reply_inputs :
+    Inputs 0 (rest I) (useTypes I) regular ∧
+    (∀ i t, Layered.ΓD[i]? = some t → Has 1 (target (rest a))
+      (SubstitutedReply.diagonal i) (onTy (useTypes a) t)) :=
+  ⟨exampleInputs, sameInputs⟩
+
+open SubstitutedReply FiniteSpecialisation in
+theorem reply_controls :
+    Has 4 Layered.ΓD Joint.Live.reply (Joint.H a) ∧
+    Has 1 (target (rest I)) apart (Joint.H a) ∧ Has 1 (target (rest I)) (var 0) (Joint.H a) ∧
+    ¬ Conv apart (var 0) ∧
+    Has 1 (target (rest a)) together (Joint.H a) ∧ Has 1 (target (rest a)) (var 0) (Joint.H a) ∧
+    Conv together (var 0) :=
+  SubstitutedReply.controls
 
 end FrontierResearch.StageTests
