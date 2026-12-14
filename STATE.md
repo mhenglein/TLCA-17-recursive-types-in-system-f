@@ -36,7 +36,9 @@
 
 [C079](research/claims/C079.md) fixes n to the bottom graph using [two typings of one lower argument](notes/bottom-child.md). Every original description remains available. The syntactic exclusion now covers newly bound type variables. A typed reply separates these two syntactic tests.
 
-**Next question for 17-AV.** For Wₖ(q) = q[k+1] id id ⊥, can we require one extension that passes at every predicate for D? [Issue 86](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/86) proposes using a family of lower assignments. This could restrict both maps between A and D. No argument excludes unrestricted use of h, other constructors or all representations yet.
+[C080](research/claims/C080.md) rules out **every** typed reply at a (n[D] m). A [common choice of the three later inputs](notes/all-predicates.md) has to work for all predicates at D. In particular a takes every closed graph into A. A single observation then contradicts the required behaviour of m, even if m uses the outer handler directly.
+
+**Next question for 17-AV.** [Issue 87](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/87) asks whether a request can combine several calls n[E] u at different types. [Focused branch checks](reviews/parallel-integration.md#the-live-constructor-after-74) cover E = Z and upper typing of the restricted surrounding term. One test must still cover all calls in the expression. This concerns one field of one constructor. Other constructors on N and arbitrary representations of P remain open.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

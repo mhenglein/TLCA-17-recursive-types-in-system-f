@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dbaad1e79ef5143c5b153bc23e688e30c99c3c58) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/79a6d26f637585d027557fbc238c6297750de8b0) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C079](../research/claims/C079.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C080](../research/claims/C080.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -335,6 +335,37 @@ b6b51d203d83f3000291a393d05ecea388b6d81223508144defbbffdffb216f1  notes/bottom-c
 ```
 
 The list gives the hash of the released note. After clarifications on substitution, the second view and the open step, the [integrated note](../notes/bottom-child.md) has SHA-256 `e68296c4e46f74f09b6e568e8ba000e19095162d1d65e175d5d79f15d9bce32b`. No formal files changed after the combined proof.
+
+### All replies at the indirect request
+
+I checked all fifteen SHA-256 hashes at the [#86 release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/86#issuecomment-7686694058) [aed6885](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/aed6885ae65cba302836cd6b68480d6368b29bf8). The [combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/79a6d26f637585d027557fbc238c6297750de8b0) adds eight root declarations, the exact audit entries and the guide. The hashes below refer to that revision. After review I expanded only the ordinary proof note among those files. Its final SHA-256 is `a15b7a26a7478c0ffa81ae840ce219100f1cd0923206b78477fc93999a083aec`. [Independent readings](../reviews/recursive-call.md#all-replies-at-the-indirect-request) · [Public checks and committed-source receipt](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
+
+PASS in the clean local clone advanced from [dbaad1e](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dbaad1e79ef5143c5b153bc23e688e30c99c3c58). In `formal/` with Lean 4.33.1 and `LEAN_NUM_THREADS=1` I ran `lake build +FrontierResearch`, `lake env lean -j1 AxiomAudit.lean` and `lake env leanchecker --fresh FrontierResearch`. The incremental build compiled the fourteen new modules and the root. The fresh kernel replay included all imports. The tree stayed clean.
+
+The [inventory](../formal/audit.json) matches **379** declarations. Two use no axioms, 12 use propext alone, 42 use propext and Quot.sound, and 323 also use Classical.choice. Of the eight additions, `shared_maps` uses the pair. The other seven use all three. There is no sorryAx. The two proofs share the upper test, the interpretation of the open law and the signal construction.
+
+In the focused draft Lean could not convert the branch of the predicate at the selected row in the proof for the two maps. The explicit equality `if_pos rfl` in [queryOK](../formal/FrontierResearch/AllPredicates/View.lean) now rewrites all three inputs. A different probe and the wrong identity proof were selected by short names. [Single](../formal/FrontierResearch/AllPredicates/Single.lean) uses `Cofinal.probe` and `Joins.ci` explicitly.
+
+```text
+1c318a8e81a22fc1cd81c670845fffa54334c86474d9320ec79b5915ac8ea94a  formal/FrontierResearch.lean
+d4370f80af70c2b4ecd279d9d340cf31300be5b3c9483b01c4a64c14aebf37f4  formal/AxiomAudit.lean
+9a81b14f4a7098c34d462c16c13cd7f0010c13845dc01365ea9d3ec70a7b937b  formal/audit.json
+4595ebf4ed20f1beffd2f0a878f9383b5c33cebd219452ab93fa114a664b52c7  formal/FrontierResearch/AllPredicates/Admission.lean
+bcfc80d69a2b7db3bd500fc441faaa74b82a399a3183273f48ca1b1ae929a5b3  formal/FrontierResearch/AllPredicates/Context.lean
+f1986acbcd5439149826ec851799d4ca02eaca46b82e6388e3d64f9e13666053  formal/FrontierResearch/AllPredicates/Control.lean
+aa4f1cd8e05451edbf38a08fce050bf58d7219af83c2e69962ce933565efe97d  formal/FrontierResearch/AllPredicates/Criterion.lean
+147a4b3a92617cf14af613857a4bb7256a50d17d6cc9edfd399e920aa65db40f  formal/FrontierResearch/AllPredicates/Exclusion.lean
+017e0de1465fbf3fac851c238ea3fbda0b4c50f58705a48d1cfcb4e477176755  formal/FrontierResearch/AllPredicates/Miss.lean
+c920764377cf3a81cfdb97ef77be636faac31d055845c7a563ee6deaf66d2039  formal/FrontierResearch/AllPredicates/Policy.lean
+00b63574db9e6ac706bae973d9ec9f919114f43c1ae843aae65bd1f8623619c5  formal/FrontierResearch/AllPredicates/Refine.lean
+c51ebe27b4f0c7b949abe6d58debd7a9775522da639a8f1bd8a47b8b577083ed  formal/FrontierResearch/AllPredicates/Rows.lean
+4a972f756e16db8f052c81521887aeb6da5b7591ff030120804a9c00cd5f94d3  formal/FrontierResearch/AllPredicates/Single.lean
+82e4b79c76677446d389e36a3a6a5596788fd3e173c0307fce375b02adfcd1cb  formal/FrontierResearch/AllPredicates/Sound.lean
+28934debcc37d947142e48d9cc6b3452011f4809412fdc04a6aa897b99942458  formal/FrontierResearch/AllPredicates/Transfer.lean
+61c04cd389bc6db6110a29759bac5db7587ee09f4fe2f8b97f1ccaede73d0973  formal/FrontierResearch/AllPredicates/Typing.lean
+c712ff0f9c50f7ff5128eb6650f0232a38cfa10c59143b9cf1428127a223f0e0  formal/FrontierResearch/AllPredicates/View.lean
+6b6077e0d3dae02bfa917402b9e05784fab679fe9957d62e8bad15c2a3457924  notes/all-predicates.md
+```
 
 ### Additional files outside the root
 

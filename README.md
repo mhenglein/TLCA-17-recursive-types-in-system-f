@@ -6,6 +6,8 @@
 
 [Detailed working paper (PDF)](output/pdf/one-test.pdf) · [Editable LaTeX](paper/one-test.tex) · [Proof map](formal/README.md) · [Independent review](reviews/retractions.md) · [Checks](results/retractions.md)
 
+**[Every reply in one constructor family fails the full recursion law](notes/all-predicates.md).** For P(X) = ∀Z.Z→X, changing the reply m in a (n[D] m) cannot repair the constructor. This includes replies that reuse the outer handler. Other constructors on the same type remain open. [Exact statement](research/claims/C080.md) · [Lean proof](formal/FrontierResearch/AllPredicates/Exclusion.lean) · [Proof with one observation](formal/FrontierResearch/AllPredicates/Single.lean).
+
 ## What changed
 
 - [Régnier and Urzyczyn](https://arxiv.org/pdf/cs/0212005#page=3) proposed testing P(X) = ∀B.B→X. We can store an arbitrary P(T) in a finite T and recover the original open variable. [The two types cannot be isomorphic](research/claims/C047.md). The examples refute Conjectures 1.1, 5.4 and 5.5 under [their definitions](sources/retractions.md).
