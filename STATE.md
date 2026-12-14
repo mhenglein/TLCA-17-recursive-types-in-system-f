@@ -50,7 +50,9 @@
 
 **The payload can take h.** [C087](research/claims/C087.md) gives the program full access to g but keeps h fresh. One step can pass h to the payload and then apply h to its result. All selected answers together cannot reproduce that expression. The proof uses [a test input available at a later stage](notes/delayed-input.md). Substituting an actual call for the fresh function may destroy this separation.
 
-**Next question for 17-AV.** [Issue 94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) tests H (C p) = j p (H (p[T→Y] H)) with H = R[Y] j for one open j at the joint constructor. Without j p the existing iterator suffices. The original p and both occurrences of H must be present together.
+**One step with both inputs.** [Issue 94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) asks for h (C p) = j p (h (p[T→Y] h)) at the joint constructor. The iterator already computes the isolated call. [C088](research/claims/C088.md) rules out one uniform calculation with an independent binary function. [C089](research/claims/C089.md) treats the actual iterator when h t = I[P T→Y] k t (D t) for arbitrary k. Both are ordinary arguments. The second uses the fact that D (C p) reduces to a variable.
+
+**Next question for 17-AV.** Try h t = I[T→Y] k t t. Can normalizing k[X] f q (C p) at independent X and f rebuild the handler containing k? The earlier size bound may fail because C p is a term with binders. The case of arbitrary h is wider still.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

@@ -40,6 +40,8 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#91](../research/claims/C085.md) | A full pair would have to preserve the actual call at x. | All selected answers alone cannot supply it. The argument assumes no separate access to g. |
 | [#92](../research/claims/C086.md) | At any carrier give the program access to g in one of three ways. | Constant and forward first maps fail. A reverse map restores g. A general recursor need not use either restriction. |
 | [#93](../research/claims/C087.md) | All carriers. The program receives the full step and selected answers about fresh h. | One step passes h to the payload. The answer is inaccessible this way. The actual call need not be fresh. |
+| [#95](../research/claims/C088.md) | A fresh F:T→T→Y at any T. | Supplying i:X→T as the identity at T defeats this uniform test. |
+| [#94](../research/claims/C089.md) | An actual iterator with result P T→Y at the joint constructor. | The last argument reduces to p. The substitution of C p is outside this proof. |
 
 ### Fresh versus fixed answers
 
@@ -268,6 +270,18 @@ I compared both root statements against [C080](../research/claims/C080.md). The 
 **Lean reading.** The separate implementation review of [the five modules](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/998bc2e5418b1bff585ac382f9dca08ca3e62be0/formal/FrontierResearch/DelayedInput) found no mismatch. The reader checked the two legal tags, arbitrary candidates at a binder, structural lift and substitution, the concrete evaluation and the positive control with h visible. The full-step comparison permits arbitrarily many uses of the step. The type T may mention Y, though the example uses a distinct free type. This proof is independent of the syntax challenge.
 
 **Limit.** In the open comparison with g, take h = R[Y] g for any available R at the required type. A program containing R can ignore K and supply R[Y] g directly. This is why the fresh-function result cannot close the gap by substitution. Even the isolated step r (q[X→Y] r) has an implementation by the [joint iterator](../notes/finite-specialisation.md) alone. [#94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) tests the simultaneous use of j p.
+
+## The two diagonal tests
+
+14 December 2026 · [#95](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/95#issuecomment-7688814409) · [#94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94#issuecomment-7688796316) · [Evidence](../results/recursive-call.md#the-two-diagonal-tests)
+
+**Fresh F.** A separate reader checked normalization before identification of the two payloads, both sorts of elimination and the two occurrences of the bound variable. The first argument of f is neutral at X and the second cannot shorten to that same variable at T. The map i in [the positive control](../notes/diagonal-argument.md#boundary) must become the identity. The proof gives no license to substitute an arbitrary compound F into a nonconversion.
+
+**Challenge.** A reader proposed deriving full recursion by defining j p y = g[T] id y p. The second argument of j has type Y. At this position g needs T→Y. I rejected the reduction. A different reader verified [the plain iterator control and fixed parent calculation](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94#issuecomment-7688734493). A failure of the latter alone gives no theorem for arbitrary kernels.
+
+**Actual iterator.** Two readers independently checked [the decoder argument](../notes/decoder-argument.md). One requested the origin of the same bound variable at both first type arguments. Comparing the free heads j and p forces the displayed occurrence of h. The new example shows why seeing both f and D at different arguments does not suffice. In this example q must be applied at X→X to receive the identity. The other reader checked the cases of a bare and applied f and asked that the count refer to the normalized k. The released proof now specifies both qualifications. I rechecked the extra seven nodes, the fourteen in the handler in addition to k, and the surviving projection of z[W r] in the [decoder](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean). The reduction of D (C p) to p is essential to the bound. Neither reader inferred the claim for arbitrary H.
+
+**Verification boundary.** [The normal-form comparison](../notes/diagonal-argument.md#normal-forms) uses the [cited metatheorems](../sources/child-transform.md#normal-forms). Neither ordinary result is among the 420 Lean exports. The existing Lean [joint equations](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean) fix the programs used by the second argument.
 
 ## Fresh field readings
 

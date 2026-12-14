@@ -3041,7 +3041,7 @@
       "status": "completed",
       "path": "research/approaches/A075.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C070",
         "C067"
@@ -3061,7 +3061,7 @@
       "status": "established",
       "path": "research/claims/C069.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A075",
         "C067"
@@ -3083,7 +3083,7 @@
       "status": "completed",
       "path": "research/approaches/A076.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C069"
       ],
@@ -3100,7 +3100,7 @@
       "status": "established",
       "path": "research/claims/C071.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A076"
       ],
@@ -3121,7 +3121,7 @@
       "status": "completed",
       "path": "research/approaches/A077.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C069",
         "C071"
@@ -3139,7 +3139,7 @@
       "status": "established",
       "path": "research/claims/C072.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A077"
       ],
@@ -3160,7 +3160,7 @@
       "status": "completed",
       "path": "research/approaches/A078.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C072"
       ],
@@ -3177,7 +3177,7 @@
       "status": "established",
       "path": "research/claims/C073.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A078"
       ],
@@ -3199,7 +3199,7 @@
       "status": "completed",
       "path": "research/approaches/A079.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C073"
       ],
@@ -3216,7 +3216,7 @@
       "status": "established",
       "path": "research/claims/C074.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A079",
         "C071"
@@ -3240,7 +3240,7 @@
       "status": "completed",
       "path": "research/approaches/A080.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C074"
       ],
@@ -3257,7 +3257,7 @@
       "status": "established",
       "path": "research/claims/C075.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A080",
         "C069"
@@ -3281,7 +3281,7 @@
       "status": "completed",
       "path": "research/approaches/A081.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C075"
       ],
@@ -3298,7 +3298,7 @@
       "status": "established",
       "path": "research/claims/C076.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A081",
         "C074"
@@ -3325,7 +3325,7 @@
       "status": "completed",
       "path": "research/approaches/A082.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C075",
         "C076"
@@ -3343,7 +3343,7 @@
       "status": "established",
       "path": "research/claims/C077.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A082",
         "C076"
@@ -3368,7 +3368,7 @@
       "status": "completed",
       "path": "research/approaches/A083.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C077",
         "C070"
@@ -3386,7 +3386,7 @@
       "status": "established",
       "path": "research/claims/C078.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A083",
         "C076",
@@ -3413,7 +3413,7 @@
       "status": "completed",
       "path": "research/approaches/A084.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C078",
         "C070"
@@ -3431,7 +3431,7 @@
       "status": "established",
       "path": "research/claims/C079.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A084",
         "C076",
@@ -3461,7 +3461,7 @@
       "status": "completed",
       "path": "research/approaches/A085.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C079",
         "C076",
@@ -3480,7 +3480,7 @@
       "status": "established",
       "path": "research/claims/C080.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A085",
         "C076",
@@ -3515,7 +3515,7 @@
       "status": "completed",
       "path": "research/approaches/A086.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C080"
       ],
@@ -3532,7 +3532,7 @@
       "status": "established",
       "path": "research/claims/C081.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A086",
         "C080"
@@ -3559,7 +3559,7 @@
       "status": "completed",
       "path": "research/approaches/A087.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C080",
         "C081"
@@ -3577,7 +3577,7 @@
       "status": "established",
       "path": "research/claims/C082.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A087",
         "C080",
@@ -3599,7 +3599,7 @@
       "status": "completed",
       "path": "research/approaches/A088.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C064"
       ],
@@ -3616,7 +3616,7 @@
       "status": "established",
       "path": "research/claims/C083.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A088",
         "C064"
@@ -3637,7 +3637,7 @@
       "status": "completed",
       "path": "research/approaches/A089.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C083"
       ],
@@ -3654,7 +3654,7 @@
       "status": "established",
       "path": "research/claims/C084.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A089",
         "C083"
@@ -3675,7 +3675,7 @@
       "status": "completed",
       "path": "research/approaches/A090.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C084",
         "C083"
@@ -3693,7 +3693,7 @@
       "status": "established",
       "path": "research/claims/C085.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A090",
         "C084",
@@ -3716,7 +3716,7 @@
       "status": "completed",
       "path": "research/approaches/A091.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C085",
         "C083"
@@ -3734,7 +3734,7 @@
       "status": "established",
       "path": "research/claims/C086.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A091",
         "C085",
@@ -3761,7 +3761,7 @@
       "status": "completed",
       "path": "research/approaches/A092.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "C083",
         "C084",
@@ -3780,7 +3780,7 @@
       "status": "established",
       "path": "research/claims/C087.md",
       "owner": "17-AV",
-      "next_step": "At the joint constructor, test one open step that receives p and the actual call on p applied to that call, as in issue 94.",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
       "depends_on": [
         "A092"
       ],
@@ -3790,6 +3790,82 @@
         "formal/FrontierResearch/DelayedInput/Payload.lean",
         "formal/FrontierResearch/DelayedInput/Step.lean",
         "formal/FrontierResearch/DelayedInput/Typing.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A093",
+      "title": "Pass an independent diagonal through an abstract kernel",
+      "status": "completed",
+      "path": "research/approaches/A093.md",
+      "owner": "17-AV",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
+      "depends_on": [
+        "C087"
+      ],
+      "evidence": [
+        "notes/diagonal-argument.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C088",
+      "title": "No uniform diagonal for a fresh two-argument function",
+      "status": "established",
+      "path": "research/claims/C088.md",
+      "owner": "17-AV",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
+      "depends_on": [
+        "A093"
+      ],
+      "evidence": [
+        "notes/diagonal-argument.md",
+        "sources/child-transform.md",
+        "paper/one-test.tex",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A094",
+      "title": "Apply the actual iterator to a decoded argument",
+      "status": "completed",
+      "path": "research/approaches/A094.md",
+      "owner": "17-AV",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
+      "depends_on": [
+        "C083",
+        "C087",
+        "C088"
+      ],
+      "evidence": [
+        "notes/decoder-argument.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C089",
+      "title": "An iterator applied to the decoded input fails the combined equation",
+      "status": "established",
+      "path": "research/claims/C089.md",
+      "owner": "17-AV",
+      "next_step": "At the joint constructor, can applying the kernel to C p recreate the iterator handler before substituting the recursive argument? See issue 94.",
+      "depends_on": [
+        "A094"
+      ],
+      "evidence": [
+        "notes/decoder-argument.md",
+        "notes/diagonal-argument.md",
+        "formal/FrontierResearch/FiniteSpecialisation/Joint.lean",
         "results/recursive-call.md"
       ],
       "reviews": [

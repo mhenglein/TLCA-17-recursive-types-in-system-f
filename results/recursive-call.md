@@ -504,6 +504,17 @@ add13b51ca1a839b87a01ad756cbe738816b4e3cdef5a6b8840541ca4cf92f41  notes/delayed-
 4d7b889abc948eeaf95fdee923f3bd6cba0024d874ed9b14e217f7cca7858528  formal/FrontierResearch/DelayedInput/Typing.lean
 ```
 
+### The two diagonal tests
+
+14 December 2026 · [#95](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/95#issuecomment-7688868228) · [#94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94#issuecomment-7688946882) · [Readings](../reviews/recursive-call.md#the-two-diagonal-tests) · [Main and CI](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+
+The [fresh-function comparison](../notes/diagonal-argument.md) and [decoded-argument comparison](../notes/decoder-argument.md) are ordinary proofs. The second uses the actual handler, the iterator and the decoder at [this joint revision](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/2341d62468402e660353cff62c0f1af43afe90fb/formal/FrontierResearch/FiniteSpecialisation/Joint.lean). The first uses the open-term comparison in Section 87. The combined integration checks the source digests below, the registry and index with `python3.12 scripts/research.py check`, whitespace and internal links. See #64 for the clean reproduction receipt. No changed Lean or article files. The previous [420-name replay](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/actions/runs/49219812690) applies only to the unchanged formal tree. No new formal check was run for these two ordinary proofs.
+
+```text
+e572431148bf6d6fe7f8ad7b8a88b32a75ff47fec0399e44cfccf2625ca9f23e  notes/diagonal-argument.md
+92bd956291369b69bd66e263b6ee8ac14764345d46ba6cb14100649b388a7620  notes/decoder-argument.md
+```
+
 ### Additional files outside the root
 
 From `formal/` after the main build, run
