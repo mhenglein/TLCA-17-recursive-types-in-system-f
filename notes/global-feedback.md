@@ -129,6 +129,77 @@ argument above is informal.
 
 At a constructor site assigning its witness w = v† would be circular.
 At a nonliteral pattern a:T† need not have the open operand type.
-The next test must use the fact that the first map is identity even
-after witness insertion. Can it recover the actual input at a constructor
-site without requiring the input itself as its own witness?
+This leaves the first map as the next test.
+
+## Can the first map carry a reverse map?
+
+Two tests following [bf53b95](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/bf53b95f09baf15301cac8301465b9a4d5ffce4d).
+Run `python3.12 -B experiments/global-feedback/keys.py` for the
+[open reductions](../experiments/global-feedback/keys.py).
+
+**Failed translation.** Adding A→X when a binder has form
+∀X.(X→A)→B with X absent from A would let us supply identity at the critical call.
+This can destroy even a closed pair of maps that splits on a variable.
+With O = ∀Z.Z and I = ∀Z.Z→Z, take i = ΛZ.λz:Z.z and
+
+    T = ∀X.(X→O)→O              V = ∀X.(X→I)→(X→O)→O
+    e t[X] j k = t[X] k         d v[X] k = v[X] (λx:X.i) k.
+
+Then d(e t) = t by βη. The proposed translation leaves O and I
+unchanged. Now V′ has the closed inhabitant ΛX.λw j k.k (w i).
+But t:T′ gives t[O] id id : O. A closed d′:V′→T′ would inhabit O,
+impossible by normalization. The two binders require different witnesses.
+
+## A uniform test using the identity
+
+Ask about one fixed positive body G(T) = ∀A.(∀X.(X→T)→A)→A.
+The occurrence of T crosses two domains. This is a test of the
+[full problem](../research/problem.md) separate from P alone.
+Full recursion for G implies a split d(e g) = g on a variable g:G(T)
+with e:G(T)→T and d:T→G(T). Use the constructor for e and the step
+ΛX.λj r q.ΛA.λs.q[A] (ΛZ.λf:Z→X.s[Z] (j ∘ f)) at result G(T).
+At j = id both η rules give the split.
+
+Take fresh L and either J(X) = L or J(X) = X→L. Put
+
+    D X = J(X)→X               M X = ∀Z.(D X→Z)→Z→Z
+    some w[Z] c z = c w        none[Z] c z = z.
+
+Insert M X as the extra argument at every ∀X in place of the earlier
+witness X. Insert these types raw, without translating M again. Supply
+none at compound operands and forward a variable's witness. Substitution
+preserves none, so the same reduction argument gives dᵐ(eᵐ g) = g.
+Rename all binders away from L. Now U = Tᵐ and the type of g is
+
+    ∀A.M A→(∀X.M X→(X→U)→A)→A.
+
+For j:X→U and a:J(U), write j⁎a = a for the reader and j⁎a = λx.a (j x)
+for the callback. Consider these terms.
+
+    request w[A] m s = s[U] (some w) id
+    store w = eᵐ (request w)
+    load t a = (dᵐ t)[U] none
+                 (ΛX.λm j.m[U] (λv:D X.j (v (j⁎a))) t).
+
+Thus load (store w) a = id (w (id⁎a)) = w a on fresh w:D U and a:J(U).
+This uses the identity both outside w and inside its callback.
+No added free term is needed. The same original T, e, d must work
+under both translations. The script checks the last reduction after
+the assumed split. It does not supply that split.
+
+**Falsification.** One fixed template passes the reader test for arbitrary L.
+
+    K B = ∀X.(X→B)→B
+    Q A = ∀B.(B→A)→(A→B)→K B→A
+    T₀  = ∀A.(Q A→A)→A.
+
+At U = T₀ᵐ the encoder passes some w at X = U to the marked K.
+The [two projections](finite-specialisation.md#open-reduction-and-falsification)
+recover w a by choosing the index a inside K. Here the available map
+is j:X→r for a fresh r. In the callback test a:U→L cannot take j x.
+Trying the whole input t = encode w gives exactly w (λx:U.a t).
+Every constant callback passes. A free callback fails by normal forms.
+
+This independently built pair defeats the reader test alone. The callback failure only
+rejects this choice of argument. Can one exclude recovery of the fresh
+child under a free callback for **every** T and translated pair?
