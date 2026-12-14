@@ -8,6 +8,8 @@
 
 [One proposed intermediate address fails](research/claims/C121.md) the trace test. Under a freshness condition, the address must preserve the entire set of earlier costs. Two alternatives pass the tests separately. Neither gives a program.
 
+**[The Church carrier fails for H](research/claims/C124.md).** Lean rules out every encoder and decoder pair on this carrier for the open split law. The proof also gives a necessary condition on arbitrary carriers. Other representations remain possible.
+
 **Interim results · 14 December 2026.** [C111](research/claims/C111.md) rules out all encoder and decoder pairs for H on the specific package of C110. [C112](research/claims/C112.md) shows that any proposed split must send tests arbitrarily far back through a stack. The weaker path condition alone cannot rule out a split. [Two decoders for one encoder](research/claims/C114.md) give different answers in the [linked test](research/claims/C113.md). The types differ in this example, leaving the required equal-type case open. [C115](research/claims/C115.md) shows that all admissible replacements force loss at matching types, while one replacement restores both unequal-type examples. The [boxed-constructor proof](supplements/proof.md) treats a weaker open equation. Other representations remain possible.
 
 For the reader P(X) = ∀Z.Z→X proposed by [Régnier and Urzyczyn](https://arxiv.org/abs/cs/0212005), one type supports both input recovery and iteration with the same constructor. **Lean now rules out full recursion for every constructor on that type.** [The exact statement](research/claims/C097.md) leaves other types open. The [proof map](notes/filtered-pairs.md) explains why testing one input twice works.
