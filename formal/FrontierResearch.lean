@@ -1,3 +1,4 @@
+import FrontierResearch.RestrictedStep.Controls
 import FrontierResearch.ActualAnswers.Controls
 import FrontierResearch.SelectedAnswers.Controls
 import FrontierResearch.LiteralTest.Control
@@ -2743,5 +2744,62 @@ theorem actual_controls :
     Conv ask chosen ∧ Has 1 (context N []) shown SelectedAnswers.Y ∧
     Conv shown (right Probes.control) ∧ ¬ Algebra.Law N make Probes.control :=
   ActualAnswers.controls
+
+open RestrictedStep in
+theorem restricted_head {t : Ty} {n Γ d m} (ok : safe d)
+    (hm : Has (n+1) (P (t.liftAt 0) :: Γ) m (body (t.liftAt 0) d SelectedAnswers.Y)) (h) :
+    ¬ Conv (offer (t.liftAt 0) d m) (head (t.liftAt 0) h) :=
+  noHead ok hm h
+
+open RestrictedStep in
+theorem restricted_direct {t : Ty} {n Γ d m} (ok : safe d)
+    (hm : Has (n+1) (P (t.liftAt 0) :: Γ) m (body (t.liftAt 0) d SelectedAnswers.Y)) {c r}
+    (through : Conv (app (Algebra.foldAt r) (app (Algebra.under c) (var 0)))
+      (offer (t.liftAt 0) d m)) : ¬ Algebra.Law t c r :=
+  RestrictedStep.direct ok hm through
+
+open RestrictedStep in
+theorem restricted_constructor {n t c r d m Γ}
+    (hr : Has n [] r (RType t)) (ok : safe d)
+    (hm : Has (n+1) (P (Ty.liftAt 0 t) :: Γ) m (consumer (t.liftAt 0) d))
+    (e : Conv (app (Algebra.foldAt r) (app (Algebra.under c) (var 0)))
+      (useSelected r m (t.liftAt 0) d)) : ¬ Algebra.Law t c r :=
+  onConstructor hr ok hm e
+
+open RestrictedStep in
+theorem restricted_answer {n t c r m Γ d} (hc : Has n [] c (.arr (P t) t))
+    (hr : Has n [] r (RType t)) (law : Algebra.Law t c r) (ok : safe d)
+    (hm : Has (n+1) (t.liftAt 0 :: P (t.liftAt 0) :: Γ) m (consumer (t.liftAt 0) d)) :
+    ¬ Conv (recover r m (t.liftAt 0) d) (ActualAnswers.right r) :=
+  RestrictedStep.impossible hc hr law ok hm
+
+open RestrictedStep in
+theorem restricted_type {n t r m Γ d} (ht : Ty.ok n t) (hr : Has n [] r (RType t))
+    (hm : Has (n+1) (P (t.liftAt 0) :: Γ) m (consumer (t.liftAt 0) d)) :
+    let u := t.liftAt 0
+    let Δ := P u :: RAlg u SelectedAnswers.Y :: Γ
+    Has (n+1) Δ (useSelected r m u d) SelectedAnswers.Y ∧
+    Has (n+1) Δ (head u (Algebra.foldAt r)) SelectedAnswers.Y :=
+  RestrictedStep.typed ht hr hm
+
+open RestrictedStep in
+theorem restore_step {n u} (hu : Ty.ok (n+1) u) (Γ) :
+    Has (n+1) (RAlg u SelectedAnswers.Y :: Γ) (view u .both) (access u .both) ∧
+    Has (n+1) (RAlg u SelectedAnswers.Y :: Γ) (restore u (view u .both)) (RAlg u SelectedAnswers.Y) ∧
+    Conv (restore u (view u .both)) (var 0) :=
+  ⟨viewTyped hu _ _,restoreTyped hu (viewTyped hu _ _),restored u⟩
+
+open RestrictedStep in
+theorem restricted_examples :
+    Has 1 [P I] constantRequest (consumer I .constant) ∧
+    Has 1 [.var 0] pairRequest (request Pair .forward) ∧
+    Has 1 [.var 0,.var 0] applied Pair ∧ Has 1 [.var 0,.var 0] packed Pair ∧
+    Conv applied packed :=
+  ⟨constantTyped,RestrictedStep.pack⟩
+
+open RestrictedStep in
+theorem identity_fails (t) : ¬ (V t).holds
+    (Tags.ap (Tags.ap (Tags.ap (Tags.ap step Tags.bot) Joins.identity) Tags.bot) pulse) :=
+  badIdentity t
 
 end FrontierResearch.StageTests

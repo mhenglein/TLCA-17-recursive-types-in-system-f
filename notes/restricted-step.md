@@ -1,0 +1,83 @@
+# How a step can receive its first map
+
+14 December 2026 · 17-AV · [Issue 92](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/92) · [Base](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/7e1c482b351c7487b661c41dd2183e0b6b2bceb7)
+
+**Result.** A program may query the step any number of times. If it must build the first map through the polymorphic argument below, it cannot reproduce even the right side of the open rule. Giving it a reverse map as well allows it to recover the entire step. The obstruction concerns the way the program uses its step. We have no argument that every possible recursor has this restriction.
+
+## Interfaces and statements
+
+Take any System F type T and a fresh Y. Put P X = ∀Z.Z→X. The original step is a variable
+
+    g : ∀X.(X→T)→(X→Y)→P X→Y.
+
+Consider three ways to use g. In each case the step is still instantiated at an arbitrary X. The first argument to the new operation has the indicated type. All the remaining arguments are unchanged.
+
+    constant    b : T
+                K₀[X] b = g[X] (λ_:X.b)
+
+    forward     a : ∀Z.(X→Z)→Z→T
+                K₁[X] a = g[X] (a[X] id)
+
+    both        a : ∀Z.(X→Z)→(Z→X)→Z→T
+                K₂[X] a = g[X] (a[X] id id)
+
+Write Aᵢ for the full type of Kᵢ, with X bound on the outside. In particular A₁ is ∀X.(∀Z.(X→Z)→Z→T)→(X→Y)→P X→Y. In Lean these are [access and view](../formal/FrontierResearch/RestrictedStep/Interface.lean). Take any additional context Γ. In each statement g is fresh for the proposed program.
+
+**Theorem 1.** For i = 0 or 1, any m:Aᵢ→Y in p:P T,Γ and any h:T→Y in p:P T,g,Γ satisfy
+
+    m Kᵢ ≠βη g[T] id h p.
+
+Thus no full recursor can implement its left side R[Y] g (C p) through such an m, even if this implementation need only work on constructor inputs. The comparison allows h itself to use g. It does not assume any recursion law. [Lean proof](../formal/FrontierResearch/RestrictedStep/Head.lean)
+
+**Theorem 2.** Let Sel = ∀X.P X→X. Suppose a term-closed pair C,R satisfies the [open law](../formal/FrontierResearch/Algebra/Law.lean). Put H = R[Y] g and S = λu:Sel.H (u[T] p). For i = 0 or 1 take m:Aᵢ→(Sel→Y)→Y. Then
+
+- m Kᵢ S ≠βη H (C p) when m has context p:P T,Γ.
+- m Kᵢ S ≠βη H x when m has context x:T,p:P T,Γ and x is a fresh variable.
+
+The first assertion uses the very same p in both occurrences. The second allows x to vary independently of p. This extends the [result with the step hidden](actual-answers.md). [Lean proof](../formal/FrontierResearch/RestrictedStep/Answers.lean) · [Typing](../formal/FrontierResearch/RestrictedStep/Typing.lean)
+
+**Theorem 3.** From K₂ one can recover g by βη conversion for every T. Given f:X→T, use
+
+    a_f = ΛZ.λi:X→Z.λd:Z→X.λz:Z.f (d z).
+
+Then a_f[X] id id reduces to λz:X.f z. Term η gives f. Hence ΛX.λf:X→T.K₂[X] a_f converts to g by term and type η. This proof uses the two identity arguments at the same X. [Lean proof](../formal/FrontierResearch/RestrictedStep/Reverse.lean)
+
+## A forward map that uses its argument
+
+Take T = ∀B.(∀W.W→W→B)→B, the usual encoding of a pair of elements of a common hidden type. For fixed x:X let
+
+    a = ΛZ.λi:X→Z.λz:Z.ΛB.λk:∀W.W→W→B.k[Z] (i x) z.
+
+Then a[X] id z converts to ΛB.λk.k[X] x z. Both x and z occur in the resulting pair. The constant map at b is obtained separately by taking a = ΛZ.λi:X→Z.λz:Z.b. The [controls](../formal/FrontierResearch/RestrictedStep/Controls.lean) check the pair, an actual consumer at I = ∀Z.Z→Z, a free result variable and an arrow with a negative universal.
+
+## Proof of Theorems 1 and 2
+
+Use the [graph interpretation](../formal/FrontierResearch/Tags/Typing.lean) with a single legal tag, zero. Every type variable has tag zero and every compound has the same tag. Code zero is the empty graph ⊥. The predicate at a universal instance can still be *any* predicate containing ⊥. At an arrow the test is on closed graph inputs passing its domain predicate. Here closed means closed under entailment of tokens.
+
+Give all original type variables the predicate {⊥}. Write V for the interpretation of T in this assignment. Extend the assignment by giving Y the predicate V. Weakening T across Y or later variables preserves V. Give the variables of Γ the graph ⊥. We use [soundness of conversion](../formal/FrontierResearch/Tags/Conversion.lean) at closed graph values. The step g need not itself pass the interpretation of its type.
+
+### The distinguishing input
+
+Write G for the principal graph of the ground token. Applying G to ⊥ gives G again because the ground token is equivalent to an arrow with no argument requirements and ground result. G fails V for **every T**. At a free variable the assigned predicate contains only ⊥. At an arrow test on ⊥ and use induction on the codomain. At a universal choose the singleton predicate {⊥} at zero, preserving the assignment, and use induction on the body.
+
+Let w be the [principal graph](../formal/FrontierResearch/RestrictedStep/Pulse.lean) generated by a token that asks for token 0 on its first argument and nothing on the second, then gives ground. It passes at P U for any U and any assignment. The first supplied code is ⊥, so the first test always fails to fire. At the external code 1 and argument ⊥ it yields G. In particular, w passes even at P X when X is given {⊥}.
+
+Use as g the [closed observation step](../formal/FrontierResearch/Algebra/Step.lean) that, on the first map f, second map h and payload q, returns f applied to q observed at code 1 and ⊥. The output map in that construction is the identity. This step ignores h. Code 1 is used only inside this graph operation. No typed instantiation in the one-tag world is assigned code 1.
+
+### The step made available to the program
+
+For K₀, applying the constant function at a passing b to any closed graph returns b. For K₁, suppose a passes its universal test. At the tag zero of X, choose the **total** predicate at Z. The identity carries every passing X value into that predicate. Thus a[X] id returns a value in V on every closed input, including an observation of q that may fail the predicate at X. All four inputs of the step and the observation are closed by graph application and abstraction. This proves that K₀ and K₁ pass their full types for all choices of X. [Precise argument](../formal/FrontierResearch/RestrictedStep/Pass.lean)
+
+Take p = w. By typing, m Kᵢ in Theorem 1 belongs to V. This applies to nested uses and to choices depending on earlier answers. But g[T] id h p gives G. The ground test therefore proves Theorem 1. In particular a single unrestricted first map id can invalidate this proof of membership. In K₂ the reverse identity need not take the total predicate into the one for X.
+
+### The actual call
+
+By the [full open equation evaluated at two inputs](../formal/FrontierResearch/RestrictedStep/Pulse.lean), H (C ⊥) = ⊥ and H (C w) = G in the model. Since R has no free term inputs, these equations use the same H. By monotonicity H ⊥ = ⊥. This does not use the typing theorem for R at the chosen g.
+
+Every passing u:Sel gives ⊥ on w at the tag of T. Indeed choose {⊥} at the selector's bound variable. Then w passes at its domain and the result must be ⊥. Consequently S passes Sel→Y at p = w. Typing m gives m Kᵢ S in V, whereas H (C w) = G. This proves the first part of Theorem 2.
+
+For the second part choose x = C w and p = ⊥. The constructor is typed and term-closed, so C w passes at T. Every passing selector gives ⊥ on ⊥. Thus S again passes, while H x = G. This proves the remaining assertion.
+
+## Limit
+
+The program has no independent copy of g. A general implementation can retain g, or supply a first map whose action on arbitrary graphs is unconstrained by V. For example, at X = T→T the map λz:T→T.z x is well typed. A passing q can return an arbitrary closed function on the external observation while giving bottom at tag zero. Such a function need not send x into V. This is a failure of the argument for unrestricted first maps. It gives no full implementation of recursion.

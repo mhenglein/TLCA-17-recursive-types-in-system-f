@@ -405,3 +405,11 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.actual_typing
 #print axioms FrontierResearch.StageTests.actual_visible
 #print axioms FrontierResearch.StageTests.actual_controls
+#print axioms FrontierResearch.StageTests.restricted_head
+#print axioms FrontierResearch.StageTests.restricted_direct
+#print axioms FrontierResearch.StageTests.restricted_constructor
+#print axioms FrontierResearch.StageTests.restricted_answer
+#print axioms FrontierResearch.StageTests.restricted_type
+#print axioms FrontierResearch.StageTests.restore_step
+#print axioms FrontierResearch.StageTests.restricted_examples
+#print axioms FrontierResearch.StageTests.identity_fails
