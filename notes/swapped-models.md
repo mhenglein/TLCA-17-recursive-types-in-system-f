@@ -51,3 +51,53 @@ The first-map test gives more than the planned transfer. Given two lower plans a
 Specialize to the two plans of height n whose initial bits differ, with the left subtree always the plan of height n−1 with initial bit false and the right subtree always the one with initial bit true. These plans differ only at the root. Compare top membership under assignments obtained by interchanging both branches recursively at every address, i.e. complementing every letter of every address. At a universal the two choices correspond bijectively, at an arrow a difference can descend either to its codomain or to one of its domain conditions. For the latter match each address with its complement. This keeps the assignment correspondence at the new level. A difference cannot stop before height zero.
 
 For any bound m ≥ 1, take n larger than m times the maximum number of arrow domains on any path through T. At some arrow a passing argument on one side fails at an address of length > m on the other. At this address the passing side also passes, and both plans have the same subtree. At the complementary address the passing side passes with the failing assignment but the opposite subtree. Thus the very same closed graph on a proper domain passes at two opposite corners of a table of plans versus assignments and fails at a third. The two assignments can differ only because of an earlier choice at the zero tag. Any private selection projects to total after two steps. The desired result should exhibit both the size of this jump and the failure of this rectangular implication, rather than merely the possibility of jumping.
+
+## What is established
+
+The [public theorems](../formal/FrontierResearch.lean) beginning with `swapped_` are Lean results. They give a necessary condition for arbitrary closed T and precise counterexamples to the first attempted proof. The condition uses the same encoder at all heights. There is no general impossibility theorem here.
+
+### Where the observations live
+
+The [row model](../formal/FrontierResearch/SwappedModels/Row.lean) uses one graph per natural number. Component n of an application feeds the graph at n the arguments at n,n−1,…,0 in this order. Abstraction curries those arguments. Evaluation at a prefix supplies bottom for unused coordinates. [Dependence on that prefix](../formal/FrontierResearch/SwappedModels/Meaning.lean) and [conversion](../formal/FrontierResearch/SwappedModels/Sound.lean) justify this convention even on free terms. Both η rules are sound.
+
+A plan W specifies at each bit string the candidate permitted there at the private tag. A candidate is itself a tree of predicates containing bottom. At height n, a path p of length at most n tests coordinate n−|p|. A local variable looks up the predicate at the current root. An arrow tests all valid rows with **every** domain condition at the current root and below. Its output is tested just at the current root. A universal accepts the all-bottom tag with arbitrary candidate or a private tag with just one choice. The latter tag is nonzero only at the current coordinate. Consequently every permitted type argument is permitted below. The full interpretation repeats the current test at every descendant with the shifted plan and assignments.
+
+The [substitution proof](../formal/FrontierResearch/SwappedModels/Typing.lean) gives a tree at a compound operand, including the interpretation of that operand under every projection. The numerical tag there is all bottom. There is no restriction on syntactic instantiation. Let J(n,W,t) denote the top predicate in the initial environment of all total predicates. A typed split preserves and reflects whole membership on valid rows by applying the decoder and using conversion. On a graph placed just at n, with bottom elsewhere, this gives an equivalence of **top** membership. The lower components of the encoded graph already pass since the input is bottom on each of those prefixes. This isolated-input qualification matters.
+
+### Any two lower tests
+
+Use arbitrary lower plans R₀,R₁ at height n and arbitrary candidates Q₀,Q₁ on individual graphs. Give the private choice at height n+1 the two child predicates Q₀,Q₁ and total below. At its own root it excludes the graph
+
+    kₙ[X] j r p = (j applied to the bottom tuple) at coordinate n.
+
+This graph acts at height n. It is nonbottom, for instance on a constant first map. At the child b it passes the H handler test exactly when **every closed member** of J(n,Rᵦ,T) belongs to Qᵦ. For sufficiency, the first map can be used on the bottom tuple. For necessity, its top can return any such member constantly. Use bottom below, which passes at all remaining tests. Both r and p can be bottom. This is the place where the first map into T is used.
+
+The probe at height n+1 returns its supplied handler's component n at the private tag and bottom at zero. It fails exactly when both inclusions hold, since then the handler consisting of kₙ alone at coordinate n passes. Conversely any legal handler giving the excluded graph must pass both tests with exactly that component. Apply top reflection to the probe. Thus [one graph](../formal/FrontierResearch/SwappedModels/Reflect.lean) at T detects failure of either inclusion, **uniformly** over both plans and predicates.
+
+### A bit at an arbitrary distance
+
+At height zero either use total or use bottom-only at the private tag according to one bit. [One graph for any closed T](../formal/FrontierResearch/SwappedModels/Initial.lean) reads this bit by the result-path construction above. At height n+1 use the encoded probe. At the side b chosen by the current bit, exclude just the graph at the previous height. Leave the other predicate total. The previous graph is nonbottom since it must fail on the all-false tree. The two-inclusion equivalence therefore reads the answer from side b. [Induction](../formal/FrontierResearch/SwappedModels/Pointer.lean) works for every height and all bit assignments simultaneously. The graph at a positive height is the encoder applied to the new probe, independent of the bits. The induction chooses the policies, not a sequence of syntactic data supplied to the encoder.
+
+### Actual jumps and the weaker path condition
+
+Let d(T) count the largest number of arrow domains entered along a path. In the two special plans in [Exchange](../formal/FrontierResearch/SwappedModels/Exchange.lean), changing the initial bit changes the answer, with the same child policies on both sides. Exchange a candidate by complementing **every** letter of the path to each of its predicates. This interchanges the root choices, including the free numerical label. Above height zero the [failure trace](../formal/FrontierResearch/SwappedModels/Trace.lean) has the following possible steps.
+
+* At a binder take the actual failing choice and the exchanged candidate in the passing test. Apply the same raw type argument.
+* At an arrow take an actual passing argument in the failing test, on which the output fails. When that argument also passes on the other side, continue at the result.
+* Otherwise follow an address p where the argument fails in the opposite domain. Its test at the complementary address on the passing side uses the same graph component. Exchange therefore relates the two new assignments. This step consumes |p| units of height and enters a proper domain.
+
+Variables cannot separate the tests at the current root. Consequently n > m d(T) forces a domain step of length > m. The inductive Trace records the prior differences, inputs and failing outputs leading to this step. It is a trace of semantic membership tests, not an evaluation trace of a syntactic term.
+
+For m ≥ 1 the [projected result](../formal/FrontierResearch/SwappedModels/Rectangle.lean) records a particular obstacle at that domain. With local height h, bit j, assignments σ,τ and graph z, the observed conditions are
+
+    pass at (!j, exchange σ, z)
+    pass at ( j, τ,          z)
+    fail at ( j, σ,          z).
+
+The first line uses the complement of p. The second uses p itself, since both parent plans have the same subtree at every nonempty address. Thus the rectangle uses **exchanged coordinates** for the opposite row. The first and third raw assignments need not be identical. Some free variable of the domain has different projections under σ and τ. It came from an earlier **zero** choice because all private choices are total below their two immediate children. This accounting of tags and domains is weaker than the trace, since it forgets the preceding failing observations.
+
+### Falsification tests
+
+[Control](../formal/FrontierResearch/SwappedModels/Control.lean) proves the open counterexample described earlier, using these very same two plans. It also checks the weaker path condition at ∀Y.(∀B.B→Y)→Y for every jump bound. C100 excludes every H split at that type. [Readers](../formal/FrontierResearch/SwappedModels/Readers.lean) checks the path condition in both actual packages Joint.N and Binary.N. At their common two-way field choose the private-tag graph returning g ⊥ using g:Y→B, with the other arguments ignored. At a leaf with both assigned predicates bottom-only it returns bottom. At a leaf with both total there is no constraint. At a leaf with Y bottom-only but B total take g constantly nonbottom. This detects the assignment change across the entire jump. These controls supply no trace starting at an encoded probe.
+
+Can one transfer a failure while retaining precisely the observations the decoder needs from an actual encoder output? Such a result would have to use the linked root and intermediate tests. A general prohibition on long jumps is false.
