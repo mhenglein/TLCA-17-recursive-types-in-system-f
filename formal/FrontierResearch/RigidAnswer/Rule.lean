@@ -4,7 +4,7 @@ import FrontierResearch.RigidAnswer.Atomic
 for any payload. This uses the recording test of ArbitraryCarrier. -/
 namespace F17.RigidAnswer.Polarity
 open Pure.Model Diagonal
-open Tags (Can ap bot cb cp closedAp initial)
+open Tags (Can ap bot cb cp closedAp)
 open ArbitraryCarrier (iterator iterLaw proposal entry proposalClosed recStep iterStep
   recClosed iterClosed runRec runIter rejected)
 open Joins (identity ci)
@@ -69,16 +69,16 @@ theorem iterRecords (p : Atom b) (law : iterLaw n c r) {s} (cs : Closed s) :
   rw [fr,lift,tn,runIter _ (show Closed (code _) from cp _) (callClosed _ _ _) cb] at e
   exact e
 
-theorem prepare (hc : Has k [] c (.arr a n)) (g : ProperSubtree.positive true n) (r : Tm) :
+theorem prepare (hc : Has k [] c (.arr a n)) (g : testable true 0 n) (r : Tm) :
     ∃ b, Atom b ∧ sizeOf r < sizeOf b ∧
-      holds (menu b) n initial (startAt b c) ∧
+      holds (menu b) n total (startAt b c) ∧
       ∀ q, menu b (label b n) q → q.holds (startAt b c) := by
   obtain ⟨b,p,d⟩ := existsAtom (sizeOf n + sizeOf c + sizeOf r)
   have h := program p (by omega) hc bot cb (basic _ _ _)
   exact ⟨b,p,by omega,h,fun _ => allChoices p (by omega) g h⟩
 
-theorem negativeRequired (hc : Has k [] c (.arr a n)) (hr : Has k [] r (recursion n f))
-    (law : Algebra.Law n c r) : ¬ ProperSubtree.positive true n := by
+theorem activeRequired (hc : Has k [] c (.arr a n)) (hr : Has k [] r (recursion n f))
+    (law : Algebra.Law n c r) : ¬ testable true 0 n := by
   intro g
   obtain ⟨b,p,d,h,all⟩ := prepare hc g r
   let w := startAt b c
@@ -96,8 +96,8 @@ theorem negativeRequired (hc : Has k [] c (.arr a n)) (hr : Has k [] r (recursio
     exact bad (loop ▸ use w (startClosed b c) (all _ v) : Y.holds _)
   exact pass _ _ _ _ (records p law cs) rfl
 
-theorem iteratorNegative (hc : Has k [] c (.arr a n)) (hr : Has k [] r (iterator n f))
-    (law : iterLaw n c r) : ¬ ProperSubtree.positive true n := by
+theorem iteratorActive (hc : Has k [] c (.arr a n)) (hr : Has k [] r (iterator n f))
+    (law : iterLaw n c r) : ¬ testable true 0 n := by
   intro g
   obtain ⟨b,p,d,h,all⟩ := prepare hc g r
   let w := startAt b c
@@ -114,5 +114,13 @@ theorem iteratorNegative (hc : Has k [] c (.arr a n)) (hr : Has k [] r (iterator
     obtain ⟨rfl,_,rfl,loop⟩ := rejected.mp bad
     exact bad (loop ▸ use w (startClosed b c) (all _ v) : Y.holds _)
   exact pass _ _ _ _ (iterRecords p law cs) rfl
+
+theorem negativeRequired (hc : Has k [] c (.arr a n)) (hr : Has k [] r (recursion n f))
+    (law : Algebra.Law n c r) : ¬ ProperSubtree.positive true n :=
+  fun g => activeRequired hc hr law (positive g 0)
+
+theorem iteratorNegative (hc : Has k [] c (.arr a n)) (hr : Has k [] r (iterator n f))
+    (law : iterLaw n c r) : ¬ ProperSubtree.positive true n :=
+  fun g => iteratorActive hc hr law (positive g 0)
 
 end F17.RigidAnswer.Polarity
