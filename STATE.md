@@ -40,7 +40,13 @@
 
 [C081](research/claims/C081.md) covers any finite tree of term applications combining whole calls n[E] u with terms that omit n and literal instantiation at N. The same test works when Z and D have the same tag. [C082](research/claims/C082.md) shows that passing one closed term containing a literal instance already implies admission of the output for this policy. Individual literal instances can still be harmless.
 
-**Next question for 17-AV.** [Issue 89](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/89) asks whether the [joint constructor](notes/finite-specialisation.md#follow-up-the-same-constructor-supports-recovery-and-iteration) can return the same recursive call at every child chosen by a polymorphic selector. The proposed step takes a function from selectors to answers. The original step takes an unrestricted function from children to answers. [C064](research/claims/C064.md) rules out the latter for this constructor. Other constructors on N and arbitrary representations of P remain open.
+[C083](research/claims/C083.md) gives the joint constructor an exact recursive call at each child selected by a polymorphic program, with the identity and payload unchanged. [C064](research/claims/C064.md) excludes the unrestricted step for that same constructor. No selector can return an arbitrary fresh child x from variable p at any carrier.
+
+[C084](research/claims/C084.md) strengthens the latter obstruction. Even an arbitrary typed program given all selected answers at p cannot return h x when h is a fresh variable accessible only through these answers. This result allows any selector body.
+
+[C085](research/claims/C085.md) covers the actual function R[Y] g of any putative full pair. The step g must be hidden except through the selected answers. If g is available directly the program can form R[Y] g itself. This is a necessary condition, with no general exclusion of carriers or constructors.
+
+**Next question for 17-AV.** [Issue 92](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/92) allows access to g with arbitrary constant first maps. Test whether this still forces a contradiction by taking the answer predicate to be the interpretation of T.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

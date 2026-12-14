@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/ebc46d3dbc86a7e9bd9eb064bfa07a8e09e1f973) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dd9cc72fb93cba81430b19b20b81757f95af501c) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C082](../research/claims/C082.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C085](../research/claims/C085.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -415,6 +415,50 @@ a4eafc89a733f459aec525631afecaf1fb84a09c6e6ee2b4d2d15aed085730b3  notes/literal-
 adaba7c6a4e585c25e4e6ea7929d2e5cb68a2dd8e6784865c7f4f72f18a6b59c  formal/FrontierResearch/LiteralTest/Control.lean
 65cd81c29d5b1eb8cc3b68a207d6280d6c6e8eb13c203909f3967e9ba3b4b135  formal/FrontierResearch/LiteralTest/Equivalence.lean
 6443c50b485cf305a62678cf1905b202ff08724d0241c77a1a25d874f347db31  formal/FrontierResearch/LiteralTest/Term.lean
+```
+
+### Selected children and answers
+
+[Release #89](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/89#issuecomment-7687650135) at [55bc118](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/55bc118012fd8e01bcfcec2f964762b367ea6a41) · [Release #90](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/90#issuecomment-7687709573) at [10098f3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/10098f33a5a82b5e0cceaa2ee8be7b2632cfa3f9) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/90c56d4832f5af43b830ed5002ee1d58abe4c8f3) · [Review](../reviews/recursive-call.md#selected-children-and-answers) · [CI and public verification](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
+
+PASS on Lean 4.33.1 in a clean local clone advanced from [ebc46d3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/ebc46d3dbc86a7e9bd9eb064bfa07a8e09e1f973) using `LEAN_NUM_THREADS=1`. I verified all eight release digests. In `formal/` the incremental `lake build +FrontierResearch` compiled six new modules. In the [first combined root](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/2792b40c0cd9482fbdaeffed4e275d12752ba67b), the name `diagonal` resolved to the existing descent theorem. The corrected export specifies `SelectedCalls.diagonal`. Rebuilding the root succeeded. The sources of the six modules did not change.
+
+I ran `lake env lean -j1 AxiomAudit.lean`, checked all 401 exact axiom sets and ran `lake env leanchecker --fresh FrontierResearch` with imports. The clone stayed clean. Three declarations have no axioms, 12 use propext alone, 48 use propext and Quot.sound, and 338 also use Classical.choice. No sorryAx occurred. Of the eight additions, `selected_rule`, `selected_examples` and `selected_typing` use the pair. The other five use all three.
+
+The first focused build shadowed imported files with an incomplete output directory. A separate tree linked to the built imports fixed it. The short name K denoted a term in the kernel typing statement. The checked type uses `Joint.K`. In the export check P was ambiguous. The export now names `F17.P` explicitly where both readers are open.
+
+```text
+d2461adc614525f4e5b2df3da98ec450faeed7555208eeb72f3480adf6852251  formal/FrontierResearch.lean
+aca8130ab6a0b1a5234fd0970c53b0c875c140b4ce5fa906e2c45778ce67ea8f  formal/AxiomAudit.lean
+e1c30c73a160f38e07f6e88372576682875e9d332a949e266d92bc1d12e32c92  formal/audit.json
+37ea02eea0925ea25afbef8798dc08725afe80b3375a103aa7609f7e84b34273  notes/selected-calls.md
+c12f2fce18b37af50c59a0e78e7dc3ffe343af60f495f85d8d5d7960ac4ba9df  formal/FrontierResearch/SelectedCalls/Controls.lean
+1c0c544cdbe7648132dbb63029b3d2b14281006172e0b101352666b62d061253  formal/FrontierResearch/SelectedCalls/Fresh.lean
+c7e9aaa12aa5816a4675ce1164ed6f4835cd2ac089daef293ad61c97ce74a16d  formal/FrontierResearch/SelectedCalls/Law.lean
+c57f03dc54fe2bc6e95f2ef1ee0049a8573d67b3597ddee5b4608e96df3245e1  notes/selected-answers.md
+b8827a7bd2a632aaf260ed2ac7ce0c22c40d2ee45b6d89744393fc5f404c8e9a  formal/FrontierResearch/SelectedAnswers/Controls.lean
+f1c3985ee845d1d90343600fbe0e2b5554f3c112e95bf7285d472074ff0e053a  formal/FrontierResearch/SelectedAnswers/Recovery.lean
+b0494dfcb2bc15d2272ca07b542e4dd00c0ea10d164a2f5dac68608e9d7d395f  formal/FrontierResearch/SelectedAnswers/Typing.lean
+```
+
+### The actual recursive call
+
+[Release #91](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/91#issuecomment-7687861296) at [d8be302](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d8be302eec42ce37af4ff8491f96b1a0cbf4a1a8) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/dd9cc72fb93cba81430b19b20b81757f95af501c) · [Review](../reviews/recursive-call.md#the-actual-recursive-call) · [CI and public verification](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64).
+
+PASS on Lean 4.33.1 in the same clean clone advanced from [90c56d4](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/90c56d4832f5af43b830ed5002ee1d58abe4c8f3) with `LEAN_NUM_THREADS=1`. I checked all six release digests, including the [authorized visibility change](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/91#issuecomment-7687818995) to the existing weakening lemma. In `formal/`, `lake build +FrontierResearch` recompiled that module, its dependent controls, four new modules and the root. `lake env lean -j1 AxiomAudit.lean` and the exact inventory comparison passed for **406** declarations. Three use no axioms, 12 use propext alone, 48 use propext and Quot.sound, and 343 also use Classical.choice. The five new declarations are in the last group. No sorryAx occurred. `lake env leanchecker --fresh FrontierResearch` replayed the root and imports. The tree stayed clean.
+
+In the focused proof, rewriting with `callAt` missed the point until its probe parameter was specified. The first control used an unavailable term cancellation name. [The proof](../formal/FrontierResearch/ActualAnswers/Typing.lean) uses the existing `Packing.dropTm`. The semantic separation requires the full-law hypothesis. The controls do not instantiate this hypothesis.
+
+```text
+5dcb583207c9c30ce5ec6d87451cde34b0456d4f79fb08eb946a7879bc8c61a5  formal/FrontierResearch.lean
+9802854702ea3bb3be489e861d247a5cc338e034b5b6309c461fd2a1cb62bac1  formal/AxiomAudit.lean
+2590fe22105424d92c07cb3380c117f1e0e3f3686a7bab107fc46c024d98b717  formal/audit.json
+50811d445e9a93d08be8365ec1eb7405d82d15cc7941b6f7a2e08d1cdcce5374  notes/actual-answers.md
+4dbfbbfcd0cff6c8eab80491f2ab01cd03a0434c620ad5f18f82d1b667031a32  formal/FrontierResearch/ActualAnswers/Actual.lean
+e2132485e42c7747e0b35120ac755bcde53d3f3ac23dc6d3f964159443d2b65a  formal/FrontierResearch/ActualAnswers/Controls.lean
+2087b1cc47c0ab47466025ea0be1aefe09ce2822001d6e39d30947cb943287a1  formal/FrontierResearch/ActualAnswers/Observation.lean
+f67c9c63f875059dfe6ed52c1b38cd4b217999f40f2f40a1ec6ee083a9e859ae  formal/FrontierResearch/ActualAnswers/Typing.lean
+2f5cac82e85a12bf0547c299b89f62ad3da92d4a3ac6e584006fe367f17728af  formal/FrontierResearch/SelectedAnswers/Typing.lean
 ```
 
 ### Additional files outside the root
