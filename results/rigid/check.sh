@@ -5,7 +5,7 @@ cd "$(dirname "$0")/../../formal"
 export LEAN_NUM_THREADS=${LEAN_NUM_THREADS:-2}
 lean --version
 set -- rigid-answer bound-arguments linked-calls rule-tests iterator-h h-levels \
-  family-traces family-prices child-requests earlier-choice limited-offers branch-offers
+  family-traces family-prices child-requests earlier-choice limited-offers branch-offers package-depth
 root=.lake/build/rigid
 mkdir -p "$root"
 file="$root/RigidCombined.lean"

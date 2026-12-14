@@ -2,6 +2,8 @@
 
 **Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
 
+[One positive body excludes every retract of every finite package tower over the Mendler iterator](research/claims/C151.md). For example, two packages over the Church iterator cannot be recovered from one over the Mendler iterator. [Argument](notes/package-depth.md) · [Lean](formal/FrontierResearch/PackageDepth/Result.lean) · [Checks](results/package-depth/checks.md)
+
 [The package over the Mendler iterator supports H iteration but cannot recover its input](research/claims/C150.md). This holds for every choice of encoder and decoder. The [twelve studies](research/approaches/A150.md) include a [combined Lean check](results/rigid/check.sh).
 
 [One variable occurrence must detect every failing stream](research/claims/C131.md) under the stated split hypothesis. A [separate obstruction](notes/earlier-choice.md) rules out every closed typed map in the child test for the two boxed iterators M and J.

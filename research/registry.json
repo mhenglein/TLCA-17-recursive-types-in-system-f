@@ -5958,6 +5958,54 @@
         "reviews/branch-offers.md",
         "reviews/limited-offers.md"
       ]
+    },
+    {
+      "id": "A151",
+      "title": "Compare carriers at different package depths",
+      "status": "completed",
+      "path": "research/approaches/A151.md",
+      "owner": "17-RIGID",
+      "next_step": "Can a fixed closed type exhibit the required gaps at every height without a split?",
+      "depends_on": [
+        "C150"
+      ],
+      "evidence": [
+        "notes/package-depth.md",
+        "results/package-depth/checks.md"
+      ],
+      "reviews": [
+        "reviews/package-depth.md"
+      ]
+    },
+    {
+      "id": "C151",
+      "title": "One positive body excludes all retracts of finite package towers over M",
+      "status": "established",
+      "path": "research/claims/C151.md",
+      "owner": "17-RIGID",
+      "next_step": "Can a fixed closed type exhibit the required gaps at every height without a split?",
+      "depends_on": [
+        "A151",
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126",
+        "C150"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/PackageDepth/Depth.lean",
+        "formal/FrontierResearch/PackageDepth/Necessary.lean",
+        "formal/FrontierResearch/PackageDepth/Body.lean",
+        "formal/FrontierResearch/PackageDepth/Equation.lean",
+        "formal/FrontierResearch/PackageDepth/Result.lean",
+        "notes/package-depth.md",
+        "results/package-depth/checks.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/package-depth.md"
+      ]
     }
   ]
 }

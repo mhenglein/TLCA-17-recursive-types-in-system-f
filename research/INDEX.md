@@ -546,6 +546,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-RIGID
   - Next: Can changing the test at each level exclude arbitrary finite iterations of N?
 
+- [A151: Compare carriers at different package depths](../research/approaches/A151.md) (completed)
+  - Owner: 17-RIGID
+  - Next: Can a fixed closed type exhibit the required gaps at every height without a split?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1067,6 +1071,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C150: No open H or F split at a package between the Church and Mendler iterators](../research/claims/C150.md) (established)
   - Owner: 17-RIGID
   - Next: Can changing the test at each level exclude arbitrary finite iterations of N?
+
+- [C151: One positive body excludes all retracts of finite package towers over M](../research/claims/C151.md) (established)
+  - Owner: 17-RIGID
+  - Next: Can a fixed closed type exhibit the required gaps at every height without a split?
 
 ## Experiments
 
