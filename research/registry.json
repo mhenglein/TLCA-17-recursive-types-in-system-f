@@ -5097,6 +5097,59 @@
       "reviews": [
         "reviews/finite-observations.md"
       ]
+    },
+    {
+      "id": "A121",
+      "title": "Transfer one observation by exact resource use",
+      "status": "completed",
+      "path": "research/approaches/A121.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?",
+      "depends_on": [
+        "C116",
+        "A014"
+      ],
+      "evidence": [
+        "notes/exact-resources.md"
+      ],
+      "reviews": [
+        "reviews/exact-resources.md"
+      ]
+    },
+    {
+      "id": "C117",
+      "title": "A single resource token transports the entire type test",
+      "status": "established",
+      "path": "research/claims/C117.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?",
+      "depends_on": [
+        "A121",
+        "C100",
+        "C113",
+        "C110"
+      ],
+      "evidence": [
+        "notes/exact-resources.md",
+        "formal/FrontierResearch/ExactResources/Application.lean",
+        "formal/FrontierResearch/ExactResources/Bags.lean",
+        "formal/FrontierResearch/ExactResources/Conversion.lean",
+        "formal/FrontierResearch/ExactResources/Count.lean",
+        "formal/FrontierResearch/ExactResources/Gather.lean",
+        "formal/FrontierResearch/ExactResources/Instance.lean",
+        "formal/FrontierResearch/ExactResources/Meaning.lean",
+        "formal/FrontierResearch/ExactResources/One.lean",
+        "formal/FrontierResearch/ExactResources/Programs.lean",
+        "formal/FrontierResearch/ExactResources/Relation.lean",
+        "formal/FrontierResearch/ExactResources/Results.lean",
+        "formal/FrontierResearch/ExactResources/Types.lean",
+        "formal/FrontierResearch/ExactResources/Typing.lean",
+        "formal/FrontierResearch/ExactResources/Weight.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/exact-resources.md"
+      ]
     }
   ]
 }

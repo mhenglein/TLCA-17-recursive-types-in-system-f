@@ -463,3 +463,30 @@ fd82c4bcc50b86605209ed1da641fb8a96fa0232316a737e4b34b13042fa132b  formal/Frontie
 50a5583c0f9e5f77ec88257ae6d0a68d603b0722722ced44d09811663491f948  formal/FrontierResearch/FiniteObservations/Typing.lean
 28d1fc08ede33fb91fa779ef00b13e19a4462caacc6f5ab297549372a4e4c9e3  formal/FrontierResearch/FiniteObservations/Witness.lean
 ```
+
+## A single token with exact resource use
+
+[C117](../../research/claims/C117.md) · [Review](../../reviews/exact-resources.md) · formal commit `e6aa9f0dfe261d840940e92e54dbb0d335739373`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof commit. All 537 audited declarations, kernel replay and fresh replay of the root and imports passed. The four new public declarations use propext, Classical.choice and Quot.sound only.
+
+```
+c8ef4fb4ec92338979377afaa35c677eef40b6fc2d92b5d08affde86205ce702  formal/FrontierResearch/ExactResources/Application.lean
+9e2691880d39a0ea2d8922a5ce24453b995a868777e74534d2471b404fed1e71  formal/FrontierResearch/ExactResources/Bags.lean
+b8247b982a95ee0920030fc52cbe6e2849edbf022c089cf2d5e1602003e21e7a  formal/FrontierResearch/ExactResources/Conversion.lean
+fadbf2feb5897f2c5a72596156999262db737da5a18e58510f3c9059f9e9f363  formal/FrontierResearch/ExactResources/Count.lean
+1628ce75e93ffb4b839aaefb65c08bc756e83ab11e101211360a2d667db0d744  formal/FrontierResearch/ExactResources/Gather.lean
+6b364597cf5c3754d51bf9bd645561561eb0483c4ffef320a7801f062e7b9bae  formal/FrontierResearch/ExactResources/Instance.lean
+4b60c1a482edcf35c9385aa5d023321b70f15d35e5ab02850a5465174a38637e  formal/FrontierResearch/ExactResources/Meaning.lean
+28325d3fca4140d1755d4f70d507c9aecdf0e8d14b4ef6e2f8721e572695fb46  formal/FrontierResearch/ExactResources/One.lean
+cf228d566feed9d7c2852c090e31c396cdae2b192606f1cdc8d63ab3f548dda1  formal/FrontierResearch/ExactResources/Programs.lean
+61ba8ae7afa737f784e1684d3bbdc1e2edc619ffa8646ac4542e0aa1f0a61fe8  formal/FrontierResearch/ExactResources/Relation.lean
+7000bd31fcd5e708c3860331c9b8e97005ae4f9b117780401bcec7ac763c793d  formal/FrontierResearch/ExactResources/Results.lean
+5bf2bc79716458856ad5f1ae4dccb26bcbb07bd7b0edca88c65cc1b0eaf617e5  formal/FrontierResearch/ExactResources/Types.lean
+a4d1ff83324f6b5b9697fd5c42271e23d025290e8ca0221990ed955664ef98e9  formal/FrontierResearch/ExactResources/Typing.lean
+167f35f5ed440f72f448655f48ae9af582b5acd240e656a2e6bfb538bde5c52f  formal/FrontierResearch/ExactResources/Weight.lean
+```

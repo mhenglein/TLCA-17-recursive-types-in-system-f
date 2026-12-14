@@ -482,6 +482,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can exact use counts force membership to be transported by a single token of the actual encoder?
 
+- [A121: Transfer one observation by exact resource use](../research/approaches/A121.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -939,6 +943,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C116: Every split transports finite tests and has an exact token for each observation](../research/claims/C116.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can exact use counts force membership to be transported by a single token of the actual encoder?
+
+- [C117: A single resource token transports the entire type test](../research/claims/C117.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can one restrict predicate choices while keeping arbitrary instantiation and separate a token of H(T) from every token of T?
 
 ## Experiments
 
