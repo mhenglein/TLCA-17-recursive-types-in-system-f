@@ -62,3 +62,18 @@ LimitedOffers and BranchOffers passed with 596, 193, 200, 221,
 3,677 declarations across 214 modules.
 `lake env leanchecker --fresh BoCurrent` passed. No shared
 imports, registers, workflows or audit lists changed.
+
+## Clean proof and reproduction
+
+In a clean clone of proof commit
+`6b1333b683a8f81848e047b206c53b65258ae729` the build passed 671
+Lake jobs. All 280 declarations passed the 22-module audit.
+Fresh kernel replay passed for BranchOffers.Result and its imports.
+
+In a separate clean clone of records commit
+`d31aa7a5672cbabb737d7b1f8647a5b08d5c78d4`, with unchanged formal
+tree, the 35 workflow tests passed. E001 through E004 passed with
+43, 84, 63 and 190 checks. Clean reproduction passed using installed
+runtimes. Its optional formal field was `NOT_RUN`. The separate
+Lean runs above verify this proof. The experiments are independent
+of the mathematical result.
