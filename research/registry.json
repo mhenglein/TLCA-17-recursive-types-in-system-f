@@ -5669,6 +5669,110 @@
       "reviews": [
         "reviews/finite-exceptions.md"
       ]
+    },
+    {
+      "id": "A132",
+      "title": "Use both maps to test one whole encoded value by successive replies",
+      "status": "completed",
+      "path": "research/approaches/A132.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can supplying the finite parts in the payload force an infinite observation at the same binder?",
+      "depends_on": [
+        "C099",
+        "C109",
+        "C117"
+      ],
+      "evidence": [
+        "notes/successor-step.md"
+      ],
+      "reviews": [
+        "reviews/successor-step.md"
+      ]
+    },
+    {
+      "id": "C128",
+      "title": "An H split forces one binder to see every trial and part of the actual encoding",
+      "status": "established",
+      "path": "research/claims/C128.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can supplying the finite parts in the payload force an infinite observation at the same binder?",
+      "depends_on": [
+        "A132",
+        "C100",
+        "C117",
+        "C120"
+      ],
+      "evidence": [
+        "notes/successor-step.md",
+        "formal/FrontierResearch/SuccessorStep/Boundary.lean",
+        "formal/FrontierResearch/SuccessorStep/Descent.lean",
+        "formal/FrontierResearch/SuccessorStep/Fragments.lean",
+        "formal/FrontierResearch/SuccessorStep/Input.lean",
+        "formal/FrontierResearch/SuccessorStep/Results.lean",
+        "formal/FrontierResearch/SuccessorStep/Site.lean",
+        "formal/FrontierResearch/SuccessorStep/Step.lean",
+        "formal/FrontierResearch/SuccessorStep/Typing.lean",
+        "formal/FrontierResearch/SuccessorStep/Values.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/successor-step.md"
+      ]
+    },
+    {
+      "id": "A133",
+      "title": "Test the exact selected traces together and after every single deletion",
+      "status": "completed",
+      "path": "research/approaches/A133.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Must a proper subexpression retain every test of the child inside the same two programs?",
+      "depends_on": [
+        "C117",
+        "C128"
+      ],
+      "evidence": [
+        "notes/trace-subsets.md"
+      ],
+      "reviews": [
+        "reviews/trace-subsets.md"
+      ]
+    },
+    {
+      "id": "C129",
+      "title": "One binder must observe its own selected traces together and after every single deletion",
+      "status": "established",
+      "path": "research/claims/C129.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Must a proper subexpression retain every test of the child inside the same two programs?",
+      "depends_on": [
+        "A133",
+        "C100",
+        "C117",
+        "C122",
+        "C126",
+        "C128"
+      ],
+      "evidence": [
+        "notes/trace-subsets.md",
+        "formal/FrontierResearch/TraceSubsets/Deletion.lean",
+        "formal/FrontierResearch/TraceSubsets/Dispute.lean",
+        "formal/FrontierResearch/TraceSubsets/Drive.lean",
+        "formal/FrontierResearch/TraceSubsets/Exact.lean",
+        "formal/FrontierResearch/TraceSubsets/Heads.lean",
+        "formal/FrontierResearch/TraceSubsets/Locate.lean",
+        "formal/FrontierResearch/TraceSubsets/Maps.lean",
+        "formal/FrontierResearch/TraceSubsets/Menu.lean",
+        "formal/FrontierResearch/TraceSubsets/Prefixes.lean",
+        "formal/FrontierResearch/TraceSubsets/Reject.lean",
+        "formal/FrontierResearch/TraceSubsets/Results.lean",
+        "formal/FrontierResearch/TraceSubsets/Sequence.lean",
+        "formal/FrontierResearch/TraceSubsets/Thin.lean",
+        "formal/FrontierResearch/TraceSubsets/Watch.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/trace-subsets.md"
+      ]
     }
   ]
 }

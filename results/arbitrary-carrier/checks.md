@@ -753,3 +753,54 @@ ef610730e60b35d1ff298ee9051ea580bbe79c58c5f226708fd80950f2de4827  formal/Frontie
 5a779b68c8f56a55997c63daf6c8d9220bd7adac68caf8a9f247fb69ccd09a30  formal/FrontierResearch/FiniteExceptions/Prefix.lean
 510848524112a890e035845f644d322cef53b409a366880a8fb9222d10135929  formal/FrontierResearch/FiniteExceptions/Visits.lean
 ```
+
+## Trial leaves and the whole H encoding
+
+[C128](../../research/claims/C128.md) · [Review](../../reviews/successor-step.md) · formal commit `d0af4df46a5255b2cf8dd2751a98dd5052c0df04`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+    python3 scripts/check.py --experiments
+
+PASS for 35 workflow tests and E001 through E004. PASS for v4.33.1, 626 audited declarations, kernel replay and fresh replay of the root and all imports. All nine new audit entries report propext, Classical.choice and Quot.sound. The example excluding the projected step is specific to that step. The paired comparison in the review is an ordinary check.
+
+```
+e7e54351a3ef0424db918b9ca32bb6510ae7d3fd3d9ceb1b585bc1769fdc44f2  formal/FrontierResearch/SuccessorStep/Boundary.lean
+cb80172f362a6eff68fec774ea8815bd0c7ea9b328ba43997740a9580d5276c7  formal/FrontierResearch/SuccessorStep/Descent.lean
+b6e3953dfb229204b4ed450381fa6d241035c96471f030c4d1675e8f7531b322  formal/FrontierResearch/SuccessorStep/Fragments.lean
+c26b44212b70217f8244b87aad6689c30cb842c0ec228f11dda66f8c453c605a  formal/FrontierResearch/SuccessorStep/Input.lean
+a001af35014d2e6f3069c1a0c9dc09b5742c5421047c68d4428428afd55966e3  formal/FrontierResearch/SuccessorStep/Results.lean
+f31a23e9a2bd719ef12df52ca41710689b4239121f64900aca9cd64ecbb28272  formal/FrontierResearch/SuccessorStep/Site.lean
+abb2382b87807dbd36106b586671aaaffc5ffe65986272d135274314be1b26ee  formal/FrontierResearch/SuccessorStep/Step.lean
+82d92fedaf8ef302abc046db422d00eafc3d5449858ef947dd3d6e9cbf870d46  formal/FrontierResearch/SuccessorStep/Typing.lean
+5304ecaae7ac23388338e67f087d26cdbdc60f061ea67095a4e204b11ba81266  formal/FrontierResearch/SuccessorStep/Values.lean
+```
+
+## Whole selected trace families with constant outputs
+
+[C129](../../research/claims/C129.md) · [Review](../../reviews/trace-subsets.md) · formal commit `0589028492472330a1e4b3a38107d7c8a79da38e`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+    python3 scripts/check.py --experiments
+
+PASS for 35 tests and E001 through E004. PASS at v4.33.1 for 636 audited declarations, kernel replay and fresh replay of the root and all imports. All ten new audit entries report propext, Classical.choice and Quot.sound. The smaller single-map example in the note is ordinary reasoning.
+
+```
+0cfc52bab5bcf22ad76153e53acbf6a094244be82bf279b819d5358f3b5e677e  formal/FrontierResearch/TraceSubsets/Deletion.lean
+5149a8cde2480cb3f8102a1d39b7c68f1e6df2510afd9201961a9e986f27ec9c  formal/FrontierResearch/TraceSubsets/Dispute.lean
+c57014d0c83ab7cf5cce616c2e5f7e053692977360d719257f20bc2a6fd3bf96  formal/FrontierResearch/TraceSubsets/Drive.lean
+2d5c2411eb11a934e75e1ec07ea8236053583d93b3a526ac62f0fabe9e5327c2  formal/FrontierResearch/TraceSubsets/Exact.lean
+1322cec064e1198f3981e7bb1580b8ac3f9ab4069d803f3659b3dcde8c5eea1c  formal/FrontierResearch/TraceSubsets/Heads.lean
+dd97d288f39dba0d2bd37ca99611013f32ec5a781daf39c95b07fde987ae1543  formal/FrontierResearch/TraceSubsets/Locate.lean
+9e6ffce1ca186dc0605be9d7e463dc8a80e870a66d13dd52d8822bc5090763cb  formal/FrontierResearch/TraceSubsets/Maps.lean
+280b60129a6a35362d028cc3e602fb285b1ae19ab469737971097f16766292f2  formal/FrontierResearch/TraceSubsets/Menu.lean
+5441f1e6f58b678f1d45e38f184d7a5ae3794948824358d61e49ad9cf62f8c3e  formal/FrontierResearch/TraceSubsets/Prefixes.lean
+e6d596f6e4a228b685b82ad394059db450c62311cd83034ffbecfa0efbd9a578  formal/FrontierResearch/TraceSubsets/Reject.lean
+b59f3686994f812a7941f537c5fe08cc872d906df7c319c2d6e97b1336fa4881  formal/FrontierResearch/TraceSubsets/Results.lean
+f97703fdc729dff1cae97481f5bc261f2e6beb8ff70735fa084860ada7d5e8f2  formal/FrontierResearch/TraceSubsets/Sequence.lean
+430663ac32447cd5cc4746d396e3aac868a26ee842c023f0894c4332d1785a35  formal/FrontierResearch/TraceSubsets/Thin.lean
+5e2acca96e46e9b3deeca3672eaa00faa7aa908c00db6840c4019ae1974a7e5e  formal/FrontierResearch/TraceSubsets/Watch.lean
+```
