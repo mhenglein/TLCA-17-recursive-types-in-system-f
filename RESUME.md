@@ -1,12 +1,12 @@
 # TLCA 17 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/fb6385c68fda855f55f106c39b45576b3e530153) · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/787dc0ff20e2c72cb08129a5a8381b73f7a38124)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/ba6946c62218a08819a0ed4b24407d47b4afc8ae) · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/584ab4092978759daffea69c3ebd4152e3eb40cd)
 
-Main includes the verified work through `6b387a7c5628024876039f999a44ad428b465ccd` and supersedes the earlier draft for those results. This snapshot uses research revision `6b387a7c5628024876039f999a44ad428b465ccd` and selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `f55df004146f3e56a0ee8ebcbe61b8f0c5d079c1` and supersedes the earlier draft for those results. This snapshot uses research revision `f55df004146f3e56a0ee8ebcbe61b8f0c5d079c1` and selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-C115 controls admissible replacements at matching types. Check whether finite observations of the actual encoder and decoder force a strict increase in test complexity. Quantifiers can label an entire subtree. No arbitrary-type obstruction is established.
+C118 forces shared names on branches, but the continuation example allows sharing. Test whether the simulated answer must pay for the demands it makes. Check this against actual recovery and continuation examples before using the new ChargedTests modules as an obstruction. TLCA 17 remains open.
 
 ## Verification
 
@@ -20,9 +20,8 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/FrontierResearch/FiniteObservations/Bounds.lean`
-- `formal/FrontierResearch/FiniteObservations/Copy.lean`
-- `formal/FrontierResearch/FiniteObservations/Plans.lean`
-- `formal/FrontierResearch/FiniteObservations/Typing.lean`
-- `formal/FrontierResearch/FiniteObservations/Witness.lean`
-- `notes/finite-observations.md`
+- `formal/FrontierResearch/ChargedTests/Menu.lean`
+- `formal/FrontierResearch/ChargedTests/Shift.lean`
+- `formal/FrontierResearch/ChargedTests/Transport.lean`
+- `formal/FrontierResearch/ChargedTests/Typing.lean`
+- `notes/charged-tests.md`

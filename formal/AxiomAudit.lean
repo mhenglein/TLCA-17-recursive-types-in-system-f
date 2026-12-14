@@ -528,3 +528,15 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.replacement_forced
 #print axioms FrontierResearch.StageTests.replacement_agreement
 #print axioms FrontierResearch.StageTests.replacement_survival
+#print axioms FrontierResearch.StageTests.finite_observation
+#print axioms FrontierResearch.StageTests.finite_game
+#print axioms FrontierResearch.StageTests.finite_colouring
+#print axioms FrontierResearch.StageTests.finite_packages
+#print axioms FrontierResearch.StageTests.exact_resources
+#print axioms FrontierResearch.StageTests.exact_instance
+#print axioms FrontierResearch.StageTests.exact_full
+#print axioms FrontierResearch.StageTests.exact_packages
+#print axioms FrontierResearch.StageTests.marked_required
+#print axioms FrontierResearch.StageTests.marked_full
+#print axioms FrontierResearch.StageTests.marked_example
+#print axioms FrontierResearch.StageTests.marked_packages
