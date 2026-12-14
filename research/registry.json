@@ -5399,6 +5399,66 @@
       "reviews": [
         "reviews/paired-traces.md"
       ]
+    },
+    {
+      "id": "A127",
+      "title": "Extract joint observations at a single binder from two price schedules",
+      "status": "completed",
+      "path": "research/approaches/A127.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?",
+      "depends_on": [
+        "C122"
+      ],
+      "evidence": [
+        "notes/binder-prices.md"
+      ],
+      "reviews": [
+        "reviews/binder-prices.md"
+      ]
+    },
+    {
+      "id": "C123",
+      "title": "One token must retain every distinct pair at a positive binder",
+      "status": "established",
+      "path": "research/claims/C123.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?",
+      "depends_on": [
+        "A127",
+        "C117",
+        "C119",
+        "C120",
+        "C121",
+        "C122",
+        "C100"
+      ],
+      "evidence": [
+        "notes/binder-prices.md",
+        "formal/FrontierResearch/BinderPrices/Amounts.lean",
+        "formal/FrontierResearch/BinderPrices/Capacity.lean",
+        "formal/FrontierResearch/BinderPrices/Choice.lean",
+        "formal/FrontierResearch/BinderPrices/Control.lean",
+        "formal/FrontierResearch/BinderPrices/Demand.lean",
+        "formal/FrontierResearch/BinderPrices/Difference.lean",
+        "formal/FrontierResearch/BinderPrices/Layer.lean",
+        "formal/FrontierResearch/BinderPrices/Linear.lean",
+        "formal/FrontierResearch/BinderPrices/Results.lean",
+        "formal/FrontierResearch/BinderPrices/Retain.lean",
+        "formal/FrontierResearch/BinderPrices/Rigid.lean",
+        "formal/FrontierResearch/BinderPrices/Separate.lean",
+        "formal/FrontierResearch/BinderPrices/Sequence.lean",
+        "formal/FrontierResearch/BinderPrices/Shift.lean",
+        "formal/FrontierResearch/BinderPrices/Sites.lean",
+        "formal/FrontierResearch/BinderPrices/Three.lean",
+        "formal/FrontierResearch/BinderPrices/Transport.lean",
+        "formal/FrontierResearch/BinderPrices/Upper.lean",
+        "formal/FrontierResearch/BinderPrices/Witness.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/binder-prices.md"
+      ]
     }
   ]
 }

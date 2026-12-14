@@ -611,3 +611,35 @@ PASS on the proof tree. All 564 audited declarations, kernel replay and fresh re
 25f5ed04b5ffa36dceca2e75434b1b3b3ea52f5aa9bfe7bf20fa2bb7ecbc1fa7  formal/FrontierResearch/PairedTraces/Spine.lean
 686241d36b3b88a2d9a455fe3286e561eaaf21f0bfbd90ed8c818009c8062744  formal/FrontierResearch/PairedTraces/Survive.lean
 ```
+
+## Two tariffs at one binder
+
+[C123](../../research/claims/C123.md) · [Review](../../reviews/binder-prices.md) · formal commit `85d2b6d7b6edd4d6c9568c336ed098dac8c38e71`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 572 audited declarations, kernel replay and fresh replay of the root and imports passed. The eight new declarations use propext, Classical.choice and Quot.sound. This includes rational scaling, the positive witnesses with arbitrary handler labels, the three-label obstruction, and the initial-token control.
+
+```
+cbf83e03fb38e57410e486335f8f7f85547ad7fa686a161eb95f71cc1225007a  formal/FrontierResearch/BinderPrices/Amounts.lean
+0eb544109e1ecac7d1125ffe99285997ad172f3e03f18aa5cd5f42151bcb8572  formal/FrontierResearch/BinderPrices/Capacity.lean
+3544ff88a37da1665ac4fc8367ede380dc0785fcc5ab4ab8af30ff39cceb602d  formal/FrontierResearch/BinderPrices/Choice.lean
+e4555aee641403c77f4f7ac242e07758cf1a801ed535bae9504befb761d0e489  formal/FrontierResearch/BinderPrices/Control.lean
+8dc90bd069bb284b975c111260a138e8a01498b1101f2b9ef1f7a1b1a5428ff3  formal/FrontierResearch/BinderPrices/Demand.lean
+376d11bc13df285720b07eabc465a122e0899a65bb340698c2fef9c0daf62741  formal/FrontierResearch/BinderPrices/Difference.lean
+303f3ffc8d8f09ade46f80920b49712f561ddbe0da57df729894daa3c1933532  formal/FrontierResearch/BinderPrices/Layer.lean
+19e1519bf6f2b6d628fd0b6aba14825426a9987f418532883188948bb0b7b943  formal/FrontierResearch/BinderPrices/Linear.lean
+626d61580438b8dff66761bf49223606b713cd9ce5b1eae05dd656a5958aca54  formal/FrontierResearch/BinderPrices/Results.lean
+87bbe448b86a0e35199f854911d3dc06b89005ef3a4ac924157257bef5b6ca33  formal/FrontierResearch/BinderPrices/Retain.lean
+a332de77a7e16cc193087b6593b0148918722bd02e84b97984cf3556b2dc2138  formal/FrontierResearch/BinderPrices/Rigid.lean
+7c69a1892bcf947117ad500cf1e99301b92a7ce1454cdffb98194400d28a3044  formal/FrontierResearch/BinderPrices/Separate.lean
+93e89cb894fe39fa5a4f8572da7dae8cbea7d05787358e589cde248314d8e23a  formal/FrontierResearch/BinderPrices/Sequence.lean
+b30a8d808dddacae06fdc481d22d686f7640793f97039b56841d2b9959a2c3c9  formal/FrontierResearch/BinderPrices/Shift.lean
+21962b16c3741255336cf401b4e44dd31682eec9023f356f7d1841f4799a62c2  formal/FrontierResearch/BinderPrices/Sites.lean
+08d03d04006377d0ca1f5bb375e3387734c3ec4dfc7a2ebc5f50594363c3e8a1  formal/FrontierResearch/BinderPrices/Three.lean
+9b5e8f386bab266bcc69a8ce74c13f6c93e7cc95f36305a597b090c4608eced6  formal/FrontierResearch/BinderPrices/Transport.lean
+28c4fdc169baf24822e305c6b0d3882188514a6470bd788da2591a1f897600f5  formal/FrontierResearch/BinderPrices/Upper.lean
+c4817c9f8e92c67b4c2d06913db1a5045e582b81cb1e4949e8f319cdab48926e  formal/FrontierResearch/BinderPrices/Witness.lean
+```

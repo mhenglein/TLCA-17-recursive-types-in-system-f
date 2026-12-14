@@ -506,6 +506,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can typed programs preserve arbitrary demands on the child’s handler?
 
+- [A127: Extract joint observations at a single binder from two price schedules](../research/approaches/A127.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -987,6 +991,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C122: A pair of traces preserves every all-pairs reading in both directions](../research/claims/C122.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can typed programs preserve arbitrary demands on the child’s handler?
+
+- [C123: One token must retain every distinct pair at a positive binder](../research/claims/C123.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?
 
 ## Experiments
 
