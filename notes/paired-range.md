@@ -643,9 +643,11 @@ The existing Lean proofs cover graph operations and conversion
 soundness, ordinary lower typing, rigidity, the trial calculations,
 the extra predicate typing and transfer lemmas, and the signal
 calculation. The extension of the lower comparison to many slots is
-also checked as stated above. The binary relation, permission proof,
-termination argument, use of the row to obtain totality, and atomic
-induction remain ordinary arguments. This argument concerns the joint
+also checked as stated above. The [subsequent Lean proof](paired-law.md)
+checks the binary relation, permission from membership, the implication
+for the full law, and the iterator range test. Termination, use of the
+row to obtain totality in every visited context, and the induction
+establishing membership remain ordinary arguments. This argument concerns the joint
 carrier only. Its list of input heads comes from Q, L and K. In a
 different carrier a new input may itself supply an arbitrary handler
 at the late type. No proof here excludes that case.

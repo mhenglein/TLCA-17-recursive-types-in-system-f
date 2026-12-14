@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/af29c43376d5c4eb41e804f10489245a7aecb60c) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b5e9c559fea534cde7c93af05c8e451081d7d8e0) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. [C092](../research/claims/C092.md) separates a new checked comparison from its ordinary consequence. [C093](../research/claims/C093.md) supplies a Lean lemma for the ordinary theorem [C094](../research/claims/C094.md). The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. [C092](../research/claims/C092.md) separates a new checked comparison from its ordinary consequence. [C093](../research/claims/C093.md) supplies a Lean lemma for the ordinary theorem [C094](../research/claims/C094.md). [C095](../research/claims/C095.md) and [C096](../research/claims/C096.md) formalize its conditional implication and the iterator test. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -588,4 +588,28 @@ bb97039a05365f667f2b1b6bf0a3a9fbf3c2fc1ac13d1440a53c310b9e9a9a1b  formal/audit.j
 7c39734764ce0425a037c29ddeb8a71e5d96b0a8fe245bc3420f147887eecab4  formal/FrontierResearch/PairedRange/Controls.lean
 d946133a8127ecf1928b4d70a8c38b6e084b13fca060bf5c5ed5678b856d6a45  formal/FrontierResearch/PairedRange/Slots.lean
 e1e95421f42ba0704c786ea92afdff8a98861afb25d0c8a6707f54b251e7c24d  notes/paired-range.md
+```
+
+### From membership to failure of the law
+
+14 December 2026 · [Release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/100#issuecomment-7690828801) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b5e9c559fea534cde7c93af05c8e451081d7d8e0) · [C095](../research/claims/C095.md) and [C096](../research/claims/C096.md) · [Review](../reviews/recursive-call.md#from-membership-to-failure-of-the-law)
+
+The clean verification clone advanced from [af29c43](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/af29c43376d5c4eb41e804f10489245a7aecb60c) by fast-forward. Lean 4.33.1 arm64 macOS, one thread. `lake build +FrontierResearch` built the six new modules and root using checked dependencies. `lake env lean -j1 AxiomAudit.lean` and exact comparison with audit.json passed all 435 declarations, including 164 stage tests. Three use no axioms, 12 use propext, 57 use propext and Quot.sound, and 363 also use Classical.choice. No sorryAx. `lake env leanchecker --fresh FrontierResearch` passed.
+
+The public `paired_law` uses all three axioms. The four controls `paired_inhabited`, `paired_outside`, `paired_free` and `paired_mixed` use propext and Quot.sound. The [iterator theorem](../formal/FrontierResearch/PairLaw/Range.lean) is checked by the build and fresh replay. A separate `#print axioms` check in the same clone on the six declarations in F17.Layered.PairLaw reported propext and Quot.sound for `atK`, `readyAt`, `allowed` and `reader`. Both `typing` and `criterion` also use Classical.choice. These six are separate from the 435 public audits. Focused checks first failed with a redundant bottom rewrite, an unresolved row inequality, malformed existential binders and ambiguous K and lam. The final files simplify both bottom coordinates together, use the given bound directly and qualify the type and term constructors.
+
+The earlier digest for the ordinary proof refers to [4e062ea](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/4e062eaeb9b66f8dd40059a0334a957d9d4c0efb). Only its final paragraph on Lean coverage changed. The new proof does not establish the last [membership premise](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/101).
+
+```text
+a3bdfd5e9caf725dd2e042ffa189bcac72666904ddb779e26b71492a42c72f8b  formal/FrontierResearch.lean
+fa0412b91f639e2c5103da5c03ab4965b0d617d3e970a899c681cebef3b8b508  formal/AxiomAudit.lean
+259080cb0607aa10c5f6a62d7186016cab01e8824d3d03afafd89b2b44361772  formal/audit.json
+f919ec3168932152f70e3fa12734708497e084cb9c5ec0f76be6a339eb6329c5  notes/paired-law.md
+2e46cb24226e550825435f0c102da42799555d02f0c8aa94d2ab9368949ee06f  formal/FrontierResearch/PairLaw/Control.lean
+9302ed47a32bfe88b5affd214ec044b4ff9a0f3b01efc5961ef393d1265c3dfb  formal/FrontierResearch/PairLaw/Criterion.lean
+d88280731ae6f2b00d8253e9b1215aaaab0c2701534d5066e4429d42967f867b  formal/FrontierResearch/PairLaw/Policy.lean
+26a5e5dfb9bda3bbbb382d7cda65f2ecadbad42361af024040529c9caca8641a  formal/FrontierResearch/PairLaw/Range.lean
+593ac4d4972694a61f48714a4d18b1f5351b27fc0c7988611e46f00d64a02e88  formal/FrontierResearch/PairLaw/Relation.lean
+79ada99b0952145522bff10576addb5d4886c238ad4c3c99419aefea24cd3573  formal/FrontierResearch/PairLaw/Typing.lean
+fa2a38fcc0a94e748a2d25267959bd461dbd6419024ac69acece9f16797e1ff4  notes/paired-range.md
 ```

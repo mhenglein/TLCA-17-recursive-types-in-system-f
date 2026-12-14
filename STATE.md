@@ -58,7 +58,9 @@
 
 **All constructors at the joint type.** [C094](research/claims/C094.md) rules out the full law on Joint.N for arbitrary closed constructors and recursors. The [ordinary proof](notes/paired-range.md) tests the same reader call in both evaluations, even under new binders and at the literal carrier. [C093](research/claims/C093.md) checks the lower comparison in Lean. This also answers [issue 98](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/98) about the request family.
 
-**Next question for 17-AV.** [Issue 100](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/100) asks for a Lean proof that membership of the constructor pair implies failure of the full law. The proof of membership by terminating tests is a separate formal gap. For TLCA 17 we still need to handle other carriers for P or to find a construction for all positive bodies.
+**What Lean verifies.** [C095](research/claims/C095.md) rules out every recursor on Joint.N if the constructor pair passes the test. [C096](research/claims/C096.md) checks the choice of relation for an iterator input. The graph test keeps both outputs of one reader call together. [Proof map](notes/paired-law.md) · [Review](reviews/recursive-call.md#from-membership-to-failure-of-the-law).
+
+**Next question for 17-AV.** [Issue 101](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/101) asks for a Lean proof that every closed constructor of the required type satisfies the membership judgment. Start from the [restricted list of judgments](notes/paired-range.md#which-contexts-occur) and prove that the context hypotheses survive each of the tests. The general question still requires a way to handle other carriers for P or a construction for every positive body.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

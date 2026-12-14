@@ -14,7 +14,7 @@
 
 ## What changed
 
-- **[Every constructor on the joint type fails the full open rule](notes/paired-range.md).** This type can recover the original input and run an iterator. Both programs in the recursion law may now vary. [The ordinary proof](research/claims/C094.md) keeps both evaluations of each reader call together. Lean checks the [lower handler comparison](formal/FrontierResearch/PairedRange/Slots.lean) and [its limits](research/claims/C093.md). Other types remain open.
+- **[Every constructor on the joint type fails the full open rule](notes/paired-range.md).** This type supports input recovery and iteration. The [ordinary proof](research/claims/C094.md) allows both programs to vary. Lean checks the [lower handler comparison](formal/FrontierResearch/PairedRange/Slots.lean), [its limits](research/claims/C093.md) and the [iterator test](research/claims/C096.md). The [conditional proof](formal/FrontierResearch/PairLaw/Criterion.lean) leaves [one membership judgment](notes/paired-law.md) to formalize. Other representations remain open.
 
 - [Lean now rules out copying a fresh handler](formal/FrontierResearch/SubstitutedReply/Handler.lean) after substituting open arguments in a reply. [The control](formal/FrontierResearch/SubstitutedReply/Controls.lean) shows why one type must be fixed earlier. [The proof](notes/substituted-reply.md) extends an [ordinary exclusion for later observations](notes/late-observation.md) to more constructors. [Exact scope](research/claims/C092.md).
 

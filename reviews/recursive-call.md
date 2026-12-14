@@ -46,6 +46,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#96](../research/claims/C091.md) | Any surrounding description with the specified observers. | An unrestricted later handler would supply identity. |
 | [#97](../research/claims/C092.md) | Every typed reply with the stated open substitution. | A must predate D. The child and payload remain free variables. |
 | [#98 and #99](../research/claims/C094.md) | Every constructor and recursor on Joint.N for the full P law. | The head cases depend on this type. The [Lean comparison](../research/claims/C093.md) is one part of the ordinary proof. |
+| [#100](../research/claims/C095.md) | In Lean, every recursor given membership of the actual constructor pair. | The [iterator lemma](../research/claims/C096.md) tests all paired reader outputs. Proving the premise on F still requires the syntax argument. |
 
 ### Fresh versus fixed answers
 
@@ -275,6 +276,20 @@ I compared both root statements against [C080](../research/claims/C080.md). The 
 
 **Limit.** In the open comparison with g, take h = R[Y] g for any available R at the required type. A program containing R can ignore K and supply R[Y] g directly. This is why the fresh-function result cannot close the gap by substitution. Even the isolated step r (q[X→Y] r) has an implementation by the [joint iterator](../notes/finite-specialisation.md) alone. [#94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) tests the simultaneous use of j p.
 
+## From membership to failure of the law
+
+14 December 2026 · [#100](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/100#issuecomment-7690828801) · [Proof map](../notes/paired-law.md) · [Verification](../results/recursive-call.md#from-membership-to-failure-of-the-law)
+
+**Integration readback.** The [public law](../formal/FrontierResearch.lean) uses the closed type Joint.N. Its step payload is Joint.P at index zero under Y and X. The constructor takes Joint.P of Joint.N. The [law](../formal/FrontierResearch/Algebra/Law.lean) puts the step at term index 1 and the payload at index 0. The same R under both variables occurs in the result. Neither computation on a selector nor an equation after giving g a particular meaning would suffice.
+
+[Member](../formal/FrontierResearch/PairLaw/Policy.lean) tests both values of C applied to bottom. It mentions neither the recursor nor equality. [Typing](../formal/FrontierResearch/PairLaw/Typing.lean) takes the same lower input at every row. At an atom the policy comes from the assignment. The compound proof uses rigidity at a filled code equal to N. [The criterion](../formal/FrontierResearch/PairLaw/Criterion.lean) tests the recorded identity with an arbitrary lower image. It obtains the relation for the recursive result on the actual pair without identifying that lower image with the input.
+
+The [iterator lemma](../formal/FrontierResearch/PairLaw/Range.lean) changes only the relation at the newly bound variable. It requires full lower typing of the function and reader already. Membership of each output of F on the specified pairs is a premise. No proof that all constructors pass this premise occurs in the conditional implication. The [mixed-pair control](../formal/FrontierResearch/PairLaw/Control.lean) uses closed graph arguments. Only the separate example selecting the identity asserts a typed constructor.
+
+**Independent review.** One reader checked substitution and the typing step at an instance, the closed relation at N after rigidity, both branches of the open-step test and the specialization of the public theorem. They confirmed the conditional statement and found no mismatch. They stressed that the iterator lemma uses K a, with J at index zero before the new binder, and takes the output obligation on F as an explicit premise. Its range does not give a formal proof for arbitrary syntax under fresh binders.
+
+A second reader checked the iterator and controls separately. The result is in the original relation at index zero. The newly chosen relation is only for X. Both reader coordinates use one permitted choice and passing pair. Neither permission for this range nor the reader test assumes Member. Both reviewers confirmed the same limit. [Issue 101](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/101) remains open.
+
 ## The paired range test
 
 14 December 2026 · [#98](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/98) · [#99 release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/99#issuecomment-7690401959) · [Proof](../notes/paired-range.md) · [Checks](../results/recursive-call.md#the-paired-range-test)
@@ -290,6 +305,8 @@ I compared both root statements against [C080](../research/claims/C080.md). The 
 **Scope of the lower theorem.** On rereading, the first reader accepted the head and range arguments subject to passing inputs, but raised the precise counterexample Γ = [H J], m = var 0. This defeats a theorem about all well-typed contexts. The new [closure lemma](../notes/paired-range.md#which-contexts-occur) starts with only p and h. It lists each successor judgment, including the context in which a child is inspected. A β step under a binder yields a new whole term in the old context. No descent opens just the body of the binder. A test may introduce K J or L J but never an arbitrary H J. The original h has a smaller tag. The note now explicitly requires both lower and binary passing for the free maps, h, l and κ.
 
 **Follow-up.** The first reader found no required successor introducing a free H J under this discipline. They asked for an explicit proof that a compound input is never replaced by an arbitrary rigid name. The closure lemma now enumerates all three range alternatives. The original q, evaluated at the witness Z and z, supplies the entire pair. A synthetic name for this pair would lose the lower slot condition. The second reader accepted the range, identity and binder arguments but objected to taking an arbitrary F:E→J to map an unrelated candidate X into SN. In the proof of the universal candidate for κ the mapping is a premise. In the subsequent typing induction one uses only the canonical syntactic candidate for E. The revision separates these two uses. It also traces the example b (r t) after substituting an argument for r.
+
+**Termination follow-up.** The second reader confirmed that the separate instantiations resolve the candidate objection. The judgment uses a rigid atom J. The reader noted that candidate substitution and well-foundedness still require formal expansion. No Lean coverage of those steps is claimed.
 
 **Integration judgment.** The two readings exposed statements that needed stronger explanations. The proof uses neither the forbidden context nor a general change of candidates for a typed term. It establishes the result by ordinary mathematics for this carrier. No reader or replay is being counted as a formal proof of termination or membership. [Issue 100](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/100) tracks the separate conditional implication.
 
