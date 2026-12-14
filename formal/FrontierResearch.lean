@@ -1,3 +1,4 @@
+import FrontierResearch.ReplyFunctions.Examples
 import FrontierResearch.ReplyRange.Boundary
 import FrontierResearch.Layered.Exclusion
 import FrontierResearch.ExactStep.Samples
@@ -2147,5 +2148,39 @@ theorem reply_range {t : Ty} {b v} (c : Closed b)
       ∃ y, Closed y ∧ (name t).holds y ∧ Tags.ap v (constant z) = Tags.ap b y) :
     v ≠ Layered.read :=
   ReplyRange.bounded c e image
+
+open FiniteSpecialisation.Joint in
+theorem reply_family {m T e u r f}
+    (fact : Layered.Request.Factors m T e u)
+    (hr : Has 0 [] r (Interaction.recursion N f)) :
+    ¬ Algebra.Law N (Layered.Request.ctor m) r :=
+  Layered.Request.noRecursor fact hr
+
+open FiniteSpecialisation.Joint in
+theorem pointwise_exclusion {r} (hr : Has 0 [] r (RType N)) :
+    ¬ Algebra.Law N ReplyRange.ctor r :=
+  ReplyFunctions.excludes hr
+
+open FiniteSpecialisation.Joint in
+theorem pointwise_control :
+    Has 0 [] Probes.control (RType N) ∧
+    Conv ReplyRange.read (var 0) ∧ Conv ReplyRange.fold rhs ∧
+    Tags.val ReplyRange.reply ReplyRange.tags ReplyRange.env = Layered.read ∧
+    ¬ Algebra.Law N ReplyRange.ctor Probes.control :=
+  ReplyFunctions.control
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem reply_tag {m x y l r f} (ht : Has 4 Layered.ΓD m (H a))
+    (eq : Conv m (lam (Q a) (Joint.call (var 0) a x y l)))
+    (hr : Has 0 [] r (Interaction.recursion N f)) :
+    ¬ Algebra.Law N (Layered.Request.ctor m) r :=
+  ReplyFunctions.byTagExcludes ht eq hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint ReplyFunctions in
+theorem factor_boundary :
+    Has 4 Layered.ΓD simple (H a) ∧
+    (∀ T e u, ¬ Layered.Request.Factors simple T e u) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N (Layered.Request.ctor simple) r :=
+  ⟨simpleTyped,fun _ _ _ => noFactor,fun _ => simpleExcludes⟩
 
 end FrontierResearch.StageTests

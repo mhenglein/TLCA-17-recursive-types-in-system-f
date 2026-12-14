@@ -326,3 +326,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.reply_control
 #print axioms FrontierResearch.StageTests.reply_read
 #print axioms FrontierResearch.StageTests.reply_range
+#print axioms FrontierResearch.StageTests.reply_family
+#print axioms FrontierResearch.StageTests.pointwise_exclusion
+#print axioms FrontierResearch.StageTests.pointwise_control
+#print axioms FrontierResearch.StageTests.reply_tag
+#print axioms FrontierResearch.StageTests.factor_boundary
