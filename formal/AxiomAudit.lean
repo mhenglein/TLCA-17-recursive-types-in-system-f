@@ -532,3 +532,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.finite_game
 #print axioms FrontierResearch.StageTests.finite_colouring
 #print axioms FrontierResearch.StageTests.finite_packages
+#print axioms FrontierResearch.StageTests.exact_resources
+#print axioms FrontierResearch.StageTests.exact_instance
+#print axioms FrontierResearch.StageTests.exact_full
+#print axioms FrontierResearch.StageTests.exact_packages

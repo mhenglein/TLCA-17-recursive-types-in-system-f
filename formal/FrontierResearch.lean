@@ -1,3 +1,4 @@
+import FrontierResearch.ExactResources.Results
 import FrontierResearch.FiniteObservations.Controls
 import FrontierResearch.ReplacementValues.Result
 import FrontierResearch.CapturedIdentity.Result
@@ -3644,5 +3645,27 @@ theorem finite_packages :
     certificate (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     certificate (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   FiniteObservations.packages
+
+open ExactResources in
+theorem exact_resources (w : Web) {s t e d} (l : Embeds 0 s t e d) :
+    carries w s t e d :=
+  transports w l
+
+open ExactResources in
+theorem exact_instance (labels : Nat → Int) (z : Int) :
+    ∃ p : (web labels).D, (signed labels).term p = z :=
+  nontrivial labels z
+
+open ExactResources FiniteSpecialisation.Relative in
+theorem exact_full (w : Web) {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    carries w (T t) t e (CarrierAmplification.Full.decode t r) :=
+  required w o c h law
+
+open ExactResources FiniteSpecialisation in
+theorem exact_packages (w : Web) :
+    carries w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    carries w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  ExactResources.packages w
 
 end FrontierResearch.StageTests
