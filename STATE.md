@@ -26,7 +26,9 @@
 
 [C071](research/claims/C071.md) copies one lower reader. [C072](research/claims/C072.md) excludes this reply at a larger choice of the hidden type. [C073](research/claims/C073.md) handles direct package calls at every type. [C074](research/claims/C074.md) also handles finitely many package observations in arbitrary surrounding terms within the reply. The same test permits strictness at bottom or a range bound in each environment.
 
-**Next question for 17-AV.** In this same constructor, can a reply use a locally bound type to obtain essential information from infinitely many tags, be nonstrict at bottom and avoid the range bound at every choice of S? Look first at an outer operation of type L D or a new use of the child n. The [pointwise reply](notes/reply-finite.md#the-limit-and-the-combined-argument) does use all tags at one choice. Its fixed final map fails at a larger choice. Even resolving all replies would leave other constructors open.
+[C075](research/claims/C075.md) gives one typed reply that defeats all three sufficient tests at every private domain. Comparing the first map with the identity still rules out every recursor for this constructor. [The argument](notes/reply-arguments.md) also gives a necessary condition for every typed reply in that same position.
+
+**Next question for 17-AV.** Can any typed reply copy the sample F for all allowed later descriptions t at a single earlier description d? The passing environment can change with t. Test the first map when it uses its argument at the locally bound type. A copy would show a limit of this sample. Even excluding all replies would leave other constructors open.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

@@ -3041,7 +3041,7 @@
       "status": "completed",
       "path": "research/approaches/A075.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "C070",
         "C067"
@@ -3061,7 +3061,7 @@
       "status": "established",
       "path": "research/claims/C069.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "A075",
         "C067"
@@ -3083,7 +3083,7 @@
       "status": "completed",
       "path": "research/approaches/A076.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "C069"
       ],
@@ -3100,7 +3100,7 @@
       "status": "established",
       "path": "research/claims/C071.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "A076"
       ],
@@ -3121,7 +3121,7 @@
       "status": "completed",
       "path": "research/approaches/A077.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "C069",
         "C071"
@@ -3139,7 +3139,7 @@
       "status": "established",
       "path": "research/claims/C072.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "A077"
       ],
@@ -3160,7 +3160,7 @@
       "status": "completed",
       "path": "research/approaches/A078.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "C072"
       ],
@@ -3177,7 +3177,7 @@
       "status": "established",
       "path": "research/claims/C073.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "A078"
       ],
@@ -3199,7 +3199,7 @@
       "status": "completed",
       "path": "research/approaches/A079.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "C073"
       ],
@@ -3216,7 +3216,7 @@
       "status": "established",
       "path": "research/claims/C074.md",
       "owner": "17-AV",
-      "next_step": "Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
       "depends_on": [
         "A079",
         "C071"
@@ -3228,6 +3228,47 @@
         "formal/FrontierResearch/ReplyFinite/Examples.lean",
         "formal/FrontierResearch/ReplyFinite/Pointwise.lean",
         "formal/FrontierResearch/ReplyFinite/Combined.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A080",
+      "title": "Test the first map at a locally bound type",
+      "status": "completed",
+      "path": "research/approaches/A080.md",
+      "owner": "17-AV",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
+      "depends_on": [
+        "C074"
+      ],
+      "evidence": [
+        "notes/reply-arguments.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C075",
+      "title": "A necessary condition for replies and a failure of all three sufficient tests",
+      "status": "established",
+      "path": "research/claims/C075.md",
+      "owner": "17-AV",
+      "next_step": "Can any typed reply in the fixed constructor copy F for all allowed t at a single d? Test nonconstant first maps under the local binder.",
+      "depends_on": [
+        "A080",
+        "C069"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ReplyArguments/Term.lean",
+        "formal/FrontierResearch/ReplyArguments/Operation.lean",
+        "formal/FrontierResearch/ReplyArguments/Failure.lean",
+        "formal/FrontierResearch/ReplyArguments/Inspect.lean",
+        "formal/FrontierResearch/ReplyArguments/Separate.lean",
+        "formal/FrontierResearch/ReplyArguments/Necessary.lean",
         "results/recursive-call.md"
       ],
       "reviews": [

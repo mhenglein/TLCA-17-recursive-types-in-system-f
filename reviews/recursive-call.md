@@ -27,6 +27,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#78](../research/claims/C072.md) | The pointwise constructor and two families with the same surrounding fields fail the full law for every typed recursor. | A fixed final map out of T(A) or a call to the package at D suffices. Neither form is required of arbitrary replies. |
 | [#79](../research/claims/C073.md) | A direct package call fails at any type, even when all arguments depend on the package. | A surrounding L D operation can imitate each test on all constant packages. |
 | [#80](../research/claims/C074.md) | Finite dependence suffices to exclude that surrounding operation in the displayed example. The combined test still excludes the pointwise reply. | A locally bound type permits essential dependence on infinitely many tags. No classification of replies follows. |
+| [#81](../research/claims/C075.md) | A full law requires one earlier description per sample. One reply evades all three sufficient tests and still fails the necessary condition. | Its local call uses a constant first map. More general uses of this argument remain open. |
 
 ### Fresh versus fixed answers
 
@@ -114,6 +115,16 @@ The [pointwise equality](../formal/FrontierResearch/ReplyFinite/Pointwise.lean) 
 The second reader rechecked the objection against `Combined.unequal`. They accepted that the earlier proposed identification is impossible at S = A. Both readers confirmed that the actual pointwise example uses A = trees and D = A→trees, with no identification, and that the larger test still excludes it.
 
 The [corrected example](../formal/FrontierResearch/ReplyFinite/Examples.lean) calls q at B inside two different fields. The term index of q changes under lambdas. Its type argument B shifts under the local type binder and still denotes the earlier B. A compound containing a local variable has tag zero. The whole local variable as type argument is a separate case. [The sufficient syntactic test](../formal/FrontierResearch/ReplyFinite/Syntax.lean) distinguishes these cases and also rejects a bare package. A negative result from the checker alone says nothing about the recursor.
+
+## Testing the first map
+
+Two independent readers checked [#81](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/04a87599811aa2fb3306fc5bb36f43f272202e01). The first checked [the argument](../notes/reply-arguments.md) and its implementation. The operation l' returns a **function of x**. Its node has children r[i] ⊥ x. Supplying bottom at the quantified argument of r works for every S. The equality on packages ignoring their three arguments compares **arbitrary closed tag arguments**. This matters when the operation forms a graph abstraction. Constants, the bottom package and every pulse all meet this hypothesis. The same passing environment for each pair d,t witnesses failure of the three conditions together.
+
+For the second half, the reader checked [the two packages](../formal/FrontierResearch/ReplyArguments/Inspect.lean). Tag 1 makes the fixed call silent. The local call then has a constant first argument at every tag. Both inputs to l' are equal for the two packages before any assumption on l' is made. Tag 2 distinguishes them under the identity. These packages test graph equality and need no typing hypothesis.
+
+The second reader independently checked the exact [typing and controls](../formal/FrontierResearch/ReplyArguments/Term.lean), [environment](../formal/FrontierResearch/ReplyArguments/Operation.lean) and [order of choices](../formal/FrontierResearch/ReplyArguments/Necessary.lean). Fix a sample first, then choose one d. The witnesses for each allowed t can vary with t. A single bad environment refutes the earlier disjunction at that pair. To rule out a copy requires failure in **every** passing environment there. The comparison proves the latter even for arbitrary term values. Taking t = d then suffices by size. Neither reader found a remaining objection within this scope.
+
+The [open equation](../formal/FrontierResearch/Algebra/Law.lean) repeats the same call under the result binder and supplies the identity at N. The result concerns the exact constructor with this reply. Other replies can use their first map differently. Graph equality in the necessary condition supplies no βη conversion in the reverse direction.
 
 ## Fresh field readings
 
