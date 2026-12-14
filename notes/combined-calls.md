@@ -19,7 +19,7 @@ Keep the joint reader, the direct call n[A] h and the surrounding term. The requ
 
 The four type variables are A,B,Z,D. The [type definitions](all-predicates.md#setting) and the type of R are unchanged. [Family](../formal/FrontierResearch/CombinedCalls/Family.lean) checks that Cₑ : P N→N is closed.
 
-Before reduction, build an expression from typed leaves by term application. An outside leaf omits the free child n and does not apply a term to the literal type argument N, even under a binder. A call leaf has the form n[E] u for any well-formed type E in this context and arbitrary typed u:H E. The restrictions on outside leaves do not apply within u. Use any resulting expression of type A for the request.
+Before reduction, build an expression from typed leaves by term application. An outside leaf omits the free child n and does not apply a term to the literal type argument N, even under a binder. A call leaf has the form n[E] u for any type E formed over the original A,B,Z,D and arbitrary typed u:H E. The restrictions on outside leaves do not apply within u. No new binder surrounds a call leaf in this grammar. New binders inside u are allowed. Use any resulting expression of type A for the request.
 
 [Expression](../formal/FrontierResearch/CombinedCalls/Expression.lean) defines this grammar as `Expr`. It checks the original case, zero calls, a repeated D call, two calls at different types and an arrow instance. The grammar is on the source tree. It does not require a normal form.
 

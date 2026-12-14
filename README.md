@@ -6,10 +6,13 @@
 
 [Detailed working paper (PDF)](output/pdf/one-test.pdf) · [Editable LaTeX](paper/one-test.tex) · [Proof map](formal/README.md) · [Independent review](reviews/retractions.md) · [Checks](results/retractions.md)
 
-**[Every reply in one constructor family fails the full recursion law](notes/all-predicates.md).** For P(X) = ∀Z.Z→X, changing the reply m in a (n[D] m) cannot repair the constructor. This includes replies that reuse the outer handler. Other constructors on the same type remain open. [Exact statement](research/claims/C080.md) · [Lean proof](formal/FrontierResearch/AllPredicates/Exclusion.lean) · [Proof with one observation](formal/FrontierResearch/AllPredicates/Single.lean).
+**[One test rules out any finite combination of whole child calls](notes/combined-calls.md)** in a specified field of the constructor for P(X) = ∀Z.Z→X. Each call may use a different type and an arbitrary typed argument. The surrounding expression has [two restrictions](research/claims/C081.md). Other constructors on the same type remain open. [Lean proof](formal/FrontierResearch/CombinedCalls/Admission.lean).
+
+[A single closed term](notes/literal-test.md) shows where an unrestricted typing argument would become circular. [Exact scope](research/claims/C082.md) · [Lean proof](formal/FrontierResearch/LiteralTest/Equivalence.lean).
 
 ## What changed
 
+- This extends [the result for every reply m in a (n[D] m)](notes/all-predicates.md), including replies that reuse the outer handler. [Exact statement](research/claims/C080.md) · [Lean proof](formal/FrontierResearch/AllPredicates/Exclusion.lean) · [Proof with one observation](formal/FrontierResearch/AllPredicates/Single.lean).
 - [Régnier and Urzyczyn](https://arxiv.org/pdf/cs/0212005#page=3) proposed testing P(X) = ∀B.B→X. We can store an arbitrary P(T) in a finite T and recover the original open variable. [The two types cannot be isomorphic](research/claims/C047.md). The examples refute Conjectures 1.1, 5.4 and 5.5 under [their definitions](sources/retractions.md).
 - [Open case analysis](research/claims/C046.md) returns the predecessor itself. A [Boolean reader](research/claims/C048.md) gives [one pairing operation](research/claims/C049.md) at every depth. Even the version with a map to the empty type fails the full recursion law.
 - [A later construction](notes/shared-iteration.md) supports open pairing and iteration with one constructor. Its [stages](formal/FrontierResearch/SharedIteration/Towers.lean) have no common admissible bound in the tested models. [Two probes](notes/iterator-probes.md) rule out **every recursor for this constructor**. Other constructors remain open. [Lean proof](formal/FrontierResearch/SharedIteration/Probes.lean) · [Checks](results/recursive-call.md).

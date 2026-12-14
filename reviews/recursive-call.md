@@ -33,6 +33,8 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#84](../research/claims/C078.md) | One choice works before all named targets, positive tags and closed passing lower handlers. Every legal tag sends the child to bottom. | The child may act differently outside the legal tags. No obstruction for all uses of h. |
 | [#85](../research/claims/C079.md) | Both n and p can be fixed to bottom in the original conditions. The exclusion includes local variables. | A reply may still use h outside these arguments. |
 | [#86](../research/claims/C080.md) | The same a,b,l' work for every predicate at D for the chosen reader. One tag suffices to exclude every reply m in a (n[D] m). | The reader, direct field and surrounding request are fixed. More than one child call in the surrounding request is a separate question. |
+| [#87](../research/claims/C081.md) | One test works for the entire application tree, including simultaneous tag hits at D and Z. | Only whole calls and the restricted outside terms are leaves. Other fields stay fixed. |
+| [#88](../research/claims/C082.md) | Passing a single closed term implies admission of the output. | A limitation of this policy. One literal instance in a particular term need not cause failure. |
 
 ### Fresh versus fixed answers
 
@@ -201,6 +203,22 @@ Two challenges to the proposed argument mattered. Separate witnesses for each pr
 An early proposal suggested containment between the two predicates in the last test. A technical reader correctly objected that [Refine.holds](../formal/FrontierResearch/AllPredicates/Refine.lean) imposes no containment. The final proof uses an ordinary judgment and a separate extra judgment. Equal pairs are permitted at every tag. At the selected tag they are required. [The iterator argument](../formal/FrontierResearch/AllPredicates/Transfer.lean) uses the intersection of the hidden predicates. The hypothesis that a accepts all closed inputs comes separately from the common extension. The pointwise example would contradict the step without that hypothesis.
 
 I compared both root statements against [C080](../research/claims/C080.md). The [one-tag proof](../formal/FrontierResearch/AllPredicates/Single.lean) requires only that D avoid tag 1, even if earlier tags include 1. The [other proof](../formal/FrontierResearch/AllPredicates/Exclusion.lean) chooses a fresh tag after the extension. [The build and replay](../results/recursive-call.md#all-replies-at-the-indirect-request) are separate from the readings. Neither proof concerns an arbitrary request of type A or a different constructor on N.
+
+## Combining child calls
+
+14 December 2026 · [#87](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/87#issuecomment-7687255124) · [Proof](../notes/combined-calls.md) · [Checks](../results/recursive-call.md#combining-child-calls)
+
+- **Ordinary reading.** The independent reader reconstructed the order of choices. The same probe follows A,B and precedes D,Z. The two inequalities apply separately even at equal tags. The construction at k[N] uses bottom and the chosen probe before invoking permission at all compound instances. The excluded record tests the open equation itself. The reader also checked the types D→Z→A, D and Z in the example and found both calls after contraction. This reading did not rerun the controls.
+- **Qualification.** The case analysis covers exactly the variables of ΓD. A fresh type variable binding a call at an additional tag would invalidate the argument. We made this explicit in the note. Binders inside a call argument or an outside leaf remain possible.
+- **Independent Lean reading.** At [77c96be](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/77c96bed5d115005138e01ce6d2907da67c95a78) the second reader checked the [grammar](../formal/FrontierResearch/CombinedCalls/Expression.lean), the [outside check](../formal/FrontierResearch/CombinedCalls/Outside.lean), the four variable indices and misses on compound types in [allCalls](../formal/FrontierResearch/CombinedCalls/Calls.lean). Positions 10 and 4 are p and n. The selected row equality and two earlier misses are necessary premises. The [exclusion](../formal/FrontierResearch/CombinedCalls/Admission.lean) uses the identity family on graph predicates and this constructor alone. No material error reported. This was a source reading with no build.
+
+## A single literal instance
+
+14 December 2026 · [#88](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/88#issuecomment-7687352251) · [Proof](../notes/literal-test.md) · [Checks](../results/recursive-call.md#a-single-literal-instance)
+
+- **Ordinary reading.** The reader accepted the argument subject to clarifying which value q returns. After receiving the tag and the structural code of N, q gives the *function* I. After two further inputs it returns its upper function argument. This agrees with [select](../formal/FrontierResearch/LiteralTest/Term.lean). We wrote both evaluations explicitly, including the exact structural-code test and the independence of closed N from the assignments for A,B.
+- **Independent Lean reading.** The second reader checked the closedness premise for v, both directions of [the equivalence](../formal/FrontierResearch/LiteralTest/Equivalence.lean), and the passage from the expanded term to J by [conversion](../formal/FrontierResearch/LiteralTest/Control.lean). The reader requested the precise [Rows.ready](../formal/FrontierResearch/AllPredicates/Typing.lean) condition. It requires a permitted canonical interpretation for each compound in the given assignments. It does not allow every candidate. No inference uses parametric equality.
+- **Discarded attempts.** The proposed p[N] (λx:N.x) supplies N→N where N is required. The control instead uses p[Z] z : N. Another suggestion used ∀X.X→X. A permitted predicate may contain a different failing probe from the next predicate. That argument lacked a common witness. The extra arrow in ∀X.(X→A)→B lets the objection use a different witness against the same identity each time. No exclusion of every possible shorter test follows.
 
 ## Fresh field readings
 

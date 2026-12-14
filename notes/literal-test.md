@@ -11,7 +11,7 @@ The following conditions are equivalent for that policy.
 
 1. J passes the upper test at its type in the initial assignments.
 2. v passes the upper test at N.
-3. The policy permits every compound type instance at legal assignments with named primary predicates and eventual agreement of the rows.
+3. For every legal assignment with named primary predicates and eventual agreement of the rows, the policy permits the canonical interpretation of each compound type at tag zero. See [Rows.ready](../formal/FrontierResearch/AllPredicates/Typing.lean).
 4. Every closed typed System F term passes its upper test in the initial assignments.
 
 Here the initial assignments give every unused index the structural code of a fixed closed type different from N, lower tag zero, the tree predicate in the primary and all additional lower assignments, and the singleton bottom predicate in the upper assignment. The initial environments contain no term inputs. A closed graph is closed under entailment. It need not come from a term.
@@ -35,7 +35,12 @@ Both contain bottom. For each choose the fixed structural type different from N,
 
 Use the η-expansion M of J with final body λg:N→A. q[N] g. The [conversion proof](../formal/FrontierResearch/LiteralTest/Control.lean) and soundness of βη conversion give the same graph for M and J.
 
-For both q and g use lower bottom, which passes every row. For the upper g use I. This passes N→A since N is closed and A is its upper predicate. For the upper q take the [following graph](../formal/FrontierResearch/LiteralTest/Term.lean). It ignores the lower tag. After the structural input it gives I if that input contains the key of N and bottom otherwise. This is a closed graph operation. Each output token needs only that one key, and when the key is present the output is closed by closure of I. On structural codes the key occurs exactly at N.
+For both q and g use lower bottom, which passes every row. For the upper g use I. This passes N→A since A is the upper predicate of N. With the policy fixed, N is closed, so changing the assignments for A and B leaves this predicate unchanged. For the upper q take the [following graph](../formal/FrontierResearch/LiteralTest/Term.lean). It ignores the lower tag. After the structural input it gives I if that input contains the key of N and bottom otherwise. This is a closed graph operation. Each output token needs only that one key, and when the key is present the output is closed by closure of I. On structural codes the key occurs exactly at N. Thus on closed inputs, after all four arguments,
+
+    q(tag, code(S), f_lower, f_upper) = f_upper   if S = N,
+                                      ⊥         otherwise.
+
+The intermediate value I is the function that returns its upper argument.
 
 To see that this q passes, consider any permitted instance for X and passing arguments for X→A. Away from the code of N the result is bottom. At that code let Q be the upper predicate of X. The supplied upper function f cannot equal I. Otherwise take a closed failing y in Q as above, and lower bottom for X. All lower tests pass and f(⊥,y) = y would have to belong to A. Hence f differs from I. The result of q on the argument pair is f itself and so belongs to B. This proves the required universal judgment for q.
 
