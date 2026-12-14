@@ -317,3 +317,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.fresh_semantics
 #print axioms FrontierResearch.StageTests.fresh_edge
 #print axioms FrontierResearch.StageTests.fresh_no_calls
+#print axioms FrontierResearch.StageTests.exact_cut
+#print axioms FrontierResearch.StageTests.exact_samples
+#print axioms FrontierResearch.StageTests.exact_control
+#print axioms FrontierResearch.StageTests.layered_control
+#print axioms FrontierResearch.StageTests.live_exclusion
+#print axioms FrontierResearch.StageTests.live_inhabited

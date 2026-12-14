@@ -1,3 +1,5 @@
+import FrontierResearch.Layered.Exclusion
+import FrontierResearch.ExactStep.Samples
 import FrontierResearch.FreshField.Calls
 import FrontierResearch.LivePackage.Samples
 import FrontierResearch.HandlerProbes.Exclusion
@@ -2076,5 +2078,46 @@ theorem fresh_no_calls {r} (hr : Has 0 [] r (RType N)) :
     ¬ ∃ u : Nat → Tm, u 0 = Algebra.foldAt r ∧
       ∀ i, ∃ f q, Conv (app (u i) Fresh.input) (Fresh.literalCall f (u (i+1)) q) :=
   Fresh.noCalls hr
+
+open Pure.Model Diagonal in
+theorem exact_cut {n : Ty} {c r f W} {S : D → Prop} {p}
+    (o : n.ok 0) (law : Algebra.Law n c r) (hr : Has 0 [] r (Interaction.recursion n f))
+    (k : ProperSubtree.accepts W W) (free : ∀ q, W (other n) q)
+    (cp : Closed p) (sp : S p) (input : holds W n Tags.initial (Tags.ap (raw n c) p)) :
+    ∃ v q, ExactStep.Cut W n f r S v q ∧
+      ∀ z, Closed z → S z → ¬ q.holds (Tags.ap (raw n c) z) :=
+  ExactStep.family o law hr k free cp sp input
+
+open Pure.Model Diagonal in
+theorem exact_samples {n : Ty} {c r f} {bad : D → Prop} (o : n.ok 0) (rig : rigid n)
+    (hr : Has 0 [] r (Interaction.recursion n f)) (law : Algebra.Law n c r)
+    (reject : ∀ x, bad x → Closed x ∧
+      ¬ holds (ExactStep.allow n (start n c) bad) n Tags.initial x) :
+    ¬ holds (ExactStep.allow n (start n c) bad) n Tags.initial (start n c) :=
+  ExactStep.samples o rig hr law reject
+
+theorem exact_control (l) :
+    (FiniteWatch.observe l).test Fibre.hi ∧ Fibre.hi ≠ Joins.identity :=
+  ExactStep.control l
+
+open FiniteSpecialisation.Joint in
+theorem layered_control (d) :
+    Layered.ready Layered.W ∧ Layered.separates Layered.W N Live.ctor ∧
+    Layered.holds Layered.W N Tags.initial Layered.seed Layered.w ∧
+    Layered.W N 0 N (Layered.chosen d) ∧ (Layered.chosen d).holds (Layered.probe d) ∧
+    ¬ Layered.holds Layered.W N Tags.initial Layered.seed (Layered.probe d) :=
+  ⟨Layered.readyOf Layered.passes,Layered.separation,Layered.passes,
+    Layered.chosenOK d,.inr rfl,Layered.probeFails d⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint in
+theorem live_exclusion {r} (hr : Has 0 [] r (RType N)) :
+    ¬ Algebra.Law N Live.ctor r :=
+  Layered.noRule (f := Joint.P a) hr
+
+open FiniteSpecialisation.Joint in
+theorem live_inhabited :
+    Has 0 [] Probes.control (RType N) ∧ ¬ Algebra.Law N Live.ctor Probes.control ∧
+    Conv Live.read (var 0) ∧ Conv Live.fold rhs :=
+  ⟨Probes.inhabited,live_exclusion Probes.inhabited,Live.recover,Live.iterate⟩
 
 end FrontierResearch.StageTests
