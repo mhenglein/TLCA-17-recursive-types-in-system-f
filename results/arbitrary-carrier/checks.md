@@ -277,3 +277,27 @@ ec0d4a445e40e19c8c13a5e810dd017e099ba079d6fc8f8d0cddb29a4254d7cd  formal/Frontie
 b49169834906dabe087a378b400006d93c95b41c2641e5393248fd4a1ce5797b  formal/FrontierResearch/PredicateChoices/Record.lean
 69b5deb2de830a12b97bce2df3f49e36efa8f81de6b4e413662193f4240b833a  formal/FrontierResearch/PredicateChoices/Step.lean
 ```
+
+## One limit for many relaxed tests
+
+[C109](../../research/claims/C109.md) · [Review](../../reviews/limit-choices.md) · formal commit `962038879d971da193c7b03100a42b2764f5423c`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS · 500 audited declarations. Kernel replay and fresh replay of the root and imports passed. Five new exports use propext, Classical.choice and Quot.sound. The setting lemma uses only propext and Quot.sound. No new axioms. The auxiliary fold application and the Σ[k] consequences are ordinary proofs.
+
+```
+649609c63c1d3308017e448551b19f1a6ae5230e24db3b4e80bc6370c27aef4f  formal/FrontierResearch/LimitChoices/Branches.lean
+08826c3f3066ac101e3905fbbb64cb8d15efeafdd46d795b0ae4a641d344f217  formal/FrontierResearch/LimitChoices/Chain.lean
+51e137e0a369b2e3ac038fd6a2313fdfdcb3038eff2dccd44f0e3c2514238c95  formal/FrontierResearch/LimitChoices/Controls.lean
+89857e59f2d5e17327c62ac90297ecc133277ff1e9fab02017bfb1ae6f39329a  formal/FrontierResearch/LimitChoices/Copies.lean
+f62c4ab6bde0bb0e96d7b4e667c2cab54a342413368beb12f7e7cbac1ab95e70  formal/FrontierResearch/LimitChoices/Cost.lean
+7a1a2131843cc4a6dc55c26b4db483fcb0f7cb2bcd92c77bcb1b1a1eacbcbe48  formal/FrontierResearch/LimitChoices/Exclusion.lean
+44d7fe711444b5a74d64b7db4e343772c1d1c1f68287aceff6f9914c2541e286  formal/FrontierResearch/LimitChoices/Iteration.lean
+3a5e172a2d1cb8353b15bb0213b690a8912af1df7e33016b0f1c9b816877f3d4  formal/FrontierResearch/LimitChoices/Move.lean
+59d539a5b456a19e2f4548dc901285411d9fc566b0f41716169e8647bca8b8f3  formal/FrontierResearch/LimitChoices/Parameter.lean
+6c75cc884f9dc05dbbf0dd56aa3f3acdb6dc61328ce89bc9cfc7d3b96e07082e  formal/FrontierResearch/LimitChoices/Readers.lean
+e0dd9b418d1138e1b250422cfd034547a37af14ae63fd3ca2e8333e7b3a6ac9c  formal/FrontierResearch/LimitChoices/Relaxation.lean
+```

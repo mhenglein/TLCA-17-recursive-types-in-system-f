@@ -450,6 +450,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the full first map force a dependence on the whole carrier at one fixed body?
 
+- [A113: Test one parent under many relaxations of the carrier](../research/approaches/A113.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can a single legal handler reproduce every chosen failure of a child?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -875,6 +879,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C108: No fixed alternation depth suffices for carriers of all positive bodies](../research/claims/C108.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the full first map force a dependence on the whole carrier at one fixed body?
+
+- [C109: Full recursion preserves the whole carrier test on limits of relaxed inputs](../research/claims/C109.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can a single legal handler reproduce every chosen failure of a child?
 
 ## Experiments
 

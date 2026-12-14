@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[One limit tests countably many relaxations at once](research/claims/C109.md).** For every proposed full representation of H, one input passes all these weakened tests, yet its parent fails. A [free parameter](formal/FrontierResearch/LimitChoices/Parameter.lean) preserves the entire carrier membership question on such limits. [Iteration alone](formal/FrontierResearch/LimitChoices/Iteration.lean) permits a different answer. Can one legal handler reproduce all the individual failures simultaneously?
+
 **[There is no uniform bound on alternating binders](research/claims/C108.md).** For each k ≥ 2 a positive body forces k alternating universal binders along one path of any carrier. [Lean](formal/FrontierResearch/PredicateChoices/Program.lean) checks the reduction to dependent choices. The syntax consequence uses [ordinary logic](notes/predicate-choices.md#from-the-diagonal-to-a-syntax-bound). Iteration alone already forces this bound. Can the first map force a stronger restriction for one fixed body?
 
 **[Two different binders beyond arbitrary simple orders are necessary at H](research/claims/C103.md).** One is negative, the other positive away from the result path. This strengthens [C100](research/claims/C100.md) and [C101](research/claims/C101.md) without restricting proper closed subtrees. The [staged query](notes/staged-requests.md#the-time-of-the-witness) requires one predicate for every later stage.

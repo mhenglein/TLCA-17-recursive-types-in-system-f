@@ -4695,6 +4695,61 @@
       "reviews": [
         "reviews/predicate-choices.md"
       ]
+    },
+    {
+      "id": "A113",
+      "title": "Test one parent under many relaxations of the carrier",
+      "status": "completed",
+      "path": "research/approaches/A113.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a single legal handler reproduce every chosen failure of a child?",
+      "depends_on": [
+        "C099",
+        "C100",
+        "C108"
+      ],
+      "evidence": [
+        "notes/limit-choices.md"
+      ],
+      "reviews": [
+        "reviews/limit-choices.md"
+      ]
+    },
+    {
+      "id": "C109",
+      "title": "Full recursion preserves the whole carrier test on limits of relaxed inputs",
+      "status": "established",
+      "path": "research/claims/C109.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a single legal handler reproduce every chosen failure of a child?",
+      "depends_on": [
+        "A113",
+        "C099",
+        "C100",
+        "C108",
+        "C104",
+        "C107",
+        "C062",
+        "C097"
+      ],
+      "evidence": [
+        "notes/limit-choices.md",
+        "formal/FrontierResearch/LimitChoices/Branches.lean",
+        "formal/FrontierResearch/LimitChoices/Chain.lean",
+        "formal/FrontierResearch/LimitChoices/Controls.lean",
+        "formal/FrontierResearch/LimitChoices/Copies.lean",
+        "formal/FrontierResearch/LimitChoices/Cost.lean",
+        "formal/FrontierResearch/LimitChoices/Exclusion.lean",
+        "formal/FrontierResearch/LimitChoices/Iteration.lean",
+        "formal/FrontierResearch/LimitChoices/Move.lean",
+        "formal/FrontierResearch/LimitChoices/Parameter.lean",
+        "formal/FrontierResearch/LimitChoices/Readers.lean",
+        "formal/FrontierResearch/LimitChoices/Relaxation.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/limit-choices.md"
+      ]
     }
   ]
 }
