@@ -304,15 +304,23 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A075: Let the probe see the lower handler](../research/approaches/A075.md) (completed)
   - Owner: 17-AV
-  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
 
 - [A076: Change the reply while keeping both open equations](../research/approaches/A076.md) (completed)
   - Owner: 17-AV
-  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
 
 - [A077: Test the whole input of the final map](../research/approaches/A077.md) (completed)
   - Owner: 17-AV
-  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
+
+- [A078: Change the handler to test arbitrary package calls](../research/approaches/A078.md) (completed)
+  - Owner: 17-AV
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
+
+- [A079: Test the package at every lower tag](../research/approaches/A079.md) (completed)
+  - Owner: 17-AV
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
 
 ## Claims
 
@@ -586,7 +594,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C069: No full recursor at the live constructor](../research/claims/C069.md) (established)
   - Owner: 17-AV
-  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
 
 - [C070: One allowed predicate omits a family of constructor outputs](../research/claims/C070.md) (established)
   - Owner: 17-AV
@@ -594,11 +602,19 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C071: A typed reply computes the lower reader](../research/claims/C071.md) (established)
   - Owner: 17-AV
-  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
 
 - [C072: Two reply families exclude every full recursor](../research/claims/C072.md) (established)
   - Owner: 17-AV
-  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
+
+- [C073: Direct calls at any type and a limit of constant packages](../research/claims/C073.md) (established)
+  - Owner: 17-AV
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
+
+- [C074: Finite observations and a reply that copies all tags](../research/claims/C074.md) (established)
+  - Owner: 17-AV
+  - Next: Test whether a reply can use a locally bound type, be nonstrict and avoid every larger range test in the same constructor.
 
 ## Experiments
 

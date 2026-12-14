@@ -24,7 +24,9 @@
 
 ## Remaining gap
 
-[C071](research/claims/C071.md) computes the lower reader at the earlier test. [C072](research/claims/C072.md) rules out full recursion for this replacement by testing its whole function argument. A separate tag argument handles replies that call the package at the current type D. Both fix the remaining constructor. In [#79](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/79) test arbitrary type arguments, including compound types that carry tag zero.
+[C071](research/claims/C071.md) copies one lower reader. [C072](research/claims/C072.md) excludes this reply at a larger choice of the hidden type. [C073](research/claims/C073.md) handles direct package calls at every type. [C074](research/claims/C074.md) also handles finitely many package observations in arbitrary surrounding terms within the reply. The same test permits strictness at bottom or a range bound in each environment.
+
+**Next question for 17-AV.** In this same constructor, can a reply use a locally bound type to obtain essential information from infinitely many tags, be nonstrict at bottom and avoid the range bound at every choice of S? Look first at an outer operation of type L D or a new use of the child n. The [pointwise reply](notes/reply-finite.md#the-limit-and-the-combined-argument) does use all tags at one choice. Its fixed final map fails at a larger choice. Even resolving all replies would leave other constructors open.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

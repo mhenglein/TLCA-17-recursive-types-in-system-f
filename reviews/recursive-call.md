@@ -25,6 +25,8 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#76](../research/claims/C069.md) | The actual live constructor fails the full law for every typed recursor. Both open controls still hold. | The constant-package computation uses this precise reply. Other constructors at N are open. |
 | [#77](../research/claims/C071.md) | A typed reply computes the exact lower reader at a private hit. Any reply with range in one fixed b from the earlier predicate still differs. | The hit concerns a local test. A different choice at k[N] could still prove passage. |
 | [#78](../research/claims/C072.md) | The pointwise constructor and two families with the same surrounding fields fail the full law for every typed recursor. | A fixed final map out of T(A) or a call to the package at D suffices. Neither form is required of arbitrary replies. |
+| [#79](../research/claims/C073.md) | A direct package call fails at any type, even when all arguments depend on the package. | A surrounding L D operation can imitate each test on all constant packages. |
+| [#80](../research/claims/C074.md) | Finite dependence suffices to exclude that surrounding operation in the displayed example. The combined test still excludes the pointwise reply. | A locally bound type permits essential dependence on infinitely many tags. No classification of replies follows. |
 
 ### Fresh versus fixed answers
 
@@ -94,6 +96,24 @@ Two independent readers checked the [released argument](https://github.com/mheng
 The [admission proof](../formal/FrontierResearch/Layered/Exclusion.lean) only uses the lower typing theorem to bound the range. The policy mentions the current constructor output, which is defined independently of this policy. Admission at N follows before using upper substitution. The former proof and both weaker equations were checked again.
 
 The simple reply disproves universal factorization. Both readers also checked the other argument. In the code, the type variable at index zero is D at this site. [The private tag premise](../formal/FrontierResearch/ReplyFunctions/Shell.lean) is supplied only on a hit by [respond](../formal/FrontierResearch/Layered/Environment.lean) and [queryOK](../formal/FrontierResearch/Layered/View.lean). The reporter is a closed graph argument for testing equality. No System F term that reports a type is assumed. A compound type carries tag zero. The tag proof cannot simply be extended to such a call.
+
+## Arbitrary type arguments
+
+The [#79 release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/0b614d1a57d02becc792aa44f6753fdfe655ea47) generalizes the lower value that the marker must distinguish. An independent reader checked closure of [the new handler](../formal/FrontierResearch/ReplyGrowth/Handler.lean), its nonbottom result at bottom, and the [range proof](../formal/FrontierResearch/ReplyGrowth/Cases.lean). The test adds the node, so the diagonal itself has no added node. The direct package call can choose any type, even one containing D. The argument uses bottom at the head and imposes no restriction on how often the arguments use q.
+
+At the compound example P D, the old factor and tag conditions both fail. The [wrapper](../formal/FrontierResearch/ReplyGrowth/Limit.lean) is a more serious limit. One typed term can mimic each legal lower handler on all constant packages. The environment can depend on the handler but stays fixed as the constant varies. The term cannot meet the strictness or range disjunction. The reader confirmed that this does not imply equality on arbitrary graph packages.
+
+A second reader proposed using q[B] f g l in this wrapper to copy the test. After checking the context, the reader withdrew that term. The actual f has type B→A and g has type A→B. The checked negative control `oldMaps` shows precisely why they cannot be used directly at D. Replacing them by b ∘ f and g ∘ a does give a typed term. The proposed semantic calculation then assumes identical candidates for A, B and D. When S = A the requirement D = A→trees prevents this. [The identity would split D through A](../formal/FrontierResearch/ReplyFinite/Combined.lean). Equal candidates at other choices could at most challenge those choices.
+
+## Finite dependence
+
+For [#80](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/ac4f6a1b00438a4082292b224c9f71faddc7948c) an independent reader checked the ordinary [note](../notes/reply-finite.md) before the pointwise computation. The proposed finite set is allowed to vary with the environment. Agreement there compares the complete applications q[i] before the remaining three arguments. The [fresh index](../formal/FrontierResearch/ReplyFinite/Pulse.lean) is one greater than the maximum with default zero, so the argument includes the empty list. A closed graph package is sufficient for this comparison.
+
+The [pointwise equality](../formal/FrontierResearch/ReplyFinite/Pointwise.lean) uses arbitrary closed graph values for the type argument t in `insideAt`. Testing only tag zero and the private tag would not prove equality of graph abstractions. This equality is semantic. The independently checked larger-domain exclusion uses the fact that the two samples agree on every constant package. The reader asked for the index convention to be explicit. The final note now identifies the receiver D at type index zero, ahead of Z,B,A.
+
+The second reader rechecked the objection against `Combined.unequal`. They accepted that the earlier proposed identification is impossible at S = A. Both readers confirmed that the actual pointwise example uses A = trees and D = A→trees, with no identification, and that the larger test still excludes it.
+
+The [corrected example](../formal/FrontierResearch/ReplyFinite/Examples.lean) calls q at B inside two different fields. The term index of q changes under lambdas. Its type argument B shifts under the local type binder and still denotes the earlier B. A compound containing a local variable has tag zero. The whole local variable as type argument is a separate case. [The sufficient syntactic test](../formal/FrontierResearch/ReplyFinite/Syntax.lean) distinguishes these cases and also rejects a bare package. A negative result from the checker alone says nothing about the recursor.
 
 ## Fresh field readings
 

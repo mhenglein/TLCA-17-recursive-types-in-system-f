@@ -16,7 +16,7 @@ Then for P X = ∀Z.Z→X no closed R of the required type satisfies
 
     R[Y] s (Cₘ p) =βη s[N] id (R[Y] s) p
 
-on open Y,s,p. For the finite case alone take the lower A named by any d and D = A→trees. The tested environments are all [Good](../formal/FrontierResearch/Layered/Environment.lean) environments in ΓD with those predicates, arbitrary named predicates for B and Z, and the tag of D equal to 1. A method allowing other choices of D is given below.
+on open Y,s,p. For the finite case alone take the lower A named by any d and D = A→trees. The tested environments are all [Good](../formal/FrontierResearch/Layered/Environment.lean) environments in ΓD with those predicates, arbitrary named predicates for B and Z, and the tag of D equal to 1. In this context type indices 0, 1, 2 and 3 denote D, Z, B and A respectively. Thus the premise `ζ 0 = codes.get 1` concerns the receiver D. A method allowing other choices of D is given below.
 
 ## One handler for every finite set
 
