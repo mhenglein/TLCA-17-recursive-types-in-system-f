@@ -14,8 +14,12 @@ set_option maxHeartbeats 4000000
 def content := Tm.app (.app (.var 0) keep) (Probes.field Live.view)
 def package := pack a (.app (.var 2) content)
 
-theorem passes : holds W N initial seed w := by
-  rw [w,input,raw,Live.ctor,Probes.shell,lam _ _ _ _ _ _ cb cb]
+namespace Request
+variable {m} (test : Test m)
+include test
+
+theorem passes : holds (policy m) N initial seed (output m) := by
+  rw [output,input,raw,ctor,Probes.shell,lam _ _ _ _ _ _ cb cb]
   intro A o i d U perm h₀ ch₀ ph₀ h ch ph
   have ca : Closed (code A) := cp _
   rw [gen _ _ _ _ _ (codes.valid i) ca,lam _ _ _ _ _ _ ch₀ ch,val,val]
@@ -24,7 +28,7 @@ theorem passes : holds W N initial seed w := by
     ((start.tm (P N) cb (Tags.basic _ _ _ _)).ty i d).tm (H a) ch₀ ph₀
   have ga := (valid (base N)).pushD ca
   have ra := (ce.pushD cb).pushD ch
-  refine ph _ (Tags.closedVal _ va.g va.r) (va.get 1 (Q a) package (FiniteSpecialisation.Check.sound rfl))
+  refine ph _ (Tags.closedVal _ va.g va.r) (va.get 1 (Q a) _ test.packageType)
     _ (closed _ ga va.g ra va.r) ?_
   intro B o' j e S _ f₀ cf₀ pf₀ f cf pf g₀ cg₀ pg₀ g cg pg l₀ cl₀ pl₀ l cl pl
   have cB : Closed (code B) := cp _
@@ -39,12 +43,12 @@ theorem passes : holds W N initial seed w := by
       (FiniteSpecialisation.Joint.L a) cl₀ pl₀
   have gb : Valid ξ := ga.pushD cB
   have rb : Valid ρ := ((ra.pushD cf).pushD cg).pushD cl
-  refine pf _ (Tags.closedVal _ vb.g vb.r) (vb.get 2 a content (FiniteSpecialisation.Check.sound rfl))
+  refine pf _ (Tags.closedVal _ vb.g vb.r) (vb.get 2 a _ test.contentType)
     _ (closed _ gb vb.g rb vb.r) ?_
   rw [val,val,val]
   refine pl _ (Tags.closedVal _ vb.g vb.r) (vb.get 2 (P a) keep (FiniteSpecialisation.Check.sound rfl))
     _ (closed _ gb vb.g rb vb.r) ?_ _ (Tags.closedVal _ vb.g vb.r)
-    (vb.get 2 (.arr (FiniteSpecialisation.Joint.K a) a) (Probes.field Live.view) (FiniteSpecialisation.Check.sound rfl))
+    (vb.get 2 (.arr (FiniteSpecialisation.Joint.K a) a) _ test.fieldType)
     _ (closed _ gb vb.g rb vb.r) ?_
   · intro Z _ m _ _ _ x₀ cx₀ _ x cx _
     have cz : Closed (code Z) := cp _
@@ -63,18 +67,27 @@ theorem passes : holds W N initial seed w := by
       · exact Diagonal.legalBase N u
     rw [Diagonal.packed u,Diagonal.literal closedN]
   change S.holds (run (run (run k (codes.get 0) (Diagonal.tag N ξ))
-    (Tags.val Live.view ζ (push k₀ s)) (val Live.view ξ ζ (push k ρ) (push k₀ s))) bot bot)
+    (Tags.val (view m) ζ (push k₀ s)) (val (view m) ξ ζ (push k ρ) (push k₀ s))) bot bot)
   rw [eq]
   have vk := vb.tm (FiniteSpecialisation.Joint.K a) ck₀ pk₀
   have rk := rb.pushD ck
-  refine pk N closedN 0 N (chosen d) (chosenOK d) _ (Tags.closedVal _ vk.g vk.r)
-    (vk.get 2 (.arr N a) Live.view (FiniteSpecialisation.Check.sound rfl)) _ (closed _ gb vk.g rk vk.r)
+  refine pk N closedN 0 N (chosen (test.target d)) (allowProbe _ _) _ (Tags.closedVal _ vk.g vk.r)
+    (vk.get 2 (.arr N a) _ test.viewType) _ (closed _ gb vk.g rk vk.r)
     ?_ bot cb (Tags.basic _ _ _ _) bot cb (basic _ _ _ _)
   intro x₀ cx₀ px₀ x cx z
-  exact images (dB := e) (B := S) perm gb vk rk rfl rfl ph pg pl cx₀ px₀ cx z
+  exact images test (dB := e) (B := S) perm gb vk rk rfl rfl ph pg pl cx₀ px₀ cx z
+
+theorem noRule {r f} (hr : Has 0 [] r (Interaction.recursion N f)) :
+    ¬ Algebra.Law N (ctor m) r :=
+  criterion closedN hr (readyAt (passes test)) (allowOther _) (lowerInput test.ctorType)
+    (passes test) (separateAt test.ctorType)
+
+end Request
+
+theorem passes : holds W N initial seed w := Request.passes Request.original
 
 theorem noRule {r f} (hr : Has 0 [] r (Interaction.recursion N f)) :
     ¬ Algebra.Law N Live.ctor r :=
-  criterion closedN hr (readyOf passes) free (lowerInput Live.typed) passes separation
+  Request.noRule Request.original hr
 
 end F17.Layered

@@ -56,6 +56,26 @@ def ΓD := FiniteSpecialisation.Joint.L a :: Ty.arr (.var 3) a :: Ty.arr a (.var
 theorem start : Good seed [] Stream.Raw.empty Stream.Raw.empty :=
   ⟨ce,ce,fun _ => ⟨0,trivial,rfl⟩,by intro i a h; simp at h⟩
 
+theorem respond {x m d D i t q ξ ζ ρ s π}
+    (perm : withOutput x t i D q) (g : Valid ξ) (v : Good (extendAt 0 (name D) π) ΓD ζ s) (r : Valid ρ)
+    (z : (chosen d).holds (ρ 4))
+    (ne : i = 1 → D = large d → Tags.val m ζ s ≠ read) :
+    q.holds (run (run (ρ 4) (codes.get i) (code t))
+      (Tags.val m ζ s) (val m ξ ζ ρ s)) := by
+  change ρ 4 = bot ∨ ρ 4 = probe d at z
+  rcases z with e|e
+  · simp only [e,run,Tags.apBot]; exact q.base
+  rw [e,picks]
+  split
+  · next hit =>
+    obtain ⟨y,eq,u,o⟩ := perm.1 hit.1
+    have ye := inj (eq.symm.trans hit.2)
+    subst y
+    rw [give (Tags.closedVal _ v.g v.r) (closed _ g v.g r v.r)]
+    exact o _ (ne hit.1 u)
+  simp only [run,Tags.apBot]
+  exact q.base
+
 theorem indirect {d D i t q ξ ζ ρ s π}
     (perm : W t i D q) (g : Valid ξ) (v : Good (extendAt 0 (name D) π) ΓD ζ s) (r : Valid ρ)
     (z : (chosen d).holds (ρ 4))
@@ -64,18 +84,9 @@ theorem indirect {d D i t q ξ ζ ρ s π}
     (h : low (H a) (extendAt 0 (name d) seed) (s 9)) :
     q.holds (run (run (ρ 4) (codes.get i) (code t))
       (Tags.val Live.reply ζ s) (val Live.reply ξ ζ ρ s)) := by
-  change ρ 4 = bot ∨ ρ 4 = probe d at z
-  rcases z with e|e
-  · simp only [e,run,Tags.apBot]; exact q.base
-  rw [e,picks]
-  split
-  · next m =>
-    obtain ⟨y,eq,u,o⟩ := perm.1 m.1
-    have ye := inj (eq.symm.trans m.2)
-    subst y D
-    rw [give (Tags.closedVal _ v.g v.r) (closed _ g v.g r v.r)]
-    exact o _ (replyNe v.g v.r f b h)
-  simp only [run,Tags.apBot]
-  exact q.base
+  apply respond perm g v r z
+  intro _ e
+  subst D
+  exact replyNe v.g v.r f b h
 
 end F17.Layered
