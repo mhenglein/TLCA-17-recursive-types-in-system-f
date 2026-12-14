@@ -571,3 +571,12 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.binder_three
 #print axioms FrontierResearch.StageTests.binder_initial
 #print axioms FrontierResearch.StageTests.binder_packages
+#print axioms FrontierResearch.StageTests.choice_transfer
+#print axioms FrontierResearch.StageTests.choice_copies
+#print axioms FrontierResearch.StageTests.choice_full
+#print axioms FrontierResearch.StageTests.choice_records
+#print axioms FrontierResearch.StageTests.choice_lower
+#print axioms FrontierResearch.StageTests.choice_upper
+#print axioms FrontierResearch.StageTests.choice_church
+#print axioms FrontierResearch.StageTests.choice_no_full
+#print axioms FrontierResearch.StageTests.choice_recovery
