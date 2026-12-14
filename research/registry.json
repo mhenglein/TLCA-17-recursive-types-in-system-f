@@ -4188,6 +4188,52 @@
       "reviews": [
         "reviews/recursive-call.md"
       ]
+    },
+    {
+      "id": "A103",
+      "title": "Require a single predicate for every reader",
+      "status": "completed",
+      "path": "research/approaches/A103.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a sound policy prevent the prescribed omission inside the carrier for every representation?",
+      "depends_on": [
+        "C070",
+        "C097"
+      ],
+      "evidence": [
+        "notes/arbitrary-carrier.md"
+      ],
+      "reviews": [
+        "reviews/arbitrary-carrier.md"
+      ]
+    },
+    {
+      "id": "C099",
+      "title": "The full rule requires proper subpredicates covering any countable sequence",
+      "status": "established",
+      "path": "research/claims/C099.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a sound policy prevent the prescribed omission inside the carrier for every representation?",
+      "depends_on": [
+        "A103",
+        "C062",
+        "C063",
+        "C064",
+        "C070"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ArbitraryCarrier/Record.lean",
+        "formal/FrontierResearch/ArbitraryCarrier/Cut.lean",
+        "formal/FrontierResearch/ArbitraryCarrier/Reader.lean",
+        "formal/FrontierResearch/ArbitraryCarrier/Countable.lean",
+        "formal/FrontierResearch/ArbitraryCarrier/Controls.lean",
+        "formal/FrontierResearch/ArbitraryCarrier/Limit.lean",
+        "notes/arbitrary-carrier.md",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/arbitrary-carrier.md"
+      ]
     }
   ]
 }

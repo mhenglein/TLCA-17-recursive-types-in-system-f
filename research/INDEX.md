@@ -410,6 +410,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AV
   - Next: Can the paired interpretation handle every constructor at Binary.N despite the closed Boolean subtree? See issue 103.
 
+- [A103: Require a single predicate for every reader](../research/approaches/A103.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can a sound policy prevent the prescribed omission inside the carrier for every representation?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -795,6 +799,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C097: Every constructor at Joint.N fails the full open law, even though recovery and iteration coexist](../research/claims/C097.md) (established)
   - Owner: 17-AV
   - Next: Can the paired interpretation handle every constructor at Binary.N despite the closed Boolean subtree? See issue 103.
+
+- [C099: The full rule requires proper subpredicates covering any countable sequence](../research/claims/C099.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can a sound policy prevent the prescribed omission inside the carrier for every representation?
 
 ## Experiments
 
