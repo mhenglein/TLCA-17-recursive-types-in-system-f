@@ -542,6 +542,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?
 
+- [A150: When can a package recover its input in System F?](../research/approaches/A150.md) (completed)
+  - Owner: 17-RIGID
+  - Next: Can changing the test at each level exclude arbitrary finite iterations of N?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1059,6 +1063,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C131: Proper domains determine a least test and one variable occurrence must register every failing stream](../research/claims/C131.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?
+
+- [C150: No open H or F split at a package between the Church and Mendler iterators](../research/claims/C150.md) (established)
+  - Owner: 17-RIGID
+  - Next: Can changing the test at each level exclude arbitrary finite iterations of N?
 
 ## Experiments
 

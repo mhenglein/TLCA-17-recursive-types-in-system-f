@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+[Neither H nor F admits a split at N(S) for J ≤ S ≤ M](research/claims/C150.md). The first package over M already fails the stability hypothesis on S. Can a different test at each height handle further packages?
+
 **[A fixed tuple of proper arguments determines the whole carrier test](research/claims/C131.md)** as a least solution. One negative variable occurrence must also register every sequence of failing child sets. A free variable given the carrier test can do the latter. Can the enclosing tuple enforce this assignment without testing the carrier elsewhere?
 
 **[One observation of the encoder must preserve every child verdict](research/claims/C130.md).** Its arguments are fixed before the policy is chosen. A single demand in a proper domain must vary with both row and child. Can such a domain be forced to preserve the entire test?

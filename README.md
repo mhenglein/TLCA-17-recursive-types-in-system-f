@@ -2,6 +2,8 @@
 
 **Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
 
+[The package over the Mendler iterator supports H iteration but cannot recover its input](research/claims/C150.md). This holds for every choice of encoder and decoder. The [twelve studies](research/approaches/A150.md) include a [combined Lean check](results/rigid/check.sh).
+
 [One variable occurrence must detect every failing stream](research/claims/C131.md) under the stated split hypothesis. A [separate obstruction](notes/earlier-choice.md) rules out every closed typed map in the child test for the two boxed iterators M and J.
 
 [One binder must distinguish a whole set of selected traces from every single deletion](research/claims/C129.md). This strengthens the [whole-value test](research/claims/C128.md) for an open H split. It leaves the general representation question open.

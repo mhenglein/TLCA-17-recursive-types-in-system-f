@@ -5887,6 +5887,77 @@
       "reviews": [
         "reviews/proper-arguments.md"
       ]
+    },
+    {
+      "id": "A150",
+      "title": "When can a package recover its input in System F?",
+      "status": "completed",
+      "path": "research/approaches/A150.md",
+      "owner": "17-RIGID",
+      "next_step": "Can changing the test at each level exclude arbitrary finite iterations of N?",
+      "depends_on": [
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "notes/rigid-answer.md",
+        "notes/bound-arguments.md",
+        "notes/linked-calls.md",
+        "notes/rule-tests.md",
+        "notes/iterator-h.md",
+        "notes/h-levels.md",
+        "notes/family-traces.md",
+        "notes/family-prices.md",
+        "notes/child-requests.md",
+        "notes/earlier-choice.md",
+        "notes/limited-offers.md",
+        "notes/branch-offers.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/rigid-answer.md",
+        "reviews/bound-arguments.md",
+        "reviews/linked-calls.md",
+        "reviews/rule-tests.md",
+        "reviews/iterator-h.md",
+        "reviews/h-levels.md",
+        "reviews/family-traces.md",
+        "reviews/family-prices.md",
+        "reviews/child-requests.md",
+        "reviews/earlier-choice.md",
+        "reviews/limited-offers.md",
+        "reviews/branch-offers.md"
+      ]
+    },
+    {
+      "id": "C150",
+      "title": "No open H or F split at a package between the Church and Mendler iterators",
+      "status": "established",
+      "path": "research/claims/C150.md",
+      "owner": "17-RIGID",
+      "next_step": "Can changing the test at each level exclude arbitrary finite iterations of N?",
+      "depends_on": [
+        "A150",
+        "C100",
+        "C117",
+        "C124",
+        "C125",
+        "C126"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/BranchOffers/Result.lean",
+        "formal/FrontierResearch/ChildRequests/Package.lean",
+        "notes/branch-offers.md",
+        "results/branch-offers/checks.md",
+        "results/rigid/check.sh"
+      ],
+      "reviews": [
+        "reviews/branch-offers.md",
+        "reviews/limited-offers.md"
+      ]
     }
   ]
 }
