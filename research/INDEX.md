@@ -426,6 +426,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the test handle an argument from an independent outer type into the bound variable?
 
+- [A108: Test descent on one pair across all depths](../research/approaches/A108.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can one force a collision when the encoder can change the algebra before observing the child?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -827,6 +831,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C103: Both required binders go beyond simple types of every order](../research/claims/C103.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the test handle an argument from an independent outer type into the bound variable?
+
+- [C104: One decoder recovers mixed layers and a raw cycle but loses admissible requests](../research/claims/C104.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can one force a collision when the encoder can change the algebra before observing the child?
 
 ## Experiments
 

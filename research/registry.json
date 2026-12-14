@@ -4376,6 +4376,52 @@
       "reviews": [
         "reviews/staged-requests.md"
       ]
+    },
+    {
+      "id": "A108",
+      "title": "Test descent on one pair across all depths",
+      "status": "completed",
+      "path": "research/approaches/A108.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can one force a collision when the encoder can change the algebra before observing the child?",
+      "depends_on": [
+        "C028",
+        "C100"
+      ],
+      "evidence": [
+        "notes/layer-recovery.md"
+      ],
+      "reviews": [
+        "reviews/layer-recovery.md"
+      ]
+    },
+    {
+      "id": "C104",
+      "title": "One decoder recovers mixed layers and a raw cycle but loses admissible requests",
+      "status": "established",
+      "path": "research/claims/C104.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can one force a collision when the encoder can change the algebra before observing the child?",
+      "depends_on": [
+        "A108",
+        "C028",
+        "C100"
+      ],
+      "evidence": [
+        "notes/layer-recovery.md",
+        "formal/FrontierResearch/LayerRecovery/Action.lean",
+        "formal/FrontierResearch/LayerRecovery/Levels.lean",
+        "formal/FrontierResearch/LayerRecovery/Semantic.lean",
+        "formal/FrontierResearch/LayerRecovery/Trees.lean",
+        "formal/FrontierResearch/LayerRecovery/Collision.lean",
+        "formal/FrontierResearch/LayerRecovery/Cycle.lean",
+        "formal/FrontierResearch/LayerRecovery/Observe.lean",
+        "formal/FrontierResearch/LayerRecovery/Signal.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/layer-recovery.md"
+      ]
     }
   ]
 }

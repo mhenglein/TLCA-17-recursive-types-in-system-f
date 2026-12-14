@@ -116,3 +116,25 @@ dc253e3ce11da231b3963230b4a1b67bfc4fed57460ced1a1ded6c62af8be6e9  formal/Frontie
 ee989b3172aa670939b869c791e6655dc3a596df7cc58e40fd30101dcab271cf  formal/FrontierResearch/StagedRequests/Trial.lean
 b9e8054f1207748a014703411ae8699a52b668ecfaf537bccf6b365e57b16b80  formal/FrontierResearch/StagedRequests/Union.lean
 ```
+
+## Layer and limit controls
+
+[C104](../../research/claims/C104.md) · [Review](../../reviews/layer-recovery.md) · formal commit `cf170331aaa1d94abb5f925a287d0ebc6084d572`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch.LayerRecovery.Signal)
+    (cd formal && lake env leanchecker --fresh FrontierResearch.LayerRecovery.Signal)
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+
+PASS, 216 jobs in the first build. The five fixed_layer exports use propext, Classical.choice and Quot.sound. The countable ordinal extension is ordinary mathematics.
+
+```
+fe016756ca547251a2d59aafdaebbe3024feb848f5ae4db1a79146aa9495d924  formal/FrontierResearch/LayerRecovery/Action.lean
+cbdc1ef330dc375cf78605c55389f47861b6d2a2faf97ce5f05bca00158cd05a  formal/FrontierResearch/LayerRecovery/Collision.lean
+5299ce226f039d1d3d21ec80ec92f4dac3216228c578cb90e714a5ff06ec2686  formal/FrontierResearch/LayerRecovery/Cycle.lean
+8319bac3d5bff65d08cd68c6f3d5cf2d39fd759312b953db6239b70ca1739e83  formal/FrontierResearch/LayerRecovery/Levels.lean
+d7c9ce24f5d2eac705f8bc9a88bbde1583dcb7f8e47b840d7f5d218259d7ecf6  formal/FrontierResearch/LayerRecovery/Observe.lean
+8c35a01a0ebd49ffc5fe5690cc75a7a2e3aac5a7dcdaf5ae2c33758138808844  formal/FrontierResearch/LayerRecovery/Semantic.lean
+249251fcd98d2d61f779c718c85e59377301a5bc07fe6a1d178dc84b64a47b80  formal/FrontierResearch/LayerRecovery/Signal.lean
+7506c1ae41c6a7d0934ee334faecc76b1e634afde924706a909052a96bcec306  formal/FrontierResearch/LayerRecovery/Trees.lean
+```
