@@ -1,0 +1,134 @@
+% Standalone source including the references. Use Tectonic 0.17.0.
+% SOURCE_DATE_EPOCH=1797206400 RAYON_NUM_THREADS=1 tectonic -Z deterministic-mode current-results.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\definecolor{link}{HTML}{006257}
+\usepackage[colorlinks,urlcolor=link,linkcolor=link,pdftitle={Mendler recursion in System F: what the tests establish},pdfauthor={TLCA 17 research notes}]{hyperref}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
+\newcommand{\src}[2]{\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/#1}{#2}}
+\newcommand{\claim}[2]{\src{research/claims/C#1.md}{#2}}
+\newcommand{\prooflink}[2]{\src{formal/FrontierResearch/#1.lean}{#2}}
+\newcommand{\eqb}{=_{\beta\eta}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\small\sffamily\bfseries TLCA 17 \quad RESEARCH GUIDE \hfill 14 December 2026\par}
+{\LARGE\bfseries Mendler recursion in System F\par}
+{\large What the tests establish\par}
+
+\textbf{The general question is open.}
+Can System F define Mendler's recursive types with $\beta\eta$ conversion?
+\src{research/problem.md}{Urzyczyn's question} calls for a uniform construction for
+positive bodies. To rule it out under the working interpretation, it would
+suffice to find one body for which every possible carrier fails.
+The results below show where two attempts to do that stop.
+
+\section*{What must the constructor do?}
+Use explicit System F with impredicative instantiation and term and type
+$\beta\eta$ conversion. For a positive body $G$ and a closed finite type $T$,
+ask for closed programs
+\[
+ C:G(T)\to T,\quad
+ R:\forall Y.\,(\forall X.\,(X\to T)\to(X\to Y)\to G(X)\to Y)\to T\to Y
+\]
+such that, for independent variables $Y,s,p$ of the indicated kinds,
+\[
+ R[Y]\,s\,(C\,p)\eqb s[T]\,\mathrm{id}_T\,(R[Y]\,s)\,p.
+\]
+The step receives both a map into the carrier and the recursive call.
+Agreement on closed examples would be weaker.
+
+\textbf{Recovering an input.}
+Write $A\le B$ if closed maps $e:A\to B$ and $d:B\to A$ satisfy
+$d(e\,x)\eqb x$ for a variable $x:A$.
+R\'egnier and Urzyczyn proposed $P(X)=\forall Z.\,Z\to X$ as a test.
+Here full recursion implies $P(T)\le T$. Choose $Y=P(T)$ and use the step
+\[
+ s[X]\,j\,r\,p=\Lambda Z.\lambda z:Z.\,j\,(p[Z]\,z).
+\]
+The recursive argument $r$ goes unused. At the identity map the result
+is $p$ by $\eta$. The \src{output/pdf/open-retractions.pdf}{retractions paper}
+gives two closed examples with $P(T)\le T$ and $T\le P(T)$, yet
+$T\not\cong P(T)$. See \claim{047}{the exact claim} and
+\src{sources/retractions.md}{the conjectures it addresses}.
+
+\textbf{Adding iteration.}
+At the particular type \prooflink{FiniteSpecialisation/Joint}{\texttt{Joint.N}},
+one constructor supports both recovery and the equation
+$I[Y]\,k\,(C\,p)\eqb k[T]\,(I[Y]\,k)\,p$ for
+$k:\forall X.(X\to Y)\to P(X)\to Y$.
+Even changing the constructor cannot give the full equation there.
+The \prooflink{FilteredPairs/Admission}{Lean exclusion} quantifies over
+every closed typed pair at this one type.
+See the \src{output/pdf/joint-carrier.pdf}{seven-page proof} and the
+\src{output/pdf/one-test.pdf}{earlier study of necessary tests}.
+
+\textbf{Changing the body.}
+For $H$ on page 2, \claim{131}{another Lean result} starts with any
+split $H(T)\le T$. Under its specified tests, one negative variable
+occurrence must register every failing stream. The
+\prooflink{ProperArguments/Boundary}{control example} can imitate this
+behavior when given the carrier test as input. This leaves open whether
+a pair of closed programs can realize the split.
+
+\newpage
+{\small\sffamily\bfseries TLCA 17 \quad RESEARCH GUIDE \hfill \href{\repo}{Current results and sources}\par}
+{\LARGE\bfseries One body against a family of carriers\par}
+
+A type can contain only finitely many nested binders. Could one force
+arbitrarily many? For every $k\ge2$, \claim{108}{the alternation result}
+gives a positive body requiring $k$ universal binders along a path of its
+carrier, alternating in sign starting positive. Entering an arrow domain
+flips the sign. Lean checks the \prooflink{PredicateChoices/Diagonal}{diagonal argument}.
+The \src{notes/predicate-choices.md}{passage to a syntax bound} is an ordinary
+proof. The body varies with $k$.
+
+\textbf{Fixing the body.}
+Use fresh binders and the following types. Here $N$ is a package
+operation, distinct from the particular type \texttt{Joint.N} on page 1.
+\begin{align*}
+ H(U)&=\forall A.(\forall B.(B\to U)\to(B\to A)\to P(B)\to A)\to A,\\
+ F(U)&=\forall A.(H(A)\to U\to A)\to A,\\
+ M&=\forall Y.(\forall X.(X\to Y)\to H(X)\to Y)\to Y,\\
+ N(U)&=\forall Y.(\forall X.(X\to U)\to H(X)\to Y)\to Y.
+\end{align*}
+Put $B(0,T)=T$, $B(k+1,T)=N(B(k,T))$ and $D(U)=F(N(U))$.
+For all closed $S,T$ and $k\ge0$, \claim{151}{the package theorem} gives
+\[
+ S\le B(k,T),\quad T\le M
+ \quad\Longrightarrow\quad D(S)\not\le S.
+\]
+Thus even input recovery fails throughout this family. The
+\prooflink{PackageDepth/Result}{full law would imply recovery} at any $S$.
+The \prooflink{PackageDepth/Necessary}{Lean proof} derives a necessary
+observation at each height from a split. At height $k$, a rigid observation with empty type demands along its
+result path would have to pass tests 4 and 5 but fail test 0 in the
+\src{notes/package-depth.md}{model}. Every such observation of a retract of
+the indicated tower that passes both tests also passes test 0.
+
+\textbf{Why this stops short.}
+One fixed finite type passes the observation test at every height.
+Let $+$ denote the Church sum $\forall Y.(A\to Y)\to(B\to Y)\to Y$
+for summands $A,B$. Define
+\begin{align*}
+ E&=\forall Z.Z,& J&=\forall Y.(H(Y)\to Y)\to Y,\\
+ W(Y)&=\forall X.((X\to E)\to Y)\to((Y\to X)\to Y)\to Y,
+   & V&=\forall Y.W(Y)\to P(Y)\to Y.
+\end{align*}
+For $S_*=F(N(J)+V)$ the
+\prooflink{PartialSelection/Result}{Lean construction} uses the left
+summand at zero and the right at successors. Thus $S_*$ lies outside all
+the tower bounds above. A \prooflink{PartialSelection/Cost}{separate sign argument}
+excludes a split at $V$ itself. At $S_*$, the observation can vary with the
+height. \claim{152}{The construction} supplies neither one pair of programs
+working at every height nor a proof that such a pair is impossible.
+
+{\small\src{sources/README.md}{Original sources and attribution}
+\enspace$\cdot$\enspace \src{results/partial-selection/checks.md}{Verification record}
+\enspace$\cdot$\enspace \href{\repo/tree/657f0cd7abd6f7700f0fa3fe07eadc611de03733}{Evidence at 657f0cd}
+\enspace$\cdot$\enspace \href{\repo}{Updates}\par}
+\end{document}

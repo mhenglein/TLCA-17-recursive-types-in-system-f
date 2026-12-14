@@ -11,7 +11,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
-\newcommand{\lean}[2]{\href{\repo/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\lean}[2]{\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\To}{\rightarrow}
 \newcommand{\beq}{=_{\beta\eta}}
@@ -25,7 +25,7 @@
 \raggedbottom
 \title{Mutual retractions without isomorphism\\in System F}
 \author{}
-\date{TLCA 17 \quad Working paper \quad 13 December 2026}
+\date{TLCA 17 \quad Working paper \quad 13 December 2026 \quad \href{\repo}{\underline{Updates}}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -340,7 +340,7 @@ path. This meets the negative-binder condition of that theorem.
 
 \paragraph{Keeping the call but changing the first map.}
 At $G=P$ a different construction in the
-\href{\repo/blob/main/notes/open-residual.md\#from-the-split-to-the-full-recursion-law}{supporting proof}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/notes/open-residual.md\#from-the-split-to-the-full-recursion-law}{supporting proof}
 illustrates the other difficulty. Put
 \begin{align*}
  Q(A)&=\forall B.(B\To A)\To(A\To B)\To A,\\
@@ -378,7 +378,7 @@ arbitrary-depth trees are in \lean{Mutual/Readers}{Readers} and
 predecessor and case proofs, \lean{OpenResidual/Bridge}{Bridge} for
 $T'$, \lean{Mutual/Consequences}{Consequences} for reversal and
 \lean{Axes/Programs}{Programs} for the independent non-isomorphism proof.
-The \href{\repo/blob/main/formal/AxiomAudit.lean}{audit} lists the checked statements.
+The \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/AxiomAudit.lean}{audit} lists the checked statements.
 
 \clearpage
 \begin{thebibliography}{9}
@@ -389,7 +389,7 @@ IML report 29, 2001. ArXiv version, 2002, pp.~1--3, 15.
 \href{https://www.dicosmo.org/Articles/SecondOrderIsos.pdf}{Second order isomorphic types}.
 1993, pp.~5--6, 9--10. See also K. B. Bruce and G. Longo,
 \href{https://doi.org/10.1145/22145.22175}{STOC 1985}, pp.~263--272.
-\bibitem{test} \href{\repo/blob/main/output/pdf/one-test.pdf}{One test for Mendler recursion in System F}.
+\bibitem{test} \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/output/pdf/one-test.pdf}{One test for Mendler recursion in System F}.
 Companion working paper, 2026.
 \bibitem{acp} M. Abadi, L. Cardelli and G. Plotkin.
 \href{https://lucacardelli.name/Papers/Notes/scott2.pdf}{Types for the Scott numerals}.

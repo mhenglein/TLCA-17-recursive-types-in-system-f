@@ -1,5 +1,9 @@
 # TLCA 17 · Recursive types in System F
 
+**[Start here · Mendler recursion in System F (two-page PDF)](output/pdf/current-results.pdf)** · [Standalone LaTeX](paper/current-results.tex) · [Build instructions](#build-the-working-paper)
+
+The guide separates input recovery from full recursion and explains why a fixed type can pass every depth test without supplying a recursive program. Its evidence links point to a fixed revision. The dated research entries below track later work.
+
 **Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
 
 [One positive body excludes all retracts of finite package towers over M](research/claims/C151.md). Yet [one fixed closed type passes the observation test at every depth](research/claims/C152.md) and lies outside all those towers. [The remaining question](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/108) concerns what the same two programs must preserve across depths.
@@ -88,6 +92,7 @@ For each paper, run its command with Tectonic 0.17.0 from the repository root.
 
 ```sh
 export RAYON_NUM_THREADS=1
+SOURCE_DATE_EPOCH=1797206400 tectonic -Z deterministic-mode --outdir output/pdf paper/current-results.tex
 SOURCE_DATE_EPOCH=1797206400 tectonic -Z deterministic-mode --outdir output/pdf paper/joint-carrier.tex
 export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode --outdir output/pdf paper/open-retractions.tex

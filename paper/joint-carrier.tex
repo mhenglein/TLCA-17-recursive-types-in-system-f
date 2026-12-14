@@ -8,7 +8,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
-\newcommand{\lean}[2]{\href{\repo/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\lean}[2]{\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
 \newcommand{\To}{\rightarrow}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\beq}{=_{\beta\eta}}
@@ -30,7 +30,7 @@
 \begin{center}
 {\LARGE Input recovery and iteration without Mendler recursion\par}
 \medskip
-TLCA 17 \quad Working paper \quad 14 December 2026
+TLCA 17 \quad Working paper \quad 14 December 2026 \quad \href{\repo}{\underline{Updates}}
 \end{center}
 \begin{abstract}
 A single finite System F type admits a constructor with both an open
@@ -51,7 +51,7 @@ Urzyczyn~\cite{ru}, put $P X=\forall Z.Z\To X$, with $Z$ fresh. Fix
  H A &= Q A\To A,\\
  T &=\forall A.H A\To A.
 \end{align*}
-This is \lean{FiniteSpecialisation/Joint}{N} in the project's \href{\repo/blob/main/notes/finite-specialisation.md}{joint construction}.
+This is \lean{FiniteSpecialisation/Joint}{N} in the project's \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/notes/finite-specialisation.md}{joint construction}.
 Each proper subtree of $T$ mentions a variable bound above it.
 Thus if substitution of closed types into a nonvariable type yields
 $T$, that type was already $T$. We call this property rigidity.
@@ -367,7 +367,7 @@ two maps simplify by $\pi\delta=\rho\delta=\id$. Then term and type
 $\eta$ give $D_0(C_0\,p)\beq p$.
 
 \section{Lean verification}
-\href{\repo/blob/main/formal/FrontierResearch.lean}{\texttt{joint\_exclusion}}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/FrontierResearch.lean}{\texttt{joint\_exclusion}}
 assumes only the two closed typings. The open \lean{Algebra/Law}{Law}
 uses raw term and type $\beta\eta$ in \lean{SystemF}{Conv}.
 Lifting enforces $\eta$ freshness. Raw conversion permits untyped steps,
@@ -389,7 +389,7 @@ This proof uses no normalization theorem.
 
 In Lean 4.33.1 run
 \texttt{LEAN\_NUM\_THREADS=1 ./formal/check.sh}.
-The \href{\repo/blob/main/formal/audit.json}{axiom inventory}
+The \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/audit.json}{axiom inventory}
 lists \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}. The kernel rechecks the proof.
 The theorem fixes $T$. A negative solution by this route must exclude all types for one body.
@@ -500,7 +500,7 @@ LICS 1987, pp.~30--36.
 \bibitem{su} Z. Sp\l awski and P. Urzyczyn.
 \href{https://doi.org/10.1145/317636.317789}{Type fixpoints: iteration vs.\ recursion}.
 ICFP 1999, pp.~102--113, \S\S2.4--2.5, Corollary 17.
-\href{\repo/blob/main/sources/icfp99.md}{Source notes and page references}.
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/icfp99.md}{Source notes and page references}.
 \bibitem{ru} L. R\'egnier and P. Urzyczyn.
 \href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}.
 IML report 29, 2001. ArXiv version, 2002, pp.~1--3.

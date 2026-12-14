@@ -13,14 +13,14 @@
 \newtheorem*{auxlemma}{Lemma}
 \newtheorem*{corollary}{Corollary}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
-\newcommand{\lean}[2]{\href{\repo/blob/main/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
+\newcommand{\lean}[2]{\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/FrontierResearch/#1.lean}{\texttt{#2}}}
 \newcommand{\id}{\mathrm{id}}
 \newcommand{\To}{\rightarrow}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \title{One test for Mendler recursion in System F}
 \author{}
-\date{TLCA 17 \quad Working paper \quad 13 December 2026}
+\date{TLCA 17 \quad Working paper \quad 13 December 2026 \quad \href{\repo}{\underline{Updates}}}
 
 \begin{document}
 \maketitle
@@ -31,7 +31,7 @@ Can a finite type $T$ store any polymorphic function of type
 \end{equation}
 so that reading it back returns the very same function? R\'egnier and Urzyczyn
 suggest this test for \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}
-\cite[p.~3]{regnier}. \href{\repo/blob/main/output/pdf/open-retractions.pdf}{Yes, by two constructions}. Theorems 2, 7 and 8 exclude prenex and some nested types. Theorems 9--12 test restrictions on type applications. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. Theorem 36 admits negative type choices in ordinary inputs. Theorems 37, 38 and 40 treat selectors of any arity. Theorem 39 restricts calls. Theorem 41 rules out a case operation at one word carrier. Full recursion remains open.
+\cite[p.~3]{regnier}. \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/output/pdf/open-retractions.pdf}{Yes, by two constructions}. Theorems 2, 7 and 8 exclude prenex and some nested types. Theorems 9--12 test restrictions on type applications. Theorem 13 forces descent through constructor inputs. Theorems 14, 23 and 24 test Mendler iteration. Theorems 15--19 test case operations and the Scott operator. Theorems 20--22 separate isomorphism, counting arguments and finite layers. Theorems 25--34 test the map back to the carrier, including mixed inputs and closed subtrees. Theorem 35 tests a child with a separate word reader. Theorem 36 admits negative type choices in ordinary inputs. Theorems 37, 38 and 40 treat selectors of any arity. Theorem 39 restricts calls. Theorem 41 rules out a case operation at one word carrier. Full recursion remains open.
 \end{abstract}
 
 \begin{theorem}\label{theorem:1}
@@ -117,7 +117,7 @@ with $C$ would give
 Section 2 rules this out.
 \end{proof}
 
-\textbf{What is missing?} The \href{\repo/blob/main/output/pdf/open-retractions.pdf}{companion paper}
+\textbf{What is missing?} The \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/output/pdf/open-retractions.pdf}{companion paper}
 constructs this pair and disproves the proposed reversal
 principle \cite[Conj.~5.5]{regnier}. Its decoder returns the input.
 The full rule must also pass the recursive call to the open step.
@@ -1365,7 +1365,7 @@ With a closed carrier $N$ and constructor $C_G$, put $z=C_G\,(\Lambda A.\lambda 
 and $s\,n=C_G\,(\Lambda A.\lambda u\,v.v\,n)$, where $u:A$ and $v:N\To A$.
 Set $h=\lambda a:E.\lambda f:N\To E.\,R_G[E]\,g$ with local step
 $g[X]\,j\,r\,p=p[E]\,a\,(\lambda w:X.f\,(j\,w))$.
-At either constructor $j$ becomes the identity. The open rule and $\beta$ give both equations. This \href{\repo/blob/main/sources/stream.md}{direct specialization}
+At either constructor $j$ becomes the identity. The open rule and $\beta$ give both equations. This \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/stream.md}{direct specialization}
 uses $E$. Section 30 checks a stronger instance in Lean.
 
 \lean{Stream/Example}{caseData}, \lean{Stream/Raw}{inject},
@@ -1820,7 +1820,7 @@ equations of Section 27. This proves the carrier exclusions. For the other embed
 $l:N\To G(N)$ and $e:G(N)\To N$ with $e\,x=x[N]\,z\,\id_N$.
 Then $e(l\,n)=n$. This pair need not be $d,c$. The mutual-retraction
 conjecture in \href{https://tlca.di.unito.it/opltlca/problem21.pdf}{Problem 21}
-would imply isomorphism. It fails in general, as shown in the \href{\repo/blob/main/output/pdf/open-retractions.pdf}{companion paper}.
+would imply isomorphism. It fails in general, as shown in the \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/output/pdf/open-retractions.pdf}{companion paper}.
 
 Put $p\,t=e(d\,t)$. Then $p(s\,n)=n$ on a variable and $p\,z=z$. No $s\,t$ can be $z$.
 Otherwise monotonicity in the raw model gives
@@ -1852,7 +1852,7 @@ then $b(A)=b(B)$. In particular $P(T)$ and $T$ are never isomorphic.
 \end{theorem}
 
 This follows from the known classification of Bruce and Longo
-(\href{\repo/blob/main/sources/isomorphism.md}{Di Cosmo, Tables 1--2}).
+(\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/isomorphism.md}{Di Cosmo, Tables 1--2}).
 The following direct proof identifies what a single retraction would have to do.
 
 \begin{proof}
@@ -1972,7 +1972,7 @@ when only one inverse equation holds? After Proposition 5.3, R\'egnier
 and Urzyczyn \cite[p.~15]{regnier} suggest an injection of bound variables. Count
 distinct universal binders after renaming them apart. The following
 example rules out that reading, even if we count only source binders
-on the result path. The \href{\repo/blob/main/sources/packing.md}{source note}
+on the result path. The \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/packing.md}{source note}
 also gives a shorter count failure by adapting their Example 5.1.
 
 \begin{theorem}\label{theorem:21}
@@ -2109,7 +2109,7 @@ under all embeddings and strictly increasing from $T$ to $F(T)$ for every $T$.
 \begin{proof}
 Write $U=U_R$. Use the ordinary Church iterator with leaves
 and the familiar pair construction for primitive recursion
-(\href{\repo/blob/main/sources/tower.md}{sources and scope}).
+(\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/tower.md}{sources and scope}).
 For $l:R\To X$, $a:F(X)\To X$ set $H_{X,l,a}=\lambda u:U.u[X]\,l\,a$.
 Use the two constructors
 \[
@@ -2207,7 +2207,7 @@ typed program still cannot read that input back for a class of operators.
 
 Let $F(X)$ be any pure System F type expression closed except possibly
 for $X$. No variance assumption is needed here. Use the
-\href{\repo/blob/main/sources/hidden.md}{standard Mendler iterator}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/hidden.md}{standard Mendler iterator}
 \[
  K(A)=\forall X.(X\To A)\To F(X)\To A,\qquad
  M=\forall A.K(A)\To A .
@@ -2255,7 +2255,7 @@ Expansion gives $R_g(C\,p)=g[M]\,\id_M\,R_g\,p$, but the step needs
 $X\To M$ where the expression supplies $X\To X$. We must use typing.
 
 For comparison, Firsov, Blair and Stump's
-\href{\repo/blob/main/sources/hidden.md}{Cedille construction, Section 5.1}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/hidden.md}{Cedille construction, Section 5.1}
 uses an induction principle for a refined type. Its step has a map out of the hidden type that acts as the identity after erasure.
 Here the recursive call supplied to $k:K(A)$ has type $X\To A$. The step gets no separate identity witness.
 
@@ -2371,7 +2371,7 @@ closed left inverse.
 \end{theorem}
 
 The program equations and separations in this statement concern $\beta\eta$ conversion. The
-\href{\repo/blob/main/sources/interaction.md}{source rule}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/interaction.md}{source rule}
 does not require uniqueness. Theorem 24 is conditional.
 
 \section{What the recursive call forces}\label{sec:40}
@@ -4535,9 +4535,9 @@ they would give the forbidden case operation of Theorem 16 by
 $h'\,a\,f\,v=(b\,v)[E]\,a\,(f\,(d\,v))$. A different package works at one type
 by \lean{OpenResidual/Case}{first} and \lean{OpenResidual/Case}{next}.
 
-\href{\repo/blob/main/notes/positive-encoding.md}{Full calculation},
-\href{\repo/blob/main/experiments/positive_encoding/check.py}{program checks},
-\href{\repo/blob/main/experiments/records/E001.md}{scope and limits}.
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/notes/positive-encoding.md}{Full calculation},
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/experiments/positive_encoding/check.py}{program checks},
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/experiments/records/E001.md}{scope and limits}.
 
 \section{One failing position per copy}\label{sec:81}
 
@@ -6011,10 +6011,10 @@ arbitrary higher-order input.
 \section{Lean verification}\label{sec:verification}
 
 The proof uses Lean 4.33.1 with its standard library. The
-\href{\repo/blob/main/formal/FrontierResearch.lean}{public declarations}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/FrontierResearch.lean}{public declarations}
 state each result with its assumptions. Run \texttt{./formal/check.sh}
 from a clean checkout. This builds the modules, checks the exact
-\href{\repo/blob/main/formal/audit.json}{axiom list} for each public declaration
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/audit.json}{axiom list} for each public declaration
 and replays the root and its imports in a fresh kernel. The only axioms
 appearing in the inventory are propositional extensionality, classical
 choice and soundness of quotients. They belong to the metatheory.
@@ -6037,7 +6037,7 @@ base and child heads of $s$ with answer $E$, and the contradiction
 at the word type in an arbitrary term context. Normal-form
 comparison, the common invocation and the transfers to two word
 equations are ordinary arguments. The
-\href{\repo/blob/main/experiments/records/E002.md}{program checks}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/experiments/records/E002.md}{program checks}
 test particular terms only.
 
 Theorem 40 is checked in Lean for every arity, including zero.
@@ -6048,7 +6048,7 @@ abstract model under explicit hypotheses on normal forms, typing
 and \eqref{eq:any-handler}. A small example satisfies the hypotheses.
 The System F justification of these hypotheses and the two binary
 comparisons are ordinary proofs. The
-\href{\repo/blob/main/experiments/records/E003.md}{direct examples}
+\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/experiments/records/E003.md}{direct examples}
 test 63 specific comparisons.
 
 \subsection*{Guide to the declarations}
@@ -6060,7 +6060,7 @@ Sections 4--26 also have links in the text.
 \lean{Split}{selfEmbedding} constructs the pair.
 \lean{Split}{cancelOuter} and \lean{Split}{collapse} give the forbidden equation.
 \lean{Erase}{collision} performs the untyped substitution.
-Lean uses a \lean{Model}{filter model} to separate variables. The \href{\repo/blob/main/formal/FrontierResearch.lean}{combined theorem} applies the exclusions directly to the step.
+Lean uses a \lean{Model}{filter model} to separate variables. The \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/formal/FrontierResearch.lean}{combined theorem} applies the exclusions directly to the step.
 
 \paragraph{Section 27.} An argument with infinitely many observations.
 \lean{Continuation/Response}{response}, \lean{Continuation/Inner}{rebuild},
@@ -6419,7 +6419,7 @@ and \lean{Axes/Example}{strict}.
 H. Geuvers, \href{https://www.cs.ru.nl/~herman/PUBS/BRABasInf_RecTyp.pdf}{Inductive and Coinductive Types with Iteration and Recursion} (1992), pp.~20--21, giving Mendler's 1987 rules.
 
 \bibitem{splawski}
-Z. Sp\l awski and P. Urzyczyn, \href{https://github.com/mietek/et-lang/blob/e43a5a8f8e4a242319d9dc3f3a62d19bbcb863cb/doc/pdf/splawski-1999.pdf}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See \href{\repo/blob/main/sources/icfp99.md}{source notes on pp.~4--5, 11}.
+Z. Sp\l awski and P. Urzyczyn, \href{https://github.com/mietek/et-lang/blob/e43a5a8f8e4a242319d9dc3f3a62d19bbcb863cb/doc/pdf/splawski-1999.pdf}{Type Fixpoints: Iteration vs.\ Recursion}, ICFP (1999), pp.~102--113. See \href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/sources/icfp99.md}{source notes on pp.~4--5, 11}.
 
 \bibitem{regnier}
 L. R\'egnier and P. Urzyczyn, \href{https://arxiv.org/abs/cs/0212005}{Retractions of Types with Many Atoms}, corrected version (2002), pp.~1--3, 13--15.
