@@ -493,3 +493,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.choice_diagonal
 #print axioms FrontierResearch.StageTests.choice_packages
 #print axioms FrontierResearch.StageTests.choice_least
+#print axioms FrontierResearch.StageTests.limit_relaxations
+#print axioms FrontierResearch.StageTests.limit_parameter
+#print axioms FrontierResearch.StageTests.limit_setting
+#print axioms FrontierResearch.StageTests.limit_cost
+#print axioms FrontierResearch.StageTests.limit_iterator
+#print axioms FrontierResearch.StageTests.limit_readers

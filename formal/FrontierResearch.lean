@@ -1,3 +1,4 @@
+import FrontierResearch.LimitChoices.Readers
 import FrontierResearch.PredicateChoices.Controls
 import FrontierResearch.MenuDiagonal.Gap
 import FrontierResearch.HiddenChoices.Escape
@@ -3373,5 +3374,65 @@ theorem choice_least {W d M} (w : exactLabels W d M) (u : ∀ q, W Diagonal.vv q
     (m σ) (z : Value) :
     (least W (F m a) σ).holds (Tags.ap C (PredicateChoices.query d m z.1)) ↔ demand M m z :=
   leastDemand w u m σ z
+
+open LimitChoices Diagonal Pure.Model PredicateChoices FiniteSpecialisation in
+theorem limit_relaxations {W n b c r m}
+    (s : Setting W n b c r m)
+    (t : Has 0 [] r (Interaction.recursion n (F m a))) (law : Algebra.Law n c r)
+    (L : Nat → Tags.Can) (loose : ∀ i, ¬ subset (L i) (J W n)) :
+    ∃ p, Closed p ∧ (∀ i, input W m (L i) p) ∧
+      LimitChoices.boundary W n (Tags.ap (raw n c) p) :=
+  LimitChoices.simultaneous s t law L loose
+
+open LimitChoices Diagonal Pure.Model PredicateChoices FiniteSpecialisation in
+theorem limit_parameter {W n b c r m}
+    (s : Setting W n b c r m)
+    (t : Has 0 [] r (Interaction.recursion n (F m a))) (law : Algebra.Law n c r)
+    (L : Nat → Tags.Can) (loose : ∀ i, ¬ subset (L i) (J W n)) :
+    ∃ f, Closed f ∧ ∀ u, Closed u →
+      (∀ i, input W m (L i) (Tags.ap f u)) ∧
+      approximable W n (Tags.ap (raw n c) (Tags.ap f u)) ∧
+      ((J W n).holds (Tags.ap (raw n c) (Tags.ap f u)) ↔ (J W n).holds u) :=
+  LimitChoices.compression s t law L loose
+
+open LimitChoices FiniteSpecialisation in
+theorem limit_setting {n c r m} (o : Ty.ok 0 n)
+    (h : Has 0 [] c (.arr (PredicateChoices.F m n) n)) (d M)
+    (a : Probes.limit c ≤ d) (b : Probes.limit r ≤ d) (v : 1 ≤ d) :
+    Setting (menu d M) n (ArbitraryCarrier.label (d+1)) c r m :=
+  LimitChoices.setup o h d M a b v
+
+open LimitChoices Diagonal Pure.Model FiniteSpecialisation in
+theorem limit_cost {m d} {n : Ty} {c r} {M : PredicateChoices.Matrix}
+    (s : Setting (menu d M) n (ArbitraryCarrier.label (d+1)) c r m)
+    (t : Has 0 [] r (Interaction.recursion n (PredicateChoices.F m a))) (law : Algebra.Law n c r)
+    (S : Nat → Ty → Prop) (miss : ∀ i, missesCopy d (S i))
+    (K : Nat → Tags.Can) (u : ∀ i, PredicateChoices.subset (J (menu d M) n) (K i))
+    (test : Nat → D → Prop) (extra : D → Prop)
+    (localize : ∀ i p, Closed p → input (menu d M) m (relax (menu d M) n (S i) (K i)) p →
+      test i (Tags.ap (raw n c) p))
+    (detect : ∀ x, Closed x → approximable (menu d M) n x → (∀ i, test i x) →
+      ((J (menu d M) n).holds x ↔ extra x)) :
+    (∃ i, ¬ low M m (K i).holds) ∨ ¬ low M m extra :=
+  LimitChoices.bound s t law S miss K u test extra localize detect
+
+open LimitChoices.Iteration FiniteSpecialisation in
+theorem limit_iterator :
+    Has 0 [] wrap (.arr (PredicateChoices.F 0 M) M) ∧
+    Has 0 [] iter (ArbitraryCarrier.iterator M (PredicateChoices.F 0 a)) ∧
+    ArbitraryCarrier.iterLaw M wrap iter ∧
+    ∀ r, Has 0 [] r (Interaction.recursion M (PredicateChoices.F 0 a)) → ¬ Algebra.Law M wrap r :=
+  LimitChoices.comparison
+
+open LimitChoices Diagonal Pure.Model FiniteSpecialisation in
+theorem limit_readers (d M) {L R : Nat → Tags.Can}
+    (u : Probes.limit Joint.make ≤ d) (v : Probes.limit Binary.make ≤ d) (w : 1 ≤ d)
+    (kl : cover (menu d M) Joint.N L) (kr : cover (menu d M) Binary.N R)
+    {x y} (cx : Closed x) (cy : Closed y)
+    (px : ∀ i, LimitChoices.reads (menu d M) (Joint.P a) (L i) x)
+    (py : ∀ i, LimitChoices.reads (menu d M) (Binary.F a) (R i) y) :
+    (J (menu d M) Joint.N).holds (Tags.ap (raw Joint.N Joint.make) x) ∧
+    (J (menu d M) Binary.N).holds (Tags.ap (raw Binary.N Binary.make) y) :=
+  LimitChoices.readers d M u v w kl kr cx cy px py
 
 end FrontierResearch.StageTests
