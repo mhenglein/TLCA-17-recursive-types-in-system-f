@@ -1,3 +1,4 @@
+import FrontierResearch.LayerRecovery.Signal
 import FrontierResearch.StagedRequests.Controls
 import FrontierResearch.PositiveRequests.Controls
 import FrontierResearch.CarrierAmplification.Controls
@@ -3150,5 +3151,44 @@ theorem staged_packages :
     Conv Joint.testD (var 0) ∧ Conv Joint.lhs Joint.rhs ∧
     Conv Binary.testD (var 0) ∧ Conv Binary.lhs Binary.rhs :=
   StagedRequests.Controls.packages
+
+open LayerRecovery FiniteSpecialisation.Relative in
+theorem fixed_layer_programs :
+    Has 0 [] LayerRecovery.make (.arr (T N) N) ∧
+    Has 0 [] LayerRecovery.read (.arr N (T N)) ∧
+    ∀ m, Has 0 [] (stage m) (.arr (T (seed.layer m)) (T N)) ∧
+      Conv (app LayerRecovery.read (app LayerRecovery.make (app (stage m) (var 0))))
+        (app (stage m) (var 0)) :=
+  ⟨makeHas,readHas,stages⟩
+
+open LayerRecovery CarrierAmplification Pure.Model in
+theorem fixed_layer_trees {b j p W} (o : Ty.ok 0 b)
+    (a : menu W LayerRecovery.make LayerRecovery.read) (cj : Closed j) (cp : Closed p)
+    (g : ∀ x, Closed x → Tree (Tags.ap j x)) :
+    Tags.ap (Diagonal.raw I LayerRecovery.read)
+      (Tags.ap (Diagonal.raw I LayerRecovery.make) (request b j p)) = request b j p ∧
+    (Diagonal.holds W N Tags.initial (Tags.ap (Diagonal.raw I LayerRecovery.make) (request b j p)) ↔
+      fits W N b j p) :=
+  ⟨recoverTree b cj cp g,LayerRecovery.choice o a cj cp g⟩
+
+open LayerRecovery LayerRecovery.Cycle in
+theorem fixed_layer_limit {W} (a : CarrierAmplification.menu W LayerRecovery.make LayerRecovery.read) :
+    (∀ i, Diagonal.holds W N Tags.initial (approx i)) ∧
+    ¬ Diagonal.holds W N Tags.initial loop ∧
+    branch loop = loop ∧ Tags.ap (Diagonal.raw I LayerRecovery.read) loop = ask I loop Tags.bot ∧
+    ¬ CarrierAmplification.fits W N I (constant loop) Tags.bot :=
+  boundary a
+
+open LayerRecovery FiniteSpecialisation.Relative in
+theorem fixed_layer_collision {d} : ¬ Embeds 0 (T N) N LayerRecovery.make d :=
+  noDecoder
+
+open LayerRecovery FiniteSpecialisation.Relative Pure.Model in
+theorem fixed_layer_admissible {W} (a : CarrierAmplification.menu W LayerRecovery.make LayerRecovery.read) :
+    ∃ x y, Closed x ∧ Closed y ∧
+      Diagonal.holds W (T N) Tags.initial x ∧ Diagonal.holds W (T N) Tags.initial y ∧
+      x ≠ y ∧ Tags.ap (Diagonal.raw I LayerRecovery.make) x =
+        Tags.ap (Diagonal.raw I LayerRecovery.make) y :=
+  lost a
 
 end FrontierResearch.StageTests

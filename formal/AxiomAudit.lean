@@ -463,3 +463,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.staged_exclusion
 #print axioms FrontierResearch.StageTests.staged_sample
 #print axioms FrontierResearch.StageTests.staged_packages
+#print axioms FrontierResearch.StageTests.fixed_layer_programs
+#print axioms FrontierResearch.StageTests.fixed_layer_trees
+#print axioms FrontierResearch.StageTests.fixed_layer_limit
+#print axioms FrontierResearch.StageTests.fixed_layer_collision
+#print axioms FrontierResearch.StageTests.fixed_layer_admissible
