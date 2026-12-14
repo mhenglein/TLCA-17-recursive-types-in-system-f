@@ -2,7 +2,7 @@
 
 14 December 2026 · 17-AV · [Issue 77](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/77) · [Base 5125b9b](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/5125b9b69063ab4852b02bfcd27040b4bb3d8eaa)
 
-**No.** A typed reply can return exactly the lower reader in a permitted environment. The modified constructor recovers its open input and satisfies the open iterator law. This does not decide whether it supports full recursion.
+**No.** A typed reply can return exactly the lower reader in a permitted environment. The modified constructor recovers its open input and satisfies the open iterator law. The later [test of its whole function argument](reply-functions.md) rules out full recursion for this replacement.
 
 ## Question and route
 
@@ -58,7 +58,7 @@ The [earlier proof](layered.md) remains valid for its original reply. This calcu
 
 At the original private hit a whole class of replies is still excluded. Let T be any lower predicate with a name and D = T→trees. Suppose b:T→D is fixed and the reply sends each passing constant c(z) into the image of b on T. Define z(x) = grow (b(x) x). This z passes D. No b(y) for a passing y can equal z, since then z(y) would be its own child. The reader returns z on c(z), which distinguishes it from the reply. This includes **every well-typed body b u**, even if u uses q repeatedly. [Boundary](../formal/FrontierResearch/ReplyRange/Boundary.lean) checks this direct range argument.
 
-The replacement uses the larger domain A→A in its last application of tab. It is natural to test a probe for that function type, so that the new D consists of maps from A→A to trees. The typed function passed to tab could then be treated as a single argument. This proposal needs a new proof of admission. It is not a conclusion of the current test.
+The replacement uses the larger domain A→A in its last application of tab. It is natural to test a probe for that function type, so that the new D consists of maps from A→A to trees. The typed function passed to tab could then be treated as a single argument. The [new proof of admission](reply-functions.md#passing-the-actual-constructor) uses an extra arrow to prevent marker collisions even for a constant input type.
 
 ## Checks
 

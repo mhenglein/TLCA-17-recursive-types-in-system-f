@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/1e3de006f4c058466d48032bc921a0cb5239173d) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/eb33e2ed63430a5fa387fb1c1446bd8c5ae8012b) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C071](../research/claims/C071.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C072](../research/claims/C072.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -160,6 +160,25 @@ The clean local clone advanced to this revision. From `formal/`, with `LEAN_NUM_
 77e993188a928e222d89c68719fd7d0dc898f14ad5b1a5abb8a3d36599abd6e9  formal/AxiomAudit.lean
 1f6ddc9879c5019518a3ef609d2bf6abfa2f8e7dc8718138fd96319aba9b62d6  formal/audit.json
 e1b54705b84ab75264850816884a5cae0c49529ccc99435b1d4838428fc5a00f  formal/FrontierResearch/ReplyRange/Witness.lean
+```
+
+### Two reply families
+
+The [#78 handoff](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/78#issuecomment-7684197280) at [6690a97](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/6690a97411d908a6fd6f66148bb94fb88f41d32b) adds three modules and generalizes the four admission files while retaining the original conclusions. In the first elaboration of the tag control, expanding the tag reporter everywhere also expanded it in the argument environments. The final proof rewrites only its application. This preserves the closure proof for all three actual arguments.
+
+At [eb33e2e](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/eb33e2ed63430a5fa387fb1c1446bd8c5ae8012b), the clean local clone fast-forwarded from the previous checked proof. With Lean 4.33.1 and `LEAN_NUM_THREADS=1`, `lake build +FrontierResearch` rebuilt the four modified modules, the five dependent ReplyRange modules, the three additions and the root. The other imports were reused. The output of `lake env lean -j1 AxiomAudit.lean` matched all **332** distinct entries exactly. Each of the five new exports uses only `propext`, `Classical.choice` and `Quot.sound`, with all three present. No placeholder axiom appeared. Full kernel replay passed with `lake env leanchecker --fresh FrontierResearch`. The source checkout stayed clean. See [#64](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) for the separate clean-source, CI and public main results.
+
+```text
+30592ca4778681de05225da979324a7571b5298f79eed1304a812d9ac4b1c0cd  formal/FrontierResearch.lean
+5b2a716c81eca69ff180e0bb6ec9fcbb38a4eacefe11387128dbf5cec5841984  formal/AxiomAudit.lean
+77161901a5652512b1ae2a9c06a282c3f609e475c9bdb4edcaed67152a95aca0  formal/audit.json
+79c78da934f54eb8e0aa8ad27511df092e6babe4835799fc2f75f0da8130e6a6  formal/FrontierResearch/Layered/Admission.lean
+39aca620a9bfd21417f6f376b24972a71f0441c9c8456bf0113e6935311720b6  formal/FrontierResearch/Layered/Environment.lean
+f6e4d583a720cc3f65e7f4804a0074d88a98e0678d279ca3e5e3b0bff773c037  formal/FrontierResearch/Layered/Exclusion.lean
+bb5052340dee4d3f5b2750dfa948570c9f8a3a7f0cc20bc6b2b946f060d17697  formal/FrontierResearch/Layered/View.lean
+bef6982ecbbeeb5ee3360f94b65dc906220ebacde9542ce11323d21a7dd93d25  formal/FrontierResearch/ReplyFunctions/Examples.lean
+de4be243d8a755df3e32c8b975cd6169508ec22edafc8f757c45eb72ebee00ab  formal/FrontierResearch/ReplyFunctions/Range.lean
+dcbc5c3c176a11414da99e6882f55e3c1af94c7811da9e99499b3d4bc9620bf2  formal/FrontierResearch/ReplyFunctions/Shell.lean
 ```
 
 ### Additional files outside the root

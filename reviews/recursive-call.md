@@ -24,6 +24,7 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#75](../research/claims/C070.md) | A passing output at any closed carrier requires an allowed subpredicate omitting an entire family of outputs. | The policy has to admit actual substitutions and the chosen constructor result. |
 | [#76](../research/claims/C069.md) | The actual live constructor fails the full law for every typed recursor. Both open controls still hold. | The constant-package computation uses this precise reply. Other constructors at N are open. |
 | [#77](../research/claims/C071.md) | A typed reply computes the exact lower reader at a private hit. Any reply with range in one fixed b from the earlier predicate still differs. | The hit concerns a local test. A different choice at k[N] could still prove passage. |
+| [#78](../research/claims/C072.md) | The pointwise constructor and two families with the same surrounding fields fail the full law for every typed recursor. | A fixed final map out of T(A) or a call to the package at D suffices. Neither form is required of arbitrary replies. |
 
 ### Fresh versus fixed answers
 
@@ -85,6 +86,14 @@ One reader questioned the type of the final argument v o under two lambdas. [Q a
 The reader confirmed [good, permitted, equal and fails](../formal/FrontierResearch/ReplyRange/Witness.lean). The diagnostic rejects the result of using this particular probe. That fact alone supplies no counterexample to admission of the whole constructor. The [range argument](../formal/FrontierResearch/ReplyRange/Boundary.lean) covers any well-typed reply returning b u at this site. The replacement instead ends by applying tab to a function.
 
 A second reader checked both uses of the operation at L D, the admissibility of the lower h and equality on untyped graph inputs. The proof uses graph η to recover both moves and the full reply. The dummy in the final argument uses p[A] x, while the outside default uses p[Z] z. Taking p at bottom suffices for the calculation. We make no claim that it is necessary. Both readers agreed that the fixed-map range restriction remains valid.
+
+## Two reply families
+
+Two independent readers checked the [released argument](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/6690a97411d908a6fd6f66148bb94fb88f41d32b) against the open context. In [Factors](../formal/FrontierResearch/ReplyFunctions/Range.lean), T is scoped over A only. Lifting crosses D,Z,B. The map e may use D and every enclosing term but is outside q. The argument may use q repeatedly. In the [pointwise example](../formal/FrontierResearch/ReplyFunctions/Examples.lean) the final L D operation is part of e. The input to e is the whole function of type A→A. Both readers confirmed the explicit β step, the direct-call size inequality including constant T, and compatibility with the earlier witness of equality at a different private choice.
+
+The [admission proof](../formal/FrontierResearch/Layered/Exclusion.lean) only uses the lower typing theorem to bound the range. The policy mentions the current constructor output, which is defined independently of this policy. Admission at N follows before using upper substitution. The former proof and both weaker equations were checked again.
+
+The simple reply disproves universal factorization. Both readers also checked the other argument. In the code, the type variable at index zero is D at this site. [The private tag premise](../formal/FrontierResearch/ReplyFunctions/Shell.lean) is supplied only on a hit by [respond](../formal/FrontierResearch/Layered/Environment.lean) and [queryOK](../formal/FrontierResearch/Layered/View.lean). The reporter is a closed graph argument for testing equality. No System F term that reports a type is assumed. A compound type carries tag zero. The tag proof cannot simply be extended to such a call.
 
 ## Fresh field readings
 

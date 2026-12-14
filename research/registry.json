@@ -3041,7 +3041,7 @@
       "status": "completed",
       "path": "research/approaches/A075.md",
       "owner": "17-AV",
-      "next_step": "Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.",
+      "next_step": "Test a package called at an arbitrary compound type using a handler that grows the result, under #79.",
       "depends_on": [
         "C070",
         "C067"
@@ -3061,7 +3061,7 @@
       "status": "established",
       "path": "research/claims/C069.md",
       "owner": "17-AV",
-      "next_step": "Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.",
+      "next_step": "Test a package called at an arbitrary compound type using a handler that grows the result, under #79.",
       "depends_on": [
         "A075",
         "C067"
@@ -3083,7 +3083,7 @@
       "status": "completed",
       "path": "research/approaches/A076.md",
       "owner": "17-AV",
-      "next_step": "Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.",
+      "next_step": "Test a package called at an arbitrary compound type using a handler that grows the result, under #79.",
       "depends_on": [
         "C069"
       ],
@@ -3100,7 +3100,7 @@
       "status": "established",
       "path": "research/claims/C071.md",
       "owner": "17-AV",
-      "next_step": "Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.",
+      "next_step": "Test a package called at an arbitrary compound type using a handler that grows the result, under #79.",
       "depends_on": [
         "A076"
       ],
@@ -3109,6 +3109,45 @@
         "formal/FrontierResearch/ReplyRange/Calculation.lean",
         "formal/FrontierResearch/ReplyRange/Witness.lean",
         "formal/FrontierResearch/ReplyRange/Boundary.lean",
+        "results/recursive-call.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "A077",
+      "title": "Test the whole input of the final map",
+      "status": "completed",
+      "path": "research/approaches/A077.md",
+      "owner": "17-AV",
+      "next_step": "Test a package called at an arbitrary compound type using a handler that grows the result, under #79.",
+      "depends_on": [
+        "C069",
+        "C071"
+      ],
+      "evidence": [
+        "notes/reply-functions.md"
+      ],
+      "reviews": [
+        "reviews/recursive-call.md"
+      ]
+    },
+    {
+      "id": "C072",
+      "title": "Two reply families exclude every full recursor",
+      "status": "established",
+      "path": "research/claims/C072.md",
+      "owner": "17-AV",
+      "next_step": "Test a package called at an arbitrary compound type using a handler that grows the result, under #79.",
+      "depends_on": [
+        "A077"
+      ],
+      "evidence": [
+        "formal/FrontierResearch/ReplyFunctions/Shell.lean",
+        "formal/FrontierResearch/ReplyFunctions/Range.lean",
+        "formal/FrontierResearch/ReplyFunctions/Examples.lean",
+        "formal/FrontierResearch/Layered/Exclusion.lean",
         "results/recursive-call.md"
       ],
       "reviews": [

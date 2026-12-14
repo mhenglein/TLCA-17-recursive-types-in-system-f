@@ -304,11 +304,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A075: Let the probe see the lower handler](../research/approaches/A075.md) (completed)
   - Owner: 17-AV
-  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
+  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
 
 - [A076: Change the reply while keeping both open equations](../research/approaches/A076.md) (completed)
   - Owner: 17-AV
-  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
+  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+
+- [A077: Test the whole input of the final map](../research/approaches/A077.md) (completed)
+  - Owner: 17-AV
+  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
 
 ## Claims
 
@@ -582,7 +586,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C069: No full recursor at the live constructor](../research/claims/C069.md) (established)
   - Owner: 17-AV
-  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
+  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
 
 - [C070: One allowed predicate omits a family of constructor outputs](../research/claims/C070.md) (established)
   - Owner: 17-AV
@@ -590,7 +594,11 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C071: A typed reply computes the lower reader](../research/claims/C071.md) (established)
   - Owner: 17-AV
-  - Next: Test a private choice for the input of tab, the function type A→A, and prove the corresponding admission condition.
+  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
+
+- [C072: Two reply families exclude every full recursor](../research/claims/C072.md) (established)
+  - Owner: 17-AV
+  - Next: Test a package called at an arbitrary compound type using a handler that grows the result, under #79.
 
 ## Experiments
 
