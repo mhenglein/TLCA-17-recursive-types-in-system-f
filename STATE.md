@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[The actual trace preserves every admissible cost](research/claims/C119.md).** This rules out a method of balancing extra demands that works for Boolean tests. A [Church type](notes/charged-tests.md#a-test-of-the-whole-chain-without-programs) can reproduce the charged chain as individual observations. Can the same programs transport arbitrary inputs?
+
 **[A single token must share observations across branches](research/claims/C118.md).** In an H split the same sequence of tokens at T must detect deletion of any earlier marker. Above the depth of T this requires sharing. A [continuation retraction](notes/marked-observations.md#a-check-on-what-this-forces) shows that one use already allows it. How can the programs constrain which observations are shared?
 
 **[In a multiset model one token carries the entire test](research/claims/C117.md).** Every split needs an injection through the given programs preserving all permitted type tests and integer weights on a fixed web. This includes both recovery examples at their own bodies. Can restrictions on the predicates still allow every type argument and distinguish H(T) from T?

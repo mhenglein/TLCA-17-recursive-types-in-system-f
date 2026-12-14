@@ -513,3 +513,29 @@ a4bf2f2ea4e6fcf199f46de3ecabbd6ea48fb2f06525073396ded32a1bf769f0  formal/Frontie
 272a6b6aa9966645e58345302b1b262c6543748c38adfd879307d5f6d32db7b0  formal/FrontierResearch/MarkedObservations/Typing.lean
 3ec2abbc8f7fcfa68de65fe8dfff829067920f49cc2af7cef167676b55ed758f  formal/FrontierResearch/MarkedObservations/Universal.lean
 ```
+
+## Charging every occurrence
+
+[C119](../../research/claims/C119.md) · [Review](../../reviews/charged-tests.md) · formal commit `5399dd3df55dd61702b824b61a9856c82f93e0e2`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 546 audited declarations, kernel replay and fresh replay of the root and imports passed. The five additions use propext, Classical.choice and Quot.sound only. The ordinary Boolean compilation, unpadded repair and Church simulation are outside this audit.
+
+```
+9dcf81146dc6c72dc20bcc996c68ba14264da0a8df7c1d27c67557ff27a4e92d  formal/FrontierResearch/ChargedTests/Acyclic.lean
+ea35bf6e771e7f22c5f08b52e6f6fa9a79b222a1a791a3f4f62b58e40ae97822  formal/FrontierResearch/ChargedTests/Balance.lean
+f45546442d880a9a4b78168c348dc18c913b061757a1e0e6fa03a2f88739921a  formal/FrontierResearch/ChargedTests/Boolean.lean
+8dc0e22b0832d525891cfc1deea008b430a20ed595415fdf074b0bd4a987bb50  formal/FrontierResearch/ChargedTests/Chain.lean
+8d9ed2a05aaa77e71536dcd22caffc426c403d284ff7a790099a6cd5256ace2a  formal/FrontierResearch/ChargedTests/Literals.lean
+538a8010fd8d4b76de21b15c34155ceccd1254e61fd1a34bd47897a22579fbfd  formal/FrontierResearch/ChargedTests/Menu.lean
+d72c15d968a8507def96ebe2e353de233d1e85ed1809b4760643084bb1c88c4f  formal/FrontierResearch/ChargedTests/Pad.lean
+6a985c5004b65f91f6a3de4bafa37146903fa3cba7c0b1f13f5a5a4afa81b445  formal/FrontierResearch/ChargedTests/Rates.lean
+7a2b69ad64494c66ad354433583bd70c7ab93ff7e60a1519c9299ecdaa539a24  formal/FrontierResearch/ChargedTests/Result.lean
+6280e74c4e276ac9cf4ea9878b2372b90f901e18c1632f5adce5853a1e1be199  formal/FrontierResearch/ChargedTests/Shift.lean
+27002eddc65981d90c8829e484d32ec97743ff3d4d97bdc7a3e1acc08af2046a  formal/FrontierResearch/ChargedTests/Translation.lean
+d69ba1c2850be234a0b7ef924d73fb38a6e646eb46efc6621feccad976e0c836  formal/FrontierResearch/ChargedTests/Transport.lean
+027ed3c12c592787dfcb09dd53d3a8b68a7a61cc75f52e33cb9c8b8afc4dc32e  formal/FrontierResearch/ChargedTests/Typing.lean
+```

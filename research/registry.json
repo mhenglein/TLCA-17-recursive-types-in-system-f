@@ -5198,6 +5198,58 @@
       "reviews": [
         "reviews/marked-observations.md"
       ]
+    },
+    {
+      "id": "A123",
+      "title": "Charge for every occurrence in a type test",
+      "status": "completed",
+      "path": "research/approaches/A123.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same programs realize the required assignment at arbitrary inputs?",
+      "depends_on": [
+        "C117",
+        "C118"
+      ],
+      "evidence": [
+        "notes/charged-tests.md"
+      ],
+      "reviews": [
+        "reviews/charged-tests.md"
+      ]
+    },
+    {
+      "id": "C119",
+      "title": "Actual traces preserve every admissible cost",
+      "status": "established",
+      "path": "research/claims/C119.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same programs realize the required assignment at arbitrary inputs?",
+      "depends_on": [
+        "A123",
+        "C117",
+        "C118",
+        "C100"
+      ],
+      "evidence": [
+        "notes/charged-tests.md",
+        "formal/FrontierResearch/ChargedTests/Acyclic.lean",
+        "formal/FrontierResearch/ChargedTests/Balance.lean",
+        "formal/FrontierResearch/ChargedTests/Boolean.lean",
+        "formal/FrontierResearch/ChargedTests/Chain.lean",
+        "formal/FrontierResearch/ChargedTests/Literals.lean",
+        "formal/FrontierResearch/ChargedTests/Menu.lean",
+        "formal/FrontierResearch/ChargedTests/Pad.lean",
+        "formal/FrontierResearch/ChargedTests/Rates.lean",
+        "formal/FrontierResearch/ChargedTests/Result.lean",
+        "formal/FrontierResearch/ChargedTests/Shift.lean",
+        "formal/FrontierResearch/ChargedTests/Translation.lean",
+        "formal/FrontierResearch/ChargedTests/Transport.lean",
+        "formal/FrontierResearch/ChargedTests/Typing.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/charged-tests.md"
+      ]
     }
   ]
 }
