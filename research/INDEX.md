@@ -304,87 +304,95 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A075: Let the probe see the lower handler](../research/approaches/A075.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A076: Change the reply while keeping both open equations](../research/approaches/A076.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A077: Test the whole input of the final map](../research/approaches/A077.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A078: Change the handler to test arbitrary package calls](../research/approaches/A078.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A079: Test the package at every lower tag](../research/approaches/A079.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A080: Test the first map at a locally bound type](../research/approaches/A080.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A081: Restrict one fresh tag to predicates with countable cofinal families](../research/approaches/A081.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A082: Choose the test after the earlier handler](../research/approaches/A082.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A083: Fix the earlier inputs before selecting the handler](../research/approaches/A083.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A084: Test one lower graph under two assignments](../research/approaches/A084.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A085: Require one choice to pass a family of predicates](../research/approaches/A085.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A086: Combine whole child calls in one request](../research/approaches/A086.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A087: Test the need for permission at the literal carrier](../research/approaches/A087.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A088: Return the recursive call at every selected child](../research/approaches/A088.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A089: Test access to all selected answers](../research/approaches/A089.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A090: Test the actual call when the step is hidden](../research/approaches/A090.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A091: Vary the first map supplied to the step](../research/approaches/A091.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A092: Test a recursive function passed to its own payload](../research/approaches/A092.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A093: Pass an independent diagonal through an abstract kernel](../research/approaches/A093.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A094: Apply the actual iterator to a decoded argument](../research/approaches/A094.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [A095: Keep the observation type while passing the actual function](../research/approaches/A095.md) (completed)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
+
+- [A096: Permit a later observation at a new type](../research/approaches/A096.md) (completed)
+  - Owner: 17-AV
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
+
+- [A097: Substitute actual arguments before comparing with the fresh handler](../research/approaches/A097.md) (completed)
+  - Owner: 17-AV
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 ## Claims
 
@@ -658,7 +666,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C069: No full recursor at the live constructor](../research/claims/C069.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C070: One allowed predicate omits a family of constructor outputs](../research/claims/C070.md) (established)
   - Owner: 17-AV
@@ -666,83 +674,91 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C071: A typed reply computes the lower reader](../research/claims/C071.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C072: Two reply families exclude every full recursor](../research/claims/C072.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C073: Direct calls at any type and a limit of constant packages](../research/claims/C073.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C074: Finite observations and a reply that copies all tags](../research/claims/C074.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C075: A necessary condition for replies and a failure of all three sufficient tests](../research/claims/C075.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C076: The fixed constructor requires the outer handler](../research/claims/C076.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C077: Six earlier inputs must work across all later choices](../research/claims/C077.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C078: One earlier choice must cover every lower handler](../research/claims/C078.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C079: The child can be fixed to bottom](../research/claims/C079.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C080: Every reply at the indirect request fails the full law](../research/claims/C080.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C081: One test excludes finite combinations of whole child calls](../research/claims/C081.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C082: One closed term tests admission of the output](../research/claims/C082.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C083: The joint constructor recurses on selected children](../research/claims/C083.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C084: All selected answers still miss a fresh answer](../research/claims/C084.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C085: The actual call cannot be recovered when the step is hidden](../research/claims/C085.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C086: Two restrictions on the first map exclude the open head](../research/claims/C086.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C087: Selected answers cannot replace a fresh function passed to the payload](../research/claims/C087.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C088: No uniform diagonal for a fresh two-argument function](../research/claims/C088.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C089: An iterator applied to the decoded input fails the combined equation](../research/claims/C089.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 - [C090: The joint constructor cannot give the original payload and this recursive answer together](../research/claims/C090.md) (established)
   - Owner: 17-AV
-  - Next: Can an observation at a later type, with a changed first map, support the full law inside arbitrary surrounding syntax? See issue 96.
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
+
+- [C091: A later observation with a changed first map cannot supply the full step](../research/claims/C091.md) (established)
+  - Owner: 17-AV
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
+
+- [C092: Substitution cannot turn a reply into the fresh handler at an old A](../research/claims/C092.md) (established)
+  - Owner: 17-AV
+  - Next: Can an arbitrary request in the joint family expose the child under new binders without ordinary instantiation at the carrier? See issue 98.
 
 ## Experiments
 

@@ -59,14 +59,27 @@ its translated variable. Ordinary applications extend the list.
 An abstraction stays an abstraction, so it cannot occur as the
 function of a normal application. Both observation forms start with
 a neutral argument of opaque type. This induction also handles
-observations inside arguments and their bodies. The first extends its list by
+observations inside arguments and their bodies. For example, if
+later itself returns R(F), first apply the induction hypothesis to
+that whole earlier expression. The outer observation then has
+a translated neutral on the left, with its existing list intact.
+The fixed observation extends its input list by
 [θA]. The second appends [θD] and the translated handler. The handler
-can contain new β redexes, but only inside an argument of a neutral.
+can contain new term or type β redexes, but only inside an argument
+of a neutral. First normalize that argument at both sorts of redex.
 Normalizing all arguments leaves that head and list unchanged.
 Shortening the whole neutral has the same property because no prefix
 is an abstraction. The induction allows arbitrary enclosing binders.
 
-Thus the required head must start at the fresh x itself. The first
+Thus the required head must start at the fresh x itself. Rename
+all inner binders away from the free type variables of R(A) and
+the new D. Subject reduction preserves the declaration of x in
+this outer context. At its **first** observation, if the operation
+expects R(F), typing requires R(F) = R(A), so F = A by injectivity
+of the auxiliary type constructor. This holds after any substitution
+in any inner binder, because the declaration of free x is unchanged.
+A subsequent operation can have a different index, but each adds
+an elimination to the list and cannot change this first one. The first
 operation on it cannot be an ordinary application because its type
 is opaque. A fixed observation supplies the wrong tag since A
 predates D. A later observation has to supply D and the entire
@@ -76,8 +89,8 @@ ordinary System F notation this forces
     λq:Q D.u (M(f,g) q) =βη k,     g:θA→D.
 
 The [fresh map argument](open-payload.md#a-fresh-handler-cannot-pass-through-the-old-type)
-applies verbatim with the outside function changed from the composite
-of two maps to u. For precision, apply the equation to fresh q. Each
+suggests the following ordinary lemma, which allows arbitrary u.
+Apply the equation to fresh q. Each
 occurrence introduced by M is inside a complete neutral block
 
     q[S] (λs:S.g (v₀ s)) (λd:D.w₀ (f d)) c₀.
@@ -124,8 +137,10 @@ with the following changes.
 * At a closed tag T allow precisely the candidates containing t.
   Every candidate is allowed elsewhere. The interpretation of R(A)
   and Y is the set of strongly normalizing terms. There is always
-  an allowed pair at Y. For arrow and universal interpretations,
-  neutral expansion and introduction follow as in the cited proof.
+  an allowed pair at Y. Also t is strongly normalizing in isolation.
+  It contains no G, and all its β steps are simulated by ordinary
+  β in its translation. Thus (T,SN) is permitted too. For arrow and
+  universal interpretations, neutral expansion and introduction follow as in the cited proof.
   In particular, after choosing a concrete tag, apply the induction
   hypothesis on the body at that assignment.
 * For G, choose any permitted tag and candidate and three arguments
@@ -133,13 +148,21 @@ with the following changes.
   on the sum of their reduction heights. Reductions in an argument
   preserve its membership. At tag T the one extra reduct r t belongs
   to the interpretation of Y since r maps every member of the
-  chosen candidate there, and that candidate contains t.
+  chosen candidate there, and that candidate contains t. This is
+  also the check for G[X] when X is given tag T. We first assign
+  that tag and candidate in the typing induction. Then the saturated
+  application already has a root step, handled as just shown. No
+  inference from neutrality before substitution is needed.
 * First prove the typing lemma for terms with no ordinary instance
   at literal T. Each allowed syntactic instance gives a permitted
   pair. A variable uses its assigned pair. A nonvariable pattern
   becoming T would already be T by [rigidity](open-payload.md#record-the-type-of-an-observation).
-  This proves membership of t at T. The typing induction now works
-  at literal T as well. In particular h t is strongly normalizing.
+  This reasoning is **before translation**. The tag of R(A) after
+  substitution is R of the substituted index, never T, even though
+  θ later sends that type to T. A variable assigned tag T uses its
+  assigned candidate, already required to contain t. These checks
+  apply to t itself, hence t belongs to the interpretation of T.
+  The typing induction now works at literal T as well. In particular h t is strongly normalizing.
 
 Starting at h t, normalize any current term of type Y by β alone.
 Maintain that its translation converts to h (C p). By the neutral

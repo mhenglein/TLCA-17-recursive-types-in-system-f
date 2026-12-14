@@ -43,6 +43,8 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#95](../research/claims/C088.md) | A fresh F:T→T→Y at any T. | Supplying i:X→T as the identity at T defeats this uniform test. |
 | [#94](../research/claims/C089.md) | An actual iterator with result P T→Y at the joint constructor. | The last argument reduces to p. The substitution of C p is outside this proof. |
 | [#94, all h](../research/claims/C090.md) | Every h in Y,j at the exact joint constructor. | The fixed observation and the changed first map are specific to this constructor. |
+| [#96](../research/claims/C091.md) | Any surrounding description with the specified observers. | An unrestricted later handler would supply identity. |
+| [#97](../research/claims/C092.md) | Every typed reply with the stated open substitution. | A must predate D. The child and payload remain free variables. |
 
 ### Fresh versus fixed answers
 
@@ -271,6 +273,20 @@ I compared both root statements against [C080](../research/claims/C080.md). The 
 **Lean reading.** The separate implementation review of [the five modules](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/998bc2e5418b1bff585ac382f9dca08ca3e62be0/formal/FrontierResearch/DelayedInput) found no mismatch. The reader checked the two legal tags, arbitrary candidates at a binder, structural lift and substitution, the concrete evaluation and the positive control with h visible. The full-step comparison permits arbitrarily many uses of the step. The type T may mention Y, though the example uses a distinct free type. This proof is independent of the syntax challenge.
 
 **Limit.** In the open comparison with g, take h = R[Y] g for any available R at the required type. A program containing R can ignore K and supply R[Y] g directly. This is why the fresh-function result cannot close the gap by substitution. Even the isolated step r (q[X→Y] r) has an implementation by the [joint iterator](../notes/finite-specialisation.md) alone. [#94](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94) tests the simultaneous use of j p.
+
+## Later observations and substitution
+
+14 December 2026 · [#94 challenge](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/94#issuecomment-7689697256) · [#96](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/96#issuecomment-7689901852) · [#97](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/97#issuecomment-7689902411) · [Verification](../results/recursive-call.md#later-observations-and-substitution)
+
+**Issue 94.** The [first public version](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/ec6dfde25f0393e6ac88ab7b8ea01675f7a50dc5/notes/open-payload.md) left an independent reader unconvinced that each use of the fresh payload could be tracked across nested substitutions. The route through an arbitrary map was a valid objection to a claim about all uses. The critical comparison needs only the final neutral head. The [replacement](../notes/open-payload.md#why-a-fixed-observation-cannot-decode-the-fresh-payload) entirely removes the fresh payload from the source syntax. It adds a read node and an indexed constant, translating the former to a complete reader call. The backwards lemmas handle a surviving application under both η rules. The reader accepted the repair to the origin and η arguments but requested more detail about substitution, scoping, simulation and the graph comparison.
+
+The integrated note proves substitution under both binders. A context duplicating a component reduces each image of the component. The translation of obs on z performs one type β step. The separate test contains no reduction (3). A read followed by another observation already supplies at least five eliminations, but the required head has exactly four. The map test instantiates [Relay.separate](../formal/FrontierResearch/OpenPayload/Relay.lean) at the entire translated map, with the new variables in its context. The proof never needs the map itself to evaluate to bottom. The fixed type lies in the old type context, so weakening across the fresh type is legitimate.
+
+**Issue 96.** Another reader asked whether R(A) could become T, whether a new instance G[T] could escape the typing induction, and whether the index of an observation could change after inner substitutions. [The proof](../notes/late-observation.md) separates auxiliary substitution from translation. R(A) has head R in the first calculation. The second calculation sends it to T. The induction tests the assigned concrete tag, including T. The declaration of the fresh opaque variable already fixes its index before D is introduced. Nested observations only lengthen its list of eliminations. The arbitrary outside function u is handled by a separate argument with a fresh q. The map lemma is only the last comparison. This proof needs no fresh copy of the payload.
+
+**Issue 97.** An independent reader inspected all three Lean modules. The source order is D,Z,B,A and the target keeps the new D at index zero. The child and payload at indices 4 and 10 map to indices 2 and 1. The new handler is variable zero. The second predicate test must preserve only A, which is weakened across D. The two input examples allow B and Z both to be D→D. The positive example sets A=D and the supplied h to the handler. The negative example uses the closed identity type for A.
+
+The [extension](../notes/substituted-reply.md#use-with-a-later-observation) retains applications to unused arguments in the translated label. Dropping such an argument before translating would invalidate the claimed strict simulation for a step inside it. This is an ordinary application of the Lean result. Neither comparison handles a request that can freely expose a child to a newly supplied handler.
 
 ## The original payload and the actual call
 

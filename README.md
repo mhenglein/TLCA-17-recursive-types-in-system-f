@@ -14,6 +14,8 @@
 
 ## What changed
 
+- [Lean now rules out copying a fresh handler](formal/FrontierResearch/SubstitutedReply/Handler.lean) after substituting open arguments in a reply. [The control](formal/FrontierResearch/SubstitutedReply/Controls.lean) shows why one type must be fixed earlier. [The proof](notes/substituted-reply.md) extends an [ordinary exclusion for later observations](notes/late-observation.md) to more constructors. [Exact scope](research/claims/C092.md).
+
 - [The original payload and the actual call](notes/open-payload.md) can each be recovered separately. At the joint constructor no program gives both to a free step when the payload itself receives the recursive function. [C090](research/claims/C090.md) is an ordinary proof. Lean checks the [map comparison](formal/FrontierResearch/OpenPayload/Relay.lean) and [controls](formal/FrontierResearch/OpenPayload/Controls.lean).
 
 - Two ordinary proofs test [a function given the same variable in both positions](notes/diagonal-argument.md) and [the actual iterator applied to the decoded input](notes/decoder-argument.md). The first takes a fresh function. The second concerns one form of program at the joint constructor. [Exact limits](research/claims/C089.md). Neither proof is in Lean.

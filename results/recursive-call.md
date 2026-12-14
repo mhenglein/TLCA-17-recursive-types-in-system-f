@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c596a458d9c5713258644118a7b73328ea5831c8) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/37974f3a33d69586c4461796ab3b64dc8bf4dba3) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C087](../research/claims/C087.md) separate the conditional and carrier-specific statements. [C090](../research/claims/C090.md) includes four supporting Lean checks. [C092](../research/claims/C092.md) separates a new checked comparison from its ordinary consequence. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -549,4 +549,26 @@ b5ff6e24bb33740b5a69d5620db778de281ed7f8a92fae1857467780d668ab0f  formal/audit.j
 3ba1b28986a0d0fa23b376e90dda1917610172eb47ab85f532228dea1dafaa6e  notes/open-payload.md
 be64275c1f42e9bd2cc96b07d0c70d24e63f69fdcdfb07c7637f4dba1b6d1028  formal/FrontierResearch/OpenPayload/Controls.lean
 a2f6d909caad22deb202c3006873d2eb8bda445af4900a4154799a0338e18d39  formal/FrontierResearch/OpenPayload/Relay.lean
+```
+
+### Later observations and substitution
+
+14 December 2026 · [#94 correction](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/bb53cbcf3138a9c5897f944052b3cd1b8ac4b53a) · [#96](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/96#issuecomment-7689901852) · [#97](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/97#issuecomment-7689902411) · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/37974f3a33d69586c4461796ab3b64dc8bf4dba3) · [Readings](../reviews/recursive-call.md#later-observations-and-substitution) · [Main and CI](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+
+I compared all five digests at receipt, then edited the notes to address the review and link the integrated proofs. The earlier digests above refer to those earlier versions. The index, supporting arguments and review distinguish the open term checked in Lean from its use in the ordinary proofs. No article or approved question changed.
+
+PASS in the clean verification clone advanced from [c596a45](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c596a458d9c5713258644118a7b73328ea5831c8) using Lean 4.33.1 and one thread. Three modules and four prospective exports passed focused checks. From `formal/`, `lake build +FrontierResearch` rebuilt the new modules and root. `lake env lean -j1 AxiomAudit.lean` matched **428** exact entries, 157 in the stage tests. Three use no axioms, 12 use only propext, 53 add Quot.sound, and 360 also use Classical.choice. No sorryAx. `lake env leanchecker --fresh FrontierResearch` passed.
+
+The four exports `reply_substitution`, `substituted_miss`, `reply_inputs`, `reply_controls` use all three. The simultaneous substitution proof separates a type binder from a term binder. An initial elaboration failed because of two meanings of holds and different unfolded forms of the predicate. The fix uses the qualified imports and explicit predicate changes seen in the checked modules. None of these exports asserts the identity obstruction for an auxiliary syntax or proves admission for every constructor.
+
+```text
+09183abacae4a6e02e2f7aaa2545788702bf7eca1db55a4668622d490fc115c3  formal/FrontierResearch.lean
+255ca27eca5a1c3725e83412363ff77a2727a40f57bcc94b8b28417a3c5566d5  formal/AxiomAudit.lean
+085dd0b318ad6aba6349fe0f904f85faf02112205d3fcfa7daf0aa9df8ab85d0  formal/audit.json
+cb9cd3650211b74fde8cd5c67cdc7c659e0d94120bbfa3b495b9f2fda5cd34da  notes/open-payload.md
+44dfb222ec7895ee303d640f9f90c7f63e97f73eac6baddaf0671d3658e7e6ed  notes/late-observation.md
+4d035a3540d75f7b09475011ce39c70b863f41cb0862c4da78b3fba1a40ae062  notes/substituted-reply.md
+c6f2cc49ea7395eb328f0f26cd11baca03b5349d58982ec790af0ac536069cd8  formal/FrontierResearch/SubstitutedReply/Controls.lean
+d76531d668b98ae389a93eda9537c5e319f0893a4deae0cfab923ae421feaefe  formal/FrontierResearch/SubstitutedReply/Handler.lean
+25b89dfbc50f5b9a4d508a8db6643f7a450b0ac4763a74591acada8631e653b3  formal/FrontierResearch/SubstitutedReply/Substitution.lean
 ```

@@ -319,6 +319,33 @@ It commutes with translation, by induction on these components and
 freshness of q. Bound names always avoid the fixed parameters and p′.
 This includes substitutions of arbitrary compound types below binders.
 
+**Substitution lemma.** Let σ replace local type and term variables,
+with well-typed images and fixing the parameters of the test. Translate
+its images to get θσ. For every expression r,
+
+    θ(rσ) = (θr)(θσ)
+
+up to bound names. For variables this is the definition. For
+abstractions, rename fresh for both substitutions, extend them by
+the bound variable itself and apply induction to the body. For both
+application forms apply induction to their components. In R the
+translation is the closed T. In obs use induction on the term and
+the type index. All constants have translations fixed by θσ. In
+read use induction separately for V,u,E,f,g,l. Substitution in its
+translation reaches each occurrence of these six images, under fresh
+q and fresh binders of M. The remaining operations are fixed. This
+also proves by the same cases that θ adds no free type names
+outside Y and the old parameters.
+
+**Scoping lemma.** Choose D outside those parameters, Y and the free
+names of a and B. Rename the bound names of B away from D. Then θB
+contains no free D, by the type cases just proved. In an enlarged
+context a direct observation of z or of a saturated b* must still
+have index B. Its type is R(B) by the constant declarations, and the
+typing rule for obs requires the very same index. This remains true
+after substitutions for locally bound types, which fix the parameters
+in B. Under an inner type binder this is simply weakening B.
+
 Use contextual β and just one additional rule, in which all names
 except B, z and b* on the auxiliary side are locally bound.
 
@@ -327,11 +354,14 @@ except B, z and b* on the auxiliary side are locally bound.
         f (d (ΛV.λu:V.read(V,u,E,f,g,l))
              (λk:K E.k[R(B)] (λx:R(B).g (obs_B(x) l)) b*)))       (7)
 
-The source and target have type H B→B. The index in any direct
+**Simulation lemma.** Each test step translates to a nonempty finite
+sequence of ordinary β steps. At the root a term or type β step
+translates to the matching β step by the substitution lemma. For (7)
+the source and target have type H B→B. The index in any direct
 observation of z must be B by typing. The translation of the left
 side is **(θz)[θB]**. Its one type β step gives the translation of
-the right side. Existing β steps translate to one or more β steps.
-There may be several copies of a component inside θread, but each
+the right side. For the contextual part
+there may be several copies of a component inside θread, but each
 term component is used at least once. A step under read is simulated
 by reducing every copy. Type indices have no reductions. Substitution
 under either binder first renames that binder away from B and the
@@ -362,7 +392,10 @@ term z translates to an abstraction. None of these can supply the
 function in the ordinary application rows. An abstraction of the
 right sort would already form a redex, a wrong sort is ill typed,
 and z is opaque. In the obs row the argument has opaque type and
-cannot be z, by (7). In each extension case the induction hypothesis
+cannot be z, by (7). A substituted z might occur inside a function's arguments, but could
+not be that function. The substitution lemma and subject reduction
+give this same typing for every intermediate term. In each extension
+case the induction hypothesis
 therefore gives a neutral head, so only arguments can reduce. In the
 read row p′ is free, again allowing only internal reductions. This
 completes the induction. The same proof after deleting the new rows
@@ -418,7 +451,14 @@ and j, in Γ of Relay.separate. Only S,v,w,c,s are added later, with
 S ordered before D in the type context and w,c added as extra old
 term parameters by weakening g. The later test argument may also
 use q, which is placed in Γ. Thus arbitrary translated subterms are
-covered by the two typing hypotheses of that lemma. Its variables S,v,w,c,s and q are introduced only **after**
+covered by the two typing hypotheses of that lemma. Explicitly use
+the expanded term θg itself as the parameter g of the theorem,
+with b the type θB before weakening across D. Use v₀ s as its
+parameter a in the enlarged context. Neither hypothesis imposes a
+condition on syntax beyond typing. The semantic value of the old
+function need not be bottom. Only its result on this particular
+passing argument is proved bottom. The variables S,v,w,c,s and q
+are introduced only **after**
 the three terms are fixed. This proves the fixed observation exclusion.
 
 ## The forced repetition

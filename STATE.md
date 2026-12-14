@@ -54,7 +54,9 @@
 
 [C090](research/claims/C090.md) now excludes every h for this equation at Joint.make. It gives each opening of the iterator a type recording its permitted observation. A repeated call would contradict termination, unless the program could read a fresh payload through a fixed observation. The [ordinary proof](notes/open-payload.md) rules that out. Lean covers the first-map test and controls.
 
-**Next question for 17-AV.** [Issue 96](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/96) returns to the full equation. Allow the observer to choose its type after the child, with the first map changed as in the joint reader. Test any surrounding program that admits this description. It is unknown whether every constructor has such a description.
+**Later choices.** [C091](research/claims/C091.md) lets the program choose the type after receiving the child. A changed first map still blocks identity. [C092](research/claims/C092.md) gives a Lean theorem for arbitrary replies in ΓD after substitution. B and Z may depend on the fresh result type D, but A cannot. The child and payload must stay variables. Applying it to the enlarged constructor class is ordinary mathematics. [Review and limits](reviews/recursive-call.md#later-observations-and-substitution).
+
+**Next question for 17-AV.** [Issue 98](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/98) permits an arbitrary request in the joint family with no ordinary instance at literal T. Can it expose the child under new binders, including as an argument to another function? No proof puts every such request into the observation syntax.
 
 The [sufficient split](research/claims/C059.md) must return every open t:T(U). Recovering a reader is weaker. The [fresh-type proposal](research/claims/C055.md) still requires a justified trace. The [constructor-site test](research/claims/C060.md) is necessary under selector coverage. Neither is a general exclusion.
 

@@ -102,7 +102,7 @@ No inhabitant of the closed type T is assumed.
 
 ## Use with a later observation
 
-Here is an additional permitted operation in the [test of issue 96](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/96).
+Here is an additional permitted operation in the [test of issue 96](late-observation.md#condition-on-c).
 Use an opaque x:R(A). Supply any B,Z,D and nine arguments of the types
 in ΓD other than n,p. Take any fixed ordinary m as above as a label
 of the operation. Translate the result of type D to
