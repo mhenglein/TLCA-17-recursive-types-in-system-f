@@ -589,3 +589,88 @@ e8c01e6b6d91d3fef8f24408cc261ca9b3795492e9f83cf68d2fd655e263e86e  formal/Frontie
 d333ef5f5a813fac79c36b339f2eefc9057712c66befa9d3893eab85f434db77  formal/FrontierResearch/AddressPrices/Spine.lean
 1e4eef22473606bacc52f34b8ea4145a6a906ff387eeca47503ff920f18a2ed5  formal/FrontierResearch/AddressPrices/Support.lean
 ```
+
+## Two traces of one program pair
+
+[C122](../../research/claims/C122.md) · [Review](../../reviews/paired-traces.md) · formal commit `1d19895dc107664b1440077f90e63473c79c1c9d`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 564 audited declarations, kernel replay and fresh replay of the root and imports passed. The seven new declarations use propext and Quot.sound. All except paired_preserved and paired_fields also use Classical.choice. No formal dependency on the informal raw selector terms.
+
+```
+1c651ddb2c361eeff0e194f8b70083c16069808e3d9aae034771cd147690ff4b  formal/FrontierResearch/PairedTraces/Block.lean
+742400de9982cd35e15422f2991267527087ed829a6ced97b5351f7e3e736419  formal/FrontierResearch/PairedTraces/Compare.lean
+5f50ca26d8209c00e92f07e048f9358724272925819d3d89ae09c3fe29f2af49  formal/FrontierResearch/PairedTraces/Fields.lean
+41238ab597e8a35282fb0f2df8c600a25659a79998527d5166ff3fe60d80a103  formal/FrontierResearch/PairedTraces/Pairs.lean
+6658787b40b483eec4b89a5b4844f20c59e88c44683cb5225c0e8882290cebb8  formal/FrontierResearch/PairedTraces/Raw.lean
+473b2701442e9f186c6eaab82cd62fc5b4486ada9d8ac159614b63aa58281b57  formal/FrontierResearch/PairedTraces/Read.lean
+6c45be163be99e6aea772add99292ed464f36569aad04fae5a920430f701d8e4  formal/FrontierResearch/PairedTraces/Result.lean
+25f5ed04b5ffa36dceca2e75434b1b3b3ea52f5aa9bfe7bf20fa2bb7ecbc1fa7  formal/FrontierResearch/PairedTraces/Spine.lean
+686241d36b3b88a2d9a455fe3286e561eaaf21f0bfbd90ed8c818009c8062744  formal/FrontierResearch/PairedTraces/Survive.lean
+```
+
+## Two tariffs at one binder
+
+[C123](../../research/claims/C123.md) · [Review](../../reviews/binder-prices.md) · formal commit `85d2b6d7b6edd4d6c9568c336ed098dac8c38e71`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 572 audited declarations, kernel replay and fresh replay of the root and imports passed. The eight new declarations use propext, Classical.choice and Quot.sound. This includes rational scaling, the positive witnesses with arbitrary handler labels, the three-label obstruction, and the initial-token control.
+
+```
+cbf83e03fb38e57410e486335f8f7f85547ad7fa686a161eb95f71cc1225007a  formal/FrontierResearch/BinderPrices/Amounts.lean
+0eb544109e1ecac7d1125ffe99285997ad172f3e03f18aa5cd5f42151bcb8572  formal/FrontierResearch/BinderPrices/Capacity.lean
+3544ff88a37da1665ac4fc8367ede380dc0785fcc5ab4ab8af30ff39cceb602d  formal/FrontierResearch/BinderPrices/Choice.lean
+e4555aee641403c77f4f7ac242e07758cf1a801ed535bae9504befb761d0e489  formal/FrontierResearch/BinderPrices/Control.lean
+8dc90bd069bb284b975c111260a138e8a01498b1101f2b9ef1f7a1b1a5428ff3  formal/FrontierResearch/BinderPrices/Demand.lean
+376d11bc13df285720b07eabc465a122e0899a65bb340698c2fef9c0daf62741  formal/FrontierResearch/BinderPrices/Difference.lean
+303f3ffc8d8f09ade46f80920b49712f561ddbe0da57df729894daa3c1933532  formal/FrontierResearch/BinderPrices/Layer.lean
+19e1519bf6f2b6d628fd0b6aba14825426a9987f418532883188948bb0b7b943  formal/FrontierResearch/BinderPrices/Linear.lean
+626d61580438b8dff66761bf49223606b713cd9ce5b1eae05dd656a5958aca54  formal/FrontierResearch/BinderPrices/Results.lean
+87bbe448b86a0e35199f854911d3dc06b89005ef3a4ac924157257bef5b6ca33  formal/FrontierResearch/BinderPrices/Retain.lean
+a332de77a7e16cc193087b6593b0148918722bd02e84b97984cf3556b2dc2138  formal/FrontierResearch/BinderPrices/Rigid.lean
+7c69a1892bcf947117ad500cf1e99301b92a7ce1454cdffb98194400d28a3044  formal/FrontierResearch/BinderPrices/Separate.lean
+93e89cb894fe39fa5a4f8572da7dae8cbea7d05787358e589cde248314d8e23a  formal/FrontierResearch/BinderPrices/Sequence.lean
+b30a8d808dddacae06fdc481d22d686f7640793f97039b56841d2b9959a2c3c9  formal/FrontierResearch/BinderPrices/Shift.lean
+21962b16c3741255336cf401b4e44dd31682eec9023f356f7d1841f4799a62c2  formal/FrontierResearch/BinderPrices/Sites.lean
+08d03d04006377d0ca1f5bb375e3387734c3ec4dfc7a2ebc5f50594363c3e8a1  formal/FrontierResearch/BinderPrices/Three.lean
+9b5e8f386bab266bcc69a8ce74c13f6c93e7cc95f36305a597b090c4608eced6  formal/FrontierResearch/BinderPrices/Transport.lean
+28c4fdc169baf24822e305c6b0d3882188514a6470bd788da2591a1f897600f5  formal/FrontierResearch/BinderPrices/Upper.lean
+c4817c9f8e92c67b4c2d06913db1a5045e582b81cb1e4949e8f319cdab48926e  formal/FrontierResearch/BinderPrices/Witness.lean
+```
+
+## Choice unions and the Church carrier
+
+[C124](../../research/claims/C124.md) · [Review](../../reviews/choice-unions.md) · formal commit `63b8253675932c89cd1a6781f945bfe1f1547e9c`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS after qualifying Policy and changing a duplicate public wrapper name. Nine new public declarations use only propext, Classical.choice and Quot.sound. All 581 audited declarations passed, including kernel replay and fresh replay of the root and all imports.
+
+```
+682bcd23d155ec99b23779d1f814d325b0aea067ff4bbe2f14baeeb0bce735b5  formal/FrontierResearch/ChoiceUnions/Agreement.lean
+c6aa391d7fd12ba032542635c458ec0495ff973a95ecc9f75a3f6b83cfafc7db  formal/FrontierResearch/ChoiceUnions/Church.lean
+630145ff268fd41c61530fca16cb2ca273f45b5ab249ad64b4129ab79c894112  formal/FrontierResearch/ChoiceUnions/Fold.lean
+92b7750945af6a61163d39b027546054cffb6950ffa31df9ef23df78d4423687  formal/FrontierResearch/ChoiceUnions/Lower.lean
+58cd682bee06ea0410bfee0b385b18ff656392c1930946dba6666c3efc799b6b  formal/FrontierResearch/ChoiceUnions/Menu.lean
+0e68cfb9909db9623eadb6114a63f197a58c8d4b0d8ab6c64cf50ff81af6698d  formal/FrontierResearch/ChoiceUnions/Observe.lean
+1f3ae3093d6e3e44ecb292c77052dd8b35122dfa384bcd844f6f77b329b411a7  formal/FrontierResearch/ChoiceUnions/Partitions.lean
+c8bf4e98c6840fa4a4347b7422a4f84eadd442e627f362b24cc58b164913e8f0  formal/FrontierResearch/ChoiceUnions/Records.lean
+d4e382c8831359a882c833aa28bc20470c7ffa1f847a30a046fa3dda8f9f0dfa  formal/FrontierResearch/ChoiceUnions/Results.lean
+4548534ea454f2ba4253bb86fdd6ba1651978270ef75e447a8dfcce5efb78c3a  formal/FrontierResearch/ChoiceUnions/Shapes.lean
+ca4dbf75c2d348e9ec7048a8395d5bb033596a0c0c6715d901fb2038c8de233a  formal/FrontierResearch/ChoiceUnions/Typing.lean
+1b7d5faf294fd1653da9cf5475e4d66def4a1cf7e04bce691804ee30ef8358a8  formal/FrontierResearch/ChoiceUnions/Union.lean
+af02d3a3e722fef12331354813377a87ad949afffa2062847f867806dce799d6  formal/FrontierResearch/ChoiceUnions/Upper.lean
+6bf520df28c5f677e0a33c8caa92ff58ad2afbd4aaa0b19c54f4d026f10c29e9  formal/FrontierResearch/ChoiceUnions/World.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS on the C124 records, including the organizational checks, unit tests and E001–E004. The formal field of this separate command is NOT_RUN. The proof check above was run independently.

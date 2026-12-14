@@ -1,0 +1,13 @@
+# Readback of C123
+
+14 December 2026 · 17-ARBITRARY · [Proof](../formal/FrontierResearch/BinderPrices/) · [Claim](../research/claims/C123.md)
+
+I checked the new restricted choice of prices against the old typing argument. A compound type only gets the empty tag. Interpretation at that tag must admit its actual upward set, including empty and universal sets. Upper.upward gives closure. Transport.typed and Transport.other cover the encoder without input and the decoder's auxiliary supply. The open split and trace hypotheses are separate. The profile theorem adds the source threshold hypothesis. The translation works at nonrigid subterms because intersections of two ordered translates of the **same** upward set have the sharper shift. No finite minimum at a subterm is presumed.
+
+An independent readback through Layer confirmed the two choices, signs, the role of empty demands and the finite separation using integer tariffs. It pointed out the initial version of the normalization proof reached only integral profiles. The extension multiplies each site's own form by the proposed positive denominator before centering. Witness.scaled identifies that denominator for every concrete nonempty site. The ordinary example of sibling binders also came from this readback. It prevents inferring nesting just from the recovered counts.
+
+A second read-only review including Difference, Witness, Sequence and the Church restriction checked the rational extension and found no defect. It suggested removing the restrictions on handler labels. In the final proof, one term price at y suffices for distinct x and y, and initial counts are nonnegative. Thus no freshness of u is needed. Only the three named root labels in Three must be distinct. I read back this change, the sign flips at both steps into the child, and the sequence order and actual use of the same injection.
+
+Capacity counts individual demanded inputs, even many from one head request. Repeated inputs are allowed. No assumption of distinct type binders enters. The Church calculation at the earlier initial observations compares counts only. The exclusion theorem at the new observation applies to arbitrary input and return tokens of the specified shape. The arithmetical counterexamples in the note are ordinary calculations. They neither construct a carrier nor exclude the possibility of a different trace.
+
+The proof uses the conversion model and C117 injection, arithmetic and price shifts from C119, the C120 diagrams, and C100 to pass from the exact full law to the split. It introduces no changed assumption for C121 or C122. I checked the displayed exports and their reported dependencies before replay.

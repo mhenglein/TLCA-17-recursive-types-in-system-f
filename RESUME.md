@@ -1,12 +1,12 @@
 # TLCA 17 · Research checkpoint
 
-14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/db10d59d581b7224e95f41c37ff241f171518be2) · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/0ff6947ab6ea633b509d5f08cad1f784924489cf)
+14 December 2026 · [Current baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/4fa7c9940f6b89be36282acfc7905187466924f7) · [Research issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/356642a1e46c2abe4885b03d5e3839efd05e3542)
 
-Main includes the verified work through `fd6fa213d653edbcd67f2ee75088c7b3d305f98f` and supersedes the earlier draft for those results. This snapshot uses research revision `1d19895dc107664b1440077f90e63473c79c1c9d`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
+Main includes the verified work through `a5ab624c5f9a3660abe14370391ed2b1666288ae` and supersedes the earlier draft for those results. This snapshot uses research revision `a5ab624c5f9a3660abe14370391ed2b1666288ae`. This snapshot includes selected working files. Cite main for established results. Changes below are provisional.
 
 ## Where to resume
 
-C121 requires agreement of price sets under the stated freshness hypotheses. Compare requests across the same two program traces, including structured returns. Audit the paired trace modules and test the positive controls. Neither surviving address gives an actual representation.
+C124 excludes the Church carrier for the chosen H. Check whether nested choices force the same obstruction on any other carrier. Audit the new modules against the surviving examples.
 
 ## Verification
 
@@ -20,19 +20,19 @@ Only file integrity was checked for the unfinished changes. Confirm the imports,
 
 ## Differences from the baseline
 
-- `formal/AxiomAudit.lean`
-- `formal/FrontierResearch.lean`
-- `formal/FrontierResearch/PairedTraces/Block.lean`
-- `formal/FrontierResearch/PairedTraces/Compare.lean`
-- `formal/FrontierResearch/PairedTraces/Fields.lean`
-- `formal/FrontierResearch/PairedTraces/Pairs.lean`
-- `formal/FrontierResearch/PairedTraces/Raw.lean`
-- `formal/FrontierResearch/PairedTraces/Read.lean`
-- `formal/FrontierResearch/PairedTraces/Result.lean`
-- `formal/FrontierResearch/PairedTraces/Spine.lean`
-- `formal/FrontierResearch/PairedTraces/Survive.lean`
-- `formal/audit.json`
-- `notes/paired-traces.md`
-- `research/approaches/A126.md`
-- `research/claims/C122.md`
-- `reviews/paired-traces.md`
+- `formal/FrontierResearch/NestedChoices/Blocks.lean`
+- `formal/FrontierResearch/NestedChoices/Body.lean`
+- `formal/FrontierResearch/NestedChoices/Challenge.lean`
+- `formal/FrontierResearch/NestedChoices/Church.lean`
+- `formal/FrontierResearch/NestedChoices/Codes.lean`
+- `formal/FrontierResearch/NestedChoices/Coincidence.lean`
+- `formal/FrontierResearch/NestedChoices/Controls.lean`
+- `formal/FrontierResearch/NestedChoices/Demand.lean`
+- `formal/FrontierResearch/NestedChoices/Gate.lean`
+- `formal/FrontierResearch/NestedChoices/Grammar.lean`
+- `formal/FrontierResearch/NestedChoices/Inner.lean`
+- `formal/FrontierResearch/NestedChoices/Readers.lean`
+- `formal/FrontierResearch/NestedChoices/Spine.lean`
+- `formal/FrontierResearch/NestedChoices/Towers.lean`
+- `formal/FrontierResearch/NestedChoices/Unrestricted.lean`
+- `notes/nested-choices.md`

@@ -45,7 +45,7 @@ In particular consider two requests at any one of those term slots of a proposed
 Write [a]b for one term demand a with result b, and _b for an empty term demand with result b. Define
 
     A(p) = [ _([p]p) ]p
-    B(y) = [ [y](_y) ]y.
+    B(y) = [ [y] (_y) ]y.
 
 At the output of the diagram return A(p) on input p and B(y) on input N(A(p)). The final result is B(y), and the outer type bag is empty.
 
@@ -69,7 +69,7 @@ With types on term binders suppressed consider the raw terms
     G a = λl.l (M(λb.b π₂,a)) a
     D c = c[O] G π₁.
 
-Then D(E z) reduces to M(λb.b π₂,M(G,z)), hence to z by βη. The first projection chooses the transformed outer layer. The second projection selects the unchanged child. On the displayed diagram G uses its argument at N(A(p)) through the first branch and at p through the second. The demands for its selector are exactly [y](_y) and _([p]p) respectively. This is an ordinary raw calculation. The Lean field comparison does not require these programs.
+Then D(E z) reduces to M(λb.b π₂,M(G,z)), hence to z by βη. The first projection chooses the transformed outer layer. The second projection selects the unchanged child. On the displayed diagram G uses its argument at N(A(p)) through the first branch and at p through the second. The demands for its selector are exactly [y] (_y) and _([p]p) respectively. This is an ordinary raw calculation. The Lean field comparison does not require these programs.
 
 The critical missing typing in E is h applied directly to the child. With J = ∀Y.(H(Y)→Y)→Y the child has type J, whereas h expects H(B). An **individual initial token** can traverse a typed replacement. Put I = ∀Z.Z→Z, let id be its identity inhabitant, and use
 
