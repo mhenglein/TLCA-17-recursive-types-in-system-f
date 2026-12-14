@@ -364,3 +364,9 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.old_sample
 #print axioms FrontierResearch.StageTests.tag_limit
 #print axioms FrontierResearch.StageTests.bottom_probe
+#print axioms FrontierResearch.StageTests.bottom_child
+#print axioms FrontierResearch.StageTests.keep_descriptions
+#print axioms FrontierResearch.StageTests.local_arguments
+#print axioms FrontierResearch.StageTests.local_child
+#print axioms FrontierResearch.StageTests.local_separation
+#print axioms FrontierResearch.StageTests.off_tag_change

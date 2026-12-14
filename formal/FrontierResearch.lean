@@ -1,3 +1,4 @@
+import FrontierResearch.BottomChild.Control
 import FrontierResearch.PairedProbes.Control
 import FrontierResearch.FixedPrefix.Separation
 import FrontierResearch.Cofinal.Control
@@ -2438,5 +2439,52 @@ open Layered FiniteSpecialisation.Joint in
 theorem bottom_probe (t j v b) :
     ¬ holds (Paired.policy v) N Tags.initial seed ((Paired.emptyTrial t j).probe b) :=
   Paired.bottomControl _ _ _ _
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem bottom_child {m r} (h : Has 4 ΓD m (H a)) (hr : Has 0 [] r (RType N))
+    (law : Algebra.Law N (Request.ctor m) r) :
+    ∃ d B ζ s, Good (add (name B) (add (name d) seed)) ΓK ζ s ∧ s 5 = Tags.bot ∧
+      ∀ T j w, Pure.Model.Closed w → low (H a) (add (name T) seed) w →
+        BottomChild.Extends m d B ζ s T j w :=
+  BottomChild.necessary (f := Joint.P a) h hr law
+
+open Layered in
+theorem keep_descriptions {m} (p : BottomChild.Required m) : Paired.Required m :=
+  BottomChild.forget p
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem local_arguments {m u r} (h : Has 4 ΓD m (H a)) (e : Conv m u)
+    (hu : Has 4 ΓD u (H a)) (p : BottomChild.Guard.covered 9 4 10 u = true)
+    (hr : Has 0 [] r (RType N)) : ¬ Algebra.Law N (Request.ctor m) r :=
+  BottomChild.Guard.excludes h e hu p hr
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered BottomChild.Local in
+theorem local_child :
+    Has 4 ΓD reply (H a) ∧ BottomChild.Guard.covered 9 4 10 reply = true ∧
+    Has 0 [] BottomChild.Local.make (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] recover (Joint.P N) ∧
+    Has 1 [Joint.P N, Joint.K a] iterate a ∧
+    Conv recover (var 0) ∧ Conv iterate rhs ∧
+    Has 0 [] Probes.control (RType N) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N BottomChild.Local.make r :=
+  ⟨typed,now,controls.1,controls.2.1,controls.2.2.1,controls.2.2.2.1,controls.2.2.2.2,
+    Probes.inhabited,fun _ h => excluded h⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered BottomChild.Local in
+theorem local_separation :
+    Paired.Guard.covered 9 4 10 0 reply = false ∧
+    ¬ ∃ u, Conv reply u ∧ Has 4 ΓD u (H a) ∧ Paired.Guard.covered 9 4 10 0 u = true :=
+  ⟨old,outside⟩
+
+open Layered BottomChild.Local in
+theorem off_tag_change :
+    Good assignment ΓD ReplyRange.tags (env Layered.read) ∧
+    Good assignment ΓD ReplyRange.tags (env Tags.bot) ∧
+    Paired.Silent child ∧ (env Layered.read) 4 = child ∧ (env Layered.read) 10 = Tags.bot ∧
+    Pure.Model.Closed outer ∧
+    Tags.ap (Tags.val reply ReplyRange.tags (env Layered.read)) outer = Layered.read ∧
+    Tags.ap (Tags.val reply ReplyRange.tags (env Tags.bot)) outer = Tags.bot ∧
+    Tags.val reply ReplyRange.tags (env Layered.read) ≠ Tags.val reply ReplyRange.tags (env Tags.bot) :=
+  ⟨original,changed,silent,rfl,rfl,oc,evaluate original.r,evaluate changed.r,different⟩
 
 end FrontierResearch.StageTests
