@@ -643,3 +643,34 @@ b30a8d808dddacae06fdc481d22d686f7640793f97039b56841d2b9959a2c3c9  formal/Frontie
 28c4fdc169baf24822e305c6b0d3882188514a6470bd788da2591a1f897600f5  formal/FrontierResearch/BinderPrices/Upper.lean
 c4817c9f8e92c67b4c2d06913db1a5045e582b81cb1e4949e8f319cdab48926e  formal/FrontierResearch/BinderPrices/Witness.lean
 ```
+
+## Choice unions and the Church carrier
+
+[C124](../../research/claims/C124.md) · [Review](../../reviews/choice-unions.md) · formal commit `63b8253675932c89cd1a6781f945bfe1f1547e9c`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS after qualifying Policy and changing a duplicate public wrapper name. Nine new public declarations use only propext, Classical.choice and Quot.sound. All 581 audited declarations passed, including kernel replay and fresh replay of the root and all imports.
+
+```
+682bcd23d155ec99b23779d1f814d325b0aea067ff4bbe2f14baeeb0bce735b5  formal/FrontierResearch/ChoiceUnions/Agreement.lean
+c6aa391d7fd12ba032542635c458ec0495ff973a95ecc9f75a3f6b83cfafc7db  formal/FrontierResearch/ChoiceUnions/Church.lean
+630145ff268fd41c61530fca16cb2ca273f45b5ab249ad64b4129ab79c894112  formal/FrontierResearch/ChoiceUnions/Fold.lean
+92b7750945af6a61163d39b027546054cffb6950ffa31df9ef23df78d4423687  formal/FrontierResearch/ChoiceUnions/Lower.lean
+58cd682bee06ea0410bfee0b385b18ff656392c1930946dba6666c3efc799b6b  formal/FrontierResearch/ChoiceUnions/Menu.lean
+0e68cfb9909db9623eadb6114a63f197a58c8d4b0d8ab6c64cf50ff81af6698d  formal/FrontierResearch/ChoiceUnions/Observe.lean
+1f3ae3093d6e3e44ecb292c77052dd8b35122dfa384bcd844f6f77b329b411a7  formal/FrontierResearch/ChoiceUnions/Partitions.lean
+c8bf4e98c6840fa4a4347b7422a4f84eadd442e627f362b24cc58b164913e8f0  formal/FrontierResearch/ChoiceUnions/Records.lean
+d4e382c8831359a882c833aa28bc20470c7ffa1f847a30a046fa3dda8f9f0dfa  formal/FrontierResearch/ChoiceUnions/Results.lean
+4548534ea454f2ba4253bb86fdd6ba1651978270ef75e447a8dfcce5efb78c3a  formal/FrontierResearch/ChoiceUnions/Shapes.lean
+ca4dbf75c2d348e9ec7048a8395d5bb033596a0c0c6715d901fb2038c8de233a  formal/FrontierResearch/ChoiceUnions/Typing.lean
+1b7d5faf294fd1653da9cf5475e4d66def4a1cf7e04bce691804ee30ef8358a8  formal/FrontierResearch/ChoiceUnions/Union.lean
+af02d3a3e722fef12331354813377a87ad949afffa2062847f867806dce799d6  formal/FrontierResearch/ChoiceUnions/Upper.lean
+6bf520df28c5f677e0a33c8caa92ff58ad2afbd4aaa0b19c54f4d026f10c29e9  formal/FrontierResearch/ChoiceUnions/World.lean
+```
+
+    python3 scripts/check.py --experiments
+
+PASS on the C124 records, including the organizational checks, unit tests and E001–E004. The formal field of this separate command is NOT_RUN. The proof check above was run independently.

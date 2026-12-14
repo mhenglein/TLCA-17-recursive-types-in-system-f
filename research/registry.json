@@ -5459,6 +5459,60 @@
       "reviews": [
         "reviews/binder-prices.md"
       ]
+    },
+    {
+      "id": "A128",
+      "title": "Can separate fold requests retain a choice made inside another choice?",
+      "status": "completed",
+      "path": "research/approaches/A128.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can an inner fold reproduce the correlations lost on the result path?",
+      "depends_on": [
+        "C123"
+      ],
+      "evidence": [
+        "notes/choice-unions.md"
+      ],
+      "reviews": [
+        "reviews/choice-unions.md"
+      ]
+    },
+    {
+      "id": "C124",
+      "title": "No open H split exists at the Church carrier",
+      "status": "established",
+      "path": "research/claims/C124.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can an inner fold reproduce the correlations lost on the result path?",
+      "depends_on": [
+        "A128",
+        "C117",
+        "C120",
+        "C122",
+        "C123",
+        "C100"
+      ],
+      "evidence": [
+        "notes/choice-unions.md",
+        "formal/FrontierResearch/ChoiceUnions/Agreement.lean",
+        "formal/FrontierResearch/ChoiceUnions/Church.lean",
+        "formal/FrontierResearch/ChoiceUnions/Fold.lean",
+        "formal/FrontierResearch/ChoiceUnions/Lower.lean",
+        "formal/FrontierResearch/ChoiceUnions/Menu.lean",
+        "formal/FrontierResearch/ChoiceUnions/Observe.lean",
+        "formal/FrontierResearch/ChoiceUnions/Partitions.lean",
+        "formal/FrontierResearch/ChoiceUnions/Records.lean",
+        "formal/FrontierResearch/ChoiceUnions/Results.lean",
+        "formal/FrontierResearch/ChoiceUnions/Shapes.lean",
+        "formal/FrontierResearch/ChoiceUnions/Typing.lean",
+        "formal/FrontierResearch/ChoiceUnions/Union.lean",
+        "formal/FrontierResearch/ChoiceUnions/Upper.lean",
+        "formal/FrontierResearch/ChoiceUnions/World.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/choice-unions.md"
+      ]
     }
   ]
 }

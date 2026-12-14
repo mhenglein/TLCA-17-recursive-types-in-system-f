@@ -510,6 +510,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?
 
+- [A128: Can separate fold requests retain a choice made inside another choice?](../research/approaches/A128.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can an inner fold reproduce the correlations lost on the result path?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -995,6 +999,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C123: One token must retain every distinct pair at a positive binder](../research/claims/C123.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?
+
+- [C124: No open H split exists at the Church carrier](../research/claims/C124.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can an inner fold reproduce the correlations lost on the result path?
 
 ## Experiments
 
