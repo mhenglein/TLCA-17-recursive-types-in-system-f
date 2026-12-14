@@ -1,3 +1,4 @@
+import FrontierResearch.SelectedAnswers.Controls
 import FrontierResearch.LiteralTest.Control
 import FrontierResearch.CombinedCalls.Admission
 import FrontierResearch.AllPredicates.Control
@@ -2639,5 +2640,63 @@ theorem literal_request :
     Has 4 ΓD LiteralTest.normalA (.var 3) ∧ CombinedCalls.outside 4 LiteralTest.normalA = false ∧
     ∀ ξ ζ ρ s, ρ 10 = Tags.bot → Layered.val LiteralTest.normalA ξ ζ ρ s = Tags.bot :=
   LiteralTest.normalControl
+
+open FiniteSpecialisation.Joint SelectedCalls in
+theorem selected_rule :
+    Has 0 [] recur TypeR ∧ Has 1 [F17.P N,Step FiniteSpecialisation.a] left FiniteSpecialisation.a ∧
+    Has 1 [F17.P N,Step FiniteSpecialisation.a] right FiniteSpecialisation.a ∧ Conv left right :=
+  ⟨typed.2.1,typed.2.2.1,typed.2.2.2,selected⟩
+
+open FiniteSpecialisation.Joint SelectedCalls in
+theorem selected_separation :
+    Has 0 [] recur TypeR ∧ Conv left right ∧ Has 0 [] Probes.control (RType N) ∧
+      ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N make r :=
+  separate
+
+open SelectedCalls in
+theorem selected_fresh {n Γ t s} (h : Has n (t :: P t :: Γ) s Sel) :
+    ¬ Conv (child s t (var 1)) (var 0) :=
+  fresh h
+
+open FiniteSpecialisation.Joint SelectedCalls in
+theorem selected_examples :
+    Has 0 [] diagonal Sel ∧ Has 1 [FiniteSpecialisation.a] fixed Sel ∧
+    Has 0 [F17.P N] diagonalInput N ∧ Conv diagonalInput (app (inst (var 0) (F17.P N)) (var 0)) ∧
+    Has 1 [FiniteSpecialisation.a,F17.P N] fixedInput N ∧
+    Conv fixedInput (app (inst (var 1) FiniteSpecialisation.a) (var 0)) ∧
+    Has 0 [N] (child diagonal N constantInput) N ∧
+    Conv (child diagonal N constantInput) (var 0) :=
+  selectors
+
+open SelectedAnswers in
+theorem selected_answers {n Γ m b t}
+    (hm : Has (n+1) (Ty.liftAt 0 t :: Ty.put 0 (t.liftAt 0) b :: Γ) m
+      (.arr (answers b) Y)) :
+    ¬ Conv (supplyTo m b (t.liftAt 0)) target :=
+  impossible hm
+
+open SelectedAnswers in
+theorem selected_typing {n Γ m t b} (ht : Ty.ok n t) (hb : Ty.ok (n+2) b)
+    (hm : Has (n+1) (t.liftAt 0 :: Ty.put 0 (t.liftAt 0) b :: Γ) m (.arr (answers b) Y)) :
+    let u := t.liftAt 0
+    let Δ := context u b Γ
+    Has (n+1) Δ (offer b u) (answers b) ∧
+    Has (n+1) Δ (supplyTo m b u) Y ∧ Has (n+1) Δ target Y :=
+  typed ht hb hm
+
+open SelectedAnswers in
+theorem selected_reader {n Γ m t}
+    (hm : Has (n+1) (Ty.liftAt 0 t :: P (t.liftAt 0) :: Γ) m
+      (.arr (.arr SelectedCalls.Sel Y) Y)) :
+    ¬ Conv (supplyTo m (P Y) (t.liftAt 0)) target :=
+  reader hm
+
+open SelectedAnswers in
+theorem selected_controls :
+    Has 2 Δ asked Y ∧ Has 2 Δ chosen Y ∧ Has 2 Δ target Y ∧
+    Conv asked chosen ∧ ¬ Conv asked target ∧
+    Has 2 Δ again Y ∧ Conv again target ∧
+    Has 2 Δ (app visible (offer (P Y) Z)) Y ∧ Conv (app visible (offer (P Y) Z)) target :=
+  controls
 
 end FrontierResearch.StageTests

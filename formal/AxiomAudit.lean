@@ -392,3 +392,11 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.literal_controls
 #print axioms FrontierResearch.StageTests.literal_actual
 #print axioms FrontierResearch.StageTests.literal_request
+#print axioms FrontierResearch.StageTests.selected_rule
+#print axioms FrontierResearch.StageTests.selected_separation
+#print axioms FrontierResearch.StageTests.selected_fresh
+#print axioms FrontierResearch.StageTests.selected_examples
+#print axioms FrontierResearch.StageTests.selected_answers
+#print axioms FrontierResearch.StageTests.selected_typing
+#print axioms FrontierResearch.StageTests.selected_reader
+#print axioms FrontierResearch.StageTests.selected_controls
