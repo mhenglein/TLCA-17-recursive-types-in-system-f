@@ -6,7 +6,7 @@
 
     R[Y] g (C p) = g[N] id (R[Y] g) p.
 
-The very same C admits a decoder and an iterator. The quantifier over R includes programs which ignore these two operations. The proof below does not require the [extraction argument](fresh-field.md) from #74.
+This is a test of the recursive rule under the [working convention](../research/problem.md#working-interpretation). The [original question](https://tlca.di.unito.it/opltlca/problem17.pdf) specifies no such carrier. The very same C admits a decoder and an iterator. The quantifier over R includes programs which ignore these two operations. The proof below does not require the [extraction argument](fresh-field.md) from #74.
 
 **Idea.** Test a function with two arguments. The first records what a simpler interpretation sees. The second is the value in the interpretation being tested. A special input copies the first argument into its result. At one well-chosen type it can reveal a handler that reads back an arbitrary value. We show that the actual handler can never be that reader. Otherwise all functions from a given predicate T to accessible trees would fit back into T with an exact left inverse.
 
@@ -16,7 +16,7 @@ Use [the graph model](../formal/FrontierResearch/Tags/Typing.lean) with applicat
 
 For the upper interpretation, a term argument has independent lower and upper values. An upper function is applied first to the lower value and then to the upper value. At a type application use the lower tag followed by the structural code of the closed instance. At abstraction bind the two values in that order. For example, the upper identity applied to x and y returns y. Both β rules follow by substitution. Both η rules follow by abstracting the two arguments again in order, using graph extensionality. This holds in open environments, even at untyped intermediate terms of the conversion. See [Meaning](../formal/FrontierResearch/Layered/Meaning.lean) and [Sound](../formal/FrontierResearch/Layered/Sound.lean).
 
-Name each lower candidate used for a free type variable by an ordinary type expression d. Evaluate all its free variables at the same fixed predicate of [accessible trees](../formal/FrontierResearch/Diagonal). Write T(d) for this predicate interpretation of d and d⁺ for the expression d → X with X evaluated at trees. Thus T(d⁺) consists of maps from T(d) to trees. Distinct expressions can name the same predicate.
+Name each lower candidate used for a free type variable by an ordinary type expression d. Evaluate all its free variables at the same fixed predicate of [accessible trees](../formal/FrontierResearch/Diagonal). Write T(d) for this predicate interpretation of d and d⁺ (called `large d` in Lean) for the expression d → X with X evaluated at trees. Thus T(d⁺) consists of maps from T(d) to trees. Distinct expressions can name the same predicate. In particular the equality T(e) = T(N) below is equality of candidates. Injectivity is needed only for the syntactic label stamp.
 
 An upper arrow tests every lower argument of its lower input predicate paired with every upper argument of its upper input predicate. An upper universal tests all permitted quadruples (A,i,d,U) of closed structural instance, lower index, lower description and upper candidate. At a type variable keep precisely its assigned quadruple, even if another variable has the same assignment. A compound instance takes index zero. The lower predicate for a compound always has a name. Remove one assignment at a time by substituting a lifted name and use the lower substitution lemma. The upper substitution lemma simultaneously substitutes this lower predicate and the upper one. These facts are proved for all expressions, including negative occurrences and impredicative instances, in [Policy](../formal/FrontierResearch/Layered/Policy.lean) and [Typing](../formal/FrontierResearch/Layered/Typing.lean).
 
@@ -43,7 +43,7 @@ Then z passes D since m(x) x is accessible for x in T. Now y = a z passes T. The
 
 Let w be the upper value of C applied to the two bottom inputs. Encode each description d injectively by a closed arrow type stamp(d). The [probe](../formal/FrontierResearch/Layered/Probe.lean) X(d) checks for the private lower tag 1 and the structural tag of stamp(d). On these two tags it returns a function copying the lower argument. At any other permitted pair of tags it returns bottom. These tests ask for the presence of two tokens. They do not test equality of arbitrary semantic inputs.
 
-Impose the following two restrictions on (A,i,e,U). All other choices are free.
+The policy tests an infinite family of cases. Impose the following two restrictions on (A,i,e,U). All other choices are free.
 
 * If i = 1, then A = stamp(d), e = d⁺ for some d, and U includes every value except possibly read.
 * If A = N, then T(e) = T(N) and U contains w or some X(d).

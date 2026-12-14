@@ -1,10 +1,10 @@
 # Recursive-call tests and verification
 
-13 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/55443fc76b1509adca3244862fc647338f697154) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
+14 December 2026 · [Combined proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/01d7db84a1581c970be64bc01793d13c806922c8) · [Independent checks and limits](../reviews/recursive-call.md) · [Handoffs](../reviews/parallel-integration.md) · [Final GitHub readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64)
 
 ## Scope
 
-The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C068](../research/claims/C068.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
+The [public declarations](../formal/FrontierResearch.lean) under `FrontierResearch.StageTests` state the checked conclusions. [C054](../research/claims/C054.md) through [C070](../research/claims/C070.md) separate the conditional and carrier-specific statements. The two [standalone articles](../README.md#build-the-working-paper) are unchanged from [1974921](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19749217e30aac46cc456e432fa36b91ec112d46). [Their earlier check](retractions.md) records the standalone builds, rendering and external citation limits. The later findings are in the linked notes.
 
 ## Reproduction
 
@@ -129,6 +129,25 @@ A preliminary rewrite stopped before reaching the tag of the type application. E
 The theorem `fresh_no_calls` has a syntactic conclusion. It excludes the infinite sequence, with no antecedent asserting the proposed open equation. It does not prove that such a sequence must exist if the original equation holds. That argument is in [C069](../research/claims/C069.md) and the [review](../reviews/recursive-call.md#fresh-field-readings).
 
 At [3b09291](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/3b09291a5d1db19edc104c4b91d0457ac9449192) the committed-source reproduction checked 905 files in a clean copy. All 35 infrastructure tests and 380 example checks passed. The formal entry in this ordinary receipt is `NOT_RUN`. The 318-name comparison and full fresh replay above cover the same proof sources. Receipt SHA-256 was `e1a93d89852ee98882dd65a22f716229e6426a9d58680d0cfd5ada83b95847fb`. The [integration issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) records the public main revision and CI results.
+
+### The exact step and the live constructor
+
+The [#75 release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/75#issuecomment-7682905487) and [#76 release](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/76#issuecomment-7683448523) are combined at [01d7db8](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/01d7db84a1581c970be64bc01793d13c806922c8). The formal tree adds three modules under `ExactStep`, thirteen under `Layered`, and six root statements with their exact axiom lists. Of these six, `exact_control` uses `propext` and `Quot.sound`. The other five also use `Classical.choice`.
+
+- `exact_cut` and `exact_samples` are implications under explicit assumptions. `exact_control` shows why the original observations do not determine identity.
+- `layered_control` checks admission and a failing probe at every description. `live_exclusion` has just the closed typing premise for R. It specializes [the more general Lean theorem about the type of R](../formal/FrontierResearch/Layered/Exclusion.lean) to the body P. `live_inhabited` checks a typed term of that type, its failure and the two weaker open equations.
+- The first local elaborations needed corrected names for the joint types and checker, an explicit environment reduction at the bottom reader and a corrected line break in the label proof. Only corrected files entered the combined proof. [Independent readback](../reviews/recursive-call.md#two-interpretations-of-the-live-handler) distinguishes this proof from the ordinary argument for extracting a sequence of calls.
+
+The clean verification clone advanced from [55443fc](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/55443fc76b1509adca3244862fc647338f697154) by fast-forward. The build reused unchanged local products. Execution used `LEAN_NUM_THREADS=1 ./formal/check.sh` with Lean 4.33.1. The audit compares the sets for all 324 root declarations. The last command replays the root and every import with `leanchecker --fresh`.
+
+```text
+9382e32b22216a2a92d85fa2266bf6b21c65d20d2ca33e3c26b42b492eb1c824  formal/FrontierResearch.lean
+d12b1b93aaf166e012458937c6712eea7e5d09dbd1d951f26ac14441fd2fa8df  formal/AxiomAudit.lean
+50417fff3356a54579f8804efbf7c128d311c10a097bcd61ded48dd7fda94cf6  formal/audit.json
+ce29507c42e4c943330f1ad34c1a65bf7b485a5dcbd3f2130038e97f02e54b8c  formal/FrontierResearch/Layered/Exclusion.lean
+```
+
+The [integration record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/64) identifies the public SHA, clean-source reproduction, branch checks and GitHub runs. The papers and their paths are unchanged. These results appear in the linked proof notes.
 
 ### Additional files outside the root
 

@@ -296,7 +296,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A073: Give each use of the live field its own type](../research/approaches/A073.md) (completed)
   - Owner: 17-AV
-  - Next: Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.
+  - Next: Keep the extraction argument separate. The same fixed-constructor conclusion now follows directly from the two interpretations.
+
+- [A074: Record all four arguments of the open step](../research/approaches/A074.md) (completed)
+  - Owner: 17-AV
+  - Next: Test admission at arbitrary constructor outputs separately from the record argument.
+
+- [A075: Let the probe see the lower handler](../research/approaches/A075.md) (completed)
+  - Owner: 17-AV
+  - Next: Test which other constructors have to factor their answer on constant packages through the earlier type.
 
 ## Claims
 
@@ -566,11 +574,15 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C068: The modified input forbids an infinite sequence of literal calls](../research/claims/C068.md) (established)
   - Owner: 17-AV
-  - Next: Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.
+  - Next: Keep the extraction argument separate. The same fixed-constructor conclusion now follows directly from the two interpretations.
 
-- [C069: Testing the full open equation at the live constructor](../research/claims/C069.md) (supported)
+- [C069: No full recursor at the live constructor](../research/claims/C069.md) (established)
   - Owner: 17-AV
-  - Next: Check the implication from the open equation to the modified calls in Lean, keeping the saved variables and the two readings distinct.
+  - Next: Test which other constructors have to factor their answer on constant packages through the earlier type.
+
+- [C070: One allowed predicate omits a family of constructor outputs](../research/claims/C070.md) (established)
+  - Owner: 17-AV
+  - Next: Test admission at arbitrary constructor outputs separately from the record argument.
 
 ## Experiments
 

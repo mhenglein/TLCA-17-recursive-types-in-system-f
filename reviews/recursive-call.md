@@ -1,6 +1,6 @@
 # Readback of the recursive-call tests
 
-13 December 2026 · [Current inventory](parallel-integration.md) · [Checks](../results/recursive-call.md) · [Combined declarations](../formal/FrontierResearch.lean)
+14 December 2026 · [Current inventory](parallel-integration.md) · [Checks](../results/recursive-call.md) · [Combined declarations](../formal/FrontierResearch.lean)
 
 These are internal Codex checks. The scope of each independent reading is recorded below. Replaying an implication with a hypothesis does not establish the hypothesis.
 
@@ -21,6 +21,8 @@ Use the [open source test](../research/claims/C031.md) with independent Y, g and
 | [#72](../research/claims/C066.md) | Two probes can test how the child uses the handler. | The negative proof needs the specified path in each field, or equality at bottom. It does not classify other constructors. |
 | [#73](../research/claims/C067.md) | The same constructor escapes all finite lists of samples seen at inspect. | This is failure of a sufficient method for proving impossibility. It gives no full rule. |
 | [#74](../research/claims/C068.md) | A modified input permits individual calls but cannot sustain an infinite sequence of them. | The argument extracting the sequence from the full rule for [one constructor](../research/claims/C069.md) lies outside Lean. |
+| [#75](../research/claims/C070.md) | A passing output at any closed carrier requires an allowed subpredicate omitting an entire family of outputs. | The policy has to admit actual substitutions and the chosen constructor result. |
+| [#76](../research/claims/C069.md) | The actual live constructor fails the full law for every typed recursor. Both open controls still hold. | The constant-package computation uses this precise reply. Other constructors at N are open. |
 
 ### Fresh versus fixed answers
 
@@ -49,6 +51,29 @@ The [two alias examples](../notes/open-residual.md#adversarial-checks-on-the-pro
 - For [#54](../notes/unsafe-guard-endo.md) I checked that the deletion position can depend on the reply as well as the input. The proof has to restore the omitted entry on each tested function argument. `readerTransfer` quantifies over policies with `lifts` and an eventually constant j. It is not a theorem about full recursion. The application to the whole carrier, its generalization and the later failing policy remain ordinary work awaiting independent review.
 - For [#56](../notes/off-spine.md#a-support-bound-for-every-finite-arity) the source number k is d+2. A failure to choose a controlling argument at each of k distinct positions would let all k inputs fit k−1 active slots each, while the output uses k. The count applies to one operation. The later [mixed argument](../notes/off-spine.md#mixed-inputs-and-a-limit-for-every-fixed-capacity) breaks the old single-coordinate test by varying the other coordinate. I checked that the source term has type N→N for every command length and that the sampling argument assumes distinct whole triples. The scan in the model, the fixed-list counterexample and the flat-list theorem are ordinary proposals. The constructor may depend on the fixed capacity. No one program defeating every possible bound was verified.
 - For [#58](../results/child-transform/reader-family.md), the program checks three open examples at N(S). Each case keeps the same N(S) and changes the reader parameter from the earlier word type. I checked the distinction between these case equations and the pair of equations at Q itself. The negative root result applies to Q. The extraction from N(Q), later extensions and two fixed-constructor arguments are separate ordinary arguments under review. Test failures of proposed full steps are failures of those programs.
+
+## Recording the open step
+
+An independent reader of [e259250](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/e25925061165227af795f036e8f1c172ec0e2993) initially questioned whether the step could store an arbitrary function. The reader withdrew that objection after checking [Record](../formal/FrontierResearch/ExactStep/Record.lean). The arguments are graph values. Pairing operates on those values, with application defined by finite demand. The result predicate alone asks about equality. The proof recovers the recursive function itself, which is stronger than observing its value at any preselected family of points.
+
+The reader checked that [family](../formal/FrontierResearch/ExactStep/Cut.lean) quantifies over an arbitrary semantic predicate S. It needs at least one closed member with a passing constructor output, permission at the answer type and closure under actual type instances. The extraction lemma takes permission for its particular answer predicate. The exported family theorem assumes all answer predicates at the alternate tag.
+
+One proposed shortcut fails. Typing gives membership under the full policy. It does not give membership under the restricted policy. [C067](../research/claims/C067.md) supplies the counterexample even with the empty list, at one and the same value. The reader confirmed this correction. The next proof also changes the interpretation, so its input is a new semantic value.
+
+## Two interpretations of the live handler
+
+Three independent checks concern [5125b9b](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/5125b9b69063ab4852b02bfcd27040b4bb3d8eaa). They are internal readings of the mathematics and proof declarations. The [kernel checks](../results/recursive-call.md#the-exact-step-and-the-live-constructor) are separate.
+
+The first reader challenged the [initial outline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/a1715c2e73cfd949bb7fdd0dc4871e61d21bda33/notes/layered.md) on four points. After reading the full proof the reader accepted each answer for this exact term.
+
+1. **Admission.** An allowed predicate can contain only bottom and a probe. It need not contain w. In [passes](../formal/FrontierResearch/Layered/Exclusion.lean) we use just such a predicate for the hidden domain. Later, the identity test gives containment in N on closed values. Only then does [separation](../formal/FrontierResearch/Layered/Admission.lean) force membership of w.
+2. **Coinciding tags.** The outer instance A may have the private marker. The [injective label](../formal/FrontierResearch/Layered/Probe.lean) and the policy would force its own description d to equal d→X if the direct call fired. The size contradiction concerns type expressions, so it needs no injectivity of their predicate meanings.
+3. **Returning the handler.** The probe really can return its lower argument. The [reader passes](../formal/FrontierResearch/Layered/Lower.lean) at every candidate and witnesses failure of the probe at N. On an indirect hit, [replyNe](../formal/FrontierResearch/Layered/Reply.lean) uses both actual lower maps and the outer handler. Equality to that reader on constant packages would give the forbidden split. The lower hidden predicate for reading is the input predicate itself, with both identity maps and bottom at L.
+4. **Closure.** The two substitutions in [Sound](../formal/FrontierResearch/Layered/Sound.lean) and [Policy](../formal/FrontierResearch/Layered/Policy.lean) apply under binders. [Assignment](../formal/FrontierResearch/Layered/Typing.lean) retains the original quadruple for a variable. The nonvariable case takes index zero. The proof of `readyOf` is conditional on w passing. The direct proof of passage uses only lower typing and explicit upper reductions, avoiding circularity.
+
+The second reader compared the formal statement to the open source rule. [Live.ctor](../formal/FrontierResearch/LivePackage/Term.lean) has type P N → N, where [P](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean) is the quantified reader. Specializing `Layered.noRule` to `Joint.P a` gives the root theorem at RType N. In [Algebra.Law](../formal/FrontierResearch/Algebra/Law.lean) the fresh result variable is at type index zero. The step is at term index one and the input at zero. Both occurrences of the recursive call are `foldAt r`. The conversion is raw term and type βη. No claim follows for another constructor merely from the type of the callback.
+
+A fresh reader reconstructed the argument from the [source question](https://tlca.di.unito.it/opltlca/problem17.pdf) and ordinary notes. Their report also discusses formal names, so this is not a documented blind review of the entire proof. They accepted the identity argument on closed values, the private-marker collision test and the constant-package diagonal. They emphasized the difference between an injected syntactic label and a possibly repeated semantic predicate, and that the original one-page question does not spell out the [working convention](../research/problem.md#working-interpretation). These distinctions are now explicit. The reader's main limit is still open. An arbitrary constructor need not expose this particular handler, and admission at the original input needs its own proof.
 
 ## Fresh field readings
 

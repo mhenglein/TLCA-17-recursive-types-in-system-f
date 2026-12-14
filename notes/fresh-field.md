@@ -2,7 +2,7 @@
 
 13 December 2026 · [Issue 74](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/74) · [Terms](../formal/FrontierResearch/FreshField/Term.lean) · [Semantic obstruction](../formal/FrontierResearch/FreshField/Trace.lean)
 
-**Claim under review.** No closed R of the required type satisfies the full open equation with the [fixed live constructor C](live-package.md). This is an ordinary argument. Lean checks the two concrete instantiations of the constructor and rules out a specified sequence of open conversions. It does **not** derive the sequence from the equation. The argument below proposes that missing implication for this one constructor.
+**Earlier argument under review.** No closed R of the required type satisfies the full open equation with the [fixed live constructor C](live-package.md). This is an ordinary argument. Lean checks the two concrete instantiations of the constructor and rules out a specified sequence of open conversions. It does **not** derive the sequence from the equation. The argument below proposes that missing implication for this one constructor. A [separate Lean proof](layered.md) now rules out the equation at the original constructor directly.
 
 The idea comes from the two readings and the fresh-type diagonal in [#55](open-residual.md) and the decoder analysis of [#62](finite-specialisation.md). Here the changed field has a specific shape. Each time it is called, record the chosen outer type A. A child can be inspected even at a later fresh type D. The answer of that inspection has to leave through A. This is where the live construction differs from a step that can call a true identity on the child.
 
