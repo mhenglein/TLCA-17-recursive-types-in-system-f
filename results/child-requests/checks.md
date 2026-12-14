@@ -56,3 +56,29 @@ HLevels, FamilyTraces, FamilyPrices and ChildRequests passed with
 596, 193, 200, 221, 183, 339, 453, 435 and 318 declarations.
 `lake env leanchecker --fresh CrJoint` passed. No shared import
 list or audit inventory was edited.
+
+## Compatibility check and reproduction
+
+While replay was running, main advanced to
+`479f5d4ec635c37ee95ac45ecc1943db1afb1232`. A separate local
+`git merge-tree --write-tree` check with the proof commit produced
+formal tree `63c6aa9b811be7bfb143273f58ca4ca6ed20fae9`. In a
+scratch export of that tree, CrCurrent added these two imports
+to CrJoint.
+
+```lean
+import FrontierResearch.SuccessorStep.Results
+import FrontierResearch.TraceSubsets.Results
+```
+
+The combined build (837 jobs), nine audits and
+`lake env leanchecker --fresh CrCurrent` passed. This check does
+not alter the branch base.
+
+In a separate clean clone at records revision
+`c453eca27db291ec22f9632ab3c1d92d03966265` with unchanged formal
+tree, all 35 workflow tests passed. E001 through E004 passed with
+43, 84, 63 and 190 checks. Clean reproduction passed on the installed
+runtimes. Its optional formal field is `NOT_RUN`. The separate Lean
+checks above cover the new modules. The experiments are independent
+of the proof.
