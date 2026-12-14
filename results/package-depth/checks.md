@@ -39,3 +39,13 @@ run that script on the merged tree. The incremental build completed
 249 modules. The fresh kernel replay of RigidCombined with the
 default library and all thirteen studies passed. No timing or
 bounded search assumption enters the proof.
+
+## Research checks
+
+At 55bc4400506b247a348ef10d3ed2cfe7dbd25119 a clean clone passed
+both Python commands above. All 35 tests passed. E001 through E004
+passed with 43, 84, 63 and 190 checks. The reproduction receipt
+identifies this revision and reports PASS for infrastructure and all
+four registered experiments. The optional formal stage inside the
+research command was NOT RUN. The standalone and combined Lean
+checks above ran separately. This entry changes only this record.
