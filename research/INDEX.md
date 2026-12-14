@@ -494,6 +494,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the same programs realize the required assignment at arbitrary inputs?
 
+- [A124: Relabel an entire resource trace at once](../research/approaches/A124.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can a structured address carry the earlier test through the actual programs?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -963,6 +967,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C119: Actual traces preserve every admissible cost](../research/claims/C119.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the same programs realize the required assignment at arbitrary inputs?
+
+- [C120: The same program trace must survive identification of names](../research/claims/C120.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can a structured address carry the earlier test through the actual programs?
 
 ## Experiments
 

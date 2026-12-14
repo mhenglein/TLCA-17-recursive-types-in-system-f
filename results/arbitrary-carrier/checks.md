@@ -539,3 +539,28 @@ d72c15d968a8507def96ebe2e353de233d1e85ed1809b4760643084bb1c88c4f  formal/Frontie
 d69ba1c2850be234a0b7ef924d73fb38a6e646eb46efc6621feccad976e0c836  formal/FrontierResearch/ChargedTests/Transport.lean
 027ed3c12c592787dfcb09dd53d3a8b68a7a61cc75f52e33cb9c8b8afc4dc32e  formal/FrontierResearch/ChargedTests/Typing.lean
 ```
+
+## Identification of trace addresses
+
+[C120](../../research/claims/C120.md) · [Review](../../reviews/trace-relabeling.md) · formal commit `678e167a3225b80b659d4e4c5d77ef0f4d401e39`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof tree. All 551 audited declarations, kernel replay and fresh replay of the root and imports passed. The five new declarations use propext, Classical.choice and Quot.sound only.
+
+```
+e9ec6889c317638ae18160bad35aef735bda97a8a7dbeefef58321568625f48d  formal/FrontierResearch/TraceRelabeling/Action.lean
+12cc7b41d87bc94fe2a985e5c987b7e3ec4a88a5527756fd7809299d1d114aea  formal/FrontierResearch/TraceRelabeling/Bags.lean
+c31fc06793b61260d67e5a29c1aac7d6ad1062a30eb21a30eb22181e5144ce67  formal/FrontierResearch/TraceRelabeling/Collision.lean
+e060ff79735e21ed8c1da1285741615ddb744810eeb93c2f926cf576bb367bf3  formal/FrontierResearch/TraceRelabeling/Fold.lean
+36b3472e5256755b1fb174adc8c78bc350e8f58dc9ebf872168672ca0ce1cd36  formal/FrontierResearch/TraceRelabeling/Forest.lean
+574fa934e7094f24d88d3d7d17f840465d73e6f7d12935395f0b55121ec9d4e5  formal/FrontierResearch/TraceRelabeling/Link.lean
+ae38d9298b6f7aa10a38620205d57c325976d2aaf32ee17080fbf88237e20511  formal/FrontierResearch/TraceRelabeling/Ranked.lean
+5220c5cf085c30d6801260e7cac6c92624629b2ff0b6f5b9fbf72d1eeafdc2d7  formal/FrontierResearch/TraceRelabeling/Result.lean
+660a8e102f296ac8f5059318523c9bf2f394131fbfa23dfd037eaafe1b64dc6c  formal/FrontierResearch/TraceRelabeling/Step.lean
+f6a6cfc9fc7649fb22404dc5b1854b2f2b329a26407feba639d5641bbbb65b37  formal/FrontierResearch/TraceRelabeling/Test.lean
+5822c37e62bfeba34e3f410afacef82eb5886529fbfb119b30ea5c80e7352118  formal/FrontierResearch/TraceRelabeling/Two.lean
+ba57158a0cc422bd7784ba8c6fe749d0ddfa83657fa6e023469ef52f457dc099  formal/FrontierResearch/TraceRelabeling/Uniform.lean
+```

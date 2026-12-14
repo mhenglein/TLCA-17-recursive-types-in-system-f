@@ -5250,6 +5250,56 @@
       "reviews": [
         "reviews/charged-tests.md"
       ]
+    },
+    {
+      "id": "A124",
+      "title": "Relabel an entire resource trace at once",
+      "status": "completed",
+      "path": "research/approaches/A124.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a structured address carry the earlier test through the actual programs?",
+      "depends_on": [
+        "C119"
+      ],
+      "evidence": [
+        "notes/trace-relabeling.md"
+      ],
+      "reviews": [
+        "reviews/trace-relabeling.md"
+      ]
+    },
+    {
+      "id": "C120",
+      "title": "The same program trace must survive identification of names",
+      "status": "established",
+      "path": "research/claims/C120.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a structured address carry the earlier test through the actual programs?",
+      "depends_on": [
+        "A124",
+        "C117",
+        "C119",
+        "C100"
+      ],
+      "evidence": [
+        "notes/trace-relabeling.md",
+        "formal/FrontierResearch/TraceRelabeling/Action.lean",
+        "formal/FrontierResearch/TraceRelabeling/Bags.lean",
+        "formal/FrontierResearch/TraceRelabeling/Collision.lean",
+        "formal/FrontierResearch/TraceRelabeling/Fold.lean",
+        "formal/FrontierResearch/TraceRelabeling/Forest.lean",
+        "formal/FrontierResearch/TraceRelabeling/Link.lean",
+        "formal/FrontierResearch/TraceRelabeling/Ranked.lean",
+        "formal/FrontierResearch/TraceRelabeling/Result.lean",
+        "formal/FrontierResearch/TraceRelabeling/Step.lean",
+        "formal/FrontierResearch/TraceRelabeling/Test.lean",
+        "formal/FrontierResearch/TraceRelabeling/Two.lean",
+        "formal/FrontierResearch/TraceRelabeling/Uniform.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/trace-relabeling.md"
+      ]
     }
   ]
 }
