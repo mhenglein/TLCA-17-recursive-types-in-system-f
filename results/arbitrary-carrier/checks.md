@@ -73,3 +73,22 @@ a9be1c0758282635ca6be34e0e80afccc417ccdb0411ffe3bad139bc2cee0ab2  formal/Frontie
 ```
 
 The complete formal check passed all 453 audit declarations, kernel replay and fresh root replay. The repository check with experiments passed 35 tests and E001–E004. No computation is a premise of the general implication.
+
+## Positive binder test
+
+[C101](../../research/claims/C101.md) · [Review](../../reviews/positive-requests.md) · formal commit `046ef960cdddf6a7e54ab30d6f3719e74eaddeb2`. Same pinned distribution and thread limit.
+
+    (cd formal && lake build +FrontierResearch.PositiveRequests.Controls)
+    (cd formal && lake env leanchecker --fresh FrontierResearch.PositiveRequests.Controls)
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+
+All four passed. The first build reported 257 jobs. In FrontierResearch.StageTests, continuation_choices, continuation_binders and continuation_either use propext, Classical.choice and Quot.sound. The continuation_positive_sample theorem uses propext and Quot.sound, continuation_remaining only propext. The ordinary endofunction limitation is outside Lean.
+
+```
+085592d6494babddb66e4d9072aea5be3f78119705810d12fd9ea0c96aca4b3c  formal/FrontierResearch/PositiveRequests/Boundary.lean
+31dc43d45e968da3679e7b0fb48f9183c507d42be5b16e1541d37aec1384305b  formal/FrontierResearch/PositiveRequests/Choice.lean
+909b17606bece491a860ea191f6fd627a5c91c823649f5de24bf338da9428248  formal/FrontierResearch/PositiveRequests/Controls.lean
+a0f9946d66e4dd5fc65504985a421c1ad39b8c50d946bda4742b440157b5db50  formal/FrontierResearch/PositiveRequests/Spine.lean
+b269f023c702b5e1d3d4667ce8574d44c3a4fbeb2e3b08db7d75e7b7f4d7fddc  formal/FrontierResearch/PositiveRequests/Syntax.lean
+```

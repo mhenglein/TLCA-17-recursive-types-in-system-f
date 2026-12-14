@@ -418,6 +418,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Does the exact test for arbitrary first maps exclude the remaining mixed negative binders?
 
+- [A105: Combine many positive tests in a single request](../research/approaches/A105.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the positive test handle all simple types over the bound variable?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -811,6 +815,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C100: The full H law forces exact predicate tests and a negative binder of a restricted form](../research/claims/C100.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Does the exact test for arbitrary first maps exclude the remaining mixed negative binders?
+
+- [C101: The full H law also forces a single mixed positive binder away from the spine](../research/claims/C101.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the positive test handle all simple types over the bound variable?
 
 ## Experiments
 

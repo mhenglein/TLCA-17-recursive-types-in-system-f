@@ -4282,6 +4282,49 @@
       "reviews": [
         "reviews/carrier-amplification.md"
       ]
+    },
+    {
+      "id": "A105",
+      "title": "Combine many positive tests in a single request",
+      "status": "completed",
+      "path": "research/approaches/A105.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the positive test handle all simple types over the bound variable?",
+      "depends_on": [
+        "C033",
+        "C100"
+      ],
+      "evidence": [
+        "notes/positive-requests.md"
+      ],
+      "reviews": [
+        "reviews/positive-requests.md"
+      ]
+    },
+    {
+      "id": "C101",
+      "title": "The full H law also forces a single mixed positive binder away from the spine",
+      "status": "established",
+      "path": "research/claims/C101.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the positive test handle all simple types over the bound variable?",
+      "depends_on": [
+        "A105",
+        "C033",
+        "C100"
+      ],
+      "evidence": [
+        "notes/positive-requests.md",
+        "formal/FrontierResearch/PositiveRequests/Choice.lean",
+        "formal/FrontierResearch/PositiveRequests/Spine.lean",
+        "formal/FrontierResearch/PositiveRequests/Boundary.lean",
+        "formal/FrontierResearch/PositiveRequests/Syntax.lean",
+        "formal/FrontierResearch/PositiveRequests/Controls.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/positive-requests.md"
+      ]
     }
   ]
 }
