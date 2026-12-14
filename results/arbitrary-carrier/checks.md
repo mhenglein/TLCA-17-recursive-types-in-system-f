@@ -706,3 +706,27 @@ a500623cee3e51252f12103e41b347a3fee04fa1e6874fba7b9579e43f45c22f  formal/Frontie
     python3 scripts/check.py --experiments
 
 PASS on the C125 records, unit tests and E001–E004. The formal field of this separate command is NOT_RUN. The proof check above was run independently.
+
+## Rigid copies and the symmetric choice
+
+[C126](../../research/claims/C126.md) · [Review](../../reviews/empty-path.md) · formal commit `b04ecaa0e6b4413993e1135fef13535c164157c5`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS for all three. Lean 4.33.1, 605 audited declarations. Kernel replay and fresh replay of the root and imports passed. All eleven new public results report only propext, Classical.choice and Quot.sound. These checks concern the local proof revision above.
+
+```
+03456540b80d2b6aa63c7df1ea21650be698c8b595943defc92d11805ead2f12  formal/FrontierResearch/EmptyPath/Flip.lean
+2a1080e3d55e7d7544188e5ad14aeee1c65a8eb9a7cd167adfcba782f1f64cf5  formal/FrontierResearch/EmptyPath/Join.lean
+ac1bf90a525b1f75bfa6916e073dfa83c2eba1953dacbd026df985607d28eb41  formal/FrontierResearch/EmptyPath/Neutral.lean
+6092dc7fa6808e8082a2ad52d8de16e25b537745629ba5461e174251a20c976f  formal/FrontierResearch/EmptyPath/Options.lean
+43679fe377ab8324a12777bf0a54f65c4bc601f4eda92ec565d7b486c04e184b  formal/FrontierResearch/EmptyPath/Probe.lean
+14d58bd47e99a6f577bbda9af640bf245042cd0feb104c1347eb9f29c9e70950  formal/FrontierResearch/EmptyPath/Reflect.lean
+ebe8d8fc96818938c3eabd071ca1672f6e0729cfdf6e2b16a6e42fc0a74ddd05  formal/FrontierResearch/EmptyPath/Results.lean
+7d497d7240a5438e4578a9c347b81cc9eaf36c2131ddb2487aaf9ef3dc98170d  formal/FrontierResearch/EmptyPath/Spine.lean
+7b8a65a1eef3339ee5cfaa86470be7ffc00e56b48defa78fb6f9eec4a679eda9  formal/FrontierResearch/EmptyPath/Symmetry.lean
+12665bec5070e6a2b04638c45ceb30ba4d431484ef0da43540b531c9c4ff8c3b  formal/FrontierResearch/EmptyPath/Transfer.lean
+a5e2dc0599b09e97accacb1c4667ba806a3104dbc950a436e867d243d62514e5  formal/FrontierResearch/EmptyPath/Unique.lean
+```

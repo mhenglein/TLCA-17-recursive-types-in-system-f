@@ -5567,6 +5567,57 @@
       "reviews": [
         "reviews/nested-choices.md"
       ]
+    },
+    {
+      "id": "A130",
+      "title": "Test whether an inner fold can supply every copy with an empty result path",
+      "status": "completed",
+      "path": "research/approaches/A130.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?",
+      "depends_on": [
+        "C125"
+      ],
+      "evidence": [
+        "notes/empty-path.md"
+      ],
+      "reviews": [
+        "reviews/empty-path.md"
+      ]
+    },
+    {
+      "id": "C126",
+      "title": "Every F split forces rigid copies with empty type demands along the result path",
+      "status": "established",
+      "path": "research/claims/C126.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the same encoder carry arbitrary rigid observations through inputs that themselves use the result variable?",
+      "depends_on": [
+        "A130",
+        "C117",
+        "C119",
+        "C122",
+        "C124",
+        "C125"
+      ],
+      "evidence": [
+        "notes/empty-path.md",
+        "formal/FrontierResearch/EmptyPath/Flip.lean",
+        "formal/FrontierResearch/EmptyPath/Join.lean",
+        "formal/FrontierResearch/EmptyPath/Neutral.lean",
+        "formal/FrontierResearch/EmptyPath/Options.lean",
+        "formal/FrontierResearch/EmptyPath/Probe.lean",
+        "formal/FrontierResearch/EmptyPath/Reflect.lean",
+        "formal/FrontierResearch/EmptyPath/Results.lean",
+        "formal/FrontierResearch/EmptyPath/Spine.lean",
+        "formal/FrontierResearch/EmptyPath/Symmetry.lean",
+        "formal/FrontierResearch/EmptyPath/Transfer.lean",
+        "formal/FrontierResearch/EmptyPath/Unique.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/empty-path.md"
+      ]
     }
   ]
 }
