@@ -1,3 +1,4 @@
+import FrontierResearch.NestedChoices.Controls
 import FrontierResearch.ChoiceUnions.Results
 import FrontierResearch.BinderPrices.Results
 import FrontierResearch.PairedTraces.Survive
@@ -3948,5 +3949,72 @@ theorem choice_recovery (w : Web) :
     keeps w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     keeps w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   ChoiceUnions.packages w
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_split {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (F t) t))
+    (h : Has 0 [] r (Interaction.recursion t (F a))) (law : Algebra.Law t e r) :
+    Embeds 0 (F t) t e (NestedChoices.decode t r) :=
+  NestedChoices.split o c h law
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_full {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (F t) t))
+    (h : Has 0 [] r (Interaction.recursion t (F a))) (law : Algebra.Law t e r) :
+    ∃ z, restricted z ∧ distinguishes t z :=
+  NestedChoices.full o c h law
+
+open NestedChoices in
+theorem nested_path {t e r} (s : Embeds 0 (F t) t e r) : ¬ Path 0 t :=
+  NestedChoices.noPath s
+
+open NestedChoices in
+theorem nested_record {n d t} (h : Block n d t) : uniform n d t :=
+  NestedChoices.sound h
+
+open NestedChoices ChoiceUnions in
+theorem nested_fixed {t e r} (h : increasing t)
+    (s : Embeds 0 (F (NestedChoices.church t)) (NestedChoices.church t) e r) :
+    ∃ P, persistent P ∧ ¬ stable (fun p => acts t p P) :=
+  NestedChoices.fails h s
+
+open NestedChoices in
+theorem nested_fold {t e r} (h : sign true 0 t) (b : Block 0 true t) :
+    ¬ Embeds 0 (F (church t)) (church t) e r :=
+  NestedChoices.churchBlock (increases h) b
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_towers (m : Nat) (e r) :
+    ¬ Embeds 0 (F (church (repeatH m a))) (church (repeatH m a)) e r :=
+  NestedChoices.towers m e r
+
+open NestedChoices FiniteSpecialisation.Relative in
+theorem nested_original (m : Nat) (e r) :
+    let B := church (repeatH (m+1) a)
+    ¬ Embeds 0 (T B) B e r :=
+  NestedChoices.original m e r
+
+open NestedChoices TraceRelabeling in
+theorem nested_escape : ∃ z, PairedTraces.validAt 0 z ∧ restricted z ∧ distinguishes (W Jty) z :=
+  NestedChoices.escape
+
+open NestedChoices TraceRelabeling in
+theorem nested_challenge (z e r) :
+    ¬ ExactResources.trace forest e r (push z) (NestedChoices.inner ChoiceUnions.child) :=
+  NestedChoices.rejected z e r
+
+open NestedChoices ChoiceUnions FiniteSpecialisation in
+theorem nested_packages (p : ChoiceUnions.Pair) :
+    (ChoiceUnions.test (policy (NestedChoices.swap p)) Joint.N none observe ↔ separate p) ∧
+    (ChoiceUnions.test (policy (NestedChoices.swap p)) Binary.N none observe ↔ separate p) :=
+  NestedChoices.packages p
+
+open NestedChoices FiniteSpecialisation in
+theorem nested_variance :
+    ¬ increasing (Joint.Q a) ∧ ¬ increasing (Binary.Q a) :=
+  NestedChoices.bothFail
+
+open NestedChoices TraceRelabeling in
+theorem nested_compare (z e r) :
+    ¬ ExactResources.trace forest e r (push z) observe :=
+  NestedChoices.noObservation z e r
 
 end FrontierResearch.StageTests

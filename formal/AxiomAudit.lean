@@ -580,3 +580,16 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.choice_church
 #print axioms FrontierResearch.StageTests.choice_no_full
 #print axioms FrontierResearch.StageTests.choice_recovery
+#print axioms FrontierResearch.StageTests.nested_split
+#print axioms FrontierResearch.StageTests.nested_full
+#print axioms FrontierResearch.StageTests.nested_path
+#print axioms FrontierResearch.StageTests.nested_record
+#print axioms FrontierResearch.StageTests.nested_fixed
+#print axioms FrontierResearch.StageTests.nested_fold
+#print axioms FrontierResearch.StageTests.nested_towers
+#print axioms FrontierResearch.StageTests.nested_original
+#print axioms FrontierResearch.StageTests.nested_escape
+#print axioms FrontierResearch.StageTests.nested_challenge
+#print axioms FrontierResearch.StageTests.nested_packages
+#print axioms FrontierResearch.StageTests.nested_variance
+#print axioms FrontierResearch.StageTests.nested_compare
