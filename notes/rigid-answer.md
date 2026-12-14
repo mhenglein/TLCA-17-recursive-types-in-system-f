@@ -39,3 +39,9 @@ For every admissible algebra g, use induction on M to prove forward membership. 
 ## Testing the full computation separately
 
 Specialize the free answer to I = ∀Z.Z → Z. The only proper closed subtypes in the resulting Church carrier should be I. Check both signs with the existing ProperSubtree.Interval theorem. For the conversion, bind the fresh result Y and then A, specialize A first, and restore Y. Prove the index calculation under arbitrary binders. This part should work for arbitrary closed substitutions and carriers before inspecting their shape.
+
+## Larger proper components
+
+Replace A by O = ∀Z.Z instead of I. A closed argument of a type application can now coincide with a whole function type over O, with components of both signs. Try to solve all the corresponding equations at once. For a graph bound B, take the candidate of all subgraphs of B. Arrow tests between these candidates can be read one token at a time. At restricted labels use a current approximation for the whole assigned candidate. Elsewhere try every closed graph as a bound. A uniform binder (its variable has just one sign) only needs bottom or total at a free label.
+
+Each lookup in the table is under a type application, so depends only on smaller tokens except at ground. At ground use a free label with the bottom-only choice and follow the result spine. Check stabilization independently of arrow polarity. Retain exact agreement on closed values at every listed component. Use both signs of the existing diagonal transfer test there, only the positive test at the whole carrier. Test the scope on an arbitrary prenex type whose outer variable occurs, and falsify unrestricted principal bounds at a mixed binder.
