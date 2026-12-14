@@ -1,3 +1,4 @@
+import FrontierResearch.CombinedCalls.Admission
 import FrontierResearch.AllPredicates.Control
 import FrontierResearch.BottomChild.Control
 import FrontierResearch.PairedProbes.Control
@@ -2542,5 +2543,59 @@ theorem row_inhabited :
     Refine.TotalMap (add (name a) (add (name a) (add (name a) seed))) Stream.Raw.empty ∧
     Rows.Extra id a Stream.Raw.empty :=
   Rows.inhabited
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Layered.CombinedCalls in
+theorem combined_calls {m r} (p : Expr m (.var 3)) (hr : Has 0 [] r (RType N)) :
+    Has 0 [] (Family.ctor m) (.arr (Joint.P N) N) ∧ ¬ Algebra.Law N (Family.ctor m) r :=
+  ⟨Family.ctorType p,Family.exclusion p hr⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Layered.CombinedCalls in
+theorem combined_output {m} (p : Expr m (.var 3)) :
+    Layered.Rows.holds (Layered.Rows.policy id (Family.output m)) N
+      Tags.initial seed Layered.Rows.init (Family.output m) :=
+  Family.passes p
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Layered.CombinedCalls in
+theorem later_variable {m S π ζ s t j} (ht : Has 4 ΓD m (H (.var 1)))
+    (v : Good (add S (add (name (large t)) π)) ΓD ζ s)
+    (pn : s 10 = Tags.bot) (nn : s 4 = Tags.bot) (tag : ζ 1 = Tags.codes.get (j+2)) :
+    Tags.val m ζ s ≠ FixedPrefix.Separation.read :=
+  singleZ ht v pn nn tag
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Layered.CombinedCalls in
+theorem call_examples :
+    (∀ m, Has 4 ΓD m (H a) → Expr (app (var 2) (leaf a m)) (.var 3)) ∧
+    Expr plain (.var 3) ∧ Expr repeatD (.var 3) ∧ Expr (app atArrow plain) (.var 3) ∧
+    Expr body (.var 3) ∧ Conv body expanded :=
+  ⟨fun _ h => original h,noCalls,repeated,compound,two,twoCalls.2.2.2.2.2⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Layered.CombinedCalls in
+theorem two_call_equations :
+    Has 0 [] CombinedCalls.make (.arr (Joint.P N) N) ∧
+    Has 0 [Joint.P N] recover (Joint.P N) ∧ Has 1 [Joint.P N,Joint.K a] iterate a ∧
+    Conv recover (var 0) ∧ Conv iterate rhs ∧ Has 0 [] Probes.control (RType N) ∧
+    ∀ r, Has 0 [] r (RType N) → ¬ Algebra.Law N CombinedCalls.make r :=
+  ⟨controls.1,controls.2.1,controls.2.2.1,controls.2.2.2.1,controls.2.2.2.2.1,
+    controls.2.2.2.2.2,fun _ h => twoExcluded h⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Layered.CombinedCalls in
+theorem outside_check :
+    CombinedCalls.outside 4 combine = true ∧ CombinedCalls.outside 4 atD = false ∧
+    CombinedCalls.outside 4 atZ = false ∧ CombinedCalls.outside 4 (.inst (.var 3) N) = false ∧
+    CombinedCalls.outside 4 (.inst (.var 3) (.arr N N)) = true ∧
+    CombinedCalls.outside 4 (.lam N (.var 5)) = false ∧
+    CombinedCalls.outside 4 (.gen (.inst (.var 3) N)) = false :=
+  ⟨rfl,rfl,rfl,rfl,rfl,rfl,rfl⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered Layered.CombinedCalls in
+theorem every_child_call {out τ ζ σ S T π δ ρ s j}
+    (v : CombinedCalls.Context out 4 ΓD τ ζ σ (add S (add T π)) δ ρ s)
+    (z : (Paired.domain (trial j) 0).holds (ρ 4))
+    (pn : s 10 = Tags.bot) (nn : s 4 = Tags.bot)
+    (same : δ (j+1,F17.Cofinal.total) 3 = π 1)
+    (oldB : ζ 2 ≠ Tags.codes.get (j+2)) (oldA : ζ 3 ≠ Tags.codes.get (j+2))
+    (E m) (ok : Ty.ok 4 E) (h : Has 4 ΓD m (H E)) :
+    Layered.Rows.holds (Layered.Rows.policy id out) E σ (add S (add T π)) δ (Layered.val (leaf E m) (Diagonal.coded τ) ζ ρ s) :=
+  allCalls v z pn nn same oldB oldA E m ok h
 
 end FrontierResearch.StageTests

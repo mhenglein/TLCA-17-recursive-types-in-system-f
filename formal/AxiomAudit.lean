@@ -378,3 +378,10 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.pointwise_limit
 #print axioms FrontierResearch.StageTests.shell_controls
 #print axioms FrontierResearch.StageTests.row_inhabited
+#print axioms FrontierResearch.StageTests.combined_calls
+#print axioms FrontierResearch.StageTests.combined_output
+#print axioms FrontierResearch.StageTests.later_variable
+#print axioms FrontierResearch.StageTests.call_examples
+#print axioms FrontierResearch.StageTests.two_call_equations
+#print axioms FrontierResearch.StageTests.outside_check
+#print axioms FrontierResearch.StageTests.every_child_call
