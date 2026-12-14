@@ -502,6 +502,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can comparing requests jointly constrain other intermediate addresses?
 
+- [A126: Compare all requests of the same function](../research/approaches/A126.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can typed programs preserve arbitrary demands on the child’s handler?
+
+- [A127: Extract joint observations at a single binder from two price schedules](../research/approaches/A127.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?
+
+- [A128: Can separate fold requests retain a choice made inside another choice?](../research/approaches/A128.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can an inner fold reproduce the correlations lost on the result path?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -979,6 +991,18 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C121: An independent address must carry the whole earlier price set](../research/claims/C121.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can comparing requests jointly constrain other intermediate addresses?
+
+- [C122: A pair of traces preserves every all-pairs reading in both directions](../research/claims/C122.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can typed programs preserve arbitrary demands on the child’s handler?
+
+- [C123: One token must retain every distinct pair at a positive binder](../research/claims/C123.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can separate inputs preserve arbitrary dependencies between the choices at two retained binders?
+
+- [C124: No open H split exists at the Church carrier](../research/claims/C124.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can an inner fold reproduce the correlations lost on the result path?
 
 ## Experiments
 

@@ -1,0 +1,13 @@
+# Readback of C124
+
+14 December 2026 · 17-ARBITRARY · [Proof](../formal/FrontierResearch/ChoiceUnions/) · [Claim](../research/claims/C124.md)
+
+I checked the de Bruijn expansion of H and J via unfoldT and unfoldJ, the result and argument positions of the child and wrapper, and the link to the full law. C100 supplies the necessary split by the action on H with identity and βη, with J well scoped by BinderPrices.jOK. The proof does not use a reverse implication. It uses C117's closed typed trace existence on a variable, plus C122's self-comparison for forced labels. The count obstruction C123 motivated the question and supplies list representatives. Its rigidity hypothesis is absent here.
+
+A first independent read of the plan flagged that covering single tokens in the payload does not give a single choice covering all its inputs. It also flagged the need to record which particular premises fire if two heads coincide. The constant true option and individual premise records address both. A second independent analysis checked the map comparison and proposed the intersection argument at the root. The proof uses it at every world and keeps a countable set of indices for all clauses.
+
+A read-only reviewer independently inspected the Lean modules through Church and found no defect. The reviewer confirmed the role of persistence at universals, legality of unrestricted empty-label instantiation, the one trace for all pairs, the intersection at strict successors, and countability of indices. I read back the additional Results exports. Their injection works for all z. Only the output of the wrapper on z has the restricted result path. The decoder may have extra requests already supplied without using the input.
+
+Selected lists allow repeated calls. Empty and repeated type demands at 0 are covered, and neither a singleton clause premise nor uniqueness of any fold output is assumed. At the lower observation d and y are distinct. A fixed label 0 excludes every string predicate used as a guard, while an empty demand admits all persistent choices. At a strict successor of the root all these policies agree on the interpretations for fixed free predicates. This last assertion is local to the tips.
+
+I checked the controls use ErasedArguments.joint and Binary.reader directly. Both are splits at their own bodies. No result here invalidates their recovery or iteration. The earlier two-request exclusions keep their narrower inputs and conclusions. No dependent record needs a changed hypothesis. There is no proof that arbitrary T supplies the lower observation or that its off-path choices satisfy the upper bound.

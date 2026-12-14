@@ -2,6 +2,12 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[The Church carrier admits no open H split](research/claims/C124.md).** One observation tests disjointness of arbitrary sets of infinite strings. At J no collection of fold requests can restore this test after the result path loses its outer choice. Every carrier must copy all observations with this restriction. Can an inner fold do it?
+
+**[A single token must retain each pair at a positive binder](research/claims/C123.md).** This holds at every carrier of a full H solution. At the Church type, one child demanding a fold rules out all the earlier two-request diagrams. Can a larger bag of separate inputs preserve the dependencies between choices?
+
+**[Two traces of the same programs must preserve all pairwise comparisons](research/claims/C122.md).** This rules out every intermediate address in C121 with a final leaf return. Two structured returns pass. Can typed programs also preserve arbitrary demands on the child’s handler?
+
 **[An independent intermediate address must preserve the whole earlier price set](research/claims/C121.md).** Reading through type variables rules out the extra slot in C120. Two alternatives still pass the separate comparisons. Can we compare requests of the same argument jointly?
 
 **[One trace must survive identifying names](research/claims/C120.md).** Two Church addresses can pass all charged tests before identification and give different answers afterwards. An extra term slot prevents that collision. Can such a structured address carry the earlier test through the actual programs?
