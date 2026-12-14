@@ -550,6 +550,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-RIGID
   - Next: Can a fixed closed type exhibit the required gaps at every height without a split?
 
+- [A152: Test the depth condition on a single finite type](../research/approaches/A152.md) (completed)
+  - Owner: 17-RIGID
+  - Next: Can the same typed maps transport the actual family of tests at all heights?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1075,6 +1079,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C151: One positive body excludes all retracts of finite package towers over M](../research/claims/C151.md) (established)
   - Owner: 17-RIGID
   - Next: Can a fixed closed type exhibit the required gaps at every height without a split?
+
+- [C152: A fixed finite type passes every depth test and escapes every finite tower over M](../research/claims/C152.md) (established)
+  - Owner: 17-RIGID
+  - Next: Can the same typed maps transport the actual family of tests at all heights?
 
 ## Experiments
 
