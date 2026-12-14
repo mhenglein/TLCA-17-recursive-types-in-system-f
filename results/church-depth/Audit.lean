@@ -88,10 +88,10 @@ open F17.NestedChoices (F)
 example : church = Ty.all (.arr (.arr (PackageDepth.Body.D (.var 0)) (.var 0)) (.var 0)) := rfl
 example : size (output 0) = 1 := startSize
 example : size (output 2) = 7 := by
-  have a := growth 1
-  have b := growth 0
-  have c := startSize
-  omega
+  have a : size (output 2) = 1 + size (output 1) + size (output 1) := growth 1
+  have b : size (output 1) = 1 + size (output 0) + size (output 0) := growth 0
+  rw [a,b,startSize]
+  decide
 example (m n) (h : output m = output n) : m = n := injective h
 example : Chain (Link enc dec) output := links
 example (n) : EmptyPath.emptyPath (output (n+1)) ∧
