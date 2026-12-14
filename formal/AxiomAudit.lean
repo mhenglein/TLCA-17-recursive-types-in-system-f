@@ -522,3 +522,6 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.erased_split
 #print axioms FrontierResearch.StageTests.erased_full
 #print axioms FrontierResearch.StageTests.erased_readers
+#print axioms FrontierResearch.StageTests.captured_split
+#print axioms FrontierResearch.StageTests.captured_observations
+#print axioms FrontierResearch.StageTests.captured_range

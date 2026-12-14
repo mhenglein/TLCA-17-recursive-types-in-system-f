@@ -1,3 +1,4 @@
+import FrontierResearch.CapturedIdentity.Result
 import FrontierResearch.ErasedArguments.Controls
 import FrontierResearch.SwappedModels.Readers
 import FrontierResearch.HiddenRefinement.Controls
@@ -3581,5 +3582,23 @@ theorem erased_readers {m n} (l : m * 5 < n) :
     lost Joint.N true Joint.make Joint.decode m n ∧
     lost Binary.N false Binary.make Binary.decode m n :=
   ErasedArguments.packages l
+
+open CapturedIdentity in
+theorem captured_split :
+    B ≠ T ∧ SwappedModels.depth T = 7 ∧
+    ∀ s, Embeds 0 (H B) T enc (dec s) :=
+  ⟨other,size,CapturedIdentity.split⟩
+
+open CapturedIdentity in
+theorem captured_observations (m n) :
+    (∀ s, before s n = Tags.codes.get 1) ∧
+    changed true m n = (if m*2 < n+1 then Tags.bot else Tags.codes.get 1) ∧
+    changed false m n = (if m = 0 then Tags.bot else Tags.codes.get 1) :=
+  both m n
+
+open CapturedIdentity in
+theorem captured_range (m n) (l : m * SwappedModels.depth T < n+1) :
+    before true n ≠ changed true m n ∧ changed true m n = Tags.bot :=
+  inRange m n l
 
 end FrontierResearch.StageTests
