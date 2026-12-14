@@ -1,3 +1,4 @@
+import FrontierResearch.CarrierAmplification.Controls
 import FrontierResearch.ArbitraryCarrier.Limit
 import FrontierResearch.PairedRange.Controls
 import FrontierResearch.PairLaw.Control
@@ -3018,5 +3019,57 @@ open ArbitraryCarrier FiniteSpecialisation in
 theorem reader_limit (A) :
     ¬ dominates jointPolicy Joint.N (inside jointPolicy Joint.N) A :=
   jointLimit A
+
+open CarrierAmplification FiniteSpecialisation.Relative in
+theorem continuation_split {n : Ty} {c r} (o : n.ok 0)
+    (hc : Has 0 [] c (.arr (T n) n)) (hr : Has 0 [] r (Interaction.recursion n (T a)))
+    (law : Algebra.Law n c r) : Embeds 0 (T n) n c (Full.decode n r) :=
+  Full.split o hc hr law
+
+open CarrierAmplification FiniteSpecialisation.Relative Pure.Model in
+theorem continuation_request {n e d b W j p} (h : Embeds 0 (T n) n e d)
+    (hb : wide e d b) (m : menu W e d) (hj : Closed j) (hp : Closed p) :
+    Diagonal.holds W n Tags.initial (Tags.ap (Diagonal.raw I e) (request b j p)) ↔
+      fits W n b j p :=
+  exactChoice h hb m hj hp
+
+open CarrierAmplification FiniteSpecialisation.Relative in
+theorem continuation_union {n e d b c W} (h : Embeds 0 (T n) n e d)
+    (hb : wide e d b) (hc : wide e d c) (m : menu W e d) :
+    Diagonal.holds W n Tags.initial (query e b c) ↔ represented W b c :=
+  observes h hb hc m
+
+open CarrierAmplification FiniteSpecialisation.Relative Pure.Model in
+theorem continuation_deletion {n e d} (h : Embeds 0 (T n) n e d) :
+    ∃ b c, b ≠ c ∧ wide e d b ∧ wide e d c ∧ ∃ y, Closed y ∧ ∀ r,
+      Diagonal.holds (upper b c r) n Tags.initial y ∧
+      ¬ Diagonal.holds (lower b c r) n Tags.initial y :=
+  deletion h
+
+open CarrierAmplification FiniteSpecialisation.Relative in
+theorem continuation_binder {n e d} (h : Embeds 0 (T n) n e d) :
+    ¬ CarrierAmplification.check true n :=
+  necessary h
+
+open CarrierAmplification FiniteSpecialisation.Relative in
+theorem continuation_exclusion {n : Ty} {c r} (o : n.ok 0) (g : CarrierAmplification.check true n)
+    (hc : Has 0 [] c (.arr (T n) n)) (hr : Has 0 [] r (Interaction.recursion n (T a))) :
+    ¬ Algebra.Law n c r :=
+  Full.exclusion o g hc hr
+
+open CarrierAmplification.Controls FiniteSpecialisation.Relative in
+theorem continuation_sample :
+    sample.ok 0 ∧ ¬ Diagonal.bare sample ∧ ¬ Diagonal.check true sample ∧
+    CarrierAmplification.check true sample ∧
+    Has 0 [] CarrierAmplification.Controls.make (.arr (T sample) sample) ∧
+    Has 0 [] recursor (Interaction.recursion sample (T a)) :=
+  ⟨sampleTest.1,sampleTest.2.1,sampleTest.2.2.1,sampleTest.2.2.2,inhabited⟩
+
+open FiniteSpecialisation in
+theorem continuation_packages :
+    (¬ CarrierAmplification.check true Joint.N) ∧ (¬ CarrierAmplification.check true Binary.N) ∧
+    Conv Joint.testD (var 0) ∧ Conv Joint.lhs Joint.rhs ∧
+    Conv Binary.testD (var 0) ∧ Conv Binary.lhs Binary.rhs :=
+  CarrierAmplification.Controls.packages
 
 end FrontierResearch.StageTests

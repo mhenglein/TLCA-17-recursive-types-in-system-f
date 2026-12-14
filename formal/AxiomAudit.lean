@@ -444,3 +444,11 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.reader_policies
 #print axioms FrontierResearch.StageTests.reader_controls
 #print axioms FrontierResearch.StageTests.reader_limit
+#print axioms FrontierResearch.StageTests.continuation_split
+#print axioms FrontierResearch.StageTests.continuation_request
+#print axioms FrontierResearch.StageTests.continuation_union
+#print axioms FrontierResearch.StageTests.continuation_deletion
+#print axioms FrontierResearch.StageTests.continuation_binder
+#print axioms FrontierResearch.StageTests.continuation_exclusion
+#print axioms FrontierResearch.StageTests.continuation_sample
+#print axioms FrontierResearch.StageTests.continuation_packages
