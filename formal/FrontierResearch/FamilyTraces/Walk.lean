@@ -29,21 +29,15 @@ def change : Bool → Prop → Prop → Prop
 theorem arrowChange {b : Bool} {u v : Prop} {p q : Test w} {z : Terms w}
     (h : change b ((∀ y, picks w z y → p y) → u) ((∀ y, picks w z y → q y) → v)) :
     change b u v ∨ ∃ y, picks w z y ∧ change (!b) (p y) (q y) := by
-  cases b <;> simp only [change,Bool.not_false,Bool.not_true] at *
-  · obtain ⟨k,f⟩ := h
-    have a := Classical.byContradiction fun n => f fun r => False.elim (n r)
-    by_cases e : ∀ y, picks w z y → q y
-    · exact .inl ⟨k e,fun s => f fun _ => s⟩
-    obtain ⟨y,r⟩ := Classical.not_forall.mp e
-    exact .inr ⟨y,Classical.byContradiction fun n => r fun i => False.elim (n i),
-      a y (Classical.byContradiction fun n => r fun i => False.elim (n i)),fun c => r fun _ => c⟩
-  · obtain ⟨k,f⟩ := h
-    have a := Classical.byContradiction fun n => f fun r => False.elim (n r)
-    by_cases e : ∀ y, picks w z y → p y
-    · exact .inl ⟨k e,fun s => f fun _ => s⟩
-    obtain ⟨y,r⟩ := Classical.not_forall.mp e
-    exact .inr ⟨y,Classical.byContradiction fun n => r fun i => False.elim (n i),
-      a y (Classical.byContradiction fun n => r fun i => False.elim (n i)),fun c => r fun _ => c⟩
+  cases b <;> simp only [change,Bool.not_false,Bool.not_true] at * <;>
+    apply Classical.byContradiction <;> intro no <;> apply h.2 <;> intro all
+  all_goals
+    apply Classical.byContradiction
+    intro n
+    apply no
+    left
+    refine ⟨h.1 (fun y a => ?_),n⟩
+    exact Classical.byContradiction fun z => no (.inr ⟨y,a,all y a,z⟩)
 
 theorem walk (m : Menu w) {j σ τ} {x : Terms w}
     (diff : ∀ i y, σ i y → ¬ τ i y → i = j ∧ y = x) (mono : ∀ i y, τ i y → σ i y)
