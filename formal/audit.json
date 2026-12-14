@@ -3395,6 +3395,67 @@
         "Classical.choice",
         "Quot.sound"
       ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.literal_term",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.literal_test",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.literal_ready",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.literal_all_closed",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.literal_controls",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.literal_actual",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "name": "FrontierResearch.StageTests.literal_request",
+      "module": "FrontierResearch",
+      "allowed_axioms": [
+        "propext",
+        "Quot.sound"
+      ]
     }
   ]
 }

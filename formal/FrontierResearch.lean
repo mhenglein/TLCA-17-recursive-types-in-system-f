@@ -1,3 +1,4 @@
+import FrontierResearch.LiteralTest.Control
 import FrontierResearch.CombinedCalls.Admission
 import FrontierResearch.AllPredicates.Control
 import FrontierResearch.BottomChild.Control
@@ -2597,5 +2598,46 @@ theorem every_child_call {out τ ζ σ S T π δ ρ s j}
     (E m) (ok : Ty.ok 4 E) (h : Has 4 ΓD m (H E)) :
     Layered.Rows.holds (Layered.Rows.policy id out) E σ (add S (add T π)) δ (Layered.val (leaf E m) (Diagonal.coded τ) ζ ρ s) :=
   allCalls v z pn nn same oldB oldA E m ok h
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem literal_term :
+    Has 0 [] LiteralTest.term LiteralTest.ty ∧ Has 0 [] LiteralTest.short LiteralTest.ty ∧
+    Conv LiteralTest.term LiteralTest.short :=
+  ⟨LiteralTest.typed,LiteralTest.contracted⟩
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem literal_test {R v} (c : Pure.Model.Closed v) :
+    LiteralTest.passes R v LiteralTest.ty (raw N LiteralTest.short) ↔
+      Layered.Rows.holds (Layered.Rows.policy R v) N Tags.initial seed Layered.Rows.init v :=
+  LiteralTest.shortTest c
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem literal_ready {R v} (c : Pure.Model.Closed v) :
+    LiteralTest.passes R v LiteralTest.ty (raw N LiteralTest.short) ↔
+      Layered.Rows.ready (Layered.Rows.policy R v) :=
+  LiteralTest.readyTest c
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem literal_all_closed {R v} (c : Pure.Model.Closed v) :
+    LiteralTest.passes R v LiteralTest.ty (raw N LiteralTest.short) ↔
+      ∀ m t, Has 0 [] m t → LiteralTest.passes R v t (raw N m) :=
+  (LiteralTest.shortTest c).trans ((LiteralTest.equivalence c).symm.trans (LiteralTest.allClosed c))
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem literal_controls (j) :
+    LiteralTest.passes id Tags.bot LiteralTest.ty (raw N LiteralTest.term) ∧
+    ¬ LiteralTest.passes id ((CombinedCalls.trial j).probe 0) LiteralTest.ty (raw N LiteralTest.term) :=
+  LiteralTest.examples j
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem literal_actual {m} (p : CombinedCalls.Expr m (.var 3)) :
+    LiteralTest.passes id (CombinedCalls.Family.output m) LiteralTest.ty (raw N LiteralTest.term) :=
+  LiteralTest.afterAdmission p
+
+open FiniteSpecialisation FiniteSpecialisation.Joint Layered in
+theorem literal_request :
+    Has 4 ΓD LiteralTest.normalA (.var 3) ∧ CombinedCalls.outside 4 LiteralTest.normalA = false ∧
+    ∀ ξ ζ ρ s, ρ 10 = Tags.bot → Layered.val LiteralTest.normalA ξ ζ ρ s = Tags.bot :=
+  LiteralTest.normalControl
 
 end FrontierResearch.StageTests

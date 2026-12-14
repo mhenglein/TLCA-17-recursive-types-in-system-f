@@ -385,3 +385,10 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.two_call_equations
 #print axioms FrontierResearch.StageTests.outside_check
 #print axioms FrontierResearch.StageTests.every_child_call
+#print axioms FrontierResearch.StageTests.literal_term
+#print axioms FrontierResearch.StageTests.literal_test
+#print axioms FrontierResearch.StageTests.literal_ready
+#print axioms FrontierResearch.StageTests.literal_all_closed
+#print axioms FrontierResearch.StageTests.literal_controls
+#print axioms FrontierResearch.StageTests.literal_actual
+#print axioms FrontierResearch.StageTests.literal_request
