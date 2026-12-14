@@ -3,7 +3,7 @@ import FrontierResearch.SelectedAnswers.Recovery
 namespace F17.SelectedAnswers
 open Tm
 
-private theorem shift {n Γ m t} (h : Has n Γ m t) (k : Nat) (Δ : List Ty)
+theorem shift {n Γ m t} (h : Has n Γ m t) (k : Nat) (Δ : List Ty)
     (move : ∀ i a, Γ[i]? = some a → Δ[if i < k then i else i+1]? = some a) :
     Has n Δ (m.liftAt k) t := by
   induction h generalizing k Δ with
