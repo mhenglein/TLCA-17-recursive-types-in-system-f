@@ -545,3 +545,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.charged_padding
 #print axioms FrontierResearch.StageTests.charged_contrast
 #print axioms FrontierResearch.StageTests.charged_packages
+#print axioms FrontierResearch.StageTests.trace_uniform
+#print axioms FrontierResearch.StageTests.trace_full
+#print axioms FrontierResearch.StageTests.trace_collision
+#print axioms FrontierResearch.StageTests.trace_resistant
+#print axioms FrontierResearch.StageTests.trace_packages
