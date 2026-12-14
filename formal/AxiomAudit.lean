@@ -516,3 +516,15 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.swapped_shortcut
 #print axioms FrontierResearch.StageTests.swapped_control
 #print axioms FrontierResearch.StageTests.swapped_readers
+#print axioms FrontierResearch.StageTests.erased_interval
+#print axioms FrontierResearch.StageTests.erased_transfer
+#print axioms FrontierResearch.StageTests.erased_typing
+#print axioms FrontierResearch.StageTests.erased_split
+#print axioms FrontierResearch.StageTests.erased_full
+#print axioms FrontierResearch.StageTests.erased_readers
+#print axioms FrontierResearch.StageTests.captured_split
+#print axioms FrontierResearch.StageTests.captured_observations
+#print axioms FrontierResearch.StageTests.captured_range
+#print axioms FrontierResearch.StageTests.replacement_forced
+#print axioms FrontierResearch.StageTests.replacement_agreement
+#print axioms FrontierResearch.StageTests.replacement_survival

@@ -466,6 +466,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can the actual encoder and decoder transmit these observations with the earlier tests retained?
 
+- [A117: Change the carrier once and run the full decoder experiment](../research/approaches/A117.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can an argument captured by the decoder transmit a loss through arbitrarily many successive one-level observations?
+
+- [A118: Test how far a stored identity can carry a change](../research/approaches/A118.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -907,6 +915,14 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C112: An H split forces arbitrarily long jumps in tests of one finite carrier](../research/claims/C112.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can the actual encoder and decoder transmit these observations with the earlier tests retained?
+
+- [C113: One change at the carrier alters a prescribed sequence of decoder observations](../research/claims/C113.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can an argument captured by the decoder transmit a loss through arbitrarily many successive one-level observations?
+
+- [C114: A stored identity transmits the loss through arbitrarily many adjacent observations](../research/claims/C114.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?
 
 ## Experiments
 

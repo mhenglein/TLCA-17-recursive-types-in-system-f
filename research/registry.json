@@ -4907,6 +4907,101 @@
       "reviews": [
         "reviews/swapped-models.md"
       ]
+    },
+    {
+      "id": "A117",
+      "title": "Change the carrier once and run the full decoder experiment",
+      "status": "completed",
+      "path": "research/approaches/A117.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can an argument captured by the decoder transmit a loss through arbitrarily many successive one-level observations?",
+      "depends_on": [
+        "C112"
+      ],
+      "evidence": [
+        "notes/erased-arguments.md"
+      ],
+      "reviews": [
+        "reviews/erased-arguments.md"
+      ]
+    },
+    {
+      "id": "C113",
+      "title": "One change at the carrier alters a prescribed sequence of decoder observations",
+      "status": "established",
+      "path": "research/claims/C113.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can an argument captured by the decoder transmit a loss through arbitrarily many successive one-level observations?",
+      "depends_on": [
+        "A117",
+        "C100",
+        "C112",
+        "C062",
+        "C097"
+      ],
+      "evidence": [
+        "notes/erased-arguments.md",
+        "formal/FrontierResearch/ErasedArguments/Change.lean",
+        "formal/FrontierResearch/ErasedArguments/Controls.lean",
+        "formal/FrontierResearch/ErasedArguments/Decoder.lean",
+        "formal/FrontierResearch/ErasedArguments/Experiment.lean",
+        "formal/FrontierResearch/ErasedArguments/Fields.lean",
+        "formal/FrontierResearch/ErasedArguments/Intervals.lean",
+        "formal/FrontierResearch/ErasedArguments/Intervene.lean",
+        "formal/FrontierResearch/ErasedArguments/Mask.lean",
+        "formal/FrontierResearch/ErasedArguments/Menus.lean",
+        "formal/FrontierResearch/ErasedArguments/Reduce.lean",
+        "formal/FrontierResearch/ErasedArguments/Switch.lean",
+        "formal/FrontierResearch/ErasedArguments/Term.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/erased-arguments.md"
+      ]
+    },
+    {
+      "id": "A118",
+      "title": "Test how far a stored identity can carry a change",
+      "status": "completed",
+      "path": "research/approaches/A118.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?",
+      "depends_on": [
+        "C113"
+      ],
+      "evidence": [
+        "notes/captured-identity.md"
+      ],
+      "reviews": [
+        "reviews/captured-identity.md"
+      ]
+    },
+    {
+      "id": "C114",
+      "title": "A stored identity transmits the loss through arbitrarily many adjacent observations",
+      "status": "established",
+      "path": "research/claims/C114.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a replacement at dropped coordinates prevent this loss while retaining transfer when the two types match?",
+      "depends_on": [
+        "A118",
+        "C113"
+      ],
+      "evidence": [
+        "notes/captured-identity.md",
+        "formal/FrontierResearch/CapturedIdentity/Action.lean",
+        "formal/FrontierResearch/CapturedIdentity/Compare.lean",
+        "formal/FrontierResearch/CapturedIdentity/Handler.lean",
+        "formal/FrontierResearch/CapturedIdentity/Observation.lean",
+        "formal/FrontierResearch/CapturedIdentity/Pair.lean",
+        "formal/FrontierResearch/CapturedIdentity/Projections.lean",
+        "formal/FrontierResearch/CapturedIdentity/Relay.lean",
+        "formal/FrontierResearch/CapturedIdentity/Result.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/captured-identity.md"
+      ]
     }
   ]
 }

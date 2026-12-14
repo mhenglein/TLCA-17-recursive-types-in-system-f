@@ -1,3 +1,6 @@
+import FrontierResearch.ReplacementValues.Result
+import FrontierResearch.CapturedIdentity.Result
+import FrontierResearch.ErasedArguments.Controls
 import FrontierResearch.SwappedModels.Readers
 import FrontierResearch.HiddenRefinement.Controls
 import FrontierResearch.SimultaneousRetractions.Exclusion
@@ -3535,5 +3538,87 @@ open SwappedModels FiniteSpecialisation in
 theorem swapped_readers (t e m) :
     route t e (m+1) Joint.N (fun _ => False) ∧ route t e (m+1) Binary.N (fun _ => False) :=
   readers t e m
+
+open SwappedModels ErasedArguments in
+theorem erased_interval {t : Ty} (o : t.ok 0) :
+    Has 0 (params t) (trim t 0 0) (.arr t t) ∧
+    ∀ m n i x, valid x → same (m+1) (alter ⟨m,n,i⟩ t x) x ∧
+      same n (alter (ErasedArguments.full m n) t x) x :=
+  ⟨program o,fun m n i _ c => ⟨interval m n i t c,unaltered m n t c⟩⟩
+
+open SwappedModels ErasedArguments in
+theorem erased_transfer (W : Plans) {m n u x} (c : valid x) (d : m * depth u < n)
+    (b : Bool) (z : J n (W.levels n b) u (x n)) :
+    J n (W.levels n (!b)) u (alter (ErasedArguments.full m n) u x n) :=
+  shift W c d b z
+
+open SwappedModels ErasedArguments FiniteSpecialisation.Relative in
+theorem erased_typing {t e d} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] d (.arr t (T t))) {m n} (l : m * depth t < n+1) :
+    remaining t e d n (recover d n (alter (ErasedArguments.full m (n+1)) t (coded e n))) =
+      Tags.bot :=
+  (actual m n t e d).symm.trans (ErasedArguments.after o c h l)
+
+open SwappedModels ErasedArguments FiniteSpecialisation.Relative in
+theorem erased_split {t e d} (s : Embeds 0 (T t) t e d) {m n} (l : m * depth t < n+1) :
+    remaining t e d n (recover d n (coded e n)) = Tags.codes.get 1 ∧
+    remaining t e d n (recover d n (alter (ErasedArguments.full m (n+1)) t (coded e n))) =
+      Tags.bot :=
+  contrast s l
+
+open SwappedModels ErasedArguments FiniteSpecialisation.Relative in
+theorem erased_full {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r)
+    {m n} (l : m * depth t < n+1) :
+    let d := CarrierAmplification.Full.decode t r
+    remaining t e d n (recover d n (coded e n)) ≠
+      remaining t e d n (recover d n (alter (ErasedArguments.full m (n+1)) t (coded e n))) := by
+  obtain ⟨a,b⟩ := contrast (CarrierAmplification.Full.split o c h law) l
+  dsimp only
+  rw [a,b]
+  exact SwappedModels.nonzero
+
+open ErasedArguments FiniteSpecialisation in
+theorem erased_readers {m n} (l : m * 5 < n) :
+    lost Joint.N true Joint.make Joint.decode m n ∧
+    lost Binary.N false Binary.make Binary.decode m n :=
+  ErasedArguments.packages l
+
+open CapturedIdentity in
+theorem captured_split :
+    B ≠ T ∧ SwappedModels.depth T = 7 ∧
+    ∀ s, Embeds 0 (H B) T enc (dec s) :=
+  ⟨other,size,CapturedIdentity.split⟩
+
+open CapturedIdentity in
+theorem captured_observations (m n) :
+    (∀ s, before s n = Tags.codes.get 1) ∧
+    changed true m n = (if m*2 < n+1 then Tags.bot else Tags.codes.get 1) ∧
+    changed false m n = (if m = 0 then Tags.bot else Tags.codes.get 1) :=
+  both m n
+
+open CapturedIdentity in
+theorem captured_range (m n) (l : m * SwappedModels.depth T < n+1) :
+    before true n ≠ changed true m n ∧ changed true m n = Tags.bot :=
+  inRange m n l
+
+open ReplacementValues ErasedArguments SwappedModels FiniteSpecialisation.Relative in
+theorem replacement_forced (P : Rule) {t e d m n} (o : Ty.ok 0 t)
+    (c : Has 0 [] e (.arr (T t) t)) (h : Has 0 [] d (.arr t (T t)))
+    (l : m * depth t < n+1) (aP : admissible P (pairedTest t e d) m (n+1)) :
+    remaining t e d n (recover d n (replaceTop P m (n+1) t (coded e n))) = Tags.bot :=
+  forces P o c h l aP
+
+open ReplacementValues SwappedModels in
+theorem replacement_agreement :
+    (∀ W m n, admissible pad W m n ∧ admissible patch W m n) ∧
+    ∀ i u W σ x r, top i W u σ x → patch.atGap u r i x = pad.atGap u r i x :=
+  ⟨fun W m n => ⟨accepted W m n,passes W m n⟩,fun _ _ _ _ _ r h => legal r h⟩
+
+open ReplacementValues in
+theorem replacement_survival (m n) (p : 1 ≤ m) :
+    observe pad true m n = (if m*6 < n+1 then Tags.bot else Tags.codes.get 1) ∧
+    ∀ s, observe patch s m n = Tags.codes.get 1 ∧ observe patch s 0 n = Tags.bot :=
+  ⟨delay m n p,fun s => ⟨repaired s m n p,dropped s n⟩⟩
 
 end FrontierResearch.StageTests

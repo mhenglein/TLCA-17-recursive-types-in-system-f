@@ -1,23 +1,35 @@
 # TLCA 17 · Research checkpoint
 
-14 December 2026 · [Verified baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/4b208dd1e6cd7df44d86dfddaa17401937cf410a) · [Coordination issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/c7ff6ce7d158c687c5cc941e6f7922f75f3bc7ba)
+14 December 2026 · [Main baseline](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/a5c9bacf03a8fd1a9e2855e8abc87a2cee5b74dc) · [Coordination issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/105) · [Previous snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/d7b6fc627fa300d19d7580d7d5846b7d3a801d5e)
 
-Main is at `4b208dd1e6cd7df44d86dfddaa17401937cf410a`. The research checkout was at `4dcc1415d9ba293cf9d68f2f9d4f26fa3a0292a1` when these files were selected. Use main for citations. Treat any additions below as provisional.
+Main now includes work through `837c28a2ccf57be6ef4763bab165ba7b8043a812` and supersedes the earlier snapshot for that work. This draft uses source revision `9e2e1f0bb4a126b4ad0196b858bbc332d8326dde` and selected files listed below. Cite the published results on main. Treat later additions as provisional.
 
 ## Where to resume
 
-C112 supersedes the last draft. Test whether an actual encoder can retain the root and intermediate observations required by the decoder across arbitrarily long jumps. The weak path condition already holds at a type with no split.
+C114 has different types B and T. Test replacement values in the linked decoder experiment for the required same-type split. Check admissibility, the restored controls, and the full Lean audit before drawing any conclusion.
 
 ## Verification
 
-Read the issue for current ownership and later checks before resuming. Run the following from a clean checkout with the pinned tools.
+Check the latest issue, ownership and main before editing. Start with the pinned tools in a clean checkout.
 
 ```sh
 python3 -B scripts/check.py && python3 -B scripts/check_formal.py
 ```
 
-The published baseline has its own checks. This snapshot has been checked for file integrity only. New files may lack imports, registration, tests or review. Confirm the relevant results independently and carry only verified changes to a fresh branch from main. Keep this file off main.
+The baseline was checked separately. This draft was checked for file integrity only. Check for missing imports, ledger entries and tests. Verify the exact hypotheses and complete the relevant replay or proof review before integration. Carry only reviewed changes to a fresh branch from main and keep RESUME.md off main.
 
 ## Differences from main
 
-The files match main. The previous draft is superseded. Only this resumption note is additional.
+- `formal/AxiomAudit.lean`
+- `formal/FrontierResearch.lean`
+- `formal/FrontierResearch/ReplacementValues/Agreement.lean`
+- `formal/FrontierResearch/ReplacementValues/Delay.lean`
+- `formal/FrontierResearch/ReplacementValues/Operator.lean`
+- `formal/FrontierResearch/ReplacementValues/Pad.lean`
+- `formal/FrontierResearch/ReplacementValues/Pair.lean`
+- `formal/FrontierResearch/ReplacementValues/Probe.lean`
+- `formal/FrontierResearch/ReplacementValues/Restore.lean`
+- `formal/FrontierResearch/ReplacementValues/Result.lean`
+- `formal/FrontierResearch/ReplacementValues/Transfer.lean`
+- `formal/audit.json`
+- `notes/replacement-values.md`
