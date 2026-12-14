@@ -1,5 +1,6 @@
 import FrontierResearch.PairedRange.Controls
 import FrontierResearch.PairLaw.Control
+import FrontierResearch.FilteredPairs.Admission
 import FrontierResearch.SubstitutedReply.Controls
 import FrontierResearch.OpenPayload.Controls
 import FrontierResearch.DelayedInput.Controls
@@ -2954,5 +2955,30 @@ theorem paired_mixed (c) :
     Response c lowQ highQ (Tags.codes.get 3) (Tags.codes.get 3) ∧
     ¬ (range c marked 0 lowQ highQ).holds (Tags.codes.get 2) (Tags.codes.get 3) :=
   mixed c
+
+open Layered.PairLaw FiniteSpecialisation in
+theorem joint_membership {c} (hc : Has 0 [] c (.arr (Joint.P Joint.N) Joint.N)) :
+    Member c :=
+  Filtered.member hc
+
+open FiniteSpecialisation in
+theorem joint_exclusion {c r} (hc : Has 0 [] c (.arr (Joint.P Joint.N) Joint.N))
+    (hr : Has 0 [] r (Interaction.recursion Joint.N (Joint.P a))) :
+    ¬ Algebra.Law Joint.N c r :=
+  Layered.PairLaw.Filtered.exclusion hc hr
+
+open Layered.PairLaw FiniteSpecialisation in
+theorem joint_examples :
+    Has 0 [] Joint.make (.arr (Joint.P Joint.N) Joint.N) ∧ Member Joint.make ∧
+    Conv Joint.testD (var 0) ∧ Conv Joint.lhs Joint.rhs :=
+  ⟨Joint.types.1,Filtered.member Joint.types.1,Joint.split,Joint.iterateLaw⟩
+
+open Layered.PairLaw FiniteSpecialisation in
+theorem joint_trial (c j) :
+    Filtered.holds c j Joint.N initial Layered.seed init Layered.seed Layered.seed
+      Tags.bot ((Layered.CombinedCalls.trial j).probe 0) ∧
+    ∀ x, ¬ holds (policy c) Joint.N initial Layered.seed init x
+      ((Layered.CombinedCalls.trial j).probe 0) :=
+  ⟨Filtered.trialPass _ _ _ _ _ _ _,outside c j⟩
 
 end FrontierResearch.StageTests

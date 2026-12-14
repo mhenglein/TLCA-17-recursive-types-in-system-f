@@ -434,3 +434,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.paired_outside
 #print axioms FrontierResearch.StageTests.paired_free
 #print axioms FrontierResearch.StageTests.paired_mixed
+#print axioms FrontierResearch.StageTests.joint_membership
+#print axioms FrontierResearch.StageTests.joint_exclusion
+#print axioms FrontierResearch.StageTests.joint_examples
+#print axioms FrontierResearch.StageTests.joint_trial
