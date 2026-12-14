@@ -5773,6 +5773,120 @@
       "reviews": [
         "reviews/trace-subsets.md"
       ]
+    },
+    {
+      "id": "A134",
+      "title": "Vary all children and read them through one fixed observation",
+      "status": "completed",
+      "path": "research/approaches/A134.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a proper argument carrying both coordinates be forced to preserve the entire carrier test without an assignment supplying that test?",
+      "depends_on": [
+        "C109",
+        "C128",
+        "C129"
+      ],
+      "evidence": [
+        "notes/child-choices.md"
+      ],
+      "reviews": [
+        "reviews/child-choices.md"
+      ]
+    },
+    {
+      "id": "C130",
+      "title": "One fixed observation preserves every child verdict and one proper demand must mix both coordinates",
+      "status": "established",
+      "path": "research/claims/C130.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can a proper argument carrying both coordinates be forced to preserve the entire carrier test without an assignment supplying that test?",
+      "depends_on": [
+        "A134",
+        "C100",
+        "C117",
+        "C119",
+        "C120",
+        "C122",
+        "C126",
+        "C128",
+        "C129"
+      ],
+      "evidence": [
+        "notes/child-choices.md",
+        "formal/FrontierResearch/ChildChoices/Balance.lean",
+        "formal/FrontierResearch/ChildChoices/Canonical.lean",
+        "formal/FrontierResearch/ChildChoices/Copy.lean",
+        "formal/FrontierResearch/ChildChoices/Cost.lean",
+        "formal/FrontierResearch/ChildChoices/Cover.lean",
+        "formal/FrontierResearch/ChildChoices/Drive.lean",
+        "formal/FrontierResearch/ChildChoices/Identity.lean",
+        "formal/FrontierResearch/ChildChoices/Joint.lean",
+        "formal/FrontierResearch/ChildChoices/Maps.lean",
+        "formal/FrontierResearch/ChildChoices/Matrix.lean",
+        "formal/FrontierResearch/ChildChoices/Menu.lean",
+        "formal/FrontierResearch/ChildChoices/Reflect.lean",
+        "formal/FrontierResearch/ChildChoices/Results.lean",
+        "formal/FrontierResearch/ChildChoices/Selection.lean",
+        "formal/FrontierResearch/ChildChoices/Signals.lean",
+        "formal/FrontierResearch/ChildChoices/Square.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/child-choices.md"
+      ]
+    },
+    {
+      "id": "A135",
+      "title": "Recover the carrier judgment from tests at proper arguments",
+      "status": "completed",
+      "path": "research/approaches/A135.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?",
+      "depends_on": [
+        "C109",
+        "C129",
+        "C130"
+      ],
+      "evidence": [
+        "notes/proper-arguments.md"
+      ],
+      "reviews": [
+        "reviews/proper-arguments.md"
+      ]
+    },
+    {
+      "id": "C131",
+      "title": "Proper domains determine a least test and one variable occurrence must register every failing stream",
+      "status": "established",
+      "path": "research/claims/C131.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the enclosing frame force a variable to supply the carrier test without testing the carrier at another proper domain?",
+      "depends_on": [
+        "A135",
+        "C100",
+        "C117",
+        "C128",
+        "C129",
+        "C130"
+      ],
+      "evidence": [
+        "notes/proper-arguments.md",
+        "formal/FrontierResearch/ProperArguments/Address.lean",
+        "formal/FrontierResearch/ProperArguments/Boundary.lean",
+        "formal/FrontierResearch/ProperArguments/Greatest.lean",
+        "formal/FrontierResearch/ProperArguments/Locate.lean",
+        "formal/FrontierResearch/ProperArguments/Menu.lean",
+        "formal/FrontierResearch/ProperArguments/Projection.lean",
+        "formal/FrontierResearch/ProperArguments/Restriction.lean",
+        "formal/FrontierResearch/ProperArguments/Results.lean",
+        "formal/FrontierResearch/ProperArguments/Rows.lean",
+        "formal/FrontierResearch/ProperArguments/Spine.lean",
+        "formal/FrontierResearch/ProperArguments/Stream.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/proper-arguments.md"
+      ]
     }
   ]
 }
