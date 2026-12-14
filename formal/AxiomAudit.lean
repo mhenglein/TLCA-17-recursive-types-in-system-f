@@ -540,3 +540,8 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.marked_full
 #print axioms FrontierResearch.StageTests.marked_example
 #print axioms FrontierResearch.StageTests.marked_packages
+#print axioms FrontierResearch.StageTests.charged_transport
+#print axioms FrontierResearch.StageTests.charged_full
+#print axioms FrontierResearch.StageTests.charged_padding
+#print axioms FrontierResearch.StageTests.charged_contrast
+#print axioms FrontierResearch.StageTests.charged_packages

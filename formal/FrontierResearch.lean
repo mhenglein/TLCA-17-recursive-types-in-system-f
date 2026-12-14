@@ -1,3 +1,4 @@
+import FrontierResearch.ChargedTests.Result
 import FrontierResearch.MarkedObservations.Result
 import FrontierResearch.ExactResources.Results
 import FrontierResearch.FiniteObservations.Controls
@@ -3692,5 +3693,38 @@ theorem marked_packages (H : Heads) :
     transmits H (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
     transmits H (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
   MarkedObservations.packages H
+
+open ChargedTests in
+theorem charged_transport (w : ExactResources.Web) {s t e d} (a : Embeds 0 s t e d) :
+    ChargedTests.carries w s t e d :=
+  carriesOf w a
+
+open ChargedTests FiniteSpecialisation.Relative in
+theorem charged_full (H : MarkedObservations.Heads) {t e r} (o : Ty.ok 0 t)
+    (c : Has 0 [] e (.arr (T t) t)) (h : Has 0 [] r (Interaction.recursion t (T a)))
+    (law : Algebra.Law t e r) :
+    needs H t e (CarrierAmplification.Full.decode t r) :=
+  ChargedTests.full H o c h law
+
+open ChargedTests in
+theorem charged_padding {w : ExactResources.Web} (a : acyclic w) {p} (l : List w.D)
+    (o : ∀ q ∈ l, validClause w p q) : ¬ rigid w V (wrapped w p (ExactResources.bag l)) :=
+  impossible a l o
+
+open ChargedTests FiniteSpecialisation.Relative in
+theorem charged_contrast (k : ExactResources.Bag model.w.L) (u : k ≠ 0) (z) :
+    (∀ m : ExactResources.Policy model.w,
+      ExactResources.interp m (T V) (ExactResources.init model.w) (tiny model.w k z) ↔
+      ExactResources.interp m V (ExactResources.init model.w) (proposed model.w k z)) ∧
+    (∀ g : ExactResources.Grade model.w,
+      g.term (proposed model.w k z) = g.term (tiny model.w k z)) ∧
+    rigid model.w (T V) (tiny model.w k z) ∧ ¬ rigid model.w V (proposed model.w k z) :=
+  contrast ChargedTests.distinct u z
+
+open ChargedTests FiniteSpecialisation in
+theorem charged_packages (w : ExactResources.Web) :
+    carries w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    carries w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  ChargedTests.packages w
 
 end FrontierResearch.StageTests
