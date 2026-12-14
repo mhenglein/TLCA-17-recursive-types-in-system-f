@@ -292,78 +292,134 @@ Suppose (1) holds. Let a:R(B)→Y be an auxiliary term with θa =βη h,
 using neither e nor e_A. It may have extra parameters, for example
 binders around a subterm. We derive a contradiction.
 
-Introduce a fresh constant z:R(B) and a fresh copy p′, b′ of p, b.
-This is a separate test. Rule (3) is absent. No use of (5) is needed
-for its termination. Translate z to the displayed expanded term for
-C p′ and p′, b′ to a fresh free p′. Use **only** β and the test rule
+We use a separate syntax test here, with **no** rule (3).
+Keep the free variables of B as parameters. Choose a new free p′:P T
+on the System F side. On the auxiliary side add the rigid constants
 
-    obs_B(z) → t′[B]                                              (7)
+    z:R(B)          b*:P(R(B))
 
-where t′ uses the fresh copy. On the right we immediately perform the
-outer type contraction, so the iterator contains b′_B. The index of
-every direct observation of z must be B by typing. All free variables
-of B are kept as parameters, with bound names chosen fresh. Neither B
-nor z is substituted in the test.
+and one primitive expression, written with every argument present,
 
-Translation respects β. The left of (7) translates to a type
-application of the expanded constructor ΛA.λl.… to θB. Its one type
-contraction gives exactly the translation of the right side.
-Thus **every** step of this separate test maps to a β step. Strong
-normalization in ordinary System F proves termination here. A normal
-result translates to
-a β-normal term. Indeed z itself now translates to an introduction,
-but z has opaque type. It cannot occur as the function of an ordinary
-application. The only new redex it could cause is at obs_B(z), and
-that case has been removed. Induction on neutral terms other than
-z gives neutral translations, as before.
+    u:V      f:E→B      g:B→E      l:H B
+    ------------------------------------
+          read(V,u,E,f,g,l) : E.
 
-Normalize a z this way. Its translation converts to h (C p′), hence
-to j p′ (h (p′[U] h)). At atomic Y the normal result must be headed
-by j, with first argument d:P T translating to a term convertible to p′.
-Here obs can append a type elimination, but a j-headed term cannot
-have opaque type before it. Test
+Its purpose is to retain a whole reader call as one syntactic node.
+Translation on the old syntax is unchanged. In particular both p
+and the old b_A still give p, never p′. Set
 
-    d[Z] u[D] k
+    θz     = the expanded body ΛA.λl.… of C p′
+    θb*    = p′
+    θread  = (p′[θV] θu)[θE]
+               (λq:Q(θE).(θg) ((θl) (M(θf,θg) q))).
 
-at Z,u:Z,D,k:H D fresh after B is fixed. Normalize with the same rule.
-Its translation must have head p′ and exactly the eliminations
-[Z], u, [D], k up to conversion of arguments. We now check all sources
-of that head.
+Use q fresh for every argument. The displayed read is a constructor
+of syntax, with no rule of its own. Substitution acts on V,u,E,f,g,l.
+It commutes with translation, by induction on these components and
+freshness of q. Bound names always avoid the fixed parameters and p′.
+This includes substitutions of arbitrary compound types below binders.
 
-* An untranslated z cannot supply the head. It is opaque and the
-  direct observation would be a redex. The original a had no fresh
-  constants. Every b′ introduced by (7) has index B. After two
-  eliminations at b′_B the result has type R(B). To continue that
-  spine the next operation must be obs_B, giving the tag θB.
-  This is different from the fresh D. This is a claim about the
-  final neutral **head spine**. The value b′_B[V] u₀ can certainly
-  be passed as an argument to a map out of R(B). If the map remains
-  a different neutral head, it cannot give the required head p′.
-  If it reduces, inspect the resulting spine.
-* The only remaining source is the reader in (7). Every p′ there
-  occurs in a whole application
+Use contextual β and just one additional rule, in which all names
+except B, z and b* on the auxiliary side are locally bound.
 
-      (p′[V] u₀)[E] (λq:Q E.g (l (M(f,g) q)))
+    obs_B(z) →
+      λl:H B.l (ΛE.λf:E→B.λg:B→E.λd:L E.
+        f (d (ΛV.λu:V.read(V,u,E,f,g,l))
+             (λk:K E.k[R(B)] (λx:R(B).g (obs_B(x) l)) b*)))       (7)
 
-  with outer type B, f:E→B, g:B→E and l:H B. All four eliminations
-  persist, even if more are added at the result E. In detail, a step
-  outside the displayed neutral spine can erase or copy it, or
-  substitute into its types and arguments. No step can contract a
-  prefix at p′. Steps in arguments preserve convertibility of their
-  translations. Substitution preserves that convertibility, with
-  binders renamed so q stays fresh for the substituted f,g,l. We may
-  keep those three expressions before their internal reductions as
-  witnesses. A new (7) inside introduces another whole application
-  of the same form. Taking the first argument of the neutral head j
-  cuts none of these spines. This proves the stated origin property
-  by induction over both normalizations.
+The source and target have type H B→B. The index in any direct
+observation of z must be B by typing. The translation of the left
+side is **(θz)[θB]**. Its one type β step gives the translation of
+the right side. Existing β steps translate to one or more β steps.
+There may be several copies of a component inside θread, but each
+term component is used at least once. A step under read is simulated
+by reducing every copy. Type indices have no reductions. Substitution
+under either binder first renames that binder away from B and the
+fixed parameters. A contextual step beneath it is therefore simulated
+beneath the same binder. Induction on the enclosing context gives
+the simulation even through nested reads and direct observations. Thus ordinary typed strong normalization
+proves termination of this separate test, including nested uses of (7).
 
-  Consequently θE = D and the translated last argument must convert
-  to k. Apply (6) with B₀ = θB. The terms f,g,l after translation
-  can depend on k, yet (6) rules out exactly this conversion.
+### What a normal head can be
 
-Thus no such a exists. This argument used the first argument of j
-in (1). It would fail for the isolated iterator example.
+Take a term normal for this test in any enlarged context. For a neutral
+term other than z, the β-normal form of its translation has the
+following head and ordered list of eliminations. The list may include
+arguments whose translations still need internal normalization.
+
+| Auxiliary expression | Head and initial eliminations after translation |
+| --- | --- |
+| Ordinary variable, including j | That variable, no eliminations |
+| p or an old b_A | p, no eliminations |
+| b* | p′, no eliminations |
+| read(V,u,E,f,g,l) | p′ followed by [θV], θu, [θE] and the displayed handler |
+| Ordinary term or type application | The function's list extended by the translated argument |
+| obs_F(y) | The list for y extended by [θF] |
+
+Here is the simultaneous induction for normal terms. Abstractions
+translate to abstractions after normalizing their bodies. The exceptional
+term z translates to an abstraction. None of these can supply the
+function in the ordinary application rows. An abstraction of the
+right sort would already form a redex, a wrong sort is ill typed,
+and z is opaque. In the obs row the argument has opaque type and
+cannot be z, by (7). In each extension case the induction hypothesis
+therefore gives a neutral head, so only arguments can reduce. In the
+read row p′ is free, again allowing only internal reductions. This
+completes the induction. The same proof after deleting the new rows
+works for the original auxiliary syntax without e or e_A.
+
+This is a classification of final normal terms. It does not require
+tracking an occurrence through a substitution. Subject reduction and
+the syntax of (7) ensure that all results are terms of this grammar.
+For instance, a map applied to b*[V] u may reduce, duplicate it, or
+ignore it. The resulting normal term still obeys the table. No choice
+of an argument or of a substitution can insert a free auxiliary p′,
+since that name exists only on the translation side.
+
+For a neutral expression as a whole, η shortening preserves its head
+and entire list, shortening only inside the arguments. This follows
+by induction on the list, since every prefix is neutral. This statement
+does not assert that a spine inside a surrounding abstraction survives
+shortening of that abstraction.
+
+### Two atomic comparisons
+
+Normalize a z in this separate test. At Y the normal result is neutral
+and is not z. Its translation converts to h (C p′), hence by (1)
+to j p′ (h (p′[U] h)). By the table and neutral comparison its head
+must be j. The only possible start of such a list is the original j.
+Its types before and after successive applications are P T→Y→Y,
+Y→Y and Y. None is opaque, so obs cannot insert an argument in this
+list. Thus there is an actual first argument d:P T with θd convertible
+to p′. The argument can contain any of the new primitives.
+
+Only now take fresh Z,u:Z,D,k:H D. Normalize d[Z] u[D] k in the
+same test, **before** any η shortening. At D the same induction forces
+the translated head p′ with list [Z], u, [D], k up to conversion of
+arguments. There are exactly two possible starting rows.
+
+* With b* the first two arguments must be ordinary eliminations.
+  The result has type R(B), so the next extension of the list must
+  be obs_B. It supplies θB, which cannot be D.
+* With read all four eliminations are already supplied. No list
+  extension is possible. Even if E has opaque type, following the
+  read by obs would give at least five eliminations, whereas the
+  required neutral has exactly four. Hence θE = D
+  and the translated handler would have to convert to k. This is
+  impossible by (6) with B₀ = θB.
+
+For the latter comparison θf, θg, θl are ordinary typed System F
+terms. They may contain C p′ in place of z, as well as occurrences
+of k or terms from further read nodes. The graph argument quantifies
+over arbitrary terms at those types, with a single valuation of their
+free variables. It does not require these terms to be neutral or
+bottom. Specifically, put all their free variables, including p′,k
+and j, in Γ of Relay.separate. Only S,v,w,c,s are added later, with
+S ordered before D in the type context and w,c added as extra old
+term parameters by weakening g. The later test argument may also
+use q, which is placed in Γ. Thus arbitrary translated subterms are
+covered by the two typing hypotheses of that lemma. Its variables S,v,w,c,s and q are introduced only **after**
+the three terms are fixed. This proves the fixed observation exclusion.
 
 ## The forced repetition
 
@@ -376,19 +432,44 @@ of this neutral creates no β redex. It cannot create a trailing fresh
 variable argument or remove an occurrence of a bound variable.
 Thus the short right side of (1) contains p[U] h.
 
+**Backwards through η.** In a typed β-normal term, if one η step
+leaves an occurrence p[U] a₁, then the earlier term contains p[U] a₀
+with a₀ convertible to a₁. Write the contraction as λx.F x to F or
+ΛX.F[X] to F. If the occurrence is in F, including F itself, it
+already occurred there under the binder. Disjoint occurrences are
+unchanged. In the remaining case the contracted position is properly
+inside the occurrence. It cannot be the function prefix p or p[U].
+That would put the old abstraction in function position of a matching
+application, contradicting β-normality. The type U has no term
+positions. Thus the step was inside the argument. Take its previous
+form for a₀. In the binder case the removed name is fresh for F,
+so comparison is valid by weakening. Iteration proves the assertion
+for any shortening sequence, even when other applications disappear.
+
+**Backwards through θ.** In the original syntax each occurrence
+of p[U] a₀ in a translation has the indicated preimage below.
+The outer term application can only come from a term application.
+Its function translates to p[U]. A source obs_F(y) for that function
+would require θy = p with y of type R(F). The only sources of the
+bare variable p are p and b_A, both of universal type. Therefore the
+function was an ordinary type application. Its own function was p or
+b_A and its argument V satisfies θV = U. These inversions also hold
+inside any larger expression by descending to the occurrence. No other
+translation clause inserts a term application or an occurrence of p.
+This proof uses only the original syntax, with none of z, b*, read
+or the inert e constants.
+
 Start with s = h t. More generally let s:Y have no e or e_A and
-have translation convertible to h (C p). Use only β to normalize it.
-The translation of this normal form is β-normal. Shortening it by η
-must show the occurrence p[U] h just found. Hence before translation
-there was a subterm
+have translation convertible to h (C p). Normalize it by β only.
+Its translation is β-normal. By comparison of short forms it shortens
+to the same term as the right side of (1). Apply the two backwards
+arguments to the occurrence found there. The auxiliary normal form
+therefore has a subterm
 
     p[V] a    or    b_A[V] a,    with θV = U and θa =βη h.
 
-Indeed θ keeps both eliminations. It can add a type application at
-obs, but neither p nor b_A can reach opaque type before both arguments.
-Shortening cannot have created either application. Enclosing binders
-of a are treated as fresh parameters. By (2) and the fixed observation
-argument, V must be U.
+Keep enclosing binders as extra parameters, renamed apart from Y,j,p.
+By (2) and the fixed observation argument, V must be U.
 
 Now (3) exposes a t as a subterm. This new term has type Y, contains
 no e or e_A, and translates to a term convertible to h (C p).
