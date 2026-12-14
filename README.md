@@ -2,7 +2,7 @@
 
 **[Start here · Mendler recursion in System F (two-page PDF)](output/pdf/current-results.pdf)** · [Standalone LaTeX](paper/current-results.tex) · [Build instructions](#build-the-working-paper)
 
-The guide separates input recovery from full recursion and explains why a fixed type can pass every depth test without supplying a recursive program. Its evidence links point to a fixed revision. The dated research entries below track later work.
+The guide separates input recovery from full recursion and shows how one fixed pair can pass every depth test even though its constructor admits no closed decoder. Its evidence links point to a fixed revision. The dated research entries below track later work.
 
 **Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
 

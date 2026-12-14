@@ -7,7 +7,7 @@
 \definecolor{link}{HTML}{006257}
 \usepackage[colorlinks,urlcolor=link,linkcolor=link,pdftitle={Mendler recursion in System F: what the tests establish},pdfauthor={TLCA 17 research notes}]{hyperref}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
-\newcommand{\src}[2]{\href{\repo/blob/657f0cd7abd6f7700f0fa3fe07eadc611de03733/#1}{#2}}
+\newcommand{\src}[2]{\href{\repo/blob/b3802109f8e7fbb0bf9f3d71016ea1cb0aff30dd/#1}{#2}}
 \newcommand{\claim}[2]{\src{research/claims/C#1.md}{#2}}
 \newcommand{\prooflink}[2]{\src{formal/FrontierResearch/#1.lean}{#2}}
 \newcommand{\eqb}{=_{\beta\eta}}
@@ -127,8 +127,19 @@ excludes a split at $V$ itself. At $S_*$, the observation can vary with the
 height. \claim{152}{The construction} supplies neither one pair of programs
 working at every height nor a proof that such a pair is impossible.
 
+\textbf{What if the programs are fixed?}
+At the different type $U=\forall Y.(D(Y)\to Y)\to Y$, one
+\claim{153}{fixed typed pair} carries a sequence of these observations
+at all heights. For its particular constructor
+$e\,p=\Lambda Y.\lambda f:D(Y)\to Y.\,f\,(D(\lambda u:U.u[Y]\,f)\,p)$,
+the action of $D$ postcomposes the stored function inside the package.
+In the resource model, two distinct inputs can give the same response
+at every output accepting the first. The
+\prooflink{ChurchDepth/Result}{Lean exclusion} rules out every
+term-closed decoder for this $e$. Other constructors at $U$ remain open.
+
 {\small\src{sources/README.md}{Original sources and attribution}
-\enspace$\cdot$\enspace \src{results/partial-selection/checks.md}{Verification record}
-\enspace$\cdot$\enspace \href{\repo/tree/657f0cd7abd6f7700f0fa3fe07eadc611de03733}{Evidence at 657f0cd}
+\enspace$\cdot$\enspace \src{results/church-depth/checks.md}{Verification record}
+\enspace$\cdot$\enspace \href{\repo/tree/b3802109f8e7fbb0bf9f3d71016ea1cb0aff30dd}{Evidence at b380210}
 \enspace$\cdot$\enspace \href{\repo}{Updates}\par}
 \end{document}
