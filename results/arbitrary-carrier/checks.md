@@ -441,3 +441,25 @@ dafe7e52e41fbae91ac61f9f4dce7dc3c7120b9e5bda23f8e72295c0ef201ed9  formal/Frontie
 0f9bdd4e15215196e48b488c2a8f57edf94de54dbf4ad477a4477ea6c35e6119  formal/FrontierResearch/ReplacementValues/Result.lean
 75927c773abc51901d3190e8b42803171d2bfac56c9c5fd827d184a9a80fa19f  formal/FrontierResearch/ReplacementValues/Transfer.lean
 ```
+
+## Finite decoder demands and exact occurrences
+
+[C116](../../research/claims/C116.md) · [Review](../../reviews/finite-observations.md) · formal commit `8b131e5b128384f2e850bfd00778952089a7985b`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+PASS on the proof commit. All 533 audited declarations, kernel replay and fresh replay of the root and imports passed. The four new public declarations use propext, Classical.choice and Quot.sound only.
+
+```
+6b59bce4f59a1ceb3bf2359774dc7b2249c3b20405b83ce626f78de29f10b48c  formal/FrontierResearch/FiniteObservations/Bounds.lean
+4364a746d8587c9be87dd34ea38ff363c5ce66f07211a8d8cdbf83be0fd59902  formal/FrontierResearch/FiniteObservations/Colour.lean
+bff9354af26382a90353cf77027d94fd5c4e9310f4f96f4f92d712bbeae8c6b2  formal/FrontierResearch/FiniteObservations/Controls.lean
+d4a00ca99b9b5d07e7ceccdf6460ee07ad66562d70b395edb947fb37d0d59f3f  formal/FrontierResearch/FiniteObservations/Copy.lean
+fd82c4bcc50b86605209ed1da641fb8a96fa0232316a737e4b34b13042fa132b  formal/FrontierResearch/FiniteObservations/Game.lean
+98305021dee620c2864222d3bacdbbded394b5d47bba966ec5fc2a51c4128010  formal/FrontierResearch/FiniteObservations/Plans.lean
+3c4667eb6d96f149488765b2b5bb66e0e97f64ac7c6eb81dabecda427fdec072  formal/FrontierResearch/FiniteObservations/Tests.lean
+50a5583c0f9e5f77ec88257ae6d0a68d603b0722722ced44d09811663491f948  formal/FrontierResearch/FiniteObservations/Typing.lean
+28d1fc08ede33fb91fa779ef00b13e19a4462caacc6f5ab297549372a4e4c9e3  formal/FrontierResearch/FiniteObservations/Witness.lean
+```

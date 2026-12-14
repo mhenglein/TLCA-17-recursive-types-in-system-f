@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[Each requested observation has an exact token in the encoder output](research/claims/C116.md).** A finite list suffices to transport the type test on all plans. Even an excluded carrier can express all the resulting alternating games. Can the exact token alone transport the type test when uses of the input are counted?
+
 **[One replacement restores both control decoders](research/claims/C115.md).** At matching types, every admissible replacement of deleted arguments must still lose the C113 observation. At the two unequal types in C114 one rule restores it at every positive width. Can a successful decoding require information absent from every admissible replacement?
 
 **[A captured identity can carry the loss all the way to zero](research/claims/C114.md).** One genuine split H(B) ≤ T with B ≠ T reproduces the entire C113 contrast at every required height. Another decoder for the same encoder keeps the original answer for positive widths. Can the matching types in H(T) ≤ T force preservation for some other choice of what replaces the deleted arguments?

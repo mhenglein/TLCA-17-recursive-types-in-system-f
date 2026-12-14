@@ -5049,6 +5049,54 @@
       "reviews": [
         "reviews/replacement-values.md"
       ]
+    },
+    {
+      "id": "A120",
+      "title": "Track a finite demand through the actual split",
+      "status": "completed",
+      "path": "research/approaches/A120.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can exact use counts force membership to be transported by a single token of the actual encoder?",
+      "depends_on": [
+        "C115",
+        "A014"
+      ],
+      "evidence": [
+        "notes/finite-observations.md"
+      ],
+      "reviews": [
+        "reviews/finite-observations.md"
+      ]
+    },
+    {
+      "id": "C116",
+      "title": "Every split transports finite tests and has an exact token for each observation",
+      "status": "established",
+      "path": "research/claims/C116.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can exact use counts force membership to be transported by a single token of the actual encoder?",
+      "depends_on": [
+        "A120",
+        "C112",
+        "C100",
+        "C113"
+      ],
+      "evidence": [
+        "notes/finite-observations.md",
+        "formal/FrontierResearch/FiniteObservations/Bounds.lean",
+        "formal/FrontierResearch/FiniteObservations/Colour.lean",
+        "formal/FrontierResearch/FiniteObservations/Controls.lean",
+        "formal/FrontierResearch/FiniteObservations/Copy.lean",
+        "formal/FrontierResearch/FiniteObservations/Game.lean",
+        "formal/FrontierResearch/FiniteObservations/Plans.lean",
+        "formal/FrontierResearch/FiniteObservations/Tests.lean",
+        "formal/FrontierResearch/FiniteObservations/Typing.lean",
+        "formal/FrontierResearch/FiniteObservations/Witness.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/finite-observations.md"
+      ]
     }
   ]
 }

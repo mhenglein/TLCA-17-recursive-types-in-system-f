@@ -478,6 +478,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Which information in a successful decoding is absent from every admissible replacement?
 
+- [A120: Track a finite demand through the actual split](../research/approaches/A120.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can exact use counts force membership to be transported by a single token of the actual encoder?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -931,6 +935,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C115: All admissible replacements force loss at matching types and one restores both controls](../research/claims/C115.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Which information in a successful decoding is absent from every admissible replacement?
+
+- [C116: Every split transports finite tests and has an exact token for each observation](../research/claims/C116.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can exact use counts force membership to be transported by a single token of the actual encoder?
 
 ## Experiments
 
