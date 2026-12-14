@@ -1,3 +1,4 @@
+import FrontierResearch.ProperArguments.Results
 import FrontierResearch.ChildChoices.Results
 import FrontierResearch.TraceSubsets.Results
 import FrontierResearch.SuccessorStep.Results
@@ -4343,5 +4344,89 @@ theorem children_controls :
     TraceSubsets.keeps Joint.make Joint.decode ∧ TraceSubsets.keeps Binary.make Binary.decode ∧
     Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
   ChildChoices.controls
+
+open ProperArguments FiniteSpecialisation.Relative in
+theorem proper_full {t e d} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] d (Interaction.recursion t (T a))) (k : Algebra.Law t e d) :
+    ProperArguments.Requirement t e (CarrierAmplification.Full.decode t d) :=
+  ProperArguments.recursion o c h k
+
+open ProperArguments FiniteSpecialisation.Relative in
+theorem proper_split {t e d} (a : Embeds 0 (T t) t e d) :
+    ProperArguments.Requirement t e d :=
+  ProperArguments.split a
+
+open ProperArguments SuccessorStep FiniteSpecialisation.Relative in
+theorem proper_least {t e d f} (a : Embeds 0 (T t) t e d) (g : TraceSubsets.Select e d f) (m) :
+    ∃ r : Frame t, focused r (ChildChoices.test t e f) ∧
+      minimum (accepts m r (ChildChoices.test t e f)) (J m t) ∧
+      ∀ S, (J m t).holds S ↔ ∀ V, accepts m r (ChildChoices.test t e f) V → V.holds S := by
+  obtain ⟨r,w,h⟩ := witness a g m
+  exact ⟨r,w,leastSolution h,intersection (leastSolution h)⟩
+
+open ProperArguments SuccessorStep FiniteSpecialisation.Relative in
+theorem proper_all {t e d f} (a : Embeds 0 (T t) t e d) (g : TraceSubsets.Select e d f) (m V) :
+    (∃ r : Frame t, focused r (ChildChoices.test t e f) ∧
+      accepts m r (ChildChoices.test t e f) V) ↔ le (J m t) V :=
+  allFrames a g m V
+
+open ProperArguments SuccessorStep ChildChoices in
+theorem proper_site {t m x U} {r : Frame t}
+    (h : greatest (possible m r x) (outside U)) :
+    ∃ s y τ, Uses r s y ∧
+      maximum (fun X => loses (SuccessorStep.interp (ProperArguments.menu m (outside U)) s τ)
+        (SuccessorStep.interp (ProperArguments.menu m (plus (outside U) X)) s τ) y) U ∧
+          ProperArguments.Reach m U false s y :=
+  fixedSite h
+
+open ProperArguments SuccessorStep ChildChoices in
+theorem proper_union {m U t x σ} (h : Site m U t x σ) (S) :
+    U.holds S ↔ ∃ X, ¬ clause m (outside U) t x σ X ∧ X.holds S :=
+  ProperArguments.union h.greatest S
+
+open ProperArguments SuccessorStep FiniteSpecialisation.Relative in
+theorem proper_disjunction {t e d f} (a : Embeds 0 (T t) t e d)
+    (g : TraceSubsets.Select e d f) (m Y) :
+    (J (several m) t).holds (pack t e f Y) ↔ ∃ i, (J m t).holds (Y i) :=
+  disjunction a g m Y
+
+open ProperArguments SuccessorStep FiniteSpecialisation.Relative in
+theorem proper_occurrence {t e d f m b x σ} (a : Embeds 0 (T t) t e d)
+    (g : TraceSubsets.Select e d f)
+    (h : Site (several m) (J (several m) t) b x σ) :
+    ∃ u j τ y φ r, AtArgument (outer m t) (J (several m) t) u j τ y b 0 σ x ∧
+      Single m t e f u j τ y φ r :=
+  inner a g h
+
+open ProperArguments in
+theorem proper_mirror (m U) :
+    Site m U body mirror (given U) ∧ AtArgument (ProperArguments.menu m (ChildChoices.outside U))
+      U simple 0 (given U) mirror body 0 (given U) mirror :=
+  imitate m U
+
+open ProperArguments SuccessorStep FiniteSpecialisation.Relative in
+theorem proper_escape {t e d f} (a : Embeds 0 (T t) t e d) (g : TraceSubsets.Select e d f) (m) :
+    let U := J (several m) t
+    Single m t e f simple 0 (given U) mirror id [false] :=
+  escape a g m
+
+open ProperArguments ProperArguments.Restriction SuccessorStep in
+theorem proper_unrestricted (m) :
+    focused frame (one Restriction.pair) ∧
+    greatest (possible m frame (one Restriction.pair)) (ChildChoices.outside U₀) ∧
+    (SuccessorStep.interp (menu m (plus (ChildChoices.outside U₀) U₀)) A₀ base).holds (one a₀) ∧
+    loses (SuccessorStep.interp (menu m (ChildChoices.outside U₀)) D₀ base)
+      (SuccessorStep.interp (menu m (plus (ChildChoices.outside U₀) U₀)) D₀ base) (one d₁) ∧
+    Site m U₀ Restriction.inner (one d₀) base ∧
+    ∀ X, clause m (fun _ => True) Restriction.inner (one d₀) base X :=
+  Restriction.counter m
+
+open ProperArguments FiniteSpecialisation in
+theorem proper_controls :
+    ProperArguments.transfer (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    ProperArguments.transfer (Binary.F Binary.N) Binary.N Binary.make Binary.decode ∧
+    TraceSubsets.keeps Joint.make Joint.decode ∧ TraceSubsets.keeps Binary.make Binary.decode ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
+  ProperArguments.controls
 
 end FrontierResearch.StageTests

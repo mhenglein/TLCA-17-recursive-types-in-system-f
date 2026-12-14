@@ -648,3 +648,15 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.children_joint
 #print axioms FrontierResearch.StageTests.children_first
 #print axioms FrontierResearch.StageTests.children_controls
+#print axioms FrontierResearch.StageTests.proper_full
+#print axioms FrontierResearch.StageTests.proper_split
+#print axioms FrontierResearch.StageTests.proper_least
+#print axioms FrontierResearch.StageTests.proper_all
+#print axioms FrontierResearch.StageTests.proper_site
+#print axioms FrontierResearch.StageTests.proper_union
+#print axioms FrontierResearch.StageTests.proper_disjunction
+#print axioms FrontierResearch.StageTests.proper_occurrence
+#print axioms FrontierResearch.StageTests.proper_mirror
+#print axioms FrontierResearch.StageTests.proper_escape
+#print axioms FrontierResearch.StageTests.proper_unrestricted
+#print axioms FrontierResearch.StageTests.proper_controls
