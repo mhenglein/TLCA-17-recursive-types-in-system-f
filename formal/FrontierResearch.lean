@@ -1,3 +1,4 @@
+import FrontierResearch.SuccessorStep.Results
 import FrontierResearch.FiniteExceptions.Controls
 import FrontierResearch.EmptyPath.Results
 import FrontierResearch.NestedChoices.Controls
@@ -4148,5 +4149,55 @@ open FiniteExceptions in
 theorem finite_sharp (t) :
     notices (G t) FiniteExceptions.probe ∧ Reach 0 true (G t) FiniteExceptions.probe :=
   FiniteExceptions.sharp t
+
+open SuccessorStep FiniteSpecialisation.Relative in
+theorem successor_full {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (l : Algebra.Law t e r) :
+    SuccessorStep.Pattern t (encoded e (CarrierAmplification.Full.decode t r)) :=
+  SuccessorStep.full o c h l
+
+open SuccessorStep FiniteSpecialisation.Relative in
+theorem successor_split {t e r} (a : Embeds 0 (T t) t e r) :
+    (J baseline t).holds (encoded e r) ∧ ¬ (J (filtered (encoded e r)) t).holds (encoded e r) ∧
+    SuccessorStep.Reach (encoded e r) true t (encoded e r) ∧
+    ∀ x, sub x (encoded e r) → finite x → (J (filtered (encoded e r)) t).holds x :=
+  SuccessorStep.splitPattern a
+
+open SuccessorStep in
+theorem successor_legal (v t) :
+    (handler (filtered v) (J (filtered v) t) answer).holds (SuccessorStep.step v) :=
+  SuccessorStep.legal v t
+
+open SuccessorStep in
+theorem successor_observe {v t f σ C} (h : SuccessorStep.cut v t f σ C) :
+    (∀ i, Observe (trial i) 0 true t f) ∧
+    ∃ y, Observe y 0 true t f ∧ sub y v ∧ ¬ C.holds y :=
+  ⟨allTrials h,joinCut h _ (.inl rfl)⟩
+
+open SuccessorStep in
+theorem successor_unchanged {i t f} (d : misses i t f) (σ v) :
+    (SuccessorStep.interp baseline t σ).holds f ↔ (SuccessorStep.interp (filtered v) t σ).holds f :=
+  SuccessorStep.unchanged d σ v
+
+open SuccessorStep in
+theorem successor_finite {f} (h : finite f) (t σ v) :
+    (SuccessorStep.interp baseline t σ).holds f ↔ (SuccessorStep.interp (filtered v) t σ).holds f :=
+  finiteSame h t σ v
+
+open SuccessorStep in
+theorem successor_iterator {t v} (h : SuccessorStep.Pattern t v) :
+    ¬ (iteratorStep (filtered v) answer).holds (bare v) :=
+  withoutFirst h
+
+open SuccessorStep FiniteSpecialisation in
+theorem successor_controls :
+    (∀ x, call (closed Joint.decode) (call (closed Joint.make) x) = x) ∧
+    (∀ x, call (closed Binary.decode) (call (closed Binary.make) x) = x) ∧
+    Conv Joint.lhs Joint.rhs ∧ Conv Binary.lhs Binary.rhs :=
+  SuccessorStep.controls
+
+open SuccessorStep in
+theorem successor_boundary : SuccessorStep.Pattern Small.shape Small.value :=
+  Small.samePattern
 
 end FrontierResearch.StageTests

@@ -616,3 +616,12 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.finite_towers
 #print axioms FrontierResearch.StageTests.finite_controls
 #print axioms FrontierResearch.StageTests.finite_sharp
+#print axioms FrontierResearch.StageTests.successor_full
+#print axioms FrontierResearch.StageTests.successor_split
+#print axioms FrontierResearch.StageTests.successor_legal
+#print axioms FrontierResearch.StageTests.successor_observe
+#print axioms FrontierResearch.StageTests.successor_unchanged
+#print axioms FrontierResearch.StageTests.successor_finite
+#print axioms FrontierResearch.StageTests.successor_iterator
+#print axioms FrontierResearch.StageTests.successor_controls
+#print axioms FrontierResearch.StageTests.successor_boundary
