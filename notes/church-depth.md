@@ -31,3 +31,25 @@ isolate the extra use a general impossibility proof would need.
 In particular, equality on this family alone gives no equation on
 an arbitrary free variable. Recheck the source rule, ask for an
 independent read, audit all declarations, replay and reproduce.
+
+## Stronger test before inverting the encoder
+
+The selected sequence has a second input at every fork. A split
+could try a different output. Test the [same constructor with any
+decoder](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/108#issuecomment-7715996123).
+There is a free choice of the last return address. Indeed `putAt`
+already works at every address. The part that should be determined
+is the *rest* of the output.
+
+Invert the action with one event for each child. Charge the original
+child itself, then read its type demand and term demand separately
+and add these over the finite bag. The child fixes the result of
+extracting it. Codomains and binders keep the direction of this
+property. Each domain reverses the direction after lifting the
+property to bags. Check all four reversals. For the outermost
+application, one input should force exactly one argument request.
+Stop if an additional demand or another choice survives that calculation.
+If it succeeds, vary the input while preserving both totals and keeping
+the last return address fixed. Check whether every trace sequence fails
+uniqueness, including those with different decoders. This test depends
+on the actual encoder syntax. It leaves arbitrary constructors open.

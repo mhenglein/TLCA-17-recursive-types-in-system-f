@@ -56,8 +56,9 @@ theorem changed (t : Nat) (b : Entry) (u : b.requests ≠ 0) :
     (recoverPair (recoverN h))
   exact u (by simpa only [Entry.out,endAt,Slot.left,Slot.right] using k)
 
-theorem redistribute (t : Nat) (b : Entry) :
-    table forest enc (advance t b).out (single (shifted t b)) := by
+theorem otherAt (t : Nat) (b : Entry) (out : Node) :
+    table forest enc (pack forest out (source t b.body) (b.requests + b.requests))
+      (single (shifted t b)) := by
   have u : child forest (fun _ => True) (endAt forest 0 b.body) b.body 0 :=
     ⟨rfl,trivial⟩
   have v : child forest (fun _ => True)
@@ -65,11 +66,11 @@ theorem redistribute (t : Nat) (b : Entry) :
     ⟨rfl,trivial⟩
   have a := wrap (forkAt t u v)
   rw [zeroAdd] at a
-  exact putAt a (source t b.out) (Bag Node) (empty _ _) (empty _ _)
+  exact putAt a out (Bag Node) (empty _ _) (empty _ _)
 
 theorem collision (n) : ∃ p, source (level n) (output n) ≠ p ∧
     table forest enc (output (n+1)) (single p) :=
-  ⟨_,changed (level n) (line n) (occupied n),redistribute _ _⟩
+  ⟨_,changed (level n) (line n) (occupied n),otherAt _ _ (source (level n) (output n))⟩
 
 theorem notStrict (n) : ¬ Strict enc dec (source (level n) (output n)) (output (n+1)) := by
   intro h
