@@ -4234,6 +4234,54 @@
       "reviews": [
         "reviews/arbitrary-carrier.md"
       ]
+    },
+    {
+      "id": "A104",
+      "title": "Change one universal choice in the continuation split",
+      "status": "completed",
+      "path": "research/approaches/A104.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Does the exact test for arbitrary first maps exclude the remaining mixed negative binders?",
+      "depends_on": [
+        "C059",
+        "C070",
+        "C099"
+      ],
+      "evidence": [
+        "notes/carrier-amplification.md"
+      ],
+      "reviews": [
+        "reviews/carrier-amplification.md"
+      ]
+    },
+    {
+      "id": "C100",
+      "title": "The full H law forces exact predicate tests and a negative binder of a restricted form",
+      "status": "established",
+      "path": "research/claims/C100.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Does the exact test for arbitrary first maps exclude the remaining mixed negative binders?",
+      "depends_on": [
+        "A104",
+        "C031",
+        "C059",
+        "C062",
+        "C070"
+      ],
+      "evidence": [
+        "notes/carrier-amplification.md",
+        "formal/FrontierResearch/CarrierAmplification/Slot.lean",
+        "formal/FrontierResearch/CarrierAmplification/Union.lean",
+        "formal/FrontierResearch/CarrierAmplification/Deletion.lean",
+        "formal/FrontierResearch/CarrierAmplification/Operations.lean",
+        "formal/FrontierResearch/CarrierAmplification/Change.lean",
+        "formal/FrontierResearch/CarrierAmplification/Full.lean",
+        "formal/FrontierResearch/CarrierAmplification/Controls.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/carrier-amplification.md"
+      ]
     }
   ]
 }

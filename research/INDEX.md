@@ -414,6 +414,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can a sound policy prevent the prescribed omission inside the carrier for every representation?
 
+- [A104: Change one universal choice in the continuation split](../research/approaches/A104.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Does the exact test for arbitrary first maps exclude the remaining mixed negative binders?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -803,6 +807,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C099: The full rule requires proper subpredicates covering any countable sequence](../research/claims/C099.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can a sound policy prevent the prescribed omission inside the carrier for every representation?
+
+- [C100: The full H law forces exact predicate tests and a negative binder of a restricted form](../research/claims/C100.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Does the exact test for arbitrary first maps exclude the remaining mixed negative binders?
 
 ## Experiments
 

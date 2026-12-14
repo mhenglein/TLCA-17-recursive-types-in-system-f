@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[The full law for a positive continuation body H forces two tests at one binder](research/claims/C100.md).** The [Lean implication](formal/FrontierResearch/CarrierAmplification/Full.lean) applies to arbitrary finite T, including proper closed subtrees. One negative universal must accept more than first-order operations on its variable. [The two-tag test](notes/carrier-amplification.md#one-graph-for-an-arbitrary-union) also applies where this syntactic restriction gives no contradiction.
+
 **[One answer predicate tests any representation](research/claims/C099.md).** Under the stated substitution policy, full P requires an allowed subpredicate containing any countable sequence and omitting its actual parent. [Iteration permits outsiders](notes/arbitrary-carrier.md#actual-controls-and-a-failed-converse). The Joint policy defeats every countable bound even on inside choices. How can one prevent the specific omission at arbitrary carriers?
 
 **The retraction test succeeds.** The [short paper](output/pdf/open-retractions.pdf) proves mutual retractions without isomorphism. [C046](research/claims/C046.md) gives open cases on a single type, [C047](research/claims/C047.md) refutes three conjectures, [C048](research/claims/C048.md) gives two reader retractions, and [C049](research/claims/C049.md) gives unrestricted shared pairing. The general question is still open.

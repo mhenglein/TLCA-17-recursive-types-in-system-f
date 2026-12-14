@@ -6,6 +6,8 @@
 
 For the reader P(X) = ∀Z.Z→X proposed by [Régnier and Urzyczyn](https://arxiv.org/abs/cs/0212005), one type supports both input recovery and iteration with the same constructor. **Lean now rules out full recursion for every constructor on that type.** [The exact statement](research/claims/C097.md) leaves other types open. The [proof map](notes/filtered-pairs.md) explains why testing one input twice works.
 
+For the [positive body H](research/claims/C100.md), Lean rules out every finite type whose negative universal binders pass a syntactic check. The proof [tests two fresh types](notes/carrier-amplification.md#the-exact-request) and allows arbitrary closed subtypes. Mixed binders still leave possible representations.
+
 At [any proposed representation](research/claims/C099.md), full recursion for this reader requires a permitted predicate inside the carrier that contains every child in a countable sequence and omits their parent. The [Lean proof](formal/FrontierResearch/ArbitraryCarrier/Countable.lean) also shows what iteration alone requires. [Both examples](notes/arbitrary-carrier.md#actual-controls-and-a-failed-converse) separate the tests.
 
 The proposed retraction test has a positive answer. Two closed constructions disprove the implication from mutual polymorphic retractions to isomorphism. [Short paper (PDF)](output/pdf/open-retractions.pdf) · [LaTeX](paper/open-retractions.tex) · [Review](reviews/retractions.md) · [Checks](results/retractions.md)
