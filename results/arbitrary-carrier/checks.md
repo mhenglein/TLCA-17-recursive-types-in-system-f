@@ -157,3 +157,30 @@ bd89acc18de9106c9d594544b2f822905d9a49b445312aa9bb34727074753876  formal/Frontie
 bf5bef2d509108817bb11679ae274571934d2640ec82d8aae97430650fbb95b6  formal/FrontierResearch/IteratorSection/Single.lean
 5775364943657bc00cc050f53b7743528378f2a3bd21c526d5439b3afd9de1b8  formal/FrontierResearch/IteratorSection/Union.lean
 ```
+
+## One row and all single deletions
+
+[C105](../../research/claims/C105.md) · [Review](../../reviews/continuum-requests.md) · formal commit `bf9a8983b94ef4fef36181efd2dae440f63bf817`. Same pinned distribution and one thread.
+
+    (cd formal && lake build +FrontierResearch.ContinuumRequests.Field)
+    (cd formal && lake env leanchecker --fresh FrontierResearch.ContinuumRequests.Field)
+    (cd formal && lake build +FrontierResearch)
+    (cd formal && lake env lean -j1 AxiomAudit.lean)
+    ./formal/check.sh
+
+The targeted commands passed on the proof tree before trailing blank line cleanup. The first build reported 326 jobs. The four powerset exports use propext, Classical.choice and Quot.sound. The combined check on the commit passed the 476-declaration inventory, kernel replay and fresh replay of root and all imports.
+
+```
+fdb8daac8f299f07fd959190c45165401b622793e3fe658de6356789dadf0520  formal/FrontierResearch/ContinuumRequests/Boundary.lean
+dc2ab6b6b765f2295e3a43fdd20cf635abe0761cc5d9e6954536f1493aa74afa  formal/FrontierResearch/ContinuumRequests/Controls.lean
+ae07f9bcce921d4f620da81b51a5249d8381b29d942185714beadeecde6a68f9  formal/FrontierResearch/ContinuumRequests/Counting.lean
+88367a572f9c61b3e2ef2e2eabcc7f6c6aa9a52ea5eab929c5cc0ff3603534d2  formal/FrontierResearch/ContinuumRequests/Field.lean
+1eaf8301d8783223889dc221691052fb886aafeade3aa233776a3e405f4fde2a  formal/FrontierResearch/ContinuumRequests/Handler.lean
+870b670dcfa12a19ba16f9f227e2a09a8ce67fd8c516f6a29d0589ef9db1e42f  formal/FrontierResearch/ContinuumRequests/Menu.lean
+21861b4ce4e6f2a5da92d5ac3363a5f78c5e60a8c9c8d983eae1aa4447e3e996  formal/FrontierResearch/ContinuumRequests/Projection.lean
+7ea0e22ed8c6179321db18755c83cd483c053f59ea429edafa084e1a6f3a482e  formal/FrontierResearch/ContinuumRequests/Relation.lean
+3f4e09d038887d13a1d6d2fa1d13d78888836e8fdae1cc81d981af0be6a2afe6  formal/FrontierResearch/ContinuumRequests/Request.lean
+3c8608364cf538b8bfdc88c21d23c4d3a3731f28dbf202fa51f3f14387c0058a  formal/FrontierResearch/ContinuumRequests/Transfer.lean
+e2680e0ce9973ecfe76b4287933b1340be0566730cab01132b8f30a96ff10969  formal/FrontierResearch/ContinuumRequests/Trial.lean
+b5c7c14a04b4ad29377efa5bb8e0799a687cb3adda2a9002064700dd0cee1321  formal/FrontierResearch/ContinuumRequests/Witness.lean
+```

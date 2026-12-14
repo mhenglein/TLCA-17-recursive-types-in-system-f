@@ -4470,6 +4470,56 @@
       "reviews": [
         "reviews/iterator-section.md"
       ]
+    },
+    {
+      "id": "A109",
+      "title": "Count possible observations after fixing only the outer spine",
+      "status": "completed",
+      "path": "research/approaches/A109.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the first map remove hidden choices that still admit every reader?",
+      "depends_on": [
+        "C100",
+        "C103"
+      ],
+      "evidence": [
+        "notes/continuum-requests.md"
+      ],
+      "reviews": [
+        "reviews/continuum-requests.md"
+      ]
+    },
+    {
+      "id": "C105",
+      "title": "One test separates a powerset of deletions at every possible H split",
+      "status": "established",
+      "path": "research/claims/C105.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Can the first map remove hidden choices that still admit every reader?",
+      "depends_on": [
+        "A109",
+        "C100",
+        "C103"
+      ],
+      "evidence": [
+        "notes/continuum-requests.md",
+        "formal/FrontierResearch/ContinuumRequests/Relation.lean",
+        "formal/FrontierResearch/ContinuumRequests/Request.lean",
+        "formal/FrontierResearch/ContinuumRequests/Menu.lean",
+        "formal/FrontierResearch/ContinuumRequests/Handler.lean",
+        "formal/FrontierResearch/ContinuumRequests/Trial.lean",
+        "formal/FrontierResearch/ContinuumRequests/Witness.lean",
+        "formal/FrontierResearch/ContinuumRequests/Counting.lean",
+        "formal/FrontierResearch/ContinuumRequests/Projection.lean",
+        "formal/FrontierResearch/ContinuumRequests/Transfer.lean",
+        "formal/FrontierResearch/ContinuumRequests/Boundary.lean",
+        "formal/FrontierResearch/ContinuumRequests/Controls.lean",
+        "formal/FrontierResearch/ContinuumRequests/Field.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/continuum-requests.md"
+      ]
     }
   ]
 }

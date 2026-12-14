@@ -434,6 +434,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-ARBITRARY
   - Next: Can one force a collision when the encoder can change the algebra before observing the child?
 
+- [A109: Count possible observations after fixing only the outer spine](../research/approaches/A109.md) (completed)
+  - Owner: 17-ARBITRARY
+  - Next: Can the first map remove hidden choices that still admit every reader?
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -843,6 +847,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C104: One decoder recovers mixed layers and a raw cycle but loses admissible requests](../research/claims/C104.md) (established)
   - Owner: 17-ARBITRARY
   - Next: Can one force a collision when the encoder can change the algebra before observing the child?
+
+- [C105: One test separates a powerset of deletions at every possible H split](../research/claims/C105.md) (established)
+  - Owner: 17-ARBITRARY
+  - Next: Can the first map remove hidden choices that still admit every reader?
 
 ## Experiments
 

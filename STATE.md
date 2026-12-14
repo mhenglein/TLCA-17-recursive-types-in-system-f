@@ -2,7 +2,9 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
-**[Two different binders beyond arbitrary simple orders are necessary at H](research/claims/C103.md).** One is negative, the other positive away from the result path. This strengthens [C100](research/claims/C100.md) and [C101](research/claims/C101.md) without restricting proper closed subtrees. The [staged query](notes/staged-requests.md#the-time-of-the-witness) requires one predicate for every later stage. How can one treat an argument Y→Z into the bound variable Z when the outer Y can already have the predicate being tested?
+**[Two different binders beyond arbitrary simple orders are necessary at H](research/claims/C103.md).** One is negative, the other positive away from the result path. This strengthens [C100](research/claims/C100.md) and [C101](research/claims/C101.md) without restricting proper closed subtrees. The [staged query](notes/staged-requests.md#the-time-of-the-witness) requires one predicate for every later stage.
+
+**[One test detects a powerset of deletions](research/claims/C105.md).** This treats domains such as A→Z, P Z and Bool→Z when A is fixed on the outer result path. An [extra field shared by Joint and Binary](notes/continuum-requests.md#controls-and-the-remaining-obstruction) defeats the same argument. Can the first map remove hidden choices that still admit every reader?
 
 **[The iterator simulates the two-tag query](research/claims/C102.md).** At every carrier with a section for the iterator, including Joint.N, a typed encoder passes the union observation for every menu. The [first map](notes/iterator-section.md#just-one-choice) can still fail even with one permitted predicate. No decoder works for this encoder.
 
