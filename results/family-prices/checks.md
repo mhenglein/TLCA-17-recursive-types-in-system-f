@@ -61,3 +61,14 @@ HLevels, FamilyTraces and FamilyPrices passed with 596, 193, 200,
 module passed `lake env leanchecker --fresh FpJoint`. The combined
 test used the audit at the proof revision. Shared import files and
 audit inventories were unchanged.
+
+## Repository checks
+
+At records commit `2b3a8cea809c5298adce2f4a3c25fad8577bfb0d`,
+with unchanged formal tree `fa40d45e15ef0b26874468dd72d144f4cbe28a96`,
+a clean clone passed all 35 workflow tests and E001 through E004
+with 43, 84, 63 and 190 checks respectively. Clean reproduction
+passed on the installed runtimes. Its optional formal field is
+`NOT_RUN`. The Lean checks above run separately and include these
+unregistered modules. The four experiments are independent of the
+proof.
