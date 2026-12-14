@@ -66,7 +66,8 @@ Here are the precise graph operations used below.
   `name (large a)`, functions from accessible trees to accessible trees.
 * The record [pair(w,x)](../formal/FrontierResearch/PairedProbes/Record.lean)
   is nonzero and injective in w,x. Fix the closed marker type
-  M = mark(large a,0), different from T. For each i ≥ 2 use the
+  M = mark(large a,0), different from T because the
+  [stamp](../formal/FrontierResearch/Layered/Probe.lean) is an arrow. For each i ≥ 2 use the
   [trial](../formal/FrontierResearch/CombinedCalls/Calls.lean) indexed
   by i−2 with marker number 0. Its upper graph Uᵢ, applied to a type
   argument, gives 0 unless both the lower index is i and the structural
@@ -267,6 +268,20 @@ Cofinal.fire and Cofinal.runs. This contradicts membership of the
 output in S. This last calculation does not depend on the length
 of the input context. The same argument works one J at a time.
 
+[PairedRange.miss](../formal/FrontierResearch/PairedRange/Slots.lean)
+checks the comparison for an arbitrary finite term context. Put J at
+type index zero by renaming, lifting across local binders. Give A a
+positive index. This permutation is on variables, not tags. It renames
+the two predicate assignments and tags together, so it preserves
+typing, the ordinary judgments and evaluation by structural induction.
+In the file, Slot.toOld records exactly the totality proved from row
+i−1. The lower part of each special child is covered by Slot.silent.
+The [controls](../formal/FrontierResearch/PairedRange/Controls.lean)
+put W itself at an old handler type. A local package call still cannot
+copy W at J. Moving that single handler entry to H J allows the
+variable to copy W directly. The latter context passes ordinary
+typing and fails the extra entry restriction.
+
 ## Justifying the induction on tests
 
 Regard the free type names as inert atoms and the term parameters as
@@ -436,9 +451,10 @@ which made its own choices at κ. A literal instance is allowed.
 The existing Lean proofs cover graph operations and conversion
 soundness, ordinary lower typing, rigidity, the trial calculations,
 the extra predicate typing and transfer lemmas, and the signal
-calculation. The binary relation, termination proof, context
-extension and atomic induction in this note are new proof obligations
-outside those Lean statements. This argument concerns the joint
+calculation. The extension of the lower comparison to many slots is
+also checked as stated above. The binary relation, permission proof,
+termination argument, use of the row to obtain totality, and atomic
+induction remain ordinary arguments. This argument concerns the joint
 carrier only. Its list of input heads comes from Q, L and K. In a
 different carrier a new input may itself supply an arbitrary handler
 at the late type. No proof here excludes that case.
