@@ -2,6 +2,8 @@
 
 **[Every constructor at Joint.N fails the full P law](research/claims/C097.md).** [The Lean proof](formal/FrontierResearch/FilteredPairs/Admission.lean) allows any closed recursor. [The paper](output/pdf/joint-carrier.pdf) includes one constructor on this same type supporting recovery and iteration. Other representations remain open.
 
+**[One replacement restores both control decoders](research/claims/C115.md).** At matching types, every admissible replacement of deleted arguments must still lose the C113 observation. At the two unequal types in C114 one rule restores it at every positive width. Can a successful decoding require information absent from every admissible replacement?
+
 **[A captured identity can carry the loss all the way to zero](research/claims/C114.md).** One genuine split H(B) ≤ T with B ≠ T reproduces the entire C113 contrast at every required height. Another decoder for the same encoder keeps the original answer for positive widths. Can the matching types in H(T) ≤ T force preservation for some other choice of what replaces the deleted arguments?
 
 **[An intervention at T changes a whole sequence of decoder observations](research/claims/C113.md).** Use the same arguments down to height zero. One open transformation acts as identity on each short interval separately. With it inserted once, typing forces bottom at the end. Without it the split forces a nonempty code. [Both recovery examples](notes/erased-arguments.md#test-with-recovery-and-iteration) also lose a direct remote read. Can the actual decoder lose the sequence of one-level reads for every width?

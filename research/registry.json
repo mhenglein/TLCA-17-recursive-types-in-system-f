@@ -5002,6 +5002,53 @@
       "reviews": [
         "reviews/captured-identity.md"
       ]
+    },
+    {
+      "id": "A119",
+      "title": "Restore admissible values at erased arguments",
+      "status": "completed",
+      "path": "research/approaches/A119.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Which information in a successful decoding is absent from every admissible replacement?",
+      "depends_on": [
+        "C114"
+      ],
+      "evidence": [
+        "notes/replacement-values.md"
+      ],
+      "reviews": [
+        "reviews/replacement-values.md"
+      ]
+    },
+    {
+      "id": "C115",
+      "title": "All admissible replacements force loss at matching types and one restores both controls",
+      "status": "established",
+      "path": "research/claims/C115.md",
+      "owner": "17-ARBITRARY",
+      "next_step": "Which information in a successful decoding is absent from every admissible replacement?",
+      "depends_on": [
+        "A119",
+        "C113",
+        "C114",
+        "C100"
+      ],
+      "evidence": [
+        "notes/replacement-values.md",
+        "formal/FrontierResearch/ReplacementValues/Agreement.lean",
+        "formal/FrontierResearch/ReplacementValues/Delay.lean",
+        "formal/FrontierResearch/ReplacementValues/Operator.lean",
+        "formal/FrontierResearch/ReplacementValues/Pad.lean",
+        "formal/FrontierResearch/ReplacementValues/Pair.lean",
+        "formal/FrontierResearch/ReplacementValues/Probe.lean",
+        "formal/FrontierResearch/ReplacementValues/Restore.lean",
+        "formal/FrontierResearch/ReplacementValues/Result.lean",
+        "formal/FrontierResearch/ReplacementValues/Transfer.lean",
+        "results/arbitrary-carrier/checks.md"
+      ],
+      "reviews": [
+        "reviews/replacement-values.md"
+      ]
     }
   ]
 }
