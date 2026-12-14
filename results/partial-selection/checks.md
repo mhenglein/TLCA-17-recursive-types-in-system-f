@@ -33,3 +33,10 @@ The fourteen audits checked 4,315 declarations in 259 modules.
 The fresh replay of the combined import with the default library
 passed. This build used incremental dependencies. The standalone
 check above built its dependencies from source.
+
+**Research PASS.** A clean clone of 667133dd40bb59dcebd5600338a02e48baccedef
+passed both research commands, including 35 tests, E001 to E004
+with 43, 84, 63 and 190 checks, and reproduction in a fresh checkout.
+The optional formal step in the research command was NOT RUN.
+The proof checks ran separately. This final record and the review
+addendum change no Lean source or replay script.

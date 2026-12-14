@@ -74,3 +74,12 @@ positive universal binders in its arguments. The signed exclusion
 for V supplies no conclusion about D(R) ≤ R. The only established
 escape direction is from each displayed type into a hypothetical
 upper tower. Neither claim precludes a tower embedding in the type.
+
+## Cross-check of the final proof
+
+A second independent read at ca08ac0 checked the remaining five
+modules. It confirmed the polarity calculation on empty paths,
+the unit price with uncharged support, both sum comparisons at
+every integer cost, and the two separate height cases in the
+final witness. The conclusion about towers always requires the
+upper base T to satisfy T ≤ M.
