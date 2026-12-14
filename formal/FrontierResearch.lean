@@ -1,3 +1,4 @@
+import FrontierResearch.BinderPrices.Results
 import FrontierResearch.PairedTraces.Survive
 import FrontierResearch.AddressPrices.Results
 import FrontierResearch.TraceRelabeling.Result
@@ -3852,5 +3853,51 @@ open PairedTraces TraceRelabeling ExactResources FiniteSpecialisation in
 theorem paired_packages (w : Web) :
     PairedTraces.carries w Joint.make Joint.decode ∧ PairedTraces.carries w Binary.make Binary.decode :=
   PairedTraces.packages w
+
+open BinderPrices ExactResources TraceRelabeling FiniteSpecialisation.Relative in
+theorem binder_transport {w : Web} {s t e d p q} (h : Embeds 0 s t e d) (a : ExactResources.trace w e d p q)
+    (m : ChargedTests.Rates w) (r : Int) : BinderPrices.test m s p r ↔ BinderPrices.test m t q r :=
+  BinderPrices.transport h a m r
+
+open BinderPrices ExactResources TraceRelabeling FiniteSpecialisation.Relative in
+theorem binder_profiles {w : Web} {s t e d p q} (a : Embeds 0 s t e d) (v : ExactResources.trace w e d p q)
+    (h : rigid w s p) (r : Profile w) : BinderPrices.count r s p = BinderPrices.count r t q :=
+  BinderPrices.preserve a v h r
+
+open BinderPrices ExactResources TraceRelabeling FiniteSpecialisation.Relative in
+theorem binder_stages (w : Web) {t e d} (h : Embeds 0 (T t) t e d) : necessary w t e d :=
+  BinderPrices.stages w h
+
+open BinderPrices ExactResources TraceRelabeling FiniteSpecialisation.Relative in
+theorem binder_full (w : Web) {t e r} (o : Ty.ok 0 t) (c : Has 0 [] e (.arr (T t) t))
+    (h : Has 0 [] r (Interaction.recursion t (T a))) (law : Algebra.Law t e r) :
+    necessary w t e (CarrierAmplification.Full.decode t r) :=
+  BinderPrices.full w o c h law
+
+open BinderPrices ExactResources TraceRelabeling FiniteSpecialisation.Relative in
+theorem binder_many {w : Web} {c f} (s : Embeds 0 (T Jty) Jty c f)
+    {g : w.D → w.D} (v : ∀ p, ExactResources.trace w c f p (g p)) (u z) (l : List (Entry w))
+    (d : (l.map Entry.k).Nodup) (a : ∀ i ∈ l, i.x ≠ i.y) :
+    l.length ≤ (locations w (run w g (initial w u z Jty) l)).length :=
+  BinderPrices.many s v u z l d a
+
+open BinderPrices ExactResources TraceRelabeling FiniteSpecialisation.Relative in
+theorem binder_three {w : Web} {k i l u : w.L} (d : [k,i,l].Nodup) {x y} (n : x ≠ y)
+    {c f} (s : Embeds 0 (T Jty) Jty c f) (p r a b z) :
+    ¬ ExactResources.trace w c f (demand w k i l u x y)
+      (endAt w (single (ask w p a) + single (ask w r b)) z) :=
+  BinderPrices.excluded d n s p r a b z
+
+open BinderPrices ExactResources TraceRelabeling FiniteSpecialisation.Relative in
+theorem binder_initial {w : Web} (r : Profile w) (k u x y i z a b) :
+    BinderPrices.count r (T Jty) (AddressPrices.source w k u x y (start w (single i) z)) =
+    BinderPrices.count r Jty (TraceRelabeling.output w (single k) (single u) x y (single i) z a b) :=
+  BinderPrices.initialFields r k u x y i z a b
+
+open BinderPrices ExactResources FiniteSpecialisation in
+theorem binder_packages (w : Web) :
+    BinderPrices.carries w (Joint.P Joint.N) Joint.N Joint.make Joint.decode ∧
+    BinderPrices.carries w (Binary.F Binary.N) Binary.N Binary.make Binary.decode :=
+  BinderPrices.packages w
 
 end FrontierResearch.StageTests

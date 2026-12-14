@@ -563,3 +563,11 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.paired_unary
 #print axioms FrontierResearch.StageTests.paired_full
 #print axioms FrontierResearch.StageTests.paired_packages
+#print axioms FrontierResearch.StageTests.binder_transport
+#print axioms FrontierResearch.StageTests.binder_profiles
+#print axioms FrontierResearch.StageTests.binder_stages
+#print axioms FrontierResearch.StageTests.binder_full
+#print axioms FrontierResearch.StageTests.binder_many
+#print axioms FrontierResearch.StageTests.binder_three
+#print axioms FrontierResearch.StageTests.binder_initial
+#print axioms FrontierResearch.StageTests.binder_packages
