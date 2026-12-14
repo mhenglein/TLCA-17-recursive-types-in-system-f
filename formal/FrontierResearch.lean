@@ -1,3 +1,4 @@
+import FrontierResearch.ContinuumRequests.Field
 import FrontierResearch.IteratorSection.Controls
 import FrontierResearch.LayerRecovery.Signal
 import FrontierResearch.StagedRequests.Controls
@@ -3214,5 +3215,31 @@ theorem joint_section :
     (∀ d, ¬ Embeds 0 (T N) N actual d) ∧ Conv testD (.var 0) ∧
     Conv FiniteSpecialisation.Joint.lhs FiniteSpecialisation.Joint.rhs :=
   IteratorSection.control
+
+open ContinuumRequests FiniteSpecialisation.Relative in
+theorem powerset_sensitivity {n e d} (h : Embeds 0 (T n) n e d) :
+    ¬ holds (policy e) n initial (encode e (query (Growth.letter 0))) ∧
+    ∀ s, holds (small (policy e) (Growth.letter 1) s) n initial
+      (encode e (query (Growth.letter 0))) :=
+  sensitive h
+
+open ContinuumRequests FiniteSpecialisation.Relative in
+theorem powerset_obstruction {n e d} (h : Embeds 0 (T n) n e d) : ¬ easy n :=
+  obstruction h
+
+open ContinuumRequests FiniteSpecialisation.Relative in
+theorem powerset_full {n : Ty} {c r} (o : n.ok 0) (g : easy n)
+    (hc : Has 0 [] c (.arr (T n) n)) (hr : Has 0 [] r (Interaction.recursion n (T a))) :
+    ¬ Algebra.Law n c r :=
+  ContinuumRequests.exclusion o g hc hr
+
+open ContinuumRequests FiniteSpecialisation in
+theorem powerset_fields {W σ s r} (u : free W) (v : (s : Palette) r) :
+    good Field.store ∧
+    (holds W (Joint.L a) (extendAt 0 (full s) σ) Field.store ∧
+      ¬ holds W (Joint.L a) (extendAt 0 (minus s r) σ) Field.store) ∧
+    (holds W (Binary.L a) (extendAt 0 (full s) σ) Field.store ∧
+      ¬ holds W (Binary.L a) (extendAt 0 (minus s r) σ) Field.store) :=
+  Field.both u v
 
 end FrontierResearch.StageTests

@@ -471,3 +471,7 @@ import FrontierResearch
 #print axioms FrontierResearch.StageTests.iterator_simulation
 #print axioms FrontierResearch.StageTests.iterator_gaps
 #print axioms FrontierResearch.StageTests.joint_section
+#print axioms FrontierResearch.StageTests.powerset_sensitivity
+#print axioms FrontierResearch.StageTests.powerset_obstruction
+#print axioms FrontierResearch.StageTests.powerset_full
+#print axioms FrontierResearch.StageTests.powerset_fields
