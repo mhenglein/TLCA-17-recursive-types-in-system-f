@@ -2,9 +2,9 @@
 
 **Research draft, 15 December 2026.** [Descent](cert/Descent.md) now proves `noRetraction` and `noLaw` for every closed System F type S and all closed maps of the displayed types. For Z(S) = ∀A.(S→A)→A there is no open βη left inverse to an encoding into S. The argument uses witnessed lengths. It does not require the unproved `TraceChains` in [the earlier conditional proof](cert/Bridge.md). [Boundary](cert/Boundary.md) checks the signature and controls. See [the argument](../../notes/trace-replay-117.md), [earlier review](Review.md), [parity sketch](../../notes/global-parity.md) and [problem](../../research/problem.md).
 
-This is a candidate obstruction for the whole positive language. The separate strictly positive P question remains open. [Parameter](cert/Parameter.md) and [Shared](cert/Shared.md) test a shared extra assumption z : ∀X.X. See [the scope and evidence](../../notes/trace-replay-117.md#scope-of-the-source-rule). Independent review of the whole argument is pending. No final TLCA claim or release.
+This is a candidate obstruction for the whole positive language. The separate strictly positive P question remains open. [Parameter](cert/Parameter.md) and [Shared](cert/Shared.md) test a shared extra assumption z : ∀X.X. See [the scope and evidence](../../notes/trace-replay-117.md#scope-of-the-source-rule). See the [review record](../../notes/trace-replay-117.md#evidence-and-open-review) for scope and remaining checks. No final TLCA claim or release.
 
-The supplied [seven-page review PDF](paper/TLCA17.pdf) and [editable LaTeX input](paper/TLCA17.md) are a snapshot, with the original review label and credit. That historical paper only describes the conditional approach. The [exploration rules](../../AGENTS.md) remain in effect. No additions to the formal library or paper series, no PDF build and no release. The fenced sources are inputs for a scratch check.
+**Read the [current proof outline](../../notes/trace-replay-117.md#the-direct-argument) first.** The supplied [seven-page review PDF](paper/TLCA17.pdf) and [editable LaTeX input](paper/TLCA17.md) are a snapshot, with the original review label and credit. That historical paper only describes the conditional approach. The [exploration rules](../../AGENTS.md) remain in effect. No additions to the formal library or paper series, no PDF build and no release. The fenced sources are inputs for a scratch check.
 
 ## Reproduce the checkpoint
 
@@ -41,7 +41,7 @@ The checker creates a fresh temporary directory, extracts the pinned sources fro
 
 ## Suffix comparison
 
-[Shadow](cert/Shadow.md) gives a second typing on the same execution. [Ages](cert/Ages.md) discharges its timing premise for every previous pass boundary. [Odd](cert/Odd.md) combines these comparisons and the full-prefix tree with the all-one test for base oddness. The current entry point is `Cut17.Numbered.Shadow.fromEquation`. See the [positive and negative controls](cert/SuffixTests.md) and [scope of the result](../../notes/trace-replay-117.md#omitted-choices-and-the-all-one-test). The link to strict heights and containment chains remains open.
+[Shadow](cert/Shadow.md) gives a second typing on the same execution. [Ages](cert/Ages.md) discharges its timing premise for every previous pass boundary. [Odd](cert/Odd.md) combines these comparisons and the full-prefix tree with the all-one test for base oddness. The current entry point is `Cut17.Numbered.Shadow.fromEquation`. See the [positive and negative controls](cert/SuffixTests.md) and [scope of the result](../../notes/trace-replay-117.md#omitted-choices-and-the-all-one-test). The next section connects this result to strict growth of witnessed lengths.
 
 ## Choice paths and components
 
