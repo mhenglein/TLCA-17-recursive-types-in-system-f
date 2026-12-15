@@ -63,16 +63,20 @@ Now choose the actual constructor and one way to use it.
 
 Equation (1) is the full G law for C,R on a free q and k.
 At the displayed constant child, the tag reduces to λd o.π t d o.
-The step for π returns this tag. Thus π (w t) = π t on a free t,
-and **π (wⁿ (E b)) = b** for every n ≥ 0 with the same π. For n > 0
+Here q[B] calls its handler once, so the step for π returns this tag.
+Thus π (w t) = π t on a free t. With this same π we have
+**π (wⁿ (E b)) = b** for every n ≥ 0. For n > 0
 these are actual C outputs. The constant choice b₀ in C would lose
 the field. No definition uses itself.
 
 ## Test any proposed common target
 
 In the [numerical model](global-map-test.md#a-necessary-test-at-every-carrier),
-write D also for its passing graphs. Fix a policy. Let K be any predicate
-on closed graphs with a raw graph v such that x ∈ K iff v x ∈ D.
+fix a policy allowing **all** bottom-containing candidates at tag ⊥.
+Write D also for its passing graphs. All graph operations here are
+represented by closed graphs. Their application is monotone with finite
+support per token. Let K be any predicate on closed graphs with a raw
+graph v such that x ∈ K iff v x ∈ D.
 Examples are K = D with v = id, and the least fixed point J of G with
 D the finite iterator I and v the [raw embedding e](global-uniform.md#a-retraction-into-a-finite-type-for-the-one-map-body).
 In the latter case d sends I into J and d(e x) = x even outside J.
@@ -91,10 +95,12 @@ Only a present token against a zero bit or conflicting bits give the
 passing upper value. Treating every mismatch as an upper value would
 break monotonicity.
 
-A typed split into D with an open inverse would imply (2) at K = D.
-Even a decoder defined only to recover the field on these inputs suffices
-if it maps K into B, recovers b on every raw a b, and h sends passing
-a b into K. The argument does not address equality only on passing inputs.
+For example, suppose f : U→D and g : D→U satisfy g(f t) = t on a
+free t. Take K = D, h = f and decoder r = π ∘ g. Typing gives the
+forward map U→K and r maps K into B. If h(a b) ∈ K then
+r(h(a b)) = π(a b) = b ∈ B, so a b ∈ U. This proves (2).
+The contradiction needs both directions. A map into D alone or
+equality only on passing inputs does not supply them.
 
 ## Control without a finite type
 
@@ -103,9 +109,10 @@ The model itself has a carrier satisfying the law for which no h meets
 
     S ↦ {⊥} ∪ {pair(b,q) | b ∈ B, q ∈ G(S)},    pair(b,q) = λl.l b q.
 
-Take π as first projection and E b = pair(b,⊥). Use C q = pair(tag(q),q)
-with the same tag, interpreting compound type operands at ⊥. This passes
-because π sends U into B, and o[Z] passes every permitted choice for Z.
+Take π as first projection and E b = pair(b,⊥), using ⊥ ∈ G(U).
+Use C q = pair(tag(q),q) with the same tag, interpreting compound type
+operands at ⊥. For tag(q) choose B at ⊥. Its handler passes because π
+sends U into B and o[Z] passes every permitted choice for Z.
 Define the raw recursion by the untyped fixed point
 
     R[Y] k t = t (λb q.k[⊥] id (R[Y] k) q).
