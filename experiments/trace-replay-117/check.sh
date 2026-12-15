@@ -36,9 +36,9 @@ nice -n 10 bash check.sh
 grep -F 'Cut17.TraceChains' Audit.out
 grep -F "'Cut17.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" Audit.out
 (cd base/formal && nice -n 10 lake build FrontierResearch.Erase) >logs/erase.log
-nice -n 10 bash run.sh SupportSplit Tied >logs/support.log
+nice -n 10 bash run.sh SupportSplit Tied Numbered NumberedTree >logs/support.log
 export LEAN_PATH="$PWD/cert:$PWD/base/formal/.lake/build/lib/lean"
-(cd cert && "$(lean --print-prefix)/bin/leanchecker" --fresh -v Tied) >logs/kernelTied.log 2>&1
-cat Tied.out
-tail -3 logs/kernelTied.log
-echo 'Conditional replay only. Neither TraceChains nor OneChain is proved.'
+(cd cert && "$(lean --print-prefix)/bin/leanchecker" --fresh -v NumberedTree) >logs/kernelTree.log 2>&1
+cat Tied.out Numbered.out NumberedTree.out
+tail -3 logs/kernelTree.log
+echo 'Conditional replay only. TraceChains, OneChain and Numbered.Needed remain unproved.'

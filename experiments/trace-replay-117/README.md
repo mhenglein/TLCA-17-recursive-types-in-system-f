@@ -12,7 +12,7 @@ Use a clone with [base 8d16281293f59523da3f0012b9b4bb73c59ddb6a](https://github.
 bash experiments/trace-replay-117/check.sh
 ```
 
-The checker creates a fresh temporary directory, extracts the pinned sources from Git, reconstructs the inputs, and checks [SHA-256 hashes](inputs.sha256) from the handoff before execution. It prints the directory for inspection. The restored editable file is `paper/TLCA17.tex` there. It uses only standard LaTeX packages and embeds the bibliography. The preserved PDF is supplied, not rebuilt by the checker. The script runs the original [command sequence](replay-package.sh) with one Lean thread, including fresh kernel replay of Audit. Check `Audit.out` for the actual hypotheses and dependencies. The summary in `logs/audit.log` has only the last four lines per module. The next step builds `FrontierResearch.Erase`, checks the two support inputs, and replays `Tied` in a fresh kernel. Use `--unpack` to stop after checking hashes. Logs and compiled files stay outside this repository. No GitHub token is needed.
+The checker creates a fresh temporary directory, extracts the pinned sources from Git, reconstructs the inputs, and checks [SHA-256 hashes](inputs.sha256) from the handoff before execution. It prints the directory for inspection. The restored editable file is `paper/TLCA17.tex` there. It uses only standard LaTeX packages and embeds the bibliography. The preserved PDF is supplied, not rebuilt by the checker. The script runs the original [command sequence](replay-package.sh) with one Lean thread, including fresh kernel replay of Audit. Check `Audit.out` for the actual hypotheses and dependencies. The summary in `logs/audit.log` has only the last four lines per module. The next step builds `FrontierResearch.Erase`, checks the two support inputs and the numbered traversal, and replays `NumberedTree` in a fresh kernel. Use `--unpack` to stop after checking hashes. Logs and compiled files stay outside this repository. No GitHub token is needed.
 
 ## Dependency boundary
 
@@ -24,6 +24,10 @@ The checker creates a fresh temporary directory, extracts the pinned sources fro
 ## Support for the one-chain question
 
 [SupportSplit](cert/SupportSplit.md) adapts [R2Split](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7744703124) and [R2Neutral](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7742525252). The support handoff reports SHA-256 `efd00f972443171ac0cbcef81cc649d02113b9a31d489284423fb38a6d1fa66c` for the earlier full input. Here the substitution extracts use `F17.CutSub` and the namespaces in Observation to avoid collisions. [Tied](cert/Tied.md) is the new synchronization proof supplied with that adaptation. It uses ordinary stack projection. See the [resumption note](../../notes/trace-replay-117.md) for the limit. All 19 original handoff inputs retain their hashes.
+
+## Numbered traversal
+
+[Numbered](cert/Numbered.md) lifts each actual recorded pass. [NumberedTree](cert/NumberedTree.md) connects these passes to the typed open equation using the support proof. See `Cut17.Numbered.fromRaw` and `Cut17.Numbered.Needed`. The latter is a proposition, with no proof. The local controls include the identity retraction on every closed type and selection between equal references with distinct labels.
 
 ## Provenance
 
