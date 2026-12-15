@@ -2,6 +2,8 @@
 
 15 December 2026 · 17-RETURN-R2 · [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7721729269) · draft ordinary argument based on c0528d5.
 
+**Current candidate.** [A syntactic argument against the full premise](#a-syntactic-argument-against-the-full-premise) proposes an obstruction for every finite carrier, using the group order of [17-ARBITRARY](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/notes/global-column-cuts.md) and a direct retyping of a single surviving argument. Check (67) first. This is an ordinary draft for review. Earlier open and conditional conclusions below record the route to it.
+
 **Answer to the smaller-carrier test.** [Two meanings of projection](#two-meanings-of-projection) separates the questions. At W(U), an output-preserving idempotent through the strictly smaller U always follows from the full G law. Requiring a section on **every** open value of the smaller type changes the result. A [fixed 269-node carrier](#a-fixed-carrier-with-unbounded-minimum-size-for-proper-splits) has closed examples with both returns on a restricted input, with unbounded minimum sizes for such proper splits. These examples fail the full law. The unrestricted result for full solutions is conditional.
 
 **Conditional draft.** [The projection test](#conditional-counterexample-to-an-arbitrary-smaller-projection) reduces the proposed implication to nonexistence in (5). Given any such solution, a new full G example with both common returns would force every output-preserving split to be an isomorphism or use at least eight **more** type nodes. The bound is sharp. The obstruction for the constructor (45) is unconditional. The full rule and the two common returns still need the assumed solution. A [smaller one-map solution](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/4a1712374aed4ba9a1fa5dee0e61864929d1f24d/notes/overnight-return-r2.md#L1030-L1073) follows at W(U) without any requirement to preserve outputs.
@@ -1901,3 +1903,177 @@ Even the projection E through Tₙ does not preserve all Cₙ outputs. It is pro
 * One direct replay of all packet specializations and a version of the weak test hit the CPU limit. The final checks first reduce at independent open variables and only then specialize the displayed equalities. The initial size guess missed the X leaf in the extra input X→Sₙ. The explicit type counter rejected it and the formula above includes that leaf.
 
 These tests are finite. The induction for the tuple, the separation proof and (57) are ordinary arguments. In particular the computations supply no search over all projections.
+
+## A syntactic argument against the full premise
+
+15 December 2026 · 17-RETURN-R2 · **ordinary proof draft for review**. This section supersedes the open conclusion above if it survives review. It uses the two orders on groups and the combinatorial target of [17-ARBITRARY at b5e7f4d](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/notes/global-column-cuts.md#two-orders-on-the-groups-of-a-type). The proof of both counting rules here uses [the remaining syntax of an argument](#retyping-one-surviving-argument) and labels on universals. It needs no semantic game, limit over finite observations, supply bound, or auxiliary equation of System F. I give all steps for this version, since the interface between the two rules matters.
+
+**Effect on the question.** For W(U) the direct construction (56) already fixes every constructor output and factors through U. The other composite need only be idempotent. For a split with identity on the smaller type, (43)–(54) explain why a general positive answer with both returns would already exclude all solutions. I now propose that **the full open equation itself is impossible** for G on any finite carrier. This would leave no full example to which to apply a proper smaller split. The controls (60) and (61) violate that premise. They remain genuine counterexamples to inferences from partial recovery alone.
+
+### Claim and dependence on the source rule
+
+Write U ≤ V if there are explicit System F terms e:U→V and d:V→U with
+
+    d (e p) =βη p                   at an independent p:U.           (62)
+
+Use finite closed types. One may allow extra parameters in e,d, even o:O where O=∀B.B. Both kinds of β and η are allowed throughout. Separate the parameters of the two terms by taking fresh copies if needed. The copying fact used here is justified below.
+
+The claim is a word inequality w(U) ≤ w(V) for (62). In particular for every finite closed S,
+
+    W(S) ≰ S,                  G(S) ≰ S.                              (63)
+
+Here W(S)=∀A.(S→A)→A and G(S)=∀A.(∀B.(B→S)→A)→A. In each body the parameter occurs below exactly two arrow domains. These are fixed positive bodies in [Mendler's formulation](../sources/mendler.md), with the ordinary [fragment and open equation](../research/problem.md). No general equivalence of translations is needed. For F=W or G put
+
+    K(S,Y) = ∀X.(X→S)→(X→Y)→F(X)→Y
+    C:F(S)→S,                  R:∀Y.K(S,Y)→S→Y
+    R[Y] g (C p) =βη g[S] id (R[Y] g) p
+
+for independent Y,g,p. Take d=R[F(S)] h where
+
+    h[X] j r q [A] k = q[A] (λx:X.k (j x))                         for W
+    h[X] j r q [A] k = q[A] (ΛB.λf:B→X.k[B] (λb:B.j (f b)))        for G.
+
+The equation and both η rules give d(C p)=p. Thus (63) suffices. Free type parameters in a proposed solution may first be specialized, for instance to O. For the **one-map** version (5) there is also the direct route (19), which splits W(U) through U. Only (19) and the first split immediately after it are needed for this corollary. The two full-law obstructions do not depend on that translation. No corresponding conclusion for the individual reader ∀B.B→S follows.
+
+### Two orders and the word
+
+Read a type down its result spine, listing every ∀ binder and arrow domain in order down to the terminal variable. Each domain is a child with its own spine. Use fresh bound names. On each spine group local binders by the equivalence relation generated by occurring free together in one child. Keep singleton groups even for vacuous binders. A child mentioning a local binder belongs to its unique group. The child need not mention all members.
+
+* H ▷ J means the spine of J lies anywhere in a child belonging to H. This includes the root spine of that child.
+* H → J means H is on a strict ancestor spine and a member of H is free in a child belonging to J. This implies H ▷ J, since the ancestor's variable is then free in the intervening child. Write l(H) for the maximum number of groups on a → path **starting** at H, counting H.
+* w(V) is the maximum over chains H₁ ▷ … ▷ Hₙ in V of the reversed word l(Hₙ),…,l(H₁), including singleton and empty chains. Order lexicographically with a proper prefix smaller.
+
+For W(S) the new A contains all old groups in this first order and has no outgoing directed edge. For G(S) the new A and B are nested above all old groups and both have height one. In particular in B→S the initial input B belongs to no local binder on that spine. The old children are unchanged since S is closed. Appending a 1 preserves order on these positive words, including the proper-prefix case. Thus
+
+    w(W(S)) = w(S) ++ [1],         w(G(S)) = w(S) ++ [1,1].           (64)
+
+Either exceeds w(S). Size, the maximum depth of a binder, and the number of visits to a binder are absent from this calculation.
+
+### Following one branch of the identity
+
+Here are details of the traversal needed for (62). First consider ordinary syntax. Compare the composite with p by opening its spine at fresh type and term variables, one for each binder and domain in order. Expose the head at the terminal atom. It must be p with exactly those type arguments and with term arguments convertible to the fresh inputs. Choose any one of the term arguments and compare it with the corresponding fresh input the same way. Call each such head calculation a pass. One obtains any branch of the finite type U. The prefix through a given head is independent of which argument will be examined next.
+
+I use [normalization and the typed-endpoint comparison for raw conversion](../sources/child-transform.md#normal-forms). More explicitly, encode both applications by application and both binders by abstraction in the untyped calculus, dropping term annotations. Encode types by variables, a C D for arrows with codes C,D, and b (λX.c C a) for universals with body code C. Use distinct fresh free constants a,b,c. This respects the four conversions by substitution and freshness. The fixed final argument prevents η at a universal's own code binder. A neutral head at the end of a pass survives, and untyped βη confluence forces the stated head, arity and arguments. In particular a compound type code cannot be a fresh variable. At equal types this test recovers the indicated open identity. Normalize typed β first. For a neutral, the declaration and successive type inputs fix the kinds and domains of eliminations. For a binder the expected type fixes its kind and annotation. In a coded η contraction on a β-normal spine, the operand is exactly the bound variable. The preceding neutral cannot have a hidden use of that variable just in a term annotation. Its head declaration predates the binder, and its earlier arguments are checked at types fixed by that declaration and explicit type operands. Recursing into them fixes the annotations without that variable. Thus η shortens the typed term too. Equivalently use fresh applications at every expected binder before comparing neutral heads.
+
+A consequence used twice below is that splitting occurrences of free term names and renaming free type names apart, when the new term is well typed and merges back to the old one, preserves a short answer that was a variable, up to the choice of its copy. Indeed merging free names creates no β redex and cannot create an η redex. Bound names stay fresh and merging cannot remove an occurrence of a bound name. So the new short answer is one copy. This applies to distinct free parameter copies of e,d, and later to separate occurrences in an argument. No comparison of closed observations is involved.
+
+### Public openings with names
+
+Separate e,p on side E from d on side D. The only initial link is a delayed gate around e p, converting V from E to D. At any stage a gate converts a **written** public domain L in V (possibly V itself) between the two sides, using an environment for its free enclosing public binders. Its argument is a whole expression on the source side. Its result is available to the destination side. For choice i in the environment, one side has the type Aᵢ it supplied, the other has a fresh opaque atom tᵢ, with assignment tᵢ:=Aᵢ. The assignment is for bookkeeping. The opaque side cannot analyze Aᵢ. The two instances of L use the indicated substitutions, avoiding capture. Only choices free in L are needed.
+
+Use weak head evaluation, with no reductions under an unapplied binder or in a pending argument. When a gate is demanded, consume the entire written result spine of L. Its eliminations are available since the requested result is atomic. More explicitly perform the following operations on the pending applications at the destination.
+
+1. For ∀, take the supplied type Aᵢ, allocate a new opaque atom tᵢ belonging to the source, and apply the source expression at tᵢ. Extend the environment. Allocate afresh on **every** demand, including demands of copies of the same gate. Aᵢ can use only already available names.
+2. For an arrow, apply the source expression to the pending input wrapped in a new delayed gate at the written child, going in reverse, with the current environment. This gives a distinct birth for this child. Later copies retain its assignments.
+3. At the terminal slot i use uᵢ:Aᵢ→tᵢ or vᵢ:tᵢ→Aᵢ as dictated by direction. These are typed operations across the two sides. Apply the remaining stack to this result. A waiting vᵢ first asks for the head at tᵢ, holding any remaining applications aside. Cancel vᵢ(uᵢ z) to z, then resume at Aᵢ. The opaque name fixes the index exactly. A u encountered with no matching pending v can only wrap a final result at a type erasing to an atom. Follow its input to the head as well.
+
+For details, these rules maintain typing over the atoms as separate type variables, treating gates as fully applied constants from one instance to the other. The ∀ and arrow rules are ordinary application with the displayed substitutions. At the end of a written spine the two instances really are Aᵢ and tᵢ. A newly allocated atom cannot occur in the outside result. Canceling the indicated composite preserves the type exactly. A copied choice never changes its assignment, even when Aᵢ is itself a previously received name. The ordinary β rules leave the two sides separate. A substituted term enters the code of its own side. A delayed argument already enclosed by a gate has no dependency on a local binder awaiting substitution outside it.
+
+Erase gates and u,v by dropping them and replace atoms recursively by their assignments. This gives ordinary typing and weak head reduction, with some steps of no change. The traversal terminates. Ordinary β contractions are actual contractions after erasure. Between them each gate opening consumes the written spine and leaves only its child domains as new gates. The sum of sizes of remaining gate domains strictly decreases at an opening, counting multiplicities in the expression and stack. Cancellation alone removes operations. The observation of a final bare result follows subexpressions. Ordinary open β normalization therefore suffices. Traversal of the finite exterior type needs only finitely many passes.
+
+There is one important detail at a surviving neutral. All ordinary applications, even any held by pending v's, survive at that head after erasure. The head has to be the indicated exterior variable, with exactly its written eliminations and bare fresh type operands. Once those eliminations are made its terminal type erases to an exterior atom. A pending v with nonempty private stack would instead need a compound assignment there. Equivalently, at the neutral before resuming any stack, the unconsumed part of the written exterior spine, if nonempty, gives a literal arrow or ∀, never the opaque atom requested by v. Earlier exterior choices erase to atoms. Thus no private application remains. Unmatched operations around the head are harmless at this bare result. They are **outside** its arguments. In particular every surviving argument is an expression of ordinary regions joined by whole delayed term gates, with no pending terminal conversions inside it. Term gates arise only from supplying unevaluated arguments, never from passing a partial calculation on the head path.
+
+At each pass the introduced exterior variables are on one side and the required neutral on the opposite side. This holds initially and the sides exchange at a child. At the opposite head every actual type argument erases to its fresh variable X. No compound can do this. The operand is therefore a chain
+
+    X, tᵢ₁, …, tᵢₘ       with Aᵢ₁=X, Aᵢⱼ=tᵢⱼ₋₁ for j>1.              (65)
+
+The list P_X=(i₁,…,iₘ) is in order of actual transfers. It has odd length because ordinary substitutions cannot move a bare name to the other side and each choice changes sides. All these choices occurred during this pass by freshness. At each later comparison of a child where X is free, one endpoint uses X, the other tᵢₘ, at **every** corresponding occurrence. This follows by substitution of the two operand lists when forming the types of the actual and expected arguments. Descent exchanges the roles of the endpoints. This argument also records the chain of a vacuous binder via its actual type operand.
+
+### One cut and its letters
+
+Stop after exposing a head. Fix one surviving term argument t that must give the fresh variable f. Call its exterior written domain Δ, using earlier exterior variables as parameters. The erased comparison is t =βη f. Separate every free term occurrence in the argument, including copies of f, in the ordinary erasure. There is one contributing copy by the copying fact. Cut at every occurrence of a remaining gate in the syntax of t. The resulting regions form a finite tree, rooted at the output of t, with gate occurrences as edges. A copied gate gives a separate edge. Each cut-off expression is closed over the local binders still enclosing its occurrence. Indeed a new gate was formed from a pending argument in the already open context. Subsequent substitutions are capture avoiding and do not reduce inside waiting gates. This is precisely the independence needed to retype the regions separately.
+
+The **frontier** consists of all these gate occurrences. An unused copy around the whole e p counts too. Even a gate written inside the expression of another gate has its own edge. In a continuation, a public choice is below the gate whose demand generated it or whose demand generated the chain of new child gates leading to it. If a gate is copied preserve its pointer. If an already present inner gate is exposed keep its own pointer. New exterior variables contribute no gates. Thus every future public opening in this continuation lies below exactly one frontier occurrence in this sense.
+
+Use one vertex for every past choice and one for every frontier gate. Join a gate to each choice free in its **written** domain with the environment at that occurrence. Do not search inside the actual supplied types for more links. A component gets one letter c. Write c(g) or c(i) for the letter of a gate or choice. Keep isolated vertices. For two variables introduced in a chosen suffix of passes we may instead retain just the choices of that suffix when forming the incidence graph. We will use that variant only for the first test below.
+
+Multiply words by concatenating and canceling adjacent equal letters in pairs. Every letter is its own inverse. Reduction is unique since the only nontrivial overlap has three equal consecutive letters. Label the root region by 1, the empty word, and give the region across g from a region labeled q the label q c(g). Going back across it obeys the same rule. Write Q for the label of the region of the contributing f.
+
+Here are the two syntactic statements. Orient lists from root toward the contributing region, that is, reverse a list when the variable was introduced on the side of f.
+
+1. For **every** X free in Δ the word of P_X in these letters reduces to Q. The suffix variant holds for all such X introduced in the suffix.
+2. For **every** binder Y written anywhere inside Δ, including at its root and including a vacuous one, continue to its pass. Label each transfer in P_Y by its generating frontier gate. This word also reduces to Q, using the full frontier graph.
+
+In particular if X is free in Δ and Y is bound anywhere in it, the two reduced words agree. They need not be lists of the same length. No unique entrance into any written position of V is asserted.
+
+### First test by ordinary substitution
+
+Use a different fresh free type name Xᵠ for each word q and each exterior X introduced in the chosen suffix. For the full test take the entire prefix. The following simultaneous retyping at label q is called E_q. It commutes with arrows and ∀, leaving bound names alone after freshening. It sends such exterior X to Xᵠ and leaves earlier exterior variables unchanged. Define it at the old atoms by
+
+    E_q(tᵢ) = E_{q c(i)}(Aᵢ)          if i is retained.                (66)
+
+For earlier choices use plain erasure. Recursion goes strictly back in time. Earlier choices cannot mention a fresh variable from the suffix. Only finitely many labels are needed for a given finite calculation.
+
+In each region apply E_q uniformly to the type variables of that region, including in annotations and type operands. Give every free term occurrence its own variable at the retyped declaration. This is ordinary System F substitution. The two types at a gate g now agree. They are the same written domain, and for each free slot i the opaque copy on one side expands by (66) at precisely the label of the supplying side since c(i)=c(g). For earlier choices both sides erase in the same way. This holds inside any nested binders. In particular a compound with repeated variables needs no choice among occurrences. One type substitution handles all of them. Independence from enclosing local binders lets us erase the gate and put the two typed expressions together.
+
+Merging the fresh names gives back the original erasure. The new short answer is therefore the corresponding copy of f. Its declaration and the new root type must coincide position by position. Take any retained X free in Δ. If X is bare at the root then at f the last atom of (65) expands to
+
+    X with index Q c(iₘ) … c(i₁).
+
+This must be X with index 1. Thus Q is the reduced forward word. If X is bare at f, the root instead expands with index c(iₘ)…c(i₁), which must be Q. This is precisely the reversed orientation. This proof does not need a premise that every choice is incident to a surviving gate.
+
+### Second test by retaining the opaque names
+
+For this test keep **all** old choices. The idea is to make a separate copy of each old opaque name at each label, instead of expanding it immediately by (66). The copy has a unique assignment even across many gates. We can then continue the same calculation to the actual binder Y.
+
+Here is the full auxiliary typing convention. It is used only to follow β steps, with no new equality on programs.
+
+* A free type name has a label. Write ∀ᵠZ.B and ΛᵠZ.b for a binder introducing Z at q. Compare types with these labels retained, up to fresh renaming. Arrows and variables have the ordinary rules. A type application at ∀ᵠ requires, **only if the operand is a variable**, that its label be q. Every well-formed compound is allowed, including one with arbitrary internal labels. There is no rule matching an arrow's labels or equating occurrences of different names.
+* Substitution for a type variable of label q accepts the same operands as that application rule. It preserves typing by induction. At an eliminated universal the bound label stays fixed. If the supplied operand was the substituted variable it either becomes a variable with the right label or becomes a compound. A compound operand stays compound. A different variable keeps its label. In annotations and result types substitute the whole type with all internal labels intact. This is capture avoiding through both binders, whose names are chosen fresh also for the inserted type and context. Ordinary term substitution preserves the labeled types and applications, by the usual induction. Hence both β rules preserve the convention. We do **not** ask for any lifting property of arbitrary βη conversions in this auxiliary syntax.
+* Denote by L_q(A) a copy with every written universal at label q and every free type name a fresh copy at q. Use this also on the old opaque names, treated just as variables. Thus a whole ordinary derivation inside a region, including each type introduction, can start at one label q. As before split free term occurrences with the corresponding declarations. At a gate the two instances of its written domain have the two region labels, one per side, with the old slots given by those local copies.
+
+For each old choice make this assignment at the receiving label q:
+
+    tᵢᵠ := L_{q c(i)}(Aᵢ).                                          (67)
+
+This is a private assignment between two sides, **not** ordinary substitution at label q. Old names remain distinct. To check (67) at a frontier gate, let the receiving region have label q. The supplying region has label q c(g)=q c(i). Its version of the supplied type is exactly the right hand side. If several gates refer to the same old choice and receiving label, their supplying labels are identical by this calculation. Thus (67) is single valued even with copying, with nested previously received names, or when Aᵢ contains many quantifiers. All assignments descend in creation time. This is the reason for connecting a gate to *all* its free old slots.
+
+Continue the head calculation with these annotations. Give every frontier gate its ordered pair of region labels and keep the same pair, in the appropriate order, on the **written** part of every generated child. More precisely, an active gate has on each side the literal type with the universals of that side's label, substituting for the free slots the two instances from its environment. The substituted parts keep their actual labels.
+
+* At an arrow this invariant gives precisely the type of the reversed child gate, with the labels exchanged.
+* At ∀ the supplied operand A already satisfies its side's application rule. Introduce a fresh opaque atom on the opposite side with that side's label and assignment A, retaining A with all its current labels. Applying the source to that atom satisfies its own application rule. The two substitutions give the new instances of the written body. In particular the rule puts no uniformity condition on labels inside a compound received after the cut.
+* At the terminal use the two types of this exact assignment as before. For an old choice this works by (67), since an old free slot at a descendant is also free in the generating gate. For a new one, its two endpoint labels and its actual supplied type were fixed at creation. Its occurrences stay with those instances on copying. At vᵢ(uᵢ z), typing at the intervening opaque atom forces the same copy including the label. Its assigned type on return therefore agrees **in full**, so all pending private eliminations type check. This includes returning a type with quantifiers carrying different labels or returning a previously received atom. No color change is made by this cancellation.
+
+Forgetting labels and the copy distinctions takes every step back to the original one. Conversely we can follow every indicated head step. An ordinary β redex is still a redex. A gate has the required pending eliminations. At a cancellation equality of the two opaque copies is forced by the intermediate type, as just checked. No new term head or elimination has been introduced. At the first required neutral of t the occurrence is the contributing f, since erasing bookkeeping while keeping split term names has that short answer. Thereafter use corresponding fresh inputs for each child. This continuation uses actual head evaluation, never an η contraction with an unchecked label.
+
+All the written universals of Δ at the root of t have label 1. At the declaration of the contributing f they all have label Q. Older exterior variables at both ends are bare or chains on bare atoms, so introduce no extra written universal. As we pass to children the two labels on their written parts exchange. Indeed each new actual exterior type operand at the required neutral erases to a fresh variable. It is again just a chain of atoms. Substituting it preserves the labels of every remaining written universal. The corresponding term variable was introduced with the other endpoint type.
+
+Consequently at Y the starting label is 1 and the required opposite operand has label Q, or conversely. This applies even if Y is vacuous. The last operand is a variable, so the auxiliary application rule fixes its label. Along (65) for Y, each choice on a bare variable at a public opening starts at the current label by that same rule and gives a new atom at the other label of its generating gate g. Thus it multiplies on the right by c(g). Ordinary substitutions do not change a bare variable's label. A compound cannot become bare by any type substitution. The oriented word is exactly Q. This proves the second test, including repeated calls at the same written position with different actual choices.
+
+This proof uses a coarser identification than the earlier [private records argument](#proof-by-labeling-universals). All old choices incident to a frontier gate count, whether they are used in a private return or not. In return (67) dispenses with records of movements through individual private types. It does not assert that the contributing term path alone suffices to locate all dependencies.
+
+### From the tests to the contradiction
+
+For each actual choice in (65) assign the successive weights +1,−1,+1,…,+1. Each list has total one. Reversing an odd list leaves each weight unchanged, and canceling two equal adjacent letters removes opposite weights. Thus either word equality gives equality of alternating sums separately for each letter.
+
+Now use **all** public gate births on a prefix of the chosen branch, including gates that no longer occur. Keep a vertex for each choice, joining all choices free together in any such written gate, with its actual assignments. A gate with no such choices connects nothing. Call these the full components. For a segment starting later retain only choices made in it, ignoring earlier slots. Write n(C,X) for the alternating total in component C along P_X. The tests just proved give the following facts.
+
+1. If X and X′ introduced in the segment are free in a common exterior child at a pass in it, then n(C,X)=n(C,X′) in every segment component through that pass or any extension. Each incidence of retained choices in the surviving argument already holds at the birth of its gate, which was in the segment if it uses one of these choices. Therefore identifying letters to the segment components preserves equality. Isolated gate letters make no contribution on the choice lists.
+2. Stop just after the pass of X at a child Δ mentioning X. For any binder Y inside Δ and any component of that cut's frontier graph, the sum there for X equals the sum on P_Y below the frontier gates in it. This follows by comparing the two words at exactly the same argument. This graph uses the remaining **occurrences**, independent of whether other copies have been demanded. In particular the sum for an isolated unopened root gate must vanish, though it can generate several transfers.
+
+For clarity about the passage to full components, form a forest of actual public openings. A demanded copy has a fresh opening. Its parent is the activation that **supplied** that gate, if any, rather than any expression in which the copy now sits. An opening creates all its choices and children in a single pass. Different children may be supplied before and after intervening binders on the same spine. A variable can be free in a child only after it is bound. The local groups are thus exactly the ones linked by the children when the activation is added.
+
+Here are the forest facts used below. A full component has a unique shallowest activation. The participating choices there are in one group, called its root group. It reaches every group of that component by → paths, with equality allowed. Every gate mentioning one of the choices lies in a child belonging to that root group. On extending the prefix, two distinct old components cannot merge.
+
+Indeed process openings in order. In an entered child all older choices used in it were already free in its written domain, hence already linked at birth. At a new opening any local group touching these choices in a child joins just that one component. Every old group touching this new group there has a direct arrow to it. A new gate with only old choices also gives no new link. New roots have no old choices. Induction gives the assertions, including the location of incident gates since the relevant child of the earlier root already contained this activation. The same proof works for a segment, deleting all older choices. In particular when the shallowest group is repeated across extended prefixes it is the very same activation. Any distinct activation reached down a path is at a strict descendant written position, even with repeated uses of one site elsewhere.
+
+Take a source chain J₁ ▷ … ▷ Jₖ in U. Choose Xᵢ in Jᵢ witnessing the child containing Jᵢ₊₁, and any member at the end. Follow the source branch to the corresponding passes. At X₁ choose a full component with positive sum. Suppose C with positive sum is chosen at Xᵢ. At the child leading to Xᵢ₊₁, mark the frontier gates using choices of C. A marked gate sees no other full component. Sum the second fact over all frontier components meeting C, even those with no gates. The total of Xᵢ₊₁ below the marked gates is positive.
+
+This last total is a sum of **whole component contributions** at the later pass. Every new choice linked to C must have come from a marked frontier occurrence. At the first link its generating domain had an old choice of C free. A new component still separate from the old ones has a single generating occurrence, since a choice created after the cut can occur only in literal descendants of that occurrence. An activation below a marked occurrence cannot join another old component because all its free old choices were already free in that occurrence. These arguments are unaffected by syntactic nesting of independent frontier occurrences. Thus one can choose a full component with positive sum there whose root group has either stayed the same or moved strictly inside a child belonging to the preceding one. Denote the selected root groups in V by Hᵢ.
+
+It remains to bound their directed heights. Fix the positive component at Xᵢ and **separately** continue from its pass along a longest directed path Jᵢ→J′→… in U. This may use another member of Jᵢ or another child. The prefix up to the head and all its births stay fixed. The extended component still has the same positive sum on Xᵢ. Take the suffix starting at the pass of Jᵢ and ending at the last pass of this path. It contains all transfers of Xᵢ. One of its components inside the extended component therefore has positive sum on Xᵢ. In that same suffix component every member of every group on this path has this sum. Group links and directed edges have actual common-child witnesses, so the first fact applies. A witness at a pass can use any argument there before the continuation is chosen.
+
+Shorten the suffix to start at the pass of J′. All transfers of its members are still present. The preceding component may split, but one of its parts still has positive sum on J′. Repeat. The root activation of each chosen suffix component lies in the first pass of its suffix since it is at or above a positive transfer there and no earlier activation is retained. Thus consecutive roots are strictly later and reached by nonempty directed paths within the preceding component. Hᵢ reaches the first such root, strictly if it already existed before the pass of Xᵢ. In particular
+
+    Hᵢ = Hᵢ₊₁ or Hᵢ ▷ Hᵢ₊₁,
+    l(Hᵢ) ≥ l(Jᵢ), strictly if i>1 and Hᵢ = Hᵢ₋₁.                    (68)
+
+Projecting the activation paths to V preserves every strict directed descent. Collapse consecutive equal H's and compare words from the last index back. Before the first encountered repeated block comparisons are weakly favorable. At the last member of a repeated block the comparison is already strict, so losing another entry there cannot hurt. This proves w(U) ≤ w(V), also trivial for the empty chain. By (64) the proposed obstruction (63) follows.
+
+The combinatorial deduction is the one in [b5e7f4d, lines 115–132](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/notes/global-column-cuts.md#L115-L132), applied here to births and occurrences separately. The outstanding review question for this proof is whether the old-name assignment (67) lifts every continuation of the residual, especially across a compound return at a copied choice. It is a syntactic claim independent of that draft's games.
+
+### Checking the size and depth controls against the word
+
+[weights.py](../experiments/overnight-return-r2/weights.py) checks (64), the individual reader, vacuous and shadowed binders and the earlier controls. The dynamic computation maximizes among chains **ending** at each group. My initial version on descendants missed choices of shorter chains. The corrected version also compares every chain directly when there are at most twelve groups. It freshens binders at every written occurrence, including reused subtrees.
+
+Run `python3.12 -B experiments/overnight-return-r2/weights.py`. There were 122 comparisons. For n=1,2,3,5,6 the word for the packet G(Tₙ) in (61) was (4,1,1,1,1), less than (6,4,1,1) for W, although its size eventually exceeds W. In the [fixed target control](#one-whole-carrier-choice-can-serve-arbitrarily-many-returns) the word for Gⁿ(I) has 2n+1 ones, always below (2) for the 26-node target. Its leading height remains one even as its depth increases. The reader on the 17-node U leaves (2) unchanged. These are finite consistency checks. They cannot verify the two tests at arbitrary terms.
