@@ -109,16 +109,49 @@ The last line uses J(id) = id and L(k,id) = k by βη. This is the
 full equation on free p,k,Y. The first projection of C p is never
 needed in this reduction.
 
-Translate μZ.σ by V with Φ the translation of σ, leaving the System F
-fragment intact. Each recursive translation takes a proper subexpression.
-No operation analyzes Φ or needs its action on maps. Substitution into Φ commutes
-with the displayed templates up to renaming, including inside M since it
-is inserted raw and T,c,d are closed. This gives type substitution by
-structural induction, including when an outer variable occurs under μ.
-Translate the constants by C,R. They have no auxiliary free term variables,
-so ordinary term substitution and both η rules are preserved.
-The conclusion is for the full R law of [§2.5](../sources/icfp99.md).
-This does not derive a separate Fold/Unfold law on the same V.
+## Parameters under nested fixed points
+
+Let θ substitute System F types for external type parameters of Φ.
+Rename the recursive slot, all template binders and all bound names in
+T,c,d away from the domain and range of θ. We claim, up to α,
+
+    (MΦ,nΦ)[θ] = (M(Φ[θ]),n(Φ[θ]))
+    (Tᵐ,cᵐ,dᵐ) built for Φ, then θ = the triple built for Φ[θ]
+    (VΦ,CΦ,RΦ)[θ] = (V(Φ[θ]),C(Φ[θ]),R(Φ[θ])).
+
+First, I,S,B,K,M and n use only fresh binders, fixed constructors and
+raw copies of Φ instantiated at fresh variables. Substitution commutes
+with these instances by freshness, proving the first line.
+
+For the second line induct on the types and terms in T,c,d, including
+their open subexpressions under binders. No original variable is in the
+domain of θ. Arrows, term applications and abstractions follow on their
+parts, using the first line for the extra domain at each universal and
+its witness binder. At a type application the **original** operand is
+the same on both sides. A variable still forwards the same bound witness.
+For a compound A use the induction on A and the first line on n[Aᵐ].
+Thus no case changes when θ itself inserts a compound type inside Φ.
+The free witnesses in (2) stand for X and Y in the *equation*. Since
+T,c,d are closed, their translations require no free witness. The
+parameters of Φ are in raw insertions and acquire no witness binders.
+
+Finally substitute into V, the pair operations, L and fallback, then
+R, a, m and C in this order. The first two lines and ordinary composition
+of capture-free substitutions give the third line. In particular
+Φ(V)[θ] = (Φ[θ])(V[θ]). This argument never marks the substituted
+parameter types a second time.
+
+Translate the source by structural recursion, leaving System F intact.
+For μZ.σ first translate its proper subexpression σ to Φ, then use V.
+In the induction proving compatibility with source type substitution,
+use the induction hypothesis on σ and the third line with the translated
+substitution. Apply the same line for the attached operators C and R.
+The other constructors commute directly. Typing now follows by induction
+using the displayed types and this substitution property at type
+application. Term substitution and both η rules are preserved by
+freshness and term closure. This covers the full [R law](../sources/icfp99.md)
+even when an outer variable occurs under another μ. It makes no separate
+claim about Fold and Unfold on the same carrier.
 
 ## Test and gap
 
@@ -127,5 +160,7 @@ The [test](../experiments/global-feedback/one_map.py) leaves cᵐ,dᵐ opaque
 and checks one instance of (2) at the head. It checks the two surrounding
 conversions independently with the existing System F normalizer.
 It also tests an empty body, a nested pair and a deliberately mixed
-template. These checks cannot establish (1). The question is whether
-any finite T can return the hidden map in (1) unchanged.
+template. For μA.μZ.Pair(A,Z), the test substitutes a quantified type
+for A before and after compiling the inner body, comparing the two
+programs before reduction. Its closed sample c,d test substitution only
+and fail (1). Whether any finite T permits (1) remains open.

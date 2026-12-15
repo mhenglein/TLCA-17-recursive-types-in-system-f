@@ -45,10 +45,7 @@ def expose(term, u, y):
     raise ValueError('no head instance of the premise')
 
 
-def test(name, body):
-    # U stands for any translated T. The original T, c and d remain unknown.
-    u, y = ('T', 'U'), ('T', 'Y')
-    step, p = ('v', 's'), ('v', 'p')
+def programs(u, body, c, d, rebuild):
     s = iterator(body)
     v = pair_type(s, u)
 
@@ -84,17 +81,27 @@ def test(name, body):
         return at(call(d, snd(t)), b, none(b), gen(lambda x: lam(m(x),
             lambda a: lam(arr(x, u), lambda j: send(x, a, j)))))
 
-    def build(rebuild):
-        rec = gen(lambda b: lam(handler(v, b, body), lambda h:
-            lam(v, lambda t: run(b, h, t, rebuild))))
+    rec = gen(lambda b: lam(handler(v, b, body), lambda h:
+        lam(v, lambda t: run(b, h, t, rebuild))))
 
-        def construct(q):
-            it = gen(lambda b: lam(all_t(lambda x: arr(arr(x, b), body(x), b)),
-                lambda h: at(h, v, lam(v, lambda z: at(fst(z), b, h)), q)))
-            node = gen(lambda b: lam(handler(v, b, body), lambda h:
-                f.const(b, at(h, v, identity(v), at(rec, b, h), q))))
-            return pair(s, u, it, at(c, u, node, identity(u)))
-        return rec, lam(body(v), construct)
+    def construct(q):
+        it = gen(lambda b: lam(all_t(lambda x: arr(arr(x, b), body(x), b)),
+            lambda h: at(h, v, lam(v, lambda z: at(fst(z), b, h)), q)))
+        node = gen(lambda b: lam(handler(v, b, body), lambda h:
+            f.const(b, at(h, v, identity(v), at(rec, b, h), q))))
+        return pair(s, u, it, at(c, u, node, identity(u)))
+    return rec, lam(body(v), construct)
+
+
+def test(name, body):
+    # U stands for any translated T. The original T, c and d remain unknown.
+    u, y = ('T', 'U'), ('T', 'Y')
+    step, p = ('v', 's'), ('v', 'p')
+    s = iterator(body)
+    v = pair_type(s, u)
+
+    def m(x):
+        return marker(body, s, x)
 
     g = all_t(lambda b: arr(m(b), all_t(lambda x: arr(m(x), arr(x, u), b)), b))
     env = {'c': all_t(lambda x: arr(m(x), arr(x, u), u)), 'd': arr(u, g),
@@ -105,7 +112,7 @@ def test(name, body):
         ensure(alpha(f.infer(term, types, env)) == alpha(ty), name + ' typing')
 
     for rebuild in (False, True):
-        rec, ctor = build(rebuild)
+        rec, ctor = programs(u, body, c, d, rebuild)
         typed(rec, all_t(lambda b: arr(handler(v, b, body), v, b)))
         typed(ctor, arr(body(v), v))
         h = at(rec, y, step)
@@ -118,6 +125,47 @@ def test(name, body):
         ensure(alpha(nf(lhs)) != alpha(nf(rhs)), name + ' needed premise')
         ensure((alpha(nf(mid)) == alpha(nf(rhs))) == (not rebuild), name + ' conversion')
         f.passed(name, 'rebuilding projections fails' if rebuild else 'one premise suffices')
+
+
+def parameters():
+    # Concrete closed c,d for inspecting substitution only. As in fixed_only
+    # these are deliberately *not* witnesses to the open premise.
+    t = all_t(lambda z: arr(z, z))
+    enc = gen(lambda x: f.const(arr(x, t), gen(identity)))
+    dec = lam(t, lambda v: gen(lambda y:
+        lam(all_t(lambda x: arr(arr(x, t), y)), lambda h:
+            at(v, y, at(h, t, identity(t))))))
+
+    def compile_inner(a):
+        # Inner fixed point in μA.μZ.Pair(A,Z), with A still a parameter.
+        def body(z):
+            return pair_type(a, z)
+
+        s = iterator(body)
+
+        def m(z):
+            return marker(body, s, z)
+
+        n = gen(lambda z: gen(lambda y: f.const(handler(pair_type(s, z), y, body),
+                                                identity(y))))
+        u = marked_type(t, m)
+        e, r = (mark(q, lambda _: n, {}, m) for q in (enc, dec))
+        rec, ctor = programs(u, body, e, r, False)
+        v = pair_type(s, u)
+        for p, ty in [(rec, all_t(lambda b: arr(handler(v, b, body), v, b))),
+                      (ctor, arr(body(v), v))]:
+            # The only possible free name is the *type* parameter.
+            ensure(f.free(p) <= f.free(a), 'unbound marker')
+            ensure(alpha(f.infer(p, set(f.free(a)), {})) == alpha(ty), 'compiled type')
+        return m(t), n, u, e, r, v, ctor, rec
+
+    replacement = P(f.O)
+    before, after = compile_inner(('T', 'L')), compile_inner(replacement)
+    for field, v, w in zip(('M', 'n', 'U', 'marked c', 'marked d', 'V', 'C', 'R'),
+                           before, after, strict=True):
+        ensure(alpha(f.sub(v, 'L', replacement)) == alpha(w), field + ' substitution')
+        f.passed('substitution before reduction in', field)
+
 
 def necessity():
     # After using the original full recursion rule for G once.
@@ -206,6 +254,7 @@ def fixed_only():
 def main():
     necessity()
     fixed_only()
+    parameters()
     test('empty', lambda _: f.O)
     test('reader', P)
     test('mixed at the recursive slot', lambda x: arr(x, x))
