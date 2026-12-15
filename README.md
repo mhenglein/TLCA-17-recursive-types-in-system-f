@@ -22,17 +22,20 @@ python3.12 -B proof/verify.py
 
 The [standalone proof](proof/README.md) uses only the files in `proof/`. The command checks the [40 module hashes](proof/sources.sha256), compiles with warnings as errors, compares [85 exact axiom lists](proof/axioms.txt) and replays all dependencies in a fresh kernel. [Open quantifiers](proof/OpenTarget.lean) · [Review discussion](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117)
 
+For the [four earlier type families](research/claims/C155.md), add `--guide`. That also checks two supplemental modules and 14 further axiom lists in one replay.
+
 ## Earlier results and papers
 
 | Working paper | Reading copy | Editable source |
 | --- | --- | --- |
+| What the tests establish, updated with four consequences | [PDF](output/pdf/current-results.pdf) | [LaTeX](paper/current-results.tex) |
 | One test for Mendler recursion in System F | [PDF](output/pdf/one-test.pdf) | [LaTeX](paper/one-test.tex) |
 | Mutual retractions without isomorphism in System F | [PDF](output/pdf/open-retractions.pdf) | [LaTeX](paper/open-retractions.tex) |
 | Input recovery and iteration without Mendler recursion | [PDF](output/pdf/joint-carrier.pdf) | [LaTeX](paper/joint-carrier.tex) |
 
 [Earlier checkpoints and proof links](notes/earlier-reader-tests.md) · [Source question](research/problem.md) · [Claim index](research/INDEX.md) · [Bibliography](sources/README.md) · [Results](docs/results.md)
 
-## Check the result
+## Check the earlier formal results
 
 For the earlier formal library, run `LEAN_NUM_THREADS=1 ./formal/check.sh`. See the [library guide](formal/README.md) and [checks](results/recursive-call.md). Run `python3.12 scripts/check.py --experiments` for repository checks and E001–E004. The [standalone check](#check-the-direct-proof) covers the new theorem.
 
@@ -43,6 +46,7 @@ For each paper, run its command with Tectonic 0.17.0 from the repository root.
 ```sh
 export RAYON_NUM_THREADS=1
 SOURCE_DATE_EPOCH=1797292800 tectonic -Z deterministic-mode --outdir output/pdf paper/word-transfer.tex
+SOURCE_DATE_EPOCH=1797292800 tectonic -Z deterministic-mode --outdir output/pdf paper/current-results.tex
 SOURCE_DATE_EPOCH=1797206400 tectonic -Z deterministic-mode --outdir output/pdf paper/joint-carrier.tex
 export SOURCE_DATE_EPOCH=1797120000
 tectonic -Z deterministic-mode --outdir output/pdf paper/open-retractions.tex

@@ -1,8 +1,10 @@
 # Research plan
 
-## Current review · 15 December 2026
+## Result and scope · 15 December 2026
 
-[A154](approaches/A154.md) checks one obstruction across all finite carriers. [C154](claims/C154.md) states the exact claim. Read the [article](../output/pdf/word-transfer.pdf) before the [Lean statements](../proof/Printed.lean), compare the [source rule](../sources/word-transfer.md) and rerun the [portable check](../results/word-transfer.md). The former conditional draft and the strictly positive reader question are separate. The [policy change](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/107#issuecomment-7749023409) allows the proof and paper to be published. Check the reviewed article, clean-source build and live destinations before integration.
+[A154](approaches/A154.md) and [C154](claims/C154.md) give the obstruction for all carriers at the single positive body Z. A fresh reader checked the [article](../output/pdf/word-transfer.pdf) against the question independently of Lean. Separate readers checked the [rule](../sources/word-transfer.md), [proof](../proof/Printed.lean) and [replay](../results/word-transfer.md). [Review and revisions](../reviews/word-transfer.md). The [policy change](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/107#issuecomment-7749023409) lifted the Lean and publication freeze.
+
+[A155](approaches/A155.md) and [C155](claims/C155.md) update the [earlier guide](../output/pdf/current-results.pdf). Four earlier tests now exclude recovery for all closed carriers and programs. Preserve the independent verification, the older package bounds and the stronger untyped clause for one constructor. [#118](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/118) concerns strictly positive examples. At P alone, focus on the recursive call because input recovery can succeed. The older proposals below record the route, including open questions as of their dates. See [current status](../STATE.md) and [integration](../reviews/parallel-integration.md).
 
 ## Working paper and verification
 

@@ -2,7 +2,7 @@
 
 [Current result](../README.md) · [Review of the direct proof](../reviews/word-transfer.md) · [Research registry](../research/INDEX.md)
 
-This is the chronological material previously folded into the README. Each statement about an open problem gives its status at that checkpoint. In particular, the general question has a later [argument for the positive body Z](../research/claims/C154.md). The narrower question about full recursion at the reader P remains separate.
+This is the chronological material previously folded into the README. Each statement about an open problem gives its status at that checkpoint. In particular, the general question has a later [proof at Z](../research/claims/C154.md). [C155](../research/claims/C155.md) also excludes H, F, N and D recovery through any closed carrier with closed maps. The narrower question about full recursion at the reader P remains separate.
 
 [One positive body excludes all retracts of finite package towers over M](../research/claims/C151.md). [One finite type passes every depth test](../research/claims/C152.md). [One typed pair carries the tests at all depths](../research/claims/C153.md), yet no closed decoder can recover an arbitrary input from this constructor.
 
@@ -14,7 +14,7 @@ This is the chronological material previously folded into the README. Each state
 
 [A necessary condition for G](../research/claims/C127.md) excludes both Joint.N and Binary.N and a larger family of carriers. The proof needs a binder whose behavior can isolate one choice among unboundedly many options. The [nested choice](../research/claims/C125.md) and [empty path](../research/claims/C126.md) results give related exclusions for F. Other representations remain open.
 
-**[Input recovery and iteration without Mendler recursion (PDF)](../output/pdf/joint-carrier.pdf)** · [Editable LaTeX](../paper/joint-carrier.tex) · [Lean proof](../formal/FrontierResearch/FilteredPairs/Admission.lean) · [Review](../reviews/recursive-call.md#the-filtered-interpretation) · [Reproduce](../README.md#check-the-result)
+**[Input recovery and iteration without Mendler recursion (PDF)](../output/pdf/joint-carrier.pdf)** · [Editable LaTeX](../paper/joint-carrier.tex) · [Lean proof](../formal/FrontierResearch/FilteredPairs/Admission.lean) · [Review](../reviews/recursive-call.md#the-filtered-interpretation) · [Reproduce](../README.md#check-the-earlier-formal-results)
 
 [One token](../research/claims/C117.md) carries every type test in a multiset interpretation. For a split of H, sufficiently deep iteration [forces two branches to share an observation](../research/claims/C118.md). The continuation example allows sharing, so this leaves the general problem open.
 
@@ -72,7 +72,7 @@ The proposed retraction test has a positive answer. Two closed constructions dis
 - **[The same six inputs must work across all later choices](../notes/fixed-prefix.md)** for each test. This rules out replies that use the handler only inside arguments to calls headed by the input. [Lean proof](../formal/FrontierResearch/FixedPrefix/Forced.lean) · [Two examples and scope](../research/claims/C077.md).
 - **[One choice must now work for every lower handler](../notes/paired-probes.md)**, including bottom. The child can be required to return bottom at every legal tag. This rules out [more uses of the handler](../research/claims/C078.md) in the fixed constructor. [Lean proof](../formal/FrontierResearch/PairedProbes/Forced.lean) · [Worked example](../formal/FrontierResearch/PairedProbes/Control.lean).
 - **[The child itself can be fixed to bottom](../notes/bottom-child.md)** while retaining all earlier choices. This [rules out](../research/claims/C079.md) replies where every use of h is inside an argument to the child or input, even at locally bound types. [Lean proof](../formal/FrontierResearch/BottomChild/Forced.lean) · [Why the extra test matters](../formal/FrontierResearch/BottomChild/Control.lean).
-- The step must receive the identity map, the original input **and the same recursive call**. See the [current review](../STATE.md#current-review) and [earlier parallel work](../reviews/parallel-integration.md).
+- The step must receive the identity map, the original input **and the same recursive call**. See the [review at that checkpoint](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/617c67e800704125c845f316d2b8be34db127f7c/STATE.md#current-review) and [earlier parallel work](../reviews/parallel-integration.md).
 
 [Urzyczyn’s 1999 question](../research/problem.md) concerns the recursive rule of [Mendler](../sources/mendler.md). [Geuvers and Spławski’s inductive encoding](https://tlca.di.unito.it/opltlca/problem17.pdf) and [Spławski and Urzyczyn’s β-only impossibility result for Fold and Unfold](../sources/icfp99.md) leave the βη question open. [Theorem 40](../output/pdf/one-test.pdf#page=80) excludes a class of carriers with [safe negative binders](../research/claims/C031.md) and [selectors of any arity](../research/claims/C045.md). [Theorem 41](../output/pdf/one-test.pdf#page=82) concerns [one word carrier](../research/claims/C044.md) and has [partial Lean coverage](../results/direct.md).
 

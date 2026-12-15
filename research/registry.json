@@ -6156,16 +6156,18 @@
     {
       "id": "A155",
       "title": "Test literal occurrences under a domain met by a binder",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A155.md",
       "owner": "17-AV",
-      "next_step": "Check the revised guide against the earlier examples and public proof.",
+      "next_step": "Retain the comparison with the earlier carriers and the reader control.",
       "depends_on": [
         "A154"
       ],
       "evidence": [
         "proof/guide/Subformula.lean",
-        "results/owned-child.md"
+        "results/owned-child.md",
+        "paper/current-results.tex",
+        "output/pdf/current-results.pdf"
       ],
       "reviews": [
         "reviews/owned-child.md"
@@ -6174,10 +6176,10 @@
     {
       "id": "C155",
       "title": "A binder meeting a domain containing S precludes recovery through S",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C155.md",
       "owner": "17-AV",
-      "next_step": "Verify the guide and distinguish closed recovery from the full law for each body.",
+      "next_step": "Keep the scope to literal subtrees and closed recovery. The full reader law remains separate.",
       "depends_on": [
         "A155",
         "C154"
@@ -6187,7 +6189,9 @@
         "proof/guide/GuideAudit.lean",
         "proof/guide/axioms.txt",
         "proof/guide/sources.sha256",
-        "results/owned-child.md"
+        "results/owned-child.md",
+        "paper/current-results.tex",
+        "output/pdf/current-results.pdf"
       ],
       "reviews": [
         "reviews/owned-child.md"

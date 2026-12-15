@@ -562,9 +562,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AV
   - Next: Preserve the direct proof separately from stronger historical trace conjectures.
 
-- [A155: Test literal occurrences under a domain met by a binder](../research/approaches/A155.md) (active)
+- [A155: Test literal occurrences under a domain met by a binder](../research/approaches/A155.md) (completed)
   - Owner: 17-AV
-  - Next: Check the revised guide against the earlier examples and public proof.
+  - Next: Retain the comparison with the earlier carriers and the reader control.
 
 ## Claims
 
@@ -1104,9 +1104,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AV
   - Next: Use Z to rule out a definition covering every positive body. The individual reader law is separate.
 
-- [C155: A binder meeting a domain containing S precludes recovery through S](../research/claims/C155.md) (supported)
+- [C155: A binder meeting a domain containing S precludes recovery through S](../research/claims/C155.md) (established)
   - Owner: 17-AV
-  - Next: Verify the guide and distinguish closed recovery from the full law for each body.
+  - Next: Keep the scope to literal subtrees and closed recovery. The full reader law remains separate.
 
 ## Experiments
 

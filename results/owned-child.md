@@ -61,3 +61,19 @@ lean -j1 -DwarningAsError=true Old.lean
 ```
 
 These equalities compare definitions. They do not replay the older results from which the guide quotes separate conclusions.
+
+## Publication checks
+
+The [older guide](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/a634574ae5b5da77e3a46f34c4a0f6419c70485f/paper/current-results.tex) stopped at the universal carrier question. It is now a four-page retrospective with the same credit, earlier tests, all 26 distinct earlier link targets, updated scope and 16 new destinations. The [current PDF](../output/pdf/current-results.pdf) and [single LaTeX source](../paper/current-results.tex) include the applications of word transfer and the older limits. The build command is in the [README](../README.md#build-the-working-paper). On 15 December Tectonic 0.17.0 built the source alone. No missing reference, bad box or TeX warning appeared. I inspected all pages and extracted the verification command from the PDF to check that the two hyphens in `--guide` copy correctly.
+
+The prior three papers were already in the requested layout. I rebuilt them unchanged and also rebuilt the reviewed main article from a fresh clone of [bbc1f20](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/bbc1f20863601433cb111c52bf42852dbbdde1ed). All four matched the published files byte for byte. The guide is the only new paper after that revision.
+
+| PDF | Pages | SHA-256 |
+| --- | ---: | --- |
+| [Word transfer](../output/pdf/word-transfer.pdf) | 19 | `2f8bbc0ca2cc14a1552ffcc1cdc0e6bdcfe6d8ec330f901defa7ca6071f6911c` |
+| [Current results](../output/pdf/current-results.pdf) | 4 | `26b76276a72f51d961507ab18e083acdf8b9eff5f85aa78620747523561986c1` |
+| [One test](../output/pdf/one-test.pdf) | 90 | `859336278ec410e87ea0edfbc7dff70fd8de115b4bdf8108a31d8484344e6172` |
+| [Open retractions](../output/pdf/open-retractions.pdf) | 6 | `522e03daff2183b24805a770511af7bb4acb626d544411a8885b5252c7d46136` |
+| [Joint carrier](../output/pdf/joint-carrier.pdf) | 7 | `badc1f574f9336d96b193e49e0649ea5ae2875fb616f85d9f0ea9d27bfce6c7e` |
+
+Across the five PDFs all 161 named internal jumps resolved. Of 414 distinct URLs, 387 repository files matched GitHub tree hashes and line ranges or anchors. Another 25 URLs returned HTTP 200. The ACM redirects for [Bruce and Longo 1985](https://doi.org/10.1145/22145.22175) and [Spławski and Urzyczyn 1999](https://doi.org/10.1145/317636.317789) returned HTTP 403. Both identifiers matched the titles and page spans in Crossref. The paper also links the [checked 1999 manuscript](../sources/icfp99.md).

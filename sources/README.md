@@ -1,6 +1,6 @@
 # Sources and limits
 
-[Counterexamples and exact source scope](retractions.md) updates the P, case and mutual-retraction questions as of 13 December 2026. The full recursion problem remains open here.
+**15 December 2026.** The [source comparison for the direct result](word-transfer.md) identifies the positive body, precise translation requirement and limits of the [paper](../output/pdf/word-transfer.pdf). The [reader and mutual-retraction questions](retractions.md) have a different scope. The following earlier inventory records the historical search and access limits.
 
 Checked 13 December 2026. No paper is redistributed. The SHA-256 values below identify the downloaded PDFs. Web-indexed text and abstract-only records have no local digest.
 

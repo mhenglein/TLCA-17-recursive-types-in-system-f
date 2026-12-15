@@ -1,0 +1,305 @@
+% Standalone article with bibliography and no local dependencies.
+% SOURCE_DATE_EPOCH=1797292800 RAYON_NUM_THREADS=1 tectonic -Z deterministic-mode current-results.tex
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks,pdftitle={Mendler recursion in System F: what the tests
+establish},pdfauthor={TLCA 17 research notes}]{hyperref}
+\newcommand{\id}{\mathrm{id}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
+\newcommand{\src}[2]{\href{\repo/blob/b3802109f8e7fbb0bf9f3d71016ea1cb0aff30dd/#1}{#2}}
+\newcommand{\claim}[2]{\src{research/claims/C#1.md}{#2}}
+\newcommand{\prooflink}[2]{\src{formal/FrontierResearch/#1.lean}{#2}}
+\newcommand{\rev}{bbc1f20863601433cb111c52bf42852dbbdde1ed}
+\newcommand{\current}[2]{\href{\repo/blob/\rev/#1}{#2}}
+\newcommand{\additional}[2]{\current{proof/guide/Subformula.lean\#L#1}{\texttt{#2}}}
+\newcommand{\eqb}{=_{\beta\eta}}
+\newcommand{\nle}{\nleq}
+\newcommand{\Z}{\mathsf Z}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+
+\begin{center}
+{\LARGE Mendler recursion in System F\par}
+\smallskip
+{\large What the tests establish\par}
+\medskip
+TLCA 17 research notes \quad 15 December 2026
+\end{center}
+
+\begin{abstract}
+The \current{output/pdf/word-transfer.pdf}{word-transfer theorem} gives a negative
+answer to \src{research/problem.md}{Urzyczyn's question} for a definition that
+extends System F and preserves typing, substitution and the open computation
+by $\beta\eta$ conversion. One positive body suffices. In this revision of
+the 14 December guide we apply the same theorem to four earlier families.
+We also explain why the strictly positive reader needs a different test.
+\end{abstract}
+
+\section{What must the constructor do?}
+Use explicit System F with impredicative instantiation and term and type
+$\beta\eta$ conversion. For a positive body $G$ and a closed finite type $T$,
+ask for closed programs
+\[
+ C:G(T)\to T,\quad
+ R:\forall Y.\,(\forall X.\,(X\to T)\to(X\to Y)\to G(X)\to Y)\to T\to Y
+\]
+such that, for fresh result type $Y$, step $s$ and input $p:G(T)$,
+\begin{equation}\label{law}
+ R[Y]\,s\,(C\,p)\eqb s[T]\,\mathrm{id}_T\,(R[Y]\,s)\,p.
+\end{equation}
+The step receives both a map into the carrier and the recursive call.
+Agreement on closed examples would be weaker. Mendler's inductive
+iterator lacks the carrier map. Its encoding by Geuvers and Sp\l awski
+is unaffected~\cite{tlca}. Sp\l awski and Urzyczyn's earlier
+$\beta$-only exclusion concerns fold and unfold~\cite[Cor.~17]{su}.
+Here we test the 1987 recursive equation directly under $\beta\eta$.
+
+\paragraph{Recovering an input.}
+Write $A\le B$ if closed maps $e:A\to B$ and $d:B\to A$ satisfy
+$d(e\,x)\eqb x$ for a variable $x:A$.
+R\'egnier and Urzyczyn proposed $P(X)=\forall Z.\,Z\to X$ as a test~\cite{ru}.
+Here full recursion implies $P(T)\le T$. Choose $Y=P(T)$ and use the step
+\[
+ s[X]\,j\,r\,p=\Lambda Z.\lambda z:Z.\,j\,(p[Z]\,z).
+\]
+The recursive argument $r$ goes unused. At the identity map the result
+is $p$ by $\eta$. The \src{output/pdf/open-retractions.pdf}{retractions paper}
+gives two closed examples with $P(T)\le T$ and $T\le P(T)$, yet
+$T\not\cong P(T)$. See \claim{047}{the exact claim} and
+\src{sources/retractions.md}{the conjectures it addresses}.
+
+\paragraph{Adding iteration.}
+At the particular type \prooflink{FiniteSpecialisation/Joint}{\texttt{Joint.N}},
+one constructor supports both recovery and the equation
+$I[Y]\,k\,(C\,p)\eqb k[T]\,(I[Y]\,k)\,p$ for
+$k:\forall X.(X\to Y)\to P(X)\to Y$.
+Even changing the constructor cannot give the full equation there.
+The \prooflink{FilteredPairs/Admission}{Lean exclusion} quantifies over
+every closed typed pair at this one type.
+See the \src{output/pdf/joint-carrier.pdf}{seven-page proof} and the
+\src{output/pdf/one-test.pdf}{earlier study of necessary tests}.
+
+
+\paragraph{One positive counterexample.}
+Put $\Z(X)=\forall A.(X\to A)\to A$. Two arrow domains make the
+occurrence positive. The open law again implies recovery. At result
+$\Z(T)$ use the step sending $j,r,p$ to
+$\Lambda A.\lambda f:T\to A.\,p[A](\lambda x:X.f(j\,x))$.
+Yet $\Z(T)\nle T$ for \emph{every} finite $T$~\cite{word}.
+
+\clearpage
+\section{One body against a family of carriers}
+A type can contain only finitely many nested binders. Could one force
+arbitrarily many? For every $k\ge2$, \claim{108}{the alternation result}
+gives a positive body requiring $k$ universal binders along a path of its
+carrier, alternating in sign starting positive. Entering an arrow domain
+flips the sign. Lean checks the \prooflink{PredicateChoices/Diagonal}{diagonal argument}.
+The \src{notes/predicate-choices.md}{passage to a syntax bound} is an ordinary
+proof. The body varies with $k$.
+
+\paragraph{Fixing the body.}
+Use fresh binders and the following types. Here $N$ is a package
+operation, distinct from the particular type \texttt{Joint.N}.
+\begin{align*}
+ H(U)&=\forall A.(\forall B.(B\to U)\to(B\to A)\to P(B)\to A)\to A,\\
+ F(U)&=\forall A.(H(A)\to U\to A)\to A,\\
+ M&=\forall Y.(\forall X.(X\to Y)\to H(X)\to Y)\to Y,\\
+ N(U)&=\forall Y.(\forall X.(X\to U)\to H(X)\to Y)\to Y.
+\end{align*}
+Put $B(0,T)=T$, $B(k+1,T)=N(B(k,T))$ and $D(U)=F(N(U))$.
+
+
+For $H$, \claim{131}{the stream test} starts with any split $H(T)\le T$.
+Under its specified tests, one negative variable occurrence must register
+every failing stream. The \prooflink{ProperArguments/Boundary}{control example}
+can imitate this behavior when given the carrier test as input. This argument
+alone does not decide whether closed programs can realize the split.
+
+\paragraph{Packages.}
+For all closed $S,T$ and $k\ge0$, \claim{151}{the package theorem} gives
+\[
+ S\le B(k,T),\quad T\le M
+ \quad\Longrightarrow\quad D(S)\not\le S.
+\]
+Thus even input recovery fails throughout this family. The
+\prooflink{PackageDepth/Result}{full law would imply recovery} at any $S$.
+The \prooflink{PackageDepth/Necessary}{Lean proof} derives a necessary
+observation at each height from a split. At height $k$, a rigid observation with
+empty type demands along its
+result path would have to pass tests 4 and 5 but fail test 0 in the
+\src{notes/package-depth.md}{model}. Every such observation of a retract of
+the indicated tower that passes both tests also passes test 0.
+
+\paragraph{Where the tower test stops.}
+One fixed finite type passes the observation test at every height.
+Let $+$ denote the Church sum $\forall Y.(A\to Y)\to(B\to Y)\to Y$
+for summands $A,B$. Define
+\begin{align*}
+ E&=\forall Z.Z,& J&=\forall Y.(H(Y)\to Y)\to Y,\\
+ W(Y)&=\forall X.((X\to E)\to Y)\to((Y\to X)\to Y)\to Y,
+   & V&=\forall Y.W(Y)\to P(Y)\to Y.
+\end{align*}
+For $S_*=F(N(J)+V)$ the
+\prooflink{PartialSelection/Result}{Lean construction} uses the left
+summand at zero and the right at successors. Thus $S_*$ lies outside all
+the tower bounds above. A \prooflink{PartialSelection/Cost}{separate sign argument}
+excludes a split at $V$ itself. At $S_*$, the observation can vary with the
+height. \claim{152}{The construction} supplies neither one pair of programs
+working at every height nor a proof that such a pair is impossible.
+
+\paragraph{What if the programs are fixed?}
+At the different type $U=\forall Y.(D(Y)\to Y)\to Y$, one
+\claim{153}{fixed typed pair} carries a sequence of these observations
+at all heights. For its particular constructor
+$e\,p=\Lambda Y.\lambda f:D(Y)\to Y.\,f\,(D(\lambda u:U.u[Y]\,f)\,p)$,
+the action of $D$ postcomposes the stored function inside the package.
+In the resource model, two distinct inputs can give the same response
+at every output accepting the first. The
+\prooflink{ChurchDepth/Result}{Lean exclusion} rules out every
+term-closed decoder for this $e$. It left other constructors at $U$ undecided.
+
+
+
+\clearpage
+\section{What the word argument adds}
+
+A spine follows universal bodies and arrow results until a variable.
+Its children are the arrow domains in order. A universal binder on
+the spine meets a child if its variable occurs free in that child.
+A horizontal step joins binders meeting a common child. A downward
+step goes to a binder on a descendant spine with a child mentioning
+both variables freely, the earlier one still in scope. A binder owns
+every child met by a binder in its horizontal component. A path of
+zero steps is allowed. A path has length one plus the number of downward steps.
+
+Order words lexicographically as in~\cite{word}, with inner letters first
+and proper prefixes smaller.
+Allow the empty word, words inherited from a child, and each length
+starting at a binder. A binder can also append such a length to a word
+of a child it owns. Word lengths and letters are bounded by the size of
+the type, since a descent or a passage to a child takes a proper
+subexpression. Write $m(T)$ for the greatest word. The
+\current{proof/Printed.lean\#L9-L14}{transfer lemma} of~\cite{word}
+gives $m(A)\le m(B)$ whenever $A\le B$. Its proof handles arbitrary
+polymorphic arguments and repeated uses of the same value.
+
+\begin{theorem}\label{owned}
+Take closed finite types $S,T$. Suppose a spine in $T$ has a child met
+by one of its binders and containing $S$ as a literal subexpression.
+Then $T\nle S$.
+\end{theorem}
+\begin{proof}
+Every word survives adding an arrow or a universal at the front of
+its spine. Each old position shifts by one. A new universal goes last
+in the list of earlier binders ordered most recent first. The old
+indices still reach the same binders. Thus old horizontal steps and
+meetings survive. On a downward path only the first spine changes.
+The first downward edge enters the same child and the rest stays
+unchanged. Induction on the word rules therefore preserves each
+witness, including ownership. Combining prefixes with inheritance
+from arrow domains lifts any word of a literal subtree.
+
+In particular the indicated child inherits $m(S)$. The binder meeting
+it can append the letter one. The resulting word lifts to $T$, so
+$m(T)\ge m(S)\cdot\langle 1\rangle>m(S)$. This contradicts transfer.
+\end{proof}
+
+\begin{corollary}\label{four}
+For every closed $S$, none of $H(S),F(S),N(S),D(S)$ retracts into $S$.
+\end{corollary}
+\begin{proof}
+In all four cases the outer binder meets the first child at its result.
+For $H$ and $N$, find $S$ in $B\to S$ or $X\to S$ there. For $F$ use
+$S\to A$. For $D$ follow this last occurrence into $N(S)$.
+Closedness leaves $S$ unchanged under the intervening binders.
+\end{proof}
+
+Thus neither $H(N(S))$ nor $F(N(S))$ retracts into $N(S)$, even
+without the \claim{150}{earlier bounds} on $S$. The separate comparison
+of $N(S)$ with $M$ in that result uses a different argument.
+At $S_*$ and $U$, recovery for $D$ fails for all closed typed
+constructors and decoders. The older result for one constructor at
+$U$ also covers untyped term-closed decoders. The next proposition also
+rules out all closed typed constructor and recursor pairs in these examples.
+
+\clearpage
+\section{Returning to the recursive equation}
+
+\begin{proposition}
+No closed $T,C,R$ as above satisfy~\eqref{law} for any of $H,F,N,D$.
+\end{proposition}
+\begin{proof}
+For $j:X\to T$ define the action on an input $q:G(X)$ by
+\begin{align*}
+ H(j)q&=\Lambda A.\lambda k.\,
+ q[A](\Lambda B.\lambda a\,r\,p.\, k[B](j\circ a)\,r\,p),\\
+ F(j)q&=\Lambda A.\lambda k.\,
+ q[A](\lambda h\,x.\, k\,h\,(j\,x)),\\
+ N(j)q&=\Lambda Y.\lambda k.\,
+ q[Y](\Lambda B.\lambda a\,h.\, k[B](j\circ a)\,h),\\
+ D(j)q&=F(N(j))q.
+\end{align*}
+Here $k$ has the domain type at the displayed result binder of $G(T)$.
+In $H$, $a:B\to X$, $r:B\to A$ and $p:P(B)$. In $F$, $h:H(A)$
+and $x:X$. In $N$, $a:B\to X$ and $h:H(B)$. Write
+$j\circ a=\lambda b:B.j(a\,b)$. The resulting types are $G(T)$.
+
+At $X=T$ and $j=\mathrm{id}_T$, we have $j\circ a\eqb a$ and
+$j\,x\eqb x$. In each of the first three lines, remove the remaining
+fresh arguments of $k$ from right to left by term and type $\eta$,
+then remove the abstractions over $k$ and the result type by $\eta$. This gives
+$q$. Hence $N(\mathrm{id}_T)\eqb\mathrm{id}_{N(T)}$ by term $\eta$,
+so the last line follows from the $F$ calculation. Now set the
+result in~\eqref{law} to $G(T)$ and use
+$s[X]\,j\,r\,q=G(j)q$. The map $R[G(T)]\,s$ would undo $C$
+on a variable, contradicting Corollary~\ref{four}.
+\end{proof}
+
+For $P(T)$ the added binder meets only its own variable as child.
+The occurrence of $T$ in the result need not increase the word.
+Full recursion for this one reader at arbitrary carriers remains
+separate from the negative answer for the whole language.
+
+\section{Lean verification}
+Run \texttt{python3.12 -B proof/verify.py -{}-guide} with Lean 4.33.1.
+The supplement checks \additional{85}{inheritWord},
+\additional{100}{obstruction}, \additional{158}{earlier} and
+\additional{171}{reader}. See the
+\current{results/owned-child.md}{exact audit}. The earlier library separately
+checks the implication to recovery for \prooflink{CarrierAmplification/Full}{H},
+\prooflink{NestedChoices/Body}{F} and \prooflink{PackageDepth/Equation}{D}.
+The command does not rebuild that library. The implication for $N$ is
+proved here on paper only.
+
+\begin{thebibliography}{4}\small
+\bibitem{tlca}
+P.~Urzyczyn. \href{https://tlca.di.unito.it/opltlca/problem17.pdf}{Problem 17}.
+TLCA List of Open Problems, 1999. See the
+\current{sources/mendler.md}{1987 rules} and
+\current{sources/word-transfer.md}{source comparison}.
+\bibitem{su}
+Z.~Sp\l awski and P.~Urzyczyn.
+\href{https://doi.org/10.1145/317636.317789}{Type fixpoints: iteration vs.\ recursion}.
+ICFP 1999, \S2.5 and Cor.~17 on the $\beta$-only case.
+\bibitem{ru}
+L.~R\'egnier and P.~Urzyczyn.
+\href{https://arxiv.org/abs/cs/0212005}{Retractions of types with many atoms}.
+IML report 29, 2001, pp.~1--3.
+\bibitem{word}
+M.~Henglein.
+\current{output/pdf/word-transfer.pdf}{A word obstruction to Mendler recursion in
+System F}.
+Working paper, 2026, Lemma~5 and Appendices A--D.
+\end{thebibliography}
+
+{\small\src{sources/README.md}{Original sources and attribution}
+\enspace$\cdot$\enspace \src{results/church-depth/checks.md}{Earlier checks}
+\enspace$\cdot$\enspace \href{\repo/tree/b3802109f8e7fbb0bf9f3d71016ea1cb0aff30dd}{Earlier evidence}
+\enspace$\cdot$\enspace \href{\repo}{Updates}\par}
+\end{document}
