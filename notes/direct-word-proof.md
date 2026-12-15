@@ -322,7 +322,9 @@ for every $t$, by the first differing letter. This gives the second conclusion, 
 
 This covers all rules, proving the transfer lemma. Section 2 now excludes the required inverse for closed maps.
 
-**Direction check.** Both $I$ and $Z(I)$ have closed inhabitants. Write $s(x)=\Lambda A.\lambda k:I\to A.\ k\ x$ and $t(p)=p[I]\ (\lambda w:I.w)$. Then $t(s(x))=_{\beta}x$ for an open $x:I$. The opposite equation $s(t(p))=_{\beta\eta}p$ fails since the word $[1,1]$ would have to transfer to $I$. This is why the direction in §1 matters.
+**Direction check.** Both $I$ and $Z(I)$ have closed inhabitants. Write $s(x)=\Lambda A.\lambda k:I\to A.\ k\ x$ and $t(p)=p[I]\ (\lambda w:I.w)$. Then $t(s(x))=_{\beta}x$ for an open $x:I$.
+
+The opposite equation $s(t(p))=_{\beta\eta}p$ fails since the word $[1,1]$ would have to transfer to $I$. This is why the direction in §1 matters.
 
 ## 9. Extra assumptions
 
