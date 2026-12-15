@@ -2,6 +2,11 @@
 
 15 December 2026 · [Route A, #117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7720198901) · 17-FEEDBACK · [base](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/5d84a80d41a2c330305b0dc25b90c1b887346a88)
 
+**Main result.** The [least fixed point for the one-map body](#a-retraction-into-a-finite-type-for-the-one-map-body)
+retracts into a finite iterator in the numerical model. The maps use
+an infinite graph construction. Transferring the constructor loses
+distinct inputs. The full System F question stays open.
+
 ## Route before implementation
 
 The [two-input test](global-compatibility.md#a-stronger-test-with-only-two-contributions)
@@ -231,12 +236,19 @@ The same report for just one graph gives a raw operation N with
 
     N x passes T→O→P   iff   x does not pass T.
 
-Indeed N x y o fails P exactly for a correct report of x = y.
+Use the signed bits in o[⊤] as a **single** table. At stage n
+check the indicated positive tokens in both x and y. Give w⁺
+on any conflicting bits or token against a zero bit on either side.
+This is uniform in x and y. It never queries absence from either
+input. It differs from fixing x in uₓ, which could use its complement.
+Thus N x y o fails P exactly for a correct report of x = y.
 Consequently **no** graph takes inputs of type T→O→P to T and
 reflects membership on all closed inputs, even at one fixed policy.
 Otherwise compose it with N to obtain a graph F complementing J.
-Every closed graph F has a closed fixed point. For instance take
-v = λx.F (x x) by graph abstraction. Then v v = F (v v), impossible
+In this model application by every closed graph is finitary by its
+finite arrow lists. Hence v = λx.F (x x) exists by [finAp and
+closedAbs](../formal/FrontierResearch/Tags/Meaning.lean) and
+v v = F (v v), impossible
 for this F. This also excludes an open split of that negative type
 into T, since the decoder would reflect membership on arbitrary inputs.
 
@@ -266,6 +278,118 @@ nine-marker family would contradict the [shared answer obstruction](global-compa
 And a decision in the model to use a particular pair fᵢ,gᵢ is not
 a typed program selecting it.
 
+## What a single finite type can say about the fixed point
+
+Here is a control for the **whole** problem of separating finite
+types from the semantic fixed point. Take any positive System F
+body Φ. In a policy let J be its least fixed point on candidates
+of closed graphs. It is the intersection of all A with Φ(A) ⊆ A.
+Indeed positivity gives monotonicity by induction, reversing inclusion
+in arrow domains. Thus Φ(J) ⊆ J, so Φ(J) itself is one of these A
+and J ⊆ Φ(J). No iteration bound or continuity of Φ is assumed.
+
+There is a finite type and one raw graph r, independent of the
+policy, with **exact** membership on every closed x. Write
+Pair(a,b) = λl.l a b, using both selectors to detect equality.
+
+    R = O→P
+    V = ∀A.(Φ(A)→A)→(A→R)→R
+    r(x)[z] k n o = N (Pair(id,N x)) (Pair(k,n)) o
+    r(x) passes V   iff   x ∈ J.                              (8)
+
+Indeed a failed application needs k = id and n = N x by the signed
+report. These are legal at A precisely when Φ(A) ⊆ A and x ∉ A.
+Conversely every such A can be chosen at ⊥ and the exact pair can
+be reported in O. Thus the semantic fixed point is a uniform
+**preimage** of a finite type, including for the one-map body
+G(A) = ∀Y.(∀X.(X→A)→Y)→Y.
+
+Even carrying x intact does not fix the problem. In r(x)[z] k n o
+also union in λD y h.x when z contains ground. Call the modified
+graph r′(x). This changes no legal-tag test. At arbitrary closed
+inputs we have an exact raw inverse
+
+    π t = (t[⊤] ⊥ ⊥ ⊥)[⊥] ⊥ ⊥,     π (r′(x)) = x.
+
+Indeed w⁺, all wₙ and their union give ⊥ on these last three arguments.
+But **no** monotone inverse on all raw inputs sends all passing V
+values into J when ⊤ ∉ J. One passing upper bound for all r′(x)
+returns w⁺ plus the same ground-triggered branch with x = ⊤.
+An inverse must send that bound to ⊤. In the case G, ⊤ fails G(J)
+by testing the bottom-only answer at ⊥ with the bottom handler.
+This rules out such an inverse for this encoding.
+
+The graph operations are semantic. Neither (8) nor a raw inverse
+identifies J with the interpretation of V. Thus proving that the
+fixed point cannot even be recognized through a finite type is
+unavailable as a global obstruction.
+
+## A retraction into a finite type for the one-map body
+
+For G we can do better than (8). Let J be the least fixed point
+of G and I = ∀A.(G(A)→A)→A its ordinary iterator. There are uniform
+**raw graph maps** e:J→I and d:I→J with d(e x) = x on *every* closed
+graph x, including graphs outside J. The reverse equation fails.
+
+    G(f) x [Y] s = x[Y] (λZ j.s[Z] (λv.f (j v)))
+    e₀ = ⊥
+    eₙ₊₁ x [a] k = k (G(λy.eₙ y [a] k) x)
+    e = ⋃ₙ eₙ                       d t = t[⊥] id.
+
+The chain increases by monotonicity. The successor expression commutes
+with its union. Each output token of the expression uses finitely
+many tokens of the graph parameter by [finVal](../formal/FrontierResearch/Tags/Meaning.lean).
+Take a common stage for these finitely many witnesses. Thus the
+successor formula holds with e on both sides. This infinite union
+is external to System F.
+
+The map d passes by choosing J at ⊥ and using G(J) ⊆ J. For e put
+S = {closed x | e x passes I}. It contains ⊥ since e ⊥ [a] k = k ⊥.
+At any legal answer a,A and passing k the map λy.e y [a] k sends
+S into A. The displayed G(f) sends G(S) into G(A) for each such f,
+by composing the supplied maps pointwise. Thus G(S) ⊆ S and J ⊆ S.
+
+### Why the open graph identity holds
+
+Put pₙ = d ∘ eₙ. Then p₀ = ⊥ and pₙ₊₁ = G(pₙ). Each pₙ ≤ id by
+monotonicity and G(id) = id by η. To prove the reverse bound at the
+union, let the height of a token be zero at ground and one plus the
+maximum height of its immediate children at an arrow. For every
+closed x and t ∈ x we claim t ∈ pₙ x once n exceeds its height.
+
+Use [graph η](../formal/FrontierResearch/Model.lean). To test a token
+t at x, apply x to the hull of dom(t) and test cod(t). Repeat once
+for the next argument. Write Y and s for these two hulls. To keep
+the test true at pₙ₊₁ x it suffices that
+
+    s′ = λZ j.s[Z] (λv.pₙ (j v))   contains s.
+
+Check each generator u in dom(cod(t)) of s. Apply the same two
+tests at u, obtaining Z and j. It suffices that λv.pₙ (j v)
+contains j. Each generator w in dom(cod(u)) of j requires just
+cod(w) in pₙ (j v) at v the hull of dom(w). This holds by induction
+since cod(w) is strictly lower than t. All applications are on
+closed hulls. If a required domain list is empty there is nothing to
+check, including at ground. This proves the claim, hence d ∘ e = id.
+The decrease uses the two arrow domains in G.
+
+### Why this still loses the input
+
+Transferring the constructor to I gives
+
+    c[b] j = e (λY s.s[b] (d ∘ j)).
+
+There can be no decoder satisfying (1) for this c. Indeed d ⊥ and
+d(e ⊥) both equal ⊥, but e ⊥ ≠ ⊥ by using a constant nonempty k.
+The two constant maps returning these different elements of I
+therefore give the same encoding at b. A raw handler returning the
+map distinguishes the required outputs. This uses conversion on
+arbitrary closed graphs, without assuming the raw handler is typed.
+
+Thus the actual direction of the retraction matters. The finite type
+contains a copy of J. The one-map problem requires recovery of maps
+landing in **the entire finite type**.
+
 ## Checks and open step
 
 Run `python3.12 -B experiments/global-feedback/uniform.py`. The
@@ -278,7 +402,12 @@ comparisons of candidates. It checks the two field types and the
 open extension calculation assuming (1). The 131,072 report cases
 include conflicting and incomplete codes. Among 73,728 menu cases
 on the two-key cube, 6,850 admit an upper map but not the named one.
-The finite experiments do not establish the infinite claims.
+All 8,000 monotone tables on three optional points give the same
+fixed point by the report condition and by iteration. A nonmonotone
+control breaks the fixed point claim. Direct evaluation at four
+stages checks 33,489 pairs of tokens and a separate family requires
+one more stage per added layer through eight levels. These finite
+experiments do not establish the infinite statements.
 
 **Open.** Can any finite T and closed c admit such a uniform extension
 for all answers? The fixed answer R gives necessary tests. The full

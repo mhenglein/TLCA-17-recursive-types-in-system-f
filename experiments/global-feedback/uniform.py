@@ -172,6 +172,109 @@ def policies():
     f.passed(cases, 'menu cases, only the upper test finds a map in', upper_only)
 
 
+def fixed_points():
+    # Bit masks for three optional values with one additional compulsory
+    # bottom. Generate all monotone operations, one Boolean row per bit.
+    masks = range(8)
+    pairs = [(i, j) for i, j in product(masks, repeat=2) if i & j == i]
+    rows = [p for p in product(range(2), repeat=8)
+            if all(p[i] <= p[j] for i, j in pairs)]
+    checked = 0
+    for x, y, z in product(rows, repeat=3):
+        image = [x[i] | (y[i] << 1) | (z[i] << 2) for i in masks]
+        value = 0
+        while image[value] != value:
+            value = image[value]
+        # A forbidden report needs both the identity test and N at
+        # the chosen value to be legal at the same candidate.
+        for bit in (1, 2, 4):
+            forbidden = any(image[a] & ~a == 0 and not (a & bit) for a in masks)
+            ensure(forbidden != bool(value & bit), 'report disagrees with iteration')
+        checked += 1
+    ensure(checked == 8000, 'monotone table coverage')
+    # Negation of just one coordinate is nonmonotone.
+    toggle = [i ^ 1 for i in masks]
+    cap = 7
+    for i in masks:
+        if toggle[i] & ~i == 0:
+            cap &= i
+    ensure(toggle[cap] != cap, 'monotonicity control')
+    f.passed(checked, 'monotone tables agree, nonmonotone control is not fixed')
+
+
+def graph_fold():
+    # Literal evaluation of finite arguments in the token model. A graph
+    # is a query predicate on tokens. G = ground, (xs,t) is arr(xs,t).
+    from functools import cache
+    ground = 'G'
+
+    def dom(a):
+        return () if a == ground else a[0]
+
+    def cod(a):
+        return ground if a == ground else a[1]
+
+    @cache
+    def entails(a, b):
+        if a == b:
+            return True
+        return (all(any(entails(v, u) for v in dom(b)) for u in dom(a))
+                and entails(cod(a), cod(b)))
+
+    def hull(ts):
+        # Keep a finite generating set for the head of an application.
+        return lambda a: any(entails(t, a) for t in ts)
+
+    def apply(ts, arg):
+        # For a union of principal graphs, a generator fires exactly
+        # when its requirements hold, returning its codomain point.
+        return tuple(cod(t) for t in ts if all(arg(u) for u in dom(t)))
+
+    def abstract(body):
+        return lambda a: body(dom(a))(cod(a))
+
+    def approx(n, xs):
+        if n == 0:
+            return hull(())
+
+        def run(y, s):
+            def observe(z, j):
+                pj = abstract(lambda x: approx(n-1, apply(j, hull(x))))
+                return hull(apply(apply(s, hull(z)), pj))
+            handler = abstract(lambda z: abstract(lambda j: observe(z, j)))
+            return hull(apply(apply(xs, hull(y)), handler))
+
+        return abstract(lambda y: abstract(lambda s: run(y, s)))
+
+    def child(t):
+        # A requirement on the output of j at an empty input.
+        j = ((), t)
+        s = ((), ((j,), ground))
+        return ((), ((s,), ground))
+
+    ts = [ground, ((), ground), ((ground,), ground)]
+    for _ in range(2):
+        ts = list(dict.fromkeys([ground] + [(req, t) for req in [(), *((u,) for u in ts)]
+                                           for t in ts]))
+    # Test the upper bound and increasing approximation on unrelated
+    # token pairs, as well as a spine requiring one new stage per level.
+    for a in ts:
+        old = set()
+        target = {b for b in ts if entails(a, b)}
+        for n in range(4):
+            query = approx(n, (a,))
+            now = {b for b in ts if query(b)}
+            ensure(old <= now <= target, 'approximation bounds')
+            old = now
+        ensure(old == target, 'round trip on short tokens')
+    t = ground
+    for i in range(8):
+        ensure(not approx(i, (t,))(t), 'stage bound too weak')
+        ensure(approx(i+1, (t,))(t), 'missing deep token')
+        t = child(t)
+    f.passed(len(ts)**2, 'token pairs at four stages and eight increasing depth witnesses')
+
+
 def transport():
     # The two maps are ordinary finite System F fields. Check their
     # composite on fresh types and open functions before testing menus.
@@ -230,4 +333,6 @@ if __name__ == '__main__':
     transport()
     reports()
     policies()
+    fixed_points()
+    graph_fold()
     print('PASS', f.checks, 'checks')
