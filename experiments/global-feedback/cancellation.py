@@ -68,6 +68,10 @@ def select(t, fields, ps, r, seed):
     (_, b), *sigma = args
     ensure(nf(b) == x, 'selected input changed')
     before = [nf(subst(args[0][1], rest)) for _, args in calls.values()]
+    if len(fields) == 1:
+        earlier = next(iter(calls))
+        ensure(earlier != h and any(earlier[1] in f.free(arg) for _, arg in sigma),
+               'first map did not reach the selected stack')
     # Retype the selected P at a new type, leaving the rest of the spine alone.
     z, k, z0 = ('T', 'Z'), ('v', 'k'), ('v', 'z')
     fresh = rebuild(subst(ps[chosen], {X: z, J: k, x: z0}), sigma)
@@ -132,6 +136,7 @@ def lifted(t, fields, ps, r, depth):
         constructed = f.sub(term, 'w', pack(t, X, J))
         ensure(same(constructed, pack(t, X, J)) and observe(t, constructed), 'package')
 
+
 def trial(result, two, depth):
     f.steps = 0
     t = arr(I, result)
@@ -147,12 +152,21 @@ def trial(result, two, depth):
 
     def reply(h, wrong):
         other = at(h, X, x)
-        bit = call(gate, other) if two else at(call(data, other), f.Bool,
-            lam(f.Bool, lambda a: f.const(t, a)))
-
         def read(arg):
             return call(at(call(data, arg), t, f.const(f.Bool, f.identity(t))), h)
-        return at(bit, result, read(other if wrong else x), read(other))
+
+        chosen = other if wrong else x
+        if two:
+            return at(call(gate, other), result, read(chosen), read(other))
+
+        def choose(bit, old):
+            # The first map is still in the final argument when data is called
+            # for the second time. The selected handler drops that argument.
+            handler = f.const(f.Bool, lam(t, lambda child: f.const(t, call(child, h))))
+            current = at(call(data, chosen), arr(t, result), handler, old)
+            return at(bit, result, current, read(other))
+        return at(call(data, other), result, lam(f.Bool, lambda bit:
+            lam(t, lambda old: choose(bit, old))))
 
     r = lam(I, lambda h: reply(h, False))
     broken = lam(I, lambda h: reply(h, True))
@@ -161,8 +175,6 @@ def trial(result, two, depth):
     checked(subst(broken, moves), t, [X], {J: arr(X, t), x: X})
     ensure(not same(subst(broken, moves), call(J, x)), 'wrong input survived')
     lifted(t, fields, ps, r, depth)
-
-
 
 
 def depth(a):
@@ -297,7 +309,7 @@ if __name__ == '__main__':
         for d in types(size):
             trial(d, False, total % 4 + 1)
             total += 1
-    print('PASS', total, 'single fields, including uninhabited payloads')
+    print('PASS', total, 'single fields with an earlier map in the selected call')
     for n in (1, 2, 4, 8, 16):
         trial(I, True, n)
     print('PASS 5 shared pairs of fields with answer padding up to 16')

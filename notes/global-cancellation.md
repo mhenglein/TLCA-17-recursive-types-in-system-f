@@ -58,7 +58,8 @@ argument is x.
 Just before call r the term was gₗ b·σ with b:X. Its arguments do
 not use jᵣ. In b,σ replace all gᵢ by Pᵢ j₀. Specialize every later
 jᵢ to j₀ in the suffix after call r. Each later replacement becomes
-equality, so with b,σ now denoting the specialized arguments,
+equality. Expressions b,σ can still contain maps jᵢ from earlier
+calls. Keep these variables free for now. We have
 
     (Pₗ jᵣ b)·σ =βη jᵣ x·π.                                         (2)
 
@@ -74,13 +75,17 @@ no β redex. In particular w was atomic and m is neutral. The overall
 result is atomic, so η shortening cannot change its head. By (2)
 this head is jᵣ. It must come from j′, since m and σ do not mention
 jᵣ. The first argument of j′ is neutral of type X′. It must become
-x, a bare variable. Substitution at w cannot shorten a neutral spine
-to its bare head. So the argument was either x itself, ill typed at
-X′, or w with m = x. Only the latter works.
+x, a bare variable. Any head other than w either stays the same
+or changes from j′ to jᵣ. In particular an earlier map applied
+to arguments cannot disappear. The types X and X′ are distinct,
+so x cannot be this argument.
+So the head must be w. Because X′ is atomic, w takes no arguments.
+Hence m = x.
 
 Set X = I, x = i, jᵣ = λ_.u. Encode u by Pₗ[I] (λ_.u) i. Decode v
 by introducing π around v·σ with those substitutions, replacing
-the other map variables by λ_.u₀. In the single-field case use
+j₀ and **every earlier** jᵢ still present by λ_.u₀. All later ones
+have already become j₀. In the single-field case use
 u₀(v) = R[I] (λ_.v) i instead. This uses v in the decoder alone
 and needs no closed U. Equation (2) and η at π give u. The substitutions
 for those other maps are allowed to depend on the encoded value since
@@ -199,9 +204,16 @@ in A,a:A, supplying none_A for the extra argument of A.
 Given f:I→A, g:A→I, transport W to Wₗ(A) by L(f,g), using f at
 the variable, reversing the pair on arrow inputs, and proceeding
 under universals with identity on their bound variables. If g ∘ f = id,
-then L(g,f) ∘ L(f,g) = id by induction. At an arrow, the input
-is changed first from the original domain to the new one and then
-back, just as for the result. No variance restriction is needed.
+then L(g,f) ∘ L(f,g) = id by induction. Explicitly, writing + for
+the forward map at any subexpression and − for the reverse, use
+
+    (C→E)⁺ h = E⁺ ∘ h ∘ C⁻        (C→E)⁻ h = E⁻ ∘ h ∘ C⁺
+    (∀B.C)⁺ t = ΛB.C⁺(t[B])       (∀B.C)⁻ t = ΛB.C⁻(t[B]).
+
+At an arrow the composite uses C⁻ ∘ C⁺ on the input and E⁻ ∘ E⁺
+on the result. The universal case uses type η. In particular every
+inserted domain M(B) uses identity on its free B and has no free
+answer variable. No variance restriction is needed.
 
 For j:X→W encode into Dᵐ by
 
@@ -238,7 +250,9 @@ the fixed O counterexample. For U = I→D with D ranging over all 201
 closed types of size at most seven it stores j x with a Boolean.
 The decoder first reads the Boolean at h[X] x with h:I from π,
 then the payload at x. The first input is neutral and differs from
-x. Using it for the second call too fails the equation in every case.
+x. Each of the 201 trials checks that the earlier map still occurs
+in the arguments of the selected call. Using the first input for
+the second call too fails the equation in every case.
 The probe extracts and typechecks both maps and checks their composite
 on a variable. Five further tests store the Boolean separately.
 
