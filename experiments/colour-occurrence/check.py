@@ -2,6 +2,7 @@
 """Reassemble the scoped #117 Lean test outside the checkout. No Lake build."""
 from __future__ import annotations
 
+from functools import cache
 import hashlib
 import os
 from pathlib import Path
@@ -13,10 +14,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 F = ROOT / "formal"
 MAIN = "8d16281293f59523da3f0012b9b4bb73c59ddb6a"
-NUMBERED = "4c3ac757e4304b1c7bbaac51e7d38a501d714c2b"
-CHOOSE = "1ec51261c6d98ffa46577dc1bcd9deb24e4c0aa1"
-FOREST = "c0d5ca9db0ef96788f09dfc5ae250a8a9170693b"
-ROUTES = "d6e3fb383c47ae374f6f88163633b0169b9b962b"
+TRACE = "d45bc3b95037117061a80ae6770e0765c3d514e6"
 PROJECT = "mhenglein/TLCA-17-recursive-types-in-system-f"
 LEAN = F / "lean-toolchain"
 PINS = {
@@ -27,7 +25,7 @@ PINS = {
     "BaseE": "7db49ab545c465f5a9ce7cce315ed95679b97ff3b8ee0ba78efed2a4978825eb",
 }
 STAGES = """
-Use Mark Steps Aperture Trip Locate Track Winner Child Control Tint Expand Slots Stock CutDates Checking Reduction Receive Preserve Plan Path Both EveryPass BridgeBits AliasTrace Book Ledger Sequence Access Carry Select Required Extend Archive Walk FromCut Unique Wire FreshSource Counted Stop Trial Copied
+Use Mark Steps Aperture Trip Locate Track Winner Child Control Tint Expand Slots Stock CutDates Checking Reduction Receive Preserve Plan Path Both EveryPass BridgeBits AliasTrace Book Ledger Sequence Access Carry Select Required Extend Archive Walk FromCut Unique Wire FreshSource Counted Stop Trial Copied Input Nest Remember Rebase Histories Joint Live
 """.split()
 AXIOMS = """
 Trip.history
@@ -85,6 +83,32 @@ Copied.forced
 Copied.twice
 Copied.longOpen
 Copied.etaControl
+Points.typed
+Trip.invariant
+Walk.position
+Points.both
+Walk.agreement
+rootPoint
+Copied.changeWidth
+Nest.raw
+Nest.exactDeck
+Nest.here
+Nest.indistinguishable
+Nest.observed
+Nest.saw
+Nest.privateReturn
+reEntry
+reInput
+Aperture.rebase
+Trip.rebase
+Trip.restarted
+Picked.pair
+Walk.rejoin
+fromRawJoint
+examples
+Nest.exactBook
+Nest.bothSites
+Nest.sameTwo
 """.split()
 
 
@@ -92,8 +116,9 @@ def output(*argv: str, cwd: Path = ROOT) -> str:
     return subprocess.check_output(argv, cwd=cwd, text=True, timeout=30)
 
 
+@cache
 def source(rev: str, path: str) -> str:
-    # A shallow checkout may lack the two draft objects. Use only pinned reads.
+    # A shallow checkout may lack these Git objects. Use only pinned reads.
     key = f"{rev}:{path}"
     if subprocess.run(["git", "cat-file", "-e", key], cwd=ROOT,
                       stderr=subprocess.DEVNULL).returncode == 0:
@@ -115,12 +140,7 @@ def mainline(name: str, *lines: int) -> str:
 
 
 def av(name: str, *lines: int) -> str:
-    rev = CHOOSE if name == "Choose" else NUMBERED
-    if name in {"Origin", "Sides", "Forest"}:
-        rev = FOREST
-    if name in {"Routes", "Components", "TwoDemands"}:
-        rev = ROUTES
-    return part(extract(source(rev, f"experiments/trace-replay-117/cert/{name}.md")), *lines)
+    return part(extract(source(TRACE, f"experiments/trace-replay-117/cert/{name}.md")), *lines)
 
 
 def combine(*pieces: str) -> str:
@@ -155,6 +175,7 @@ def bases() -> dict[str, str]:
 def main() -> None:
     os.environ.update(GIT_NO_LAZY_FETCH="1", LEAN_NUM_THREADS="1")
     print("HEAD", output("git", "rev-parse", "HEAD").strip(), flush=True)
+    print("main", MAIN, "trace", TRACE, flush=True)
     lean = Path(output("lean", "--print-prefix", cwd=F).strip()) / "bin" / "lean"
     version = output(str(lean), "--version", cwd=F).strip()
     print(version, flush=True)

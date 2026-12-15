@@ -1,14 +1,28 @@
 # Carry the contributing occurrence through one numbered execution
 
 Draft for [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117), 15 December 2026.
-The question is whether the two colour comparisons at a cut of the
-[parity argument](global-parity.md) can use the same free occurrence, gate
-copies and prior choices. A fresh proof of the same unmarked output would
-leave this undetermined. The proof locates the occurrence once, lifts
-each transition with its full payload, and interprets those payloads in
-both comparisons. This is a local question in the proposed obstruction.
-The global height argument and the original open recursion problem remain
-separate.
+**Result.** The same numbered execution works for both colour comparisons.
+[**fromRawJoint**](../experiments/colour-occurrence/Joint.md) starts with
+arbitrary System F types `U,V`, `V.ok 0`, closed typings `e : U → V` and
+`d : V → U`, and raw open `d (e x) =βη x`. It constructs a run to the
+reference for `x`. Every numbered answer to that reference supports both
+readings. The proof tracks the selected occurrence, copied gates and older
+choices inside private type arguments.
+
+To read the result, use `Rooted` for the nonempty starting case. In
+`Joint`, the caller supplies the answer. First fix the source position,
+the two labelled decks, and both event logs. Each deck then supports all
+its comparison plans. At any selected mixed position, take the last two
+outputs `Matched` and `Walk` and apply `Walk.rejoin` to the next answer.
+This works for any branch. Numbers allocated after siblings diverge are
+local to each branch.
+
+The theorem supplies the occurrence and history step of the
+[parity argument](global-parity.md). It is conditional on the raw
+retraction equation. It does not prove or refute a Mendler law, or
+check the lead's separate descent proof. For a concrete case where the
+two inherited probe labels **agree** but only one position can return,
+see [**Nest.sameTwo**](../experiments/colour-occurrence/Live.md).
 
 ## Locate the winner
 
@@ -233,6 +247,80 @@ outside this check.
   fresh name's list. The same file tests `ΛR.λz.f[R] z` with free
   `f` using term η and type η.
 
+## Change the context or restart lower down
+
+[Input](../experiments/colour-occurrence/Input.md) separates a numeric key
+from a leaf position. Given the same input value, `Points v i b` says
+that **every** unpacking whose split form converts to a variable must
+produce key `i + Γ.length*b`. Where `i < Γ.length`, division recovers `b`.
+To see why, split the actual trip once. Observe the *same* final mark
+under the two interpretations of the row width. Each raw conversion
+forces this mark to be a cut position. The two positions therefore agree.
+The argument allows different type substitutions in the saved code.
+
+`Realized` requires a contributing occurrence in some unpacking. At a
+`Walk` both properties hold, and `incoming` reads the selected position
+in the inherited input. For uniqueness even if the variable name was
+hidden, take the context witnessing the larger of the proposed names.
+Both names fit its width. Quotient and remainder then force the same
+position and name. With the same input tape, `Walk.agreement` forces
+equality of the entire target. The value alone need not determine its
+labels. At the raw root the position is `leaves d + leaves e` because
+both maps are closed. In `Copied.changeWidth` the same occurrence has
+keys 5 and 10 in widths 1 and 2.
+
+A fresh comparison at a child changes the roles of old and new data.
+[Rebase](../experiments/colour-occurrence/Rebase.md) pairs the original
+and restarted labels on the same actual operand. At entry one may
+regard an entire stored field as old. This needs both the bound on
+exterior names and the strict bound on every nested choice. These come
+from `Dated`. Each subsequent reception has the same choice number,
+event and recursively paired payload on both sides.
+
+[Histories](../experiments/colour-occurrence/Histories.md) lifts this
+pairing through each transition, including both substitutions, cancellation
+and the exact ordered lists of sent operands, births and terminal pairs.
+For two supplied trips, `Trip.restarted` builds both the position
+correspondence and the operand correspondence from the inherited trip.
+Determinism of the **marked** result on identical initial labels equates
+each constructed answer with the supplied fresh answer. Thus the
+correspondences hold simultaneously. `Walk.rejoin` applies this to a
+`Matched` node and any supplied run, then gives both correspondences for
+the caller's selected child. Inherited and restarted regions can differ.
+
+### One test with indistinguishable accesses
+
+Use the following [closed maps](../experiments/colour-occurrence/Nest.md).
+
+```text
+U = ∀A. A → A
+W = ∀A. (∀B. A) → A
+e x = ΛA. λk : ∀B.A. x[A] (k[∀C. A → C])
+d y = ΛA. λf : A. y[A] (ΛB. (λa : A. λb : A. b) f f)
+```
+
+For open `x`, β steps give `ΛA.λf. x[A] f`. Term η then type η give
+`x`. In the selected child the two uses of `f` have the same variable,
+display tag, actual declaration and gate path. They also have exactly
+the same inherited labelled probe. The bound leaf costs position 0.
+A fresh split assigns the uses positions 1 and 2.
+
+* [Nest.privateReturn](../experiments/colour-occurrence/Remember.md)
+  forces the actual sent field in event 1. Its private quantifier
+  encloses choice 0 on `A`. The whole comparison sets both choices to
+  true. The transmitted compound keeps the inner true bit. The shortened
+  comparison that keeps choice 0 has the same interior and a false
+  transmission bit. Starting after choice 0 gives a false interior.
+* [Nest.sameTwo](../experiments/colour-occurrence/Live.md) continues
+  from the parent and restarts on this very child. It proves that 2
+  contributes and rules out 1. It pairs the two logs and recovers the
+  pointer from the inherited operand of event 1 to event 0, including
+  event 0's actual sent name. In the restarted log the same annotated
+  operand is read as old under the private quantifier.
+
+A test that equated positions from identical display tags, or even from
+the whole inherited probe, would fail here.
+
 ## Recheck
 
 From the checkout root, run
@@ -243,9 +331,11 @@ python3.12 -B experiments/colour-occurrence/check.py
 
 The [driver](../experiments/colour-occurrence/check.py) uses Lean 4.33.1
 with one thread, temporary files outside the checkout and warnings as errors.
-It prints source hashes and checks the listed declarations for dependencies
+It prints source hashes and checks 81 declarations for dependencies
 outside `propext`, `Classical.choice`, `Quot.sound`. It uses main
 [8d16281](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/8d16281293f59523da3f0012b9b4bb73c59ddb6a) and exact ranges
+from the [lead's draft d45bc3b](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d45bc3b95037117061a80ae6770e0765c3d514e6).
+The five assembled input hashes agree with the earlier inputs taken
 from [4c3ac75](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/4c3ac757e4304b1c7bbaac51e7d38a501d714c2b) and
 [1ec5126](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/1ec51261c6d98ffa46577dc1bcd9deb24e4c0aa1). These are draft
 dependencies. The latter adapts the [0862f03](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/0862f0336386f347ae9c5d20019e35d0d2b99fb5)
@@ -253,7 +343,8 @@ selector to the numbered packet. [c0d5ca9](https://github.com/mhenglein/TLCA-17-
 supplies the birth graph and extension theorem. [d6e3fb3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d6e3fb383c47ae374f6f88163633b0169b9b962b)
 supplies the route and component definitions and the second demand
 control. The five combined inputs have pinned SHA-256 hashes. If those
-Git objects are absent the driver needs GitHub CLI read access. No changes to the formal library or its imports are needed.
+Git objects are absent the driver needs GitHub CLI read access.
+No changes to the formal library or its imports are needed.
 
 The driver checks the five input modules and the combined local declarations
 by separate kernel replays against their imports. It does not replay Lean's
