@@ -248,9 +248,9 @@ Otherwise compose it with N to obtain a graph F complementing J.
 In this model application by every closed graph is finitary by its
 finite arrow lists. Hence v = λx.F (x x) exists by [finAp and
 closedAbs](../formal/FrontierResearch/Tags/Meaning.lean) and
-v v = F (v v), impossible
-for this F. This also excludes an open split of that negative type
-into T, since the decoder would reflect membership on arbitrary inputs.
+v v = F (v v), impossible for this F. This also excludes an open
+split of that negative type into T, since the decoder would reflect
+membership on arbitrary inputs.
 
 This check would be misapplied to (1). There the desired encoding
 takes a **successful** map test, hence a *failure* at Test(T), to a
@@ -282,8 +282,9 @@ a typed program selecting it.
 
 Here is a control for the **whole** problem of separating finite
 types from the semantic fixed point. Take any positive System F
-body Φ. In a policy let J be its least fixed point on candidates
-of closed graphs. It is the intersection of all A with Φ(A) ⊆ A.
+body Φ. Fix the policy and any external parameters. Let J be its
+least fixed point on all bottom-containing predicates of closed graphs.
+It is the intersection of all A with Φ(A) ⊆ A.
 Indeed positivity gives monotonicity by induction, reversing inclusion
 in arrow domains. Thus Φ(J) ⊆ J, so Φ(J) itself is one of these A
 and J ⊆ Φ(J). No iteration bound or continuity of Φ is assumed.
@@ -364,14 +365,20 @@ the test true at pₙ₊₁ x it suffices that
 
     s′ = λZ j.s[Z] (λv.pₙ (j v))   contains s.
 
-Check each generator u in dom(cod(t)) of s. Apply the same two
-tests at u, obtaining Z and j. It suffices that λv.pₙ (j v)
-contains j. Each generator w in dom(cod(u)) of j requires just
-cod(w) in pₙ (j v) at v the hull of dom(w). This holds by induction
-since cod(w) is strictly lower than t. All applications are on
-closed hulls. If a required domain list is empty there is nothing to
-check, including at ground. This proves the claim, hence d ∘ e = id.
-The decrease uses the two arrow domains in G.
+Since s′ is closed under entailment, it suffices to retain each
+generator u in dom(cod(t)) of s. Apply the same two tests at u,
+obtaining Z and j. By monotonicity it suffices that λv.pₙ (j v)
+contains j. This graph too is closed, so take any generator w in
+dom(cod(u)) of j. Let v be the hull of dom(w). Since w ∈ j, we
+have cod(w) ∈ j v. Whenever such generators exist,
+
+    height(cod(w)) ≤ height(w) < height(u) < height(t) ≤ n.
+
+Indeed cod never increases height, and a domain child strictly
+decreases it. The induction hypothesis at j v gives cod(w) ∈ pₙ (j v),
+as required by η at w. An empty domain list gives the empty hull
+and no generators, including at ground. Finally d(e x) = ⋃ₙ pₙ x
+by finite support. This proves d ∘ e = id as graphs by η.
 
 ### Why this still loses the input
 
