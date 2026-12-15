@@ -96,15 +96,17 @@ each vertex. Use the endomap f with one clause per vertex requiring its
 children. For **any** v, the observation v[A] f contains a vertex exactly
 when its downward graph belongs to v. Indeed the unique clause for
 each output forces precisely that graph, including shared vertices.
-This observation is injective and applying f once gives the formula.
+In particular at each chosen root d we read the bit d ∈ v directly.
+Applying f once reads the conjunction of its child bits, proving the
+formula for S.
 
 For D nonempty the exact relation at V is
 
     V_D = ⋃ₙ Sⁿ(F_D),    n ≥ 0.
 
 For necessity use A,f in every coordinate. Choose the relation of
-all tuples fⁿ(b) for b ∈ F_D at A, with a common n. It is admissible
-and preserved by f. Hence a passing tuple v observes as fⁿ(b).
+all tuples fⁿ(b) for b ∈ F_D at A, with a common n ≥ 0. It contains
+F_D at n=0 and is preserved by f. Thus v observes as some fⁿ(b).
 At the nth unary parent of each vertex this says the vertex belongs
 to b precisely when its shape extended by n unary parents belongs to v.
 Thus b itself is the observation of the tuple w of these selected
@@ -155,8 +157,10 @@ For nonempty D the layers of T are
 
 Their union is T's relation. C sends forced tuples into T₁ and
 E(Tₙ) into Tₙ₊₂ by the formulas. L sends T₀ and T₁ into forced
-tuples (the singleton tested by L is never ∅). It sends Tₙ₊₂ into
-E(Tₙ), using g(S v) for n=1 and g(S² v) for n≥2.
+tuples since L(∅) = L({∅}) = ∅. On Tₙ₊₂ the output is E g(Sⁿ w)
+for w ∈ F_D. Here g(w) ∈ T₀, g(S w) = E(α⁻¹(w)) ∈ T₁ and for
+n≥2 we have g(Sⁿ w) = E E Sⁿ⁻²(w) ∈ Tₙ. Only the forced coordinates
+of w need be empty.
 
 ## The open equation
 
@@ -176,8 +180,9 @@ marker and split yield R[Y] k (C B) = k[T] id (R[Y] k) B.
 For related steps k, empty D allows instantiating k at T with the
 empty relation. Both function arguments qualify vacuously and L t
 qualifies at G for every related t. The marker is present there.
-For nonempty D induct on the input layer. On T₀ the gate forces
-the outputs on the required coordinates. On T₁ use just F_D at T.
+For nonempty D induct on the input layer. If t ∈ T₀ is empty on I ∈ D,
+the gate gives R[Yᵢ] kᵢ tᵢ = ⊥ for i ∈ I. This suffices for F_D at Y
+regardless of the other outputs. On T₁ use just F_D at T.
 On Tₙ₊₂ use F_D together with the single tuple u ∈ Tₙ for which
 L t = E(u). These are allowed choices for X in k. The identity
 preserves the chosen relation into T, R[Y] k preserves it into Y
