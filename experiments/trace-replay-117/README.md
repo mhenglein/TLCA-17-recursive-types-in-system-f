@@ -1,8 +1,10 @@
-# Conditional replay for TLCA 17
+# TLCA 17 · direct stack argument
 
-**Research draft, 15 December 2026.** [Cut17.conditional](cert/Bridge.md) takes **TraceChains** as an argument. No proof of that proposition is supplied. A kernel replay checks the implication only. See [the repairs and outstanding objections](Review.md), [the short parity argument](../../notes/global-parity.md), [the project question](../../research/problem.md) and [the handoff](../../notes/trace-replay-117.md).
+**Research draft, 15 December 2026.** [Descent](cert/Descent.md) now proves `noRetraction` and `noLaw` for every closed System F type S and all closed maps of the displayed types. For Z(S) = ∀A.(S→A)→A there is no open βη left inverse to an encoding into S. The argument uses witnessed lengths. It does not require the unproved `TraceChains` in [the earlier conditional proof](cert/Bridge.md). [Boundary](cert/Boundary.md) checks the signature and controls. See [the argument](../../notes/trace-replay-117.md), [earlier review](Review.md), [parity sketch](../../notes/global-parity.md) and [problem](../../research/problem.md).
 
-The supplied [seven-page review PDF](paper/TLCA17.pdf) and [editable LaTeX input](paper/TLCA17.md) are a snapshot, with the original review label and credit. The claim is conditional throughout. The [exploration rules](../../AGENTS.md) remain in effect. No additions to the formal library or paper series, no PDF build and no release. The fenced sources are inputs for a scratch check.
+This is a candidate obstruction for the whole positive language. The separate strictly positive P question remains open. Independent audit and source-scope review are pending. No final TLCA claim or release.
+
+The supplied [seven-page review PDF](paper/TLCA17.pdf) and [editable LaTeX input](paper/TLCA17.md) are a snapshot, with the original review label and credit. That historical paper only describes the conditional approach. The [exploration rules](../../AGENTS.md) remain in effect. No additions to the formal library or paper series, no PDF build and no release. The fenced sources are inputs for a scratch check.
 
 ## Reproduce the checkpoint
 
@@ -43,7 +45,7 @@ The checker creates a fresh temporary directory, extracts the pinned sources fro
 
 ## Choice paths and components
 
-[Routes](cert/Routes.md) extracts the actual transfers of each binder. [Components](cert/Components.md) proves that no two old components merge, an earliest choice reaches every member, and refinement in a later pass gives strict progress in demand order. [TwoDemands](cert/TwoDemands.md) tests the latter statement on a typed gate crossing. [Written](cert/Written.md) gives a finite maximum for paths made of witnessed lengths and reduces the obstruction to RouteGoal. [Endpoint](cert/Endpoint.md) synchronizes the comparisons at the free slots. [Projection](cert/Projection.md) projects a strict step to a longer written path. [Region](cert/Region.md) locates each fresh positive root under a child of the preceding group. [Node](cert/Node.md) tracks opposite colours at an inherited slot. [Length](cert/Length.md) gives a strict gain for a root older than the current pass. [Paint](cert/Paint.md) chooses an odd root below the parent or the same earlier parent. The final comparison of whole words is pending.
+[Routes](cert/Routes.md) extracts the actual transfers of each binder. [Components](cert/Components.md) proves that no two old components merge, an earliest choice reaches every member, and refinement in a later pass gives strict progress in demand order. [TwoDemands](cert/TwoDemands.md) tests the latter statement on a typed gate crossing. [Written](cert/Written.md) gives a finite maximum for paths made of witnessed lengths and reduces the obstruction to RouteGoal. [Endpoint](cert/Endpoint.md) synchronizes the comparisons at the free slots. [Projection](cert/Projection.md) projects a strict step to a longer written path. [Region](cert/Region.md) locates each fresh positive root under a child of the preceding group. [Node](cert/Node.md) tracks opposite colours at an inherited slot. [Length](cert/Length.md) gives a strict gain for a root older than the current pass. [Paint](cert/Paint.md) chooses an odd root below the parent or the same earlier parent. [Descent](cert/Descent.md) uses a strict improvement at the first repeated letter to absorb every remaining suffix. See `transferWord`, `routeGoal`, `noRetraction` and `noLaw`. The final audit prints the actual hypotheses and checks the exact axiom lists.
 
 ## Provenance
 

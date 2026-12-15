@@ -3,6 +3,8 @@
 Reconstruct with [check.sh](../check.sh) outside this checkout.
 
 ````lean
+import Boundary
+import Descent
 import Node
 import Length
 import Paint
@@ -61,5 +63,23 @@ import CheckTree
 #print axioms Cut17.Numbered.Shadow.Stop.paint
 #print axioms Cut17.Numbered.Shadow.belowReady
 #print axioms Cut17.Numbered.Shadow.selectRoot
+#print axioms Cut17.Numbered.Shadow.transferWord
+#print axioms Cut17.Numbered.Shadow.transferAll
+#print axioms Cut17.Numbered.Shadow.routeGoal
+#print axioms Cut17.Numbered.Shadow.noRetraction
+#print axioms Cut17.Numbered.Shadow.noLaw
+#check Cut17.Numbered.Shadow.noRetraction
+#check Cut17.Numbered.Shadow.noLaw
+#print F17.CarrierAmplification.Continuation.Z
+#print F17.Algebra.Law
+#print F17.Interaction.recursion
+#print F17.Has
+#print F17.Conv
+#print axioms Cut17.Numbered.Shadow.signature
+#print axioms Cut17.Numbered.Shadow.Exercise.tried
+#print axioms Cut17.Numbered.Shadow.Exercise.failInverse
+#print axioms Cut17.Numbered.Shadow.Exercise.failRule
+#print axioms Cut17.Numbered.Shadow.Exercise.selfControl
+#print axioms Cut17.Numbered.Shadow.Exercise.reverse
 
 ````
