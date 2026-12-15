@@ -82,3 +82,13 @@ A [further adversarial check by 17-RETURN-R3](https://github.com/mhenglein/TLCA-
 ## Scope still separate
 
 The reference question restricted to strictly positive bodies, the reader recursor at an arbitrary carrier, and the stronger conditional interfaces of the original packet are outside C154. The initial test respected the freeze. The [subsequent policy change](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/107#issuecomment-7749023409) permits publication. The approved question is unchanged. No historical result was assumed merely because it was labelled complete.
+
+## Review edition of 15 December 2026
+
+Two further independent internal AI readings for [#122](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/122) started from the historical question. The [standalone proof](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/bdb251766ab4a71aa7d56cfa333c0a3d9fdc09c3/proof) is unchanged.
+
+* The source reader compared the thesis rule and Fig. 3.1 with §2.5, Proposition 5 and Conjecture 18 of the 1999 manuscript. The [source comparison](../sources/word-transfer.md) records the precise hypotheses. The revised subtitle and §1 qualify the answer. The recursor and unfold arguments use the same positive test independently. The reader could verify the conference abstract only.
+* The mathematical reader examined the question and paper before reading Lean, then verified the 40 core hashes, 85 axiom lists and fresh replay. No counterexample was found. The reader asked how the paper’s use of confluence relates to the Lean proof. The revised text distinguishes the handwritten head-code argument from [R2Head.fromRaw](../proof/Observation.lean#L893) and its semantic proof of the needed observation.
+* The text now states how simultaneous substitution keeps the test variable free. In the graph argument, the old slots of one demand form a clique, so a component colouring gives them one bit. In the final descent, a gate at the cut without retained free slots gets zero. The bit-one demand projects at or below a proper owned child. Its new receptions cannot be on the old binder’s own spine.
+
+These checks support the stated operator theorem. External specialist review of the historical interpretation and of the word-transfer argument remains outstanding.

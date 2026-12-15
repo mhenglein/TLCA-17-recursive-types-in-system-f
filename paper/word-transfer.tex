@@ -33,11 +33,12 @@
 \medskip
 {\large Marcus Henglein\par}
 \smallskip
-A negative answer to TLCA Problem 17 \quad Working paper \quad 15 December 2026
+TLCA 17 for definitions preserving System F\\[2pt]
+Working paper \quad 15 December 2026
 \end{center}
 
 \begin{abstract}
-No System F type $S$ of finite syntax admits an encoding of
+No System F type expression $S$ admits an encoding of
 $\Z(S)=\forall A.(S\to A)\to A$ in $S$ that recovers a free input
 by $\beta\eta$-conversion. This excludes an interpretation of
 Mendler's recursive types that preserves the underlying System F
@@ -173,7 +174,7 @@ Positive body \cite[p.~26]{thesis} & Two arrow domains & \decl{Target}{32}{examp
 Fig.~3.1 and rule~5 \cite{thesis} & Types of both sides of~\eqref{eq:rec} & \decl{RuleTyping}{20}{bothTyped}\\
 Recursion \cite[\S2.5]{su} & Failure of~\eqref{eq:rec} & \decl{Printed}{17}{noMendler}\\
 Unfold after fold \cite[\S1]{su} & Failure of~\eqref{eq:inverse} & \decl{Ambient}{69}{noRetraction}\\
-All positive bodies & One instance suffices & \decl{OpenTarget}{25}{noUnfold}\\
+Every positive body & One test suffices & \decl{OpenTarget}{25}{noUnfold}\\
 \hline
 \end{tabular}
 \end{center}
@@ -249,8 +250,9 @@ Transfer to $S$ contradicts maximality.
 
 In a finite context, instantiate all free type variables at
 $O=\forall X.X$. Replace each term parameter now of type $H$ by
-$z[H]$ for a single fresh $z:O$. Keep $p$ free. Substitution preserves
-typing and conversion. Denote the resulting closed carrier again by
+$z[H]$ for a single fresh $z:O$. Both substitutions are simultaneous
+within their respective contexts and avoid capture. They leave $p$
+free and preserve typing and the open equation. Denote the resulting closed carrier again by
 $S$, and the maps by $e_z,d_z$. Then
 \[
  f\longmapsto\lambda z:O.\,e_z(f\,z),\qquad
@@ -400,9 +402,10 @@ compiles with warnings as errors, compares
 of \src{Audit.lean}{Audit} and Audit itself in a fresh kernel.
 The main declarations use \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}. No normalization or confluence theorem is
-assumed by the checker. The handwritten proof in
-\S\ref{pass:head} uses these facts. Lean instead derives the required
-observations directly from conversion. In Lean a binder is represented
+assumed by the checker. The handwritten argument in
+\S\ref{pass:head} uses both. Lean replaces that coding argument
+with a semantic proof of the same head observation from raw
+conversion (\texttt{R2Head.fromRaw}). In Lean a binder is represented
 by a spine type and position. Identical copies admit the same internal
 words. Each descent from an older binder carries its written path.
 
@@ -781,12 +784,12 @@ too adds no edge. All inherited numbers used by any of the children were thus
 already joined in the single entering gate.
 \end{proof}
 
-\paragraph{Persistence.} Fix an earlier cutoff $K$. For any colouring of the old
-graph on numbers $i\ge K$, give all receptions of the demand the common bit of the
-retained incident old slots, choosing either bit if there are none. This colours
-every new edge consistently, including edges between older vertices. By
-Invariant~\ref{inv:block}, the whole demand touches at most one old component.
-Hence it cannot merge two. Equivalently, choose the indicator of just one of them
+\paragraph{Persistence.} Fix an earlier cutoff $K$. Colour the old graph on $i\ge K$
+constantly on each connected component. By Invariant~\ref{inv:block}, the
+retained old slots of a demand form a clique. Thus they meet at most one old
+component and have a common bit. Give every new reception this bit, choosing
+either bit if there are no such slots. Every new edge then has equal bits at
+its ends, even between older vertices. The demand cannot merge old components. Equivalently, choose the indicator of just one of them
 and repeat this extension. That colouring continues to distinguish it from every
 other old component.
 
@@ -1232,7 +1235,7 @@ pair at this child has odd difference.
 
 Call a spine \emph{inside} $X$ if it is the spine of a child owned by $X$ or is
 below such a child. At the cut $N$ only, give the gates bit one exactly when they
-have a free slot in $A$. Give gates without free slots zero. Extend from here by
+have a free slot in $A$. Give gates without retained free slots zero. Extend from here by
 \S\ref{par:all}. The odd difference forces change one at this child and on any
 subsequent descent. Keep three assertions along this branch.
 
@@ -1253,8 +1256,9 @@ For a demand, old bits do not change. The old component persists and cannot acqu
 a smaller vertex, since distinct old components cannot merge and all new numbers
 are at least $N$. If the demanded gate has bit zero, every new gate and reception
 has bit zero. Otherwise the demanded gate is inside $X$ by assertion 2 and
-coverage. Every new reception is projected on this very spine and every new gate
-lies one written child below it. These positions are still inside $X$. This proves
+coverage. Its spine is at or below a proper child owned by $X$.
+Every new reception projects to that spine, never to the spine of $X$ itself.
+Every new gate lies one written child deeper. This proves
 all three assertions by induction. In particular an emitted gate that no longer
 uses \emph{any} old slot still lies at that child address. We never recompute its
 bit by testing its current incidence. A copy preserves that birth. Also a bit-one
