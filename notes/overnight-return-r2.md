@@ -1094,7 +1094,7 @@ Assume (19) from the two-return construction, with its marked evidence when test
     n(A,k)        = some (i_V (i z(A,k)))
     C⁺ a [A] k    = k (E[V] n(A,k) m_a e).                         (26)
 
-This is a closed constructor with a bound. For the replacement test with α:V→D, β:D→V use some (W(α) (i_V (i z(A,k)))) in the D slot and keep the previous replacements in m_a and e. The whole calculation (20) is unchanged. Indeed h_g never inspects this **outer** N argument. In (21) it receives the transported n and still discards it. Thus (22) and (23) hold unchanged, including the tests with free ψ and φ. The same local argument for the two actual common matches applies. One can also put a free variable in place of the outer n in (21). No demand of it is possible before any of the indicated heads, since that neutral could not be passed over. The **inner** n in e is still inspected.
+Abstracting a gives a closed constructor. For the replacement test with α:V→D, β:D→V use some (W(α) (i_V (i z(A,k)))) in the D slot and keep the previous replacements in m_a and e. The whole calculation (20) is unchanged. Indeed h_g never inspects this **outer** N argument. In (21) it receives the transported n and still discards it. Thus (22) and (23) hold unchanged, including the tests with free ψ and φ. The same local argument for the two actual common matches applies. One can also put a free variable in place of the outer n in (21). No demand of it is possible before any of the indicated heads, since that neutral could not be passed over. The **inner** n in e is still inspected.
 
 Yet even C⁺ (pack[X] j) is changed by i ∘ l. To see this apply both outputs to fresh A,k. Equality would give equality of the node inside k with the node at U,id. Apply the old p to each node. At the former (19) gives
 
@@ -1151,3 +1151,163 @@ Both composites with P reduce to the open identity. But l (I′ s) = s[U] 1, dis
 [section.py](../experiments/overnight-return-r2/section.py) reruns the [whole.py](../experiments/overnight-return-r2/whole.py) two-layer controls with the extra field. For that finite check U is the translation of G(I), the outside type is W of the translated fixed target, and the recursive family is still free. The hidden type in z uses the actual outside callback and returns the translation of I. It packs the callback at that type. These choices allow direct testing **without** postulating (19) at equal carriers.
 
 The check compares the projected and original outputs on the free payload and a fresh packet. It recovers the field, distinguishes different callbacks at fixed A, and checks that the original step and the derived observer still work, even after independently changing the callback inside the node. It also checks the two sections of the control P. Running `python3.12 -B experiments/overnight-return-r2/section.py` under the same limits as whole.py gave 53 comparisons and 7,058 cached contractions. The two matches again carried 22 and 21 fresh operands, with the two direct gates and 105 earlier projections. This checks the finite instances only. The equal-carrier claims use the ordinary arguments above.
+
+### A normal form for the second projection
+
+The answer variable in (28) cannot occur inside any argument of any Δᵢ. In particular the possible S in the second case are much more restricted than general second-order types. Every such S has form
+
+    S = ∀Y.D₁(Y)→…→Dₘ(Y)→Y       Dᵢ(Y) = Δᵢ ⇒ Y                    (30)
+
+where Δᵢ is a finite sequence of type binders and term inputs. The notation ⇒ keeps their order, with an arrow at a term input and ∀ at a type binder. A term input type can mention only the earlier type variables of its own sequence. The empty sequence is allowed. Write
+
+    tagᵢ(Δᵢ) [Y] z₁ … zₘ = zᵢ · Δᵢ
+
+using fresh variables in the displayed argument. There is a closed H:U→S with
+
+    H (Lᵢ(s,A,k,Δᵢ)) = tagᵢ(Δᵢ)                                     (31)
+
+at **arbitrary** s,A,k and all the fresh slots. We can replace P by
+
+    P′ t [Y] z₁ … zₘ = t[Y] (λu:U.H u[Y] z₁ … zₘ).                   (32)
+
+This gives P′ ∘ I=id_S, the very same P′(C r)=P(C r), and therefore the very same fixed outputs. Formula (31) only tests tags. It need not say H has a right inverse on all open S.
+
+**Proof.** Expand the last equation of (28) at Δᵢ. Suppress the vector brackets around z.
+
+    K(I s,A,z) (Lᵢ(s,A,K(I s,A,z),Δᵢ)) = zᵢ · Δᵢ.
+
+The argument of K has type U, which is closed. Keep A,z,s and the fresh slots on the inside. Change the **outside** K to K(I s′,Y,z′) with independent fresh names. Before merging the names, the short normal form must already have the shape zⱼ · Δᵢ. Indeed merging free names does not introduce β or η reductions or change the head position. The head must be z′ᵢ by its result Y. All the Δᵢ slots are the originals since no copies of these names were introduced. The term slots type check both at A and at Y. This is possible only if A is absent from every input type, including occurrences under further binders. This proves (30).
+
+Now keep the outside names fixed and replace the inner K(I s,A,z) by fresh k:U→A. Specializing k back gives z′ᵢ · Δᵢ. Treat even its answer type as freshly renamed before specialization. As in (24), a head k cannot appear at the demanded result Y. The type operands at z′ᵢ are fresh variables distinct from A, and the term operands are variable comparisons at types independent of A. Thus the equation already holds with the arbitrary k. Fix s′ at a closed point and abstract Y,z′ in the outer K applied to its argument. This defines H and proves (31).
+
+For (32), apply P′ to I s. At each argument Jᵢ use (31) with k=λu.H u[Y] z. Opening on fresh Δᵢ gives exactly zᵢ · Δᵢ. Both η rules give P′(I s)=s. Then P′(C r)=P′(I(P(C r)))=P(C r). Conversely, (30) and (31) suffice for P′ ∘ I=id when I is defined by the first line of (28) with the displayed Jᵢ. For output preservation one still needs (29) with K(t,A,z)=λu.H u[A] z.
+
+**One occupied branch.** At free inputs r write Qᵣ=P(C r). Its long normal form at fresh A,z has head a particular zᵢ. Indeed substituting J into Qᵣ[A] z gives k F(r,A,k). A free head from r would persist. Thus write
+
+    Qᵣ[A] z = zᵢ · Θ(r,A,z).
+
+Here Θ can use arbitrary type operands fitting the telescope Δᵢ. Put Θₖ=Θ(r,A,J(Qᵣ,A,k)). Then
+
+    F(r,A,k) = Lᵢ(Qᵣ,A,k,Θₖ)        H (F(r,A,k)) = tagᵢ(Θₖ).       (33)
+
+The first equality compares arguments at the free k. The second is (31) by substitution. In particular, to prove the second projection exists it suffices to give such an S,H,L and some Qᵣ with that head satisfying the first equality. This gives I Qᵣ = C r, and (32) gives P′(C r)=Qᵣ. The slot terms Θₖ can still depend on k. Erasing k in them without proof is not justified.
+
+### A size consequence for the occupied branch
+
+Write B≤D for closed retraction maps B→D→B with composite identity on a free B. In addition to the normal form result, one can extract a smaller split in some cases. This argument needs only a factorization of the one-map test. Assume a closed T solving (5), a closed S of form (30), closed terms Q[X] j:S, D:S→G(T) with D(Q[X] j)[Y] s=s[X] j, and S≤T. The question's projection gives these hypotheses with Q=P ∘ c and D=d ∘ I. One may take S=T when (30) is already the one-map carrier. Every such T has a closed point t₀=c[O] (λo.o[T]). It also admits a closed choice of its leading inputs. Use the prefix of its isolated list with Y specialized to the polymorphic identity type and s constantly the polymorphic identity.
+
+**Freeze the branch.** Write Q[X] j [A] z = zᵢ · Θ(X,j,A,z). The same head follows by isolation in the factorization test, since head j could not give s. For the isolated list [M] K₁ … Kₘ τ, consider
+
+    (Kᵢ · Θ(X,j,A,z)) · τ.
+
+It equals s[X] j after A:=M, z:=K. The argument for (24) works for all the z at once. Each ends at A and cannot head a comparison at Y or a fresh local atom. The type argument X cannot come from M. Every argument in Δᵢ has type independent of A, apart from the supplied type slots. Thus before substitution the displayed term also equals s[X] j. Set A to the identity type and all z to ignore their slots and return the polymorphic identity. Write θ(X,j) for the resulting sequence.
+
+The other branches may now be dropped for the purpose of a new one-map solution. The one-branch type Sᵢ is a retract of S. Include it by taking just zᵢ and project by handling the others with a fixed tag on branch i. A closed such tag is available from θ at O and λo.o[T]. The one-branch terms giving tagᵢ(θ(X,j)) and using the isolated Kᵢ,τ still pass the T test. For any B≤T, a passing T test through B gives (5) at B by precomposing the input with B→T and applying G(T→B) to the answer. Here and below this notation uses the actual maps of the split.
+
+One may also discard all but one connected component of Δᵢ for this purpose. Connect a type slot to each term slot whose written domain mentions it. Give independent X,j to the different components of θ. Merging preserves short forms, so the answer already has the shape s[Xₐ] jₐ for one component a. Close the other components at the same defaults as before and retain just a. Deletion gives a retract of Sᵢ by ignoring the deleted arguments in one direction and supplying those closed choices in the other. This step does not say deletion fixes the old outputs.
+
+**Several maps.** Suppose the occupied branch takes one or more fresh type slots Z₁,…,Zₕ and a finite list of term slots
+
+    fᵥ : Z_{a₁}→…→Z_{aₙ}→Bᵥ
+
+where n≥1 can vary with v, and every Bᵥ is closed. The type slots may be interleaved with the term slots in any well-formed order. Then for some v
+
+    G(Bᵥ) ≤ S ≤ T ≤ Bᵥ.                                            (34)
+
+In particular G(Bᵥ)≤Bᵥ, with |Bᵥ| strictly below |S|. For S=G(B) this states the whole-carrier split G(B)≤T≤B. Allowing several such branches does not avoid (34) if one of them is the occupied one.
+
+**Proof.** Normalize (Kᵢ · (Z,f)) · τ at Y on the fresh generic slots. Only Y,s and these slots are free. It cannot have head fᵥ. Even its first input cannot be constructed. Otherwise specialize all Z to O, supply every f from its first argument by elimination, and take the closed choices for Y,s. This gives a closed O. Thus the head is s. Its type operand becomes X after substituting θ. It must already be some Zₚ, and θₚ is literally X. The generic answer is s[Zₚ] M with M:Zₚ→T.
+
+Set Zₚ=X. Call a slot direct if all its input types are Zₚ. Every direct Bᵥ has a closed point by θ at the identity type with constant t₀, applied to copies of the polymorphic identity. Substitute just the direct slots of θ in M. Keep all other Z and slots generic. This is well typed. Open M at x:X and T's fresh leading inputs Σ ending at an atom L. The head of this partial answer must already be j. Indeed, a remaining fᵥ would require a term at some Z≠Zₚ. To refute that possibility set all those Z to O and provide the remaining f from one O input each. Take X to be the identity type, j constant t₀, x the polymorphic identity, and the closed choices for Y,s,Σ. This would again give a closed O. All other heads persist under the remaining specialization, which gives j x · Σ. This argument concerns the head only. It does not assume the inner arguments are already correct.
+
+Now isolate the actual direct map call giving that j, as in the single-list proof. At each demanded direct f replace it with the corresponding term from θ using a new jᵣ:X→T. The head just proved comes from such a demand. Finish all other substitutions with separate copies. Identification does not change a short normal form, so the answer at this branch is jᵣ x · Σ. Close all other copies at constant t₀. Just before the selected demand its argument list was independent of jᵣ. It starts with n terms of type X, followed by a list taking Bᵥ to L.
+
+Substitute jᵣ=λ_:X.t with t:T free. Replace the first n terms at the selected demand by **fresh** inputs of type X. This keeps the answer t · Σ. In detail, reinsert the old terms by substitution. Before doing so none of the new names at the atom X can head the required answer at L, or a subcomparison in the η expansion, since T and the fresh slots of Σ have no X. All other heads and all type operands persist. The ordinary variable comparison in (24) therefore applies recursively. Now set X to the identity type, the fresh inputs and x to the polymorphic identity and close Y,s. The selected map applied to these inputs is an encoder T→Bᵥ. The rest of the list abstracted over Σ gives Bᵥ→T. Their composite on free t is t by both η rules.
+
+Finally encode a free packet b:G(Bᵥ) in S. At Y,z use b[Y] with the handler at Zₚ=Z and g:Z→Bᵥ that calls zᵢ. Supply all other type slots with O. Give fᵥ the map taking its n inputs and applying g to the first, fill the other direct slots with their constants and every remaining map by elimination of an O input. Decode by taking the Zₚ operand and sending λx.fᵥ x … x as the map. Ignore other branches with a fixed packet. On free b the two handlers cancel by both η rules. This proves (34). The three splits imply (5) at Bᵥ by first packing a fresh type and map. No field Bᵥ was assumed inhabited in advance.
+
+### A different projection on a carrier with both returns
+
+Here is a concrete second form. In this subsection write D for the carrier of (19), U=W(D) and V=W(U). At **any** such double W put
+
+    P t [A] h = t[A] (λu:U.u[A] h)                I = W(i_D).       (35)
+
+Thus P ∘ I=id_U on free U. In the second form above S=U, H=id_U, and L(s,A,k,d)=i_D d. For a constructor
+
+    C a [A] k = k (i_D (B(a,A,k)))                B(a,A,k):D
+
+let q(k)=λu:U.u[A] (k ∘ i_D). Direct calculation gives the exact test
+
+    I (P (C a)) = C a     iff     B(a,A,q(k)) = B(a,A,k).            (36)
+
+Compare at the free k and cancel i_D by l_D. This holds whenever B uses k only through k ∘ i_D, since q(k) ∘ i_D = k ∘ i_D. Such B can still depend on both A and k.
+
+**Realizing the two returns conditionally.** Start at the very same (19) and (21) as before. The old e,p of that construction now have types e₀:U→D, p₀:D→U. To move the larger value define
+
+    e v = E[V] (some (W(i_U) v)) nil (e₀ ∘ l_U)
+    p d = decoder(d)[V] (ΛX.λn m j.n[V] (W(p₀ ∘ j)) v₀)
+
+where decoder is the d of (19) on D and v₀ is a closed point. Then p ∘ e=id_V. In the definitions of seed,h_g,m_a in (20) use this p and the new V, with the identity replacement. Take
+
+    R[Y] g t   = P t[Y] (λd:D.decoder(d)[Y] h_g)
+    B(a,A,k)   = E[V] n(A,k) m_a e.
+
+Consider two choices of n, at the **same** R. For the first take L=D, r=k ∘ i_D. For the second take L=U, r=k. Use
+
+    J=(L→A)→D                 z=E[J] none nil (λf.f r)
+    n(A,k)=some (i_V (i_U (i_D z))).
+
+By (19), R[Y] g (C a) = g[V] id (R[Y] g) a on free Y,g,a in both cases. The βη calculation starts by applying P to C a and then the supplied continuation to B with k specialized accordingly. This change of n makes no difference to h_g. In fact R[Y] g (I(P t))=R[Y] g t on *every* free t by (35). The general replacement formula (20) also holds using W(α) on the argument of some.
+
+The standard i_U ∘ l_U changes both constructors. Indeed one can recover z from B. Use decoder on B with the handler
+
+    ΛX.λn m j.n[V] (l_V ∘ W(p ∘ j)) v₀.
+
+Here the continuation takes W(X) to V. At this node j=e, so p ∘ j=id_V. This gives i_U (i_D z), then l_U and l_D give z. Applying decoder to z with an open handler displays J and λf.f r. In particular specializing A to U changes the displayed J. For the first choice (36) holds. For the second it fails since q(k) and k differ at free u:U. This tests **that** alternative projection on the second choice.
+
+**Where the matches occur.** Use W(W(H_k)) at V, now with H_k acting at D. As in (22) the step has first map J′ and recursive argument R[Y] (pull(g,J′)). Writing r=L(k), h=L(D(k)), h′=L(D²(k)) with D on vectors as in (21), the three successive uses of (21) give
+
+    J′ = p ∘ H_{D(k)} ∘ e ∘ ψ_V^r
+       = W(J₀ ∘ l_U) ∘ σ_V^h ∘ W(i_U) ∘ ψ_V^r
+    J₀ = p₀ ∘ H_{D²(k)} ∘ e₀
+       = W(H_{D³(k)} ∘ l_D) ∘ σ_U^{h′} ∘ W(i_D).
+
+For k=e_t the counts r,h,h′,D³(k)_t are all positive by the self and hidden paths at t. With the result marker the three fresh operands are now transferred at the same b via parents V, U and the local Z. Each has one gate in its own comparison, with the same literal-domain check as for (23). With ψ only the first stop is still at the whole V. With the callback input probe, at the leading A the head k₀ is again exposed before its input is inspected. The argument in [the two applications](#two-applications-of-the-fact) therefore gives the same two common matches at V. A possible further common match at U would require tracing past the earlier delayed inputs. Only the finite check below claims this third incidence. All these conclusions are unaffected by the two choices of n. They are conditional on the marked premises, including the origin checks as before.
+
+### Keeping a bare callback in the first form
+
+Return to U from (19), V=W(U), e,p of (20), and that R. Even retaining a **bare** k in normal form need not prevent a smaller projection. Here is a sufficient hypothesis on the extra field together with an explicit instance. Keep the carrier and recursor fixed.
+
+Use Q a=E[V] none m_a e. The necessary decoder for (20) after i gives a closed δ:U→G(V) with δ(Q a)=a, by (20) at identity and the [necessary step](global-one-map.md#necessity). Suppose
+
+    aux(s,A,k) : N(V)            read : U→U
+    read (E[V] (aux(s,A,k)) m e) = s                                (37)
+
+for **free** s:U and m:M(V). Define
+
+    B(s,A,k)   = E[V] (aux(s,A,k)) m_{δ s} e
+    C★ a [A] k = k (E[V] (aux(Q a,A,k)) m_a e)
+    P t        = read (l t)                     I s [A] k = k B(s,A,k).
+
+Then read (B(s,A,k))=s, P (C★ a)=Q a, and B(Q a,A,k) is exactly the node inside C★. Thus (27) holds with S=U, including every free payload. No converse Q ∘ δ=id_U is needed. The full step, the replacement test and both common returns are unchanged as for (26), since the only change from (20) is to the ignored argument. In the replacement test transport that argument by N acting via W(α), just as for (26).
+
+Here is a uniform instance of (37). Let m′(s,A,k):M(U) be **any** term with the indicated variables. Write v₀=i u₀ for the closed point as above. Put
+
+    b(s,A,k) = E[U] (some (i s)) m′(s,A,k) id
+    aux(s,A,k) = some (i_V (i b(s,A,k)))
+    unwrap(u)  = d u[V] (ΛX.λn m j.n[V] (l_V ∘ W(p ∘ j)) v₀)
+    read(u)    = l (p (l (unwrap(u)))).
+
+In aux the expression i b(s,A,k) means i applied to b(s,A,k). In (37), unwrap gives i applied to b, since p ∘ e=id_V. Then p applied to b gives i s by (19), proving (37). The term m′ can store k itself. For example, take J=(U→A)→U and
+
+    m′(s,A,k)[Y] g y = g[J] (λf.f k) (λ_:J.y) (pack[O] (λo.o[J])).
+
+To expose this field recover b by l after unwrap. Apply d to b with the handler at M(U) given by ΛX.λn m j.ΛY.λg y.m[Y] (pull(g,j)) y. This recovers m′ on the nose, so a free g exposes the bare callback under f. The standard projection fails again. These constructors use an extra copy of their code in the ignored field. The construction does **not** presume that the unmodified field of (26) contains that copy.
+
+### Checks for (30)–(37)
+
+* [diagonal.py](../experiments/overnight-return-r2/diagonal.py) uses three real layers on top of the translation of G(I) with the fixed tuple at depth four. The outer and input types differ, and the recursive family on the input is free. Both versions retain the step and the packet comparison, and both change under the standard projection. The projection in (35) fixes exactly the restricted version of these two tests. The recursor ignores the same projection on a free input. The run gave 21 comparisons and 1,892 cached contractions.
+* Run the same script separately with `restricted` and `bare`. Each variant had three singleton transfers and the three direct callback gates at the same site. Two actual matches at V were used on 23 and 22 fresh operands. A third at U was used on 21. Both runs had 149 earlier projections and two split comparisons, with 1,027 cached contractions. When adding the third input I first checked its earlier origin in the first input's position. That test failed. It now checks position 1 for the input of the first callback and position 3 for the second, including the type, the terminal and the activation at the corresponding route.
+* [stored.py](../experiments/overnight-return-r2/stored.py) tests the packet split of (34) with two hidden variables, an intervening term slot, a mixed map returning O, a repeated argument and an extra empty branch. Resetting the chosen map fails. For (37) the real layers of section.py have unequal types. Here the smaller code is the translation of the identity type I, with a split from I whose converse fails on a free code. A free φ:I→G(V) supplies the payload from that I, and the recursive family on V is free. The finite section can depend on φ. This checks (37) at arbitrary code and outer method, the section identity and its dependence on the stored copy. Resetting that copy keeps the step and breaks the new projection. The run gave 13 comparisons and 1,370 cached contractions.
+
+Use `python3.12 -B` on each script separately, with the previous limits. These are tests of open conversions and origin arguments on particular terms. They do not instantiate the equal-carrier hypothesis or decide what all P,I at (26) can do.
