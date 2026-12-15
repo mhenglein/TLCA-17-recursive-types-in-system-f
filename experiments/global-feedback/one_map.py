@@ -1,4 +1,4 @@
-"""Conditional compiler for issue 117. Only contract the stated premise once."""
+"""Issue 117. Check the conditional compiler and the fixed-answer obstruction."""
 from probe import (P, all_t, alpha, arr, at, call, ensure, f, gen, identity, lam,
                    lift as marked_type, mark, nf)
 
@@ -265,6 +265,79 @@ def fixed_only():
           at(h, u, a, identity(u)), ctx, True)
 
 
+def one(b, a):
+    return all_t(lambda x: arr(arr(x, b), a))
+
+
+def offer(a, u):
+    # Return u at the terminal type variable. The shortcut u[A] fails.
+    if a[0] == 'T':
+        return at(u, a)
+    if a[0] == 'arr':
+        return f.const(a[1], offer(a[2], u))
+    return gen(lambda z: offer(f.sub(a[2], a[1], z), u))
+
+
+def read_back(a, dummy, value):
+    def read(w):
+        t, v = a, value
+        while t[0] != 'T':
+            if t[0] == 'arr':
+                v, t = call(v, at(dummy, t[1])), t[2]
+            else:
+                v, t = at(v, w), f.sub(t[2], t[1], w)
+        ensure(t == w, 'wrong result variable')
+        return v
+    return gen(read)
+
+
+def answer_checks():
+    # Import here because the order test uses the pair macros of this module.
+    from frontier import profile, small
+
+    o = f.O
+    u, v, r = [('v', i) for i in ('u', 'v', 'r')]
+    total = 0
+    for n in range(2, 11):
+        for t in small(n):
+            w = profile(t)[1]
+            ensure(profile(one(t, o)) == ({}, w + (1,)), 'handler bound')
+            ensure(profile(arr(t, o)) == ({}, w), 'target bound')
+            ensure(profile(arr(one(t, o), o)) == ({}, w + (1,)), 'sharpness')
+            # Directly using the original answer can hide the strict increase.
+            a = all_t(lambda z: arr(arr(t, z), z))
+            ensure(profile(one(t, a)) == profile(arr(t, a)), 'large answer')
+            give = lam(o, lambda x: offer(t, x))
+            back = lam(o, lambda b: lam(t, lambda y: read_back(t, b, y)))
+            for m, ty in [(give, arr(o, t)), (back, arr(o, t, o))]:
+                ensure(alpha(f.infer(m, set(), {})) == alpha(ty), 'answer map')
+            ensure(nf(call(back, v, call(give, u))) == u, 'answer loss')
+            total += 1
+    ensure(total == 10180, 'closed answer coverage')
+    f.passed(total, 'answer conversions, sharp bounds and large-answer controls')
+
+    def trial(label, b, t, a, enc, dec, equal=True):
+        h = one(b, o)
+        code = lam(h, lambda s: lam(t, lambda x: read_back(a, at(s, b, identity(b)),
+            call(dec, x, gen(lambda y: lam(arr(y, b), lambda j: offer(a, at(s, y, j))))))))
+        undo = lam(arr(t, o), lambda g: gen(lambda y: lam(arr(y, b),
+            lambda j: call(g, at(enc, y, j)))))
+        for m, ty in [(enc, one(b, t)), (dec, arr(t, one(b, a), a)),
+                      (code, arr(h, arr(t, o))), (undo, arr(arr(t, o), h))]:
+            ensure(alpha(f.infer(m, set(), {})) == alpha(ty), label + ' typing')
+        f.check(label, call(undo, call(code, r)), r, h, equal, {'r': h})
+
+    i = all_t(lambda x: arr(x, x))
+    for label, a in [('O', o), ('identity', i), ('nested', one(i, one(i, i)))]:
+        t = arr(one(i, a), a)
+        pack = gen(lambda y: lam(arr(y, i), lambda j: lam(one(i, a), lambda s: at(s, y, j))))
+        trial('open handler at ' + label, i, t, a, pack, identity(t))
+    bad = gen(lambda y: f.const(arr(y, i), gen(identity)))
+    fixed = f.const(i, lam(one(i, o), lambda s: at(s, i, identity(i))))
+    trial('fixed hidden index', i, i, o, bad, fixed, False)
+    f.check('wrong use of u[A]', read_back(i, v, at(u, i)), u, o, False, {'u': o, 'v': o})
+
+
 def main():
     necessity()
     fixed_only()
@@ -281,9 +354,12 @@ def main():
     a, b = ('T', 'L'), P(f.O)
     ensure(alpha(f.sub(inner(a), 'L', b)) == alpha(inner(b)), 'substitution')
     f.passed('substituting a quantified parameter in the nested type')
+    answer_checks()
 
 
 if __name__ == '__main__':
+    # Includes the 10,180 separate closed answer conversions.
+    f.LIMIT = 100_000
     try:
         main()
     except (TimeoutError, RecursionError):

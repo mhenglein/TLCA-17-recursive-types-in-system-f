@@ -24,7 +24,15 @@ One fixed finite type passes this test. Its interpretation may have
 infinitely many elements. One pair of **semantic graphs** works for
 all these policies, legal hidden labels and closed graph arguments j,s,
 including ill-typed ones. This refutes an obstruction based only on those tests.
-It leaves open [equation (1)](global-one-map.md) in System F.
+This graph test alone cannot settle [equation (1)](global-one-map.md).
+The [later fixed-answer argument](global-one-map.md#one-fixed-answer-already-suffices-for-exclusion)
+uses recovery of a free handler in System F.
+
+An empty input does not force every output to ⊥. In [graph application](../formal/FrontierResearch/Tags/Meaning.lean)
+the empty demand list [fits](../formal/FrontierResearch/Model.lean) ⊥,
+so applying the total graph to ⊥ gives the total graph. Even the typed
+encoder at T=∀R.R→R can ignore j and return the polymorphic identity.
+The bottom test in the construction concerns only o[O].
 
 Use the [structural model](arbitrary-carrier.md#interpretation-and-assumptions).
 A candidate contains bottom (⊥). Arrow domains test closed graphs only.

@@ -13,7 +13,8 @@ find a finite closed System F type T and two closed terms c,d satisfying
 Here X,Y are fresh and distinct, j:X→T and s:∀Z.(Z→T)→Y are free.
 The handler must get back the same type and map. Equation (1) is also
 necessary. The split in the [previous test](global-feedback.md#a-uniform-test-using-the-identity)
-is needed only on constructor outputs. Whether such c,d exist is open.
+is needed only on constructor outputs. The [fixed-answer argument](#one-fixed-answer-already-suffices-for-exclusion)
+below excludes such c,d subject to the order proof under review.
 This is an equivalence of existence for the recursor presentation.
 The construction below uses the same T,c,d for every body and builds
 a new carrier V for each body. It needs no variance assumption on the
@@ -34,6 +35,55 @@ Use d = recursor[G(T)] step with
 At j = id, term and type η remove the wrappers. Take
 c[X] j = e (ΛY.λs.s[X] j). This proves (1) without requiring a
 decoder law outside the image of c.
+
+## One fixed answer already suffices for exclusion
+
+[Follow-up to the graph test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7743310289). This uses the
+[word inequality for open retractions](global-parity.md#why-this-decides-the-general-problem),
+an ordinary proof under review. Fix any closed finite B,T,A. Suppose
+closed c:H(B,T), d:T→H(B,A)→A satisfy, at this **one** answer A,
+
+    d (c[X] j) s =βη s[X] j         (X fresh, j:X→B and s:H(B,A) free).
+
+Then **w(T) ≥ w(B) ++ [1]**. This is impossible for B=T. In (1)
+simply choose A=O=∀R.R and fix the decoder at O. No law on a free
+package is used. The result also covers any other fixed closed A.
+
+First try to recover s through T→A. This can hide the difference.
+For A=∀R.(T→R)→R, H(T,A) and T→A have the same word. Instead
+recover a free **r:H(B,O)** through T→O. We can form b=r[B] id:O.
+
+* To send u:O into A, abstract the whole result spine of A and
+  return u[R] at its terminal variable R. Write this map as ι.
+* To read v:A back as O, abstract W, supply W at every universal
+  on that spine, and b[D] at every instantiated arrow domain D.
+  Write this map as π_b. Since A is closed, R is among those binders.
+  Thus π_b (ι u) reduces to ΛW.u[W], which is u by type η.
+
+Use these closed maps between H(B,O) and T→O.
+
+    e r = λt:T. π_(r[B] id) (d t (ΛX.λj:X→B. ι (r[X] j)))
+    q f = ΛX.λj:X→B. f (c[X] j)
+
+By the assumed law, q (e r) is ΛX.λj.π_b (ι (r[X] j)), hence r.
+The choice of b depends only on r. This works without a closed O.
+The only child in T→O is closed, giving w(T). In H(B,O) the new X
+owns the child X→B and has height one. Within X→B its only occurrence
+is a separate domain X. All groups of B retain their heights.
+The remaining binder from O is isolated. Thus the new word is w(B)
+followed by 1. Apply the inequality.
+
+The bound is sharp. For T=H(B,A)→A take c[X] j = λs.s[X] j and
+d the identity. At A=O this gives exactly w(B) followed by 1.
+
+[Lean 4.33.1 input](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7743515133) for
+`lake env lean -j 1 --stdin` in formal/. OneAnswer.transfer proves
+the displayed retraction for arbitrary closed B,T,A under the law.
+OneAnswer.oneMap checks specialization of (1) and sample checks the
+larger carrier. They use propext, Classical.choice and Quot.sound.
+An initial substitution claim omitted the bound on the cutoff. A
+cutoff above the context length could leave a dangling index in place.
+These checks end at the retraction. The inequality is a separate step.
 
 ## Carry an extra argument through (1)
 
@@ -156,7 +206,7 @@ freshness and term closure. This covers the full [R law](../sources/icfp99.md)
 even when an outer variable occurs under another μ. It makes no separate
 claim about Fold and Unfold on the same carrier.
 
-## Test and gap
+## Tests and scope
 
 Run `python3.12 -B experiments/global-feedback/one_map.py`.
 The [test](../experiments/global-feedback/one_map.py) leaves cᵐ,dᵐ opaque
@@ -166,4 +216,12 @@ It also tests an empty body, a nested pair and a deliberately mixed
 template. For μA.μZ.Pair(A,Z), the test substitutes a quantified type
 for A before and after compiling the inner body, comparing the two
 programs before reduction. Its closed sample c,d test substitution only
-and fail (1). Whether any finite T permits (1) remains open.
+and fail (1).
+
+For all 10,180 closed types through ten nodes the same script checks
+the two answer maps on variables, the word formulas, sharpness and
+the large answer that hides the difference. Three genuine decoders
+pass the open handler test. A fixed hidden index fails, as does
+replacing ι u by u[A]. Python 3.12.5 used 88,541 cached contractions
+with a limit of 100,000. Exhaustion is inconclusive. These finite
+checks test the reduction and do not establish the general inequality.
