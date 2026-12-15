@@ -1,13 +1,13 @@
-# Review a proposed obstruction for all finite System F carriers
+# Check local typing and residual replacement in the cut proof
 
-15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-column-cuts.md)
+15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-local-views.md)
 
-Main reference [d36aa20](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d36aa20aecb2d43cc29f3eaea82d7e00089cc8bb) at `d36aa20aecb2d43cc29f3eaea82d7e00089cc8bb`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/16acc17336dcda93754b310744bec78c62bbb45d) with research through `27d94ca316f48f382d9d02f1b758358f27572c7d`.
+Main reference [fe609c5](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/fe609c58c43fab3e7d188850481cc97a17f09ae5) at `fe609c58c43fab3e7d188850481cc97a17f09ae5`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd) with research through `ac19420cbc1531396cd96daa9c76f8a3d83e67a7`.
 
-Candidate negative answer under the stated open βη interpretation and the source rule allowing two arrow-domain steps. The argument would preclude Z(S) ≤ S for Z(X) = ∀A.(X→A)→A at every finite S. It corrects the earlier individual transfer assertion in the attachments note. The transfer and two column probes passed 13, 16 and 16 checks. The cut probe examined 10,180 closed types. The forest, word and shift lemmas passed isolated Lean 4.33.1 stdin checks. Infrastructure and E001–E004 passed. The fully expanded unused copies at three Z layers were inconclusive in the original test. Neither the probes nor the Lean lemmas certify the general argument. The separate reconstruction remains outstanding.
+The [cut proof](notes/global-column-cuts.md) and [independent reconstruction on main](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/fe609c58c43fab3e7d188850481cc97a17f09ae5/notes/global-frontier-review.md) agree on the negative answer under the open βη interpretation. The local verification supplies two further focused Lean checks. All six Lean blocks across the two notes ran via stdin, including a readback of the existing H result. The local views and two column probes passed 6, 16 and 16 checks. Infrastructure passed. The general proof is ordinary mathematics and requires wider review. The frozen pre-reset material on this branch is separate from the current proof.
 
 ## Next test
 
-Audit the two conservation tests, especially the local typings after replacing consumed public bindings and matching private substitutions. Compare with the independent reconstruction on issue 117. Check that the source positivity convention and open law are sufficient. Keep the original status open pending independent verification.
+Audit the extraction of a chronological run and a typed residual visit with the same addresses from arbitrary programs. Keep the distinction between source positivity and strict positivity. The reader alone remains open. The exact probes stay here with their dependencies. See main for the current review status.
 
 Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.
