@@ -558,9 +558,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-RIGID
   - Next: Can arbitrary constructors keep both child requests separate at every depth?
 
-- [A154: Track the same argument through a copied polymorphic value](../research/approaches/A154.md) (active)
+- [A154: Track the same argument through a copied polymorphic value](../research/approaches/A154.md) (completed)
   - Owner: 17-AV
-  - Next: Compare the reviewed article and open theorem with the source before integration.
+  - Next: Preserve the direct proof separately from stronger historical trace conjectures.
 
 - [A155: Test literal occurrences under a domain met by a binder](../research/approaches/A155.md) (active)
   - Owner: 17-AV
@@ -1100,9 +1100,9 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-RIGID
   - Next: Can arbitrary constructors keep both child requests separate at every depth?
 
-- [C154: No open recovery of a continuation through its argument type](../research/claims/C154.md) (supported)
+- [C154: No open recovery of a continuation through its argument type](../research/claims/C154.md) (established)
   - Owner: 17-AV
-  - Next: Finish the independent reading of the complete article and verify the public proof, paper and links.
+  - Next: Use Z to rule out a definition covering every positive body. The individual reader law is separate.
 
 - [C155: A binder meeting a domain containing S precludes recovery through S](../research/claims/C155.md) (supported)
   - Owner: 17-AV

@@ -9,6 +9,7 @@
 F},pdfauthor={Marcus Henglein}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{invariant}{Invariant}[section]
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
@@ -260,10 +261,11 @@ inside $X$ or equals $X$. At the top it works in $V$.
 
 Otherwise $u\cat\Word m$ is available at $Y$. When $m>n$ it exceeds
 $u\cat\Word n\cat t$ for every $t$, by the first differing letter.
-When $m=n$ the word $w$ itself is available at $Y$. Reuse is then
-impossible, so with a parent we can lift $w$ into an owned child of
-$X$ and append any length at $X$. At the top $w$ is already available
-in $V$. This proves both forms of the induction.
+If $m=n$, $w$ is available at $Y$. At the top we are done.
+With a parent, our choice of $m$ excludes root reuse. Thus $Y$ is
+on or below an owned child of $X$, strictly off the spine of $X$.
+Lift $w$ to that child by repeated inheritance, then append any
+length at $X$ by rule 3. This proves both forms of the induction.
 \end{proof}
 
 \paragraph{Scope.}
@@ -344,8 +346,9 @@ a term variable of the instantiated domain type at an arrow. Each position gets 
 different name. Call these variables the probes. The result type is a variable.
 
 \begin{lemma}[Returning the probes]\label{lem:head}
-Suppose the codes of the two terms are convertible as below. Test the head of the
-saturated left side.
+Let $M$ and a reference $p$ have the same System F type. Suppose their codes,
+defined below, are untyped $\beta\eta$-convertible. Supply the probes above and
+take ordinary $\beta$ head steps on the saturated $M$.
 
 \begin{enumerate}
 \item It reaches the required reference with exactly the written number and kinds
@@ -362,20 +365,30 @@ annotations on term binders. Code a type argument that is a variable by its name
 and every other type argument by the closed identity. This commutes with both
 substitutions. In particular a type with outer arrow or universal keeps that
 constructor under substitution. Both $\eta$ rules preserve convertibility of codes
-by freshness. So we start with equal codes and retain equality on supplying probes.
+by freshness. Thus the initial open equation implies convertibility of the codes.
+Application of matching probes preserves that relation.
 
 By System F normalization~\cite[\S14.2]{proofs} and subject reduction~\cite{afp},
 head evaluation reaches a variable applied to arguments. An unapplied abstraction
-cannot have the result type. Head evaluation preserves equality of codes. The right
-code is a variable applied to distinct variables and is already $\beta\eta$-normal.
-By untyped $\beta\eta$ confluence~\cite[Cor.~4.2]{selinger}, the exposed left code
-reduces to it. Only the arguments can reduce. Thus the head, arity and codes of all
-arguments are forced, up to conversion inside each argument. The declaration of the
-head forces the successive kinds of applications. At each universal the closed
-identity cannot reduce to a free name, so the actual type argument is literally the
-fresh name, even for a vacuous binder. This in turn fixes the type of the next term
-argument. At that position equality of codes with the probe suffices to start
-again. We never infer System F equality from equality of codes.
+cannot have the atomic result type. No $\eta$ step is needed in this evaluation.
+Its code stays convertible to the right code even if the given derivation uses
+$\eta$ expansions. The latter code is $p$ applied to distinct variables, already
+$\beta\eta$-normal. Untyped $\beta\eta$ confluence~\cite[Cor.~4.2]{selinger}
+therefore gives a $\beta\eta$ reduction of the exposed left code to it. No redex
+can straddle the variable head and an argument. The head is $p$, the arity agrees
+and each argument code is $\beta\eta$-convertible to its probe. These code
+comparisons can use $\eta$, as in $\lambda x.f\,x\to_\eta f$.
+
+Recover the kinds from left to right. The declaration of $p$ gives the first type.
+At a universal only a type application is typable. A compound operand codes to the
+closed identity, which is normal and distinct from every probe. Hence the operand
+is literally the required type name, even at a vacuous binder. Substitute it in the
+body. At an arrow only a term application is typable. Its argument and the probe
+have that same domain type. Continue with the codomain. This induction fixes all
+kinds and argument types. The argument need not be a variable, for instance it may
+be an $\eta$ expansion. Its code is convertible to the probe, exactly the
+hypothesis needed at that child. We never reflect equality of codes back to System
+F.
 \end{proof}
 
 \subsection{Recording a pass}\label{pass:start}
@@ -506,15 +519,32 @@ identity after projection, by the same three cases. References project to the
 original free variables. Consequently the projected state always has the required
 code equality.
 
-There is no infinite administrative computation between pops. Unfold any finite
-sharing in the current head closure, counting its code including subterms and all
-its saved values. A push goes to strictly smaller head code with the same
-environment. A lookup selects a strict subtree of the closure. Opening a gate goes
-to its held value, and the finitely many gates emitted are placed only on stack
-arguments. Thus the head size decreases in each such step. There are finitely many
-pops by $\beta$ normalization of the projected typed term. A non-reference head
-always has a move by the typing rules. We therefore reach a reference. This is the
-neutral head to which \S\ref{pass:head} applies.
+\begin{invariant}[Exact slot pairs]\label{inv:pairs}
+In every reachable gate each slot for an enclosing binder has entries
+$a_i,\rho_i(a_i)$ in one order. The payload $a_i$ has no free code variable and
+keeps its original value.
+\end{invariant}
+\begin{proof}
+The initial gate has no slots. A push, pop or lookup can save or copy a gate but
+never edits it. At type instantiation substitution traverses ordinary arrows and
+binder bodies. A saved payload has no free occurrence of the substituted variable.
+At a gate, induction along the spine in Lemma~\ref{lem:gate} adds exactly the pair
+$a,\rho_i(a)$ at a universal, using a closed operand, reverses the current pairs
+for an emitted gate at an arrow, and ends at a variable. A cast touches only the
+stack. Selection of any such argument for a later pass retains the gate. The two
+entries therefore differ by one outer wrapper even when $a_i$ contains many older
+wrappers.
+\end{proof}
+
+For termination between pops give a reference weight one and a gate one plus the
+weight of its held value. Give a closure one plus the size of its code plus the sum
+of the weights of its saved term values, counting copies separately. These weights
+are finite. Creation uses only existing values. A push takes smaller head code with
+the same environment. Lookup takes one summand and opening a gate removes its outer
+node. New gates occur only on the stack. Each such move strictly decreases head
+weight. The projected typed term permits only finitely many pops by $\beta$
+normalization. Every non-reference has a move by typing. We reach the neutral head
+of \S\ref{pass:head}.
 
 \subsection{One terminal stack}\label{pass:end}
 
@@ -648,14 +678,33 @@ births. If one later opens, the written type at \emph{that birth} determines its
 emissions. Section~\ref{par:some} checks why the private applications themselves
 preserve the comparison, including both occurrences in $X\to Y$.
 
-\paragraph{Persistence.} When a demand emits a child, each inherited slot free in
-the child was free in the entering gate. Indeed it is not bound by any intervening
-universal. Every other free slot there is from the new receptions of this demand.
-Thus any two retained older neighbours of the new block already occur together in
-the entering gate. Any old colouring extends by giving all new receptions that
-common bit, or any bit if there is no retained incident slot. Old components cannot
-merge, since the indicator bit of each old component extends. This works at every
-fixed earlier cutoff $K$.
+\begin{invariant}[One demand]\label{inv:block}
+Fix a demand, possibly on a copy, and take \emph{all} children it emits. Each free
+slot of any such child is either a new reception of this demand or a slot free in
+the entering gate. In particular all the older numbers so obtained form a clique in
+the earlier graph.
+\end{invariant}
+\begin{proof}
+Read the written spine once. The initial environment is that of the demanded gate.
+At each universal extend it with exactly one fresh pair by
+Invariant~\ref{inv:pairs}. At each arrow emit its domain with the current vector
+and reversed pairs, then keep the vector for the codomain. A freely used variable
+in the emitted domain is either bound by one of the traversed universals or free
+already in the entering type. This holds across different arrows and different
+numbers of intervening universals. An unused slot adds no edge. A number occurring
+only inside a payload is not a slot for a free variable of the written child. It
+too adds no edge. All inherited numbers used by any of the children were thus
+already joined in the single entering gate.
+\end{proof}
+
+\paragraph{Persistence.} Fix an earlier cutoff $K$. For any colouring of the old
+graph on numbers $i\ge K$, give all receptions of the demand the common bit of the
+retained incident old slots, choosing either bit if there are none. This colours
+every new edge consistently, including edges between older vertices. By
+Invariant~\ref{inv:block}, the whole demand touches at most one old component.
+Hence it cannot merge two. Equivalently, choose the indicator of just one of them
+and repeat this extension. That colouring continues to distinguish it from every
+other old component.
 
 \paragraph{Projection.} Each reception projects to the binder on the written spine
 in $V$ where it was made. The initial gate is at $V$, and each emission goes to the
@@ -669,8 +718,11 @@ agree, the two projected binders meet the same child and are related horizontall
 Otherwise the younger is local, and the older is still in scope above the common
 child. This is a downward step from the older projection. In particular, even
 considering edges formed later, all strictly older neighbours of receptions of any
-one stamp are free together in the gate demanded at that stamp. They form a clique,
-also after restriction to a suffix.
+one stamp are free together in the gate demanded at that stamp. Indeed a later
+emission can only inherit these two slots until the step that introduced the
+younger one. Apply Invariant~\ref{inv:block} there. The older neighbours form a
+clique even if witnessed at different children, and still do after restriction to a
+suffix.
 
 \paragraph{Directed paths.} In a component take a shortest path from its root to
 any vertex. Its stamps are nondecreasing. Otherwise look at the first fall and the
@@ -681,13 +733,27 @@ shortening the path. Thus a later stamp in this component gives at least one
 downward step from the root, possibly after or before horizontal steps. A strict
 increase in number alone would not suffice.
 
-A further consequence will control location. Every gate meeting a component lies in
-or below a child owned by its projected root. Follow a directed path to an incident
-reception. If a downward step occurs, the first such step leaves the horizontal
-group through a child met by that group. Subsequent projections stay below that
-child. If all steps are horizontal, the path from the incident reception to the
-gate starts through a child met by the final binder. The same reasoning covers the
-root itself.
+\begin{invariant}[Location]\label{inv:location}
+Suppose a gate has a free slot numbered in a component with root projecting to $X$.
+The gate's address lies on or below the spine of a child owned by $X$.
+\end{invariant}
+\begin{proof}
+Take a shortest path from the root to that slot number. Project the path as above,
+retaining the actual addresses. The gate lies below the spine of the last projected
+binder. Indeed, follow its birth parents back to the demand that made the number.
+The first child on that route meets this binder, since the variable is still free
+at the gate.
+
+If the path is entirely horizontal, the last binder belongs to the horizontal group
+of $X$, including when the path is empty. The child just found is owned by $X$.
+Otherwise consider the first downward edge. Its upper binder belongs to that same
+group. The birth route to the lower binder goes through a child met by the upper
+binder, because the older slot occurs freely in the common child witnessing the
+edge. Fix this first child. Later horizontal steps stay on their spine and later
+downward steps enter descendants. Thus the last binder and hence the gate are in
+this child's subtree. Copies preserve the whole address, even between demands at
+identical written types.
+\end{proof}
 
 \section{Two parity tests on the same record}\label{app:parity}
 
@@ -963,13 +1029,16 @@ at a proper written domain.
 
 At a pass assume the starting value has a second type of the form $B\alpha$, with
 its free slots plain or marked external names. Assume all allowed reference names
-so far are below the current fresh-name counter. The new probes have the unique
-triples just specified. Take the single allowed triple obtained by
-Lemma~\ref{lem:fixed} at the terminal reference. It has the required name and
-actual declaration. It must be an earlier triple since its name predates the
-probes. Denote its second declaration by $H$. We claim that for \emph{every}
-expression $H=B\beta$ with external names in its slots, $\alpha$ and $\beta$ agree
-on all free slots used in $B$.
+so far are below the current fresh-name counter. Each new term position gets one
+name unused by the old triples or any other position. Add exactly its one triple.
+The allowed set stays fixed throughout the pass. Copying a closure or a frame may
+duplicate a use of that triple but never adds one. At later passes all added names
+are strictly fresher, so this uniqueness persists along the chosen branch. Take the
+single allowed triple obtained by Lemma~\ref{lem:fixed} at the terminal reference.
+It has the required name and actual declaration. It must be an earlier triple since
+its name predates the probes. Denote its second declaration by $H$. We claim that
+for \emph{every} expression $H=B\beta$ with external names in its slots, $\alpha$
+and $\beta$ agree on all free slots used in $B$.
 
 Fix this expression once for the whole prefix. The last step of the proof of
 Lemma~\ref{lem:fixed} gives tip equality and a second typing of every actual
@@ -1090,12 +1159,11 @@ vertex of its full component.
 \item Every reception of bit one numbered at least $N$ projects to a binder inside $X$.
 \end{enumerate}
 
-At the cut the first assertion is by choice, the second follows from the final
-location argument of \S\ref{app:graph}, and the third has no instances. For a
-single ordinary step, including a lookup of a closure with hidden gates, the
-coverage proof in \S\ref{app:graph} gives only existing births, with unchanged
-addresses and bits. Selection of a child and adding new probes likewise add no
-gates or receptions.
+At the cut the first assertion is by choice, the second follows from
+Invariant~\ref{inv:location}, and the third has no instances. For a single ordinary
+step, including a lookup of a closure with hidden gates, the coverage proof in
+\S\ref{app:graph} gives only existing births, with unchanged addresses and bits.
+Selection of a child and adding new probes likewise add no gates or receptions.
 
 For a demand, old bits do not change. The old component persists and cannot acquire
 a smaller vertex, since distinct old components cannot merge and all new numbers
@@ -1115,9 +1183,13 @@ constancy on the component. By assertion 1 it belonged to $A$ already at the cut
 Its current component is therefore the one rooted at $r$, so $r'=r$. This root
 predates the new pass. By \S\ref{ch:length} the new projected length is strictly
 larger than the length required \emph{at this new letter}. If $r'\ge N$, assertion
-3 places its binder inside $X$. Thus either nesting is available or the new letter
-strictly increases. For a still deeper selection we may start afresh at this new
-root. Its location relative to the preceding one has already been established.
+3 places its binder on or below the spine of a child owned by $X$. This is a strict
+descent in the written occurrence tree. Hence projection to $X$ itself is possible
+for the chosen root only in the first case, which gives strict gain. We have used
+the birth and address of this choice, not an inference that two arbitrary
+receptions with the same projection must be equal. For a still deeper selection we
+may start afresh at this new root. Its location relative to the preceding one has
+already been established.
 \end{proof}
 
 \begin{thebibliography}{10}

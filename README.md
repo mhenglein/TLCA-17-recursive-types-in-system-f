@@ -10,7 +10,7 @@ The recursor would recover a fresh `p : Z(S)` after encoding it in `S`. A finite
 
 [Urzyczyn’s question](https://tlca.di.unito.it/opltlca/problem17.pdf) distinguishes [Mendler’s recursive rule](sources/mendler.md) from Geuvers and Spławski’s inductive encoding. [Spławski and Urzyczyn](sources/icfp99.md) proved the β-only obstruction for fold and unfold. [Régnier and Urzyczyn](sources/retractions.md) proposed a different test using the reader `∀B.B → X`.
 
-**Scope and review.** The two arrow domains in Z give positivity. A system limited to strictly positive bodies need not implement Z. The reader admits [input recovery](research/claims/C048.md). Its full recursion law at arbitrary carriers remains open here. The [precise theorem](research/claims/C154.md) passed independent kernel replay. Internal review of the article is in progress.
+**Scope and review.** The two arrow domains in Z give positivity. A system limited to strictly positive bodies need not implement Z. The reader admits [input recovery](research/claims/C048.md). Its full recursion law at arbitrary carriers remains open here. The [precise theorem](research/claims/C154.md) passed independent kernel replay. A fresh AI reader accepted the revised proof under this interpretation. A separate review checked the Lean definitions against the sources. These are internal reviews.
 
 ## Check the direct proof
 

@@ -6106,10 +6106,10 @@
     {
       "id": "A154",
       "title": "Track the same argument through a copied polymorphic value",
-      "status": "active",
+      "status": "completed",
       "path": "research/approaches/A154.md",
       "owner": "17-AV",
-      "next_step": "Compare the reviewed article and open theorem with the source before integration.",
+      "next_step": "Preserve the direct proof separately from stronger historical trace conjectures.",
       "depends_on": [
         "A001"
       ],
@@ -6127,10 +6127,10 @@
     {
       "id": "C154",
       "title": "No open recovery of a continuation through its argument type",
-      "status": "supported",
+      "status": "established",
       "path": "research/claims/C154.md",
       "owner": "17-AV",
-      "next_step": "Finish the independent reading of the complete article and verify the public proof, paper and links.",
+      "next_step": "Use Z to rule out a definition covering every positive body. The individual reader law is separate.",
       "depends_on": [
         "A154"
       ],
