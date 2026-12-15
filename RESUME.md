@@ -1,13 +1,13 @@
-# Prune unused arguments from a minimal carrier
+# Track later type transfers through the arguments that contain them
 
-15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-pruning.md)
+15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-attachments.md)
 
-Main reference [54e98c5](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/54e98c5325a66622b96a2559530fb91ebfda6075) at `54e98c5325a66622b96a2559530fb91ebfda6075`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/f2bf3b7d17a46910cf2ecd7af360d967bdff9f95) with research through `c34b0aa3a8e86f730e272ccf23e2d04c92e66918`.
+Main reference [9f65fdc](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/9f65fdc7e88803626d6010afe9094312b61d6b93) at `9f65fdc7e88803626d6010afe9094312b61d6b93`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c3395cc7ec2cf9761dc975e66e2be12879961824) with research through `eaea7b886b16b8d4f21bdb6dcb0269abde74612b`.
 
-For the specified open split the sketch forces all addresses in a minimal carrier to be visited. Public returns must balance at each pair of exterior heads. Four probe groups and infrastructure passed. The finite search leaves 34 shapes through ten nodes before applying other conditions. No universal exclusion follows.
+In an open identity the sketch relates later transfers to earlier arguments containing the corresponding type variable. A result atom alone does not force the same connection. All three probe groups passed, including 22 checks of the transfer comparison. Infrastructure passed. A single earlier call can still contain several later transfers.
 
 ## Next test
 
-Test whether renaming an independent group of inputs can force the continuation to share the answer type. The original System F question remains open.
+Test whether following an individual term through private types separates those transfers when each input is used once. Preserve the full open law.
 
-Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
+Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.
