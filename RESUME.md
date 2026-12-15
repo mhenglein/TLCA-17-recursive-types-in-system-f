@@ -1,13 +1,13 @@
-# Track the public path of a surviving term
+# Track the first dependent binder of a positive domain
 
-15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-crossings.md)
+15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-residual.md)
 
-Main reference [10c5306](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/10c53067dacc827e6cc78ef8a58ef72eb37ba840) at `10c53067dacc827e6cc78ef8a58ef72eb37ba840`. Extends [the previous draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/77a3264b84496633632052ab2f66b500a40a70d7). Research tracked through `58f89a8e6aae4fcfed7d93480efe9a6340bb8886`.
+Main reference [f523ee1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/f523ee197a6ce0f38ce427943d26f3b18d1bc9ab) at `f523ee197a6ce0f38ce427943d26f3b18d1bc9ab`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/41b03e13705b10f27194d53c02f78dd87c94ab08) with research through `aaa7f2a7e2ba0abf7f1641ad3e786502104dbc92`.
 
-The sketches remove a single-binder restriction from the dependency test. A recovered term must cross a public arrow, but the later type request can take a different route. The dependence, interface, menu, relative and crossing probes passed, including 14 crossing checks. The infrastructure check passed.
+For the split Z(S) ≤ T on closed types, the sketch recovers S through an instance of a non-atomic positive proper domain of T, with the permitted auxiliary b of type ∀A.A. The five probes passed, including fourteen checks of the domain calculation. Infrastructure passed. The instance can still hold a large family of records.
 
 ## Next test
 
-Can an observer store the arguments of producers called with different inputs without carrying arbitrary private types? The uniform System F representation problem remains open.
+Test whether a fresh result type prevents recovery at nested existential types. The general representation question is open.
 
-Use the Global Attack Board on main. Preserve the exploration freeze and keep all pre-reset formal work archived.
+Use the Global Attack Board on main. Keep pre-reset work archived and new Lean and typesetting work on hold.
