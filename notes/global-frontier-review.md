@@ -327,37 +327,58 @@ its Bⱼ. A private operand mentioning Bⱼ can be passed many times.
 Its public predicate is chosen from a fixed range. Its tag and all
 raw values are independent of Bⱼ's predicate.
 
+For example a private application q[Bⱼ] t returning at C can
+contribute a value to a test written just at C. Changing Bⱼ's
+predicate leaves this value fixed. Indeed raw evaluation reads
+only tags and raw values, by induction on expressions and then
+on the earlier saved assignments. The mask is fixed as well.
+The interpretation of a written type uses only predicates of its
+free variables by induction, since at ∀ all inner choices use fixed
+menus. Thus with C's assignment held fixed this test cannot see the
+change. A canonical strategy might choose a different predicate at C.
+The game quantifies over all its legal choices independently.
+
 ## Why both counts agree
 
-Both games are finite formulas. A test on the player trying to win
-is a conjunction with the remaining game. An opponent test gives a
-disjunction of its negation with the remaining game. Choices are
-existential and universal respectively, except for fixed pins. Eliminate
-quantifiers inside out. For ∃ use disjunctive normal form and pull out
-the independent conjuncts. For ∀ use the dual form. Every factor still
-involving that choice belongs to its one component. We obtain a finite
-Boolean combination of factors, each reading pins only in one component.
-The number of factors is independent of the pin values.
+Write the winning condition backwards. A test by the party introducing
+x gives a conjunction with the remaining game. An opponent test gives a disjunction of its
+negation with the remaining game. Unpinned choices give existential
+and universal quantifiers respectively.
 
-Fix C. On each of the two ordered lists start at integer zero.
-At positions in C go up one at odd positions and down one at even
-positions. Stay at the same height elsewhere. In the forward game
-use the lower of the two adjacent heights for each pin. In the backward
-game use the higher. Relabel the finite interval increasingly by natural
-indices. The forward pairings hold with both first indices at zero's
-label. The backward pairings hold with last indices at the two totals'
-labels. Unequal totals therefore force opposite outcomes.
+**Finite rows.** Fix a component C. Split all remaining assignments
+into u in C and v outside. For a relation R consider the entire row
+v ↦ R(u,v). Only finitely many different rows occur, by induction.
 
-But only pins of C change and they all shift up by one before relabeling.
-Color each increasing tuple of indices, of length the number of distinct
-forward heights in C, by the truth bits of its factors when substituted
-in that order, preserving ties. Take an infinite homogeneous subset and
-use its indices for the whole interval. This uses finite-color infinite
-Ramsey, obtained by successively fixing the first entry, thinning the
-tail by induction on tuple size and taking a constant subsequence of
-the resulting colors. The factors of C see the same order and ties in
-both games. All other factors are unchanged. This contradiction proves
-(1) and (2), with zero totals immediate if no pin in C changes.
+* A gate using C has at most two rows, constant true or constant
+  false. Every other gate has one, regardless of its internal tests.
+* A Boolean combination of two relations has at most the product
+  of their row counts.
+* Quantifying a coordinate of v applies one operation to every row.
+  Quantifying a coordinate of u takes a union or intersection of some
+  subset of the old rows. There are only finitely many subsets.
+
+This allows **infinite** predicate ranges and needs no finite bound
+on how many membership queries a gate can make.
+
+Walk along each ordered list from integer zero. At a position in C
+go up one at odd positions and down one at even ones. Stay level
+elsewhere. Use the lower adjacent height for each forward pin and
+the higher for each backward pin. Relabel the entire interval
+increasingly by natural indices. Both pairings hold. The first
+forward indices coincide at zero's label. The last backward indices
+are at the two totals' labels. Unequal totals force opposite outcomes.
+
+But only the pins in C change, all by +1 before relabeling. Color
+each increasing tuple of indices, of length the number of distinct
+forward heights in C, by the row obtained by assigning those indices
+to these heights in order, preserving ties. Take an infinite
+homogeneous subset and use it for the whole interval. This uses
+finite-color infinite Ramsey, obtained by fixing successive first
+entries, thinning the tail by induction on tuple size and taking a
+constant subsequence of the resulting colors. The pins in C have
+the same order and ties in both games. Hence the rows agree. The
+other pins are unchanged. This contradiction proves (1) and (2),
+with both totals zero immediately if no pin in C changes.
 
 ## Following a chain
 
@@ -449,6 +470,20 @@ and 51 [finite-layer controls](../research/claims/C028.md). I also
 reran the three [original probes](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/experiments/global-projection)
 from b5e7f4d in isolation. They passed 13, 16 and 16 checks.
 
+**Correction to the search script in [09f9401](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/09f94016d8fdcb7a003b1b9279c174c4eaf2b010).**
+Appending a height greater than one to the best child word alone
+can miss a better chain. Put F(x)=∀y.(x→y)→y and T=∀x.F(x)→x.
+In ∀g.F(g)→(Z(T)→g)→g the inner (2,1) gives (2,1,2), but its
+prefix (2) gives the larger (2,2). All prefixes are valid because
+they drop outer groups. Every smaller non-prefix stays smaller at
+the first differing entry. So try every prefix of the best child
+word. The proof uses the maximum over **all** chains and appends
+only 1 in its Z calculation. I compared `profile` with direct
+enumeration by [`column_cuts.words`](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/experiments/global-projection/column_cuts.py).
+All 30,540 original values (T, Z(T) and reader), the three iterators
+and 51 layers agreed before and after. The six nested regressions
+failed before and agree now.
+
 In `formal/` with Lean 4.33.1 via `lake env lean --stdin`, I tested
 the jump argument using the repository's F17.Conv. The syntax adds
 a saved-expression node with an address. Visits expose variables
@@ -462,6 +497,9 @@ implication, without claiming a typing for h h in F. Column.noEscape
 checked closure under the old-component and gate links given the
 domain clique hypothesis. Column.positive checked extraction of a
 positive class from a positive sum of signed votes on selected classes.
+First.cover checked the unique first unentered gate assuming parent
+closure. Row.binary, Row.exLeft and Row.exRight checked the finite-row
+argument for arbitrary choice sets. Negation and ∃ suffice for ∀.
 
 The passage from separated executions to such visits, the two games
 and the general comparison remain mathematical arguments. These are

@@ -62,7 +62,6 @@ def mask():
     print('Separate side typings and merged identity. Only the separated residual survives.')
 
 
-
 def parts(nodes, faces):
     groups = [{i} for i in nodes]
     for face in faces:
@@ -164,7 +163,10 @@ def profile(t):
         word = max(word, (height,))
         for names, _, w in children:
             if names & group:
-                word = max(word, w + (height,))
+                # Each prefix drops some outer groups, a legal subchain.
+                # A smaller non-prefix still loses at the first difference.
+                for stop in range(len(w) + 1):
+                    word = max(word, w[:stop] + (height,))
                 for k in names - local:
                     ext[k] = max(height, ext.get(k, 0))
     return ext, word
@@ -190,6 +192,17 @@ def types():
 
     def reader(t):
         return all_t(lambda a: arr(a, t))
+
+    # The best inner chain (2,1) loses to its prefix (2) after appending 2.
+    def fork(x):
+        return all_t(lambda y: arr(arr(x, y), y))
+
+    outer = all_t(lambda x: arr(fork(x), x))
+    for depth in range(1, 7):
+        inner = z(outer)
+        outer = all_t(lambda g: arr(fork(g), arr(inner, g), g))
+        ensure(profile(inner) == ({}, (2,)*depth + (1,)), 'inner chain')
+        ensure(profile(outer) == ({}, (2,)*(depth+1)), 'skip inner ancestor')
 
     total = 0
     for n in range(2, 11):
