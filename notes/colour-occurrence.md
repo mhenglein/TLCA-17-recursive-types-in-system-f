@@ -4,8 +4,8 @@ Draft for [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-
 The question is whether the two colour comparisons at a cut of the
 [parity argument](global-parity.md) can use the same free occurrence, gate
 copies and prior choices. A fresh proof of the same unmarked output would
-leave this undetermined. The plan is to locate the occurrence once, lift
-each transition with its full payload, and interpret those payloads in
+leave this undetermined. The proof locates the occurrence once, lifts
+each transition with its full payload, and interprets those payloads in
 both comparisons. This is a local question in the proposed obstruction.
 The global height argument and the original open recursion problem remain
 separate.
@@ -141,6 +141,98 @@ choice before cutoff 3 the later exterior name 4 when varying names from
 2 gives unequal copies. The age theorem excludes this assignment from the
 actual execution.
 
+## Keep one cut through all later children
+
+[**fromRawBoth**](../experiments/colour-occurrence/FromCut.md) has
+the same three premises as `fromEquation`. Its conclusion `Everywhere`
+allows either comparison to start at each actual head. The resulting
+[Walk](../experiments/colour-occurrence/Walk.md) retains the original
+cut labels when descending to any later child. Every plan sees the
+same marked computation. All siblings inherit the same colour extension
+on their shared prefix. Numbers after branches diverge are local to the
+branch.
+
+* [Access](../experiments/colour-occurrence/Access.md) defines a second
+  independent lookup, `incoming`. It reads the labels already present in
+  the chosen input. [Trip.resplit](../experiments/colour-occurrence/Carry.md)
+  constructs a new split along the actual moves and openings. It pairs
+  references by their original expanded use. At every later head,
+  `Trip.atInput` proves that looking up the unique contributing leaf in
+  the carried input returns the actual surviving label, region and
+  declaration, including its saved assignments. This does not infer a
+  label from an unmarked variable number.
+* [Select](../experiments/colour-occurrence/Select.md) and
+  [Required](../experiments/colour-occurrence/Required.md) show that the
+  child receives the particular parent probe at the selected mixed
+  position. Older references are below its number. Further probes are
+  above it. The two region roles swap. Both saved environments come
+  from the exact entry and output stacks at that position.
+* [Book](../experiments/colour-occurrence/Book.md) and
+  [Ledger](../experiments/colour-occurrence/Ledger.md) index an alias by
+  its event, supplying gate line, choice number and **actual operand**.
+  A sent operand can refer only to prior events. New children and terminal
+  pairs may also use receptions from this same opening. Copying a gate
+  copies its birth record. [Sequence](../experiments/colour-occurrence/Sequence.md)
+  proves that each of the three lists of numbers is a consecutive range
+  with no duplicates. [Archive](../experiments/colour-occurrence/Archive.md)
+  keeps all old assignments and their typing evidence under every further
+  extension that retains the old bits. The orientation at a child uses
+  [Completed.child](../experiments/colour-occurrence/Extend.md).
+* [AliasTrace](../experiments/colour-occurrence/AliasTrace.md) reads the
+  carried operand and the actual System F operand independently. A fresh
+  name has exactly the literal `Shadow.route` of the latter, newest
+  reception first. Even a bit-zero reception stays in the list. A compound
+  contributes no bare transmission. Its internal aliases remain recorded.
+  [Wire](../experiments/colour-occurrence/Wire.md),
+  [FreshSource](../experiments/colour-occurrence/FreshSource.md) and
+  [wireAt](../experiments/colour-occurrence/Counted.md) locate that same
+  field for any written binder, including a vacuous binder. Its bit is the
+  introducing bit xor the recorded bits along this list. It equals the
+  required bit on the other side. This uses the carried typing and
+  citations in the log. It does not import the direct stack parity theorem.
+
+## Match an independently chosen answer
+
+[**synchronize**](../experiments/colour-occurrence/Stop.md) takes a
+`Walk` and **any supplied numbered run to the indicated reference**
+with the same input and entry deck. The final counter values, history,
+display label and whole deck of the supplied run index the result.
+The caller can choose any child decoration proven `Selected` on that
+deck. The corresponding continuation is again a `Walk` with that
+exact decoration. Apply the theorem again at the child.
+
+[**Trip.unique**](../experiments/colour-occurrence/Unique.md) proves
+the stronger uniqueness of the marked result and log when the initial
+labels agree. A ready state can stop early, so the conclusion requires
+both runs to reach references. `oneAnswer` gives the corresponding
+uniqueness of the underlying numbered answer. The proof distinguishes
+a genuine terminal up step from cancellation. The former requires
+`EndAt`, which cannot start with a down frame.
+
+For the lead's [Stop](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/fd8ed7255e79d8ef003381c307432e17563c0197/experiments/trace-replay-117/cert/Node.md),
+the interface is the field `p.run` once the inputs agree. No appeal to
+proof irrelevance for hidden outputs is needed. This is a structural
+interface test. The separate descent proof and its source scope are
+outside this check.
+
+### Inhabited controls
+
+* [Trial.linked](../experiments/colour-occurrence/Trial.md) uses
+  identity maps on `∀A.(∀B.(A→B)→A)→A`. The second opening is the
+  lead's original [TwoDemands.second](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/d6e3fb383c47ae374f6f88163633b0169b9b962b/experiments/trace-replay-117/cert/TwoDemands.md).
+  The first selected child is its actual input. The lists are `[0]` and
+  `[1]`, the gate births are `[1,2]`, and the first choice's bit is fixed.
+* [Copied.twice](../experiments/colour-occurrence/Copied.md) uses
+  `U = ∀R.R→R`, `V = ∀A.(U→A)→A`, `e x = ΛA.λk.k x` and
+  `d g = g[U] (λ_.g[U] (λz.z))`. This is a genuine open inverse in
+  the inhabited direction. The pre-existing birth 0 is demanded twice.
+  In order the demanded births are `[0,1,0,3,4]`. The children 1 and 3
+  point to events 0 and 2. Their terminal turns cancel the corresponding
+  pending conversions. Both initial receptions use the private compound
+  `U`. Of the three choices `[0,1,2]`, only `[2]` occurs in the final
+  fresh name's list. The same file tests `ΛR.λz.f[R] z` with free
+  `f` using term η and type η.
+
 ## Recheck
 
 From the checkout root, run
@@ -159,8 +251,12 @@ from [4c3ac75](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/
 dependencies. The latter adapts the [0862f03](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/0862f0336386f347ae9c5d20019e35d0d2b99fb5)
 selector to the numbered packet. [c0d5ca9](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c0d5ca9db0ef96788f09dfc5ae250a8a9170693b)
 supplies the birth graph and extension theorem. [d6e3fb3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d6e3fb383c47ae374f6f88163633b0169b9b962b)
-supplies the route and component definitions. The four combined inputs
-have pinned SHA-256 hashes. If those Git objects are absent the driver needs GitHub CLI read
-access. No changes to the formal library or its imports are needed.
+supplies the route and component definitions and the second demand
+control. The five combined inputs have pinned SHA-256 hashes. If those
+Git objects are absent the driver needs GitHub CLI read access. No changes to the formal library or its imports are needed.
 
-**Checkpoint.** Local Lean checks through `BridgeBits` passed. The next check is to retain a single cut’s labels across several child passes and read off the exact transfer lists. No global replay, independent review, integration or publication claim.
+The driver checks the five input modules and the combined local declarations
+by separate kernel replays against their imports. It does not replay Lean's
+standard library from scratch. An optional trial with `leanchecker --fresh`
+stopped without a result under a 28 CPU-second limit. No full library gate,
+independent certification, integration or publication claim.

@@ -23,10 +23,11 @@ PINS = {
     "BaseA": "454f6887008c0ce7d8f069a818f961652f50c12becfbaad61550c004bccdcc34",
     "BaseB": "9705c6e8e01eb1fb3ca013c9bcf0e6c2555ceea22fbc3a77714d56a278a07d14",
     "BaseC": "792946b6f2394620c77d7ba6086f9bcbdee60b5811b2593297d34ee7e7b91e6c",
-    "BaseD": "07cd6772bf6d216113e1b848ffddb66c5132f4b0437e19cc818cce86aa068e69",
+    "BaseD": "0257e3ddea02589a7ab35a18036ace8a46bbf2ae12855ba0ba33537b9bffbf79",
+    "BaseE": "7db49ab545c465f5a9ce7cce315ed95679b97ff3b8ee0ba78efed2a4978825eb",
 }
 STAGES = """
-Use Mark Steps Aperture Trip Locate Track Winner Child Control Tint Expand Slots Stock CutDates Checking Reduction Receive Preserve Plan Path Both EveryPass BridgeBits
+Use Mark Steps Aperture Trip Locate Track Winner Child Control Tint Expand Slots Stock CutDates Checking Reduction Receive Preserve Plan Path Both EveryPass BridgeBits AliasTrace Book Ledger Sequence Access Carry Select Required Extend Archive Walk FromCut Unique Wire FreshSource Counted Stop Trial Copied
 """.split()
 AXIOMS = """
 Trip.history
@@ -56,6 +57,34 @@ samePart
 Control.hidden
 Control.impossibleAge
 Control.keepCompound
+exactRoute
+colourProjection
+Trip.ledger
+Sequence.listed
+Sequence.distinct
+Trip.resplit
+Trip.atInput
+actualProbe
+alreadyGiven
+childType
+complete
+Completed.child
+Archive.received
+follow
+fromRawBoth
+Trip.unique
+oneAnswer
+atWritten
+throughList
+wireAt
+selectedUnique
+synchronize
+Trial.linked
+Copied.inverse
+Copied.forced
+Copied.twice
+Copied.longOpen
+Copied.etaControl
 """.split()
 
 
@@ -89,7 +118,7 @@ def av(name: str, *lines: int) -> str:
     rev = CHOOSE if name == "Choose" else NUMBERED
     if name in {"Origin", "Sides", "Forest"}:
         rev = FOREST
-    if name in {"Routes", "Components"}:
+    if name in {"Routes", "Components", "TwoDemands"}:
         rev = ROUTES
     return part(extract(source(rev, f"experiments/trace-replay-117/cert/{name}.md")), *lines)
 
@@ -116,8 +145,11 @@ def bases() -> dict[str, str]:
         "end Cut17.Numbered\n")
     # Literal list order and the universal component definition.
     d = "import BaseC\n" + combine(
-        av("Routes", 2, 9), av("Components", 4, 18), "end Cut17.Numbered.Shadow\n")
-    return {"BaseA": a, "BaseB": b, "BaseC": c, "BaseD": d}
+        av("Routes", 2, 9), av("Routes", 129, 136), av("Components", 4, 18), "end Cut17.Numbered.Shadow\n")
+    # Real two-opening control, through the exact numbered run.
+    e = "import BaseD\n" + combine(
+        av("TwoDemands", 2, 36), av("TwoDemands", 51, 68), "end Cut17.Numbered.Shadow.Check\n")
+    return {"BaseA": a, "BaseB": b, "BaseC": c, "BaseD": d, "BaseE": e}
 
 
 def main() -> None:
@@ -133,8 +165,17 @@ def main() -> None:
         digest = hashlib.sha256(code.encode()).hexdigest()
         if digest != PINS[name]:
             raise SystemExit(f"Check pinned inputs for {name}: {digest}")
+    packet = []
+    supplied = set(modules)
     for name in STAGES:
-        modules[name] = extract((HERE / f"{name}.md").read_text())
+        code = extract((HERE / f"{name}.md").read_text()).rstrip()
+        imports = re.findall(r"^import ([^\n]+)$", code, flags=re.M)
+        if name in supplied or not imports or not set(imports) <= supplied:
+            raise SystemExit(f"Bad module order or import: {name}")
+        print(name, hashlib.sha256((code + "\n").encode()).hexdigest(), flush=True)
+        packet.append(re.sub(r"^import [^\n]+\n", "", code, flags=re.M))
+        supplied.add(name)
+    modules["ColourPacket"] = "import BaseE\n\n" + "\n\n".join(packet) + "\n"
     with tempfile.TemporaryDirectory(prefix="colour117-") as temp:
         here = Path(temp)
         os.environ["LEAN_PATH"] = temp
@@ -144,7 +185,13 @@ def main() -> None:
             (here / f"{name}.lean").write_text(code)
             subprocess.run([*argv, "-o", f"{name}.olean", f"{name}.lean"],
                            cwd=here, check=True, timeout=70)
-        audit = "".join(f"import {s}\n" for s in STAGES)
+            checker = lean.with_name("leanchecker")
+            report = subprocess.check_output([str(checker), "-v", name], cwd=here,
+                                             timeout=45, text=True)
+            if f"replaying {name}" not in report.splitlines():
+                raise SystemExit(f"No kernel replay for {name}")
+            print(report, end="", flush=True)
+        audit = "import ColourPacket\n"
         audit += "".join(f"#print axioms Colour117.{s}\n" for s in AXIOMS)
         out = subprocess.check_output([*argv, "--stdin"], cwd=here, input=audit,
                                       timeout=40, text=True)
