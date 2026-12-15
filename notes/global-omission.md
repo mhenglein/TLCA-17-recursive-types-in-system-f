@@ -211,6 +211,7 @@ At every label except b allow all intersections of the following two kinds of te
 Paths may pass through either endpoint. An empty intersection gives total. In the substitution induction every expression under permitted assignments, including each internal subexpression, is an intersection of these two kinds. Even at b a permitted predicate has such a presentation, by the empty path. Arrows and universals only prepend. For a whole program operand this presentation gives permission unless its substituted label is b. A nonvariable match there was excluded, and a variable has permission directly. Do not infer admission of the literal b.
 
 The interpretation J is contained in M. Apply at bottom terms and the indicated type choices. At the binder of the terminal variable with actual choice A ≠ b one can select the test for any path to b with any one marker predicate. Vary the marker to force bottom. When A=b, the marker predicates force bottom immediately, so that all continuations return bottom as well.
+
 ### The exact choice made by this payload
 
 For any candidate L used at X one has
@@ -225,7 +226,7 @@ Conversely suppose w ∉ L and L ⊆ M. Use at the outer A of H the answer at c 
 
 Here t is a graph, with type applications represented by ordinary graph application. The operation is definable by abstraction, application and the record constructor, hence preserves closedness and has finite dependence. At the tuple (code(b),j_w,bottom,bottom) it returns e. It returns e only at this tuple. Indeed project the last field, apply it to an arbitrary closed code and then the injective recording step g, and project the four components. But at precisely this tuple no permitted predicate at b makes j_w pass to L. Every allowed marker maps either to w or outside M. Consequently h passes the handler type, while p applied at c to h returns e. This proves (4) with **the same forbidden graph** that will be used for the full law.
 
-By induction every wₙ passes J, using sufficiency at x=wₙ and typing of C. If w passed J, the failed-step argument proving (2) would give a permitted Q (now possibly using both kinds of tests) with Q ⊆ J ⊆ M with p ∈ H(Q) and w ∉ Q. This contradicts (4). Unfold a failed test on w along the result spine of T, fixing the very choices of labels, predicates and passing arguments from this failure. Its terminal predicate cannot be a marker predicate or fail by a list ending with a marker test. Application to a fixed list commutes with increasing countable unions, every wₙ passes the same test and every marker predicate is closed under these unions. Hence failure is by a list ending at c with value exactly e. Prepending the chosen prefix gives s in part 1. Every wₙ avoids e on this same s.
+By induction every wₙ passes J, using sufficiency at x=wₙ and typing of C. If w passed J, the failed-step argument proving (2) would give a permitted Q (now possibly using both kinds of tests) with Q ⊆ J ⊆ M, p ∈ H(Q) and w ∉ Q. This contradicts (4). Unfold a failed test on w along the result spine of T, fixing the very choices of labels, predicates and passing arguments from this failure. Its terminal predicate cannot be a marker predicate or fail by a list ending with a marker test. Application to a fixed list commutes with increasing countable unions, every wₙ passes the same test and every marker predicate is closed under these unions. Hence failure is by a list ending at c with value exactly e. Prepending the chosen prefix gives s in part 1. Every wₙ avoids e on this same s.
 
 Finally fix any restriction in part 2 and choose an omitted tuple. There is a graph ignoring all term arguments and returning the greatest graph when every type argument presents the private key for its corresponding entry in the omitted tuple, bottom otherwise. These are finitely many positive guards. It satisfies the restricted tests, since every allowed tuple misses at least one such key. It fails M, by choosing the omitted tuple and completing the bottom test and a path to b. Thus the relaxed candidate escapes M. Apply (4). This proves the claim.
 
@@ -317,3 +318,182 @@ end F17.Omission17
 Independent readback checked path admission, the omission implication and the reader comparison, then the construction of M before the policy, the two positive guards, both directions of (4) and the use of a single fixed prefix on every approximant. The relaxation statement was strengthened on review from finite first-label sets to arbitrary proper sets of leading tuples. The latter uses one finite conjunction, independently of the size of the allowed subset.
 
 **Open question.** Can one use the fact that one invocation at any leading tuple suffices for the failure, despite every proper restriction admitting the payload, to exclude a finite typed program? In particular, what part of the universal test must be passed on to an argument at a different label?
+
+## Changing one permission everywhere
+
+15 December, continuation [after b0bc763](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7732335248). A tuple restriction leaves argument tests unchanged. Change one permission at a time **throughout** the interpretation. First try a fresh rigid label outside the chosen spine. This gives a positive binder as in [the earlier request argument](positive-requests.md). Seek a difference at **the same label** on the very arguments of an exact failure, with an uncountable set of replies required at one invocation. Compare [C105 and its two package fields](continuum-requests.md#controls-and-the-remaining-obstruction).
+
+### A family on ordinary graphs
+
+Assume a full solution for H. Let I be the binary streams and fix any family of nonempty sets Sₓ ⊆ I for x ∈ I. There are policies on ordinary graphs, one fixed raw input p and one fixed answer e as above. At one rigid label d the full policy W permits distinguished predicates Qₓ. For D ⊆ I let W_D remove just those Qₓ with x ∈ D, without changing any other label. Write J_D for the interpretation of T there. Then
+
+    C p ∈ J_D     iff     D is nonempty.                         (5)
+
+The same increasing chain converges to w=C p and passes under every policy. Under W, any failure along the leading spine at w extends to an application list from T to c returning **exactly e**. The same p still passes H under every proper restriction of the leading tuples as in part 2. A consequence below follows the actual arguments of each such failure.
+
+Take b,c,d rigid, pairwise different and wider than all type operands used, including those of the standard [split](carrier-amplification.md#checked-reduction-and-membership-test) obtained from the full law. In that split apply R at H(T), postcomposing the hidden first map by the first map supplied by the step. The open inverse follows by βη. Hence C v passes T iff v passes H(J) on all closed graphs, by typing in both directions with J calculated for the policy in question.
+
+### Probe with a prescribed range
+
+Represent a binary stream by the union of the closed principal codes for its bits, with separate legal codes for the pairs (position, bit). The private keys make these graphs mutually incomparable. For fixed x, flipping bits where x is 1 is a graph operation on the representatives. Read one key and emit the code for the corresponding changed bit. This uses positive evidence alone.
+
+Use markers Bₜ,Cₜ for t ∈ I and records L(y,h) for y ∈ I and h any closed graph. Choose a legal label a distinct from c. On the first input guard Bₜ,Cₜ by the key for a and return a pair of the kind code and the stream. Guard L by the key for c, take as many term arguments as the selector d requires (at least one), and return v y h for the first such argument v. Inactive guards give bottom. At a one can read both fields of a marker. At c with a pairing function for v and remaining arguments bottom one can read both fields of an L. In particular different streams give incomparable L graphs and L(y,h) ≤ L(y,h′) implies h ≤ h′. All markers are mutually incomparable and incomparable with the L graphs. A continuous operation translate reads at a, tests for kind B and uses the stream projection to build a C marker. It maps Bₜ to Cₜ and all other listed graphs and bottom to bottom.
+
+Use the one handler
+
+    h★[U] j u q = translate(u bottom).
+
+At d permit total and the following predicates.
+
+    Qₓ = {bottom} ∪ {Bₜ,Cₜ | t ∈ Sₓ}
+                   ∪ {L(y,h) | (y,h) ≠ (x,h★)}
+    Qₓ⁻ᵗ = Qₓ ∖ {Cₜ}          for t ∈ Sₓ.
+
+The Qₓ differ by their missing L. No smaller predicate coincides with a full one, since it omits a C marker while retaining the corresponding B. At answer Qₓ the handler passes, because u sends bottom into Qₓ and translation stays there. At Qₓ⁻ᵗ the handler fails. Use u constantly Bₜ, the other arguments bottom and any permitted hidden choice.
+
+Set hₓ[A] s = L(x,s) when the key for d is present, bottom otherwise. Write zₓ=C hₓ. Testing hₓ at Qᵧ for y ≠ x or any of its smaller variants is automatic. At Qₓ⁻ᵗ the only potentially bad handler h★ fails, whereas at Qₓ it passes and gives a rejection. Therefore zₓ passes J_D exactly for x ∈ D, by the split. No choice of the graph zₓ reads Sₓ.
+
+### Fitting the same exact answer
+
+Use b with m₀ and the markers m(z) for every zₓ and also for the pulses on **each** tuple of leading labels, returning greatest there and bottom on the other tuples. Add one further kind of selector input never in a permitted b predicate. On that kind return a fixed pair K of the all-zero stream and h★. Denote the selector with this extra constant k and variable first reply v by j(k,v). Application at the new marker recovers k. Use k=K to form trial, wₙ, w, p, r and e as above. All are fixed before using the policies.
+
+At every other label permit all intersections of pullbacks on paths ending at b or d with any of their respective **original** tests, or at c avoiding e. All these menus remain fixed, even for a path ending at a removed predicate. Substitution is admitted as before, with direct permission for variables specializing to either exceptional label b,d. Each pulse fails T in W using bottom arguments. If the terminal instance is d choose any Qₓ, since greatest is neither a marker nor an L, as seen on a third legal code. At b use a marker test, and elsewhere use a path to b and a marker test.
+
+If Qₓ is deleted, j(K,w) maps a permitted b predicate into J_D via zₓ. Thus p and w pass. Before any deletion, every alternative to m₀ maps outside J. The inner handler proves (4) with “L contains some alternative reply” replacing “L ⊈ M”. Thus the cut still rules out passage of w. This proves (5). The pulses still give the proper tuple assertion and the approximants pass in every case via m₀.
+
+In an increasing union a b test cannot fail. Among a chain of values passing a given d test other than total, once a marker appears every later value is that marker. Among L values the stream is fixed and the union is L of the union of the second fields by continuity. Thus the only possible failure of such a test on the union is L(x,h★) at Qₓ or Qₓ⁻ᵗ. Put
+
+    E(k) = record(code(T),id,r, λa s. s[b] j(k,w) bottom bottom).
+
+Here r,w stay fixed, without recomputing a fixed point at k. The formula defines a graph operation and E(K)=e. Append to the path at d the code for c, then v y h = E(pair(y XOR x,h)), then bottom for every remaining term input. This is a path d ⇝ c. Its value on L(x,h★) is e. On any L(x,h) with h ≠ h★ the value differs, by projection and reading the new branch of j. Earlier bottom values stay bottom. No other nonbottom values can occur below L(x,h★) in that passing chain. Thus every resulting witness list returns e at w and avoids e on **every** approximant.
+
+### Find a binder in the actual failed test
+
+Fix **any one** failure of w in W along the result spine of T. Keep all its type labels, assigned predicates and actual term arguments. Only finitely many x have Qₓ chosen at d in that prefix. For every other x some term argument must pass in W and fail in V=W_{ {x} } under its fixed earlier assignments, by (5). Otherwise the terminal predicate and its rejected input are unchanged.
+
+Compare these two tests inside that domain, using signs in T. At a negative occurrence the graph passes W and fails V. At a positive occurrence it fails W and passes V. At each arrow choose an input witnessing failure on the failing side. If the input also passes on the other side continue at the result on the applied graph. Otherwise descend into the input, reversing sign. At a negative universal the failure uses a common choice and one descends into the body. At a positive universal continue at **any** common choice giving failure in W if one exists. Variables cannot differ.
+
+Thus the descent stops at a positive universal ∀Z.U inside that domain, possibly at its root. At the very graph reached there, with all earlier assignments fixed, the set of failing pairs (label, predicate) in W is **exactly** {(d,Qₓ)}. In particular the body in W at this label passes for total and for every Qₓ⁻ᵗ. No change inside the body to V is needed here.
+
+Fix one failed spine test of U under Qₓ, with all arguments and later choices fixed. Shrinking Z to Qₓ⁻ᵗ preserves final rejection, including at Z. Thus for every t ∈ Sₓ at least one of these fixed arguments loses passage. Compare the two tests of this argument within W using the arrow procedure and common universal choices. At a variable the difference can now only be at Z. There the graph is precisely Cₜ and the variable is positive in this argument's domain, hence negative in T. Replacing Qₓ instead by total either removes the terminal rejection at Z or forces an input loss in the opposite direction. This gives a positive use of Z in T at the same binder. Other variables assigned Qₓ keep their original predicates throughout.
+
+In particular choose every Sₓ of cardinality continuum. One fixed outer term argument and one fixed positive binder occurrence work for continuum many x. For each of these x one fixed argument at the failure inside U accounts for continuum many t. One can retain the same syntactic paths and the same labels for continuum many instances at each selection, since labels and finite paths through syntax are countable. Here the continuum has uncountable cofinality. Indeed partition a countable set of bit positions into countably many infinite blocks. To miss a countable list of smaller families of streams, choose on each block a restriction omitted by the corresponding family.
+
+The terminal Cₜ graphs are pairwise incomparable. If the path into this argument only followed result edges at arrows and universal openings, all term arguments together along it would have to form an antichain, by monotonicity. More generally take the last descent into an arrow domain. Below that descent the graph at its start together with the remaining term arguments has to give incomparable tuples. Consequently at least one term choice varies over continuum many graphs, since the starting argument of the entire comparison was fixed. A direct variable or just extra type arguments do not suffice. For a fixed graph at the stopping binder, the assignments to its free parameters producing different singleton failure sets cannot be related by variance, since that would nest those sets. This allows earlier predicates to carry information. The statement does not require the same assignments inside U for every x.
+
+### Checking the descent
+
+Can the positive stopping point use W itself on **all** common choices, while tracing actual failures through domains? The following Lean v4.33.1 stdin test at b0bc763 proved this for any pointwise subpolicy. The true sign means failure in W. In the false case the opposite policy fails. Each arrow witness belongs to the failing side's domain and leads to rejection there. A first attempt needed the qualified spelling of Classical.not_forall. The successful report for `find` was propext, Classical.choice, Quot.sound. A singleton difference, the continuum argument and the graph constructions are outside this Lean test.
+
+<details>
+<summary>Descent input</summary>
+
+```lean
+import FrontierResearch.Diagonal.Policy
+namespace F17.MenuLoss
+open Pure.Model Diagonal
+open Tags (ap extendAt Assignment Can)
+def side (p : Bool) (w v : Policy) := if p then w else v
+def lost (w v : Policy) (p : Bool) (a : Ty) (s : Assignment) (x : D) :=
+  (¬ holds (side p w v) a s x) ∧ holds (side p v w) a s x
+
+def visit (w v : Policy) : Bool → Ty → Assignment → D → Prop
+  | _, .var _, _, _ => False
+  | p, .arr a b, s, x =>
+      ∃ y, Closed y ∧ holds (side p w v) a s y ∧
+        (¬ holds (side p w v) b s (ap x y)) ∧
+        ((lost w v (!p) a s y ∧ visit w v (!p) a s y) ∨
+         (lost w v p b s (ap x y) ∧ visit w v p b s (ap x y)))
+  | p, .all a, s, x =>
+      (p = true ∧
+        (∃ i : Ty, i.ok 0 ∧ ∃ q, w i q ∧ ¬ v i q ∧
+          ¬ holds w a (extendAt 0 q s) (ap x (code i))) ∧
+        ∀ i : Ty, i.ok 0 → ∀ q, v i q → holds w a (extendAt 0 q s) (ap x (code i))) ∨
+      ∃ i : Ty, i.ok 0 ∧ ∃ q, v i q ∧
+        lost w v p a (extendAt 0 q s) (ap x (code i)) ∧
+        visit w v p a (extendAt 0 q s) (ap x (code i))
+
+theorem find {w v : Policy} (sub : ∀ i q, v i q → w i q)
+    (a : Ty) (p s x) (h : lost w v p a s x) : visit w v p a s x := by
+  induction a generalizing p s x with
+  | var i => exact (h.1 h.2).elim
+  | arr a b ha hb =>
+    have f := h.1
+    simp only [holds,Classical.not_forall] at f
+    obtain ⟨y,c,u,bad⟩ := f
+    refine ⟨y,c,u,bad,?_⟩
+    by_cases e : holds (side p v w) a s y
+    · have k : lost w v p b s (ap x y) := ⟨bad,h.2 y c e⟩
+      exact .inr ⟨k,hb _ _ _ k⟩
+    · have k : lost w v (!p) a s y := by
+        cases p <;> exact ⟨e,u⟩
+      exact .inl ⟨k,ha _ _ _ k⟩
+  | all a ih =>
+    cases p with
+    | false =>
+      have f : ¬ holds v (.all a) s x := h.1
+      simp only [holds,Classical.not_forall] at f
+      obtain ⟨i,o,q,j,z⟩ := f
+      have k : lost w v false a (extendAt 0 q s) (ap x (code i)) :=
+        ⟨z,h.2 i o q (sub _ _ j)⟩
+      exact .inr ⟨i,o,q,j,k,ih _ _ _ k⟩
+    | true =>
+      by_cases all : ∀ i : Ty, i.ok 0 → ∀ q, v i q →
+          holds w a (extendAt 0 q s) (ap x (code i))
+      · have f : ¬ holds w (.all a) s x := h.1
+        simp only [holds,Classical.not_forall] at f
+        obtain ⟨i,o,q,j,z⟩ := f
+        exact .inl ⟨rfl,⟨i,o,q,j,fun e => z (all i o q e),z⟩,all⟩
+      · simp only [Classical.not_forall] at all
+        obtain ⟨i,o,q,j,z⟩ := all
+        have k : lost w v true a (extendAt 0 q s) (ap x (code i)) :=
+          ⟨z,h.2 i o q j⟩
+        exact .inr ⟨i,o,q,j,k,ih _ _ _ k⟩
+#print axioms find
+end F17.MenuLoss
+```
+
+</details>
+
+### The actual reader constructors can reproduce the deletion response
+
+This control uses both [Joint](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean) and [Binary](../formal/FrontierResearch/SharedIteration/Example.lean) at their actual bodies F. Their common shape is
+
+    K(B)=∀U.(U→B)→F(U)→B,         L′(B)=F(B)→(K(B)→B)→B,
+    Q(A)=∀B.(B→A)→(A→B)→L′(B)→A,    N=∀A.(Q(A)→A)→A.
+
+Use the d menus above. At a further rigid label f use a single predicate A defined below. Take these labels wider than all operands of the actual constructor, decoder and iterator. At all other labels permit intersections as above with endpoints d,f and avoidance of e at c. Freeze those menus across deletions. There is no b exception in the control.
+
+Use four disjoint wrapper kinds F₀,P₀,U₀,V₀. A wrapper applied to a type argument and then the term arguments of f takes its first term argument and applies it to the kind code and the packed data. The other arguments are ignored. Each of the four codes is a distinct structural code. All closed data are permitted. Multiple fields use injective pairs. Put
+
+    k[U] u p = translate(u bottom),       l p g = g k,
+    fₓ(z) = F₀(x,z),
+    qₓ[B] j v l′ = P₀(x,j,l′) at d, bottom elsewhere,
+    a(q) = U₀(q),
+    v(u)[B] h = V₀(h,u) at f, bottom elsewhere.
+
+The two guarded definitions use positive key tests at the respective labels. Write ∞ for the union of the codes of an infinite list of distinct labels, n for the union of its first n entries. Let A contain bottom and all wrappers except
+
+    F₀(x,L(x,h★)),       P₀(x,fₓ,l),       U₀(qₓ),       V₀(a,∞)
+
+for all streams x. No predicate was needed to define any of the graphs in this list.
+
+At Qₓ, k and l pass their types. At Qₓ⁻ᵗ, l fails. Test at bottom for its first argument and g(k′)=k′[c] (const Bₜ) bottom for its second. This g passes while g(k)=Cₜ fails. The map fₓ into A passes at precisely Qₓ and its smaller predicates among the choices at d. All other choices include L(x,h★). Hence qₓ passes Q(A) exactly when Qₓ has been removed. Indeed the only rejection requires j=fₓ and l′=l, and v in that call can be bottom. The graphs qₓ are distinct by the x field. Thus a passes Q(A)→A exactly when **no** deletion occurred. Consequently v(∞) passes N exactly when **some** deletion occurred, whereas every v(n) passes.
+
+Take the constant reader p(u) returning v(u), and w(u) the actual constructor on p(u). A legal reader argument exists even at bottom, and the actual open split reflects passage, so w(u) has the same verdict as v(u). In particular (5) holds on the **actual constructor image**, with all w(n) passing and increasing to w(∞). No assumption that these graph inputs arise from terms is made.
+
+For the same terminal test use the actual iterator I₀ at the raw recording step g₀ inserting a fixed identity field, as in the first control. Choose
+
+    e(u) = record(code(N),id,I₀[c] g₀,p(u)),       e=e(∞).
+
+The open iteration law gives this output on w(u). The function e(u) is a graph operation injective on closed graphs by reading its last field, applying the constant reader and projecting the last field of V₀. It does not use the menus.
+
+Take any failure at w(∞) with all choices along the leading spine fixed. If its failed test ends at c it already returns e and avoids e at all w(n). A d failure of an increasing union can only be L(x,h★) as before. An f failure can only be a forbidden wrapper. Indeed after the first nonbottom stage the kind is fixed by incomparability, projections make the data increase, and the wrapper of the union is the union of the wrappers. In either case take the packed data of the final record (at d take the pair of stream and handler). At each nonbottom stage the corresponding data are strictly below the final data since that stage passes. Choose for every such stage a token present in the limit data and missing at the stage. Use a graph operation on data emitting the ith code of ∞ whenever the first i+1 chosen tokens are present. This uses finite positive evidence. It yields ∞ at the limit and a finite segment at every nonbottom stage. Supply [c] and as first term argument a function on the two record fields returning e applied to this operation on the data, with all remaining arguments bottom. Earlier bottom results remain bottom. This extends the path to c with **exactly** the same final separation as before.
+
+Thus exact terminal separation, including a single fixed prefix sensitive to continuum many deletions via one actual argument, is compatible with recovery and iteration on each reader. The additional **simultaneous passage of the input under proper tuple restrictions** at H is absent here. Either reader would then pass at their intersection, giving actual passage by typing. No full law follows from the control.
+
+### Evidence and limit of the switch
+
+The additional proof is ordinary mathematics except for the descent test above. Independent review checked the data guards, frozen menus, singleton stopping rule, variance directions and the two readers. For the reader limit, restricting the wrapper kinds to incomparable codes ensures that after the first nonbottom term it is the packed data which must change. The [finite check](../experiments/global-projection/omission.py) uses Python 3.13.13. Running `python3 -B experiments/global-projection/omission.py` checked 2,744 tables (three indices, all nonempty choices of S at each, every deletion set), comparing the probe and the reader field conditions. It also checked the missing-token rule on 4,651 finite chains, using five tokens with five proper stages and a final full stage. The script tests the displayed predicate decisions, not the entire graph semantics, programs or any infinite conclusion.
+
+This is a response on **one** ordinary graph to different changes at **one** label, down to actual arguments and the same observed answer. [C105](continuum-requests.md) instead counts more subsets than graphs with the help of multiple coordinates. There are only continuum many Sₓ here. No such counting contradiction follows. The remaining obstacle is the ability of an arbitrary **raw** observer to store entire functions, then to test all their responses using predicates. In particular the suffix turning a limit failure into a precise answer can itself encode every missing token. Freeze this line as a proposed obstruction by itself. Can a test built only from well-typed terms, observed on open variables, still do this?
