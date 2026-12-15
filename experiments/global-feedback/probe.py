@@ -128,30 +128,38 @@ def bound_use(term, var, bound=()):
 
 # Translate a type application to an application with an extra witness.
 # A variable forwards its witness. A compound uses its site's label.
-def lift(a):
+def unchanged(x):
+    return x
+
+
+def lift(a, field=unchanged):
     if a[0] == 'T':
         return a
     if a[0] == 'arr':
-        return arr(lift(a[1]), lift(a[2]))
+        return arr(lift(a[1], field), lift(a[2], field))
     ensure(a[0] == 'all', 'bad type')
-    return ('all', a[1], arr(('T', a[1]), lift(a[2])))
+    return ('all', a[1], arr(field(('T', a[1])), lift(a[2], field)))
 
 
-def mark(t, label, env):
+def mark(t, label, env, field=unchanged):
+    def visit(u, scope=env):
+        return mark(u, label, scope, field)
+
     op = t[0]
     if op == 'v':
         return t
     if op == 'lam':
-        return ('lam', t[1], lift(t[2]), mark(t[3], label, env))
+        return ('lam', t[1], lift(t[2], field), visit(t[3]))
     if op == 'app':
-        return call(mark(t[1], label, env), mark(t[2], label, env))
+        return call(visit(t[1]), visit(t[2]))
     if op == 'gen':
         a = t[1]
-        return ('gen', a, lam(('T', a), lambda v: mark(t[2], label, env | {a: v})))
+        return ('gen', a, lam(field(('T', a)), lambda v: visit(t[2], env | {a: v})))
     ensure(op == 'at', 'bad term')
     a = t[2]
-    witness = env[a[1]] if a[0] == 'T' else at(label(a), lift(a))
-    return at(mark(t[1], label, env), lift(a), witness)
+    ty = lift(a, field)
+    witness = env[a[1]] if a[0] == 'T' else at(label(a), ty)
+    return at(visit(t[1]), ty, witness)
 
 
 def origins(t, it, r, tail):
