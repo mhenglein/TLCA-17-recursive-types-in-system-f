@@ -6,7 +6,7 @@ base=8d16281293f59523da3f0012b9b4bb73c59ddb6a
 out=$(mktemp -d "${TMPDIR:-/tmp}/TLCA-17-check117.XXXXXXXX")
 printf 'Scratch directory %s\n' "$out"
 mkdir "$out/base"
-git archive "$base" formal experiments | tar -xf - -C "$out/base"
+git -C ../.. archive "$base" formal experiments | tar -xf - -C "$out/base"
 python3.12 - "$out" <<'PY'
 import hashlib, sys
 from pathlib import Path
