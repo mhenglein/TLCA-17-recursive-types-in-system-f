@@ -1,0 +1,26 @@
+# Conditional replay for TLCA 17
+
+**Research draft, 15 December 2026.** [Cut17.conditional](cert/Bridge.md) takes **TraceChains** as an argument. No proof of that proposition is supplied. A kernel replay checks the implication only. See [the repairs and outstanding objections](Review.md), [the short parity argument](../../notes/global-parity.md), [the project question](../../research/problem.md) and [the handoff](../../notes/trace-replay-117.md).
+
+The supplied [seven-page review PDF](paper/TLCA17.pdf) and [editable LaTeX input](paper/TLCA17.md) are a snapshot, with the original review label and credit. The claim is conditional throughout. The [exploration rules](../../AGENTS.md) remain in effect. No additions to the formal library or paper series, no PDF build and no release. The fenced sources are inputs for a scratch check.
+
+## Reproduce the checkpoint
+
+Use a clone with [base 8d16281293f59523da3f0012b9b4bb73c59ddb6a](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/8d16281293f59523da3f0012b9b4bb73c59ddb6a), Git, tar, Bash, Python 3.12 and Lean 4.33.1 with Lake and leanchecker. If using a shallow clone, fetch the base commit too. From the repository root run
+
+```sh
+bash experiments/trace-replay-117/check.sh
+```
+
+The checker creates a fresh temporary directory, extracts the pinned sources from Git, reconstructs the inputs, and checks [19 SHA-256 hashes](inputs.sha256) from the handoff before execution. It prints the directory for inspection. The restored editable file is `paper/TLCA17.tex` there. It uses only standard LaTeX packages and embeds the bibliography. The preserved PDF is supplied, not rebuilt by the checker. The script runs the original [command sequence](replay-package.sh) with one Lean thread, including fresh kernel replay of Audit. Check `logs/audit.log` for the actual hypotheses and dependencies. Logs and compiled files stay outside this repository. No GitHub token is needed.
+
+## Dependency boundary
+
+- [Source](cert/Source.md) derives an open left inverse for Z(S) = ∀A.(S→A)→A from the full recursion equation. This body is positive by two domain crossings. It does not decide the strictly positive fragment.
+- [Traversal](cert/Traversal.md) and [Observation](cert/Observation.md) take two closed typings and raw open conversion to FirstPass.Recorded. [Exact](evidence/Exact.md) retains the separate input with SHA-256 `ceee753d06de3eaac6bf6047c54c85dd14fa3ba6d0b6f5cafcef37231fdd75fc`.
+- [Closure](cert/Closure.md) treats colours on saved environments. [Gate](cert/Gate.md), [Replay](cert/Replay.md) and [Origin](cert/Origin.md) supply separate local tests. They do not connect the two executions by themselves.
+- [Chains](cert/Chains.md) and [Suffix](cert/Suffix.md) prove strict growth and comparison **given** witnesses. [Bridge](cert/Bridge.md) combines the conditional result. [Audit](cert/Audit.md) exposes theorem statements and axioms. [Compare](cert/Compare.md) checks a finite sample independently of the proof.
+
+## Provenance
+
+The [source implication](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741467016), [typed traversal](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7743072074), [gate](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741029259), [replay](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741954055) and [token observation](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7744191455) come from the linked project work. The supplied review integrates those inputs and adds the remaining tests and repairs. Review.md changes only a local link for the fenced format. The pinned base supplies the existing [license](../../LICENSE), [Mendler source notes](../../sources/mendler.md) and [ICFP comparison](../../sources/icfp99.md).
