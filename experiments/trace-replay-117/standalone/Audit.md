@@ -3,8 +3,38 @@
 The [checker](verify.py) compares the declarations below to the [exact axiom lists](axioms.txt) and replays this module with all imports from an empty kernel environment.
 
 ````lean
-import Target
+import RuleTyping
+import Compounds
 import TwoDemands
+
+#check TLCA17.Open.noRecursor
+#check TLCA17.Open.noUnfold
+#print TLCA17.Open.provides
+#print TLCA17.Open.recursor
+#print TLCA17.Open.unfoldRule
+#print TLCA17.Open.wellFormed
+#print TLCA17.Open.inverse
+#check TLCA17.Open.noRetraction
+#check TLCA17.Open.noLaw
+#check TLCA17.Open.bothTyped
+#print axioms TLCA17.Open.raise
+#print axioms TLCA17.Open.replaceOne
+#print axioms TLCA17.Open.withO
+#print axioms TLCA17.Open.noRetraction
+#print axioms TLCA17.Open.specialize
+#print axioms TLCA17.Open.decoder
+#print axioms TLCA17.Open.noLaw
+#print axioms TLCA17.Open.noRecursor
+#print axioms TLCA17.Open.noUnfold
+#print axioms TLCA17.Open.bothTyped
+#print axioms TLCA17.Open.Controls.genuine
+#print axioms TLCA17.Open.Controls.works
+#print axioms TLCA17.Private.atVariable
+#print axioms TLCA17.Private.unchanged
+#print axioms TLCA17.Private.togetherBefore
+#print axioms TLCA17.Private.typed
+#print axioms TLCA17.Private.openIt
+#print axioms TLCA17.Private.stress
 
 #check TLCA17.noRecursor
 #check TLCA17.noUnfold

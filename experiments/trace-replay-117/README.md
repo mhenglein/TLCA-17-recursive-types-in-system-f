@@ -8,7 +8,7 @@ This is a candidate obstruction for the whole positive language. For the strictl
 
 ## Check the direct proof alone
 
-Start with the [portable test](standalone/README.md), [necessary specifications](standalone/Target.md) and [direct construction from Recorded](standalone/AllPasses.md). The test uses just these local sources, Python 3.12 and Lean 4.33.1. It omits the earlier conditional argument and the full research library.
+Start with the [portable test](standalone/README.md), [necessary specifications](standalone/Target.md) and [direct construction from Recorded](standalone/AllPasses.md). The [finite-context extension](standalone/OpenTarget.md) allows arbitrary extra parameters and [Compounds](standalone/Compounds.md) tests a reader objection. The test uses just these local sources, Python 3.12 and Lean 4.33.1. It omits the earlier conditional argument and the full research library.
 
 ```sh
 python3.12 -B experiments/trace-replay-117/standalone/assemble.py

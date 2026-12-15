@@ -55,6 +55,21 @@ def incidence():
     ])
 
 
+def substitution():
+    # Only structural weakening, substitution and cancellation. No
+    # observation theorem, reified tree, or separate traversal is imported.
+    return "\n\n".join([
+        "import Target", "/- Structural rules used for the optional ambient-context test. -/",
+        "namespace F17\nopen Tm",
+        lines(F / "Split.lean", (6, 15)), "end F17",
+        lines(F / "Algebra/Typing.lean", (4, 46)), "end F17.Algebra",
+        "namespace TLCA17.Open\nopen F17 Algebra",
+        lines(CERT / "SupportSplit.md", (240, 308), (326, 382), (400, 410), (420, 435),
+              (446, 448), (459, 468)),
+        "end TLCA17.Open\n",
+    ])
+
+
 def sources():
     for name in ("SystemF", "Pure"):
         yield name, (F / f"{name}.lean").read_text(encoding="utf-8")
@@ -78,7 +93,9 @@ def sources():
     """.split():
         # Pick strictly decreases the written type. Observation proves the same lemma.
         yield name, code(CERT / f"{name}.md").replace("Tied.smaller", "R2Head.smaller")
-    for name in ("Target", "Audit"):
+    yield "Target", code(HERE / "Target.md")
+    yield "Substitution", substitution()
+    for name in ("Renaming", "Ambient", "Flexible", "OpenTarget", "RuleTyping", "Compounds", "Audit"):
         yield name, code(HERE / f"{name}.md")
 
 
