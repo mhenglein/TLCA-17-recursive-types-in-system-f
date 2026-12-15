@@ -6,8 +6,10 @@ Main reference [a02aa9f](https://github.com/mhenglein/TLCA-17-recursive-types-in
 
 For D(X) = N → Option(X), a proposed full solution would yield a single typed application list observing the step after a fixed prefix. Neither the prefix nor the list depends on the payload. This conditional argument is informal. The deletion controls covered 2,744 policy tables and 4,651 chains. All 11 typed comparisons and infrastructure passed.
 
+Through `eebef04b8783c43112150108924b818b9a11cc30` the [next argument](notes/global-typed-lists.md) tests a polymorphic conversion. With a free recursive argument, the conversion would force the carrier to be a retract of the index. This excludes that route at the stated natural number index under the split assumption. The full law fixes its recursive argument. The obstruction does not decide that case. The expanded test passed 22 comparisons in 1,887 contractions and infrastructure passed. No full formal proof is claimed.
+
 ## Next test
 
-Test whether the recursive function must itself act by an application list on a free variable. Equality only at constructor outputs is insufficient. The original question remains open.
+Test the actual recursive program at a free variable and check whether a step can use a closed copy of that program. The original problem remains open.
 
 Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.

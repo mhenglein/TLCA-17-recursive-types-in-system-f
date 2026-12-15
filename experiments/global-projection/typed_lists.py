@@ -149,8 +149,89 @@ def Q_reader(body, step, a):
                                arr(body(b), arr(step(b), b), b), a))
 
 
+def Z(x):
+    return all_t(lambda a: arr(arr(x, a), a))
+
+
+def mendler(body, t, a):
+    return all_t(lambda x: arr(arr(x, t), arr(x, a), body(x), a))
+
+
+def map_reader(dom, cod, m, p):
+    return lam(N, lambda n: gen(lambda a: lam(a, lambda y:
+        lam(arr(cod, a), lambda h: at(call(p, n), a, y,
+            lam(dom, lambda x: call(h, call(m, x))))))))
+
+
+def lifted_law():
+    """Separate the reductions on both sides of the assumed law for E."""
+    t, b = ("T", "T"), ("T", "B")
+    g, p, r, c, v = (("v", x) for x in ["g", "p", "r", "c", "v"])
+    e = lambda x: D(Z(x))
+    env = {"g": mendler(D, Z(t), b), "p": e(t), "c": arr(e(t), t),
+           "r": all_t(lambda a: arr(mendler(e, t, a), t, a)), "v": Z(t)}
+
+    def action(x, j):
+        return lam(Z(x), lambda z: gen(lambda a: lam(arr(t, a), lambda f0:
+            at(z, a, lam(x, lambda u: call(f0, call(j, u)))))))
+
+    def run(x, s):
+        return lam(Z(x), lambda z: at(z, b, s))
+
+    change = gen(lambda x: lam(arr(x, t), lambda j: lam(arr(x, b), lambda u:
+        lam(e(x), lambda q: at(g, Z(x), action(x, j), run(x, u), q)))))
+    actual = at(r, b, change)
+    rose = run(t, actual)
+    constructor = gen(lambda a: lam(arr(t, a), lambda f0: call(f0, call(c, p))))
+    compare("lifted list on variable", call(rose, v), at(v, b, actual), b, env, {"B", "T"})
+    compare("lifted list before assumed law", call(rose, constructor),
+            call(actual, call(c, p)), b, env, {"B", "T"})
+    compare("lifted list after assumed law", at(change, t, identity(t), actual, p),
+            at(g, Z(t), identity(Z(t)), rose, p), b, env, {"B", "T"})
+
+
+def ordinary_split(joint):
+    name = "Joint" if joint else "Binary"
+    body, _, t, c, _, d = readers(joint, terms_only=True)
+    p = ("v", "p")
+    encoded = map_reader(body(t), t, c, p)
+    recovered = map_reader(t, body(t), d, encoded)
+    compare(name + " ordinary D split", recovered, p, D(body(t)), {"p": D(body(t))})
+
+    def signs(u, positive=True):
+        if u[0] == "arr":
+            yield from signs(u[1], not positive)
+            yield from signs(u[2], positive)
+        elif u[0] == "all":
+            yield positive
+            yield from signs(u[2], positive)
+
+    ensure(tuple(signs(N)) == (True, True), "index")
+    ensure(False in signs(t) and False in signs(D(t)), name + " transfer")
+    f.passed(name + " quantifier signs")
+
+    # Force the payload through j and decode it there. When j=id this works,
+    # but the generic result is D(F(T)) and cannot serve as D(F(X)).
+    x = ("T", "X")
+    contrived = gen(lambda a: lam(arr(a, t), lambda j: lam(D(a), lambda q:
+        map_reader(a, body(t), lam(a, lambda w: call(d, call(j, w))), q))))
+    compare(name + " closed-tag payload", at(contrived, t, identity(t), encoded),
+            p, D(body(t)), {"p": D(body(t))})
+    a = at(contrived, x, ("v", "j"), ("v", "q"))
+    out = alpha(f.infer(a, {"X"}, {"j": arr(x, t), "q": D(x)}))
+    ensure(out == alpha(D(body(t))) and out != alpha(D(body(x))), name + " generic type")
+    f.passed(name + " closed tag distinguished")
+
+
+def conversion():
+    lifted_law()
+    ordinary_split(True)
+    ordinary_split(False)
+
+
 if __name__ == "__main__":
     compilation()
     pressure(True)
     pressure(False)
+    conversion()
     print(f.checks, "checks,", f.steps, "contractions")
