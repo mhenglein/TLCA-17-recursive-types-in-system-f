@@ -1,6 +1,6 @@
 # Global Attack Board — TLCA 17
 
-> **Active Exploration Mode:** No new `.lean` or `.tex` files (enforced by `.exploration-mode`). Work in `notes/` proof sketches and `experiments/` search scripts. Keep this file <= 120 lines.
+> **Exploration mode.** Use Lean through stdin or temporary files outside the repository to test ideas. Keep publication frozen and add no `.lean` or `.tex` files here. See [AGENTS.md](AGENTS.md). Keep this file <= 120 lines.
 
 ## Exact target
 - **Problem:** [research/problem.md](research/problem.md) (Urzyczyn 1999). Can explicit System F uniformly define Mendler's positive recursive types `mu X. sigma` up to full open `beta-eta` conversion?

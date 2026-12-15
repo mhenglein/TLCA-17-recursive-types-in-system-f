@@ -1,19 +1,20 @@
 # Research operating rules
 
-## Active Exploration Mode (Lean & LaTeX Frozen)
+## Exploration mode with Lean testing and a publication freeze
 
-This repository is in **fast exploration mode** (mechanically enforced by
-`.exploration-mode` in `scripts/check.py`) to avoid incremental micro-lemma
-sprawl and converge on a full solution to the target problem:
-
-- **No new `.tex` papers or PDF builds** until an end-to-end solution or
-  counterexample is found and verified informally.
-- **No new `.lean` files** for exploratory micro-lemmas. Only open Lean (and
-  remove `.exploration-mode`) once either (a) an end-to-end informal proof
-  sketch of the full target theorem has survived adversarial critique, or
-  (b) a concrete counterexample is ready to certify.
-- **Work in fast media:** concise proof sketches in `notes/` and fast
-  computational search / falsification scripts in `experiments/`.
+- **Use Lean to test ideas now.** Name the question first. Test a hypothesis,
+  search for a counterexample or check a critical lemma. From `formal/`, use
+  `lake env lean --stdin` or a temporary file outside the repository. Stop
+  when the test answers the question. Record useful results, assumptions
+  and limits in `notes/`. A failed proof attempt does not refute a claim.
+- **Keep `.exploration-mode` in place.** Do not add exploratory `.lean` files
+  to the repository, expand the formal library for side results or publish
+  experiments as verified proofs. Reserve full formalization for an end-to-end
+  proof sketch that survives adversarial review or a concrete counterexample
+  ready for certification.
+- **Keep publication frozen.** No new papers, LaTeX files or PDF builds until
+  an end-to-end solution or counterexample has been verified informally.
+- Use `notes/` for proof sketches and `experiments/` for search scripts.
 - **Keep `STATE.md` <= 120 lines** (enforced by `scripts/check.py`): treat it
   as a 1-page Global Attack Board, not a chronological log. Archive detail to
   `notes/`.
