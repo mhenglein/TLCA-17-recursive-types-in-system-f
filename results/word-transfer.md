@@ -14,6 +14,15 @@ The 40 Lean files, source manifest, exact axiom lists and toolchain pin match th
 
 **Standalone copy check at 3c7a76b.** PASS on 15 December 2026. Exported just `proof/` from the Git index into an empty directory. All 45 files other than the reading guide matched the original export, including the license. Recompiled all 40 modules there with warnings as errors. The 85 exact axiom lists and fresh kernel replay passed. The resulting `Audit.log` matched the digest below. This was separate from the generic project checks.
 
+## Public main
+
+**PASS on 15 December 2026.** The integrated proof, [article](../output/pdf/word-transfer.pdf) and [guide](../output/pdf/current-results.pdf) are together at [cc80a9e8f3c7778ab712c560e334c55650a15292](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/cc80a9e8f3c7778ab712c560e334c55650a15292). All 2,210 GitHub blob IDs matched the tested tree. A fresh public clone and direct downloads confirmed all five PDFs, their LaTeX sources and the README targets. [Build digests and link checks](owned-child.md#publication-checks) · [Integration and ownership](../reviews/parallel-integration.md).
+
+* [Independent check](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7750298468) at [bbc1f20](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/bbc1f20863601433cb111c52bf42852dbbdde1ed) reproduced the 19-page article and replayed all 42 modules. The proof directory and main article are byte-identical at the integrated revision.
+* [Standalone CI](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/actions/runs/49651876164) on Linux x86-64 ran `python3 -B proof/verify.py --guide` on Lean 4.33.1. All 42 module hashes and both sets of exact axiom lists (85 and 14) matched. GuideAudit and all imports passed fresh kernel replay. The default 40-module command also passed from a clean GitHub checkout on macOS arm64 with the Audit.log digest below.
+* [Research CI](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/actions/runs/49651876048) and local clean reproduction passed for the same revision, including E001–E004. The generic formal gate was **NOT RUN**. The earlier library was unchanged. The standalone proof has its own check.
+* [Main result](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7750487741) · [Four closed consequences](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/120#issuecomment-7750491057) · [Separate strictly positive question](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/118#issuecomment-7750494271). The result uses the [historical rule](../sources/word-transfer.md) for a definition preserving System F.
+
 ## Direct test at daf09667dff0e3d6b67a2ea38f0f6a285228c09c
 
 | Check | Evidence |
