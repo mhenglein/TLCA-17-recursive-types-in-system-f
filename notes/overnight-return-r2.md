@@ -2,7 +2,9 @@
 
 15 December 2026 · 17-RETURN-R2 · [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7721729269) · draft ordinary argument based on c0528d5.
 
-**Latest draft.** [The projection test](#conditional-counterexample-to-an-arbitrary-smaller-projection) reduces the proposed implication to nonexistence in (5). Given any such solution, a new full G example with both common returns would force every output-preserving split to be an isomorphism or use at least eight **more** type nodes. The bound is sharp. The obstruction for the constructor (45) is unconditional. The full rule and the two common returns still need the assumed solution. A [smaller one-map solution](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/4a1712374aed4ba9a1fa5dee0e61864929d1f24d/notes/overnight-return-r2.md#L1030-L1073) follows at W(U) without any requirement to preserve outputs.
+**Answer to the smaller-carrier test.** [Two meanings of projection](#two-meanings-of-projection) separates the questions. At W(U), an output-preserving idempotent through the strictly smaller U always follows from the full G law. Requiring a section on **every** open value of the smaller type changes the result. A [fixed 269-node carrier](#a-fixed-carrier-with-unbounded-minimum-size-for-proper-splits) has closed examples with both returns on a restricted input, with unbounded minimum sizes for such proper splits. These examples fail the full law. The unrestricted result for full solutions is conditional.
+
+**Conditional draft.** [The projection test](#conditional-counterexample-to-an-arbitrary-smaller-projection) reduces the proposed implication to nonexistence in (5). Given any such solution, a new full G example with both common returns would force every output-preserving split to be an isomorphism or use at least eight **more** type nodes. The bound is sharp. The obstruction for the constructor (45) is unconditional. The full rule and the two common returns still need the assumed solution. A [smaller one-map solution](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/4a1712374aed4ba9a1fa5dee0e61864929d1f24d/notes/overnight-return-r2.md#L1030-L1073) follows at W(U) without any requirement to preserve outputs.
 
 **Earlier result.** [Two earlier returns at the whole carrier](#two-earlier-returns-at-the-whole-carrier) gives an equivalence for the full open G law. From any solution one can obtain another where the same inner position takes the leading and local callbacks, both transfers survive the local ordered test, and a matched return at the whole carrier carries every later fresh type. The replacement test (20) requires identity on a free value. Existence is open.
 
@@ -1759,3 +1761,143 @@ These controls test specific program comparisons. They do not supply (5), prove 
 * `trace` seals V′ in the **unmarked** comparison and checks the actual fresh open map. There are three separate singleton visits to the very same inner b with three direct callback gates. One uses V₀, the two local ones use fresh choices in the two S occurrences. One and the same match at the P terminal carries all 18 exterior type operands of V₀. A second match at the N terminal on the path to U₀ carries all 17 below the first callback. This uses identity of individual matches across branches, not sameness of their stored types. The run gave 103 earlier projections and 1,638 cached contractions.
 
 **Scope.** The descent at W(U), (43) for (45), and the finite split just checked keep separate quantifiers. A closed full solution would imply (5), so the preceding conditional construction applies no matter how it was obtained. The candidate [height obstruction on #117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7738455245) would exclude the premise already by the earlier split of W(U) through U from (19). This note does not assume or verify that obstruction. A useful falsification test for this draft is a smaller projection for (45) even with D the identity type and constant e. That would attack the size test or a separation directly, without first having to solve (5).
+
+## Two meanings of projection
+
+15 December 2026 · follow-up to the [sharp bound checkpoint](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7738821402). Use finite closed types and closed maps throughout this section. Every equality on a variable is in the open System F context. Idempotent means E ∘ E=E, proper means E is not identity. Retain the notation S≤T for a split through T on a free S.
+
+For a full G solution C,R at **any** T let D be the necessary decoder with D C=id at free a:G(T). A factorization through S fixing every output,
+
+    P:T→S,     I:S→T,     I (P (C a)) = C a,                           (55)
+
+exists **if and only if** G(T)≤S. The forward direction uses P C and D I. Conversely given e:G(T)→S and p:S→G(T) with p e=id, take P=e D and I=C p. Then I P=C D and P I=e p are both idempotent. The first is proper by the isomorphism size test, since |G(T)|>|T|. If |S|≤|T| then the second is also proper by the same test. This last assertion concerns the indicated choice of maps. It places no restriction on other possible choices of P,I.
+
+**A positive answer for an idempotent.** For T=W(U), (25) gives (55) through U itself. In fact take
+
+    P = l_U                         I = C δ.                           (56)
+
+Since δ l_U C=id on G(T), both composites are idempotent. I P fixes every C a. Both composites are proper by the same size test applied to the two presentations of G(T). This needs no premise about the two returns. If one only wants a smaller one-map solution, the maps i_U and l_U are already a split independently of (56). More generally, if S≤T by maps i:S→T and l:T→S with l i=id, then G(S)≤G(T)≤S. Here i,l need not be the maps in (55).
+
+There is a packet version at (5) alone. Requiring I P (c[X] j)=c[X] j is equivalent to the existence of c′:∀X.(X→T)→S and d′:S→G(T) with d′(c′[X] j)[Y] h=h[X] j. One direction takes c′=P c pointwise and d′=d I. For the other use P t=d t[S] c′ and I s=d′ s[T] c. With an independent split i,l as above, c′[X] (i ∘ f) and G(l) d′ solve (5) at S. No identity on an arbitrary free packet, or idempotence on all inputs, follows by this argument on packed inputs.
+
+**The stronger question** asks for P I=id at a free S as well as preservation. In (43) even preservation only at packed inputs was enough to obtain the conditional obstruction. The example (20) allows a strict decrease, since its constructor ends in i. Thus the two returns by themselves do not explain the positive example. If any (5) exists, (45) with (52) would have the very same two-return properties and forbid *every* strict decrease by such a split.
+
+## A fixed carrier with unbounded minimum size for proper splits
+
+Here is an unconditional test for the distinction, without postulating a solution of (5). We keep **both** the constructor type and the public carrier fixed. The constructor, projection and programs can depend on an integer n. The input used in the successful return test is restricted. We spell out the actual open equations that fail. This is an ordinary proof draft.
+
+**Change the input of (45).** Let T be any finite closed type and keep the public carrier W=V(D) of (45). Here W alone denotes a type, while W(B) with an argument still denotes ∀A.(B→A)→A. Set B_A=T⁺ × (U(D)⁺→A). In the pair and projections use T instead of V, with α_k:T→B_A and β_A:B_A→T. Allow any uniform closed method m(g):M(D,Z) in fresh Z,g:Z→T. Write
+
+    J:G(T)→W
+    J a[A] k = k (put[B_A] (m(β_A)) (G(α_k) a)).
+
+If P:W→S, I:S→W have P I=id and I P fixes J (pack[X] j) at fresh X,j:X→T, then
+
+    I P = id_W      or      |S| ≥ |G(T)| = |T|+8.                    (57)
+
+For clarity, in the [size test](#a-size-test-for-a-transmitted-packet) use T everywhere V appeared. The hidden name and the names of T are the ones counted. In (48) the neutral first projection uses the compound T⁺, and in (49) g takes Z to T. The head and single-producer proofs use only closedness of T. The distinct j test still follows by postcomposing with β_A. The two separations therefore give the bound |G(T)|. In [the case analysis](#exhausting-the-projections) the type of the proposed section's result remains W. In particular recovering k exactly still gives an isomorphism with W. The proof never requires T=W. Use the packet at O for the fixed point used to close other inputs. This proves (57) with these independent types.
+
+### Closed programs at all finite depths
+
+Use D=D′ from [the three-stage check](#checking-the-three-stages-of-the-return), so |D|=106, U=U(D) has 264 nodes and W=V(D) has 269. The letter J in J(X) below is the third slot from (52). For n≥1 let
+
+    S₁     = ∀Y.(∀X.N(X)→Y)→Y
+    Sₙ₊₁   = ∀Y.(∀X.N(X)→(X→Sₙ)→Y)→Y
+    Uₙ     = U(Sₙ)                  Tₙ = W(Uₙ).
+
+Counting the X leaf, the arrow of X→Sₙ and the arrow that accepts that map gives |Sₙ₊₁|=19+3+|Sₙ|. Hence |Sₙ|=22n−3, |Tₙ|=44n+51. The sizes of Tₙ and W are different at every n.
+
+We first give f:Sₙ→D and h:D→Sₙ with h f=id. Use the fold of D at Y, seed y:Y and handler a. Write i_Y for the ordinary injection into W(Y). The body of fᵢ x at these arguments, applied further at fresh R,k:Y→R, is
+
+    x[R] (ΛX.λb.    k (a[X] none b none (λ_:X.i_Y y)))              if i=1
+    x[R] (ΛX.λb j.  k (a[X] none b none
+                                  (λv:X.fᵢ₋₁ (j v)[Y] y a)))         if i>1.
+
+These are finite nested definitions. To read from D take Y to be the Church tuple of S₁,…,Sₙ. Write πᵢ for the projections. At w:W(Y) define
+
+    readᵢ(w)[R] k = w[R] (λt:Y.(πᵢ t)[R] k).
+
+Use the tuple of tags at X=O, b=none and j elimination from O where needed as seed. On a[X] c b m j with j:X→W(Y), the handler gives the tuple whose first entry is the S₁ tag at X,b and whose entry i>1 is the Sᵢ tag at X,b,λv:X.readᵢ₋₁(j v). Take f=fₙ and h t=readₙ(t[Y] seed handler). Directly,
+
+    readᵢ(fᵢ x[Y] seed handler)[R] k = x[R] k.
+
+At i=1 this just projects the first entry. At i>1 the function in the projected entry reduces pointwise to the original supplied j by the previous identity. Two η rules finish. This argument works also after appending further coordinates to the tuple with any fixed seed and handler for those coordinates. In particular it does not assume η for Church tuples, or that x is a tag.
+
+Let τ=W(U(f)):Tₙ→W and ρ=W(U(h)):W→Tₙ. Then ρ τ=id and E=τ ρ is a proper idempotent, since identity would imply equal type sizes. To make the two common returns occur at the **public W** define
+
+    node[X] c b m j [Y] y a = i_Y (a[X] c b m (λv:X.j v[Y] y a))
+    e₀ u = node[Sₙ] none none (some u) f
+    e₁ v = node[W] none (some (W(i_U) v)) none (e₀ ∘ U(h) ∘ l_U)
+    e v  = node[W] (some v) none none e₁.                              (58)
+
+Append three entries Uₙ,Tₙ,Tₙ to the tuple. Use the points of (52) at Sₙ as defaults. Write read₀′, read₁′, read₂′ for reading each extra entry at its type via its projection. In the handler supply the three extra entries by selecting the some branch, or the default for none, of
+
+    m with U(λv:X.readₙ(j v))
+    b with W(λv:X.read₀′(j v))
+    c with λv:X.read₁′(j v).
+
+Write p₀,p₁,p₂ for folding D at this tuple and applying read₀′, read₁′, read₂′ respectively. The preceding calculation gives p₀ e₀=id on Uₙ. The next entry gives p₁ e₁=W(U(h) ∘ l_U ∘ i_U)=ρ, and the last gives p₂ e=ρ. Consequently
+
+    p = τ ∘ p₂ : D→W            p e=E             E p=p.              (59)
+
+Use the displayed R of (53) with this p. It follows directly from E p=p that R[Y] (pull(g,E))=R[Y] g. Both uses of g in R precompose the supplied first map by p. The equality holds at arbitrary open g.
+
+### What the two tests return
+
+First take the literal (44)–(45) with e from (58), r=R, input T=W. Call this constructor C⁰. The **entire** failure in its open step is
+
+    R[Y] g (C⁰ a) = g[W] E (R[Y] g) a.                                (60)
+
+This follows from β_A α_k=id and (59). The recursive operand and payload are correct. The first map differs by (59) and comparison at free g. The usual decoder gives G(E) a and on pack[X] j gives pack[X] (E ∘ j). This works on j=τ ∘ j₀, and fails at free j. In particular (60) concerns this specific R. It gives no solution.
+
+The common returns can be tested independently of that failed identity. At the selected occurrence of D in L, after expanding the method, the first map passes through e and p exactly as in (54). Test at input τ z with z:Tₙ fresh and observe with ρ. Since ρ τ=id, the comparison on this part is p₂ (e (τ z))=z. The first node returns the whole argument through P at W. The second uses W(i_U) at W, returning its input through N before the map U(h) ∘ l_U. Thus both earlier closed choices really are W, although only a restricted input is being recovered. The trace below checks the origin of each fresh argument at n=1. It does not test all fresh W arguments on this restricted input.
+
+Now take T=Tₙ in (57), and use the method
+
+    m(g₀)[Y] a l = l[W] e (R[Y] (pull(a,e))) (τ ∘ g₀)              g₀:Z→Tₙ.
+
+Write Jₙ for the resulting J and Cₙ=Jₙ ∘ G(ρ):G(W)→W. These are finite closed terms. For fresh z:G(Tₙ), a:G(W), Y and g,
+
+    R[Y] g (Jₙ z) = g[W] E (R[Y] g) (G(τ) z)
+    R[Y] g (Cₙ a) = g[W] E (R[Y] g) (G(E) a).                         (61)
+
+Here the third position in the method gives τ ∘ β_A. Thus the same calculation as for (60) changes the packet by G(τ), and the last equality follows by composition. Again this is **not** the full rule. In fact Cₙ(G(E) a)=Cₙ a while G(E) changes an arbitrary open a, so Cₙ cannot have any decoder on free packets. For the inequality take pack[X] j and compare E ∘ j with j. Equality would give E=id by taking j constant at a fresh value.
+
+### Exact size of the smallest proper split
+
+The fixed pair of types G(W),W admits closed Cₙ for which the minimum |S| in
+
+    P I=id_S       I P ≠ id_W       I P (Cₙ a)=Cₙ a
+
+is **exactly 44n+59**. The same holds for preservation only at packed inputs.
+
+* For the lower bound use packed j=τ ∘ j₀. The output becomes Jₙ(pack[X] j₀) for arbitrary fresh X,j₀:X→Tₙ. Apply (57). This gives |S|≥|G(Tₙ)|=44n+59.
+* For equality take I=Jₙ and P=R[G(Tₙ)] g₀ where g₀[X] j r b=G(ρ ∘ j) b. By (61), P I z=G(ρ E τ) z=z on free z. Thus I P fixes every Cₙ a. Its result opens at the callback where a free W opens at its variable, so this projection is proper.
+
+On the other hand an output-preserving idempotent through the smaller 264-node U always exists for these Cₙ. Put δ=P ∘ i_U and use l_U, Jₙ δ. Indeed δ l_U Jₙ=id. In the first line of (61), evaluating at i_U (l_U (Jₙ z)) instead gives the same result. The only difference is the choice of A,k in α_k and β_A, whose composite is still identity in the required order. Both composites of the two maps are proper idempotents, by their heads at free inputs. The reverse composite on U therefore fails the extra identity of (43).
+
+| n | Public W | Recovered Tₙ | Minimum proper split | Factorization (55) |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 269 | 95 | 103 | 264 |
+| 6 | 269 | 315 | 323 | 264 |
+
+Even the projection E through Tₙ does not preserve all Cₙ outputs. It is proper, splits through Tₙ, and |Tₙ| is eight below the proved minimum. Directly, it changes e in the first field to f h e, which supplies none in P where e supplies some. Thus exact recovery on the tested inputs has a different meaning from preservation of their constructor outputs.
+
+### Checks of the actual fixed carrier
+
+[image.py](../experiments/overnight-return-r2/image.py) uses the same explicit type checker and ordinary βη normalizer as above. No assumed instance of (5) or (52) enters the programs. Run `python3.12 -B experiments/overnight-return-r2/image.py MODE DEPTH` separately for the indicated entries with the same single-thread and 18 CPU second limits. Each cell gives comparisons and cached contractions.
+
+| Mode | n=1 | n=6 |
+| --- | ---: | ---: |
+| split | 6 / 406 | 6 / 746 |
+| step | 3 / 961 | not run |
+| input | 5 / 1,028 | not run |
+| trace | 18 and 17 uses / 1,113 | not run |
+| weak | 5 / 573 | 5 / 1,443 |
+| tight | 7 / 864 | 7 / 2,139 |
+
+* The split test checks h f, ρ τ, both equations of (59), idempotence and nonidentity. The step and input tests check (60), its failure with identity, the free packet and the restriction to the image. The trace follows the selected D in p₂ (e (τ z))=z. It checks the two individual matches at W and their use for all 18 and 17 operands of that comparison, three singleton transfers and 103 earlier projections.
+* The weak test uses generic e,p in the step after extraction. It then substitutes the actual programs into the surviving map ρ p e τ, checks the restored input of Jₙ and distinguishes both composite heads on free values. It also sees f h e differ from e. The tight test checks (61) at the concrete terms, the split on a free G(Tₙ), the unchanged input of Jₙ after projection, the failed open step and the identification of different inputs by G(ρ).
+* One direct replay of all packet specializations and a version of the weak test hit the CPU limit. The final checks first reduce at independent open variables and only then specialize the displayed equalities. The initial size guess missed the X leaf in the extra input X→Sₙ. The explicit type counter rejected it and the formula above includes that leaf.
+
+These tests are finite. The induction for the tuple, the separation proof and (57) are ordinary arguments. In particular the computations supply no search over all projections.

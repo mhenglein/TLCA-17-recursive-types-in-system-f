@@ -303,12 +303,15 @@ def trace(parts):
     who, args = tr.head(at(b.observer(v, r, tr.seal(Gate(w, {}, 1), node)), y, s))
     ensure(who == s and tr.plain(tr.raw(args[0][1])) == x, "observer")
     tr.compare(tr.raw(args[1][1]), j)
+    inspect_trace(tr, v)
 
+
+def inspect_trace(tr, expected_parent):
     def calls_at(key):
         return [(q, ch) for q, ch in tr.histories if any(tr.tags[t][1] == key for t in ch)]
     ((outer, (first_call,)), *rest) = calls_at(site)
     parent = tr.locations[first_call].env[dst][2]
-    ensure(same(tr.plain(parent), v), "first parent V")
+    ensure(same(tr.plain(parent), expected_parent), "first parent V")
     parents = calls_at(dst)
     ensure(len(rest) == len(parents) == 2, "the two D occurrences")
     tests = [(outer, first_call, u)]
@@ -325,7 +328,7 @@ def trace(parts):
     front, later = [], []
     for name, branch, used in tr.saved:
         actual = [entry for entry in used if tr.tags[entry[0]][1] == dst
-                  and same(tr.plain(entry[0]), v)]
+                  and same(tr.plain(entry[0]), expected_parent)]
         (early,) = [item for item in actual if item[0] != parent]
         ensure(early[2].ty == ("T", dst) and site not in early[2].env, "P terminal")
         front.append(early)
