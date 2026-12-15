@@ -104,3 +104,18 @@ The required head has **one** second declaration, at some bit q. Read the whole 
 **Independent input.** [17-RETURN-R3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7745886020) at [19d89ad](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/19d89ada6dfc10d6d7829847065008a5e75cc56e) remains on its separate branch. I rebuilt its ten modules in separate scratch with the full draft imports in place of its trimmed BaseB, and used `Colour117.winner` on a Tree head to recover the input address. A fresh kernel replay of this application passed. No dependency on that result is introduced here.
 
 **Next gap.** Project directed steps to the written domain relation. For a change of stamp this must be a strict height step. For a new bit-one component outside the previous component, trace its first coloured cut gate back to an owned child. Combine those two descents along a maximal source chain. A later stamp by itself is insufficient. No general exclusion has been derived.
+
+
+## Does a strict change of stamp give a strictly longer written path?
+
+Input [d6e3fb3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d6e3fb383c47ae374f6f88163633b0169b9b962b). [Written](../experiments/trace-replay-117/cert/Written.md) · [Endpoint](../experiments/trace-replay-117/cert/Endpoint.md) · [Projection](../experiments/trace-replay-117/cert/Projection.md) · [Region](../experiments/trace-replay-117/cert/Region.md)
+
+**Written words.** A letter is the length of a witnessed path of written binders. Crossing a shared domain at the same node costs zero. Descending to a younger binder via a common domain adds one. Assemble the words from the inside out, allowing a skip to any child. This definition needs no numbering of the static components. It admits a finite lexicographic maximum and extends a word by 1 under Z. Thus it suffices to return just one extended maximal word to a word at least as large in S. This alternative premise is `RouteGoal` in `conclude`. It makes no change to the original law and does not identify the two word definitions.
+
+**Comparisons.** At the actual pass the full colour comparison gives the same bit for every free slot and every new transfer. For the shorter suffix we need only equality between incident slots. We do not assert that the suffix bit is the colour of an identified occurrence. `simultaneous` keeps the full comparison on the same recorded stack.
+
+**Projection.** Label every allocated choice by its written binder. Record the types of all in-scope slots in the gate and their origin when they came from a choice. Each shared edge projects to a horizontal step at the same stamp or to a vertical step at strictly increasing stamps. Consequently `projectedStrict` lifts any witnessed length at the refined root to a strictly larger one at the old root. The label of each old choice is unchanged on extending the run.
+
+**Location of fresh roots.** Start with one component positive at the cut. Follow the actual coloured gates, retaining their captured slots as the stack grows. `nextRoot` locates a new positive choice either in that component or in a written subtree reached through a domain owned by it. This assertion is about the supplied colouring and layout. It does not assume that a hidden compound has a single choice of origin.
+
+**Remaining step.** Carry an odd count at a source binder along its written horizontal and vertical steps on that same run, then combine the length and location statements along one extended maximal word. No proof of `RouteGoal` yet. The independent occurrence argument remains a separate test.

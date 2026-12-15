@@ -36,13 +36,13 @@ nice -n 10 bash check.sh
 grep -F 'Cut17.TraceChains' Audit.out
 grep -F "'Cut17.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" Audit.out
 (cd base/formal && nice -n 10 lake build FrontierResearch.Erase) >logs/erase.log
-nice -n 10 bash run.sh SupportSplit Tied Numbered NumberedTree Choose CheckTree Sides Forest AllPasses Shadow Ages Odd SuffixTests Routes Components TwoDemands BranchAudit >logs/support.log
+nice -n 10 bash run.sh SupportSplit Tied Numbered NumberedTree Choose CheckTree Sides Forest AllPasses Shadow Ages Odd SuffixTests Routes Components TwoDemands Written Endpoint Projection Region BranchAudit >logs/support.log
 export LEAN_PATH="$PWD/cert:$PWD/base/formal/.lake/build/lib/lean"
 (cd cert && "$(lean --print-prefix)/bin/leanchecker" --fresh -v BranchAudit) >logs/kernelTree.log 2>&1
 cat Tied.out Numbered.out NumberedTree.out
-for decl in CheckTree.leaf Cut17.Numbered.Shadow.{recover,suffix,oddPass,fromEquation,Test.valid,Test.identityControl,actualRange,togetherAt,noJoin,findPart,directed,strictPart,Check.checked} Cut17.Numbered.{fromRaw,onePass,nextPass,Test.nonzero,sufficient,uniqueBirth,propagate,allPasses}; do
+for decl in CheckTree.leaf Cut17.Numbered.Shadow.{recover,suffix,oddPass,fromEquation,Test.valid,Test.identityControl,actualRange,togetherAt,noJoin,findPart,directed,strictPart,Check.checked,conclude,simultaneous,projectedStrict,extendRegion,nextRoot} Cut17.Numbered.{fromRaw,onePass,nextPass,Test.nonzero,sufficient,uniqueBirth,propagate,allPasses}; do
   grep -Fx "'$decl' depends on axioms: [propext, Classical.choice, Quot.sound]" BranchAudit.out
 done
 grep -Fx "'Cut17.Numbered.Shadow.Check.separate' depends on axioms: [propext]" BranchAudit.out
 tail -3 logs/kernelTree.log
-echo 'Conditional replay only. TraceChains, OneChain and Numbered.Needed remain unproved.'
+echo 'Conditional replay only. TraceChains, OneChain, Numbered.Needed and RouteGoal remain unproved.'

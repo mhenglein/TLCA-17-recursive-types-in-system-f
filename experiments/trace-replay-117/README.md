@@ -43,7 +43,7 @@ The checker creates a fresh temporary directory, extracts the pinned sources fro
 
 ## Choice paths and components
 
-[Routes](cert/Routes.md) extracts the actual transfers of each binder. [Components](cert/Components.md) proves that no two old components merge, an earliest choice reaches every member, and refinement in a later pass gives strict progress in demand order. [TwoDemands](cert/TwoDemands.md) tests the latter statement on a typed gate crossing. Strict progress in written height still needs a separate proof.
+[Routes](cert/Routes.md) extracts the actual transfers of each binder. [Components](cert/Components.md) proves that no two old components merge, an earliest choice reaches every member, and refinement in a later pass gives strict progress in demand order. [TwoDemands](cert/TwoDemands.md) tests the latter statement on a typed gate crossing. [Written](cert/Written.md) gives a finite maximum for paths made of witnessed lengths and reduces the obstruction to RouteGoal. [Endpoint](cert/Endpoint.md) synchronizes the comparisons at the free slots. [Projection](cert/Projection.md) projects a strict step to a longer written path. [Region](cert/Region.md) locates each fresh positive root under a child of the preceding group. The global transfer of a maximal word remains open.
 
 ## Provenance
 

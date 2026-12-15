@@ -3,6 +3,7 @@
 Reconstruct with [check.sh](../check.sh) outside this checkout.
 
 ````lean
+import Region
 import TwoDemands
 import Components
 import SuffixTests
@@ -41,5 +42,14 @@ import CheckTree
 #print axioms Cut17.Numbered.Shadow.strictPart
 #print axioms Cut17.Numbered.Shadow.Check.checked
 #print axioms Cut17.Numbered.Shadow.Check.separate
+#check Cut17.Numbered.Shadow.simultaneous
+#check Cut17.Numbered.Shadow.projectedStrict
+#check Cut17.Numbered.Shadow.nextRoot
+#print Cut17.Numbered.Shadow.RouteGoal
+#print axioms Cut17.Numbered.Shadow.conclude
+#print axioms Cut17.Numbered.Shadow.simultaneous
+#print axioms Cut17.Numbered.Shadow.projectedStrict
+#print axioms Cut17.Numbered.Shadow.extendRegion
+#print axioms Cut17.Numbered.Shadow.nextRoot
 
 ````
