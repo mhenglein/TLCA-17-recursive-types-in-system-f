@@ -2,6 +2,8 @@
 
 15 December 2026 · 17-RETURN-R2 · [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7721729269) · draft ordinary argument based on c0528d5.
 
+**Latest result.** [Two earlier returns at the whole carrier](#two-earlier-returns-at-the-whole-carrier) gives an equivalence for the full open G law. From any solution one can obtain another where the same inner position takes the leading and local callbacks, both transfers survive the local ordered test, and a matched return at the whole carrier carries every later fresh type. The replacement test (20) requires identity on a free value. Existence is open.
+
 **Update on repeated activations.** [Direct repetition](#a-restriction-on-recurrent-transfers) is impossible when an input mentions both the leading and local type and the sole transfer of the local type is back to its own binder. [With a return](#joint-use-with-a-leading-binder), any closed one-map solution would give closed full G programs on a new carrier where the same binder serves both roles, even carrying the two open callbacks and their shared input. The construction is conditional. Even a detached [deepest variable](#detached-descendants-and-actual-private-returns) needs an earlier return through an actual private universal. [One whole-carrier choice](#one-whole-carrier-choice-can-serve-arbitrarily-many-returns) can do this arbitrarily often on smaller payloads. The earlier [power argument](#continuation--can-a-binder-serve-itself-and-its-ancestor) and the smaller-payload examples do not give the assumed solution.
 
 ## Test and scope
@@ -864,3 +866,161 @@ For the fixed construction at n=0,1,2,3 and the tuple at 0,1,2,3,4, the script t
 The fixed program tests include the two rebuildings, the observation of arbitrary free p and the failure at free X,j,Y,s. The programs are type checked in empty contexts. The run gave 19 comparisons and 5,332 cached contractions. Run later.py and levels.py separately with python3.12 -B under the same limits as paths.py. All of this is draft evidence, with no kernel verification.
 
 **Remaining obstruction.** A selected recurrence now needs actual earlier returns carrying the later fresh operand. One type choice alone can pay arbitrarily often. The fixed programs do so by opening the final value at a prescribed type, and therefore fail on an arbitrary T. It remains to combine the need for returns with an independent obstruction to doing this at a terminal group of T itself, or to recover a completely free T by another construction. A count of activations, of used matches or of finite layer successes alone does not give that step.
+
+## Two earlier returns at the whole carrier
+
+15 December 2026 · [first test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7732641940) · [whole-carrier test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7733142021) · conditional theorem and ordinary proof, for the same fixed G.
+
+In the b,d construction the first two transfers cancel in the ordered comparison. The fixed programs at the smaller payload never had to preserve a free value of their own carrier. We can require surviving local transfers together with an actual return of the full free value.
+
+**Theorem.** If there is any closed solution of (5), there is a finite closed V with closed C,R satisfying the full open G law. There is a positive inner universal b under the leading result a of V. In the actual single call derived from this law one has all the following properties together.
+
+* The fresh leading A and the later fresh B at b are supplied through distinct activations of this very b. The surviving callbacks of types U→A and Z→B go through the corresponding gates at V→A and Z→B, respectively. Here V=∀A.(U→A)→A and Z is an independent earlier variable at the inner spine. In the comparison restricted to choices mentioning the new variable in its own pass, each indicated activation is a singleton and survives reduction.
+* At one fixed negative binder t above b there is a matched return with actual type V after erasure. This **one match** is used for every exterior universal of V, in the sense of the [private records](#marking-the-actual-use-of-a-private-type). A second match at t, again at V, uses the input terminal of the leading callback's b activation. It is used for every exterior universal below that callback, including B. The two matches have different terminals. This does not assert that all their ancestor choices are distinct.
+* There is a uniform replacement test for the first private type. With R unchanged, replacing V there by D with maps α:V→D and β:D→V gives the full open law **if and only if** β ∘ α is identity at a free V. This is about one specified change of the programs. There is no assertion that V has no smaller retract presentation.
+
+Conversely a full solution with these properties implies (5) by necessity. Thus a global prohibition of this combination would settle the existence question negatively. These are **new carriers**, without a minimality condition. In particular this does not force the same protection at every type occurrence of a smallest solution. The inputs here are separate. A and B do not occur free together in the local callback. The earlier [joint example](#joint-use-with-a-leading-binder) addresses a shared input. Neither construction forces a sole transfer back at that joint input.
+
+### Start at the hidden type
+
+In (9), follow the **first letter of χ**, then the first letter of the word of the resulting position, and so on. All these positions are negative. Choose n, a positive multiple of the eventual period long enough to be on the cycle after n steps counting the first letter of χ as one step. Let t be the position then reached. Use the [power construction](#closing-all-the-passes) at this n for the one-map programs there. The mark at t occurs with positive multiplicity both at the hidden type and at the copy of t. Indeed these counts are l(Dⁿ⁻¹(e_t)) and Dⁿ(e_t)_t in the notation of that construction. Each has at least the path just chosen, starting respectively at the hidden input and at t.
+
+Choose the old single-list decoder before applying the power construction. The new decoder still starts by applying its argument to a single list. Expand the first B₁ in its definition. The old decoder started at the input with Ω, its translation still does so, and the subsequent stages are in the handler. The two marks therefore concern one comparison. At either of the two required fresh operands a mark can only come from the selected site, by the [actual activation argument](#reading-the-two-actual-activations). Equivalently apply the marked version of (9) to these new programs. Its counts at those two operands must be positive by uniqueness of the exposed neutral spines. The extra binders from the power construction do not change the sign of t.
+
+Rename this new one-map carrier T. Use χ,w_s for **its** lists. Thus t occurs in both χ and w_t. In what follows write
+
+    L(k) = sum of k_s over χ                D(k)_z = sum of k_s over w_z
+
+for vectors k of marking counts on T, counting repetitions. For k=e_t the numbers L(k), L(D(k)) and D²(k)_t are all positive. D on vectors is unrelated to a type used for replacement.
+
+### Two independent uses of one transmitted type
+
+Put
+
+    W(X) = ∀B.(X→B)→B
+    W(j) w [B] h = w[B] (h ∘ j)
+    i_X x [B] h = h x                     l_X w = w[X] id.
+
+Thus l_X ∘ i_X is identity. No converse is used. Use K(X,Y) and the step action from (11), now written pull(g,j)[Z] f = g[Z] (j ∘ f). At each original universal insert the two raw arguments
+
+    N(X) = ∀R.(W(X)→R)→R→R                M(X) = ∀R.K(X,R)→R→R
+    (∀X.A)* = ∀X.N(X)→M(X)→A*.
+
+Use none, some, nil as in (10), with some now taking a W(X). Let U=T*, V=W(U), i=i_U and l=l_U. Write b for the displayed B in W(t) inside the extra N(t) field of the chosen t. It has positive sign. The extra term field crosses one domain, and W(t) in N(t) crosses two more. The occurrence of t in the callback t→B is negative relative to t's binder. W uses its parameter positively, as does N, and the added field reverses sign. The same is true of the occurrence in the first map of K(t,R) inside M(t). These are two different, single occurrences.
+
+Translate (5) by forwarding both arguments on variable operands, using none and nil on compounds, as in (10). Supply none and nil at the answer of the translated decoder. The resulting closed terms have
+
+    E : ∀X.N(X)→M(X)→(X→U)→U
+    d : U→∀Y.(∀X.N(X)→M(X)→(X→U)→Y)→Y
+    d (E[X] n m j)[Y] h = h[X] n m j.                            (19)
+
+Here X,Y,n,m,j,h remain independent, subject to their displayed types. The structural action of an endomorphism F of W(X) on n:N(X) replaces a continuation k by k ∘ F. Denote this by N[F] n. Likewise M[f] m for f:X→X replaces g by pull(g,f). Both preserve identity and composition by ordinary βη.
+
+First split an arbitrary V through U. Take u₀ = E[O] none nil (λo:O.o[U]), v₀=i u₀ and define
+
+    e v = E[V] (some (W(i) v)) nil l
+    p u = d u[V] (ΛX.λn m j.n[V] (W(j)) v₀).
+
+Then p (e v) = W(l) (W(i) v) = v at free v. In particular V need not be minimum-size. The use of i,l only moves the callback's input. Replacing W(i) v by a reconstruction from l v is unjustified.
+
+Now fix any closed D and maps α:V→D, β:D→V. For a closed constructor take closed maps. The calculation also works with extra parameters. In the next formulas a:G(V) denotes the payload. Define R before the method and constructor.
+
+    seed(g)      = g[O] (λo:O.o[V]) (λo:O.o[Y]) (pack[O] id)
+    h_g[X] n m j = m[Y] (pull(g,p ∘ j)) (seed(g))
+    R[Y] g w     = w[Y] (λu:U.d u[Y] h_g)
+    m_a[Y] h y   = h[V] α (R[Y] (pull(h,α))) a
+    C_D a        = i (E[D] none m_a (e ∘ β)).
+
+Here g:K(V,Y), h:K(D,Y), m_a:M(D). Using (19) at the method and at p ∘ e gives
+
+    R[Y] g (C_D a) = g[V] (β ∘ α) (R[Y] (pull(g,β ∘ α))) a.         (20)
+
+Hence β ∘ α = id suffices. Conversely compare the first term arguments at free g in the required law. This forces β ∘ α = id by open conversion. The recursor in (20) is exactly the one defined here. In particular take D=V and α=β=id for the rest of the proof and call the constructor C.
+
+### Finding the two activations in the full law
+
+Use two independent families of endomorphisms σ_X:W(X)→W(X) and ψ_X:X→X given by fixed terms with extra free parameters. Let H_k on U transport the N and M arguments of each original slot s by N[σ_X^{k_s}] and M[ψ_X^{k_s}]. Use ordinary structural transport elsewhere. The unmarked H is the identity. The marked form of (19) is
+
+    d (H_k (E[X] n m j))[Y] h
+      = h[X] (N[σ_X^{L(k)}] n) (M[ψ_X^{L(k)}] m) (H_{D(k)} ∘ j).    (21)
+
+To check it directly, translate (9), merging the sides. Each q_s(A) now has underlying type A* and uses the two witnesses for A acted on by N[σ_{A*}^{k_s}] and M[ψ_{A*}^{k_s}]. Translate the original u,v operations by identity at A*. This preserves (8). The application at an original variable forwards the two witnesses. At an original compound the two defaults specialize unchanged. At a q the rule just stated commutes with substitution because the families are terms in their type parameter. Induct under both kinds of binder after fresh renaming. This gives type substitution with both witnesses, hence type β. Ordinary substitution is homomorphic. At type η the two added term abstractions first contract by term η. At the cut this is exactly H_k. In the result it acts once per letter at each binder. Only powers of the same operation at the same type have to be composed. This proves (21), including impredicative substitutions in either direction. It does not use naturality of a free polymorphic function.
+
+Insert W(H_k) at V between C and R. Write r=L(k), h=L(D(k)), Q=H_{D²(k)}. Using (21) twice, once at each E, gives
+
+    J = p ∘ H_{D(k)} ∘ e ∘ ψ_V^r
+      = W(Q ∘ l) ∘ σ_V^h ∘ W(i) ∘ ψ_V^r
+    R[Y] g (W(H_k) (C a)) = g[V] J (R[Y] (pull(g,J))) a.         (22)
+
+There is no choice of a test step here. In particular the recursive parameter changes along with the first map. Next use the [necessity step](global-one-map.md#necessity) and C (pack[X] j) with fresh X,Y,j,s. The marked answer is
+
+    s[X] (J ∘ j).                                                (23)
+
+The decoder starts at its input with one list, by the displayed R. We use (23) for the actual two-sided traversal. This avoids treating the compound V in (22) as a bare operand. The calculation of (22) itself applies to the full law.
+
+Take k=e_t. First let ψ be identity. Use σ_P to mark the result of W(P), retaining P in the mark. For instance at a fresh type L₀ put
+
+    F(P,A) = (L₀→P→P)→A
+    up x = λ_:L₀→P→P.x                    down z = z (λ_:L₀.λp:P.p)
+    σ_P w[A] k₀ = down (w[F(P,A)] (up ∘ k₀)).
+
+One can again keep F opaque with just down (up x) → x. Its two type arguments remain visible. F_P^h iterates the change on the second argument. At free v,A,k₀, (22) gives
+
+    J v[A] k₀ = down^h (v[F_V^h A] (up^h ∘ k₀ ∘ Q)).
+
+Here l ∘ i has canceled, with no change to the parent V recorded by F. At the inner b in Q the local input is n:N(Z) for a fresh Z of the old t spine. Its field receives N[σ_Z^{D²(k)_t}] n. Opening the continuation of n and then its W(Z) argument exposes F_Z^{D²(k)_t} B at fresh B. This is just the two reversals in N. The fresh callback there has type Z→B. The same two changes occur on the result of j in (23).
+
+There is only one site introducing F on the left, at b in the added N(t). In particular neither of the uses of E writes F. Each layer seen at the required operand comes from a real visit at b as in [the power argument](#reading-the-two-actual-activations). Its parent erases to the **whole V** in the first case and to the independent Z in the second. Its own input erases respectively to A and B. Erasing the marks preserves the ordinary demands. The later B was unavailable at the earlier activation.
+
+Apply the [argument graph](#retyping-one-surviving-argument) separately to each callback. For an indicated b visit the only term gate with that slot free in its literal domain is t→B at that visit, allowing copies. Its other slot t erases to a type containing none of the fresh result variable under consideration. Therefore, on the graph for that variable, every step over this gate projects to the indicated visit. Conversely every step at that visit uses such a gate. It occurs once in the type chain. The projection onto the term route must use such a gate an odd number of times. This proves actual passage of the contributing callbacks, including the first one of type U→A through V→A. In the ordered component comparison on the suffix starting at each new result, keep only choices mentioning that result. The indicated visit is a singleton by the same literal-domain check. Its letter cannot cancel. Enlarging the suffix to include other, older variables can join components. No assertion about survival under all such enlargements is needed here.
+
+### When all later arguments need the very same match
+
+First, at a stop in the [projection lemma](#stop-at-an-earlier-argument), suppose a gate on P_f has a single variable as its written domain. For **each** later fresh type on this continuation some used pair must have a terminal at this gate. Otherwise the gate occurrence has a singleton letter, occurring exactly once on the term path and nowhere on the projected public path. A variable gate has no public universal descendants. The two reduced words would differ. This observation alone could give different copies of the gate for different arguments.
+
+Here is a stronger fact about a particular match. At its cancellation consider the input z just inside the supplying terminal. Its assigned type erases to a closed type D. The rest of the calculation includes the stack waiting for this value. Suppose that after giving the part inside z and the part outside separate copies of the old external names, the required neutral for the value being copied comes from **inside**, and the independent arguments of its closed type come from **outside**. This includes the origins of any type operands already given to the outside stack. Then the record of this match is used for **every** one of those exterior universal slots. Use the same head traversal on the respective argument branches after the match.
+
+For detail, use the [labeling argument](#proof-by-labeling-universals) with two labels, inside and outside. At this instant label all of z inside and all of the surrounding stack outside, including the remaining pending operations. The new private record at the assigned type changes label. Any older records in the waiting operation start with no change. A preexisting public gate now lies entirely in one part and both ends get its label. Label old opaque names separately in the two parts, including earlier names in their assigned syntax. The new record converts precisely the two versions of the assigned type. Later public gates preserve label. On any later private match the label change is the sum modulo two of intervening changes at the opaque name, since each new terminal has equal endpoint labels. Hence any change requires the specified record. This also follows directly by retaining only that pair in the lists of markings. The rule at a bound variable stops before any newly substituted type.
+
+For an exterior variable introduced before this instant, distinguish its earlier bare origins in the two parts too. Give earlier choices containing it their local versions in each part. This is consistent at the distinguished cut since D is closed. No old name containing that variable free can occur in the written assignment of this cut, even under another opaque name. Subsequent changes carrying this record through old names stay on written parts of the closed assignment, stopping at substitutions. Thus a bare occurrence with this earlier origin can change sides only at a recorded universal, just as for a variable introduced later. A compound operand cannot turn into it. One can rename old external declarations and their parameters together in the two parts because the boundary type is closed. This is a test of origins in the erased calculation. A leading bare operand A supplied earlier might already occur as the content of an opaque name on the outside. Its provenance starts there. Its appearance on the inside as an old name would have the separately renamed origin. The new record cannot join the two at a leaf erasing to A, by closedness. At a type application a bare operand can still pass through its recorded universal. Merging the names cannot introduce any new redex. At the surviving head the two versions of the exterior type have opposite labels. Their term inputs exchange roles at each descent. Following any one of their corresponding bare operands must therefore use the distinguished match. This proves the stronger fact. The separation of origins is important. A value assembled using surrounding arguments already available on both sides would need a further argument.
+
+### Two applications of the fact
+
+**The whole input.** Set σ to identity and use a fresh free ψ:∀P.P→P. Its only insertion site in the cut is the single t terminal in the first map inside M(t). Insert it on the supplying value before the operation u at that terminal. As t is negative this is the input to u, with the parent type chosen on the encoder side. In the ordinary erasure this is just the indicated postcomposition of the first map. Now (22) gives
+
+    J v = W(Q) (ψ[V]^r v).
+
+In (23) open the map at x and then at A,k₀. The first demand of ψ is at the head, at V. Its input is βη equal to ψ[V]^{r−1} (j x), and its remaining arguments are [A] and k₀ ∘ Q. Indeed the displayed answer has just this neutral spine. Earlier demanded ψ would have been a stuck head. At this occurrence the public terminal has matched, since its erasure is the closed compound V and cannot remain unpaired on the unmarked traversal. The output of the indicated u requires the waiting v at that choice. One can follow ordinary weak head reduction of the probe up to this first demand, ignoring the extra u and v operations. The marked site lies immediately inside its u. With the probe erased, the same steps lead to this supply, with a waiting v because the current goal erases to an atom. Equivalently pause on the input to u as it is about to return. Any old opaque names in the assignment are treated by the private record rule.
+
+Set the remaining probes to identity. Up to this first demand this follows the same head substitutions. It gives the input j x and the outside stack [A] k₀ up to βη, since Q now acts by identity. Separate old names at this boundary. The two conversions still hold in their respective contexts by renaming, so the head j x comes from inside, and the arguments of its result V come from outside. The theorem about one match applies. This is one whole V supplied through the method terminal. In particular the result can be any free value by taking j constant **after** the open comparison.
+
+**Below the leading callback.** This time take ψ to be identity and σ_P=W(φ[P]) for fresh φ:∀P.P→P. The only insertion site is now the t terminal in the input of the b callback inside N(t). Again insert it before u. By (22),
+
+    J = W(Q ∘ l ∘ φ[V]^h ∘ i).
+
+In (23) the successive heads down to the leading callback are s, j, k₀. In particular **no supplying terminal at this new site can have been demanded before k₀**. Such a demand would expose a free φ at the head, which cannot be bypassed. The probe can be erased for the rest of the argument. Unlike testing only the types of the gates, this rules out inspecting the input early.
+
+Choose the gate on P_{k₀} proved above for an actual leading b transfer. Its written type is t→B. In the calculation opening the argument that recovers k₀, supply a fresh u:U. Follow the occurrence contributing the head k₀. Some copy of the selected gate enclosing that occurrence is demanded. Its inside expression was stored before u existed. Its result erases to the atom A, so it has just its one term input and no further ordinary elimination on its result. Waiting operations at that result can only cross a bare atom. Hence from this demand to the exposed k₀ the only way u can enter the inside calculation is in that supplied input. This input is wrapped in a gate at the terminal t belonging to this b activation. The preceding probe shows this terminal is still delayed when k₀ is exposed. All copies containing the contributing u in the argument of k₀ consequently have such a terminal above them. This reasoning chooses the residual leading to the required head. It need not assume a linear use of the original gate.
+
+Stop at this argument recovering u. In its comparison at fresh U inputs follow the contributing u back through this terminal. Choose the copy actually opened to reach it. This is a supplying terminal at an assignment erasing to V, hence must match. The input inside that copy was stored before the U inputs were supplied. It cannot contain them. To check the origin condition split the copies of u at this instant. The required head comes from the chosen copy by construction. Its fresh arguments were all supplied outside, and splitting and remerging names preserves the head and the η comparison. The same match thus carries every universal of the recovered U, including the later B through its own occurrence in the written type. It is a different match from the method one because the supplying terminals belong to different fields. Both probes were separate tests of the **same unmarked** head traversal.
+
+### Checks and limits of the whole-carrier argument
+
+[parents.py](../experiments/overnight-return-r2/parents.py) first isolates the two ideas. The power test uses two genuinely different layers G(I), G²(I) and the [fixed target](#one-whole-carrier-choice-can-serve-arbitrarily-many-returns) with the tuple at depth three. At the second hidden choice the mark appears both there and at the inner index. Removing either fails at each positive count tested. A simpler one-method test uses M(X)=∀Y.K(W(X),Y)→Y→Y with the tuple at depth two. The method can directly accept W(j) in pull. Here the earlier parent is U. The two result transfers are single, each callback crosses one gate, and the same earlier match carries all 18 subsequent fresh operands. The probe reaches the observer, map and callback before its own head. Including the two controls below there were 20 comparisons and 2,567 cached contractions. There are 46 gate retractions in the callback trace.
+
+**Try removing the origin condition.** Take I=∀C.C→C, U₀=∀A.(A→I)→A→I, and T₀=∀P.(U₀→P)→(P→U₀)→U₀. Decode t by t[U₀] id id. Both encoders below give the open identity on free z:U₀.
+
+    e z [P] f g         = g (f z)
+    e' z [P] f g [A] k a = g (f (ΛB.λl:B→I.λb:B.z[A] k a)) [A] k a.
+
+There is one matched pair at U₀ in either case. In the first, that pair carries A, the answer variable of the final I, and the one inside k. In the second the fresh A is passed at the private universal but discarded there. The required A and k were already **inside** the cut. Only the final I variable is carried by the pair. The script checks both identities, all six incidences and the discarded application.
+
+[whole.py](../experiments/overnight-return-r2/whole.py) uses both fields as in (19)–(23).
+
+* At one abstract carrier, with the very R constructed in the proof, the script exposes the two uses of (19). It type checks each instance and replaces it explicitly, once on the outer head and once on the resulting first map at a fresh argument. It checks the step and derived observer calculations including open α,β. There is no new reduction rule in the normalizer. This part **assumes (19)**.
+* Independently use the two real layers of the power test. The outer public carrier is W of the translated fixed target. The first map recovers a free value of V=W(U) with U the translation of G(I). These types **differ** and the recursive family at V is free. At this split it checks the whole replacement formula, identity at V and the larger choice W(V). A reset through I and the attempted inverse i ∘ l both fail. It checks (22) and (23) separately for the type mark and the two probes. Substituting U for V in the displayed type mark fails. The method probe receives the entire free value. The input probe receives its indicated injection after the callback head.
+* In the actual unmarked map comparison each of A and B has one transfer and each callback crosses one gate. The leading callback has type U→A and crosses at V→A. The second has Z→B. The test uses identity of the recorded matches across branches. One return at V carries all 22 fresh operands of V. Another carries all 21 below A and comes from the recorded terminal on the route to U. There are 105 comparisons with earlier stops. The script gave 40 comparisons and 5,113 cached contractions.
+
+The experiments use the limits and command for [paths.py](#checks-for-joint-use-and-the-ordered-condition), with each script run separately. In developing the tests the first expected mark stopped at the outer W instead of traversing its input too. The comparison rejected it. The explicit structural operation now descends into that input. The probe test also has to supply **all** the fresh arguments of U to expose its head under η. These checks concern specific programs. No finite check proves the power, labeling or conversion arguments for arbitrary T.
+
+**What remains.** The construction is conditional on a finite closed one-map solution. It gives an equivalence of existence, not such a solution. It permits changing the carrier, and p ∘ e is itself a split through the smaller U. A viable minimality argument must say why a protected return cannot occur at a minimum carrier, or why all presentations can be changed to remove the relevant mechanism. The unrestricted exclusion of repeated calls, even with the whole-value test (20) and actual common returns, would already have to exclude (5).
