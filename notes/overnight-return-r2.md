@@ -1933,7 +1933,30 @@ for independent Y,g,p. Take d=R[F(S)] h where
     h[X] j r q [A] k = q[A] (λx:X.k (j x))                         for W
     h[X] j r q [A] k = q[A] (ΛB.λf:B→X.k[B] (λb:B.j (f b)))        for G.
 
-The equation and both η rules give d(C p)=p. Thus (63) suffices. Free type parameters in a proposed solution may first be specialized, for instance to O. For the **one-map** version (5) there is also the direct route (19), which splits W(U) through U. Only (19) and the first split immediately after it are needed for this corollary. The two full-law obstructions do not depend on that translation. No corresponding conclusion for the individual reader ∀B.B→S follows.
+The equation and both η rules give d(C p)=p. Thus (63) suffices. Free type parameters in a proposed solution may first be specialized, for instance to O. For the **one-map** version (5) there is also the following direct reduction. The two full-law obstructions do not depend on this translation. No corresponding conclusion for the individual reader ∀B.B→S follows.
+
+### A short route from the one-map equation
+
+Suppose c:∀X.(X→T)→T and d:T→G(T) satisfy
+
+    d (c[X] j) [Y] s =βη s[X] j
+
+at fresh independent X,Y,j:X→T,s:∀Z.(Z→T)→Y. This is the case relevant to the preservation question. The following simplification of (19) uses the permission to have an auxiliary o:O in (62). Neither the assumed maps nor the source law require that parameter.
+
+Use the [extra-argument translation](global-one-map.md#carry-an-extra-argument-through-1) with raw argument W(X). Leave variables and arrows unchanged in structure and put
+
+    (∀X.A)* = ∀X.W(X)→A*.
+
+Give every free type name X a companion m_X:W(X). Translate ΛX by also binding m_X. Translate an application at B by applying first at B* and then to m_B when B is a variable, or to o[W(B*)] when B is compound. Leave the newly inserted types and terms raw. Translate ordinary annotations and commute with the other term operations.
+
+This respects open raw conversion. Capture-avoiding type substitution commutes with the type translation by induction, since W is a fixed template. For terms, substitute B* and its indicated companion together. An operand equal to the substituted variable gets precisely the new companion. A compound operand stays compound and its default specializes to the new default. Induction under both kinds of fresh binder gives type β. Ordinary substitution is homomorphic, giving term β. Term η is preserved. At type η first contract the extra term η and then type η. Choosing o outside the original terms and freshening the companions throughout makes the calculation valid even with open intermediates.
+
+Set U=T*. Write W(j) v [A] k = v[A] (λx.k (j x)). Define
+
+    e v = c*[U] v id_U
+    l t = d* t [W(U)] (o[W(W(U))]) (ΛZ.λw:W(Z).λj:Z→U.W(j) w).
+
+The translated equation allows arbitrary companions at fresh X and Y. Now substitute X=U, m_X=v, j=id, Y=W(U), m_Y=o[W(W(U))] and the displayed handler for s. This gives l(e v)=W(id) v=v by both η rules, at an independent v:W(U). In particular the first companion is not forced to be the default when specializing the already translated open equation. This contradicts W(U) ≰ U directly. It explains why testing only a fixed type and a fixed first map before translation would miss the obstruction.
 
 ### Two orders and the word
 
@@ -1953,7 +1976,11 @@ Either exceeds w(S). Size, the maximum depth of a binder, and the number of visi
 
 Here are details of the traversal needed for (62). First consider ordinary syntax. Compare the composite with p by opening its spine at fresh type and term variables, one for each binder and domain in order. Expose the head at the terminal atom. It must be p with exactly those type arguments and with term arguments convertible to the fresh inputs. Choose any one of the term arguments and compare it with the corresponding fresh input the same way. Call each such head calculation a pass. One obtains any branch of the finite type U. The prefix through a given head is independent of which argument will be examined next.
 
-I use [normalization and the typed-endpoint comparison for raw conversion](../sources/child-transform.md#normal-forms). More explicitly, encode both applications by application and both binders by abstraction in the untyped calculus, dropping term annotations. Encode types by variables, a C D for arrows with codes C,D, and b (λX.c C a) for universals with body code C. Use distinct fresh free constants a,b,c. This respects the four conversions by substitution and freshness. The fixed final argument prevents η at a universal's own code binder. A neutral head at the end of a pass survives, and untyped βη confluence forces the stated head, arity and arguments. In particular a compound type code cannot be a fresh variable. At equal types this test recovers the indicated open identity. Normalize typed β first. For a neutral, the declaration and successive type inputs fix the kinds and domains of eliminations. For a binder the expected type fixes its kind and annotation. In a coded η contraction on a β-normal spine, the operand is exactly the bound variable. The preceding neutral cannot have a hidden use of that variable just in a term annotation. Its head declaration predates the binder, and its earlier arguments are checked at types fixed by that declaration and explicit type operands. Recursing into them fixes the annotations without that variable. Thus η shortens the typed term too. Equivalently use fresh applications at every expected binder before comparing neutral heads.
+I use [normalization and the typed-endpoint comparison for raw conversion](../sources/child-transform.md#normal-forms). More explicitly, encode both applications by application and both binders by abstraction in the untyped calculus, dropping term annotations. Encode types by variables, a C D for arrows with codes C,D, and b (λX.c C a) for universals with body code C. Use distinct fresh free constants a,b,c. This respects the four conversions by substitution and freshness. The fixed final argument prevents η at a universal's own code binder. A neutral head at the end of a pass survives, and untyped βη confluence forces the stated head, arity and arguments. In particular a compound type code cannot be a fresh variable. At equal types this comparison recovers the indicated open identity, as follows.
+
+Normalize typed β first. Its code is β-normal. At a neutral the declaration and successive explicit type operands fix the kinds and domains of eliminations. At a binder the expected type fixes the kind and annotation. So two such codes, when identical at one type and context, give the same β-normal term by induction. There is a related freshness fact. If a type name is absent from the code, the expected type and the declarations used by a β-normal term, it is absent from the term. At a binder use the fixed annotation and pass to the body after renaming. At a neutral read off each input type from the declaration and the preceding type operands, then apply the induction to its arguments. All free names of an explicit type operand are visible in its code.
+
+In a coded η contraction the operand is exactly the bound variable. At a term binder the application must be a term application, since a type code cannot be a term variable. At a type binder the application must be a type application, since a term cannot code to a bare type variable. The preceding part is neutral by β-normality. In the type case its declaration predates the binder and its type is fixed by that declaration and its own explicit type operands, which do not mention this name. The freshness fact therefore excludes any hidden use in an annotation. In the term case annotations cannot hide a term variable. Type codes themselves have no η redex. Thus each coded η contraction shortens the typed term too, preserving β-normality since the replacement is neutral. This suffices for comparing the typed endpoints of raw conversions and for identifying the contributing free occurrence.
 
 A consequence used twice below is that splitting occurrences of free term names and renaming free type names apart, when the new term is well typed and merges back to the old one, preserves a short answer that was a variable, up to the choice of its copy. Indeed merging free names creates no β redex and cannot create an η redex. Bound names stay fresh and merging cannot remove an occurrence of a bound name. So the new short answer is one copy. This applies to distinct free parameter copies of e,d, and later to separate occurrences in an argument. No comparison of closed observations is involved.
 
@@ -2034,6 +2061,8 @@ Continue the head calculation with these annotations. Give every frontier gate i
 * At ∀ the supplied operand A already satisfies its side's application rule. Introduce a fresh opaque atom on the opposite side with that side's label and assignment A, retaining A with all its current labels. Applying the source to that atom satisfies its own application rule. The two substitutions give the new instances of the written body. In particular the rule puts no uniformity condition on labels inside a compound received after the cut.
 * At the terminal use the two types of this exact assignment as before. For an old choice this works by (67), since an old free slot at a descendant is also free in the generating gate. For a new one, its two endpoint labels and its actual supplied type were fixed at creation. Its occurrences stay with those instances on copying. At vᵢ(uᵢ z), typing at the intervening opaque atom forces the same copy including the label. Its assigned type on return therefore agrees **in full**, so all pending private eliminations type check. This includes returning a type with quantifiers carrying different labels or returning a previously received atom. No color change is made by this cancellation.
 
+Keep the whole typed stack, including the intermediate type of each frame. Opening introduces only fresh keys and preserves all old frames. At cancellation the intervening atom fixes the key, so deleting the adjacent pair leaves both neighboring frame types unchanged. If Aᵢ contains an older tₖ, its copy in (67) is at q c(i). Its own assignment then uses q c(i)c(k). No equality c(i)=c(k) is required. This addresses the specific [independent stack check](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7740276863).
+
 Forgetting labels and the copy distinctions takes every step back to the original one. Conversely we can follow every indicated head step. An ordinary β redex is still a redex. A gate has the required pending eliminations. At a cancellation equality of the two opaque copies is forced by the intermediate type, as just checked. No new term head or elimination has been introduced. At the first required neutral of t the occurrence is the contributing f, since erasing bookkeeping while keeping split term names has that short answer. Thereafter use corresponding fresh inputs for each child. This continuation uses actual head evaluation, never an η contraction with an unchecked label.
 
 All the written universals of Δ at the root of t have label 1. At the declaration of the contributing f they all have label Q. Older exterior variables at both ends are bare or chains on bare atoms, so introduce no extra written universal. As we pass to children the two labels on their written parts exchange. Indeed each new actual exterior type operand at the required neutral erases to a fresh variable. It is again just a chain of atoms. Substituting it preserves the labels of every remaining written universal. The corresponding term variable was introduced with the other endpoint type.
@@ -2070,10 +2099,72 @@ Shorten the suffix to start at the pass of J′. All transfers of its members ar
 
 Projecting the activation paths to V preserves every strict directed descent. Collapse consecutive equal H's and compare words from the last index back. Before the first encountered repeated block comparisons are weakly favorable. At the last member of a repeated block the comparison is already strict, so losing another entry there cannot hurt. This proves w(U) ≤ w(V), also trivial for the empty chain. By (64) the proposed obstruction (63) follows.
 
-The combinatorial deduction is the one in [b5e7f4d, lines 115–132](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/notes/global-column-cuts.md#L115-L132), applied here to births and occurrences separately. The outstanding review question for this proof is whether the old-name assignment (67) lifts every continuation of the residual, especially across a compound return at a copied choice. It is a syntactic claim independent of that draft's games.
+The combinatorial deduction is the one in [b5e7f4d, lines 115–132](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/notes/global-column-cuts.md#L115-L132), applied here to births and occurrences separately. The critical claim for review is that the old-name assignment (67) lifts every continuation of the residual, especially across a compound return at a copied choice. It is independent of that draft's games. The [stack review](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7740276863) supports this specific step. It is not a review of the complete argument.
 
 ### Checking the size and depth controls against the word
 
 [weights.py](../experiments/overnight-return-r2/weights.py) checks (64), the individual reader, vacuous and shadowed binders and the earlier controls. The dynamic computation maximizes among chains **ending** at each group. My initial version on descendants missed choices of shorter chains. The corrected version also compares every chain directly when there are at most twelve groups. It freshens binders at every written occurrence, including reused subtrees.
 
 Run `python3.12 -B experiments/overnight-return-r2/weights.py`. There were 122 comparisons. For n=1,2,3,5,6 the word for the packet G(Tₙ) in (61) was (4,1,1,1,1), less than (6,4,1,1) for W, although its size eventually exceeds W. In the [fixed target control](#one-whole-carrier-choice-can-serve-arbitrarily-many-returns) the word for Gⁿ(I) has 2n+1 ones, always below (2) for the 26-node target. Its leading height remains one even as its depth increases. The reader on the 17-node U leaves (2) unchanged. These are finite consistency checks. They cannot verify the two tests at arbitrary terms.
+
+### Two active copies of a private choice
+
+Here is a control designed to break (67). It is a real split between different types. Use I=∀Z.Z→Z, U=W(I), J=I→I, and
+
+    M(X) = J→(J→X)→X
+    V    = ∀P.(I→P)→(P→I)→∀X.M(X)→(I→X)→X.
+
+For a:I→P, b:P→I abbreviate b ∘ a by r. Define
+
+    send(p,a,b,X,m,k) = m r (λh:J.p[X] (λz:I.k (r (h z))))
+    e p [P] a b [X] m k = send(p,a,b,X,m,k)
+    D_X = ∀Y.(X→X)→Y→Y
+    a_X w [Y] l = w[Y]                    b_X v [Y] = v[Y] id_X
+    d t [X] k = t[D_X] a_X b_X [X] (λj:J.λl:J→X.l j) k.
+
+First, b_X ∘ a_X=id on an arbitrary open I. Thus d(e p)[X] k reduces to p[X] (λz.k (r (r z))) with this identity for r. This gives p at the original type. At the head p the **first** r supplied to m has crossed two separate closed J gates. The other r is used in the outside region. Both still need the same initial choice of P. Its assignment contains X twice.
+
+Number the seven frontier occurrences in preorder at this cut. The term route uses just 1. Gates 2,3,6,7 refer to the same choice P and share a letter. The other three letters are separate. In the fresh Y calculation inside I, the transfers by generating gate are
+
+    1 2 3 4 5 6 7 5 4.
+
+This is in introduction order, so reverse if reading from the root. After the identifications the word reduces to the letter of 1 in either direction. There are actual matches at two different receiving labels for P, namely 1 (the empty word) and c(4)c(5). The second assignment must include the extra prefix. A closed variant replaces X→X by I and id_X by the polymorphic identity. Removing that prefix is rejected already by ordinary gate erasure in the open variant. In the closed one the ordinary erased types agree but the labeled terminal types fail. These are deliberate negative controls on the checker, with no change to the original split.
+
+For the [more demanding private type](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7740276863), insert a field N(X) just before M(X) and use
+
+    N(X) = ∀B.(I→B)→(B→I)→((I→B)→(B→I)→X)→X
+    e p [P] a b [X] n m k =
+      n[W(P)] (i_P ∘ a) (b ∘ l_P) (λa′ b′.send(p,a′,b′,X,m,k)).
+
+Here i_P x [A] h=h x and l_P t=t[P] id_P. At this field d supplies ΛB.λf g l.l f g. The same identity follows by l_P i_P=id. The new B is assigned ∀R.(t_P→R)→R with an **older opaque** t_P. Their frontier letters differ. The check sees two distinct active receiving labels for each of the two choices at the first cut. The actual list is
+
+    1 2 3 4 7 6 5 8 9 10 11 12 15 14 13 9 8.
+
+It again reduces to the letter of 1. This tests the two independent assignments in (67) even when one is hidden inside the other.
+
+For a separate test of **one written binder occurring twice on one list**, take M=∀Z.I→Z→Z, V=M→U and
+
+    e p h [X] k = p[X] (λz:I.k ((λn:M.ΛY.n[Y] (ΛB.n[B] z)) h))
+    d t = t (ΛZ.λs:I.s[Z]).
+
+The single h at the cut is copied only on demand. At the inner type operand the gate list is 1 2 2 2 2. Both the leading ∀Z of M and the ∀ of its input I occur twice from that single gate. The result at p is the open identity. Counting one visit per written universal would discard required actual transfers.
+
+### What was checked at the cuts
+
+[frontier_words.py](../experiments/overnight-return-r2/frontier_words.py) uses the existing [System F checker](../experiments/positive_encoding/check.py) for ordinary terms. It checks the free composite independently, takes a cut at each argument of the exposed heads using [paths.py](../experiments/overnight-return-r2/paths.py), constructs (66) and ordinary-type-checks the resulting term. Then it keeps the names for (67) and runs a separate head evaluator, comparing labeled types at applications and cancellations. At each later pass it compares the generating frontier occurrences of **all type choices in order** and of each required chain with the original traversal. It checks both ordered equalities. The comparison is at the level of those lists, without demanding the same fresh identifiers. The two evaluators share substitution and ordinary weak head reduction.
+
+Run `python3.12 -B experiments/overnight-return-r2/frontier_words.py MODE` separately for each mode. Limits per process are one CPU thread, 18 CPU seconds, 20,000 cached contractions, depth below 14 and 1,000 head iterations per pass. The counts include repeated continuations from different cuts. An interruption would be inconclusive.
+
+| Mode | Open splits | Cuts | Passes replayed | Earlier occurrences | Later lists | Cross-gate old returns | With private tail | Cached contractions |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| controls | 7 | 100 | 402 | 184 | 85 | 43 | 36 | 2,696 |
+| fixed | 4 | 22 | 76 | 22 | 34 | 24 | 24 | 8,510 |
+| challenge | 7 | 20 | 40 | 14 | 16 | 22 | 21 | 1,854 |
+
+* The controls include the ordinary and translated reader, joint use at two activations, the identity and the earlier dependent splits. For the short one-map reduction the test takes c[X] j=pack[X] j with **different** result carrier G(T) and decoder identity, giving a real split of W(T*) through G(T)*. Translating after fixing the type at T instead yields the default o[W(T*)] and fails on a free input.
+* The fixed runs use the earlier whole-target programs at Gⁿ(I) for n=0 through 3. Each time the target has 26 nodes. The extra layer height obstruction does not exclude these splits.
+* The challenge runs use the four cases above, including the closed variant, and the three [copied argument, later root and two private tail controls of b5e7f4d](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/notes/global-column-cuts.md#L225-L283). The extra root contributes a canceling pair, not an empty list. The two intentional faults both fail as indicated. None of these splits supplies the full G law.
+
+**Narrow Lean check.** [Exact stdin and results](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7740360647) for Lean 4.33.1, one thread. In an auxiliary de Bruijn presentation of labeled typing, `R2.preserve` and `R2.typeBeta` verify simultaneous type substitution under both binders and its type β instance, allowing arbitrary compounds and restricting bare variables by their labels. Both use `propext` and `Quot.sound`. The input uses total index environments. Its SHA-256 after reading it back is `94ce612e04b0b3b34a2e5786cdcf0217ce08351c218701d9e96b7c2b58f48b65`. This checks the additional typing condition. It gives no formal connection to the repository's raw syntax or proof that all actual traversals lift.
+
+**Status.** The proposed syntactic obstruction is an ordinary argument for independent review. The finite tests check particular derivations. The next decisive review is to reconstruct the lift from an arbitrary βη identity through a cut with surrounding private applications and check that *all* incoming types at a surviving head have the two stated endpoints. A counterexample would have to respect the old assignments by label, both η rules and the split at a fresh variable.
