@@ -3,6 +3,8 @@
 Reconstruct with [check.sh](../check.sh) outside this checkout.
 
 ````lean
+import Parameter
+import Shared
 import Boundary
 import Descent
 import Node
@@ -81,5 +83,12 @@ import CheckTree
 #print axioms Cut17.Numbered.Shadow.Exercise.failRule
 #print axioms Cut17.Numbered.Shadow.Exercise.selfControl
 #print axioms Cut17.Numbered.Shadow.Exercise.reverse
+#print axioms Cut17.Numbered.Shadow.Parameter.noParameter
+#print axioms Cut17.Numbered.Shadow.Parameter.noSharedLaw
+#print axioms Cut17.Numbered.Shadow.Parameter.bothTyped
+#check Cut17.Numbered.Shadow.Parameter.noParameter
+#check Cut17.Numbered.Shadow.Parameter.noSharedLaw
+#print axioms Cut17.Numbered.Shadow.Parameter.peel
+#print axioms Cut17.Numbered.Shadow.Parameter.identityOK
 
 ````
