@@ -242,24 +242,49 @@ the same later fresh atom at the respective endpoint colors.
   this replay. Matched pairs at compounds also disappear, leaving the
   ordinary arguments beyond them in place.
 
-Thus no opaque variables or terminal operations are needed in this
-replay. Erasing colors, copies and gates gives the same head calculation
-including the order of gate demands. In detail, forget terminal
-operations and expand assignments in the original execution, leaving
-the gate boundaries. A public opening still consumes the written spine.
-At ∀ it now sends the actual operand, and at an arrow it builds the
-same reversed child. Terminal operations disappear and β steps commute
-with erasure. These are exactly the replay steps after forgetting bits.
-A gate under a binder is still a copy of a previously supplied argument.
-This gives the correspondence by induction up to each next neutral.
+### Comparing the two executions
 
-For clarity, track the list of transfers on a later name by appending
-the current choice to its list only at a bare public transmission.
-All private substitutions preserve lists. At a compound transmission
-keep every list **inside** the type unchanged. This is exactly expansion
-of an original tᵢ with its index appended if and only if its assignment
-expands to a bare later variable. Induction therefore gives the original
-P_Y at the required operand, even across a copied private return.
+Give each newly formed gate a number. Copying preserves the number,
+the written type and the earlier choices. A new opening allocates new
+choices and child numbers. Number the free term occurrences at the cut
+in the same way in both copies of the term, before forgetting the
+colors. Substitution can copy these names. Distinguishing the occurrences
+does not affect a β step.
+
+Compare the two calculations by the following projection. Keep all
+gates, their written types and slots, both sorts of binder and application,
+and the ordinary stack. Drop term binder annotations and terminal
+conversions. In **type operands only**, keep just one of these values.
+
+* A bound variable keeps its binder index.
+* A bare exterior variable introduced after the cut keeps its name and
+  transfer list, initially empty.
+* Everything else, including an entire compound, gives one inert symbol.
+
+Use one table on the whole finite branch. Reserve indices below B for
+all exterior names, including old copies. Number reception tᵢ by B+i.
+Give it the entry for Aᵢ, appending i only to a tracked bare name.
+This is well defined in creation order. In replay record the same
+append at a bare transmission. Use B+i as an alias for the name with
+its extended list, even if the bit did not change. The alias does not
+enter type equality, which uses only the name and bit. Retain all
+these labels at the next pass. No change of table is needed.
+
+The initial projections coincide since the old expansions can contain
+no later name. Both β steps commute with projection. In particular a
+type substitution can replace a bare bound variable by the supplied
+entry, but a compound remains compound. A term of type Y→Y can return
+a term of type Y. That operation cannot project a type operand Y out
+of Y→Y. The application giving the term result stays on the stack.
+
+Opening the same written gate consumes the same prefix in both runs,
+allocates the same numbers and leaves the same projected tail. Thus
+each next projected step is determined. Conversely replay can take it
+by the typing argument above. This proves coincidence up to the
+neutral, including the contributing occurrence, every transfer list
+and the projected arguments. Repeat on the selected argument with
+corresponding fresh inputs. In particular this gives the original P_Y
+even across a copied private return.
 
 At the first surviving head the contributing occurrence of f has
 color Q as before. The written universals of Δ have bit 0 on the
@@ -353,18 +378,31 @@ contractions and 20,000 steps per pass. Exhaustion is inconclusive.
   One hidden choice is Z(P(A)) for P(A)=∀Y.Y→A inside a method
   ∀T.(T→T→T)→T→T. Its T has no written link to A. Another method
   receives the private type in the example above. Each pass compares
-  both endpoint types to its domain in U. There are 895 openings with
-  at least two quantifiers and no arrow, including repeated tests.
+  both endpoint types to its domain in U.
   The negative controls reject a changed compound and an elimination
   at an atom. In separate runs changing the private binder bit on
   transmission, omitting a gate link or skipping a bare transfer each
   failed on the private type example.
 * The small set checks identity and T ≤ Z(T) on all 707 closed types
-  through eight nodes. Together the 1,424 open equations give 6,353
-  full component tests and 3,296 later lists. Separately I ran the same
+  through eight nodes. Five specific splits also give 75 combinations
+  by arrows and continuations. Three controls forward a compound at
+  a bare private X in (ΛX.h[Y][X])[T], with T=I, Y→Y or Z(Z(Y)).
+  The 1,502 open equations give 8,071 full component tests and 5,155
+  later lists, with 898 openings having at least two quantifiers
+  and no arrow. Separately I ran the same
   evaluator on the 18 [6f0fc5e inputs](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/6f0fc5eee2becfe4145c8df9087e90dc227a7442/experiments/overnight-return-r2/frontier_words.py)
   from controls, fixed and challenge. All 280 component tests and 204
   later lists passed. The counts include replays from different cuts.
+* A separate evaluator saves closures instead of substituting terms.
+  It compares the head, gate numbers, written types, visible slots,
+  type supplies and lists. Its type environments contain only an inert
+  symbol or a name fresh in the current pass with its list. This suffices
+  for the lists checked since all their choices are in that pass. It
+  matched 15,164 passes with 22,408 gate demands, plus 1,030 passes
+  with 2,662 demands on the additional inputs. Dropping the captured
+  environment failed on the delayed example. Sending a name inside
+  a compound, losing a gate number or reusing a choice number each
+  failed on the private type example.
 * [Lean 4.33.1 source test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741467016) using the
   [existing specialization method](../formal/FrontierResearch/CarrierAmplification/Full.lean).
   At every closed n, `Continuation.split` derives
@@ -381,9 +419,19 @@ contractions and 20,000 steps per pass. Exhaustion is inconclusive.
   operations and full agreement for a nonempty remainder. Dependencies
   are propext and Quot.sound. An initial proof attempt needed explicit
   reduction of two function applications before splitting on the slot.
+* [Exact input for the comparison](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741954055) via the
+  same command. SamePass.fromHistory justifies the table for scoped
+  operands. SamePass.same proves equality of entire projected runs.
+  SamePass.replay constructs a conversion-free run with unchanged
+  inert operands given a finite run to a variable and an ordinary
+  starting stack with equal initial projection under the same table.
+  Both β steps use de Bruijn substitution. The three proofs use
+  propext and Quot.sound. The first attempts needed the reverse
+  equality at a step and explicit cases for different pending frames.
 
-This is an ordinary proof for review. The tests do not certify it.
-The construction of both executions on arbitrary terms and the height
-comparison above are mathematical arguments. The main
-independent check to repeat is the correspondence of the two executions
-when a private compound returns through several copies.
+This is an ordinary proof for review. The comparison test concerns
+raw steps of one pass. It does not derive the required typed executions
+from arbitrary programs. The link between the two machines and the
+height comparison remain mathematical arguments. The next check is
+that every ordinary typed input yields the first recorded run, with
+all pending terminal conversions in the specified positions.

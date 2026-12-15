@@ -59,6 +59,7 @@ class Gate:
     src: tuple
     dst: tuple
     slots: dict
+    key: int
     left: int | None = None
     right: int | None = None
 
@@ -91,9 +92,10 @@ def transfer(choices, a):
     return a, path[::-1]
 
 
-def demand(g, stack, choices, faces, painted):
+def demand(g, stack, choices, faces, painted, audit):
     # The whole public spine opens at once. Slots name only *written* choices.
     src, dst, d = g.src, g.dst, g.written
+    audit.append(('open', (g.key, g.written, g.slots)))
     ensure(f.free(d) == g.slots.keys(), 'wrong written slots')
     if g.slots:
         ensure(set(g.slots.values()) in faces, 'missing gate at creation')
@@ -105,6 +107,7 @@ def demand(g, stack, choices, faces, painted):
         if d[0] == 'all':
             ensure(op == 'at', 'missing type argument')
             legal(dst, u)
+            audit.append(('send', u))
             i = 'p' + str(len(choices))
             slots[d[1]] = i
             if painted:
@@ -125,7 +128,7 @@ def demand(g, stack, choices, faces, painted):
             ensure(op == 'app', 'missing term argument')
             fixed = {x: slots[x] for x in f.free(d[1])}
             faces.append(set(fixed.values()))
-            child = Gate(d[1], dst[1], src[1], fixed, g.right, g.left)
+            child = Gate(d[1], dst[1], src[1], fixed, len(faces), g.right, g.left)
             args.append(('app', ('gate', child, u)))
             src, dst = src[2], dst[2]
         d = d[2]
@@ -172,7 +175,7 @@ def stack_type(t, stack, env, choices):
     ensure(ty[0] == 'T', 'pass at a non-atom')
 
 
-def head(t, stack, choices, faces, painted, env):
+def head(t, stack, choices, faces, painted, env, audit):
     for _ in range(20000):
         stack_type(t, stack, env, choices)
         counts['typed steps'] += 1
@@ -186,7 +189,7 @@ def head(t, stack, choices, faces, painted, env):
             stack.append((op, v[0]))
             t = a
         elif op == 'gate':
-            demand(a, stack, choices, faces, painted)
+            demand(a, stack, choices, faces, painted, audit)
             t = v[0]
         else:
             kind, u = stack.pop()
@@ -220,7 +223,7 @@ def decorate(t, env, choices, marked, old, earlier):
             ensure(not flips or set(a.slots.values()) - earlier <= marked, 'mixed gate')
             r = q ^ bool(flips)
             left, right = go(a.src, r), go(a.dst, q)
-            gate = Gate(a.written, left, right, a.slots, r, q)
+            gate = Gate(a.written, left, right, a.slots, a.key, r, q)
             return op, gate, go(rest[0], r)
         if op in ('gen', 'all'):
             return op, (a, label), go(rest[0], q)
@@ -271,20 +274,97 @@ def domains(t, depth):
         index += 1
 
 
+def skeleton(term, requests, next_id, born):
+    # Independent closure evaluator. Leave annotations unread. Only a bare
+    # bound variable can transmit a fresh name of this pass. Every old free
+    # name and every compound maps to None. Keep the gate's birth address.
+    t, env, pending, log = term, {}, requests[::-1], []
+    fresh = {x[0] for k, x in requests if k == 'at'}
+    for _ in range(20000):
+        op, a, *v = t
+        if op == 'v':
+            if ('v', a) not in env:
+                return a, [z for k, z in pending[::-1] if k == 'at'], log
+            t, env = env['v', a]
+        elif op in ('gen', 'lam'):
+            k, u = pending.pop()
+            ensure((op, k) in [('gen', 'at'), ('lam', 'app')], 'skeleton beta')
+            if k == 'at' and u is not None:
+                ensure(len(u) == 2 and u[0] in fresh, 'unprojected type in closure')
+            t, env = v[-1], env | {('T' if op == 'gen' else 'v', a): u}
+        elif op == 'app':
+            pending.append(('app', (v[0], env)))
+            t = a
+        elif op == 'at':
+            u = v[0]
+            pending.append(('at', env.get(u) if u[0] == 'T' else None))
+            t = a
+        else:
+            if op == 'gate':
+                key, d, names = a.key, a.written, a.slots
+                t, env = v[0], {}
+            else:
+                ensure(op == 'delayed', 'unknown instruction')
+                key, d, names = a
+                t, env = v[0]
+            log.append(('open', (key, d, names)))
+            slots = names.copy()
+            args = []
+            while d[0] != 'T':
+                k, x = pending.pop()
+                if d[0] == 'all':
+                    ensure(k == 'at', 'skeleton type supply')
+                    log.append(('send', x))
+                    slots[d[1]] = 'p' + str(next_id)
+                    if x is not None:
+                        x = x[0], x[1] + (slots[d[1]],)
+                    next_id += 1
+                else:
+                    ensure(k == 'app', 'skeleton term supply')
+                    born += 1
+                    visible = {v: slots[v] for v in f.free(d[1])}
+                    x = ('delayed', (born, d[1], visible), x), {}
+                args.append((k, x))
+                d = d[2]
+            pending.extend(reversed(args))
+    raise TimeoutError('UNKNOWN: skeleton exceeded 20000 steps')
+
+
+def observe(u, choices, painted, fresh):
+    if not painted:
+        v, path = transfer(choices, u)
+        return (v[1], tuple(path)) if v[0] == 'T' and v[1] in fresh else None
+    if u[0] == 'T' and u[1][0] in fresh:
+        return u[1][0], u[1][2]
+    return None
+
+
 def open_pass(term, env, depth, choices, faces, painted):
     ty = infer(term, env)
-    args = []
+    args, requests, audit, fresh = [], [], [], set()
     while ty[0] != 'T':
         k = 'e%d.%d' % (depth, len(args))
         if ty[0] == 'all':
             u = 'T', (k, bit(ty[1]), ()) if painted else k
+            fresh.add(k)
+            requests.append(('at', (k, ())))
             args.append(('at', u))
             ty = sub(ty[2], ty[1], u)
         else:
             env[k] = ty[1]
+            requests.append(('app', (('v', k), {})))
             args.append(('app', ('v', k)))
             ty = ty[2]
-    n, actual = head(term, args[::-1], choices, faces, painted, env)
+    shadow = skeleton(term, requests, len(choices), len(faces))
+    n, actual = head(term, args[::-1], choices, faces, painted, env, audit)
+
+    def tag(u):
+        return observe(u, choices, painted, fresh)
+
+    log = [(k, tag(u) if k == 'send' else u) for k, u in audit]
+    ensure(shadow == (n, [tag(u) for k, u in actual if k == 'at'], log), 'projection mismatch')
+    counts['projected passes'] += 1
+    counts['demands'] += sum(k == 'open' for k, _ in log)
     ty = env[n]
     paths, children = {}, []
     for (op, x), (kind, a) in zip(args, actual, strict=True):
@@ -303,7 +383,7 @@ def open_pass(term, env, depth, choices, faces, painted):
             equal(infer(a, env), ty[1])
             children.append((a, x[1]))
             ty = ty[2]
-    return n, paths, children
+    return n, paths, children, log
 
 
 @dataclass
@@ -313,13 +393,15 @@ class Trace:
     size: int
     faces: list
     children: list
+    log: list
 
 
 def replay(term, wanted, ctx, depth, bits, faces, base, q, root=0):
     equal(exterior(infer(term, ctx), bits, root), base.outside)
     equal(exterior(ctx[wanted], bits, root ^ q), base.outside)
     ctx, bits, faces = ctx.copy(), bits.copy(), faces.copy()
-    n, paths, children = open_pass(term, ctx, depth, bits, faces, True)
+    n, paths, children, log = open_pass(term, ctx, depth, bits, faces, True)
+    ensure(base.log == log, 'different demands')
     ensure(n == wanted and len(bits) == base.size and faces == base.faces, 'different replay')
     for face in faces:
         ensure(len({bits[i] for i in face}) <= 1, 'component changed color')
@@ -340,7 +422,7 @@ def inspect(term, goal, env, choices, faces, paths, starts, outside):
     env, choices, faces = env.copy(), choices.copy(), faces.copy()
     depth = len(starts)
     starts = starts + [(set(choices), set(paths))]
-    n, now, children = open_pass(term, env, depth, choices, faces, False)
+    n, now, children, log = open_pass(term, env, depth, choices, faces, False)
     ensure(n == goal, 'wrong neutral head')
     paths = paths | now
     subtrees = []
@@ -373,14 +455,14 @@ def inspect(term, goal, env, choices, faces, paths, starts, outside):
                     bits = {i: int(i in group) for i in choices}
                     replay(raw, answer[1], ctx, depth+1, bits, faces, trace, q)
                     counts['cuts'] += 1
-    return Trace(outside, now, len(choices), faces, subtrees)
+    return Trace(outside, now, len(choices), faces, subtrees, log)
 
 
 def check(name, u, v, enc, dec):
     p = 'v', 'input'
     f.check(name, call(dec, call(enc, p)), p, u, ctx={'input': u, 'o': O})
     ensure(profile(u)[1] <= profile(v)[1], 'type order')
-    start = 'gate', Gate(v, v, v, {}), call(enc, p)
+    start = 'gate', Gate(v, v, v, {}, 0), call(enc, p)
     inspect(call(dec, start), 'input', {'input': u, 'o': O}, {}, [], {}, [], u)
 
 
@@ -415,7 +497,7 @@ def delayed():
     enc = lam(source, lambda p: gen(lambda a: lam(m(a), lambda run:
         lam(k(a), lambda arg: send(p, a, run, arg)))))
     dec = lam(public, lambda h: gen(lambda a: lam(k(a), lambda g: decoder(h, a, g))))
-    check('delayed', source, public, enc, dec)
+    return ('delayed', source, public, enc, dec)
 
 
 def multiple():
@@ -434,7 +516,7 @@ def multiple():
 
     enc = lam(source, lambda p: gen(lambda a: lam(r(a), lambda run: at(p, a, use(a, run)))))
     dec = lam(target, lambda h: gen(lambda a: lam(P(a), lambda k: at(h, a, test(a, k)))))
-    check('three transfers', source, target, enc, dec)
+    return ('three transfers', source, target, enc, dec)
 
 
 def roots():
@@ -462,7 +544,7 @@ def roots():
         extract = gen(lambda c: f.const(arr(c, u), lam(arr(u, c), lambda t:
             lam(u, lambda q: call(t, change(q))))))
         return at(h, u, extract, i)
-    check('two roots', u, v, enc, lam(v, body))
+    return ('two roots', u, v, enc, lam(v, body))
 
 
 def hidden():
@@ -483,7 +565,7 @@ def hidden():
         lambda k: at(p, a, gen(lambda y: lam(y, lambda w: use(a, run, k, y, w))))))))
     dec = lam(target, lambda h: gen(lambda a: lam(P(a), lambda k:
         at(h, a, gen(lambda t: f.const(arr(a, a), f.identity(t))), k))))
-    check('hidden Y in private compound', source, target, enc, dec)
+    return ('hidden Y in private compound', source, target, enc, dec)
 
 
 def detached():
@@ -507,7 +589,41 @@ def detached():
         lam(P(a), lambda k: send(p, a, run, k)))))
     dup = gen(lambda t: lam(arr(t, t, t), lambda op: lam(t, lambda x: call(op, x, x))))
     dec = lam(target, lambda h: gen(lambda a: lam(P(a), lambda k: at(h, a, dup, k))))
-    check('detached method', source, target, enc, dec)
+    return ('detached method', source, target, enc, dec)
+
+
+def mixed(cases):
+    # Build splits with both directions in one domain, then add a
+    # continuation either around the whole arrow or around each endpoint.
+    def arrow(left, right):
+        _, u, v, e, d = left
+        _, w, zt, a, b = right
+        enc = lam(arr(u, w), lambda t: lam(v, lambda x: call(a, call(t, call(d, x)))))
+        dec = lam(arr(v, zt), lambda t: lam(u, lambda x: call(b, call(t, call(e, x)))))
+        return 'arrow', arr(u, w), arr(v, zt), enc, dec
+
+    def box(case):
+        _, u, v, e, d = case
+        def use(x, y, g):
+            return lam(z(x), lambda t: gen(lambda a: lam(arr(y, a), lambda k:
+                at(t, a, lam(x, lambda b: call(k, call(g, b)))))))
+        return 'boxed', z(u), z(v), use(u, v, e), use(v, u, d)
+
+    for left in cases:
+        for right in cases:
+            both = arrow(left, right)
+            check(*both)
+            check(*box(both))
+            check(*arrow(box(left), box(right)))
+
+    # X is a bare operand syntactically. Its private argument is a
+    # compound, so the forwarded X must produce an inert entry.
+    target = all_t(lambda a: all_t(lambda _: a))
+    enc = lam(O, lambda p: gen(lambda a: gen(lambda _: at(p, a))))
+    for operand in (lambda _: I, lambda y: arr(y, y), lambda y: z(z(y))):
+        dec = lam(target, lambda h: gen(lambda y:
+            at(gen(lambda x: at(at(h, y), x)), operand(y))))
+        check('forwarded compound', O, target, enc, dec)
 
 
 def small_splits():
@@ -528,9 +644,9 @@ def reject_unshared():
 
     for name, a, b in [('recolored compound', identity_at(1), identity_at(0)),
                        ('application at an atom', ('T', ('Y', 1, ())), ('T', ('Y', 0, ())))]:
-        gate = Gate(('T', 0), a, b, {0: 'p0'}, 1, 0)
+        gate = Gate(('T', 0), a, b, {0: 'p0'}, 0, 1, 0)
         try:
-            demand(gate, [('at', ('T', ('Y', 0, ())))], {'p0': 1}, [{'p0'}], True)
+            demand(gate, [('at', ('T', ('Y', 0, ())))], {'p0': 1}, [{'p0'}], True, [])
         except ValueError as ex:
             ensure(str(ex) == 'non-atomic terminal change or waiting elimination', 'wrong rejection')
         else:
@@ -542,11 +658,9 @@ if __name__ == '__main__':
     v = all_t(lambda x: all_t(lambda y: arr(arr(y, x), P(y), x)))
     for t in (O, I, v, z(z(v))):
         check('identity', t, t, f.identity(t), f.identity(t))
-    detached()
-    hidden()
-    multiple()
-    roots()
-    delayed()
+    cases = [detached(), hidden(), multiple(), roots(), delayed()]
+    for case in cases:
+        check(*case)
     check('Joint', P(N), N, C, D)
     reject_unshared()
     for case in ('long', 'private tails', 'cancellations', 'shared compounds', 'suffix'):
@@ -558,4 +672,9 @@ if __name__ == '__main__':
     ensure(f.checks - before == 1424, 'unexpected case count')
     ensure(counts['quantifier only'] > 0, 'no quantifier-only gate')
     print('Small splits', counts)
+    counts.clear()
+    with redirect_stdout(StringIO()):
+        mixed(cases)
+    ensure(f.checks - before == 1502, 'missing composed case')
+    print('Compositions and forwarded compounds', counts)
     print('Open equations', f.checks - before, 'cached contractions', f.steps)
