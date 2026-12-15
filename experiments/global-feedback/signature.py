@@ -370,6 +370,26 @@ def survives(t, point=True, wrong=False):
     return False
 
 
+def direct_name():
+    # The name observer takes a type alone. The point observer also needs a value.
+    t, b, r = ('T', 't'), ('T', 'b'), ('T', 'r')
+    c, d, name = ('v', 'c'), ('v', 'd'), ('v', 'name')
+    inputs = {c: all_t(lambda x: arr(arr(x, t), t)), d: arr(t, layer(t)),
+              name: all_t(lambda _: r)}
+    h = gen(lambda z: f.const(arr(z, t), at(name, z)))
+    checked(h, all_t(lambda z: arr(arr(z, t), r)), [r, t], {name: inputs[name]})
+    j = f.const(b, at(c, O, abort(t)))
+    lhs = at(call(d, at(c, b, j)), r, h)
+    rhs = at(h, b, j)
+    # The one-map equation is a hypothesis. Only check its instance and RHS.
+    checked(lhs, r, [r, t, b], inputs)
+    checked(rhs, r, [r, t, b], inputs)
+    ensure(same(rhs, at(name, b)) and not same(rhs, at(name, I)), 'name handler')
+    point = ('v', 'point')
+    checked(at(point, b), arr(b, r), [b, r], {point: all_t(lambda z: arr(z, r))})
+    print('PASS type-only handler returns R, point handler returns b→R')
+
+
 def necessary():
     target = layer(E)
     # A correct split whose private terminal must be assigned a preimage.
@@ -419,4 +439,5 @@ if __name__ == '__main__':
     coalgebra()
     table_point()
     print('PASS free point packages in the table and coalgebra, literal point readback')
+    direct_name()
     necessary()

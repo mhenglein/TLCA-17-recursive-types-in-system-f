@@ -211,9 +211,8 @@ the **fresh** binders of that path and normalize at B. A j head is
 impossible. An argument of type X would yield a closed O by setting
 X=O, j to abort, substituting σ₀ for the binders and taking Y=I,
 s constantly identity. So the head must be an initial k. Its type K
-must end in B or a private Z. With no initial k a split is already
-impossible. A different initial atom could not be
-eliminated to B.
+must end in B or a private Z. A different initial atom could not be
+eliminated to B. With no initial k the required head is absent.
 
 Now substitute σ₀, X=a and j constantly v. By the typing lemma all
 of σ passes in order at the Y,s interpretation, with each initial
@@ -253,12 +252,19 @@ The necessary condition is unchanged except that the sufficient
 grammar for fullness now uses only full variables, arrows with full
 result and closed prenex types. Drop L and G from it.
 
-Indeed omit literal b altogether, keep a full only, drop y and use
-u:∀H.R in Δ. The prenex argument is unchanged. Take the subset at
-R of classes u[J] with J≠b, so u passes. A solution c,d supplies
-a closed t₀ = c[O] (λo.o[T]). Set v = c[b] (λ_.t₀). If v passed T,
-the closed decoder applied to v at R and the passing handler
-ΛZ.λg.u[Z] would give a passing answer. It gives u[b] by the law.
+Omit literal b altogether, keep a full only and use this new context
+over b,a,R,Y. The observer ℓ takes a type argument alone.
+
+    x:a        ℓ:∀H.R        s:∀Z.(Z→T)→Y
+    h = ΛZ.λg:Z→T.ℓ[Z]       h : ∀Z.(Z→T)→R.
+
+The prenex argument is unchanged. Take the subset at R of classes
+ℓ[J] with J≠b. Both ℓ and h pass. A solution c,d supplies a closed
+t₀ = c[O] (λo.o[T]). Set v = c[b] (λ_.t₀). If v passed T, the
+closed decoder applied to v at R,h would give a passing answer. Yet
+
+    d v[R] h = h[b] (λ_.t₀) = ℓ[b].
+
 Thus v fails. As before take the subset at Y of all classes s[J] f
 for allowed J≠a, plus s[a] f when f sends every Δ-term at a into the
 interpretation of T. Then s passes but s[a] (λx.v) fails. No typing
@@ -295,7 +301,9 @@ The [probe](../experiments/global-feedback/signature.py) checks the
 two-sort grammar through four nodes (4 refutable and 20 inhabited
 types), Gⁿ(L) through n=8, and four failures with the wrong table
 index. It checks the fixed pair through n=6, failure at G(N), and
-both E splits on free variables and the literal point.
+both E splits on free variables and the literal point. It typechecks
+the direct test at an abstract T and normalizes the right side of
+the assumed law, keeping c,d opaque.
 
 The private terminal exception matters. For V=G(E) take
 
