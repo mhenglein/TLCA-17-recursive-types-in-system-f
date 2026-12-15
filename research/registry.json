@@ -6102,6 +6102,50 @@
       "reviews": [
         "reviews/church-depth.md"
       ]
+    },
+    {
+      "id": "A154",
+      "title": "Track the same argument through a copied polymorphic value",
+      "status": "active",
+      "path": "research/approaches/A154.md",
+      "owner": "17-AV",
+      "next_step": "Audit the end-to-end word argument against the source before any publication decision.",
+      "depends_on": [
+        "A001"
+      ],
+      "evidence": [
+        "notes/direct-word-proof.md",
+        "notes/trace-replay-117.md",
+        "results/word-transfer.md"
+      ],
+      "reviews": [
+        "reviews/word-transfer.md"
+      ]
+    },
+    {
+      "id": "C154",
+      "title": "No open recovery of a continuation through its argument type",
+      "status": "supported",
+      "path": "research/claims/C154.md",
+      "owner": "17-AV",
+      "next_step": "Resolve independent reading objections and compare the exact result with the source convention.",
+      "depends_on": [
+        "A154"
+      ],
+      "evidence": [
+        "notes/direct-word-proof.md",
+        "sources/word-transfer.md",
+        "experiments/trace-replay-117/standalone/Printed.md",
+        "experiments/trace-replay-117/standalone/OpenTarget.md",
+        "experiments/trace-replay-117/standalone/RuleTyping.md",
+        "experiments/trace-replay-117/standalone/assemble.py",
+        "experiments/trace-replay-117/standalone/Audit.md",
+        "experiments/trace-replay-117/standalone/axioms.txt",
+        "results/word-transfer.md"
+      ],
+      "reviews": [
+        "reviews/word-transfer.md"
+      ]
     }
   ]
 }

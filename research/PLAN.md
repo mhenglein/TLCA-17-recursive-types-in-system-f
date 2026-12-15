@@ -1,12 +1,16 @@
 # Research plan
 
+## Current review · 15 December 2026
+
+[A154](approaches/A154.md) checks one obstruction across all finite carriers. [C154](claims/C154.md) states the exact claim. Review the [written argument](../notes/direct-word-proof.md) before the [Lean statements](../experiments/trace-replay-117/standalone/Printed.md), compare the [source rule](../sources/word-transfer.md) and rerun the [portable check](../results/word-transfer.md). The former conditional draft and the strictly positive reader question are separate. Keep the [exploration and publication rules](../AGENTS.md) in effect. The paper instructions below apply when publication resumes.
+
 ## Working paper and verification
 
 For this and every subsequent paper update, publish the [editable LaTeX](../paper/one-test.tex) with all local dependencies and its [compiled PDF](../output/pdf/one-test.pdf) together on public main. Keep direct links and the [build command](../README.md#build-the-working-paper) in the README. Use a standalone A4 article in 11 pt Latin Modern with 3 cm margins, numbered theorems, proofs, equations, references and a separate Lean verification section. Preserve the complete argument, credits, qualifications, section and theorem numbers, link destinations and public PDF path. Keep established results separate from conjectures, counterexamples to methods and open cases.
 
 Use a bounded clean-source build, inspect the rendered pages and links, and verify the exact public source, PDF, branch and commit on GitHub. Record the evidence before marking publication complete. Apply this to every current paper, even when the problem remains open. [Issue 40](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/40) records the initial check. [Issue 51](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/51) records the change from the report layout to the article.
 
-## Current question
+## Earlier questions
 
 The [short article](../paper/open-retractions.tex) and its [PDF](../output/pdf/open-retractions.pdf) have the same publication requirements as the detailed article. The [joint carrier paper](../paper/joint-carrier.tex) and [PDF](../output/pdf/joint-carrier.pdf) follow the same rules. Check all three at each release.
 

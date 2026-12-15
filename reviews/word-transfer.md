@@ -1,0 +1,34 @@
+# Review of the word-transfer argument
+
+15 December 2026 · [Question](../research/problem.md) · [Statement](../research/claims/C154.md) · [Proof](../notes/direct-word-proof.md) · [Checks](../results/word-transfer.md)
+
+These are project checks, including read-only AI reviews. They are distinct from an external human review or acceptance. We use the historical [source convention](../sources/word-transfer.md). The relevant issue is whether the stronger open left-inverse test fails at one permitted body for **every** finite carrier.
+
+## Reconstructing the proof
+
+The [old review input](../experiments/trace-replay-117/paper/TLCA17.pdf) and [repairs](../experiments/trace-replay-117/Review.md) retain their original scope. Two early readers identified no explicit counterexample. They also did not certify the missing premise. In particular, counting a change of gate stamp without a path and treating a compound supplied to a universal as a single extra edge were insufficient. [The original bridge](../experiments/trace-replay-117/cert/Bridge.md) really does assume TraceChains. No theorem asserting that interface is used here.
+
+The [new argument at 4150222](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/41502222d7c0e15e23082a74a33f4eb4b7bcdd5d/notes/direct-word-proof.md) uses paths of **witnessed** lengths. A fresh reader can begin with the original [problem](https://tlca.di.unito.it/opltlca/problem17.pdf) and the mathematical note alone. The [additional statements at daf0966](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/daf09667dff0e3d6b67a2ea38f0f6a285228c09c/experiments/trace-replay-117/standalone/Printed.md) are a separate check against the printed hypotheses.
+
+## Independent objections and resolutions
+
+| Check | Objection and disposition |
+| --- | --- |
+| Source | A read-only scope reviewer compared the thesis and the archived 1999 text with [92963d9](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/92963d9203e7d84acc0152be6a7332f9d7d183dd). The two domains are allowed. A proof at a fixed strictly positive reader would be a different test. I corrected the reviewer’s shorthand in the readback. The step is instantiated at S, while the recursive call is at Y. See [the original Lean law](../formal/FrontierResearch/Algebra/Law.lean#L10-L20) and [both typings](../experiments/trace-replay-117/standalone/RuleTyping.md). |
+| Interpretation | A polymorphic operator in a common finite context is available before Y, g and p. Unrelated operators chosen after specializing Y are not the historical constant. A translation between extensions can change the body. The direct reduction needs no such translation. |
+| Ordinary head | A separate reader checked that a bare type argument, including a vacuous one, is forced. The informal proof uses confluence on the coded terms. [Observation](../experiments/trace-replay-117/cert/Observation.md) uses finite observations of raw conversion. This is a necessary test, with no premise asserting completeness of a model. |
+| Copies | A reader questioned whether returning an equal stack suffices. [AllPasses](../experiments/trace-replay-117/standalone/AllPasses.md) decorates the recorded execution itself. Each selected child is indexed by an actual argument there. Stamps and births are local to a branch. A second reviewer found no need for globally fresh numbers on different siblings. |
+| Private compounds | A reader tried A = ∀Z.(X→Y)→Z and ((id[A] k)[C]) h. The two old choices can be used together by code. A gate written as a variable stops before the private arrows. [Compounds](../experiments/trace-replay-117/standalone/Compounds.md) checks the example and the general invariant for variable gates. The reader found no counterexample to the formal distinction. |
+| Earlier receptions | The whole-prefix side proof does not suffice at a suffix. The [second typing](../experiments/trace-replay-117/cert/Shadow.md) constrains an actual operand only if it expands to a bare future name. Older frozen operands contain no name introduced after their physical cut. Neither arbitrary deletion nor uniform marking of all old references follows. |
+| Strict gain | An independent reader requested a retained root through skipped children. [Paint](../experiments/trace-replay-117/cert/Paint.md) tracks its old position. [Projection](../experiments/trace-replay-117/cert/Projection.md) supplies the directed descent. [Descent](../experiments/trace-replay-117/cert/Descent.md) compares the inner letters first. Reuse at the parent forces a strict gain that wins against any remaining suffix. |
+
+## Handoffs
+
+* [17-ARBITRARY at 988501a](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/988501ac1bbb4b3364cc9a36d063fc9e07914399) provides the cut proof and local checks. The relevant versions on main are [the cut argument](../notes/global-column-cuts.md) and [local views](../notes/global-local-views.md). [17-FEEDBACK’s independent reconstruction](../notes/global-frontier-review.md) and [the shorter parity proof](../notes/global-parity.md) precede this work. The direct proof addresses the missing general step by a different construction.
+* [17-RETURN-R2 at 0862f03](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/0862f0336386f347ae9c5d20019e35d0d2b99fb5/notes/overnight-return-r2.md#from-raw-open-conversion-to-the-contributing-occurrence) supplied the [open identity argument](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7745089569). Its head proof appears in [Observation](../experiments/trace-replay-117/cert/Observation.md). The optional support and selector inputs are recorded [with the historical checks](../experiments/trace-replay-117/README.md). The direct proof does not need R2Split.total.
+* [17-RETURN-R3 at c3c9db4](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/c3c9db4eb8b59d89820c38726d650d933cabae38/notes/colour-occurrence.md) supplies the separate occurrence proof under the inverse hypothesis. I tested its exact input on the full starting execution and its two old-name bounds inside a private quantifier. [Joint check and limits](../experiments/trace-replay-117/standalone/Compatibility.md). This test does not identify separate choices of existential witnesses.
+* The [earlier integration inventory](parallel-integration.md) records the reader and Boolean examples. They matter as tests of overgeneralizations. This argument needs no new exclusion of any specific carrier.
+
+## Scope still separate
+
+The reference question restricted to strictly positive bodies, the reader recursor at an arbitrary carrier, and the stronger conditional interfaces of the original packet are outside C154. We retained the publication freeze and did not alter the approved question. No historical result was assumed merely because it was labelled complete.

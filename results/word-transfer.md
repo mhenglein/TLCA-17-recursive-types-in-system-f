@@ -1,0 +1,43 @@
+# Check the word-transfer argument
+
+15 December 2026 · [C154](../research/claims/C154.md) · [Input revision](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/daf09667dff0e3d6b67a2ea38f0f6a285228c09c) · [Readback](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7748387473) · [Review](../reviews/word-transfer.md)
+
+The proof test is separate from the large default library. From a clean tree with Python 3.12 and the pinned [Lean toolchain](../formal/lean-toolchain), run
+
+```sh
+python3.12 -B experiments/trace-replay-117/standalone/assemble.py
+```
+
+For a portable source directory instead, add `--extract`. The checker prints a new temporary directory containing just the sources and verification inputs. Take it to a machine with Lean 4.33.1 including `leanchecker` and run `python3.12 -B verify.py` there. No Lake projects, Mathlib, Git history, GitHub CLI or network lookups are used in the portable check. [Read the hypotheses](../experiments/trace-replay-117/standalone/Printed.md) and [specifications](../experiments/trace-replay-117/standalone/OpenTarget.md). The [audit](../experiments/trace-replay-117/standalone/Audit.md) prints them in the checker output.
+
+## Direct test at daf09667dff0e3d6b67a2ea38f0f6a285228c09c
+
+| Check | Evidence |
+| --- | --- |
+| Input | PASS. Clean index export. All 1,344 selected project and input files matched the committed checkout, including the base calculus, license and toolchain. All 70 changed blob IDs matched GitHub. |
+| Assembly | PASS. The [module list](../experiments/trace-replay-117/standalone/sources.sha256) contains 40 SHA-256 hashes. The script checks import order and reachability from Audit. No undeclared library project or assembly from a mutable issue comment is required. |
+| Compilation | PASS. Lean 4.33.1 release build 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. Each module compiled with `-j1 -DwarningAsError=true` in a fresh output directory. |
+| Dependencies | PASS. [Exact lists](../experiments/trace-replay-117/standalone/axioms.txt) for 85 declarations matched. Two depend on no axioms, 11 on propext, nine on propext and Quot.sound, and 63 on propext, Classical.choice and Quot.sound. The last group includes the transfer and both main open statements. No admitted step or assumed parity premise. |
+| Kernel | PASS. `leanchecker --fresh -v Audit` returned success and reported fresh replay. Audit reaches every listed module through imports. |
+| Controls | PASS. Identity, the two directions at I and Z(I), a two-domain positive occurrence, a disallowed negative occurrence, an out-of-scope variable, an open pair of program variables, a copied gate and a private quantified compound. [Map of declarations](../experiments/trace-replay-117/standalone/README.md). |
+| Deliberate damage | PASS. In a temporary copy, changing the carrier scope in Printed failed its hash. Renaming a declaration or dropping a row failed the exact audit. An extra dependency added to both the expected text and the simulated report failed the allowlist. These exercise the checker, separately from the mathematical controls. |
+| Repository | PASS. `python3.12 scripts/research.py check`, `python3.12 scripts/check.py`, `git diff --check`, then `python3.12 scripts/reproduce.py --output <fresh-outside-directory>` from the committed revision. 44 infrastructure tests and E001–E004 passed. Existing warning for 277 Lean modules outside the default imports. |
+| Generic formal gate | NOT RUN. No change to the formal library. The infrastructure pass alone would not check these theorems. |
+
+SHA-256 digests for comparison
+
+```text
+2a7385532f1d64ba1e441c38c04db5805515c90af40b04dd976b4071016d232b  sources.sha256
+de9f9f98b4162b2ddd0839c0fb37b760f2fa5fd9ab04ef9b5c4645ec98cf3005  axioms.txt
+66d7f737941d2fc3dab56b16601b3d733da3fc31a9c3b583c52e9a9fd1355a76  Audit.log
+```
+
+The log digest identifies the run above. The source and exact dependency checks are enforced by the script. No portable byte-identity requirement for terminal logs is assumed.
+
+## Separate evidence
+
+* [92963d9](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7747817316) passed from a clean single-revision GitHub checkout before Printed was added. Of its 39 Lean modules only Audit changed. The earlier test had 77 dependency rows.
+* [Joint occurrence check](../experiments/trace-replay-117/standalone/Compatibility.md) used a different set of 85 axiom comparisons and fresh kernel replay. This is an interface test against [the independent branch](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c3c9db4eb8b59d89820c38726d650d933cabae38). It adds no premise to the direct test.
+* [Historical package](../experiments/trace-replay-117/README.md) retains the initial conditional argument and its inputs. Its attachment and earlier paper are records of review, not the current proof.
+
+The [issue record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) gives the verified GitHub revisions and later integration state. No result here depends on a finite search bound.

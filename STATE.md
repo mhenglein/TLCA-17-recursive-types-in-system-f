@@ -5,11 +5,13 @@
 ## Exact target
 - **Problem:** [research/problem.md](research/problem.md) (Urzyczyn 1999). Can explicit System F uniformly define Mendler's positive recursive types `mu X. sigma` up to full open `beta-eta` conversion?
 - **YES** requires a uniform compositional translation of types + `Fold`/`Unfold` (or Mendler recursor) satisfying all open `beta-eta` equations.
-- **NO** requires a single strictly positive body `sigma` (e.g. `H`) with a **global** proof ruling out *all* System F representations (arbitrary finite types and closed terms).
+- **NO** requires a single positive body `sigma` (e.g. `Z`) with a **global** proof ruling out *all* System F representations (arbitrary finite types and closed terms).
 
 ## Current review
 
-15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117). The [cut proof](notes/global-column-cuts.md) and [independent reconstruction](notes/global-frontier-review.md) exclude a retraction of Z(S) into any finite S under the open βη interpretation. Z(X) = ∀A.(X→A)→A is positive by [Mendler’s rule](sources/mendler.md). The negative answer is an ordinary mathematical argument under review. [Focused Lean checks](notes/global-local-views.md) cover the local implications. Extracting both traversals with shared binding addresses from arbitrary programs remains a certification task. The reader P alone remains open. Keep exploration mode and existing claims in place.
+15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117). 17-AV owns [A154](research/approaches/A154.md) and [C154](research/claims/C154.md). The [direct proof](notes/direct-word-proof.md) rules out Z(S) = ∀A.(S→A)→A retracting into S at any finite System F type, even with extra common parameters. Two domain crossings give [positivity](sources/word-transfer.md). The reader P alone still has a separate full recursion question.
+
+The [standalone Lean test](experiments/trace-replay-117/standalone/README.md) now goes from both map typings and raw open βη conversion to the contradiction. It follows one stack through every child. It bypasses the historical chain premise. [Verification](results/word-transfer.md) · [Independent readings and remaining scope](reviews/word-transfer.md). The [cut proof](notes/global-column-cuts.md), [reconstruction](notes/global-frontier-review.md) and [local checks](notes/global-local-views.md) are earlier work. Keep exploration mode and existing claims in place.
 
 ## Global routes & load-bearing bottlenecks
 

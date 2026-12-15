@@ -1,14 +1,35 @@
 # TLCA 17 · Recursive types in System F
 
-**Can System F define Mendler’s recursive types with βη conversion?** The [cut argument](notes/global-column-cuts.md) and an [independent reconstruction](notes/global-frontier-review.md) give a negative answer under the [open βη interpretation](research/problem.md). This mathematical argument is available for wider review.
+**Can System F define Mendler’s recursive types by βη conversion?** Our [argument for review](notes/direct-word-proof.md) gives a negative answer under the [fragment-preserving interpretation](sources/word-transfer.md). It uses one positive body, `Z(X) = ∀A.(X → A) → A`. The recursor would have to recover every input of type `Z(S)` through some finite type `S`, including a free variable.
 
-For the positive body `Z(X) = ∀A.(X → A) → A`, the full recursion law would let us encode any input of type `Z(S)` in a finite System F type `S` and recover it exactly, even at a free variable. The proof assigns a finite sequence of integers to each type. Such a recovery cannot decrease the sequence from input to carrier, yet the sequence for `Z(S)` strictly exceeds that for `S` for every finite carrier.
+**What changed.** A finite word attached to a type cannot decrease under this recovery. Yet `Z(S)` extends the greatest word of `S` by one letter. For `I = ∀X.X → X`, the greatest word is `[1]` and `Z(I)` admits `[1,1]`. The [direct stack proof](notes/direct-word-proof.md#4-recording-a-pass) handles copied arguments. The [Lean test](experiments/trace-replay-117/standalone/Printed.md) now derives the comparison from the two typings and open βη conversion. [Exact claim](research/claims/C154.md) · [Review](reviews/word-transfer.md) · [Verification](results/word-transfer.md)
 
-[Mendler’s positivity rule](sources/mendler.md) permits the two arrow domains above X. The [local verification](notes/global-local-views.md#exact-source-boundary) also gives an inhabited example. The individual reader `∀B.B → X` remains open.
+[Urzyczyn’s question](https://tlca.di.unito.it/opltlca/problem17.pdf) distinguishes Geuvers and Spławski’s inductive encoding from [Mendler’s 1987 recursor](sources/mendler.md). [Spławski and Urzyczyn](sources/icfp99.md) proved the β-only fold and unfold obstruction. Their βη question needs another argument. The two arrow domains in Z imply positivity. The stricter reader `∀B.B → X` admits [input recovery](research/claims/C048.md). Its full recursion law across arbitrary carriers remains open here.
 
-**Verification.** Lean checks [supporting lemmas](notes/global-column-cuts.md#what-lean-checked) and [typing and replacement under explicit hypotheses](notes/global-local-views.md#what-was-checked-in-lean). The general argument has no end-to-end Lean certificate. In particular, the passage from arbitrary programs to the two conservation arguments still relies on the written proof. [Review discussion](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf)
+## Check the direct proof
+
+With Python 3.12 and Lean 4.33.1 including `leanchecker`, run this from the repository root.
+
+```sh
+python3.12 -B experiments/trace-replay-117/standalone/assemble.py
+```
+
+[Standalone sources and instructions](experiments/trace-replay-117/standalone/README.md) · [Finite contexts](experiments/trace-replay-117/standalone/OpenTarget.md) · [Axiom audit](experiments/trace-replay-117/standalone/axioms.txt) · [Discussion](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117)
+
+**Status.** The [current proof](notes/direct-word-proof.md) is a research note under review. The [earlier conditional draft](experiments/trace-replay-117/paper/TLCA17.pdf) predates the direct proof. Publication and the main Lean library remain frozen during exploration.
 
 ## Earlier results and papers
+
+| Working paper | Reading copy | Editable source |
+| --- | --- | --- |
+| One test for Mendler recursion in System F | [PDF](output/pdf/one-test.pdf) | [LaTeX](paper/one-test.tex) |
+| Mutual retractions without isomorphism in System F | [PDF](output/pdf/open-retractions.pdf) | [LaTeX](paper/open-retractions.tex) |
+| Input recovery and iteration without Mendler recursion | [PDF](output/pdf/joint-carrier.pdf) | [LaTeX](paper/joint-carrier.tex) |
+
+[Build commands](#build-the-working-paper) · [Source question](research/problem.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Earlier results](docs/results.md)
+
+<details>
+<summary>Earlier results, scope at each checkpoint and proof links</summary>
 
 [One positive body excludes all retracts of finite package towers over M](research/claims/C151.md). [One finite type passes every depth test](research/claims/C152.md). [One typed pair carries the tests at all depths](research/claims/C153.md), yet no closed decoder can recover an arbitrary input from this constructor.
 
@@ -83,6 +104,8 @@ The proposed retraction test has a positive answer. Two closed constructions dis
 [Urzyczyn’s 1999 question](research/problem.md) concerns the recursive rule of [Mendler](sources/mendler.md). [Geuvers and Spławski’s inductive encoding](https://tlca.di.unito.it/opltlca/problem17.pdf) and [Spławski and Urzyczyn’s β-only impossibility result for Fold and Unfold](sources/icfp99.md) leave the βη question open. [Theorem 40](output/pdf/one-test.pdf#page=80) excludes a class of carriers with [safe negative binders](research/claims/C031.md) and [selectors of any arity](research/claims/C045.md). [Theorem 41](output/pdf/one-test.pdf#page=82) concerns [one word carrier](research/claims/C044.md) and has [partial Lean coverage](results/direct.md).
 
 [Source question](research/problem.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Earlier results](docs/results.md)
+
+</details>
 
 ## Check the earlier formal results
 
