@@ -95,7 +95,7 @@ def sources():
         yield name, code(CERT / f"{name}.md").replace("Tied.smaller", "R2Head.smaller")
     yield "Target", code(HERE / "Target.md")
     yield "Substitution", substitution()
-    for name in ("Renaming", "Ambient", "Flexible", "OpenTarget", "RuleTyping", "Compounds", "Audit"):
+    for name in ("Renaming", "Ambient", "Flexible", "OpenTarget", "RuleTyping", "Compounds", "Printed", "Audit"):
         yield name, code(HERE / f"{name}.md")
 
 
