@@ -1430,3 +1430,304 @@ For arbitrary P,I fixing (26), composing them with this encoding and decoding ne
     I s[Y] h y = s[Y] (ΛZ.λb.h[Z] (λ_:Z.v₀) (λ_:Z.seed(h)) b).
 
 Here P I=id on free s. The composite I P fixes the changed method on every free packet. Switching back to id_V while leaving the same recursive argument breaks the equation. The constant also fails the generic conclusion in fact 3. Running `python3.12 -B experiments/overnight-return-r2/method.py` gave 12 comparisons and 99 cached contractions with the previous limits. These controls do not assume an open recursion solution at W³(I).
+
+## Conditional counterexample to an arbitrary smaller projection
+
+15 December 2026 · **draft ordinary proof, requiring review**. This section uses the exact hypotheses in the [two common returns construction](#two-earlier-returns-at-the-whole-carrier), not a solution of (5) from finite tests. It changes the programs and the carrier again.
+
+**Proposed result.** If any finite closed solution of (5) exists, there are finite closed V,C,R satisfying the full open G law with the two actual common returns above and the following sharp restriction. Take **any** finite closed S and closed P:V→S, I:S→V satisfying
+
+    P ∘ I = id_S            I(P(C (pack[X] j))) = C (pack[X] j)        (43)
+
+on fresh X,j:X→V. Then either I ∘ P = id_V and |S|=|V|, or |S|≥|G(V)|=|V|+8. Both bounds are attained even for preservation on a free packet. In particular no strictly smaller S works.
+
+The converse from such a full solution to (5) is necessity. Thus the proposed *universal* implication from these returns to a strict decrease by (43) would be equivalent to nonexistence in (5). This is a conditional reduction, with no actual one-map solution asserted. No minimum carrier assumption is made. The two returns mean the two matches on the same traversal and the two callback transfers in the theorem above. Their local callback inputs remain separate. We do not assume one argument depending on both answer variables.
+
+The proof has two parts. First the obstruction to (43) works with an arbitrary fixed closed D and some parameters that need only have the stated types. Then the previous marked split supplies the parameters, full step and returns under (5). Use ordinary System F with both η rules, finite type expressions and type size as above. There are no tests of type equality in the programs.
+
+### A type that carries the callback
+
+For a type D use the following **raw** templates. K is as in (38).
+
+    L(D,Z,Y) = ∀X.(X→D)→(X→Y)→(Z→X)→Y
+    M(D,Z)   = ∀Y.K(D,Y)→L(D,Z,Y)→Y
+    H(D,R)   = ∀Z.M(D,Z)→G(Z)→R
+    U(D)     = ∀R.H(D,R)→R                   V(D) = W(U(D)).
+
+Write U,V at the chosen D. Each occurrence of D in U(D) is positive. In M the two ways to D each cross two domains, and U adds two. Use the structural action U(j) on a map j, including the indicated precompositions. Identity and composition follow by the two η laws. Define
+
+    put[Z] m b [R] h = h[Z] m b                at U.
+
+Suppose e:V→D and r:∀Y.K(V,Y)→V→Y are closed. For β:Z→V put
+
+    m(β)[Y] h l = l[V] e (r[Y] (pull(h,e))) β.                       (44)
+
+The rest of the obstruction only needs a term m(β):M(D,Z) defined uniformly for generic Z,β with no other free parameters.
+
+Let A be fresh. For any closed type T, form T⁺ by replacing every variable leaf B, including every bound occurrence, by (A→A)→B. Use fresh names. There are maps i⁺_T:T→T⁺ and l⁺_T:T⁺→T with l⁺_T ∘ i⁺_T=id_T. At a variable ignore the extra argument and read at id_A. At an arrow precompose by the reverse map on the input and postcompose by the forward map on the output. At a universal instantiate at a fresh variable and reabstract. These clauses prove the identity by structural induction. They do not translate any term of the research problem.
+
+Use the ordinary Church pair C×D=∀R.(C→D→R)→R with its two projections. No η law for pairs is assumed. For k:U→A define
+
+    B_A    = V⁺ × (U⁺→A)
+    α_k v  = pair(i⁺_V v, k ∘ l⁺_U)
+    β_A w  = l⁺_V (fst w).
+
+Then β_A ∘ α_k=id_V. Crucially **no subtree of B_A is closed** at fresh A. A variable viewed alone is free, and every universal subtree contains A free, including the pair binder. Every arrow subtree has an open child. This assertion is about a subtree viewed on its own, with outer binders removed. In particular a subtree supplied by a type operand with no A can never be a closed part of B_A.
+
+Define the actual constructor, for free a:G(V), by
+
+    F(a,A,k)   = put[B_A] (m(β_A)) (G(α_k) a)
+    C a [A] k  = k (F(a,A,k)).                                      (45)
+
+For brevity from now on let t=(X,j) denote the two fresh inputs and write aₜ=pack[X] j and Fₜ(A,k)=F(aₜ,A,k). These outputs distinguish different j at fixed X. Open at A,k, then at a fresh R,h. The second field has short form pack[X] (α_k ∘ j). Apply G(β_A) to recover the packet. In particular no active encoding of these outputs can be independent of j.
+
+### A size test for a transmitted packet
+
+For this paragraph only, fix A at the polymorphic identity type and k at a closed constant. All types below are now closed. Define
+
+    C₀     = ∀R.H(D,R)→G(B_A)
+    E₀ a   = ΛR.λh:H(D,R).G(α_k) a      : C₀
+    D₀ w   = G(β_A) (w[A] h₀)           : G(V)
+
+with h₀ a constant handler returning the polymorphic identity. Then D₀ E₀=id.
+
+**Size test.** Suppose J:S→C₀, L₀:C₀→S are closed maps, and Q₀[X] j:S is closed after abstraction. Assume J(Q₀[X] j)=E₀ aₜ. Either of the following suffices for |S|≥|G(V)|=|V|+8.
+
+* L₀ J=id_S on a free variable.
+* S=∀R.(Δ ⇒ R)→R as in (30), with just one branch. L₀ J is identity on the tag with **all** slots of Δ fresh. Q₀ always has tag form, with possibly complex slot expressions independent of the tag's own result and handler.
+
+Here the first alternative does not assume any form of S. In the second alternative Δ can have dependent slots in arbitrary order. Identity on tags is weaker than identity on an arbitrary free S.
+
+**Proof by marking.** Use the [separate copies calculation](#separate-copies-of-the-syntax) with a different q for every binder, and separate u,v names for the individual leaves. Use rule (8) even for **different** leaves of the same binder. After calculating one boundary we may erase its two side labels but retain the opaque q's, the leaf operations and (8). Equalities so obtained hold in that single marked calculus by substitution. We use the following details of the calculation.
+
+* For a retraction on a fresh input, put the marked boundary between the encoder and decoder. Its result on that input is the structural action on the input type with one word of q's at each binder. At each variable leaf the associated word uses the operations at individual leaves, in the order forced by the binder word and variance. Indeed after β and (8) the erasure copies the variable. Every surviving type operand is a bare variable under the marks. Opening at fresh arguments down to a terminal, then comparing each input, gives exactly the [list proof](#reading-the-lists). This applies as well on a fresh **tag**. Open the result at a fresh R,h. Its head is h, each supplied bare type slot comes from the corresponding input slot, and each term slot copies the corresponding input variable. At a term slot the expected type has the supplied words at its earlier variables. The actual declaration has the original variables. The same argument on its η expansion gives those words at the leaves, as well as the words for its local binders. The external result binder R and the terminal occurrences of R can be given empty words. Thus in the tag case the result is the structural action applied to this tag. The calculation only used the given identity at the indicated inputs.
+* Such actions compose by substituting words, also when some words are empty. Replace the q for a binder by the nested q's of its word and a leaf operation by its associated sequence. A cancellation at a source binder expands to successive cancellations in reverse order at the corresponding binders. Both endpoints use the same binder word, even if they use different leaf names. The substitution therefore preserves (8), both β rules and both η rules. At a surviving leaf the operations are either all u or all v. Thus substitution on those lists creates no cancellation. These statements also follow by induction on the structural action at arrows and universals. They apply to compound instances because the action stops at a written variable leaf.
+* Distinct resulting marks can be read at each binder and each leaf by applying to fresh arguments, recursively comparing inputs. A singleton q on a fresh type operand cannot be removed by η. At a terminal the required opposite neutral has a sequence entirely of one kind of leaf operation. No (8) applies to that sequence. The normalization argument in [one marked operand](#one-marked-operand) works for arbitrarily many disjoint q names and the rule (8). In particular different surviving leaf names at one binder can be compared. No inverse u after v is used.
+
+First isolate one **unmarked** use. We have D₀ (J (Q₀[X] j)) [Y] s = s[X] j. The [single demand proof](#strict-descent-from-the-original-one-map-equation) applies verbatim at boundary S, irrespective of the separate result type V of j. It uses only that X and j are fresh, that their types agree at the selected head and that there is a closed choice for the other copies. Here take O and λo:O.o[V]. Hence there is an elimination list Ω with only Y,s free satisfying
+
+    (Q₀[X] j) · Ω = s[X] j.
+
+The [separate copies calculation](#separate-copies-of-the-syntax) likewise allows S and V to differ. It gives the lists on X and V in this equation, with **no leading binder of S used in any list**. In particular the final result variable of S is bound by such an unused binder. The type operand supplied by Ω to any leading binder has at most Y free. It cannot be the fresh X or one of the fresh operands in the returned map.
+
+Mark in C₀ the copy of the **original** binders and terminal leaves of V in the first component V⁺ of B_A in the result G(B_A). Also mark the hidden binder and its one leaf in G(B_A), with names q and v for the transmitted type and its return operation. Give every other position empty words, including the added arrow inputs. Call this action H₀, and the corresponding single, distinct marks at every binder and leaf of V simply H_V. Put X′=q(X) and j′=λx:X′.H_V(j(v[X] x)). Then
+
+    H₀ (E₀ aₜ) = E₀ (pack[X′] j′).                                (46)
+
+The structural action commutes with i⁺, and the reverse square commutes with l⁺. At a leaf the new argument is unmarked. At an arrow use both squares, and at ∀ use the same marked operand under the two binders. Thus the marking acts on just the first component of the pair. At G the map input runs backwards through v and its value forwards through H_V. This proves (46) in the single marked calculus. The free term j is only applied, with no naturality assumption.
+
+Evaluate
+
+    (L₀ (H₀ (J (Q₀[X] j)))) · Ω                                  (47)
+
+at fresh Y,s. By (46), the two identities in the test and substitution at the free X,j, the term before Ω is Q₀[X′] j′. In the second alternative this uses the identity on tags instantiated at the slots of Q₀[X′] j′. Thus the answer is s[X′] j′. In the other order calculate L₀ H₀ J first at the generic input or generic tag. By the first point above it gives the action at S with fixed words from C₀. Apply this identity at Q₀, which in the second case is a tag. Now use the independent marked-boundary calculation on Q₀ and Ω. The result is (9) at S with its words replaced by the just calculated words.
+
+The resulting word at every binder of V and at X must be its own singleton mark. A concatenation equalling a singleton uses one nonempty source word. Two different such singletons cannot use the same position of S. The same holds for each **leaf**, using the leaf names and their uncancelled lists. Thus besides the leading binders and their leaves, S has at least b(V)+1 universal nodes and l(V)+1 variable leaves, where b and l count the indicated positions.
+
+There must be at least **two** leaves bound by the leading result binder of S. Indeed S has a closed point Q₀[O] (λo:O.o[V]). Close Y at the polymorphic identity type and s at a constant returning its point in Ω. This gives closed operands for the leading slots. If the result binder had no occurrence in a term domain of that prefix, use these operands on the closed point up to and including all leading slots, changing only the result type operand to O. Ignore any tail in Ω. This gives a closed term at O, impossible. The occurrence in that domain and the final leaf are both outside the lists.
+
+Hence b(S)≥b(V)+2 and l(S)≥l(V)+3. Since an arrow and universal type has 2l−1+b nodes, |S|≥|V|+8. This proves the size test.
+
+### An open type cannot silently change the callback
+
+Work again at fresh A,k. Let q:U→A be any term in the ambient context. Take fresh Z, f:V→Z and g:Z→V. All other free declarations are independent of Z. Suppose a term w:G(Z) gives
+
+    w[B_A/Z, α_q/f, β_A/g] = pack[X] (α_k ∘ j).                     (48)
+
+Then q=k. In this assertion X,j,A,k remain independent. In particular q may depend on them, but Z,f,g are fresh for q.
+
+**Proof.** Use opaque introduction f and elimination g on one argument with the single cancellation g(f v)→v. This is sound for the indicated specialization. Equivalently η-expand the two variable heads at their arrow types and cancel those applications. Normalize with β and this cancellation. Termination follows by sending Z to V and f,g to identities. Each β step remains a step and cancellations also reduce under this interpretation. No completeness of the added rule for the specialization is assumed.
+
+At these normal forms a head other than f,g stays neutral with the same head on specialization. A head g with its first argument must have a neutral there, since that argument is at the atom Z and a head f would have cancelled. Peeling any further such g heads in the argument leads to an ordinary neutral. Its specialization under g is a first projection followed by l⁺_V. When fully opened, this is still headed by the neutral, with the type operand V⁺ at the pair projection. To check the latter assertion, apply the defining l⁺ to a neutral and follow the leading arrows and universals. Each only adds eliminations to that neutral, precomposing at term slots. At the terminal leaf evaluation adds the default identity argument. The same reasoning works if eliminations were already pending. Thus a surviving g head cannot supply an ordinary head with just fresh bare type slots, since at least the compound V⁺ would be retained.
+
+Open w at fresh R,h:∀X.(X→Z)→R. After specialization the head is h at X. Before specialization it must already be h. Its operand must already be X because Z is replaced by a compound. Open the supplied map at fresh x:X. The generic result has type Z. After specialization it must equal pair(i⁺_V (j x), k ∘ l⁺_U) by (48). An ordinary neutral, or g on a neutral as above, cannot become that pair. On opening the pair the fresh pair handler would have to be its head. That handler was unavailable in the old neutral. Thus the result at Z had to start at f. Its second component on specialization is q ∘ l⁺_U. Comparing with k ∘ l⁺_U and composing with i⁺_U gives q=k. In particular the proof does not assume that the generic program only ever supplies constructed values to g.
+
+### Two separations at an observed tag
+
+We give the shared calculation for the cases of (27)–(33). Let Y, z be fresh, with z a vector of handlers ending at Y. A selected handler zᵢ has a sequence Δ of inputs, possibly including fresh type slots W and term slots d. For this calculation allow the written term domains in Δ to mention Y. Its slots occur in the type of the proposed smaller S, or inside a closed field of S. Let O(t):Y be an observation of t:U with just Y,z free. Let
+
+    O(Fₜ(A,k)) = zᵢ · θₜ.                                           (49)
+
+The left side uses the input at (45), with the subscript t on F denoting X,j as before. Suppose θₜ depends on j at fixed X. Components may depend also on A,k,Y,z. To see the possible type slots in θₜ, put into O the generic term
+
+    put[Z] (m(g)) (pack[X] j′)                 g:Z→V,  j′:X→Z
+
+for fresh Z,X,g,j′. The head at Y must be an exterior z. A head j′ ends at Z and g would need an input of type Z. There is no such input since X,Z can both be closed at O, with j′ the identity, g elimination, Y the identity type and all z constant. In this specialization O as a *type* denotes ∀P.P, independently of the observation notation. Thus the generic ordinary head is zᵢ with type operands written using just Z,X,Y. At g=β_A, j′=α_k ∘ j, Z=B_A these give the type slots of θₜ, independently of k and j. The term operands are the corresponding specializations of the generic expressions.
+
+Use either of two versions of a pair of fields at a type Z.
+
+* The raw fields have types M(D,Z) and G(Z). Put Φ[Z] M B = O(put[Z] M B).
+* The abstracted fields have types ∀R.H(D,R)→M(D,Z) and ∀R.H(D,R)→G(Z). Put Φ[Z] M B = O(ΛR.λh.h[Z] (M[R] h) (B[R] h)).
+
+In the raw case read M₀=m(β_A), C₀=G(B_A), E₀=G(α_k). The same size test holds with the two unused binders omitted, using D₀=G(β_A). In the abstracted case M₀ is the constant abstraction over R,h of m(β_A), and C₀,E₀ are as in the test. Before closing A,k retain them as parameters.
+
+Suppose that for a type ζ written over A,Y and W, and terms M₁,B₁ at the two fields of ζ, we have
+
+    Φ[ζ] M₁(w,Δ) B₁(w,Δ) = zᵢ · Δ                               (50)
+    ζ[θₜ] = B_A             M₁(wₜ,θₜ) = M₀     B₁(wₜ,θₜ) = E₀ aₜ.
+
+The first line holds with fresh Δ and independent older term inputs w. Apart from w the fields may use A,k,Y,z. The second line uses the actual slots of (49) and some wₜ. No extra free X,j are allowed in the fields before specialization. When using abstracted fields their abstraction must type check with Δ held fixed. We use raw fields when term slot domains may mention Y.
+
+Since ζ[θₜ]=B_A has no free Y, ζ cannot use Y. If any type slot W occurs in ζ, its specialized operand must occur as a subtree of B_A. By (49) this operand comes from a type expression over Z,X,Y. It cannot contain X or Y. A closed type cannot be such a subtree, and an expression using Z becomes at least as large as B_A. Therefore the **only** alternative to ζ=B_A literally is ζ=Wⱼ at a single slot whose generic operand in (49) is Z.
+
+**First separation, at a transmitted Z.** Suppose ζ=Wⱼ as just described. In this case we use the further hypothesis
+
+    O(Fₜ(A,q))=O(Fₜ(A,k))                                          (51)
+
+for some q:U→A, with wₜ independent of the new generic Z. Use the generic slot terms in (49) with g:Z→V and j′=f ∘ j at fresh f:V→Z. In B₁ supply these slots and wₜ, opening at fresh R,h in the abstracted case. This gives a term of type G(Z), since the selected slot is literally Z. Set f=α_q, g=β_A and Z=B_A. The slots are now exactly θₜ by (51) and comparison at zᵢ. The last equation in (50) gives (48). Thus q=k is forced.
+
+**Second separation, at fixed B_A.** Suppose ζ=B_A. Then both fields have types independent of W and Y. We will show the type of the proposed projection has size at least |G(V)|.
+
+First separate **all** slot and older input copies in the two fields in Φ. Keep Y,z,A,k fixed. Since their types are independent of W, the two copies can have distinct fresh type slots too. More precisely only the parameters other than those being held fixed are copied. Each type or term slot of the answer before merging must be exactly the corresponding input of one side. A term slot mentioning a type slot must have the same side by typing. Hence the assigned slots form two disjoint subsequences Δₘ,Δᵦ with their own dependencies.
+
+The slots from M on θₜ are independent of X,j. Take the actual inputs for the M copy, and the inputs at a fixed packet for the B copy. The first field is M₀, which is independent of X,j, and so is the second field. Comparing at zᵢ proves the assertion. The dependence on j in (49) therefore occurs in Δᵦ.
+
+Fix the M copy at its actual fields M₀. The observation on the B copy now gives zᵢ with exactly the supplied Δᵦ slots in their places, regardless of the remaining inputs on that copy. This is true on **fresh** slots. In particular none of their written term domains mentions Y. To see this, rename Y,z and their dependent inputs on the B side alone, which has boundary C₀ independent of Y. The outside head zᵢ is forced by the result type. Each supplied Δᵦ variable must fit its domain on both sides, as in (30). Here z, if used in the B field, has its own independent copy. This change also shows that the inside Y,z can subsequently be closed without any restriction on the outside Y,z.
+
+Next separate X,j in the older input wₜ of the B copy from X,j in its Δᵦ slots. Fix all Δₘ slots at the previously obtained constants. The B field before merging is already E₀ of one of the two packets. Indeed E₀ aₜ opens at fresh R,h and then gives pack[X] (α_k ∘ j). Its type operand selects one X and the single j is at that domain. The other type expressions and the maps in α_k are independent of X,j. At the opened handler and the opened pair the copy of j can only have that same X. One can also see this by comparing long normal forms. The lifted i⁺ calls its input on exactly the leading slots of V, so the occurrence of j survives. If the older copy were selected, applying Φ with fixed M₀ would make the Δᵦ slots independent of j. Thus the packet comes from the Δᵦ copy alone. Close the older inputs at the fixed packet. We have obtained an encoder on fresh Δᵦ giving E₀ aₜ at their actual values.
+
+Close the inside Y,z at the identity type and constant handlers, using those same choices in the actual slots. Fix A,k now at the closed choices of the size test. Let Sᵦ be the one-branch type with slots Δᵦ. It is closed and no larger than the proposed S. It has a closed tag from the actual values at a closed packet. To encode Sᵦ in C₀, open it at C₀ with the encoder just constructed on the fresh slots. For the other direction use Φ with M₀ at Y=Sᵦ. Give zᵢ the handler returning the tag of its Δᵦ slots, ignoring the others, and any other z a constant returning the closed tag. This is well typed because Δᵦ is independent of Y and of the deleted slots. The composite is identity on all fresh tags. The tag of the actual values encodes to E₀ aₜ. The size test gives |S|≥|Sᵦ|≥|G(V)|.
+
+### Exhausting the projections
+
+Suppose (43) holds with |S|<|G(V)|. Suppose further that I ∘ P is not identity. In the identity case S and V have equal size by fact 2. Write Qₜ=P(C aₜ). It depends on j because I(Qₜ)=C aₜ. The derivation of (27)–(33) only needs the fixed outputs, their head k and a closed point. These are all available by (45) and by taking the packet at O. We now apply those forms.
+
+**First form.** There are a closed P₀:U→S and a term B(s,A,k):U with
+
+    P₀ (B(s,A,k))=s                 B(Qₜ,A,k)=Fₜ(A,k).
+
+At fresh R,h the term B(s,A,k)[R] h has head h or s, since the result R is independent of A. If the head is h, its type operand is already B_A by the second identity. Abstract the two fields over R,h. At Qₜ they become M₀,E₀ aₜ by comparison at fresh h. In the identity test P₀(B(s,A,k))=s separate the two inputs s. The selected one must be in the second field since the first at Qₜ is independent of j. Hold the first at Q of the empty packet. Close A,k. We have maps S→C₀→S with composite identity on free s, taking Qₜ to E₀ aₜ. This contradicts the size test.
+
+Suppose instead the head is s. Just as in (28), S has one leading universal, say Y, with handlers z ending at Y. We may take
+
+    B(s,Y′,k′)[Y] h = s[Y] J(s,Y′,k′,Y,h)
+    P₀ u [Y] z      = u[Y] H′                         H′:H(D,Y)
+    J(s,A,k,Y,H′)   = z.
+
+Here Y′,k′ stand for the independent A,k. H′ has only Y,z free and can be chosen uniformly in A,k. To check the last point, P₀ on opening must first use its formal input. All its other occurrences can be replaced by a fresh formal u′. In the identity test substituting B(s′,A,k) at u′ for a fresh s′ gives exactly s[Y] z by separation. Since this B always has head s′, any surviving demand of u′ would expose s′, even in a term argument. Thus there was no such demand. Close u′ at a fixed point of U. This keeps the identity for every s,A,k, and hence also the value Qₜ on Fₜ(A,k).
+
+In Qₜ[Y] z the head must be a particular zᵢ. Substituting J into a head j could never give the required h. Take the observation O(u)=u[Y] H′ in (49). Its slots θₜ are those of Qₜ[Y] z, so they depend on j. Open Jᵢ at its fresh slots Δ. Its head must be h by the third equation, since this is the only substituted input. Write the result as h[ζ] M B′. Set h=H′ in these two raw fields. The third equation gives the first line of (50). At s=Qₜ the comparison B(Qₜ,A,k)[Y] h=Fₜ(A,k)[Y] h was at **fresh** h. It gives equality of the type and the two fields before setting h=H′. After doing so the J arguments are z. This is the second line of (50). The transmitted alternative is impossible here since Qₜ is independent of A. The remaining alternative contradicts the second separation.
+
+**Second form.** Use (30)–(33). To avoid collisions write H₁:U→S for the H there. Thus
+
+    I s[A] k = s[A] J(s,A,k)
+    Jᵢ(s,A,k) · Δ = k Lᵢ(s,A,k,Δ)
+    H₁ (Lᵢ(s,A,k,Δ)) = tagᵢ(Δ).
+
+For the occupied branch we have Qₜ[A] z=zᵢ · Θₜ(A,z). Use O(u)=H₁ u[Y] z. By (33),
+
+    H₁(Fₜ(A,k))=tagᵢ(θₜ)             Fₜ(A,k)=Lᵢ(Qₜ,A,k,θₜ).
+
+Here θₜ=Θₜ(A,J(Qₜ,A,k)). As a function of the free inputs it must depend on j. Otherwise H₁(Fₜ(A,k)) would be independent of j at arbitrary A,k. Using (32) would then make Qₜ independent too. Put
+
+    q = λu:U.H₁ u[A] J(Qₜ,A,k).
+
+At these arguments, (32) gives Qₜ[A] J=H₁(Fₜ(A,q))[A] J. The left is k (Fₜ(A,k)). The right is k applied to Lᵢ at the slots for q. Cancel the free k and apply H₁. This proves (51).
+
+**Exact callback recovery would force an isomorphism.** Suppose q=k. Then H₁ u[Y] z cannot start at u since that head would persist. It must start at zᵢ. By (31) this is the only branch, and Δ has no type slots since the type operands of this head cannot mention any fresh slot. The slots are closed term types D₁,…,Dₙ by (30). At least one is needed since θₜ depends on j. Write
+
+    H₁ u[Y] z = z · N(u,Y,z)
+
+with N a tuple of n terms. Compare at free z in (31). Thus N(Lᵢ(s,A,k,Δ),Y,z)=Δ for **all** s,A,k,Y,z. Fix the parameters X,j,A,k in q=k at a closed packet and the closed A,k of the size test. Let J₀,Q₀′ be the resulting J,Qₜ, and write N₀(u)=N(u,A,J₀), L₀′(Δ)=Lᵢ(Q₀′,A,k,Δ). Comparison at the **free** k in q=k before this specialization gives the other identity L₀′(N₀(u))=u. By the pairing of heads in fact 2 a tuple isomorphic to the single U must have n=1. Hence S=W(D₁). Since N₀(Lᵢ(s,A′,k′,d))=d at arbitrary s,A′,k′, applying L₀′ gives Lᵢ(s,A′,k′,d)=L₀′ d. Thus I=W(L₀′) is an isomorphism with inverse W(N₀). This forces I ∘ P=id_V, contrary to hypothesis. So q≠k.
+
+Inspect Lᵢ(s,A,k,Δ)[R] h. If its head is h, use its two fields abstracted over R,h. This is legitimate since the term domains in Δ are independent of R by (30). The type operand cannot contain R, by comparison at the actual slots against B_A. The last two displays for H₁ and F give (50) with w=s and wₜ=Qₜ. The transmitted case would give q=k, and the fixed case violates the size bound.
+
+A head k is impossible at R. A head s would hide every Δ slot from H₁ behind the free s. In detail, on opening H₁(Lᵢ) to the handler and every argument, any demanded Lᵢ would give a surviving s. With no demand no slot can be recovered, whereas θₜ depends on j.
+
+**A head from a term slot.** The last possibility is that Lᵢ starts at one of the term inputs d of Δ. A head u in H₁ u[Y] z is then impossible by (31), so again there is only one branch and no type slots. Further, there can be only that one term slot. Opening any required argument of z, a demand of Lᵢ is necessary to give the corresponding input variable and would start at d. Thus S=W(B) with this single closed term domain B. Write H₁ u[Y] z=z (N(u,Y,z)). Write T(s,A,k,d)=Lᵢ(s,A,k,d).
+
+Fix Y at the identity type and z at a closed constant in N, giving N₀:U→B. We have
+
+    N₀ (T(s,A,k,d))=d,            T(Qₜ,A,k,dₜ)=Fₜ(A,k),
+    dₜ=N₀(Fₜ(A,k))=N₀(Fₜ(A,q)).
+
+The last equality follows from (51) at H₁ itself. Here dₜ varies with j by the same argument for θₜ. Now T has head d. The argument for the head s in the first form applies to N₀ and T, holding s,A,k as additional parameters. In particular B has one leading universal Y with handlers z ending at Y. N₀ u[Y] z may be taken as u[Y] H′ with H′ independent of these additional parameters, by the same replacement of the other occurrences. This keeps the two displayed values since both F terms are outputs of T. The head in dₜ[Y] z must be a handler since T yields the open h. Take O(u)=N₀ u[Y] z and use its occupied branch. Opening the corresponding handler argument of T on fresh slots gives h[ζ] M B′. Using the two raw fields at h=H′ gives (50) exactly as in the first form, with w now including s and d and the actual inputs Qₜ,dₜ. In this application the slots of dₜ may depend on A. But (51) holds for this observation too. In applying (48) keep wₜ fixed, independent of the *new* Z,f,g. Once more the transmitted case would imply q=k and the fixed case gives |B|≥|G(V)|. Both are impossible.
+
+This completes the proposed obstruction for (45), without assuming a bound on hidden type instances or using a relation between two open terms at different types.
+
+### Supplying the full step and the two matches
+
+Assume (5). Use the [power and hidden-type argument](#start-at-the-hidden-type) to obtain an old one-map solution, with single-list observation and a negative t occurring both in χ and in its own wₜ. Denote its word counts by λ(k) for χ and D₁(k) for the vector of returned positions. For this section choose the new D by translating that old type. Write
+
+    Opt(B)=∀R.(B→R)→R→R
+    P(X)=Opt(X)        N(X)=Opt(W(X))        J(X)=Opt(U(X)).
+
+Insert these three raw arguments after every old universal. This is a finite substitution. U(X) here is the fixed template of (44), with its parameter X, **not** a reference to D in its own definition. As in (19) write E,d for the resulting operations with
+
+    d (E[X] c n m j)[Y] h = h[X] c n m j                            (52)
+
+at free X,c:P(X),n:N(X),m:J(X),j:X→D and arbitrary Y and handler h. The notation D₁ on count vectors is unrelated to this D. Let u₀:U be the tag at Z=O with second field 0_O and first field ΛY.λh l.l[O] (λo.o[D]) (λo.o[Y]) id_O. Put v₀=i_U u₀. Use i=i_U and l=l_U below.
+
+    e₀ u = E[D] none none (some u) id_D
+    p₀ d′ = d d′[U] (ΛX.λc n m j.m[U] (U(j)) u₀)
+    e₁ v = E[V] none (some (W(i) v)) none (e₀ ∘ l)
+    p₁ d′ = d d′[V] (ΛX.λc n m j.n[V] (W(p₀ ∘ j)) v₀)
+    e v  = E[V] (some v) none none e₁
+    p d′ = d d′[V] (ΛX.λc n m j.c[V] (p₁ ∘ j) v₀).
+
+By (52), p₀ e₀=id_U, p₁ e₁=W(p₀ ∘ e₀ ∘ l ∘ i)=id_V and p e=id_V. Now define the closed recursor **before** the constructor.
+
+    R[Y] g w = w[Y] (λu:U.u[Y] (ΛZ.λm b.
+        m[Y] (pull(g,p)) (ΛX.λf r′ t.g[X] (p ∘ f) r′ (G(t) b)))).
+
+Use e and r=R in (44)–(45). At the actual step the method sees h=pull(g,p), and the map in its third position is β_A at the specialization of A,k made by R. Therefore for free Y,g,a,
+
+    R[Y] g (C a)
+       = g[V] (p ∘ e) (R[Y] (pull(g,p ∘ e))) (G(β_A) (G(α_k) a))
+       = g[V] id (R[Y] g) a.                                        (53)
+
+The intermediate A and k in this display stand for Y and the displayed continuation on U. No equation is imposed on g or on the free packet. Replacing e in the constructor alone by
+
+    e′ v = E[B] (some (α v)) none none (e₁ ∘ β)
+
+for α:V→B and β:B→V changes p ∘ e to β ∘ α in both places. Thus the replacement passes (53) exactly for a split on the whole V, by comparison at free g. The symbols α,β in this replacement are independent of the two pair operations in (45).
+
+**Mark the public cut.** In V select the copy of D in X→D inside L(D,Z,Y) in M(D,Z). Its sign is positive. At the chosen t in that copy the occurrence b is the result binder of W(t) in N(t). This has the same sign and the same callback gate as in (21). There are two distinct t terminals, one in the stored value of P(t) and one at the input of that callback. The former is positive relative to the stored value, in the same direction as the old first-map output in M(t).
+
+On D let Hₖ act at P(X) by the indicated powers of ψ_X:X→X on the stored input and at N(X) by powers of σ_X:W(X)→W(X). Leave J(X) alone. The [proof of (21)](#finding-the-two-activations-in-the-full-law) with these fields gives
+
+    d (Hₖ (E[X] c n m j))[Y] h
+      = h[X] (Opt(ψ_X^{λ(k)}) c) (Opt(σ_X^{λ(k)}) n) m (H_{D₁(k)} ∘ j).
+
+In that proof the third field simply forwards its witness on a variable, uses none at a compound and forwards the same witness at q. In particular its presence at every translated binder does not add a marker. The same type substitution proof and type η step now use three arguments.
+
+Insert Hₖ at just the indicated positive D, not the other occurrence inside K(D,Y). Denote the structural action at V by Aₖ. Then writing r=λ(k), h=λ(D₁(k)) and Q=U(H_{D₁³(k)}) gives
+
+    p₀ ∘ H_{D₁²(k)} ∘ e₀ = Q
+    J′ = p ∘ Hₖ ∘ e
+       = p₁ ∘ H_{D₁(k)} ∘ e₁ ∘ ψ_V^r
+       = W(Q ∘ l) ∘ σ_V^h ∘ W(i) ∘ ψ_V^r
+    R[Y] g (Aₖ (C a)) = g[V] J′ (R[Y] g) a.                       (54)
+
+Only the first map of l in (44) gets Hₖ. The step argument h of that method is untouched, so the recursive argument in (54) is unchanged. The change to the outer callback can affect the second component of a pair, which β_A ignores. The packet identity therefore holds also in this marked calculation.
+
+At the derived one-map observation (54) gives s[X] (J′ ∘ j). This is one list at the carrier input by the displayed definition of R. Take k=eₜ. Each of r,h,D₁³(k)ₜ is positive. With the result marker at b and ψ identity, the leading argument now gets the mark at parent V. In Q the structural U action opens **both** D occurrences with H_{D₁³(k)}. Choose the local b at the same selected occurrence, with fresh Z at the old t. It gets the mark at parent Z. No mark is inserted by the pair or by its projections. Thus the same literal domain t→B gives the two singleton transfers and the two callback gates, with U→A crossing at V→A, and Z→B at Z→B. This is exactly the argument below (23).
+
+For the common matches set σ to identity. Then J′ v=W(Q) (ψ[V]^r v). The first demanded ψ is at the new P terminal, on the whole value, with all outside tests on V still in the stack. With just the input probe σ_X=W(φ[X]) the head sequence through s,j and the leading callback is unchanged before the first φ. The delayed argument at its input comes through the other t terminal at V. These are the two tests in [the origin proof](#two-applications-of-the-fact), with the same formulas for J′ and with Q identity on erasure. The closed type of each match separates the inner input and its outside arguments. Hence the **same** first match carries every fresh exterior variable of V, and the other carries every one below the first callback, including the local b. No claim about a particular third common match is needed.
+
+**Sharpness.** For the first alternative of (43) take both maps identity. For the second take S=G(V), I=C and P the necessity step of R. Then P ∘ I=id on an arbitrary free packet by (53), hence I ∘ P fixes every constructor output. It is a proper projection since its value on free w:V opens at head k, where w[A] k has head w. This gives equality in the bound |S|≥|V|+8.
+
+Subject to the marked transfer and size arguments this supplies the proposed conditional example. A counterexample to the universal implication here still requires a solution of (5) to instantiate it. The construction by itself is not such a solution.
+
+### Controls for the sharp bound
+
+[obstruction.py](../experiments/overnight-return-r2/obstruction.py) uses explicit System F programs and the existing normalizer. Run `python3.12 -B experiments/overnight-return-r2/obstruction.py` under the single-thread and 18 CPU second limits above. It gave 69 comparisons and 5,046 cached contractions.
+
+* Take D equal to the polymorphic identity type. Then |V|=65 and |B_A|=341. The test visits every subtree of B_A, checks the split and reads the actual callback. It checks (46) with the hidden type marked and either one leading change on V or two changes at every binder. Here each opaque type mark is interpreted by adding an argument of a fixed inhabited type. Missing the hidden change fails each time. These programs check concrete actions, leaving the independent opaque names and the lower bound to the proof.
+* A second producer of Z would invalidate (48). In place of a single f take f,f′:V→Z and use the packet of f′ ∘ g ∘ f ∘ j. At f=α_q, g=β_A, f′=α_k this gives the desired packet for independent q,k. Using f for both fails. The generic observation used in (51) has only one producer after j′=f ∘ j.
+* At the same closed D take e and p constant at closed points. With the literal R as r, both the free and the packed inputs give the first expansion of (53). The required identity, full step and necessity split all **fail**. In a separate control set D=V of the preceding example, let the payload refer to this V and let e,p be identities. The new outside carrier V(D) now has 187 nodes. Use a **free** family r on the original V in (44). Both open steps give g[V] id (r[Y] g) a, and the necessity decoder is a left inverse. The two carriers differ, and r is not the tested outer recursor. The ordinary projection through U fails for both controls.
+* The diagonal map through U(D) also fails on the closed example. Yet a single change to (45) allows a strict decrease, as follows.
+
+**Remove only the padding of the first component.** In (45) replace V⁺ by V and omit its i⁺ and l⁺. Keep the second component including its dependence on k. In the split case p ∘ e=id the following projection works for this modified family. In the closed constant example it works with r independent of its last input. Such an r can use the empty packet and the step at O. Let
+
+    S₀ = ∀Y.(∀X.(X→D)→G(X)→Y)→Y
+    P₀′ t[Y] z = t[Y] (λu.u[Y] (ΛB.λm b.
+                     m[Y] default (ΛX.λf r′ t′.z[X] f (G(t′) b)))).
+
+Here default is the step returning z[O] (λo.o[D]) 0_O. For I₀′ s[A] k, call s[A] with the following handler. Given X,f:X→D,b:G(X), use the hidden type X × (U⁺→A). Return k applied to the corresponding put. Its payload is G(λx:X.pair(x,k ∘ l⁺_U)) b, and its method is
+
+    ΛY.λh l.l[X] f (r[Y] (pull(h,e)) ∘ p ∘ f) fst.
+
+For constant r in the equal-carrier example the middle map can instead ignore its input and apply r[Y] (pull(h,e)) to a fixed closed point. Thus P₀′ ∘ I₀′ is identity on free s. On a modified output P₀′ returns the tag at V,e,a. Rebuilding at this tag gives the full modified output by p ∘ e=id or constancy. In particular both the tag and the return at the same X matter. The scripts checked sizes 22 against 65 and 83 against 187. On a free packet and on a fresh packed map the same decoder also recovers the very same tag from the **padded** output. Its section then fails to preserve that output. This is the reason the argument about the subtrees of B_A in (50) is needed.
+
+These controls test specific program comparisons. They do not supply (5), prove the universal size bound by testing or verify a solution at equal carriers.
