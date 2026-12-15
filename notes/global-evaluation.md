@@ -167,7 +167,10 @@ unrestricted policy, where every menu has least member {⊥}.
 Conversely let W(b) be nonempty. Apply I to c[b] m₀ ⊥ at label O.
 Use as answer ⊥ and all records λl.l z u with legal z and u sending
 some choice at z into L. Take seed ⊥ and step returning that record
-of z,u. This step passes. The result is the record of b,box_b.
+of z,u. For each legal z and each Q in W(z) this step receives
+u ∈ Q ⇒ L, so Q itself witnesses admission of the output.
+Records are closed by graph abstraction on the finite applications.
+The equation for I on E gives the record of b,box_b.
 Records are nonempty and injective by application to constants and
 projections. If the constructor passed, some Q in W(b) would therefore
 satisfy Q ⊆ ⋂ W(b). Such a choice is least.
@@ -181,15 +184,18 @@ private points. Use three distinct keys a,d,e and put
 
 All other labels allow all candidates. Then L is downward closed
 under graph inclusion, since every intersection is {⊥}. Although y
-belongs to neither choice, each has a member above y.
+belongs to neither choice, it is a subset of both [a,d] and [a,e].
+It is supplied as a raw term input. Its status as a label is irrelevant.
 
 For **any solution**, the image of t ↦ D_b t y on J must be exactly
-the downward closure of J. Indeed D_b t sends some point above y
-into J, giving one inclusion by monotonicity. Conversely fix any
+the downward closure of J. For t ∈ J the test at answer B_b forces
+D_b t ∈ B_b. Thus either D_b t [a,d] or D_b t [a,e] belongs to J,
+giving one inclusion by monotonicity. Conversely fix any
 v ∈ J and closed w ⊆ v. Let j x give w on key a and v on either key
 d or e, unioning the outputs. Each token needs just one positive key.
-Both choices map into J, yet j y = w. The required preimage is
-c[b] m₀ j. This works uniformly in w with v fixed.
+We have j ⊥ = ⊥ and j [a,d] = j [a,e] = v, so t = c[b] m₀ j passes.
+Now (1) gives D_b t = j on all inputs, hence D_b t y = w. This
+direction uses the equation in addition to typing.
 
 For any **syntactic** solution this image strictly contains J. Use
 v = c[O] m₀ ⊥ and w = c[⊥] m₀ ⊥ with the empty graph as raw tag.
@@ -213,10 +219,13 @@ answer A. It does not require g_b to satisfy an extra step condition.
 
 Here J fails downward closure even without assuming any syntactic c.
 Take v = E[O] m₀ ⊥ ⊥ and w = E[⊥] m₀ ⊥ ⊥. Again w ⊆ v and v ∈ J.
-Use the preceding record test with I in place of R, seed ⊥ and step
-returning the record of its tag. The open equation for I on E applies
-even at the empty tag, so w ∉ J. Thus this R admits no semantic c
-even with (1) restricted to legal labels in this one policy.
+Test I at label O with answer {⊥} ∪ {λl.l z | z a legal code}.
+Use seed ⊥ and k[z] m u p = λl.l z. For every legal z and every
+choice there, this lies in the answer regardless of m,u,p. The open
+equation for I on E gives I(⊥,k) w = λl.l ⊥. Applying to a nonempty
+constant separates this from ⊥, and identity separates it from every
+legal record. Thus w ∉ J. This R admits no semantic c even with (1)
+restricted to legal labels in this one policy.
 
 ## A separate syntactic check
 
