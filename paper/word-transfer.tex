@@ -321,10 +321,11 @@ closure that later instantiates a compound type. Together they force
 a written downward step when a root is reused.
 
 \begin{proof}[Proof of Lemma~\ref{lem:transfer}]
-Select the binders for a word from the outside in. For a word $w$
-being read within an owned source child, let $X$ be the chosen target
-parent and $T$ its spine type. We prove the following stronger
-alternative by induction on the rules for $w$.
+Select the binders for a word from the outside in. Given a selected
+source binder $x$, let $X$ be its chosen target binder and $T$ the
+spine type of $X$. For a word $w$ read at any spine in the subtree
+of a child owned by $x$, we prove the following stronger alternative
+by induction on the rules for $w$.
 \begin{enumerate}
 \item For every length $h$ at $X$, $w\cat\Word h\in\W(T)$, or
 \item there is one $v\in\W(T)$ with $w\cat t\le v$ for every suffix $t$.
@@ -333,9 +334,11 @@ At the top, with no parent, we ask only for a word at least as large
 in $V$.
 
 The empty word uses a single letter at the parent, or the empty word
-at the top. For a word inherited from a child, enter that child
-and use induction. Lemma~\ref{lem:choice} allows this intervening
-descent.
+at the top. If $w$ is inherited from a child, apply induction there
+with the same parent. At the top the first choice can start at any
+spine. Otherwise the child is still in the subtree of the original
+child owned by $x$. Part~2 of Lemma~\ref{lem:choice} allows any
+further descent there. No skipped edge needs an ownership witness.
 
 For $w=u\cat\Word n$ at $y$, choose its projected binder $Y$ as in
 Lemma~\ref{lem:choice} and take a witnessed $m\ge n$, strictly greater
@@ -520,9 +523,15 @@ $a_i$ and $\rho_i(a_i)$ in either order, where $a_i$ is the original received
 argument. Thus expansion gives equal types on the two sides.
 \end{itemize}
 
-The initial expression, with the gate written around the inner application, is $d\ (\Gate(V,\varnothing,\varnothing,e\ p))$.
-Its two applications use ordinary closures with their named values as environment
-entries. The gate has no slots and is the only gate initially.
+For values $f,x$ write $\operatorname{app}(f,x)$ for the closure
+$[h\,z,\varnothing,\{h\mapsto f,z\mapsto x\}]$ with fresh $h,z$.
+Write $\bar e,\bar d$ for the closures of the closed terms $e,d$
+with empty environments. For the reference $p:U$, form the inner
+closure $v=\operatorname{app}(\bar e,p):V$. The initial head is
+\[
+ \operatorname{app}(\bar d,\Gate(V,\varnothing,\varnothing,v)):U .
+\]
+The only initial gate holds $v$ and has no slots.
 
 Write $a\xrightarrow{\pi}r$ for a fitting stack, with its first frame on the left.
 These are all the rules.
@@ -533,7 +542,7 @@ These are all the rules.
 \item From $a\xrightarrow{\pi}r$ obtain $\rho_i(a)\xrightarrow{\downarrow_i::\pi}r$.
 \item On an input atomic at the end, allow a finite list consisting just of up
 casts, including the empty list. Apply $\uparrow_i$ by wrapping the current type in
-$\rho_i$. The resulting type is $r$.
+$\rho_i$. The resulting type~is~$r$.
 \end{enumerate}
 
 Rule 4 occurs only at the end. Rule 3 may be used before either ordinary
@@ -721,12 +730,19 @@ child each cross one gate, although only the root allocates a number.
 
 \section{A graph of receptions}\label{app:graph}
 
-At a fixed point on a branch, take all receptions so far as vertices. Include the
-initial gate and every gate emitted so far, even unused ones. For each such gate
-join every pair of numbers on slots \emph{whose variables occur free in its written
-type}, including occurrences inside domains. For a cutoff $K$ we may restrict to
-the induced graph on numbers $i\ge K$. Use a bit on each retained vertex, constant
-along edges. The root of a component is its least number.
+At a fixed point on a branch, take all receptions so far as vertices.
+For each gate $G$ of written type $H$, let $w_G(x)=i$ when the slot
+of the enclosing binder $x$ pairs $a_i$ and $\rho_i(a_i)$ in either
+order. Join every pair of distinct vertices in
+$\{w_G(x)\mid x\in\mathrm{FV}(H)\}$. Count free occurrences inside
+domains. Include the initial gate and all emitted gates, even unused ones.
+
+For example, a slot pairing $\rho_i(a)$ with $\rho_j(\rho_i(a))$
+contributes only $j$ when used. The inner $i$ is a vertex, but it
+needs a free slot of its own to contribute an edge at $G$.
+For a cutoff $K$ we may restrict to the induced graph on numbers
+$i\ge K$. Use a bit on each retained vertex, constant along edges.
+The root of a component is its least number.
 
 \paragraph{Which operation could add an edge?} Let $P$ be the set of gate births
 already recorded, identified with their fixed written types, addresses and slot
@@ -870,15 +886,15 @@ by $b$. Thus the side of an occurrence can be found by descending to it from the
 value. Read the stack starting at the head side. Term and type frames have the side
 reached so far. Each cast for $i$ changes that side for the tail by the bit of $i$.
 
-Here is the induction for an arbitrary pass. Place constraints on any chosen
-reference names by prescribing one allowed side per name. For a type operand $a$
-expanding to a chosen external name, similarly prescribe the value of
-$\text{side}\oplus F(a)$. Require these tests at all accessible reference leaves
-and at type bindings of code and type frames, throughout the head and stack. They
-test only a bare name after full expansion. We may leave all old names
-unconstrained. Place all new probes on the starting side $q$. In particular all
-fresh type names have prescribed value $q$, since the entering arguments have no
-wrappers. The side after the entering stack is $q$.
+Test each occurrence separately, unfolding sharing. Give each term and type
+name a set of allowed bits. Every accessible leaf in the head and stack must have
+an allowed side. For a code type binding or type frame $a$ expanding to a bare
+name, test $\text{side}\oplus F(a)$ against that name's allowed set.
+Start with both bits allowed for old names, or retain a restriction already
+proved for every occurrence in the entering value. Thus copies of an old
+reference may start on different sides. For each fresh probe allow only $q$.
+The entering value predates these names. Fresh references enter in their own
+frames and type frames supply bare names, all at $q$. The stack ends at $q$.
 
 \paragraph{Step invariant.} If the head side before a move is $s$, keep it for an
 ordinary move and replace it by $s\oplus b$ for a demand of bit $b$. All
@@ -909,8 +925,11 @@ equal to a wrapper about itself. In particular a gate with no free slots must en
 at a local binder. The argument works even if its bit was chosen independently.
 \end{itemize}
 
-This proves the invariant by induction on the steps, since later assignments of
-bits to fresh numbers leave all earlier tests unchanged. The required reference is
+At an arrow let $t$ be the sum of the gate bits on any path within the
+argument to a reference leaf. Before the demand its side was $s\oplus t$.
+Afterwards it is $(s\oplus b)\oplus b\oplus t=s\oplus t$, since old bits
+stay fixed. By induction every copy of a fresh term probe stays on side $q$.
+The required reference is
 reached on side $q\oplus C$. By \S\ref{pass:end} no cast precedes any frame of its
 written prefix. The prescription on each new type name therefore gives
 $(q\oplus C)\oplus F(L_x)=q$, that is, \emph{every new list has sum $C$}.
@@ -923,10 +942,10 @@ the invariant and the exact final type is the starting tip by
 frames and the starting tip differ in $F$ by $C$.
 
 \paragraph{Inheritance down the tree.} Pick any term frame. Its argument has side
-$q\oplus C$ in that prefix. Every accessible occurrence of its prescribed probe has
-side $q$. Keep just this prescription on the old references, add the next probes
-and apply the invariant at the child. That probe must be returned, so $(q\oplus
-C)\oplus C_{\mathrm{child}}=q$. Thus $C_{\rm child}=C$. The same reasoning is
+$q\oplus C$ in that prefix. Its probe was fresh in this pass, so every copy inside that
+argument has side $q$. Retain just this restriction on old names, keep the
+colouring, add the next probes and apply the invariant at the child.
+That probe must be returned, so $(q\oplus C)\oplus C_{\mathrm{child}}=q$. Thus $C_{\rm child}=C$. The same reasoning is
 available independently at every further child. Now prove by induction on the
 written type that every used inherited slot pair has difference $C$. At the tip use
 the cast calculation. For an occurrence in a domain use the induction hypothesis
@@ -1281,6 +1300,7 @@ already been established.
 \end{proof}
 
 \begin{thebibliography}{10}
+\setlength{\itemsep}{1pt}
 
 \bibitem{tlca}
 P.~Urzyczyn.

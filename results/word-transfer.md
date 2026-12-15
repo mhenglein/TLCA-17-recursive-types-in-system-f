@@ -14,6 +14,21 @@ The 40 Lean files, source manifest, exact axiom lists and toolchain pin match th
 
 **Standalone copy check at 3c7a76b.** PASS on 15 December 2026. Exported just `proof/` from the Git index into an empty directory. All 45 files other than the reading guide matched the original export, including the license. Recompiled all 40 modules there with warnings as errors. The 85 exact axiom lists and fresh kernel replay passed. The resulting `Audit.log` matched the digest below. This was separate from the generic project checks.
 
+## Second review candidate
+
+15 December 2026 · [Paper](../output/pdf/word-transfer.pdf) · [Source](../paper/word-transfer.tex) · [Objections and resolutions](../reviews/word-transfer.md#adversarial-review-of-the-second-candidate) · [Integration and check receipts](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/122)
+
+The [first candidate](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/79230a2a3ca9e8bd78c15c9339d9fd40a9c58c4a) remains available. The approved question is unchanged. The proof tree `28acb32f7752d4154b56ec06bbef4c3c88761fd4` matches both that candidate and [the revision linked by the paper](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/bdb251766ab4a71aa7d56cfa333c0a3d9fdc09c3/proof). The [current source comparison](../sources/word-transfer.md#from-each-open-rule-to-the-proof) adds a table mapping each requirement to Lean.
+
+* **Article.** Tectonic 0.17.0, one worker, epoch `1797292800`. All 20 A4 pages were rendered and inspected. The 79 internal jumps resolve. The 44 external annotations point to the same 37 destinations as before. The 23 declaration links match the checkout. Run `python3.12 -B scripts/check_papers.py` for all five byte comparisons and the declaration check.
+* **Links.** Across the five PDFs all 175 internal jumps resolve. GitHub returned matching objects for all 388 distinct file links. Of 20 other URLs after removing page fragments, 18 returned HTTP 200. The [1999 DOI](https://doi.org/10.1145/317636.317789) led to HTTP 403 at ACM. The [1985 DOI](https://doi.org/10.1145/22145.22175) in the retractions paper redirected to HTTP. We stopped before that insecure redirect. Crossref confirmed both entries ([1999](https://api.crossref.org/works/10.1145/317636.317789), [1985](https://api.crossref.org/works/10.1145/22145.22175)). The [1999 manuscript](../sources/icfp99.md) was accessible.
+* **Additional local checks.** Lean 4.33.1 compiled the 37 modules imported through Printed and six reviewer modules with warnings as errors. Fresh kernel replay passed. The tests compared independent simultaneous substitution, typing and conversion with the published definitions, checked the single-result specialization and exercised the four paper objections. They reuse the transfer theorem. The six test modules are outside the release and the counts for the [portable check](../proof/README.md).
+
+```text
+cf7e03d5320192dc830a8cc2eb0fb398197cfe3688456383de73747e500da041  paper/word-transfer.tex
+aaaa7dbc35e3d4cdefb9463549194cdd0b576c88f6477be3cb3dd5ce6a1aafd6  output/pdf/word-transfer.pdf
+```
+
 ## Public main
 
 **PASS on 15 December 2026.** The integrated proof, [article](../output/pdf/word-transfer.pdf) and [guide](../output/pdf/current-results.pdf) are together at [cc80a9e8f3c7778ab712c560e334c55650a15292](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/cc80a9e8f3c7778ab712c560e334c55650a15292). All 2,210 GitHub blob IDs matched the tested tree. A fresh public clone and direct downloads confirmed all five PDFs, their LaTeX sources and the README targets. [Build digests and link checks](owned-child.md#publication-checks) · [Integration and ownership](../reviews/parallel-integration.md).
