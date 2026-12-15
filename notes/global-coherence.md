@@ -89,7 +89,7 @@ pointwise inclusion of functions implies trace inclusion.
 ## Exact test at G
 
 Use [Taylor §6](https://www.paultaylor.eu/stable/semsf.pdf#page=12)
-for unary totality. More generally, at any positive finite arity a
+for unary totality with arbitrary subsets. At any positive finite arity a
 variable carries a relation Q on tuples of cliques. Arrows preserve
 related inputs. At ∀ use **all** tuples of spaces with the following
 choices throughout the type.
@@ -113,7 +113,8 @@ First, every web handler s:∀Z.(Z→A)→Y is uniquely f:A→Y acting by
 s[Z] j = f (j ⊥). Otherwise a handler token would have nonempty
 Z-support. Put two disjoint copies of the support side by side with
 no cross edges. The two finite demands on Z→A are compatible.
-Entries requiring nonempty Z input on both sides cannot conflict.
+Two nonempty Z inputs have nonclique union across the copies, so
+those entries are coherent in Z→A by the first arrow clause.
 Entries requiring none on one side are covered by coherence within
 the other copy. The demands differ but the output token agrees,
 contrary to the arrow rule. With empty support, each inner entry
@@ -139,14 +140,18 @@ the observation t[Y] s contains S exactly when some member of t is
 a subset of S. Its minimal elements recover t. Observing η(a) gives
 f(a).
 
-In the unrestricted case, take the answer relation of all tuples f(a).
-This makes the handlers related. Hence the observations must belong
-to that relation, proving necessity by injectivity. Conversely,
-a related handler accepts any constant tuple by taking the empty
-relation at O. In the pointed case take instead the bottom tuple
-and f-images of Q. The handlers qualify since every related tuple
-of j sends ⊥ into Q. The same observation argument gives necessity,
-and related constants plus ⊥ give sufficiency.
+Use one such observer per component. Choose the answer relation
+
+    unrestricted   B = { (fᵢ(aᵢ))ᵢ | a any tuple of cliques }
+    pointed        B = {⊥} ∪ { (fᵢ(aᵢ))ᵢ | a ∈ Q }.
+
+The handlers are related. In the first case all outputs qualify.
+In the second, related j send ⊥ into Q. Thus for related t the tuple
+of observations belongs to B. Membership supplies a single witness
+tuple a, or the bottom case. Injectivity now gives t=η(a), or t=⊥
+since observing ⊥ gives ⊥. Conversely any related handler accepts
+the constants at a by choosing the empty relation at O in the first
+case, or by a ∈ Q in the second. Pointed tests also accept ⊥.
 
 ## Why the same maps pass one test and fail the other
 
@@ -286,7 +291,9 @@ Run [coherence.py](../experiments/global-feedback/coherence.py) with
 label cases (144 failures without distinct output labels), 119 forbidden
 tables for five shapes, 19,761 comparisons and 132,545 renamings. The
 finite handler test has no failures in 4,096 unrestricted cases and
-three in 256 pointed cases. It also checks ν on the three vertices
+three in 256 pointed cases. All 56 two-vertex demands with nonempty
+support pass the disjoint-copy test and fail with all cross edges.
+It also checks ν on the three vertices
 and the observer on 878 cliques with 307 answer tests. These finite
 checks do not prove the infinite claims.
 

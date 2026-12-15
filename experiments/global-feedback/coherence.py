@@ -202,6 +202,37 @@ def candidates():
         print('PASS', trials, 'handler cases, pointed', pointed, 'failures', failures)
 
 
+def copies():
+    # F and its renamed copy must be compatible in Z -> A so that
+    # demanding F for a fixed Y output fails the outer arrow test.
+    cases = broken = 0
+    for z, a in product(graphs(2), repeat=2):
+        points = [frozenset(i for i in range(2) if mask >> i & 1)
+                  for mask in range(4) if mask != 3 or z]
+        entries = tuple(product(points, range(2)))
+
+        def compatible(t, u, cross=None):
+            p, x = t
+            q, y = u
+            if cross is None:
+                fit, same = (len(p | q) < 2 or bool(z)), p == q
+            else:
+                fit, same = (not p or not q or cross), not p and not q
+            return arrow(fit, same, x == y or (x, y) in a, x == y)
+
+        for k in range(1, len(entries) + 1):
+            for demand in combinations(entries, k):
+                if not any(p for p, _ in demand) or not all(
+                        compatible(t, u) for t, u in combinations(demand, 2)):
+                    continue
+                cases += 1
+                require(all(compatible(t, u, False) for t, u in product(demand, repeat=2)),
+                        'disjoint copies conflict')
+                broken += not all(compatible(t, u, True) for t, u in product(demand, repeat=2))
+    require(cases == broken > 0, 'missing cross-edge control')
+    print('PASS', cases, 'compatible disjoint demands, conflicts with cross edges', broken)
+
+
 def observations():
     # Direct graph on the continuation tokens. Each token is a nonempty
     # finite family of mutually incompatible demands. Compare the observer
@@ -264,5 +295,6 @@ if __name__ == '__main__':
     ports()
     diagrams()
     candidates()
+    copies()
     observations()
     pointed_example()
