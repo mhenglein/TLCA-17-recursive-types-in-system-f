@@ -921,7 +921,7 @@ First split an arbitrary V through U. Take u₀ = E[O] none nil (λo:O.o[U]), v�
     e v = E[V] (some (W(i) v)) nil l
     p u = d u[V] (ΛX.λn m j.n[V] (W(j)) v₀).
 
-Then p (e v) = W(l) (W(i) v) = v at free v. In particular V need not be minimum-size. The use of i,l only moves the callback's input. Replacing W(i) v by a reconstruction from l v is unjustified.
+Then p (e v) = W(l) (W(i) v) = v at free v. The smaller U already has (5) by (19), using none and nil in E and ignoring them in the handler. This last claim needs more than the split p ∘ e by itself. The use of i,l only moves the callback's input. Replacing W(i) v by a reconstruction from l v is unjustified.
 
 Now fix any closed D and maps α:V→D, β:D→V. For a closed constructor take closed maps. The calculation also works with extra parameters. In the next formulas a:G(V) denotes the payload. Define R before the method and constructor.
 
@@ -1023,4 +1023,6 @@ There is one matched pair at U₀ in either case. In the first, that pair carrie
 
 The experiments use the limits and command for [paths.py](#checks-for-joint-use-and-the-ordered-condition), with each script run separately. In developing the tests the first expected mark stopped at the outer W instead of traversing its input too. The comparison rejected it. The explicit structural operation now descends into that input. The probe test also has to supply **all** the fresh arguments of U to expose its head under η. These checks concern specific programs. No finite check proves the power, labeling or conversion arguments for arbitrary T.
 
-**What remains.** The construction is conditional on a finite closed one-map solution. It gives an equivalence of existence, not such a solution. It permits changing the carrier, and p ∘ e is itself a split through the smaller U. A viable minimality argument must say why a protected return cannot occur at a minimum carrier, or why all presentations can be changed to remove the relevant mechanism. The unrestricted exclusion of repeated calls, even with the whole-value test (20) and actual common returns, would already have to exclude (5).
+**What remains.** The construction is conditional on a finite closed one-map solution. It gives an equivalence of existence, not such a solution. It permits changing the carrier, and p ∘ e is itself a split through the smaller U. The unrestricted exclusion of repeated calls, even with the whole-value test (20) and actual common returns, would already have to exclude (5).
+
+**Next falsifiable test.** Here i ∘ l fixes every C output because C ends in i, and l ∘ i = id_U. Does joint use with the two common returns force such a projection in general? More precisely, at a one-map carrier T seek smaller closed S and closed P:T→S, I:S→T with P ∘ I = id_S and I (P (c[X] j)) = c[X] j at independent X,j. Then P (c[X] (I ∘ f)) and G(P) ∘ d ∘ I solve (5) at S. A split in the other direction on arbitrary free T, with no control of the constructor outputs, does not give this argument. No necessity of the stated projection is proved here.
