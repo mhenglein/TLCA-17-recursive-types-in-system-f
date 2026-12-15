@@ -177,6 +177,20 @@ def necessity():
     def g(a):
         return all_t(lambda b: arr(step_type(a, b), b))
 
+    # Check the actual parsed type. Quantifiers do not change sign.
+    def paths(a):
+        if a == t:
+            return ['']
+        if a[0] == 'arr':
+            return (['D' + p for p in paths(a[1])] +
+                    ['R' + p for p in paths(a[2])])
+        if a[0] == 'all' and a[1] != t[1]:
+            return paths(a[2])
+        return []
+
+    ensure(paths(g(t)) == ['DDR'] and paths(step_type(t, y)) == ['DR'], 'polarity')
+    f.passed('G has one occurrence along domain, domain, result')
+
     step = gen(lambda a: lam(arr(a, t), lambda j: f.const(arr(a, g(t)),
         lam(g(a), lambda q: gen(lambda b: lam(step_type(t, b), lambda h:
             at(q, b, gen(lambda z: lam(arr(z, a), lambda i:

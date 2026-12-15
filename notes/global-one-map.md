@@ -21,9 +21,12 @@ free parameters of a translated nested type.
 
 ## Necessity
 
-G is [positive](../sources/icfp99.md#what-must-a-definition-supply)
-by two domain crossings. Full recursion at μX.G(X) gives a
-constructor e:G(T)→T and a decoder d with d(e g) = g.
+Put H(X,Y) = ∀Z.((Z→X)→Y). Then G(X) = ∀Y.(H(X,Y)→Y).
+The path to X enters the domain H(X,Y), then the domain Z→X,
+then the result X. This gives two domain crossings. H alone is
+negative in X. G is [positive](../research/problem.md#working-interpretation)
+and uses the general positivity rule. Full recursion at μX.G(X)
+gives a constructor e:G(T)→T and a decoder d with d(e g) = g.
 Use d = recursor[G(T)] step with
 
     ΛX.λj r q.ΛY.λs.q[Y] (ΛZ.λf:Z→X.s[Z] (j ∘ f)).
