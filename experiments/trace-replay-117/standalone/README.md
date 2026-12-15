@@ -1,6 +1,6 @@
 # TLCA 17 · Check the direct proof with plain Lean
 
-**Research draft for [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117).** The [closed entry points](Target.md) are `TLCA17.noRecursor` and `TLCA17.noUnfold`. They rule out supplying the respective open rules at every positive System F body. Both specialize to Z(X) = ∀A.(X→A)→A. [OpenTarget](OpenTarget.md) proves the stronger results `TLCA17.Open.noRecursor` and `TLCA17.Open.noUnfold` allowing arbitrary common parameters. The [source rule](../../../sources/mendler.md) allows two domain crossings. See the [mathematical argument](../../../notes/trace-replay-117.md#the-direct-argument) and [scope](../../../notes/trace-replay-117.md#scope-of-the-source-rule). This is a scratch test under the [exploration rules](../../../AGENTS.md). The older [conditional paper](../paper/TLCA17.pdf) does not contain this direct proof.
+**Research draft for [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117).** The [closed entry points](Target.md) are `TLCA17.noRecursor` and `TLCA17.noUnfold`. They rule out supplying the respective open rules at every positive System F body. Both specialize to Z(X) = ∀A.(X→A)→A. [OpenTarget](OpenTarget.md) proves the stronger results `TLCA17.Open.noRecursor` and `TLCA17.Open.noUnfold` allowing arbitrary common parameters. The [source rule](../../../sources/mendler.md) allows two domain crossings. See the [mathematical argument](../../../notes/direct-word-proof.md) and [scope](../../../notes/trace-replay-117.md#scope-of-the-source-rule). This is a scratch test under the [exploration rules](../../../AGENTS.md). The older [conditional paper](../paper/TLCA17.pdf) does not contain this direct proof.
 
 ## Run
 
@@ -24,6 +24,8 @@ This works from an extracted source tree without Git. It prints the standalone s
 
 - For every well-formed finite ambient context, [RuleTyping](RuleTyping.md) checks the two sides, [Flexible](Flexible.md) derives a left inverse, [Renaming](Renaming.md) preserves its free input and [Ambient](Ambient.md) removes the auxiliary hypotheses. [OpenTarget](OpenTarget.md) includes a positive control using a free variable. An instance with c and r as actual term variables is well typed and fails the required law.
 - A reader proposed passing A = ∀Z.(X→Y)→Z through a polymorphic identity and then applying the returned value. [Compounds](Compounds.md) checks that two earlier names in a private operand may be used together by local code without emitting any new written gate. [The distinction](../../../notes/trace-replay-117.md#the-direct-argument) matters for the no-merge argument.
+
+[Compatibility test](Compatibility.md) records a separate joint replay of the independent occurrence argument and the direct proof. It does not change the dependencies of this check.
 
 ## Audit boundary
 
