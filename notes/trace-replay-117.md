@@ -33,3 +33,26 @@ Every gate demand contributes a new event to the history. Its length before inse
 **Limit.** The initial reference labels here are their names. Distinguishing two stack positions does not yet distinguish every syntax leaf of an expanded saved closure. See [the separate leaf selection test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7744883418). The Saved extension at a node is existential. It need not be the colouring of a chosen historical component. This construction uses the actual closure machine directly. It does not assume that erasing it gives a numbered SamePass execution.
 
 `Numbered.sufficient` requires only `Numbered.Needed`. Start from the one tree with false initial bits, select some maximal word of S and certify the itinerary of one continuation extension. Still open are historical incidence and colour transport for the two parity equations, then the strict suffix and containment witnesses. No result here gives that itinerary yet.
+
+## Two equations on the same stack
+
+[Input revision](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/4c3ac757e4304b1c7bbaac51e7d38a501d714c2b) · [Test source](../experiments/trace-replay-117/cert/Sides.md) · [Axiom checks](../experiments/trace-replay-117/cert/BranchAudit.md)
+
+**Question.** Can one read the two parity tests directly on the actual typed run, with no separately constructed evaluation of a recoloured term? For a whole-prefix colouring satisfying `Since`, yes at each pass. This does not give the suffix argument.
+
+Write F(a) for the xor of the reception bits on the outside of a, stopping at the first non-reception constructor. Write C for the xor of the entering gate bits during the pass. The hypothesis on each new event is exact. Its written type is scoped by the slot list. Each slot free in the written type has the gate bit. All new choices and all new domain gates get that bit, even if unused. There is no inheritance requirement on events before the cut. These colours are independent of the auxiliary initial false bits in `Needed`.
+
+Use the side q of the current head to interpret its pending stack. Ordinary frames keep the side. An up or down frame for i changes it by bit(i). A reception on the argument of a written universal makes the very same change. When a written arrow wraps an existing argument, the change on the new gate cancels the change of side. A terminal uses its written slot, so either conversion or cancellation gives the required change. This works for pending arguments beyond a received compound. An argument buried inside a compound never becomes a bare type operand by this test.
+
+A saved closure has one side for the code and the actual bindings under that code. A nested gate changes side independently, so a fetch restores the side of the saved value, including any further gates. `follow` preserves this interpretation through every step. The region of the contributing reference is q xor C. This computation uses the particular run, including all its demands. It requires neither a unique syntax label for every copy nor a choice of another run.
+
+`Outcome` records the exact final annotated type under the stack. `result` preserves it even when intermediate casts meet ordinary applications. At the surviving reference, Fit forces the written prefix and Shape identifies the fresh operands. Only the tail then consists entirely of casts. Across that tail, side xor F(current atom) stays constant. Hence `onePass` gives both conclusions.
+
+1. The two terminal atoms have F values differing by C.
+2. Every actual type argument along this written spine has F value C, including an argument to a vacuous quantifier.
+
+Every selected argument starts on side q xor C and expects the earlier input at side q. Thus `nextPass` forces the same C, given the corresponding `Since` condition on that segment. The fresh-name bounds are explicit. The first seed satisfies `initial`. The nonzero control opens a universal gate with a real down frame. The opposite choice bit fails the event test.
+
+**Review limits.** A reader flagged casts before ordinary arguments, copied gates, and reused numbers. We keep casts through all steps. Only the last tail is cast-only. The event index is the length of the accumulated history, which never pops. Branches may reuse numbers after divergence. No global uniqueness across siblings follows. A bare Tag and the loose general lifting theorem do not certify the written path or freshness for arbitrary starting labels. These must follow from the actual start and the construction. [CheckTree.leaf](../experiments/trace-replay-117/cert/CheckTree.md) checks the merged name only.
+
+**Still needed.** Derive admissible event colours from historical incidence. For shortened suffixes, an omitted choice can be present at a terminal, so the colour rule for a whole prefix cannot simply be reused. Derive equal old-variable counts there by expansion or another invariant. Then construct the historical root and strict suffix witnesses for the maximal continuation extension. The direct local comparison removes a second execution from this part of the argument. No negative answer follows yet.
