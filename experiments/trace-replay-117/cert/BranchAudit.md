@@ -3,6 +3,9 @@
 Reconstruct with [check.sh](../check.sh) outside this checkout.
 
 ````lean
+import Node
+import Length
+import Paint
 import Region
 import TwoDemands
 import Components
@@ -51,5 +54,12 @@ import CheckTree
 #print axioms Cut17.Numbered.Shadow.projectedStrict
 #print axioms Cut17.Numbered.Shadow.extendRegion
 #print axioms Cut17.Numbered.Shadow.nextRoot
+#print axioms Cut17.Numbered.Shadow.follow
+#print axioms Cut17.Numbered.Shadow.lengthAt
+#print axioms Cut17.Numbered.Shadow.fullLength
+#print axioms Cut17.Numbered.Shadow.ownedVisit
+#print axioms Cut17.Numbered.Shadow.Stop.paint
+#print axioms Cut17.Numbered.Shadow.belowReady
+#print axioms Cut17.Numbered.Shadow.selectRoot
 
 ````

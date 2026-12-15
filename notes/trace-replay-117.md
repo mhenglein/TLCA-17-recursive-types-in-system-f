@@ -119,3 +119,17 @@ Input [d6e3fb3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f
 **Location of fresh roots.** Start with one component positive at the cut. Follow the actual coloured gates, retaining their captured slots as the stack grows. `nextRoot` locates a new positive choice either in that component or in a written subtree reached through a domain owned by it. This assertion is about the supplied colouring and layout. It does not assume that a hidden compound has a single choice of origin.
 
 **Remaining step.** Carry an odd count at a source binder along its written horizontal and vertical steps on that same run, then combine the length and location statements along one extended maximal word. No proof of `RouteGoal` yet. The independent occurrence argument remains a separate test.
+
+## Can the same odd component be followed across intervening domains?
+
+Input [d78048e](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d78048ecb2d8dd8a52282800566fcd8575d957e6). [Node](../experiments/trace-replay-117/cert/Node.md) · [Length](../experiments/trace-replay-117/cert/Length.md) · [Paint](../experiments/trace-replay-117/cert/Paint.md)
+
+**Fix the head.** A visit carries the layout and free slots on arrival. A stop fixes one actual run and deck before comparing any colours. At a shared child, the shortened comparison gives the same count for both incident binders. Along a sequence of domains the old pair simply changes sides. Its two routes contain only earlier choices. The component test on those choices is unchanged by no-merge. Thus the parity difference persists with the same earlier name and root. When the younger local binder shares a child with this variable it inherits an odd count. Refine at this later pass, use the path from the earlier to the later root, and lift the resulting strict increase back to the original layout. This proves `lengthAt`.
+
+**Full component.** In `fullLength`, refine once more from the entire prefix to the current pass. Every length transfers. A root older than the pass permits a strictly longer path. In `ownedVisit` the initial cut at choice zero is still in the list of pass boundaries. This lets us change the representative horizontally while keeping the count in the full component.
+
+**Skip arbitrary domains.** At the first owned child the opposite slot forces the change bit. The incoming side on each actually selected argument then forces the same change at subsequent passes, including passes with no used inherited slots. `belowReady` keeps this information through any skipped domains. With the original cut retained, `selectRoot` finds either an odd component inside the parent or the very same root from before this pass. All comparisons use the same terminal stack for each visit.
+
+**Independent check.** I rebuilt the 24 modules of [17-RETURN-R3 at 178bb62](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/178bb62b7168499a539a5a2496016835f56c8413) using full draft imports instead of the extracted bases. A test deriving both `Shadow.Both` and `Colour117.Matched` from exactly the same assumptions passed fresh kernel replay. This tests interface compatibility, not identity of the existential witnesses. The direct argument has no dependency on that alternate proof.
+
+**Next step.** Compare the resulting words from the inside out. On reuse the strict gain must dominate every remaining outer suffix. Otherwise the inner word can be attached to the parent via its owned domain. `RouteGoal` remains to be proved.
