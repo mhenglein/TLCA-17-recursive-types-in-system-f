@@ -2,6 +2,8 @@
 
 15 December 2026 · 17-RETURN-R2 · [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7721729269) · draft ordinary argument based on c0528d5.
 
+**Update on repeated activations.** [The continuation](#continuation--can-a-binder-serve-itself-and-its-ancestor) shows conditionally that **any** closed one-map solution yields closed full G programs at a possibly new type where the same inner binder supplies both itself and the outermost result binder. It uses all the open arguments. The smaller-payload examples below do not give the assumed solution.
+
 ## Test and scope
 
 Use [Mendler's rule](../sources/mendler.md#what-is-computed) with the one fixed positive body
@@ -375,4 +377,160 @@ The last test group represents each q_b(A) by a fresh tag type pointing to A and
 
 The [later relative calculation](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/77a3264b84496633632052ab2f66b500a40a70d7/notes/global-relative.md#keeping-the-whole-payload-in-the-finite-unfolding) tracks a different target containing a type operand Y. The nonescape argument here uses the short target s[X] j and independence of Ω from X. It cannot simply be applied to a target p[Y] f. The occurrence markings build on the [leading cancellation test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/d7e656ac85f59ccb36718c90e29715045f2c2b2d/notes/global-cps.md#a-cancellation-test). The linked drafts are supporting arguments, outside this branch.
 
-**Remaining obstruction.** Whole-carrier transmissions can be essential matched pairs. A count of the surviving positions can stabilize even after carrying the complete list of fresh slots along a cycle. The next falsifiable question is whether a nonleading binder can supply its own fresh slot again **and** supply an ancestor's fresh slot in (9), while realizing all the intervening pairs. The idempotent assignment above needs precisely that reuse of D. A proof must use the contexts of the activations, since the labels, signs and unpaired lists alone permit it. The control with U rules out a shortcut simply banning a matched return of the entire type. Neither control is a one-map solution at its own carrier.
+**Remaining obstruction.** Whole-carrier transmissions can be essential matched pairs. A count of the surviving positions can stabilize even after carrying the complete list of fresh slots along a cycle. The next question at c91a248 was whether a nonleading binder could supply its own fresh slot again **and** supply an ancestor's fresh slot in (9), while realizing all the intervening pairs. The idempotent assignment above needs precisely that reuse of D. A proof must use the contexts of the activations, since the labels, signs and unpaired lists alone permit it. The control with U rules out a shortcut simply banning a matched return of the entire type. Neither control is a one-map solution at its own carrier.
+
+## Continuation · can a binder serve itself and its ancestor?
+
+15 December 2026 · [#117 continuation](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7728885938) on [c91a248](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c91a248d621ae94d818c7688ac4d74dfc57dc6a1). Ordinary draft. Keep the original general positive G, with both arrow-domain crossings.
+
+**Conditional theorem.** If there is any closed one-map solution (5), then there is a finite closed carrier and a closed solution of the full G step on it in which **one and the same nonleading universal b supplies both its own fresh type and the outermost fresh result type a**. We may take a positive b and require both signs at its leaves relative to its body. Both sets of term arguments are recovered by the open identity. The same conclusion holds for a closed one-map solution with these repeated uses.
+
+Here “supplies” means an actual transfer in the open calculation, not the occurrence of a compatible type in a program. Insert a single marked η expansion at the carrier cut. At the chosen b put one mark around the type operand, with the compensating operations on the leaves described below. In the first map at the step, the copy of the arbitrary child then takes a marked fresh operand at a and a marked fresh operand at b. Erase the marks to get the ordinary law. Neither the program text nor the input contains the distinguishing mark. The mark distinguishes a **position**, not just subformulas with equal types.
+
+Thus a general prohibition of these repeated uses would give a negative answer to the original question. Conversely nonexistence would imply the prohibition. The theorem supplies no original solution. It need not preserve a given carrier, a minimum size, the programs, or a proposed bound on the length of a computation. It does not assume that the two type slots meet in one argument. We first track an actual traversal of a single comparison, including all its private substitutions. Then we close the iteration without o and check the full step.
+
+### One marked operand
+
+A useful ordinary interpretation of a mark is
+
+    F(A) = (L→L)→A       i t = λ_:L→L.t       r w = w (λl:L.l),
+
+at a new free type L. Thus r ∘ i = id. We may instead keep F opaque, with the two term operations i,r of the same signatures and a single reduction r(i t) → t. Write them fully applied. This device tracks the type operands before erasure. Erasing F,i,r gives ordinary syntax, never an extra conversion rule in System F. Both readings below work. Use F⁰,i⁰,r⁰ for identities and, at each higher index, insert a new outer layer and remove that layer first on the way back.
+
+For a vector k of nonnegative integers at the quantifiers of a type V, let Hₖ:V→V be the expansion of [the two copies](#separate-copies-of-the-syntax) using F to depth k at each position. At ∀B abstract B on the receiving side and instantiate the source at Fᵏ B. At an arrow reverse on its domain and proceed forwards on its result. For a leaf of B take rᵏ if positive relative to its binder, iᵏ otherwise. Use identity on free atoms not being changed. The two sides are now ordinary terms using the same free parameters. In particular H₀ is the identity by the two η rules. No inverse i ∘ r is used.
+
+For the opaque calculation, termination follows by erasing marks. β and η steps remain steps, and each intervening cancellation shortens syntax. On typed terms the extra cancellation preserves confluence. Disjoint redexes commute. A reduction inside the argument of a cancellation commutes with it. Under substitution the applied i,r pair remains a pair, so any copies can still be contracted. A cancellation inside an η body cannot spoil a freshness condition. The operations are primitives with their argument, so do not themselves constitute an ordinary application for η. The remaining local peaks are the usual typed βη ones. This also lets us inspect a head by β and cancellations before shortening. Equivalently, compare the short forms, opening each desired spine at fresh arguments. An operand Fᵏ A with k positive is never a bare bound variable removed by η.
+
+### Getting an actual cycle
+
+Use the [single list](#strict-descent-from-the-original-one-map-equation) and its decoder d t[Y] s = t · Ω. We may first move the terminal result binder of T to the very front. It has no free occurrence in any domain it moves across. Supplying the same slots in the two orders gives inverse maps by both η rules. Transfer (5) along them as in strict descent. Name this first binder a. It has the positive terminal occurrence. It also has a negative one by the necessary pair at v_out in (6)–(7), which did not use minimum size. To see this without assuming o, use o only in the attempted reset of an unused v_out. That reset would give an impossible equality on fresh variables.
+
+Apply (9). For a binder t let wₜ be its nonempty list in order from the freshly introduced variable. Send t to its first letter f(t). This is a function on the finite set of binder **positions** of T. It preserves sign, sends no position to the leading spine and preserves the presence of either sign of leaf relative to the binder, by the common-list argument. Choose n≥1 at least the preperiod from a and divisible by the period. With b=fⁿ(a),
+
+    fⁿ(a) = b = fⁿ(b).
+
+So b is strictly under a, is positive and has both signs of leaf. For counts k put
+
+    D(k)ₜ = sum of k over wₜ with repetitions
+    l(k)  = sum of k over the hidden list χ.
+
+Let e_b be 1 at b and 0 elsewhere. In Dⁿ(e_b) the counts at **both** a and b are at least 1. Indeed the n successive first letters give a path of length n in each case. This observation alone would give just a path in a graph. The following construction forces the paths in a single open reduction.
+
+### Closing all the passes
+
+Use two additional arguments after each original universal, inserted raw. Write U=T* for the resulting type. The second argument is the step witness for G. The first is an option to supply the next input without any falsity assumption.
+
+    P(A) = ∀R.(A→R)→R→R
+    K(A,Y) = ∀Z.(Z→A)→(Z→Y)→G(Z)→Y
+    M(A) = ∀Y.K(A,Y)→Y→Y
+    (∀A.B)* = ∀A.P(A)→M(A)→B*
+    (B→C)* = B*→C*                      A* = A at a variable.
+
+Use none[R] h y = y, some x[R] h y = h x and nil[Y] g y = y. At a map u:A→B use
+
+    P(u) p[R] h y = p[R] (h ∘ u) y
+    L(g,u)[Z] j = g[Z] (u ∘ j)
+    M(u) m[Y] g y = m[Y] (L(g,u)) y.
+
+Both actions respect identity and composition by βη even on free p,m. In particular they are exactly the structural transports for P and M at a positive occurrence of the argument. The variation at a hidden-type endpoint inside the step is accounted for by L.
+
+Translate terms as in [the extra argument construction](global-one-map.md#carry-an-extra-argument-through-1). At type introduction bind both arguments and at a type application to a variable forward its two witnesses. At a written arrow or universal give none and nil. At the **symbolic** qₜ(A) use F to depth kₜ on A* and apply P(iᵏ) and M(iᵏ) to the witnesses for A. Translate the atom operations of (8) by iᵏ,rᵏ at that binder. Type substitution commutes with the translation, substituting the two witnesses with the type. This follows at variables by forwarding, at compounds because the root stays compound and at q by the recursive clause. Term substitution is ordinary. Thus both β steps are preserved. Type η uses two term η contractions too. Rule (8) is preserved since rᵏ ∘ iᵏ = id, including after arbitrary substitutions into A. When kₜ is zero the q clause still **forwards** the witnesses.
+
+A translated cut at T is exactly Hₖ at U, putting zero on the newly inserted binders. Indeed each old type slot now supplies the two transported arguments above, and the other arrows and universals are structural. On the right of (9) successive letters act by composition, so counts become D(k). Let
+
+    E₁[X] p m j = c*[X] p m j
+    B₁(t,Y,h) = d* t[Y] none nil h,
+
+where h : ∀Z.P(Z)→M(Z)→(Z→U)→Y. Translation of (9), erasing the side distinction, gives with l=l(k)
+
+    B₁(Hₖ (E₁[X] p m j),Y,h)
+      = h[Fˡ X] (P(iˡ) p) (M(iˡ) m) (H_{D(k)} ∘ j ∘ rˡ).       (10)
+
+This is why the calculation must use the shared list at **every leaf**. A count obtained independently at individual occurrences would not justify the transport. The only marked syntax on the left comes from Hₖ. The translated closed c,d contain no such operations.
+
+Now take I=∀R.R→R with its closed identity t₀. Define n finite stages, using a new name Bᵣ for the decoder at each stage. The result of each Eᵣ has type U.
+
+    Eᵣ₊₁[X] p m j = E₁[I] (some t₀) nil (λ_:I.Eᵣ[X] p m j)
+    fallback(h) = h[O] none nil (λw:O.w[U])
+    Bᵣ₊₁(t,Y,h) = B₁(t,Y,
+        ΛZ.λp m j.p[Y] (λz:Z.Bᵣ(j z,Y,h)) (fallback(h))).
+
+This is an external finite iteration of definitions. No fixed point or witness at a free type is assumed. In (10) the intermediate option becomes some (iˡ t₀). Applying the returned function to that argument leaves H_{D(k)} applied to the next Eᵣ, because the intermediate map was constant. Thus (10) holds with Eₙ,Bₙ, Dⁿ(k) and l=l(Dⁿ⁻¹(k)). This is induction on n, **for every k**, with fresh data at the last layer. In particular it does not multiply the number of marked cuts. The outer cut is used once.
+
+For the one-map programs take Eₙ[X] none nil j and Bₙ with h=ΛZ.λp m j.s[Z] j. At zero counts this gives (5) at U. At e_b it gives
+
+    s[Fˡ X] (H_{Dⁿ(e_b)} ∘ j ∘ rˡ).
+
+Thus even on the free map j the two positions are witnessed together. We next make the first map independent of this final change at X.
+
+### Full open G step
+
+Write k′=Dⁿ(k), J=H_{k′}. For independent Y,g:K(U,Y) form the closed operators by abstracting the displayed parameters.
+
+    seed(g) = g[O] (λo:O.o[U]) (λo:O.o[Y]) (pack[O] id)
+    R[Y] g t = Bₙ(t,Y, ΛZ.λp m j.m[Y] (L(g,j)) (seed(g)))
+    method(p)[Y] g y = g[U] id (R[Y] g) p
+    C p = Eₙ[U] none (method(p)) id.
+
+Here pack[O] id : G(O). Define R before C. In the marked comparison with **free** p:G(U), (10) gives
+
+    R[Y] g (Hₖ (C p))
+      = method(p)[Y] (L(L(g,J ∘ rˡ),iˡ)) (seed(g))
+      = g[U] J (R[Y] (L(g,J))) p.                                (11)
+
+In the first equality the last supplied j was id. In the second use rˡ ∘ iˡ = id. Neither the recursive call nor the payload is replaced by a constant. At k=0, J=id and L(g,id)=g by both η rules, so this is the full source equation. For nonzero k even the argument of the recursive call can change. The marked equation is a test of the programs, **not** a proposed alternative law.
+
+### Reading the two actual activations
+
+At k=e_b the left of (11) contains one marked interface binder, not one at a. On the right inspect J at a fresh x:U and its independent leading arguments. At the neutral x the operand for a is F to positive depth on the fresh a variable. Follow the path of term arguments to the old b, opening each at independent fresh slots. At the corresponding neutral the operand for b is F to positive depth on its own **different** fresh variable. Indeed Hₖ is the explicit expansion. Each arrow argument is the reversed expansion on a fresh variable, and each reversed step uses the matching previously supplied types. Peeling i or r at a leaf exposes that neutral with its spine. No adjacent pair can erase one of these type operands. Type η cannot remove a compound operand. The transported P and M slots are extra arguments and do not replace any old slot.
+
+For clarity about timing use the opaque reading. Trace head demands with delayed substitution, under an operation at an atom if needed, without reducing inside the arguments of a neutral until opening the selected argument. The **only** written type application introducing F in the entire left side is at b in the expansion H_{e_b}. There are also type annotations, but neither β rule ever uses an annotation as a type operand. Each use of this site has already received the local type at the preceding type introduction. Its operand is that assigned type with F around it. A copied expression retains the assignments made so far. At the first neutral the outer variable was already available and the inner one had not even been introduced by the test. Its later introduction is fresh for every such earlier assignment. The F on the inner variable must therefore come from another activation. In particular merely having two copies of one previously supplied type does not suffice. Erasing F and the leaf operations preserves these head substitutions and deletes only the bookkeeping, leaving the η-expanded carrier cut of the unmarked comparison. All conclusions refer to that syntactic calculation, with no assumption about an optimizer keeping the same reduction schedule.
+
+The converse uses [necessity at G](global-one-map.md#necessity) directly. A full G recursor even without the repeated-use condition gives (5). This proves the claimed equivalence. The construction does not force the repeated binder to belong to the leading binder's dependency group. That distinction is important below.
+
+### Open controls for the construction
+
+Use the [reader](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/4874bcf0371d6bb4d4f919527df1a1c7fab6465b/notes/finite-specialisation.md#result) with empty telescope, writing fresh local names
+
+    Q(A) = ∀B.(B→A)→(A→B)→B→A          V = ∀A.(Q(A)→A)→A.
+
+The reader gives e,d:V→V with d(e z) = z on free z. Mark B to depth k and leave A unmarked in the middle. Direct calculation gives d(H_{0,k} (e z)) = H_{k,k} z. Indeed at fresh A and h, the first use opens B at A. The resulting expression starts
+
+    rᵏ (z[Fᵏ A] (λq.iᵏ (h (move(q))))).
+
+At B,f,g,w the moved argument is
+
+    rᵏ (q[Fᵏ B] (iᵏ ∘ f ∘ rᵏ) (iᵏ ∘ g ∘ rᵏ) (iᵏ w)).
+
+The r and i at the two types are distinct instances. This follows by the two projections of the reader's duplicated value and composition of its transports. The inner binder really can transmit both fresh arguments in an open self-retraction. But the leading choice in this example already uses the fresh A, whereas (5) fixes it **before** that slot is known.
+
+[power.py](../experiments/overnight-return-r2/power.py) checks this formula, independently marks each position of the translated type, and removes each of the two expected marks separately. For a test of (10) and the last step put V₀=V and Vᵣ₊₁=G(Vᵣ). Take eᵣ,dᵣ by lifting e,d through r copies of G. Use
+
+    cᵣ₊₁[X] j = pack[X] (eᵣ ∘ j)                  decoder dᵣ₊₁.
+
+Each is a genuine open pair, but takes maps **into Vᵣ** and stores them in **Vᵣ₊₁**. Translate literally, close the intermediate stages by the option rule and test with a free map. Also mark the hidden indices so the intermediate options and final step have to change type. The last step check uses a free family of recursive functions on V₀*, since the final observation consumes Vₙ*. They cannot be identified in this test. With the ordinary F above, n=1,2,3 and k=1,2,3 on the reader, the script checked 38 comparisons in 6,712 cached contractions on Python 3.12.5. The checks include the failure of changing only the first map in the marked step.
+
+### A dependent argument through two activations
+
+Even the presence of a **single** input f:A→B involving both fresh types does not by itself force distinct binder positions. For a genuine split with a different target let
+
+    S = ∀A.((∀B.(A→B)→A)→A)→A
+    J(P,C,D) = ((D→P)→((C→D)→D)→D) × ((P→D)→C)
+    W = ∀P R.(∀C.(∀D.J(P,C,D))→R)→R.
+
+Use Church products and projections only on constructed values. Set C(P)=∀Z.(∀B.(P→B)→Z)→Z. Choose this C in the encoding of z:S at P,R. Supply to the handler the method
+
+    m[D] = ⟨λg h.z[D] (λw.h (λc.c[D] (ΛB.λf.w[B] (f ∘ g)))),
+             λf.ΛZ.λq.q[D] f⟩.
+
+In the decoding at fresh A,h choose P=I→A, u a=λ_:I.a and v t=t t₀. Open W at P,A with handler
+
+    ΛC.λm. fst(m[A]) u (λk.h (ΛB.λf.k (snd(m[B]) (f ∘ v)))).
+
+The result is z[A] (λw.h (ΛB.λf.w[B] (f ∘ v ∘ u))), hence z[A] h on a free z. The D of m has been called twice. The earlier P is compound and private, yet essential to this calculation. Lifting the split through G gives open package recovery for S at G(W). It does not identify G(W) with S.
+
+[activations.py](../experiments/overnight-return-r2/activations.py) also uses P=A and tests the same two calls with arbitrary new operations on D. Put Q(X)=L→X with fresh L and use free uₓ:X→Q(X), vₓ:Q(X)→X supplied as polymorphic variables. Insert a split on the earlier P. The marked answer at A,h is
+
+    v_A (z[Q(A)] (λw.u_A (h (ΛB.λf.v_A (w[Q(B)] (u_B ∘ f ∘ v_A)))))).
+
+This requires no equation on the free u,v. Resetting just the earlier P projection loses this answer. Both programs of the original split were checked at empty context. There were 12 comparisons, 546 cached contractions. Both scripts use the earlier checker and its 20,000 contraction bound. Run from the repository root with python3.12 -B followed by the script path. No search or random seed.
