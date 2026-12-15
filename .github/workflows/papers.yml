@@ -1,0 +1,41 @@
+name: Paper reproducibility
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "paper/*.tex"
+      - "output/pdf/*.pdf"
+      - "proof/*.lean"
+      - "scripts/check_papers.py"
+      - ".github/workflows/papers.yml"
+  pull_request:
+    paths:
+      - "paper/*.tex"
+      - "output/pdf/*.pdf"
+      - "proof/*.lean"
+      - "scripts/check_papers.py"
+      - ".github/workflows/papers.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  papers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Tectonic 0.17.0
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          url="https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz"
+          curl -fLsS --retry 3 "$url" -o tectonic.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum -c -
+          tar xzf tectonic.tar.gz tectonic
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Check linked declarations and rebuild all five PDFs
+        run: python3 -B scripts/check_papers.py
