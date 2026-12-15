@@ -64,8 +64,9 @@ Take k = 4 plus the number of ∀ in Φ. The next section gives a fixed
 finite closed D for k. Membership in D is Π[k], meaning k alternating
 predicate blocks starting universally, with a first-order matrix,
 relative to U. A single graph can reduce membership to D even as
-the policy varies, provided the predicate is uniformly Π[k] in a code and parameter for
-the policy and gives the same answer on all its presentations. Define
+the policy varies, provided the predicate is uniformly Π[k] in a
+code and parameter for the policy and gives the same answer on all
+its presentations. Define
 
     K(A) = ∀X.(X→A→A)→(X→A)→Φ(X)→A
     T    = ∀A.(D→A→A)→K(A)→A.
@@ -149,8 +150,9 @@ on its graph arguments. Passing means truth.
 * Negation of t at U uses λv.diff(t,v) at U→L. For the negation of
   a conjunction of t at U and u at V use
   λv w.diff(pack(t,u),pack(v,w)) at U→V→L. Both follow by testing
-  every passing input. These operations suffice for Boolean logic,
-  including equality by negating diff.
+  every passing input. For instance λv.diff(diff(x,y),v) at L→L
+  passes iff no member of L equals diff(x,y), exactly when x = y.
+  Negated conjunction suffices for all finite Boolean combinations.
 * For universal graph quantification take an argument o:O and use
   o[⊤] for the variable. For universal predicate quantification use
   ∀X and ignore the tag. All choices at other tags still give subsets.
@@ -183,14 +185,21 @@ expression as above, obtaining Vₖ(Z). The input formula changes z alone.
 
 For the upper bound on **arbitrary** Vₖ inputs, first name O and B by
 two universally quantified predicates, guarding by agreement with
-their definitions on all graphs. O is Π[1]. B is Π[2] by the signs in
-Step, including the negative occurrence of O inside B. Each agreement
-and its negation fit both classes at level three by padding. With the
-names fixed the compiled matrix uses only arrows and variables, hence
-only graph quantifiers. The k prefix binders alternate under negation
-and W witnesses join their respective blocks. The two names join
-block one. This proves the upper bound without assuming an oracle
-for membership in Vₖ or a truth predicate for arbitrary formulas.
+their definitions on all graphs. O is Π[1]. In B, ∀R starts a
+universal block. A failure of Step(R) chooses X existentially and
+requires h:(X→O)→R. Failure of X→O selects a graph and a failure
+of O. Thus all remaining predicate choices are existential and B is
+Π[2]. In each case a menu certificate joins its label's choice.
+
+For S equal to O or B and name N the guard is
+∀x. (¬N(x) ∨ S(x)) ∧ (N(x) ∨ ¬S(x)). The two clauses fit ∀∃∀ by
+using blocks 1,2 for S and 2,3 for its negation. Swapping these
+placements fits ∃∀∃ too. Graph quantification preserves both classes.
+With the names fixed the compiled matrix uses only arrows and variables.
+The k prefix binders alternate under negation. Their W witnesses join
+their respective blocks. Quantify both names universally in block one
+and imply this test from both guards. The names are unique and exist.
+This proves the upper bound without assuming a truth predicate.
 
 ### How one graph handles different menus
 
