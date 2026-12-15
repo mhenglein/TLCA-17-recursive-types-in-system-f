@@ -3,6 +3,8 @@
 Reconstruct with [check.sh](../check.sh) outside this checkout.
 
 ````lean
+import TwoDemands
+import Components
 import SuffixTests
 import CheckTree
 
@@ -29,5 +31,15 @@ import CheckTree
 #print axioms Cut17.Numbered.Shadow.fromEquation
 #print axioms Cut17.Numbered.Shadow.Test.valid
 #print axioms Cut17.Numbered.Shadow.Test.identityControl
+#check Cut17.Numbered.Shadow.togetherAt
+#check Cut17.Numbered.Shadow.strictPart
+#print axioms Cut17.Numbered.Shadow.actualRange
+#print axioms Cut17.Numbered.Shadow.togetherAt
+#print axioms Cut17.Numbered.Shadow.noJoin
+#print axioms Cut17.Numbered.Shadow.findPart
+#print axioms Cut17.Numbered.Shadow.directed
+#print axioms Cut17.Numbered.Shadow.strictPart
+#print axioms Cut17.Numbered.Shadow.Check.checked
+#print axioms Cut17.Numbered.Shadow.Check.separate
 
 ````

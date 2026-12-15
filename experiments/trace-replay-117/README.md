@@ -41,6 +41,10 @@ The checker creates a fresh temporary directory, extracts the pinned sources fro
 
 [Shadow](cert/Shadow.md) gives a second typing on the same execution. [Ages](cert/Ages.md) discharges its timing premise for every previous pass boundary. [Odd](cert/Odd.md) combines these comparisons and the full-prefix tree with the all-one test for base oddness. The current entry point is `Cut17.Numbered.Shadow.fromEquation`. See the [positive and negative controls](cert/SuffixTests.md) and [scope of the result](../../notes/trace-replay-117.md#omitted-choices-and-the-all-one-test). The link to strict heights and containment chains remains open.
 
+## Choice paths and components
+
+[Routes](cert/Routes.md) extracts the actual transfers of each binder. [Components](cert/Components.md) proves that no two old components merge, an earliest choice reaches every member, and refinement in a later pass gives strict progress in demand order. [TwoDemands](cert/TwoDemands.md) tests the latter statement on a typed gate crossing. Strict progress in written height still needs a separate proof.
+
 ## Provenance
 
 The [source implication](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741467016), [typed traversal](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7743072074), [gate](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741029259), [replay](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741954055) and [token observation](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7744191455) come from the linked project work. The supplied review integrates those inputs and adds the remaining tests and repairs. Review.md changes only a local link for the fenced format. The pinned base supplies the existing [license](../../LICENSE), [Mendler source notes](../../sources/mendler.md) and [ICFP comparison](../../sources/icfp99.md).
