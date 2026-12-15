@@ -66,12 +66,17 @@ pair work at this N?
 Use the [single head call](global-routing.md) and the
 [field test](global-signature.md#a-necessary-condition-for-an-arbitrary-closed-t).
 Fix m≥1. Take distinct type variables a₁,…,aₘ,b,R,Y. Work in the
-context Δ below, with each term using only finitely many variables.
+context Δ below, with exactly these declarations. Each term uses only
+finitely many variables.
 
     xᵢₙ:aᵢ    for each i and n≥0        p:a₁→…→aₘ→b
     u:∀A₁…Aₘ C.A₁→…→Aₘ→(A₁→…→Aₘ→C)→R
     s:∀Z.(Z→Hₘ)→Y.
 
+At an atomic type a normal term has a variable head. Term and type
+eliminations keep its final free result atom. In particular u and s
+can only end in R and Y, even at compound instantiations. This also
+excludes a neutral at O, which could otherwise return any type.
 At aᵢ a normal term must be some xᵢₙ. At b it must be
 p x₁ₙ₁ … xₘₙₘ. Admit all types over Δ. A choice at a type is a set
 of Δ-terms modulo βη. Allow all choices with these exceptions.
@@ -185,5 +190,10 @@ Exploratory `lake env lean --stdin` in `formal/` checked the two
 inductions on ordinary functions under the four displayed equations
 and functor laws (Quot.sound). It also checked the missing coordinate
 given the bounds at unused indices (propext, Classical.choice,
-Quot.sound), and the diagonal contradiction (no axioms). These tests
-do not prove the System F argument. TLCA-17 remains open.
+Quot.sound), and the diagonal contradiction (no axioms).
+A second [stdin test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7730818140) using
+[SystemF](../formal/FrontierResearch/SystemF.lean) checked preservation
+of a fixed free result atom through any typed variable-headed sequence
+of eliminations (propext, Quot.sound) and that an atomic head takes no
+arguments (propext). This assumes a head and typing. The normalization,
+renaming and candidate proofs remain informal. TLCA-17 remains open.
