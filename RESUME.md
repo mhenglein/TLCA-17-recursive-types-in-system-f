@@ -1,13 +1,13 @@
-# Extract a recursor for a fixed observation at the actual recursive program
+# Trace a producing call and distinguish a hidden code from a recursive child
 
-15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-actual-step.md)
+15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Source](notes/global-step-scope.md)
 
-Main reference [28a19c6](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/28a19c67598989957b48ad79bc103e62b9e7dbd0) at `28a19c67598989957b48ad79bc103e62b9e7dbd0`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/99c982be825bfd85910a06ad70e61b8badb5d85b) with research through `8e934a2653870263d55910668c363c73b17072c8`.
+Main reference [fe58fdf](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/fe58fdf74b9badf4a428223c80786d872b96bf65) at `fe58fdf74b9badf4a428223c80786d872b96bf65`. This extends [the earlier draft](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/daca5418d75502123c580a7c49bc6131598d7b3d) with research through `a299a6dc28e319af64f29974217c91325d3eb4ab`.
 
-The proposed extraction assumes both the full open law and a second equation reproducing the recursive program at a fixed observation. A finite cycle removes the supplied recursive argument under these hypotheses. The method can itself contain a separate copy of the program. All 18 controls passed with 329 contractions. The extraction proof is informal. Infrastructure passed.
+In the finite method presentation the draft isolates one call producing the step head, even after payload inspection. For the selected positive body a hypothetical split lets a companion function recover the payload from a code. Such a code need not represent a recursive child. The split remains unproved. Infrastructure and both controls passed with 28 and 49 checks. The general arguments remain informal.
 
 ## Next test
 
-Trace the first call that produces the step head after inspecting the payload. Can cooperating translations be reduced to one such call? Check the actual open law with the Joint and Binary controls. The original question remains open.
+Track the reading function and the code together across repeated visits. Test whether the same assignment must persist and whether an abstract pattern can meet those constraints. The original question remains open.
 
 Follow the Global Attack Board on main. Test Lean ideas only via stdin or temporary files outside the repository. Keep pre-reset work separate. No new Lean files, papers, LaTeX files or PDF builds in the repository.

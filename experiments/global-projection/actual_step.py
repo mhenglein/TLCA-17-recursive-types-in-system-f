@@ -124,7 +124,84 @@ def control(joint):
     compare(name + " restoration", f.sub(varied, "rho", r), call(r, t), Y, env, {"Y"})
 
 
+def cooperation():
+    """Two full-interface methods, with an actual iterator as the final target."""
+    carrier = all_t(lambda b: arr(K(b), b, b, b))
+    method = lambda b: all_t(lambda x: arr(arr(x, carrier), arr(x, b), D(x), b))
+    base = gen(lambda a: lam(K(a), lambda h: const(a, const(a, default(a, h)))))
+
+    def inner(a, h, j, s, x):
+        return at(call(j, x), a, h, call(s, x), call(s, x))
+
+    def produce(use_first):
+        def feed(a, h, x, j, s, q):
+            fn = s if use_first else lam(x, lambda u: inner(a, h, j, s, u))
+            return at(call(q, zero), a, default(a, h), fn)
+
+        return gen(lambda a: lam(K(a), lambda h: gen(lambda x:
+            lam(arr(x, carrier), lambda j: lam(arr(x, a), lambda s:
+                lam(D(x), lambda q: feed(a, h, x, j, s, q)))))))
+
+    def fallback(a, k):
+        return at(k, O, lam(O, lambda v: at(v, carrier)),
+                  lam(O, lambda v: at(v, a)), nil(O))
+
+    def context(a, h1, h2, arg):
+        send = lambda v: at(h2, carrier, identity(carrier),
+                             const(carrier, fallback(a, h1)), some(carrier, v))
+        return at(h1, carrier, identity(carrier), lam(carrier, send), some(carrier, arg))
+
+    F = gen(lambda a: lam(method(a), lambda h1: lam(method(a), lambda h2:
+        lam(carrier, lambda x: context(a, h1, h2, x)))))
+    c = lam(E(carrier), lambda v: gen(lambda a: lam(K(a), lambda h:
+        lam(a, lambda b: lam(a, lambda d:
+            at(h, carrier, lam(carrier, lambda x: at(x, a, h, d, b)), v))))))
+    L1, L2 = produce(True), produce(False)
+    one, two = at(L1, Y, g), at(L2, Y, g)
+    whole = at(F, Y, one, two)
+    inp = call(c, p)
+    env = {"g": K(Y), "y": Y, "p": E(carrier), "rho": arr(carrier, Y)}
+    compare("two methods on free t", whole, lam(carrier, lambda x:
+        at(x, Y, g, default(Y, g), default(Y, g))), arr(carrier, Y), env, {"Y"})
+    compare("two methods on constructor", call(whole, inp), at(g, carrier, whole, p),
+            Y, env, {"Y"})
+
+    def run(m, u, k, q):
+        return at(m, u, identity(u), k, q)
+
+    marked_first = run(one, carrier, rho, some(carrier, inp))
+    compare("first method returns through its argument", marked_first, call(rho, inp),
+            Y, env, {"Y"})
+    J, g0, bridge = ("T", "J"), ("v", "g0"), ("v", "bridge")
+    earlier = at(L1, J, g0)
+    return_through = const(carrier, call(bridge, fallback(J, earlier)))
+    colored = run(two, carrier, return_through, some(carrier, inp))
+    mark = call(bridge, default(J, g0))
+    colored_rec = lam(carrier, lambda x: at(x, Y, g, mark, mark))
+    extra = {"bridge": arr(J, Y), "g0": K(J)}
+    compare("second method after answer separation", colored,
+            at(g, carrier, colored_rec, p), Y, env | extra, {"Y", "J"})
+    merged = f.sub(f.sub(f.sub(colored, "J", Y), "bridge", identity(Y)), "g0", g)
+    compare("recover both cooperating methods", merged,
+            call(whole, inp), Y, env, {"Y"})
+
+    erased = run(two, carrier, const(carrier, y), some(carrier, inp))
+    kept = lam(carrier, lambda x: at(x, Y, g, y, y))
+    compare("retain only second method", erased, at(g, carrier, kept, p), Y, env, {"Y"})
+    compare("open law after deletion", call(kept, inp), at(g, carrier, kept, p), Y, env, {"Y"})
+
+    # Here the outside head has to survive erasure of the bridge itself.
+    other = at(one, J, const(J, base), bridge, some(J, default(J, g0)))
+    compare("intervening bridge", other, mark, Y, env | extra, {"Y", "J"})
+    stripped = f.sub(f.sub(other, "J", Y), "bridge", identity(Y))
+    compare("outside head remains outside", stripped, default(Y, g0), Y,
+            env | {"g0": K(Y)}, {"Y"})
+    ensure(spine(f.nf(stripped))[0] == g0, "wrong supplying call")
+    f.passed("wrong supplying call excluded")
+
+
 if __name__ == "__main__":
+    cooperation()
     experiment(True)
     experiment(False)
     control(True)
