@@ -151,7 +151,7 @@ def layers():
 
 
 
-def readers(joint):
+def readers(joint, *, terms_only=False):
     name = "Joint" if joint else "Binary"
 
     def F(t):
@@ -218,6 +218,8 @@ def readers(joint):
     it = gen(lambda y: lam(K(y), lambda k: lam(N, lambda z: at(z, y,
         lam(Q(y), lambda w: at(w, y, identity(y), identity(y),
             const(F(y), lam(arr(K(y), y), lambda run: call(run, k)))))))))
+    if terms_only:
+        return F, K, N, make, it, decode
     p, y, k = ("v", "p"), ("T", "Y"), ("v", "k")
     compare(name + " recovery", call(decode, call(make, p)), p, F(N), {"p": F(N)})
     fold = at(it, y, k)
