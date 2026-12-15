@@ -53,14 +53,18 @@ no such conditions. In particular H must have a negative P.
 Use fresh P,p,fᵢ,gⱼ as variables. Temporarily allow the extra steps
 fᵢ(gⱼ v) → v. Ordinary term and type β together with these steps
 terminate. Substitute U for P, a fresh u for p and identity for every map.
-This sends each step to at least one ordinary β step, including under
-binders. Use System F strong normalization. We do not assume confluence of the extra rules.
-At the end we substitute the indicated maps, making each extra step
-an actual conversion.
+Measure a term by the maximum β reduction length of this specialization
+**before** doing any reductions. This is finite by System F strong
+normalization and finite branching up to renaming. Each ordinary step
+still gives one step at the same position. Cancellation gives two,
+id (id v′) → id v′ → v′, also under binders. The measure thus strictly
+decreases. No confluence of the extra rules is needed. For the intended
+maps each extra step is an actual conversion.
 
 To observe a term of type A free of P, supply its fresh arguments π
-down to an atom, using a new type variable at each ∀. All ordinary
-variables in scope have P-free types, apart from p and the maps.
+down to an atom, using a new type variable at each ∀. Require P-free
+types only for the **free** variables apart from p and the maps.
+Bound variables inside the term can have arbitrary types.
 Suppose that after the identity specialization the term equals a
 variable y:A. Here y can be u when A=U, or an ordinary variable.
 
@@ -92,6 +96,13 @@ only instantiations on π substitute fresh atoms. Abstract π and use
 η. This proves the assertion for ordinary y by induction and the
 u case by the same argument. Applying it to (1) gives (2). The
 index is fixed before choosing the actual maps.
+
+The head walk inspects only terms at atoms, never the body of a
+binder. The recursive calls inspect operands of the outer spine in
+the same context, adding only fresh P-free observations. For
+H(P)=(U→P)→P→U and h=id, the transport λa x.f₁(a(f₂ x)) binds
+a:U→P and x:P. With r[P] k p=k (λ_.p) p both binders disappear
+before the head test and the result is f₁ p.
 
 The proof needs no closed inhabitant of U. The first example used a
 point for convenience.
@@ -177,7 +188,7 @@ without a separate Z field in U.
 
 [Probe](../experiments/global-feedback/reflection.py) with
 `python3.12 -B experiments/global-feedback/reflection.py`. It compares
-symbolic cancellations with direct open reductions for 67 readers at
+symbolic cancellations with direct open reductions for 68 readers at
 each of I=∀A.A→A and G(I), tests the converse and the smaller package,
 and breaks the cancellation law on purpose. It also checks an empty
 U and a failure from using P as a type argument. At U=I the latter

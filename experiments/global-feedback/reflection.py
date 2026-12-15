@@ -291,6 +291,12 @@ def observe(u, seed, sig, table, read, chosen):
 
 
 def examples(u, sample):
+    # Local binders mention P, but neither is free at the atomic observation.
+    sig = arr(arr(u, P), P, u)
+    table = f.identity(arr(u, u))
+    read = gen(lambda p: bind([f.sub(sig, 'P', p), p], lambda k, x:
+               call(k, f.const(u, x), x)))
+    yield sig, table, read, 0
     # A later callback returns an earlier input through another port.
     sig = arr(P, P, f.Bool, arr(P, u), u)
     table = bind([u, u, f.Bool, arr(u, u)], lambda a, b, mode, k:
