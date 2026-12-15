@@ -22,9 +22,8 @@ inspects label codes still needs a System F implementation.
 
 One fixed finite type passes this test. Its interpretation may have
 infinitely many elements. One pair of **semantic graphs** works for
-all the indicated policies,
-all legal hidden labels, and all closed graph arguments j,s, including
-ill-typed ones. This refutes an obstruction based only on those tests.
+all these policies, legal hidden labels and closed graph arguments j,s,
+including ill-typed ones. This refutes an obstruction based only on those tests.
 It leaves open [equation (1)](global-one-map.md) in System F.
 
 Use the [structural model](arbitrary-carrier.md#interpretation-and-assumptions).
@@ -140,11 +139,15 @@ candidates. Let each other tag have an independent menu. This is the
 the candidate quantifier restricted to the menu. A variable instantiation
 uses its assigned choice. A compound uses its interpreted predicate at
 ⊥. Both substitution proofs are unchanged. Conversion still holds on
-arbitrary closed arguments. Order graphs by inclusion.
+arbitrary closed arguments. Order graphs by inclusion. In this model
+[application](../formal/FrontierResearch/Tags/Meaning.lean) is monotone
+in both inputs. An arrow token and its finite list of requirements
+still witness the output after either input grows. This applies to
+tag arguments too.
 
 Now take **any** closed T,c,d satisfying (1). Let J be the closed graphs
-passing T. Say a set is compatible
-if **one** member of J contains all its elements. Its elements need not pass.
+passing T. Say a family is compatible if one member of J contains all
+its elements. The elements need not pass.
 Fix a nonzero tag b. Give it exactly the choices Q(S) consisting of ⊥ and the
 [distinct points](../formal/FrontierResearch/Tags/Witness.lean) xᵢ for
 i in S, for S in any nonempty family M of subsets of ℕ.
@@ -153,27 +156,36 @@ Use the following fixed operations, independent of the menus.
     B(b)   = c[b] ⊥
     Aᵢ(v)  = c[⊥] (λx.if x contains key i then v else ⊥)
 
-B(b) and every Aᵢ(v) pass by typing. All Aᵢ(v) together have a passing upper bound, by using
-c[⊥] with the map returning greatest on any key and ⊥ otherwise.
-This map passes on the bottom-only choice. For arbitrary sets Vᵢ of
-closed graphs, including empty sets, the required condition is
+Write Q ⇒ J for maps taking closed members of Q into J. Typing gives
+
+    for every tag z and every Q allowed at z,
+        for every closed f in Q ⇒ J,  c[z] f ∈ J.
+
+Thus B(b) passes by any choice at b. For Aᵢ(v) take just Q = {⊥}
+among all the choices at ⊥. The map sends ⊥ to ⊥ even for v outside J.
+All Aᵢ(v) together have a passing upper bound by using c[⊥] with the
+map returning greatest on any key and ⊥ otherwise, at the same Q.
+For arbitrary sets Vᵢ of closed graphs, even empty, we claim
 
     {B(b)} ∪ {Aᵢ(v) | i ∈ ℕ, v ∈ Vᵢ} is compatible
       iff some S in M has every Vᵢ compatible for i in S.        (3)
 
 For sufficiency choose a passing upper bound yᵢ for each required set.
 Elsewhere use greatest. Put j x = union of yᵢ over keys present in x.
-This has finite support per token, maps Q(S) into J and dominates each
-single-key map. Thus c[b] j is the required bound by monotonicity.
+One key suffices for each token. Each xᵢ has only its own key, so
+j xᵢ = yᵢ, and j ⊥ = ⊥. This gives j in Q(S) ⇒ J. No closure of J
+under unions is needed on other inputs. Since j dominates each
+single-key map and ⊥ ≤ b, monotonicity gives the bound c[b] j.
 
 Conversely run d on a passing upper bound with answer tag ⊥ and
 handler s[z] f = λk.k z f. As answer predicate allow ⊥ and exactly
 these pairs at legal z where f maps some permitted candidate into J.
-This makes s pass. By monotonicity and (1) the result dominates the
-pair (b,⊥) and each (⊥,single-key map). The first projection eliminates
-⊥ and forces label b by the private key. The second projection gives
-one map f above all those maps. For its one chosen S, f xᵢ is the
-required bound of Vᵢ at every i in S. Neither projection tests absence.
+Every allowed argument of s therefore yields an allowed answer.
+By monotonicity and (1) the result dominates (b,⊥) and every
+(⊥,single-key map). Apply the result to λx y.x. It gives at least b,
+so the result is a pair and its label must be b by the private key.
+Applying it to λx y.y gives one f above all the maps. For its one
+chosen S, f xᵢ is the required bound of Vᵢ at every i in S.
 
 Nothing requires a Vᵢ to be a singleton. Thus (3) composes on arbitrary
 finite trees using the same operations. At each node choose a permitted
@@ -192,16 +204,21 @@ u₀,u₁ allow only the bottom-only predicate. Let zᵢ return greatest
 at uᵢ and ⊥ elsewhere, ignoring k. No passing upper bound exists at I
 by testing uᵢ with bottom k. Yet the left side for Vᵢ = {zᵢ}, i = 0,1
 passes with the bound c₀[b] j where j sends xᵢ to zᵢ by key dispatch.
-At each R use a choice i with R ≠ uᵢ. The handler sees a map sending
-both ⊥ and xᵢ to ⊥. Monotonicity gives both lower bounds and B(b).
+For each answer R,Y and passing k, we have Y(k[b] f) whenever
+f ∈ Q({i}) ⇒ Y, for either i. Choose i with R ≠ uᵢ. The actual f
+sends both ⊥ and xᵢ to ⊥. The premise applies even if k inspects
+the other point. Thus the bound passes directly at I without j
+mapping either choice into I. Monotonicity gives domination of all
+three graphs.
 This is the [different-answer escape](iterator-section.md#a-different-choice-for-each-answer)
 with separate data. It refutes (3) for that constructor only.
 
 The same script also enumerates 30,720 finite comparisons for (3).
 On subsets of two keys it computes allowed upper records by enumerating
 all monotone maps. It compares them with direct checks for upper bounds
-of the two input families. It also checks the iterator's two-choice
-truth table. These checks cover the order argument only.
+of the two input families. For the iterator it checks every
+binary-valued handler on the three input bits at b. These are finite
+checks of the order and quantifier arguments only.
 
 **Gap.** Can any finite T carry these operations on arbitrary sets?
 A proposed bound on incompatible families must account for the

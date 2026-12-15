@@ -175,11 +175,21 @@ def bounds():
             cases += 1
     f.passed(cases, 'record comparisons on arbitrary sets in the diamond')
 
-    # Two private answers. Each child fails at its own answer only.
-    ok = [[False, True], [True, False]]
-    ensure(all(any(row) for row in ok) and not any(all(col) for col in zip(*ok)),
-           'a different child at each answer')
-    f.passed('iterator choices change with the answer')
+    # A handler can inspect all three f values, even at an unused point.
+    # Bit 0 is f(bottom), bits 1 and 2 are f(x0) and f(x1).
+    choices = (0b011, 0b101)
+    rows = (0b010, 0b100, 0b000)  # answer tags u0, u1, all other tags
+    for target in ({0}, {0, 1}):
+        def legal(row, q):
+            return all(((row >> i) & 1) in target for i in range(3) if q >> i & 1)
+
+        for k in product((0, 1), repeat=8):
+            if all(k[m] in target for q in choices for m in range(8) if legal(m, q)):
+                ensure(all(k[row] in target for row in rows), 'passing handler')
+        if target == {0}:
+            ensure(not any(all(legal(row, q) for row in rows) for q in choices),
+                   'unexpected uniform choice')
+    f.passed('iterator choices change with the answer, all 256 handlers tested')
 
 
 if __name__ == '__main__':
