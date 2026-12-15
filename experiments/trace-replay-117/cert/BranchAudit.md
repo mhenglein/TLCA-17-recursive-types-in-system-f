@@ -3,7 +3,7 @@
 Reconstruct with [check.sh](../check.sh) outside this checkout.
 
 ````lean
-import AllPasses
+import SuffixTests
 import CheckTree
 
 #check CheckTree.leaf
@@ -21,5 +21,13 @@ import CheckTree
 #print axioms Cut17.Numbered.uniqueBirth
 #print axioms Cut17.Numbered.propagate
 #print axioms Cut17.Numbered.allPasses
+#check Cut17.Numbered.Shadow.suffix
+#check Cut17.Numbered.Shadow.fromEquation
+#print axioms Cut17.Numbered.Shadow.recover
+#print axioms Cut17.Numbered.Shadow.suffix
+#print axioms Cut17.Numbered.Shadow.oddPass
+#print axioms Cut17.Numbered.Shadow.fromEquation
+#print axioms Cut17.Numbered.Shadow.Test.valid
+#print axioms Cut17.Numbered.Shadow.Test.identityControl
 
 ````
