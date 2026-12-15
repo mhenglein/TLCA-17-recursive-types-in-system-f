@@ -1026,3 +1026,128 @@ The experiments use the limits and command for [paths.py](#checks-for-joint-use-
 **What remains.** The construction is conditional on a finite closed one-map solution. It gives an equivalence of existence, not such a solution. It permits changing the carrier, and p ∘ e is itself a split through the smaller U. The unrestricted exclusion of repeated calls, even with the whole-value test (20) and actual common returns, would already have to exclude (5).
 
 **Next falsifiable test.** Here i ∘ l fixes every C output because C ends in i, and l ∘ i = id_U. Does joint use with the two common returns force such a projection in general? More precisely, at a one-map carrier T seek smaller closed S and closed P:T→S, I:S→T with P ∘ I = id_S and I (P (c[X] j)) = c[X] j at independent X,j. Then P (c[X] (I ∘ f)) and G(P) ∘ d ∘ I solve (5) at S. A split in the other direction on arbitrary free T, with no control of the constructor outputs, does not give this argument. No necessity of the stated projection is proved here.
+
+## Descending at a return of type ∀A.(U→A)→A
+
+15 December 2026 · [projection test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7735355386) · draft ordinary arguments.
+
+Take **any** finite closed U and V=W(U), as above. Use raw open βη throughout. Keep both η rules. Let i=i_U and l=l_U. Comparing outputs before and after i ∘ l is stronger than comparing the answers of a decoder.
+
+**Theorem.** Any closed one-map solution (5) at V gives a closed solution of (5) at the strictly smaller U. More precisely, there is a closed δ:U→G(V) such that, at fresh A and k:U→A,
+
+    c[X] j [A] k = k F(X,j,A,k)                F(X,j,A,k) : U
+    δ (F(X,j,A,k)) [Y] s = s[X] j.                                 (24)
+
+For any closed **full** G solution C,R at V, we can take a single δ with
+
+    C a [A] k = k F(a,A,k)                     F(a,A,k) : U
+    δ (F(a,A,k)) = a                                                (25)
+
+on arbitrary free a:G(V). In particular the entire G(V) splits through U. The claims need no assumption on where the two matches occur. They use the shape of V. They do not turn the smaller one-map solution into a full recursor on U itself.
+
+### Exposing the head
+
+In (24) take [the isolated list](#strict-descent-from-the-original-one-map-equation) at V. It has form [M] K τ where M and all entries have just Y,s available. K:U→M and τ takes M to Y. In long normal form c[X] j [A] k must have head k or j. A head j would survive the supplied list and contradict the head s at Y.
+
+For (25) a further argument matters. Work first at **free** Y,g:K(V,Y),t:V. Write B(t) for the long normal form of R[Y] g t at Y. If C a [A] k has head a, substituting C a for a demanded t leaves head a, even with further eliminations. Thus B cannot have head t. If it has head g, its first type operand is already V. Write H:V→Y for its second term argument. By the full law
+
+    H[C a/t] = R[Y] g = λv:V.B(v).
+
+H contains no free t. Otherwise take an occurrence with no other t-headed spine above it in the long normal form. It has at least the eliminations [D] L since the comparison is at an atom. It now has head a. All heads above it are unchanged, so this free a survives, which is impossible. But then H, a proper subterm of B(t), has the very same long normal form as λv:V.B(v). This contradicts finite size. These are the only possible heads of B. Hence C a [A] k has head k. A split decoder alone was not used for this head exclusion.
+
+Use the [necessary decoder](global-one-map.md#necessity) D with D(C a)=a. Isolate one demanded C a as for (5), giving different free aᵢ to different demands. Identification of the aᵢ preserves short normal forms. Thus the surviving answer is aᵢ[Y] s for some i. At the head demand that introduced this aᵢ, close all other copies at pack[O] (λo:O.o[V]). Its list now has only Y,s free and gives (C a) · [M] K τ = a[Y] s.
+
+### Keeping the callback independent
+
+In either case put
+
+    δ u [Y] s = (K u) · τ.
+
+Consider (K F) · τ at Y with A,k **still independent** of Y,s. Substitution A:=M, k:=K gives the desired answer by the list calculation. Here is why the answer already holds before substitution.
+
+At a comparison with an ordinary variable of A-free type, take long normal forms first. All surrounding declarations except k have A-free types. Open the ordinary type with fresh type and term variables down to its result atom. This atom is distinct from A. The head cannot be k, whose only atomic result is A. Every other head survives substitution. Its type operands have to become the fresh variables in the η expansion of the comparison variable. A compound cannot do this. A itself cannot do so either, since M was formed before any of those fresh variables. Hence all these operands were already the required ones. Every argument is now compared at an A-free type against the corresponding fresh variable. Continue down the finite expansion. This proves the comparison before substitution. It uses no assumption on the internal complexity of M or K.
+
+At the initial result Y the same head reasoning applies. For s[X] j the operand must already be X because M cannot mention X. For a[Y] s even M=Y causes no ambiguity. The alternative a[A] with its term argument ends at A and has no further eliminations, whereas the comparison ends at Y. In either case the remaining argument comparison is exactly the ordinary variable case. This proves (24) and (25). No step changes an impredicative instantiation to a fresh variable by an inverse substitution.
+
+In particular δ (l (c[X] j)) [Y] s = s[X] j, and δ (l (C a)) = a in the full case. One can replace l by
+
+    l' w = w[D] L · τ'    where     (L u) · τ' = u
+
+for any fixed closed such arguments, or simply use l. With l the smaller programs are
+
+    c₀[X] f = l (c[X] (i ∘ f))                 d₀ = G(l) ∘ δ.
+
+The check uses l ∘ i = id_U. U has five fewer type nodes than V, counting a variable, arrow and universal as one node each.
+
+### What the standard projection can preserve
+
+**Uniqueness.** If I:U→V and l ∘ I = id_U at free u:U then I=i. Extra parameters independent of the fresh arguments are harmless. Indeed in I u [A] k a head other than k would have to be u, since l (I u)=u. Starting at the closed U, reaching result A with head u requires some type operand containing A. After A:=U this operand is compound. It persists on that head even when the result U is further opened. This contradicts the fresh bare operands of η-expanded u. With head k write k B. Then B[U/A,id/k]=u and the ordinary variable comparison just proved gives B=u.
+
+Thus for P=l the two requirements P ∘ I=id and I ∘ P fixing every output are equivalent to independence of F from A,k up to βη. Apply a free k to compare F with F specialized at U,id. Conversely this comparison suffices with I=i. In (20) it holds. The decoder conclusions (24) and (25) test only the part of F visible to δ.
+
+### A test that defeats every section at l
+
+Assume (19) from the two-return construction, with its marked evidence when testing the actual returns. Change only the outer constructor. For A,k as above put
+
+    D₀(A)         = (U→A)→U
+    z(A,k)        = E[D₀(A)] none nil (λq.q k)
+    n(A,k)        = some (i_V (i z(A,k)))
+    C⁺ a [A] k    = k (E[V] n(A,k) m_a e).                         (26)
+
+This is a closed constructor with a bound. For the replacement test with α:V→D, β:D→V use some (W(α) (i_V (i z(A,k)))) in the D slot and keep the previous replacements in m_a and e. The whole calculation (20) is unchanged. Indeed h_g never inspects this **outer** N argument. In (21) it receives the transported n and still discards it. Thus (22) and (23) hold unchanged, including the tests with free ψ and φ. The same local argument for the two actual common matches applies. One can also put a free variable in place of the outer n in (21). No demand of it is possible before any of the indicated heads, since that neutral could not be passed over. The **inner** n in e is still inspected.
+
+Yet even C⁺ (pack[X] j) is changed by i ∘ l. To see this apply both outputs to fresh A,k. Equality would give equality of the node inside k with the node at U,id. Apply the old p to each node. At the former (19) gives
+
+    W(e) (i_V (i z(A,k))) = i (e (i z(A,k))).
+
+Apply l, then p, then l to recover z(A,k). The same operations recover z(U,id) at the latter. These two values differ. Apply d of (19) at a fresh result L with the handler ΛX.λn m j.h[X] j for free h:∀X.(X→U)→L. The exposed operands D₀(A) and D₀(U) differ. Even at fixed A two independent k,k′ yield different map arguments. This did not use the payload. It works also for free a. By uniqueness **no** I with l ∘ I=id can fix the changed outputs after l.
+
+This is a conditional construction from (19), and ultimately from (5) with the preceding marked construction. It disproves the inference to the standard projection within that hypothesis. It does not supply a finite carrier solving (5), or exclude other P.
+
+### Two forms of any projection fixing the outputs
+
+Here is a reduction with no restriction to P=l. Let S be any finite closed type, let P:V→S and I:S→V be closed and suppose P ∘ I=id_S. Use either family C r [A] k = k F(r,A,k) from (24) or (25), with r denoting the independent inputs in that family. Suppose I (P (C r)) = C r throughout. For isolation below S has a closed point. Use P on a closed constructor output, taking X=O and j=λx:O.x[V], or the corresponding packet.
+
+**First form.** If I s [A] k has head k, write the argument as B(s,A,k). There is a closed P₀:U→S with
+
+    P₀ (B(s,A,k)) = s
+    B(P₀ (F(r,A′,k′)), A,k) = F(r,A,k)                              (27)
+
+at *independent* choices A,k and A′,k′. Conversely (27) suffices, taking P=P₀ ∘ l and I s [A] k=k B(s,A,k). This result allows replacing P. It does not assert P=P₀ ∘ l.
+
+To prove it open S on all its fresh leading arguments Σ down to the result variable Xᵣ. Isolate a single use in P (I s) · Σ = s · Σ, separating the s copies and closing all but the one giving the head as in (25). None of the elements of Σ can depend on those copies. The resulting list [M] K τ has only Σ free. Compare
+
+    (K (B(s,A,k))) · τ     with     s · Σ.
+
+After A:=M,k:=K the two are equal. Before substitution the result is Xᵣ, so k cannot head the comparison. The head must be s. A leading type operand becoming one of the fresh type slots could only be that very variable or A. In the latter case M is bare, hence τ empty and M=Xᵣ. This is the unique terminal slot of Σ. There cannot be an extra elimination at the head s since the specialized head has exactly Σ as its spine and ends at the atom Xᵣ. Supplying A at that terminal slot instead would end at A before substitution. This is impossible. All the original type slots are thus forced. Now compare each term slot by the ordinary variable argument above, using η inputs fresh even for M. Abstract Σ in (K u) · τ to get P₀ u. This gives the first equation of (27). Comparing the arguments at the free k in I (P (C r)) gives B(P(C r),A,k)=F(r,A,k). Applying P₀ gives P₀ (F(r,A,k))=P(C r) for every A,k. This proves the second equation.
+
+**Second form.** Otherwise I s [A] k has head s. S then has exactly one leading universal and its variable is the result atom. Write S as the spine of arguments zᵢ:Dᵢ(A) and binder A ending at A, keeping their legal order. In particular any arguments before A have domains independent of A. Opening S at that spine, one has
+
+    I s [A] k       = s · (A, Jᵢ(s,A,k))
+    P t · (A,zᵢ)    = t[A] (K(t,A,zᵢ))
+    Jᵢ(s,A,K(I s,A,zᵢ)) = zᵢ.                                      (28)
+
+Indeed P t at the end of Σ must start at t to give the fresh s. A different head persists, and t cannot occur at a type slot. Since I s [A] k starts at s, all the leading type operands of s in this comparison come directly from I. No closed or compound operand can supply a fresh variable. Only A is available, so there is exactly one such operand and no tail. The term arguments must be the indicated variables. S has at least one term slot since it is inhabited. A term slot before A is actually impossible, as follows.
+
+Open each Jᵢ on its own fresh spine Δᵢ before substituting k in (28). It must have head k. Otherwise its head persists and cannot be zᵢ. Consequently Dᵢ(A) ends at A and the term has form
+
+    Jᵢ(s,A,k) · Δᵢ = k Lᵢ(s,A,k,Δᵢ).
+
+In particular all term slots follow A. For fixed r,A set s₀=P(C r) and q(k)=K(C r,A,Jᵢ(s₀,A,k)). Output preservation requires
+
+    q(k) (F(r,A,q(k))) = k (F(r,A,k)).                              (29)
+
+Conversely (28) in this form and (29) give the required two identities by direct expansion. In the body K(t,A,zᵢ) u the head cannot be t. It would become s, blocking recovery of every zᵢ in (28). If its head is a zᵢ, there can be only that one slot. Dᵢ then has no leading universal because K has no access to Δᵢ's fresh variables at its type operands. The other possible head is u:U. In particular a proof limited to (27) would omit a real alternative.
+
+**Control.** At U=∀X.X→X let 1=ΛX.λx:X.x. The same P below has two different sections, i and I′.
+
+    P t [X] x = t[X] (λu:U.u[X] x)
+    I′ s [A] k = s[A] (k 1).
+
+Both composites with P reduce to the open identity. But l (I′ s) = s[U] 1, distinct from s. This illustrates the second form without a one-map solution. In particular uniqueness for l does not follow from P ∘ i=id alone.
+
+### Checks for the projection test
+
+[section.py](../experiments/overnight-return-r2/section.py) reruns the [whole.py](../experiments/overnight-return-r2/whole.py) two-layer controls with the extra field. For that finite check U is the translation of G(I), the outside type is W of the translated fixed target, and the recursive family is still free. The hidden type in z uses the actual outside callback and returns the translation of I. It packs the callback at that type. These choices allow direct testing **without** postulating (19) at equal carriers.
+
+The check compares the projected and original outputs on the free payload and a fresh packet. It recovers the field, distinguishes different callbacks at fixed A, and checks that the original step and the derived observer still work, even after independently changing the callback inside the node. It also checks the two sections of the control P. Running `python3.12 -B experiments/overnight-return-r2/section.py` under the same limits as whole.py gave 53 comparisons and 7,058 cached contractions. The two matches again carried 22 and 21 fresh operands, with the two direct gates and 105 earlier projections. This checks the finite instances only. The equal-carrier claims use the ordinary arguments above.
