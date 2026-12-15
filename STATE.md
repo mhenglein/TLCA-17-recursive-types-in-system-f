@@ -15,6 +15,10 @@
 * [C048](research/claims/C048.md) gives actual reader recovery. [C097](research/claims/C097.md) excludes full recursion on one type that supports recovery and iteration. A solution for the reader alone would leave the Z obstruction intact.
 * Translations changing ordinary System F or using extra definitional equalities are outside the statement. No novelty or external review claim is made.
 
+## Review edition
+
+[Review preparation](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/122) preserves the [proof snapshot](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/bdb251766ab4a71aa7d56cfa333c0a3d9fdc09c3/proof). [Simplification](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/121) and the [reader question](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/118) are separate follow-ups. The [conditional packet](experiments/trace-replay-117/README.md) dates from 15 December 2026. Its original seven-page article assumes a trace condition. The direct proof does not.
+
 ## Earlier approaches and limits
 
 * [C151](research/claims/C151.md) excluded finite package towers. [C152](research/claims/C152.md) and [C153](research/claims/C153.md) show why the observation tests alone did not suffice. Their individual typed recovery gaps are covered by C155.

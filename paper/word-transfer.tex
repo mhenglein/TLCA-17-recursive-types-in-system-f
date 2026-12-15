@@ -5,8 +5,7 @@
 \usepackage[margin=3cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
-\usepackage[hidelinks,pdftitle={A word obstruction to Mendler recursion in System
-F},pdfauthor={Marcus Henglein}]{hyperref}
+\usepackage[hidelinks,pdftitle={TLCA 17: A word obstruction to Mendler recursion in System F},pdfauthor={Marcus Henglein}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{invariant}{Invariant}[section]
@@ -22,7 +21,7 @@ F},pdfauthor={Marcus Henglein}]{hyperref}
 \newcommand{\cat}{\mathbin{\cdot}}
 \newcommand{\Gate}{\mathsf G}
 \newcommand{\repo}{https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f}
-\newcommand{\rev}{3c7a76bc3d51a38e2263021545618c7106e53242}
+\newcommand{\rev}{bdb251766ab4a71aa7d56cfa333c0a3d9fdc09c3}
 \newcommand{\src}[2]{\href{\repo/blob/\rev/proof/#1}{\texttt{#2}}}
 \newcommand{\decl}[3]{\src{#1.lean\#L#2}{#3}}
 \setlength{\emergencystretch}{2em}
@@ -34,11 +33,11 @@ F},pdfauthor={Marcus Henglein}]{hyperref}
 \medskip
 {\large Marcus Henglein\par}
 \smallskip
-TLCA 17 \quad Working paper \quad 15 December 2026
+A negative answer to TLCA Problem 17 \quad Working paper \quad 15 December 2026
 \end{center}
 
 \begin{abstract}
-No finite System F type $S$ admits an encoding of
+No System F type $S$ of finite syntax admits an encoding of
 $\Z(S)=\forall A.(S\to A)\to A$ in $S$ that recovers a free input
 by $\beta\eta$-conversion. This excludes an interpretation of
 Mendler's recursive types that preserves the underlying System F
@@ -49,6 +48,58 @@ a value and use each copy differently. We show why a failure of nesting
 under copying forces a strict increase at an earlier letter.
 \end{abstract}
 
+\section*{Why the direction matters}
+
+Suppose a type $S$ could store an arbitrary input of type $\Z(S)$.
+What would it mean to recover that input? A value of type $\Z(S)$
+accepts any result type $A$ and any function $S\to A$. It may use
+that function inside a larger computation. The proposed decoder must
+return the original input by conversion even when we know nothing
+about how that input computes.
+
+\medskip
+\noindent\textbf{A tempting pair of maps.}
+Write $\id_S$ for the identity on $S$. We can put $x:S$ into
+$\Z(S)$ and retrieve it. The arrows below show each composite in
+the order in which the maps act.
+\[
+ \begin{array}{r@{\quad}c@{\quad}c@{\quad}c@{\quad}l}
+ S &\xrightarrow{\ \mathrm{put}\ }&\Z(S)&
+ \xrightarrow{\ \mathrm{get}\ }& S\\[-1pt]
+ x &\longmapsto& \Lambda A.\lambda f:S\to A.\, f\,x
+    &\longmapsto& x \\[9pt]
+ \Z(S)&\xrightarrow{\ \mathrm{get}\ }&S&
+ \xrightarrow{\ \mathrm{put}\ }&\Z(S)\\[-1pt]
+ p &\longmapsto& p[S]\,\id_S
+    &\longmapsto& \Lambda A.\lambda f:S\to A.\, f\,(p[S]\,\id_S)
+ \end{array}
+\]
+The last expression calls $p$ at just one type. For a free $p$ it
+does not convert back to $p$. Could \emph{other} maps make this second
+direction work? Theorem~\ref{thm:main} rules out every pair.
+
+\medskip
+\noindent\textbf{How the proof rules them all out.}
+Assign each closed type $T$ a finite set of words made of positive
+integers. Write $M(T)$ for its greatest word in dictionary order.
+For $I=\forall X.X\to X$, the greatest word is $\Word1$.
+Wrapping $I$ in $\Z$ preserves that letter and adds another.
+\[
+\underbrace{\Word{1,1}}_{\text{a word of }\Z(I)}
+ \quad >\quad
+\underbrace{\Word1}_{M(I)}
+\qquad\qquad
+\underbrace{M(S)\cat\Word1}_{\text{a word of }\Z(S)}
+ \quad >\quad M(S).
+\]
+By Lemma~\ref{lem:transfer}, if we could recover a free input through
+$S$, some word of $S$ would have to be at least as large as the word
+on the left of the second inequality. The subtle point is why copying
+an argument cannot evade this comparison. Section~\ref{sec:comparison}
+explains that step. Section~\ref{sec:words} also reduces the case
+of shared parameters to the closed comparison.
+
+\clearpage
 \section{One positive type suffices}\label{sec:one}
 
 We address Urzyczyn's Problem~17~\cite{tlca} in explicit System F.
@@ -70,8 +121,8 @@ that context such that, for a fresh $p:\Z(S)$,
 
 Consider $\mu X.\Z(X)$. The occurrence of $X$ lies in two arrow
 domains and hence is positive~\cite[pp.~26--28]{thesis}.
-A compositional definition extending System F, respecting binding,
-typing and substitution, and preserving the open reduction of
+A compositional definition fixing System F, respecting binding,
+weakening, typing and substitution, and preserving the open reduction of
 Mendler~\cite{lics,thesis,su} must give a carrier $S$ and terms
 \[
  c:\Z(S)\to S,\qquad
@@ -99,6 +150,39 @@ Two term $\eta$ contractions and one type $\eta$ contraction give
 $p$, contrary to Theorem~\ref{thm:main}. The unfold rule requires
 \eqref{eq:inverse} directly.
 \end{proof}
+
+\subsection*{Which notion of definition is excluded?}
+
+Sp\l awski and Urzyczyn~\cite[Conjecture~18]{su} conjecture that
+System F cannot define the fold and unfold system by $\beta\eta$
+conversion. Under the fragment-preserving interpretation above,
+their $\lambda 2\mathrm U$ at $\mu X.\Z(X)$ must give $e$ and $d$
+in~\eqref{eq:inverse} by unfolding a folded variable. Thus
+Theorem~\ref{thm:main} proves the conjecture for this interpretation.
+We do not use the body-changing translations of their Proposition~5
+or assume the opposite composite is the identity.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}p{.34\linewidth}p{.34\linewidth}l@{}}
+\hline
+Source requirement & Instance used here & Lean declaration\\
+\hline
+Positive body \cite[p.~26]{thesis} & Two arrow domains & \decl{Target}{32}{exampleAllowed}\\
+Fig.~3.1 and rule~5 \cite{thesis} & Types of both sides of~\eqref{eq:rec} & \decl{RuleTyping}{20}{bothTyped}\\
+Recursion \cite[\S2.5]{su} & Failure of~\eqref{eq:rec} & \decl{Printed}{17}{noMendler}\\
+Unfold after fold \cite[\S1]{su} & Failure of~\eqref{eq:inverse} & \decl{Ambient}{69}{noRetraction}\\
+All positive bodies & One instance suffices & \decl{OpenTarget}{25}{noUnfold}\\
+\hline
+\end{tabular}
+\end{center}
+
+The quantifiers matter. Even if a definition chooses a separate common
+context for each body, it must choose the operators before seeing the
+input. A translation that also changes the underlying System F types
+or the required operator types, adds equations or tests only closed
+data is outside this conclusion.
 
 \section{Words of a type}\label{sec:words}
 

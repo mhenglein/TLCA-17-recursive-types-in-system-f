@@ -20,6 +20,17 @@ The reader test P in the approved problem has one occurrence under **zero** doma
 
 The portable Lean test uses neither metatheorem as an assumption. [Observation](../experiments/trace-replay-117/cert/Observation.md) proves the required one-way implication from raw conversion. [Traversal](../experiments/trace-replay-117/cert/Traversal.md) carries the typed stack.
 
+## From each open rule to the proof
+
+| Obligation | Specialization | Checked declaration |
+| --- | --- | --- |
+| Positivity in the thesis | The variable in Z crosses two arrow domains. | [exampleAllowed](../proof/Target.lean#L32) |
+| Recursor typing and computation | Introduce fresh Y, g and p after fixing the operators. Specialize Y to Z(S) and ignore the recursive call as in Proposition 2. | [bothTyped](../proof/RuleTyping.lean#L20) and [noMendler](../proof/Printed.lean#L17) |
+| Unfold a folded variable | The composite must recover p. No right inverse is needed. | [noRetraction](../proof/Ambient.lean#L69) |
+| Require operators for all positive bodies | Choose Z. The finite context and operators can depend on the body. | [noRecursor and noUnfold](../proof/OpenTarget.lean#L20-L28) |
+
+Under the stated interpretation, this proves the negative answer conjectured in Conjecture 18 for fold and unfold. The two operator arguments are direct. Neither assumes that the body stays the same in the translations of Proposition 5. A translation that changes the required System F operator types, adds equations or only tests closed terms needs separate analysis. Lean checks the operator statements. Identifying them with the historical question is a reading of the sources.
+
 ## Search and attribution
 
 The [earlier search](README.md), [citation check](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/1#issuecomment-7666953467) and [13 December update](retractions.md#discovery-and-limits) cover the earlier examples and related encodings. I repeated searches on 15 December for the question, Mendler and βη retractions, the names of the 1999 authors, and recent solutions. An independent AI search checked arXiv, indexed citations and related systems. No earlier resolution of this precise question was identified. Search coverage is partial. For instance [Mendler encodings in Cedille](https://arxiv.org/abs/1803.02473) use a different target. We make no priority claim.
@@ -29,3 +40,5 @@ I checked recent search results again before integration on 15 December. A simil
 Public GitHub code searches on this date returned 26 Lean files and 41 Coq files for `Mendler`. I screened their repositories and paths. For example [Ahrens and Matthes, UniMath, lines 14–18](https://github.com/UniMath/UniMath/blob/02269a501883e7bfc2a03d76eb028d99c7fcf5c5/UniMath/SubstitutionSystems/GenMendlerIteration.v#L14-L18) treat generalized iteration and fusion. A search for `"polymorphic retractions" in:file` returned 13 indexed files, all here. A search for `"problem17.pdf" TLCA in:file` likewise returned only this repository. These are index snapshots, with no completeness inference.
 
 Within this repository the [cut argument](../notes/global-column-cuts.md), [independent reconstruction](../notes/global-frontier-review.md) and [parity argument](../notes/global-parity.md) precede the direct stack proof. [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) dates the contributions. The [review record](../reviews/word-transfer.md) distinguishes the prior conditional certificate, the direct proof and the independent occurrence result.
+
+A further search on 15 December 2026 covered Mendler recursion, System F encodings and polymorphic retractions in Consensus. Three searches returned 59 records with 42 distinct identifiers. This was a screen for relevant work. The source comparisons above use the actual texts indicated there. The [LICS proceedings record](https://dblp.org/rec/conf/lics/Mendler87) did not yield the full article. A direct comparison to that printing and independent specialist review remain desirable.

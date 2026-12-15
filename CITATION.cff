@@ -7,3 +7,15 @@ authors:
     given-names: Marcus
 repository-code: "https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f"
 license: MIT
+version: "1.0.0-rc.1"
+url: "https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/v1.0.0-rc.1"
+preferred-citation:
+  type: report
+  title: "A word obstruction to Mendler recursion in System F"
+  authors:
+    - family-names: Henglein
+      given-names: Marcus
+  year: 2026
+  version: "1.0.0-rc.1"
+  url: "https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/v1.0.0-rc.1/output/pdf/word-transfer.pdf"
+  notes: "Working paper on TLCA Problem 17. Review edition, 15 December 2026."
