@@ -158,7 +158,12 @@ def demand(g, stack, choices, faces, painted, audit):
 
 def stack_type(t, stack, env, choices):
     ty = infer(t, env)
-    for op, a in reversed(stack):
+    # Track consecutive returns with a type and term application outside.
+    down = 0
+    for pos, (op, a) in enumerate(reversed(stack)):
+        if op == 'at' and down and pos+1 < len(stack) and stack[-pos-2][0] == 'app':
+            counts['waiting'] = max(counts['waiting'], down)
+        down = down+1 if op == 'down' else 0
         if op == 'app':
             ensure(ty[0] == 'arr', 'pending application')
             equal(ty[1], infer(a, env))
@@ -592,6 +597,54 @@ def detached():
     return ('detached method', source, target, enc, dec)
 
 
+def nested(n):
+    # The original input is held at an opaque type through n+1 methods.
+    # Its type and term applications must both survive until it returns.
+    @cache
+    def method(k):
+        if k == 0:
+            return I
+        return all_t(lambda x: arr(method(k-1), x, x))
+
+    def run(k, f, t, u):
+        return at(f, t, value(k-1), u) if k else at(f, t, u)
+
+    @cache
+    def value(k):
+        if k == 0:
+            return gen(f.identity)
+        return gen(lambda x: lam(method(k-1), lambda r: lam(x,
+            lambda v: run(k-1, r, x, v))))
+
+    target = all_t(lambda a: arr(method(n), a, a))
+    enc = lam(I, lambda p: gen(lambda y: lam(method(n), lambda r: lam(y,
+        lambda x: at(run(n, r, I, p), y, x)))))
+    dec = lam(target, lambda h: gen(lambda y: lam(y, lambda x: at(h, y, value(n), x))))
+    return 'nested return', I, target, enc, dec
+
+
+def private_returns():
+    for n in (0, 1, 2, 3, 4, 8, 16, 32):
+        before = counts['cancellations']
+        check(*nested(n))
+        ensure(counts['waiting'] == n+1, 'missing private operations')
+        ensure(counts['cancellations'] - before == n+1, 'wrong number of returns')
+
+    # A private identity is waiting behind two opaque names. Interchanging
+    # the two return frames must fail even though both expand to I.
+    a = 'T', 'Y'
+    env = {'f': ('T', 'inner'), 'x': a}
+    slots = {'outer': I, 'inner': ('T', 'outer')}
+    stack = [('app', ('v', 'x')), ('at', a), ('down', 'outer'), ('down', 'inner')]
+    stack_type(('v', 'f'), stack, env, slots)
+    try:
+        stack_type(('v', 'f'), stack[:2] + stack[2:][::-1], env, slots)
+    except ValueError as ex:
+        ensure(str(ex) == 'labeled type mismatch', 'wrong error at return')
+    else:
+        raise AssertionError('accepted swapped returns')
+
+
 def mixed(cases):
     # Build splits with both directions in one domain, then add a
     # continuation either around the whole arrow or around each endpoint.
@@ -677,4 +730,9 @@ if __name__ == '__main__':
         mixed(cases)
     ensure(f.checks - before == 1502, 'missing composed case')
     print('Compositions and forwarded compounds', counts)
+    counts.clear()
+    with redirect_stdout(StringIO()):
+        private_returns()
+    ensure(f.checks - before == 1510, 'missing nested return')
+    print('Nested returns', counts)
     print('Open equations', f.checks - before, 'cached contractions', f.steps)

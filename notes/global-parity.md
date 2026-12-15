@@ -114,16 +114,32 @@ the side condition by induction. Every gate encloses an argument from
 the already open context. Later substitutions under local binders cannot
 bind inside it. Copy whole gates, with their assignments.
 
-Erase gates and terminal operations and expand assignments from newer
-to older. This gives the ordinary head calculation. An opening decreases
-the total size of gate domains between β steps, replacing one spine by
-its children. Cancellations shorten the stack. Ordinary typed β
-termination thus suffices. At the surviving neutral, all its written
-arguments are present. Indeed a remaining written constructor could
-not meet a waiting atom. Its terminal now erases to a fresh atom, so
-there is no further ordinary application, even outside a conversion.
-Any remaining terminal operations surround the answer, never one of
-its arguments. No partial head computation was stored as an argument.
+One may store each argument as code with its environment. Lookup
+restores that environment, retaining the pending list. Expanding the
+saved arguments from newest to oldest gives exactly the substitution
+calculation. At β this is substitution for the new local name, with
+the usual shifts under both binders. A gate in a saved argument
+retains its written domain and earlier assignments in every copy.
+Thus a surviving argument can still be a closure. Evaluate it only
+when descending to that child.
+
+Erase gates and terminal operations and recursively replace each tᵢ
+by Aᵢ. A gate opening does not change the ordinary state and removes
+one outer gate from the current head. The new gates are all on pending
+arguments. A local step advances the ordinary calculation. This gives
+the typed run by induction on ordinary steps, peeling the finitely
+many head gates before each step and before stopping. Ordinary typed
+β termination suffices since between contractions we only descend
+the syntax or look up earlier closures. The same control flow can also
+ignore the type operands while keeping their argument positions. Use
+the full operands when applying the open identity.
+
+At the surviving neutral all written arguments are present. A remaining
+written constructor could not meet a waiting atom. The terminal erases
+to a fresh atom, so no ordinary application remains, even outside a
+conversion. Any remaining conversions surround the answer, never one
+of its arguments. No partial head computation was stored as an argument.
+See also the [independent arity test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7742328413).
 
 The fresh introducer and required head are on opposite sides. This
 holds first at p and exchanges at each child. For an exterior type
@@ -387,10 +403,12 @@ contractions and 20,000 steps per pass. Exhaustion is inconclusive.
   through eight nodes. Five specific splits also give 75 combinations
   by arrows and continuations. Three controls forward a compound at
   a bare private X in (ΛX.h[Y][X])[T], with T=I, Y→Y or Z(Z(Y)).
-  The 1,502 open equations give 8,071 full component tests and 5,155
+  Eight nested examples hold the pending type and term application
+  of I=∀Y.Y→Y behind up to 33 returns, all matched in order. Swapping
+  even two fails, though both names erase to I.
+* The 1,510 open equations give 8,153 full component tests and 5,155
   later lists, with 898 openings having at least two quantifiers
-  and no arrow. Separately I ran the same
-  evaluator on the 18 [6f0fc5e inputs](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/6f0fc5eee2becfe4145c8df9087e90dc227a7442/experiments/overnight-return-r2/frontier_words.py)
+  and no arrow. Separately I ran the evaluator on the 18 [6f0fc5e inputs](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/6f0fc5eee2becfe4145c8df9087e90dc227a7442/experiments/overnight-return-r2/frontier_words.py)
   from controls, fixed and challenge. All 280 component tests and 204
   later lists passed. The counts include replays from different cuts.
 * A separate evaluator saves closures instead of substituting terms.
@@ -398,7 +416,7 @@ contractions and 20,000 steps per pass. Exhaustion is inconclusive.
   type supplies and lists. Its type environments contain only an inert
   symbol or a name fresh in the current pass with its list. This suffices
   for the lists checked since all their choices are in that pass. It
-  matched 15,164 passes with 22,408 gate demands, plus 1,030 passes
+  matched 15,262 passes with 22,654 gate demands, plus 1,030 passes
   with 2,662 demands on the additional inputs. Dropping the captured
   environment failed on the delayed example. Sending a name inside
   a compound, losing a gate number or reusing a choice number each
@@ -411,6 +429,20 @@ contractions and 20,000 steps per pass. Exhaustion is inconclusive.
   `Conv` with typing for the maps. Dependencies are propext,
   Classical.choice and Quot.sound. The initial generic index for x
   failed after specializing. Its annotation must be the lifted carrier.
+* [Typed traversal test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7743072074)
+  via `lake env lean -j 1 --stdin`. The [first version](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7742719610)
+  stopped at one head and forgot type operands. Now FirstPass.extract
+  takes arbitrary closed maps typed by F17.Has and the **ordinary**
+  identity visits (Visit). It gives a typed traversal (Recorded).
+  Hit keeps the expanded type operands. Shape requires the literal
+  fresh names. One execution reaches a stack and counter shared
+  by all children. Child takes the selected closure from this stack
+  and the exact type environments from both lists of arguments.
+  The declaration follows from origin and place. The delayed example
+  passes including its child. The first attempt expected a literal
+  variable where a saved closure still had to run. A nested existential
+  failed the inductive check, so Child is a separate mutual relation.
+  Dependencies are propext, Classical.choice and Quot.sound.
 * [Exact Lean 4.33.1 gate input](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741029259)
   via `lake env lean -j 1 --stdin` in formal/. For F17.Ty, BitGate.start
   checks initial compatibility for any history with uniform visible
@@ -429,9 +461,11 @@ contractions and 20,000 steps per pass. Exhaustion is inconclusive.
   propext and Quot.sound. The first attempts needed the reverse
   equality at a step and explicit cases for different pending frames.
 
-This is an ordinary proof for review. The comparison test concerns
-raw steps of one pass. It does not derive the required typed executions
-from arbitrary programs. The link between the two machines and the
-height comparison remain mathematical arguments. The next check is
-that every ordinary typed input yields the first recorded run, with
-all pending terminal conversions in the specified positions.
+This is an ordinary proof for review. The Lean tests are separate.
+They leave the derivation of Visit from the open equation, the link
+between closure evaluation and substitution, the two sides and shared
+gate numbers in the replay, retyping the regions, and the general
+height comparison to the written argument. In particular FirstPass
+uses numbers for receptions along a branch. SamePass also needs
+addresses preserved by copying a gate. A further review should check
+that correspondence on the two executions of a delayed argument.
