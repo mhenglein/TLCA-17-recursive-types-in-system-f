@@ -2,7 +2,7 @@
 
 15 December 2026 · 17-AV · [Review task](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7747817316) · [Source question](https://tlca.di.unito.it/opltlca/problem17.pdf) · [Scope](../research/problem.md)
 
-**Proof for independent review.** In explicit System F let $Z(S)=\forall A.(S\to A)\to A$. No finite type $S$ admits terms $e:Z(S)\to S$ and $d:S\to Z(S)$ with $d(e\,p)=_{\beta\eta}p$ at a fresh variable $p$. This holds even with a finite common context of extra type and term variables. The proof below uses the [type order](global-column-cuts.md) and [parity idea](global-parity.md) of earlier project work, with a direct argument on the stack of pending applications. It gives the obstruction to one instance of [Mendler's 1987 rule](../sources/mendler.md).
+**Proof for independent review.** In explicit System F let $Z(S)=\forall A.(S\to A)\to A$. No finite type $S$ admits terms $e:Z(S)\to S$ and $d:S\to Z(S)$ with $d(e\ p)=_{\beta\eta}p$ at a fresh variable $p$. This holds even with a finite common context of extra type and term variables. The proof below uses the [type order](global-column-cuts.md) and [parity idea](global-parity.md) of earlier project work, with a direct argument on the stack of pending applications. It gives the obstruction to one instance of [Mendler's 1987 rule](../sources/mendler.md).
 
 The key issue is copying. A program can demand the same value several times, so a count of demands alone gives no bound from the type. Instead attach a number to each written universal binder by following dependencies into arrow domains. A repeated demand that spoils nesting will force a *strict* increase in one of these numbers. We read the most deeply nested numbers first.
 
@@ -20,17 +20,17 @@ $$
 The variable $X$ lies under exactly two arrow domains. This is positive by [Mendler, pp. 26–28](https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf#page=40). The strictly positive fragment alone would not require this example. For fresh $Y,g,p$ of the indicated kinds and types the rule requires
 
 $$
- R[Y]\,g\,(c\,p)=_{\beta\eta}g[S]\,\mathrm{id}_S\,(R[Y]\,g)\,p.
+ R[Y]\ g\ (c\ p)=_{\beta\eta}g[S]\ \mathrm{id}_S\ (R[Y]\ g)\ p.
 $$
 
 **Reduction.** Choose $Y=Z(S)$ and take
 
 $$
  g=\Lambda X.\lambda j:X\to S.\lambda r:X\to Z(S).\lambda q:Z(X).
- \Lambda A.\lambda f:S\to A.\ q[A](\lambda x:X.f(j\,x)).
+ \Lambda A.\lambda f:S\to A.\ q[A](\lambda x:X.f(j\ x)).
 $$
 
-Set $d=R[Z(S)]\,g$. The equation gives $d(c\,p)=_{\beta\eta}\Lambda A.\lambda f:S\to A.\ p[A](\lambda x:S.f\,x)$. Two term η contractions followed by type η return $p$. The step uses $j$ and ignores $r$. The iterator lacks this $j$. In the fold and unfold presentation for this very body the same left inverse is required directly. Neither argument asks for the reverse composite.
+Set $d=R[Z(S)]\ g$. The equation gives $d(c\ p)=_{\beta\eta}\Lambda A.\lambda f:S\to A.\ p[A](\lambda x:S.f\ x)$. Two term η contractions followed by type η return $p$. The step uses $j$ and ignores $r$. The iterator lacks this $j$. In the fold and unfold presentation for this very body the same left inverse is required directly. Neither argument asks for the reverse composite.
 
 This is the 1987 recursor as presented by [Spławski and Urzyczyn, §2.5](https://doi.org/10.1145/317636.317789). Their Corollary 17 concerns the fold and unfold system under β. Their Proposition 5 uses η and can change the body. We use the displayed recursor directly. We need just one positive body with no inner fixed point. No translation clause for nested fixed points is needed.
 
@@ -55,13 +55,13 @@ Both letter size and number of letters are bounded by the size of the type, sinc
 
 **Example.** For $I=\forall X.X\to X$ the greatest word is $[1]$. In $Z(I)$ the outer binder owns $I\to A$, whose child is $I$. This gives $[1,1]$ although the two binders have no downward step between them. In $\forall X.(\forall Y.(X\to Y)\to Y)\to X$ the shared child $X\to Y$ gives a downward step and length two at $X$.
 
-**Transfer lemma.** Suppose $U,V$ are closed, $e:U\to V$ and $d:V\to U$ are closed, and $d(e\,p)=_{\beta\eta}p$ at fresh $p:U$. For every word in $U$ there is a word at least as large in $V$.
+**Transfer lemma.** Suppose $U,V$ are closed, $e:U\to V$ and $d:V\to U$ are closed, and $d(e\ p)=_{\beta\eta}p$ at fresh $p:U$. For every word in $U$ there is a word at least as large in $V$.
 
 This suffices for closed maps. Take $U=Z(S)$ and $V=S$. The new binder owns $S\to A$, which has child $S$. The greatest word of $S$ therefore extends by one letter $1$ in $Z(S)$ and cannot transfer back. We prove the lemma next, then remove the restrictions on the context.
 
 ## 3. What the open equation reveals
 
-A **pass** compares a term with a reference variable at a written type $B$ of $U$. At the root compare $d(e\,p)$ with $p$. At any later pass the free slots of $B$ stand for distinct external type names introduced on earlier spines. Supply both sides with one new variable at each position of the spine. Use a type name at a universal and a term variable of the instantiated domain type at an arrow. Each position gets a different name. Call these variables the probes. The result type is a variable.
+A **pass** compares a term with a reference variable at a written type $B$ of $U$. At the root compare $d(e\ p)$ with $p$. At any later pass the free slots of $B$ stand for distinct external type names introduced on earlier spines. Supply both sides with one new variable at each position of the spine. Use a type name at a universal and a term variable of the instantiated domain type at an arrow. Each position gets a different name. Call these variables the probes. The result type is a variable.
 
 We need three facts about the head of the saturated left side.
 
@@ -89,7 +89,7 @@ A state has a head value $v$ of type $a$ and a stack $\pi$ that takes $a$ to a f
 * A closure $[M,\sigma,\gamma]$ of type $B\sigma$ has a typing of $M:B$ in the code context. Each captured term variable declared at $H$ has a saved value of type $H\sigma$ in $\gamma$. It suffices to retain the entries of the context. All saved values are finite trees, with sharing allowed.
 * A gate $G(B,\sigma,\tau,v)$ holds $v:B\sigma$ and presents it at $B\tau$. It has a fixed address at a written spine of $V$. It carries the slots of all enclosing binders on the way to that spine, including unused ones. Slot $i$ pairs $a_i$ and $\rho_i(a_i)$ in either order, where $a_i$ is the original received argument. Thus expansion gives equal types on the two sides.
 
-The initial expression is $d\,(G(V,\varnothing,\varnothing,e\,p))$. Its two applications use ordinary closures with their named values as environment entries. The gate has no slots and is the only gate initially.
+The initial expression is $d\ (G(V,\varnothing,\varnothing,e\ p))$. Its two applications use ordinary closures with their named values as environment entries. The gate has no slots and is the only gate initially.
 
 Write $a\xrightarrow{\pi}r$ for a fitting stack, with its first frame on the left. These are all the rules.
 
@@ -107,7 +107,7 @@ Ordinary moves are the following, with code environments unchanged unless displa
 | Head code | Required top | New head | Stack action |
 | --- | --- | --- | --- |
 | $x$ | any | $\gamma(x)$ | unchanged |
-| $M\,N$ | any | $M$ | push $[N,\sigma,\gamma]$ |
+| $M\ N$ | any | $M$ | push $[N,\sigma,\gamma]$ |
 | $M[H]$ | any | $M$ | push $[H\sigma]$ |
 | $\lambda x:H.M$ | $v$ | $M$ with $\gamma[x:=v]$ | pop |
 | $\Lambda X.M$ | $[a]$ | $M$ with $\sigma[X:=a]$ | pop |
@@ -158,7 +158,7 @@ Initially take just the root birth. Each reference probe is covered. The two pus
 
 **Private type arguments.** In particular a gate at a written variable can only change the cast tail. No sequence consisting of ordinary moves and such demands can enlarge $P$ or allocate a reception. This follows immediately by induction on that sequence, even if a type argument contains a universal with a function domain. The next possible change to $P$ requires an already covered gate with an arrow on its written spine, not an arrow found by expanding a slot.
 
-For example, let $A=\forall Z.(X\to Y)\to Z$, $k:A$ and $h:X\to Y$. The term $((\mathrm{id}[A]\,k)[C])\,h$ can use two older choices together in private code. The applications push $h$, then $C$, then $k$, then $A$. Type and term pops in the identity followed by lookup expose $k$ with $[C],h$ still pending. For an intervening pair of opposite variable gates on $k$, the outside gate can put a down cast before $[C]$ and the inside gate cancels it. There is no emission for $X\to Y$. Even if $k$ or $h$ has other saved gates inside it, all of them had prior births. If one later opens, the written type at **that birth** determines its emissions. Section 6.2 checks why the private applications themselves preserve the comparison, including both occurrences in $X\to Y$.
+For example, let $A=\forall Z.(X\to Y)\to Z$, $k:A$ and $h:X\to Y$. The term $((\mathrm{id}[A]\ k)[C])\ h$ can use two older choices together in private code. The applications push $h$, then $C$, then $k$, then $A$. Type and term pops in the identity followed by lookup expose $k$ with $[C],h$ still pending. For an intervening pair of opposite variable gates on $k$, the outside gate can put a down cast before $[C]$ and the inside gate cancels it. There is no emission for $X\to Y$. Even if $k$ or $h$ has other saved gates inside it, all of them had prior births. If one later opens, the written type at **that birth** determines its emissions. Section 6.2 checks why the private applications themselves preserve the comparison, including both occurrences in $X\to Y$.
 
 **Persistence.** When a demand emits a child, each inherited slot free in the child was free in the entering gate. Indeed it is not bound by any intervening universal. Every other free slot there is from the new receptions of this demand. Thus any two retained older neighbours of the new block already occur together in the entering gate. Any old colouring extends by giving all new receptions that common bit, or any bit if there is no retained incident slot. Old components cannot merge, since the indicator bit of each old component extends. This works at every fixed earlier cutoff $K$.
 
@@ -204,27 +204,33 @@ At the start of an earlier pass record the next external name $l$ and the next r
 
 We cannot just repeat §6.1. A terminal slot might have been omitted. Instead we give the recorded states a second typing. Its marks are data in a proof about types, not new equalities in System F.
 
-**Ages of saved operands.** At the earlier cut every allocated reception has both endpoints free of external names at least $l$, by §4.4. Keep the assertion about receptions $i<K$ as the history grows. A push or pop can build a new application or a new binding but does not edit any saved pair. On lookup the value and every nested pair are copied intact. On gate replacement, a new pair is numbered at least $K$ and each reversed or inherited pair is an old pair in one of its two orders. Cast operations do not rewrite a pair. Selection just takes a value from a stack. Thus the assertion holds at the descendant, throughout the interiors of the payloads, including under universal binders.
+**Ages of saved operands.** At the earlier cut every allocated reception has both endpoints free of external names at least $l$, by §4.4. Keep the assertion about receptions $i \lt K$ as the history grows. A push or pop can build a new application or a new binding but does not edit any saved pair. On lookup the value and every nested pair are copied intact. On gate replacement, a new pair is numbered at least $K$ and each reversed or inherited pair is an old pair in one of its two orders. Cast operations do not rewrite a pair. Selection just takes a value from a stack. Thus the assertion holds at the descendant, throughout the interiors of the payloads, including under universal binders.
 
 For example an old $\rho_i(\forall X.D)$ can later be unwrapped and the exposed universal used at a new name $y$. The result $D[y/X]$ may contain $y$. The stored pair remains $\rho_i(\forall X.D),\forall X.D$. No rule changes it to a pair with $D[y/X]$ inside. If the latter type is itself received it gets a new number.
 
 **Initial second typing.** Let $j$ be the next name at the descendant, so $l\le j$. Mark an external name $y\ge l$ by its current bit. Leave earlier names and bound variables unchanged. The image $M_q(a)$ at bit $q$ preserves arrows and universals, acting recursively at $q$. At a reception put
+
 $$
  M_q(\rho_i(a))=M_{q\oplus b_i}(a),
 $$
+
 where $b_i$ is the colour of $i$. Mark zero means leave the name plain. On a type containing only names below $l$ this image is just expansion at either bit, by structural induction. For a written type $H$ the image of $H\sigma$ is $H$ instantiated with the images of its free slots. This follows by induction on $H$, since images of bound variables are unchanged.
 
 Start the value on side zero. Give code and its saved bindings the same bit. At a gate use the common bit $c$ of its retained free slots, choosing zero if there are none. Go from side $q$ outside to side $q\oplus c$ inside. For a retained free slot, the two images agree because one side has the extra reception of bit $c$. For an omitted free slot the age assertion gives the same expansion on both sides, even for a compound. These are all the free slots. Thus
+
 $$
  M_{q\oplus c}(H\sigma)=M_q(H\tau).
 $$
+
 This is an equality of entire types. By induction on the finite value, a reference occurrence may take the image of its actual declaration at its own side, code typechecks in the pointwise images of its environments, and a gate has exactly the same second type as its held value. Different old occurrences with one name need not initially have identical images. We record the allowed triples (reference name, real type, second type) at the leaves. Every such name is below $j$.
 
 **Transport through future steps.** Keep $j$ fixed from now on. For a real type binding or type operand $a$ and second one $\bar a$, require
+
 $$
  \operatorname{expand}(a)=y,\quad y\ge j
  \quad\Longrightarrow\quad \bar a=y\ \text{plain}.
 $$
+
 Here the left side is the whole type being a single name after expansion. The condition holds initially since the saved bindings predate $j$. No condition of this form is imposed on the interior of a compound.
 
 In the second typing an old reference may use any of its allowed triples. A closure must have the original code typing instantiated with its second type bindings, and all saved term bindings must have the corresponding types. Each gate must be transparent. A second stack applies the same term frames with their second typings, uses type operands satisfying the displayed condition, and ignores both casts. Require a fixed second result type. On entry at each pass, give all new type probes plain names. For each fresh term probe add just one allowed triple, using the real declaration from its supplied frame and the second domain after the preceding plain type probes. The input stack now fits the second starting type and ends at its second tip.
@@ -244,17 +250,21 @@ Fix this expression once for the whole prefix. By §4.3 the actual returned type
 For each written domain $D$, the actual term argument has second type $D\beta'$ with $\beta$ extended by the preceding plain names. The required reference for this child is exactly the corresponding term probe supplied by the parent. Apply induction on the proper subexpression $D$ with the enlarged set of allowed triples. All names in it are below the child's next counter. At this child the triple selected for the required reference can only be that unique probe triple. Its second declaration is $D\alpha'$ with the same preceding names. Thus $\beta'$ and $\alpha'$ agree on every used slot of $D$. Taking the tip and all these domains exhausts the occurrences free in $B$. This proves the claim. No new choice of $H$ was made for any of the domains.
 
 At the particular descendant where we started the second typing, $\alpha$ is the image of the starting environment at zero. The selected earlier triple comes from an occurrence of the required reference whose actual declaration has the reference environment. Its second type is the image of that entire declaration at some one bit $b$. Take that image for $B\beta$. For each slot with common expanded name $y\ge l$ and entries $a,a'$, equality of the two marks now reads
+
 $$
  0\oplus F(a)=b\oplus F(a').
 $$
+
 Thus every such difference is $b$ as claimed.
 
 ## 7. Transferring a length
 
 At a history ending with the pass of $x$ define
+
 $$
   m_A(x)=\bigoplus_{i\text{ in }L_x} [i\in A].
 $$
+
 The bracket is the indicator bit, counting occurrences. A component $A$ is **odd for $x$** when $m_A(x)=1$. Whenever a colouring sums to one on a list of retained vertices, some whole component of bit one is odd on that list. This follows by partitioning the finite sum over components.
 
 **Length lemma.** Take the graph at the end of the pass of $x$, restricted to receptions since its start. For every component odd for $x$, its projected root witnesses a length at least as great as any given path length at $x$.
@@ -277,7 +287,7 @@ We select binders in $V$ from the outside in, then compare lengths from the insi
 
 Suppose we have made such a choice for $x$ with component $A$, root $r$ and projected binder $X$. Write $N$ for the next reception number just after this pass. We wish to continue in a source child owned by $x$. Take the indicator of $A$ on all numbers below $N$. Every horizontal step witnessing ownership preserves oddness by §6.2 with the initial cutoff. Thus one used pair at this child has odd difference.
 
-Call a spine *inside $X$* if it is the spine of a child owned by $X$ or is below such a child. At the cut $N$ only, give the gates bit one exactly when they have a free slot in $A$. Give gates without free slots zero. Extend from here by §6.1. The odd difference forces change one at this child and on any subsequent descent. Keep three assertions along this branch.
+Call a spine *inside* $X$ if it is the spine of a child owned by $X$ or is below such a child. At the cut $N$ only, give the gates bit one exactly when they have a free slot in $A$. Give gates without free slots zero. Extend from here by §6.1. The odd difference forces change one at this child and on any subsequent descent. Keep three assertions along this branch.
 
 1. Below $N$ the bits are still the indicator of $A$, and $r$ is still the least vertex of its full component.
 2. Every gate of bit one in the stock of births has its address inside $X$.
@@ -287,7 +297,7 @@ At the cut the first assertion is by choice, the second follows from the final l
 
 For a demand, old bits do not change. The old component persists and cannot acquire a smaller vertex, since distinct old components cannot merge and all new numbers are at least $N$. If the demanded gate has bit zero, every new gate and reception has bit zero. Otherwise the demanded gate is inside $X$ by assertion 2 and coverage. Every new reception is projected on this very spine and every new gate lies one written child below it. These positions are still inside $X$. This proves all three assertions by induction. In particular an emitted gate that no longer uses **any** old slot still lies at that child address. We never recompute its bit by testing its current incidence. A copy preserves that birth. Also a bit-one gate wrapping a term argument does not transfer its bit to unrelated gates already inside the argument. Those gates keep their own bits.
 
-At the next selected binder its list sums to one. Choose a full component of bit one odd on that list and let $r'$ be its root. If $r'<N$, it has bit one by constancy on the component. By assertion 1 it belonged to $A$ already at the cut. Its current component is therefore the one rooted at $r$, so $r'=r$. This root predates the new pass. By §7 the new projected length is strictly larger than the length required **at this new letter**. If $r'\ge N$, assertion 3 places its binder inside $X$. Thus either nesting is available or the new letter strictly increases. For a still deeper selection we may start afresh at this new root. We have already established its location relative to the preceding one.
+At the next selected binder its list sums to one. Choose a full component of bit one odd on that list and let $r'$ be its root. If $r' \lt N$, it has bit one by constancy on the component. By assertion 1 it belonged to $A$ already at the cut. Its current component is therefore the one rooted at $r$, so $r'=r$. This root predates the new pass. By §7 the new projected length is strictly larger than the length required **at this new letter**. If $r'\ge N$, assertion 3 places its binder inside $X$. Thus either nesting is available or the new letter strictly increases. For a still deeper selection we may start afresh at this new root. We have already established its location relative to the preceding one.
 
 ### 8.2 Comparing words
 
@@ -302,23 +312,25 @@ For the empty word use a single letter at the parent, or the empty word at the t
 
 The remaining two rules write $w=u\cdot[n]$ at a binder $x$, with $u$ empty for a single letter. Choose a component as above, let $Y$ be the projection of its root, and take $m\ge n$ witnessed at $Y$ by §7. If $u$ is written in an owned child of $x$, initialize §8.1 for this new choice and apply induction to $u$ with parent $Y$. For a single letter use the empty-word conclusion directly.
 
-If the induction gives a word dominating $u$ followed by any suffix, use the suffix $[n]\cdot t$ for each $t$. This same word works for $w$. It lies in the parent type since $Y$ is either inside the parent or is the parent itself. At the top it lies in $V$. Otherwise the first conclusion gives $u\cdot[m]$ at $Y$. When $m>n$ we have
+If the induction gives a word dominating $u$ followed by any suffix, use the suffix $[n]\cdot t$ for each $t$. This same word works for $w$. It lies in the parent type since $Y$ is either inside the parent or is the parent itself. At the top it lies in $V$. Otherwise the first conclusion gives $u\cdot[m]$ at $Y$. When $m \gt n$ we have
+
 $$
- u\cdot[n]\cdot t < u\cdot[m]
+ u\cdot[n]\cdot t \lt u\cdot[m]
 $$
+
 for every $t$, by the first differing letter. This gives the second conclusion, even upon reuse of a parent. When $m=n$ we have $w$ itself at $Y$. If there is a parent, reuse is impossible by the strict comparison of §8.1. Hence $w$ is in or below an owned child and we may append any witnessed parent length. At the top, $w$ is already available in $V$.
 
 This covers all rules, proving the transfer lemma. Section 2 now excludes the required inverse for closed maps.
 
-**Direction check.** Both $I$ and $Z(I)$ have closed inhabitants. Write $s(x)=\Lambda A.\lambda k:I\to A.\,k\,x$ and $t(p)=p[I]\,\mathrm{id}_I$. Then $t(s(x))=_{\beta}x$ for an open $x:I$. The opposite equation $s(t(p))=_{\beta\eta}p$ fails since the word $[1,1]$ would have to transfer to $I$. This is why the direction in §1 matters.
+**Direction check.** Both $I$ and $Z(I)$ have closed inhabitants. Write $s(x)=\Lambda A.\lambda k:I\to A.\ k\ x$ and $t(p)=p[I]\ (\lambda w:I.w)$. Then $t(s(x))=_{\beta}x$ for an open $x:I$. The opposite equation $s(t(p))=_{\beta\eta}p$ fails since the word $[1,1]$ would have to transfer to $I$. This is why the direction in §1 matters.
 
 ## 9. Extra assumptions
 
 First allow the maps to use one free variable $z:O$, where $O=\forall X.X$. A left inverse on $Z(S)$ into $S$ would give closed maps
 
 $$
- f\mapsto\lambda z:O.\ e_z(f\,z),\qquad
- g\mapsto\lambda z:O.\ d_z(g\,z)
+ f\mapsto\lambda z:O.\ e_z(f\ z),\qquad
+ g\mapsto\lambda z:O.\ d_z(g\ z)
 $$
 
 from $(O\to Z(S))$ to $(O\to S)$ and back. Their composite on a fresh $f$ returns $f$ by substitution in the open law and term η. For any closed $T$, prefixing $O\to$ leaves the word set unchanged. The first domain is before all binders on the spine, so no binder can meet it. Its own words are just the empty word and $[1]$. Both occur in $T$, since a closed spine ending at a variable must have a binder. All other steps, children and ownership witnesses are unaffected. Transfer therefore gives the same contradiction.

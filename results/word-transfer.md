@@ -36,6 +36,7 @@ The log digest identifies the run above. The source and exact dependency checks 
 
 ## Separate evidence
 
+* [Independent replay of daf0966](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7748455770) from an isolated checkout passed all 40 module hashes, all 85 exact lists and fresh replay. The reviewer read back the hypotheses of `TLCA17.transfer` and `TLCA17.noMendler`. The [pinned checker](https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/LeanChecker.lean#L36-L38) replays imported and local constants using the Lean kernel. It uses the same kernel implementation as the compiler.
 * [92963d9](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7747817316) passed from a clean single-revision GitHub checkout before Printed was added. Of its 39 Lean modules only Audit changed. The earlier test had 77 dependency rows.
 * [Joint occurrence check](../experiments/trace-replay-117/standalone/Compatibility.md) used a different set of 85 axiom comparisons and fresh kernel replay. This is an interface test against [the independent branch](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c3c9db4eb8b59d89820c38726d650d933cabae38). It adds no premise to the direct test.
 * [Historical package](../experiments/trace-replay-117/README.md) retains the initial conditional argument and its inputs. Its attachment and earlier paper are records of review, not the current proof.
