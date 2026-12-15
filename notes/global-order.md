@@ -45,18 +45,21 @@ and [translation](global-families.md#compile-a-cycle) throughout. Put
     X* = X       (A→D)* = (C→A*)→D*       (∀X.A)* = ∀X.X→G(C→X)→A*
     Â = C→A*.
 
-Keep type parameters free. For each free X supply p_X=b[X] and
-m_X=L(C→X), where L(D):G(D) packages O and λo:O.o[D]. Use fresh
-point and marker variables at bound types as before. Thus at any private
-Q over the parameters, including Q atomic, `M_Q=L(C→Q*)` and both programs
-use the same δ_Q. The translated auxiliary b can be λ_:C.δ_O.
+Keep type parameters free. Substitute λ_:C.δ_O for the translation of
+the source assumption b. **Separately** allow a fresh raw b₀:O in the
+target context. Throughout the translated equation simultaneously
+substitute p_X=b₀[X] and m_X=L(C→X) for every free parameter X.
+Here L(D):G(D) packages O and λo:O.o[D]. At bound types retain the
+fresh point and marker variables. Thus at any private Q over the
+parameters, including Q atomic, `M_Q=L(C→Q*)` and both programs use
+the same δ_Q.
 
 * For ≤, send u:Ŝ to λc.eᶜ u and v:T̂ to λc.dᶜ v. Translating d(e x)=x
   gives dᶜ (λa.eᵃ x)=x c at **arbitrary** x:Ŝ, so η gives the split.
 * For ↝ the proof of [equation (2)](global-families.md#compile-a-cycle)
   now gives `G(S*) ≤ (∃P.H(P))*`. The only use of closed Q in the
   calculation was its marker, handled above. We have `S* ≤ G(S*)` by
-  packaging at I with constant field and reading `j:Z→S*` by j (b[Z]).
+  packaging at I with constant field and reading `j:Z→S*` by j (b₀[Z]).
   Compose and lift through C→.
 
 Replace Â by the isomorphic type B(A) defined by
@@ -67,7 +70,7 @@ For arrows, swap the C and Â inputs. For ∀ move C past the binder
 and its two inputs. The inverse swaps back, with both equations by
 βη on free terms. Apply induction to the subtypes. Ordinary splits
 lift through arrows by using the reverse map at the domain, and
-through ∀ by abstracting the parameter since b:O is independent of it.
+through ∀ by abstracting the parameter since b₀:O is independent of it.
 Hence S ≼ T implies B(S) ≤ B(T). The chosen occurrence gives a path of
 the same sign to W=B(A) inside B(F(A)).
 
@@ -84,7 +87,8 @@ reduces to k x surrounded by one t[D](s[D] · ) per domain crossing.
 * At the domain of V=D→E use the child pair p₀,n₀ with swapped roles.
   Put p u z=s[E](n₀ z u) and n g v=t[E](g (p₀ v)).
 
-For c:V→W, d:W→V with d(c z)=z, set K w=n (d w) w and q=c(p K).
+Now take a negative path, so J=W. For c:V→W and d:W→V with d(c z)=z,
+set K w=n (d w) w and q=c(p K).
 Then K q = n(p K) q = chain(K q). A negative path crosses at least
 one domain. All wrappers have free heads. At atomic R the normal form
 on the right contains the normal form of K q as a strict subterm,
@@ -191,6 +195,9 @@ nesting in another field. This refutes the two proposed rankings only.
   the first two limits (X=I, D=O, n=0…3 and 0…2), arrow exchange,
   three universal exchanges and 350 positive and 343 negative paths
   through size seven over X, counting every variable, arrow and ∀.
+  At Q=S=X free, the operation returns its last input among one to
+  three. The test checks recovery of free G(X) and X, using a separate
+  raw b₀ for the latter. Rotation fails for two and three inputs.
 * Can C move past a binder with a marker depending on the bound type?
   In `formal/`, `lake env lean --stdin` (4.33.1) checked both typings
   and both open composites in Has and Conv for C a parameter and

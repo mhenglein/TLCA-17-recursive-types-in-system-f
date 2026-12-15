@@ -1,6 +1,7 @@
 """Route A #117. Open retractions, negative paths and ordered families."""
 from families import (f, O, I, P, X, layer, arr, all_t, checked, bind, lam,
-                      gen, at, call, same, ensure, w, C, star, slot)
+                      gen, at, call, same, ensure, w, C, star, slot, empty, zero,
+                      compile_at, defaults, merge, select, action, existential, subst)
 from reflection import count, shift
 from private import lift
 from reuse import types
@@ -246,6 +247,64 @@ def exchange():
     print('Exchanged arrows and three universal families in both directions')
 
 
+def atomic(n):
+    """Q=S=X. Distinguish the original assumption from the new raw one."""
+    source = 'v', 'source'
+    scope = {X: (at(b, X), empty(slot(X)))}
+    h = arr(*([P]*n), X)
+    target = star(existential(h))
+    meth = bind([X]*n, lambda *xs: xs[-1])
+    r = gen(lambda p: bind([arr(*([p]*n), X), *([p]*n)],
+                          lambda g, *xs: call(g, *xs)))
+    data = lam(C, lambda c: compile_at(meth, c, scope))
+
+    def field(p):
+        return slot(f.sub(star(h), 'P', p))
+
+    def hand(a):
+        return all_t(lambda p: arr(p, layer(slot(p)), field(p), a))
+
+    def read(p, pt, ks):
+        return lam(slot(p), lambda z: at(compile_at(r, zero, scope), p, pt,
+                   empty(slot(p)), ks, *(select(z, n, k) for k in range(n))))
+
+    def decode(t):
+        handler = gen(lambda p: bind([p, layer(slot(p)), field(p)], lambda x, m, ks:
+                      action(slot(p), X, read(p, x, ks), m)))
+        return at(t, layer(X), empty(X), empty(slot(layer(X))), f.const(C, handler))
+
+    def drive(i, c):
+        return subst(compile_at(i, c, scope), {source: f.const(C, defaults(O, {})[0])})
+
+    def insert(x):
+        return gen(lambda a: lam(all_t(lambda z: arr(arr(z, X), a)), lambda k:
+                   at(k, I, f.const(I, x))))
+
+    def extract(t):
+        return at(t, X, gen(lambda z: lam(arr(z, X), lambda j: call(j, at(b, z)))))
+
+    for bad in ([False, True] if n > 1 else [False]):
+        inputs = [f.const(X, at(source, X))]*(n-1) + [f.identity(X)]
+        if bad:
+            inputs = inputs[1:] + inputs[:1]
+        into = lam(X, lambda x: merge(X, [lam(C, lambda c: call(drive(i, c), f.const(C, x)))
+                                          for i in inputs]))
+
+        def encode(u):
+            return gen(lambda a: bind([a, layer(slot(a)), slot(hand(a))], lambda _, m, k:
+                       at(call(k, zero), X, at(b, X), action(X, slot(X), into, u), data)))
+
+        for s, e, d in [(layer(X), lam(layer(X), encode), lam(target, decode)),
+                        (X, lam(X, lambda x: encode(insert(x))),
+                         lam(target, lambda u: extract(decode(u))))]:
+            checked(e, arr(s, target), [X], ctx)
+            checked(d, arr(target, s), [X], ctx)
+            result = call(d, call(e, w))
+            checked(result, s, [X], ctx | {w: s})
+            ensure(same(result, w) != bad, 'atomic Q')
+    print('Atomic Q and raw assumption, inputs', n)
+
+
 R = 'T', 'R'
 send, receive, x, k = [('v', n) for n in ('send', 'receive', 'x', 'k')]
 context = ctx | {send: all_t(lambda a: arr(R, a)),
@@ -317,6 +376,9 @@ def paths():
 
 if __name__ == '__main__':
     exchange()
+    for arity in range(1, 4):
+        f.steps = 0
+        atomic(arity)
     paths()
     ladder()
     for n, m in [(2, 2), (4, 4), (7, 8)]:
