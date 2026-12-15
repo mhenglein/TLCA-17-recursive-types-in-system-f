@@ -8,7 +8,7 @@ left inverse and recursor at a single finite System F type. They satisfy
 the [full open law](../sources/mendler.md#what-is-computed) in the model.
 These tests alone therefore cannot exclude all representations at G.
 The construction uses an external fixed point. It gives no System F
-terms or βη conversion proof.
+terms witnessing the law or βη conversion proof.
 
     G(A) = ∀Y.(∀Z.(Z→A)→Y)→Y       J(A) = ∀Y.(A→Y)→Y
     V = ∀X.(X→X)→X                  T = J(G(V))
@@ -131,8 +131,8 @@ Each output has a single finite requirement. The marker ∅ ∈ C(B)
 requires nothing. Reading {σ[b]} tests exactly b ∈ B, so L C = id
 by ρσ = id, even for b = ∅.
 
-A failed shortcut tested just ρ[⋃z] ∈ B for nonempty
-z ∈ Z. With D forcing the first of two coordinates, (⊥,B) passes at
+A failed shortcut kept the marker but tested just ρ[⋃z] ∈ B for
+nonempty z ∈ Z. With D forcing the first of two coordinates, (⊥,B) passes at
 G(T). The first output is nonempty, so both must be E-values at T.
 If B contains {a},{b} but omits {a,b} for distinct labels a,b ∈ Z,
 the second output contains {{σ(a)}} and {{σ(b)}} but omits their
@@ -185,11 +185,48 @@ by the gate and induction, and L t belongs to G of that relation.
 Every input above layer zero has the marker. This proves the claim
 without requiring candidate closure under infinite unions.
 
+## What the model forgets
+
+For **every** A there is a term-closed map on G(A) that is the identity
+on all cliques but loses a free type argument. Put O = ∀X.X and write
+
+    erase B [Y] s = B[Y] (ΛZ.λj.s[O] (λo:O.j (o[Z]))).
+
+Every handler reads just j ⊥ by the [empty-support argument](global-coherence.md#exact-test-at-g).
+The web of O is empty, so o[Z] supplies ⊥. Thus replacing B by
+erase B is invisible in this model, including to all the tests above.
+For a free a:A, however, the distinct normal forms
+
+    b_Z = ΛY.λs.s[Z] (λ_:Z.a)
+
+at two different fresh Z both become b_O by β. No constructor precomposed
+with erase can have the required open inverse.
+
+In fact **C itself is denoted by a closed term** with the same loss.
+For o:O, x:T, p:G(V), j:Z→V and f:X→X use
+
+    hₒ x [X] f = x[X] (λp.f (p[X] (ΛZ.λj.f ((j (o[Z]))[X] f))))
+    Q* B [Y] s = B[Y] (ΛZ.λj:Z→T.s[O] (λo:O.hₒ (j (o[Z]))))
+    C* B [Y] r = r (Q* B).
+
+Check hₒ on the single observer A,f for V. At a vertex of shape d,
+v ↦ f(v[A] f) requires β(d) from v. Thus applying p to the inner
+handler asks whether β(d) ∈ p. The outer f now asks p for all these
+demands at the children, exactly ρ(d). Hence hₒ x observes d iff
+ρ(d) ∈ x, so it denotes h. To read Q* use the observer into F W.
+On input x the resulting handler returns E(h(x)), whose output p
+requires exactly ρ[p] from x. So Q* gives Q and C* gives C. Yet on
+b_Z at A=T, Q* always supplies λo:O.hₒ a. The typed constructor
+collides on these inputs, ruling out an open syntactic decoder even
+though its denotation splits. This is a limit of the model for G.
+
 **Checks and limit.** [simultaneous.py](../experiments/global-feedback/simultaneous.py)
 with `python3.12 -B` compares all two-copy tests with minimal iteration
 through support size three (1/3, 2/60, 15/5484 labelled tokens pass).
-It tests 672 two-step observations on 21 graph shapes and the split on
-65,536 inputs over four labels. The shortcut fails 32,768 times on one
-pair of columns. These are finite controls. The remaining question is
+It tests nested demands and 672 two-step observations on 21 graph
+shapes, type-checks both closed operations, compares the two normal
+forms before and after each, and checks the split on 65,536 inputs over
+four labels. The shortcut fails 32,768 times on one pair of columns.
+These are finite controls. The remaining question is
 what condition on **syntactic** maps excludes semantic fixed points
 like this one while surviving both η laws.

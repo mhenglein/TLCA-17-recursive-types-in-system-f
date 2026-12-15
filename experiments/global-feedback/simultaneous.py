@@ -125,6 +125,30 @@ def sigma(z):
     return alpha(map(alpha, z))
 
 
+def nested_demands(d):
+    # Apply twice to the calibration algebra. Compute the least
+    # continuation demands from truth tables, without beta or rho.
+    labels = [shape(d, i) for i in range(len(d))]
+
+    def observe(points):
+        def value(a):
+            vx = {i for i, p in enumerate(points) if p in a}
+            return {i for i, req in enumerate(d) if set(req) <= vx}
+
+        inputs = subsets(set(points))
+        rows = [value(a) for a in inputs]
+        out = []
+        for i in range(len(d)):
+            yes = [a for a, r in zip(inputs, rows) if i in r]
+            least = frozenset.intersection(*yes)
+            require(all((least <= a) == (i in r) for a, r in zip(inputs, rows)),
+                    'missing least demand')
+            out.append(least)
+        return out
+
+    return observe(observe(labels))[-1]
+
+
 def calibration():
     cases = 0
     w = {shape(d, n-1) for n in range(1, 5)
@@ -132,6 +156,7 @@ def calibration():
     lower = {d for d in w if len(d) < 4}
     # Appending two unary parents provides direct readback of a seed.
     for d in w:
+        require(nested_demands(d) == rho(d), 'constructor disagrees on sharing')
         deck = d + ((len(d)-1,), (len(d),))
         rooted_at = [shape(deck, i) for i in range(len(deck))]
         for v in subsets(lower):
@@ -178,7 +203,59 @@ def split():
     print('PASS', count, 'raw inputs, flat failures at one pair', failures)
 
 
+def constructor():
+    from probe import all_t, arr, at, call, f, gen, lam, nf
+
+    def handler(a, y):
+        return all_t(lambda z: arr(arr(z, a), y))
+
+    def g(a):
+        return all_t(lambda y: arr(handler(a, y), y))
+
+    o = all_t(lambda x: x)
+    v = all_t(lambda x: arr(arr(x, x), x))
+    t = all_t(lambda y: arr(arr(g(v), y), y))
+
+    def h(u, a):
+        def run(x, step):
+            arg = gen(lambda z: lam(arr(z, v), lambda j:
+                      call(step, at(call(j, at(u, z)), x, step))))
+            return at(a, x, lam(g(v), lambda p: call(step, at(p, x, arg))))
+        return gen(lambda x: lam(arr(x, x), lambda step: run(x, step)))
+
+    def convert(q, lower):
+        def invoke(y, s):
+            def send(z, j):
+                value = lam(o, lambda u: h(u, call(j, at(u, z))) if lower
+                            else call(j, at(u, z)))
+                return at(s, o, value)
+            return at(q, y, gen(lambda z: lam(arr(z, t), lambda j: send(z, j))))
+        return gen(lambda y: lam(handler(v if lower else t, y), lambda s: invoke(y, s)))
+
+    c = lam(g(t), lambda q: gen(lambda y: lam(arr(g(v), y), lambda r:
+            call(r, convert(q, True)))))
+    erase = lam(g(t), lambda q: convert(q, False))
+    for term, result in ((c, t), (erase, g(t))):
+        require(f.alpha(f.infer(term, set(), {})) == f.alpha(arr(g(t), result)),
+                'closed term')
+
+    def packet(z):
+        return gen(lambda y: lam(handler(t, y), lambda s:
+            at(s, ('T', z), lam(('T', z), lambda _: ('v', 'a')))))
+
+    for term, result, same in ((f.identity(g(t)), g(t), False), (erase, g(t), True),
+                               (c, t, True)):
+        outputs = []
+        for z in ('X', 'U'):
+            n = nf(call(term, packet(z)))
+            require(f.alpha(f.infer(n, {z}, {'a': t})) == f.alpha(result), 'output')
+            outputs.append(f.alpha(n))
+        require((outputs[0] == outputs[1]) == same, 'hidden type collision')
+    print('PASS closed constructor, distinct input normal forms, equal outputs')
+
+
 if __name__ == '__main__':
     supports()
     calibration()
     split()
+    constructor()
