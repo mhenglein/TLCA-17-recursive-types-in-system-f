@@ -104,13 +104,25 @@ For D nonempty the exact relation at V is
 
     V_D = ⋃ₙ Sⁿ(F_D),    n ≥ 0.
 
-For necessity use A,f in every coordinate. Choose the relation of
-all tuples fⁿ(b) for b ∈ F_D at A, with a common n ≥ 0. It contains
-F_D at n=0 and is preserved by f. Thus v observes as some fⁿ(b).
-At the nth unary parent of each vertex this says the vertex belongs
-to b precisely when its shape extended by n unary parents belongs to v.
-Thus b itself is the observation of the tuple w of these selected
-shapes. Every shape occurs, so w ∈ F_D at V. By injectivity v=Sⁿ(w).
+For necessity use A,f in every coordinate. At X use the entire union
+
+    P = ⋃_{m ≥ 0} { (fᵐ(bᵢ))ᵢ | b ∈ F_D at A }.
+
+The exponent may vary between tuples. Stage zero includes F_D. Applying
+f in each coordinate moves stage m to stage m+1, so the tuple of f's
+preserves P. A single stage would fail this test in general.
+
+For related v the observation (vᵢ[A] f)ᵢ belongs to P. **Now** choose
+a witness n,b. The same n works for every coordinate and every vertex
+because one observation reads all shapes. Let Uⁿ(d) add n unary parents
+to shape d. At the nth unary parent of any vertex a of shape d,
+
+    a ∈ bᵢ  iff  that parent belongs to fⁿ(bᵢ) = vᵢ[A] f
+            iff  Uⁿ(d) ∈ vᵢ.
+
+Hence bᵢ is the observation of wᵢ = {d | Uⁿ(d) ∈ vᵢ}. Every shape
+occurs, so bᵢ = ⊥ implies wᵢ = ⊥ and w ∈ F_D. Thus Sⁿ(w) and v
+have identical observations, proving v=Sⁿ(w).
 Conversely S preserves relatedness by its defining term and forced
 tuples pass. In particular the pointed test selects exactly simultaneous
 finite iteration counts from ⊥.
@@ -149,9 +161,10 @@ The formulas give
 For instance ρ(d) ⊆ a says every child shape maps into a by β.
 At σ(z) the child shapes are exactly α[z]. In the first row,
 ρ[p] ⊆ x iff p ⊆ h(x), and {σ[b]} ∈ E E v iff σ[b] ⊆ v iff b ⊆ g(v).
-All inverse images here preserve ∅. For empty D, T admits E E of
-arbitrary tuples and G(T) admits E of arbitrary tuples, so C,L pass.
-For nonempty D the layers of T are
+All inverse images here preserve ∅. They act by singleton demands
+on complete webs, so even forgetting sharing in β causes no coherence
+problem. For empty D, T admits E E of arbitrary tuples and G(T) admits
+E of arbitrary tuples, so C,L pass. For nonempty D the layers of T are
 
     T₀ = F_D       T₁ = E(F_D)       Tₙ₊₂ = E E Sⁿ(F_D).
 
@@ -177,7 +190,8 @@ iterate H from the empty polymorphic clique and take the union.
 Finite demands give a fixed point. On **all** k,B at every Y the
 marker and split yield R[Y] k (C B) = k[T] id (R[Y] k) B.
 
-For related steps k, empty D allows instantiating k at T with the
+We prove relatedness directly for the fixed point R. For related
+steps k, empty D allows instantiating k at T with the
 empty relation. Both function arguments qualify vacuously and L t
 qualifies at G for every related t. The marker is present there.
 For nonempty D induct on the input layer. If t ∈ T₀ is empty on I ∈ D,
