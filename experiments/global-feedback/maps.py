@@ -141,10 +141,52 @@ def menu_test():
     f.passed('identity separates one available choice from every choice')
 
 
+def bounds():
+    # A four-element diamond of observations, ordered by inclusion.
+    # Enumerate monotone maps, including non-strict upper bounds. Enumerate
+    # the legal records directly, independently of the RHS of (3).
+    sets = [tuple(i for i in range(4) if mask >> i & 1) for mask in range(16)]
+    points = range(4)
+
+    def le(x, y):
+        return (x & y) == x
+
+    maps = [m for m in product(points, repeat=4)
+            if all(le(m[x], m[y]) for x, y in product(points, repeat=2) if le(x, y))]
+    cases = 0
+    for target, menu in product((s for s in sets if 0 in s), sets[1:]):
+        allowed = [{0} | {i for i in (1, 2) if i & mask} for mask in menu]
+        records = [m for m in maps if any(all(m[x] in target for x in q) for q in allowed)]
+
+        def compatible(vs):
+            return any(all(le(v, upper) for v in vs) for upper in target)
+
+        for left, right in product(sets, repeat=2):
+            # The private tag of B forces that same tag on any upper
+            # record. Each map must dominate every individual column.
+            def contains(m):
+                return all(le(v, m[x]) for i, vs in [(1, left), (2, right)]
+                           for v in vs for x in points if i & x)
+
+            joint = any(contains(m) for m in records)
+            pick = any((not (k & 1) or compatible(left)) and
+                       (not (k & 2) or compatible(right)) for k in menu)
+            ensure(joint == pick, 'upper record')
+            cases += 1
+    f.passed(cases, 'record comparisons on arbitrary sets in the diamond')
+
+    # Two private answers. Each child fails at its own answer only.
+    ok = [[False, True], [True, False]]
+    ensure(all(any(row) for row in ok) and not any(all(col) for col in zip(*ok)),
+           'a different child at each answer')
+    f.passed('iterator choices change with the answer')
+
+
 if __name__ == '__main__':
     try:
         fields()
         menu_test()
+        bounds()
     except (TimeoutError, RecursionError):
         raise SystemExit('UNKNOWN normalizer limit')
     print('PASS', f.checks, 'checks,', f.steps, 'contractions')

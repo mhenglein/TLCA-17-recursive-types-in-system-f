@@ -21,7 +21,8 @@ inspects label codes still needs a System F implementation.
 ## Result and scope
 
 One fixed finite type passes this test. Its interpretation may have
-infinitely many elements. One pair of **semantic graphs** works for all the indicated policies,
+infinitely many elements. One pair of **semantic graphs** works for
+all the indicated policies,
 all legal hidden labels, and all closed graph arguments j,s, including
 ill-typed ones. This refutes an obstruction based only on those tests.
 It leaves open [equation (1)](global-one-map.md) in System F.
@@ -84,11 +85,13 @@ reader returns ⊥. With const(x) the constant graph function returning x,
     c[b] j = E[b] p(b,j)
     d t[Y] s = root t[Y] (Λb.s[b] (back(b,read t))).
 
-For arbitrary graph tags implement dispatch by taking the union of
-the branches whose positive code keys are present. For p require the
-same key on both labels. Unions preserve closure under entailment.
-Each output token needs one branch with its key checks and finitely
-many witnesses for the applications. Thus [graph abstraction](../formal/FrontierResearch/Tags/Meaning.lean)
+For each legal i include its branch of p only if both input labels
+contain its key. Include its branch of back if the input label contains
+its key. For every i outside F this uses its own positive key. Take
+unions of the outputs. These preserve closure under entailment. For
+each output token choose one witnessing i. Its one or two key tests
+and the support of the selected applications give finite support by
+the finite union of these finite lists. Thus [graph abstraction](../formal/FrontierResearch/Tags/Meaning.lean)
 applies even for infinite F. At actual codes exactly the intended
 branch fires. In either case back(b,p(b,j)) = j by graph η. The two
 open conversions give d (c[b] j) [Y] s = s[b] j for all legal b.
@@ -99,11 +102,13 @@ every passing o:O has o[O] = ⊥ by the bottom-only choice at O. Thus
 j (o[O]) passes since ⊥ belongs to Q. Using j o directly would be
 unsound. [Some nonempty graphs pass O](menu-diagonal.md#follow-up-control-proposed-in-review).
 
-For d take any passing t. Use root t at L. Its argument must pass
-at every b with a permitted choice. If b is private, read t ensures
-back sends that choice into T. Otherwise use the bottom-only choice
-for s at b. Here const(⊥) = ⊥ passes O. This proves typing even on
-values outside the image. An empty menu requires no check at b.
+For d take any passing t, answer predicate Y and passing s. The argument
+to root t[Y] must pass ∀X.Y. For each Q in W(b) the obligation is just
+Y(s[b] (back(b,read t))). Since Y is independent of X, we may apply
+the premise on s[b] at **any** R in W(b). In F use R = Q and the
+reader test. Outside F take R = {⊥} even when Q is larger. Then
+const(⊥) = ⊥ passes O. This argument never says back sends all of Q
+into T at ordinary b. An empty menu requires no check.
 
 ## Two ways to break the construction
 
@@ -126,6 +131,78 @@ arbitrary decoder rows. It finds 236 mismatches among 1,836 encoder
 cases, all with multiple private choices. This count models only the
 interface. The proof above handles the graph operations.
 
-**Next test.** Can the equation at the empty tag force a common part
-of every typed encoding large enough to contradict the independent
-choices at legal tags? Counting the permitted inputs alone misses it.
+## A necessary test at every carrier
+
+Switch to the [numerical tags](tag-test.md#a-model-with-type-arguments).
+Now ⊥ is a legal tag, used for all compound operands. Give it all
+candidates. Let each other tag have an independent menu. This is the
+[typing argument](../formal/FrontierResearch/Tags/Typing.lean) with
+the candidate quantifier restricted to the menu. A variable instantiation
+uses its assigned choice. A compound uses its interpreted predicate at
+⊥. Both substitution proofs are unchanged. Conversion still holds on
+arbitrary closed arguments. Order graphs by inclusion.
+
+Now take **any** closed T,c,d satisfying (1). Let J be the closed graphs
+passing T. Say a set is compatible
+if **one** member of J contains all its elements. Its elements need not pass.
+Fix a nonzero tag b. Give it exactly the choices Q(S) consisting of ⊥ and the
+[distinct points](../formal/FrontierResearch/Tags/Witness.lean) xᵢ for
+i in S, for S in any nonempty family M of subsets of ℕ.
+Use the following fixed operations, independent of the menus.
+
+    B(b)   = c[b] ⊥
+    Aᵢ(v)  = c[⊥] (λx.if x contains key i then v else ⊥)
+
+B(b) and every Aᵢ(v) pass by typing. All Aᵢ(v) together have a passing upper bound, by using
+c[⊥] with the map returning greatest on any key and ⊥ otherwise.
+This map passes on the bottom-only choice. For arbitrary sets Vᵢ of
+closed graphs, including empty sets, the required condition is
+
+    {B(b)} ∪ {Aᵢ(v) | i ∈ ℕ, v ∈ Vᵢ} is compatible
+      iff some S in M has every Vᵢ compatible for i in S.        (3)
+
+For sufficiency choose a passing upper bound yᵢ for each required set.
+Elsewhere use greatest. Put j x = union of yᵢ over keys present in x.
+This has finite support per token, maps Q(S) into J and dominates each
+single-key map. Thus c[b] j is the required bound by monotonicity.
+
+Conversely run d on a passing upper bound with answer tag ⊥ and
+handler s[z] f = λk.k z f. As answer predicate allow ⊥ and exactly
+these pairs at legal z where f maps some permitted candidate into J.
+This makes s pass. By monotonicity and (1) the result dominates the
+pair (b,⊥) and each (⊥,single-key map). The first projection eliminates
+⊥ and forces label b by the private key. The second projection gives
+one map f above all those maps. For its one chosen S, f xᵢ is the
+required bound of Vᵢ at every i in S. Neither projection tests absence.
+
+Nothing requires a Vᵢ to be a singleton. Thus (3) composes on arbitrary
+finite trees using the same operations. At each node choose a permitted
+set of children and require all of them. To encode a child, apply Aᵢ
+to **each** graph of its set separately. Even if a leaf is greatest,
+every graph at a parent passes. The question is joint compatibility.
+
+### Try to break (3)
+
+Use I = ∀R.(∀X.(X→R)→R)→R and its ordinary iterator constructor
+
+    c₀[B] j[R] k = k[B] (λx.(j x)[R] k).
+
+At b allow the alternatives {0}, {1}. At two other private labels
+u₀,u₁ allow only the bottom-only predicate. Let zᵢ return greatest
+at uᵢ and ⊥ elsewhere, ignoring k. No passing upper bound exists at I
+by testing uᵢ with bottom k. Yet the left side for Vᵢ = {zᵢ}, i = 0,1
+passes with the bound c₀[b] j where j sends xᵢ to zᵢ by key dispatch.
+At each R use a choice i with R ≠ uᵢ. The handler sees a map sending
+both ⊥ and xᵢ to ⊥. Monotonicity gives both lower bounds and B(b).
+This is the [different-answer escape](iterator-section.md#a-different-choice-for-each-answer)
+with separate data. It refutes (3) for that constructor only.
+
+The same script also enumerates 30,720 finite comparisons for (3).
+On subsets of two keys it computes allowed upper records by enumerating
+all monotone maps. It compares them with direct checks for upper bounds
+of the two input families. It also checks the iterator's two-choice
+truth table. These checks cover the order argument only.
+
+**Gap.** Can any finite T carry these operations on arbitrary sets?
+A proposed bound on incompatible families must account for the
+arbitrary answer predicates allowed at ⊥.
