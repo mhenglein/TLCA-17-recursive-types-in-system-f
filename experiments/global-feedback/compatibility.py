@@ -180,10 +180,16 @@ def incidence():
         l, r, caps, es = structure(src)
         a, b, top, fs = structure(dst)
         anchors = {'l', 'r', 'cl', 'cr', 0, 1, 2, ('L', 0)}
+        anchors.add('base')
+        points = [frozenset(), *(frozenset([t]) for t in sorted(anchors, key=repr))]
+
+        def legal(vertices):
+            return points + [v | {'base'} for v in vertices]
+
+        domain = legal([*l, *r, *caps, *sum(es, [])])
+        target = legal([*a, *b, *top, *sum(fs, [])])
         if not colour:
             anchors.remove(2)
-        domain = [frozenset(), *l, *r, *caps, *sum(es, [])]
-        target = [frozenset(), *a, *b, *top, *sum(fs, [])]
         options = {x: [y for y in target if x & anchors <= y] for x in domain}
         # Use all comparable pairs to prune. Any surviving total assignment
         # satisfies the literal monotonicity and key conditions.
@@ -218,11 +224,45 @@ def incidence():
     f.passed('removing the colour marker admits a false pair')
 
 
+def supports():
+    # One marker t. Bit m in an arrow table means that list m suffices
+    # to return t. Inputs are subsets of three tokens. Recovering the
+    # same marker at two indices need not suffice without a shared list.
+    groups = [[] for _ in range(8)]
+    hits = []
+
+    def witnesses(table, value):
+        return {m for m in range(8) if table >> m & 1 and m & value == m}
+
+    for table, value in product(range(256), range(8)):
+        lists = witnesses(table, value)
+        if lists:
+            hits.append((table, value))
+        for m in lists:
+            groups[m].append((table, value))
+    for m, pairs in enumerate(groups):
+        tables, values = map(set, zip(*pairs))
+        for table, value in product(tables, values):
+            ensure(m in witnesses(table, value), 'cross application lost its witness')
+    ensure(any(not witnesses(t, y) for (t, _), (_, y) in product(hits, repeat=2)),
+           'expected a mismatch without shared support')
+    f.passed(len(hits), 'successful finite applications, shared lists suffice across indices')
+
+    codes = list(product(range(2), repeat=3))
+    messages = {i: set(enumerate(i)) for i in codes}
+    for i, j, tests in product(codes, codes, range(512)):
+        out = messages[i] if tests == 511 else set()
+        has_bound = any(out <= msg for k, msg in messages.items() if k != j)
+        ensure(has_bound == (i != j or tests != 511), 'forbidden message')
+    f.passed(len(codes)**2 * 512, 'message pairs and nine-marker test outcomes')
+
+
 if __name__ == '__main__':
     try:
         terms()
         fixed_handler()
         incidence()
+        supports()
     except (TimeoutError, RecursionError):
         raise SystemExit('UNKNOWN normalizer limit')
     print('PASS', f.checks, 'checks,', f.steps, 'contractions')

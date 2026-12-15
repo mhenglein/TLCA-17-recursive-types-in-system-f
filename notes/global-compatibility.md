@@ -223,26 +223,38 @@ Use distinct keys throughout, with only countably many names needed.
 For each binary stream i form a candidate Dᵢ with these members for
 n in ℕ, plus the messages specified below.
 
-    ⊥,  Lₙ = [l,leftₙ],  Rₙ = [r,rightₙ]
-    Cₗ = [l,capL,all leftₙ],   Cᵣ = [r,capR,all rightₙ]
+    ⊥,  Lₙ = [base,l,leftₙ],  Rₙ = [base,r,rightₙ]
+    Cₗ = [base,l,capL,all leftₙ],   Cᵣ = [base,r,capR,all rightₙ]
     E₀ₙ = Lₙ ∪ Rₙ    ∪ [edge₀]
     E₁ₙ = Lₙ ∪ Rₙ₊₁  ∪ [edge₁]
     E₂ₙ = Lₙ ∪ Rᵢ₍ₙ₎ ∪ [edge₂].
 
+Also put the nine points [t] in every Dᵢ for t in
+
+    F = {base, l, r, capL, capR, edge₀, edge₁, edge₂, left₀}.
+
 There is **no** candidate A with closed graph maps eᵢ:Dᵢ→A,
-gᵢ:A→Dᵢ for all i such that gᵢ(eᵢ y) ≥ y for every closed graph y,
-including those outside Dᵢ.
+gᵢ:A→Dᵢ for all i such that t ∈ gᵢ(eᵢ [t]) for every t in F.
+In particular, no single A has every Dᵢ as a retract, even if the
+identity is required only on members of Dᵢ.
 
-Indeed, for each of the eight keys l,r,capL,capR,edge₀,edge₁,edge₂,left₀
-take y = [key]. Choose a finite argument list in eᵢ y witnessing that
-key in gᵢ(eᵢ y). There are only countably many tuples of such lists
-since tokens are finite trees. Two distinct streams i,j share a tuple.
-Then gᵢ ∘ eⱼ sends Dⱼ into Dᵢ and preserves each listed key wherever
-present. The same arrow token in gᵢ fires on eⱼ [key], and any closed
-graph containing the key contains [key].
+Indeed, for each i,t choose a finite list Uᵢₜ witnessing the output
+token t. By [application](../formal/FrontierResearch/Tags/Meaning.lean)
+and [Fits](../formal/FrontierResearch/Model.lean) this means
 
-This map fixes the caps by their markers. Lₙ lies below Cₗ and E₀ₙ,
-whose image must be an equality edge. The only possible image of Lₙ
+    arr(Uᵢₜ,t) ∈ gᵢ        and        Uᵢₜ ⊆ eᵢ [t].
+
+There are only countably many tuples of nine lists since tokens are
+finite trees. Two distinct streams i,j share a tuple. For each t take
+the arrow in gᵢ and the **same list** Uⱼₜ in eⱼ [t]. This proves
+t ∈ gᵢ(eⱼ [t]) directly, without assuming equality of the embeddings.
+Thus gᵢ ∘ eⱼ sends Dⱼ into Dᵢ and preserves each marker wherever
+present by monotonicity. Any closed graph containing t contains [t].
+
+Every vertex, edge and cap retains base and at least one other
+marker. Its image cannot be a single marker or a message. The
+cap markers thus fix both caps. Lₙ lies below Cₗ and E₀ₙ, whose
+image must be an equality edge. The only possible image of Lₙ
 containing l below both is a left vertex. Similarly on the right.
 The equality edges force a common index map, left₀ fixes zero, and
 the successor edges force this map to be the identity. The last
@@ -251,39 +263,35 @@ affect this argument.
 
 ### One bad input per choice
 
-Fix distinct nonzero tags a,b. Put
+Fix distinct nonzero tags a,b. Use fresh private keys for messages.
+Include in Dᵢ exactly the messages msg(j) with j ≠ i.
 
-    k⋆[X] p = (p ⊥)[a] id id
-    msg(j,h) = [header, bit(n,j(n)) for every n, data(d) for d ∈ h].
+    msg(j) = [header, bit(n,j(n)) for every n]
+    v_y[D] u l = l y                 k⋆[X] p = (p ⊥)[a] id id
+    test(h) iff for each t in F, t ∈ h[⊥] (λ_.v_([t])).
 
-Use one new data key per graph token d. In Dᵢ include exactly the
-messages msg(j,h) for closed h **except** when j = i and h ≥ k⋆.
-Message inclusion means identical streams and inclusion of payloads.
-The map in h has finite support per output token, since a data key
-requires just one input token and the other keys are fixed.
+At a allow exactly the Dᵢ. At b allow exactly {⊥,zᵢ} for all streams i.
+The graph zᵢ[u] h returns msg(i) when u contains the key of a and
+test(h) holds. Otherwise it returns ⊥. Allow all candidates elsewhere.
+Each output token needs one key and nine successful applications,
+each with finite support. No interpretation of N enters these graphs.
 
-At a allow exactly the Dᵢ. At b allow exactly {⊥,zᵢ} for all streams i,
-where zᵢ[u] h returns msg(i,h) when u contains the key of a and ⊥
-otherwise. Allow all candidates elsewhere. These raw graphs depend
-on no interpretations of N. For every i, k⋆ passes K(Dᵢ), since p ⊥
-passes V(Dᵢ) and one may test it at a,Dᵢ with both identities.
-No passing graph at N can dominate zᵢ. Its output at a,Dᵢ,k⋆ would
-have to dominate msg(i,k⋆) in Dᵢ. So (4) has false right side.
-The zᵢ are distinct, and no countable set of bad inputs meets all
-these choices.
+For every i, k⋆ passes K(Dᵢ), since p ⊥ passes V(Dᵢ) and one may
+test it at a,Dᵢ with both identities. Also k⋆ passes test since at
+each marker the output is [t]. No passing graph at N can dominate zᵢ.
+Its output at a,Dᵢ,k⋆ would have to dominate msg(i) in Dᵢ. This is
+impossible by the header and the signed bits. So (4) has false right
+side. The zᵢ are distinct, and no countable set of bad inputs meets
+all these choices.
 
 Yet c[b] id passes N and bounds both contributions. Fix any answer
 tag, permitted A and passing k:K(A). We claim some L(k,zᵢ) passes
 V(A). Otherwise choose a failing test for each i. It must be at a
 since all other legal tags give ⊥. At a,Dⱼ with maps f:Dⱼ→A and
-g:A→Dⱼ the result is msg(i,H(f,g,k)). Failure forces j = i and
+g:A→Dⱼ the only possible nonempty output is msg(i). Thus failure
+forces j = i and test(H(fᵢ,gᵢ,k)). Expanding this test gives
 
-    H(fᵢ,gᵢ,k) ≥ k⋆.
-
-Apply this graph inequality at ⊥ to the constant function returning
-v_y, where v_y[D] u l = l y. This is valid for **arbitrary** closed y.
-It yields gᵢ(eᵢ y) ≥ y, where
-
+    t ∈ gᵢ(eᵢ [t])    for each t in F, where
     eᵢ y = k[⊥] (λ_.M(fᵢ,gᵢ,v_y)) = k[⊥] (λ_.v_(fᵢ y)).
 
 For y in Dᵢ, v_y passes V(Dᵢ), so M transports it to V(A) and k at ⊥
@@ -301,11 +309,12 @@ c and normalizes the two-slot transport with open types and handlers.
 It checks the last transport identity on a free argument and tests a wrong
 insertion. Of 960 failure tables,
 24 separate two independent tests from one shared test. It searches
-for monotone maps subject to the eight key conditions on finite orders
+for monotone maps subject to the nine key conditions on finite orders
 with two to four indices, omitting messages and the last successor.
 Only identical codes work in 336 ordered comparisons. Dropping the
-colour marker admits a false pair. These checks do not prove the
-infinite statements.
+colour marker admits a false pair. Two controls check 1,679 successful
+finite applications with shared lists and 32,768 cases of the message
+test. These checks do not prove the infinite statements.
 
 **Gap.** Can failure of c[b] id at an arbitrary T force simultaneous
 maps of this kind? The deduction above uses the specific shape of
