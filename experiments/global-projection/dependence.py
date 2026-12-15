@@ -5,6 +5,25 @@ from continuation import harder
 from spines import H, O, P, all_t, arr, ensure, f, readers
 
 
+def distinct(t):
+    """Use a different name at every binder, including disjoint scopes."""
+    used = set(f.free(t))
+
+    def go(u, env):
+        op, x, *rest = u
+        if op == "T":
+            return env.get(x, u)
+        if op == "arr":
+            return arr(go(x, env), go(rest[0], env))
+        name = -len(used) - 1
+        while name in used:
+            name -= 1
+        used.add(name)
+        return ("all", name, go(rest[0], env | {x: ("T", name)}))
+
+    return go(t, {})
+
+
 def choices(t):
     """Each entry gives sign, immediate predecessors and count of grouped binders."""
     graph = []
@@ -38,7 +57,7 @@ def choices(t):
         for child in children:
             visit(child, -sign, scope | extend)
 
-    visit(t, 1, {})
+    visit(distinct(t), 1, {})
     return graph
 
 
@@ -89,6 +108,11 @@ def F(k, t):
 
 
 def controls():
+    outer = ("T", 0)
+    reused = ("all", 0, arr(arr(("all", 1, arr(("T", 1), outer)),
+                                ("all", 1, ("T", 1))), outer))
+    ensure(choices(reused) == [(1, set(), 1), (-1, set(), 1), (1, set(), 1)],
+           "no edge to an unrelated later binder")
     separated = all_t(lambda a: arr(all_t(lambda x: arr(x, a)), a))
     coupled = all_t(lambda a: arr(all_t(lambda x: arr(arr(x, a), a)), a))
     merged = all_t(lambda a: arr(all_t(lambda x: all_t(lambda y: all_t(lambda z:
