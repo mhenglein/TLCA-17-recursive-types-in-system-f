@@ -27,10 +27,18 @@ for row in Path('inputs.sha256').read_text().splitlines():
         raise ValueError('SHA-256 mismatch for ' + file)
     target.parent.mkdir(exist_ok=True, parents=True)
     target.write_bytes(data)
-print('Verified all 19 inputs including the supplied PDF and editable source.')
+print('Verified all inputs including the supplied PDF and editable source.')
 PY
+if [[ ${1:-} == --unpack ]]; then exit 0; fi
 cd "$out"
+export LEAN_NUM_THREADS=1
 nice -n 10 bash check.sh
-grep -F 'Cut17.TraceChains' logs/audit.log
-grep -F "'Cut17.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" logs/audit.log
-echo 'Conditional replay only. TraceChains is a hypothesis.'
+grep -F 'Cut17.TraceChains' Audit.out
+grep -F "'Cut17.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]" Audit.out
+(cd base/formal && nice -n 10 lake build FrontierResearch.Erase) >logs/erase.log
+nice -n 10 bash run.sh SupportSplit Tied >logs/support.log
+export LEAN_PATH="$PWD/cert:$PWD/base/formal/.lake/build/lib/lean"
+(cd cert && "$(lean --print-prefix)/bin/leanchecker" --fresh -v Tied) >logs/kernelTied.log 2>&1
+cat Tied.out
+tail -3 logs/kernelTied.log
+echo 'Conditional replay only. Neither TraceChains nor OneChain is proved.'

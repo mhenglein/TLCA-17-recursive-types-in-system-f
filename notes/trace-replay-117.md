@@ -15,3 +15,9 @@ For any well-scoped closed finite S, use only the recorded traversal for U = Z(S
 3. Obtain both parity equations and produce strict suffixes at a repeated root. A child chosen from a new stack, a silent loss of a type argument or an equality in place of strict descent breaks the proof.
 
 The experiment is separate from the published library. The [issue](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) records the checked revision and next obligation.
+
+## Ordinary synchronization
+
+The initial [review packet](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/2ea5ca6941e1c136eaa5c58cb4790b08150f6bdd) ran through fresh Audit replay. The last reporting check looked in a truncated log. It now reads the complete `Audit.out`. The comparison covered 10,180 closed types of sizes 2–10 and the parity script examined 1,510 open equations. These are controls only.
+
+[SupportSplit](../experiments/trace-replay-117/cert/SupportSplit.md) and [Tied](../experiments/trace-replay-117/cert/Tied.md) join the two trees by determinism of Hit. Given both typings and raw left inversion, `Tied.together` produces a Link. All children share the projected terminal stack, with a held typed argument, a recorded closure and its clean environment. `Tied.sufficient` assumes OneChain for Z(S) into S. Ordinary projection forgets gate labels. It cannot establish agreement between two numbered observations.
