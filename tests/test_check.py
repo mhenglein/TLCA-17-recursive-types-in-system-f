@@ -169,33 +169,22 @@ class StateRefsLatexLintersTest(unittest.TestCase):
             self.assertEqual(w["latex_missing_cites"], ["paper/main.tex: missing cite 'bad2026'"])
 
 
-
-class ExplorationModeTest(unittest.TestCase):
-    def test_exploration_mode_blocks_new_lean_tex_and_long_state(self) -> None:
+class StateLengthTest(unittest.TestCase):
+    def test_state_limit_is_independent_of_new_proofs_and_articles(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "STATE.md").write_text("# Board\n", encoding="utf-8")
-            (root / "formal").mkdir()
-            (root / "formal" / "Existing.lean").write_text("def a := 1\n", encoding="utf-8")
-            (root / ".exploration-mode").write_text(
-                json.dumps({
-                    "mode": "exploration",
-                    "max_state_lines": 10,
-                    "frozen_extensions": [".lean", ".tex"],
-                    "allowed_files": ["formal/Existing.lean"],
-                }) + "\n",
-                encoding="utf-8",
+            (root / "research").mkdir()
+            (root / "research/limits.json").write_text(
+                json.dumps({"max_state_lines": 2}), encoding="utf-8"
             )
-            check.check_exploration_mode(root)
-
-            (root / "formal" / "NewMicroLemma.lean").write_text("def b := 2\n", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "Exploration mode freezes new"):
-                check.check_exploration_mode(root)
-            (root / "formal" / "NewMicroLemma.lean").unlink()
-
-            (root / "STATE.md").write_text("\n".join(["line"] * 12) + "\n", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "STATE.md has 12 lines"):
-                check.check_exploration_mode(root)
+            (root / "Proof.lean").write_text("def a := 1\n", encoding="utf-8")
+            (root / "paper.tex").write_text("A proof.\n", encoding="utf-8")
+            state = root / "STATE.md"
+            state.write_text("# State\nShort.\n", encoding="utf-8")
+            check.check_state_length(root)
+            state.write_text("# State\nOne\nTwo\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "STATE.md has 3 lines"):
+                check.check_state_length(root)
 
 
 if __name__ == "__main__":

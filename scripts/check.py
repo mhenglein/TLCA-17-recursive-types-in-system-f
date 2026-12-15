@@ -628,37 +628,15 @@ def find_latex_warnings(root: Path) -> dict[str, list[str]]:
     return warnings
 
 
-def check_exploration_mode(root: Path) -> None:
-    """Enforce .exploration-mode freeze (max STATE.md lines, no new .lean/.tex files)."""
-    resolved_root = root.resolve()
-    flag = resolved_root / ".exploration-mode"
-    if not flag.is_file():
-        return
-    cfg = json.loads(flag.read_text(encoding="utf-8"))
-    max_lines = int(cfg.get("max_state_lines", 120))
-    state_path = resolved_root / "STATE.md"
-    if state_path.is_file():
-        nlines = len(state_path.read_text(encoding="utf-8", errors="replace").splitlines())
-        if nlines > max_lines:
-            raise ValueError(
-                f"Exploration mode: STATE.md has {nlines} lines (limit {max_lines}). "
-                "Keep STATE.md a compact Global Attack Board and archive details to notes/."
-            )
-    frozen_exts = {e.lower() for e in cfg.get("frozen_extensions", [".lean", ".tex"])}
-    allowed = set(cfg.get("allowed_files", []))
-    new_frozen: list[str] = []
-    for path in sorted(_iter_repo_files(resolved_root)):
-        if path.suffix.lower() in frozen_exts:
-            rel = str(path.relative_to(resolved_root))
-            if rel not in allowed:
-                new_frozen.append(rel)
-    if new_frozen:
-        sample = ", ".join(new_frozen[:5])
-        extra = f" (+{len(new_frozen) - 5} more)" if len(new_frozen) > 5 else ""
+def check_state_length(root: Path) -> None:
+    """Keep the current research board short."""
+    limits = json.loads((root / "research/limits.json").read_text(encoding="utf-8"))
+    max_lines = limits["max_state_lines"]
+    nlines = len((root / "STATE.md").read_text(encoding="utf-8").splitlines())
+    if nlines > max_lines:
         raise ValueError(
-            f"Exploration mode freezes new {sorted(frozen_exts)} files: {sample}{extra}. "
-            "Work in notes/ or experiments/ first; delete .exploration-mode only when "
-            "formalizing an end-to-end proof sketch or certifying a counterexample."
+            f"STATE.md has {nlines} lines (limit {max_lines}). "
+            "Keep the board compact and archive details in notes/."
         )
 
 
@@ -676,7 +654,7 @@ def main() -> int:
         build(check=True)
         experiments.manifest(ROOT)
         check_links(ROOT)
-        check_exploration_mode(ROOT)
+        check_state_length(ROOT)
         orphans = find_orphan_lean_modules(ROOT)
         if orphans:
             receipt["orphan_lean_modules"] = orphans

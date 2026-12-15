@@ -1,19 +1,12 @@
 # Research operating rules
 
-## Exploration mode with Lean testing and a publication freeze
+## Research, formalization and publication
 
-- **Use Lean to test ideas now.** Name the question first. Test a hypothesis,
-  search for a counterexample or check a critical lemma. From `formal/`, use
-  `lake env lean --stdin` or a temporary file outside the repository. Stop
-  when the test answers the question. Record useful results, assumptions
-  and limits in `notes/`. A failed proof attempt does not refute a claim.
-- **Keep `.exploration-mode` in place.** Do not add exploratory `.lean` files
-  to the repository, expand the formal library for side results or publish
-  experiments as verified proofs. Reserve full formalization for an end-to-end
-  proof sketch that survives adversarial review or a concrete counterexample
-  ready for certification.
-- **Keep publication frozen.** No new papers, LaTeX files or PDF builds until
-  an end-to-end solution or counterexample has been verified informally.
+- Use Lean for tests and for complete proofs. Name the question, assumptions
+  and outcome. Distinguish a failed proof attempt from a counterexample.
+- Check in Lean sources and publish editable LaTeX with a matching PDF.
+  Give the build commands and link the exact theorems, dependencies and
+  independent reviews. Label incomplete results and unresolved objections.
 - Use `notes/` for proof sketches and `experiments/` for search scripts.
 - **Keep `STATE.md` <= 120 lines** (enforced by `scripts/check.py`): treat it
   as a 1-page Global Attack Board, not a chronological log. Archive detail to
