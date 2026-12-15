@@ -43,7 +43,7 @@ Use two kinds of step between universal binders.
 * A horizontal step exchanges two binders on one spine that meet a common child.
 * A downward step goes from $x$ to $y$ on a descendant spine if $x$ remains in scope and a child there mentions both $x$ and $y$ freely. Several intervening spines may be passed over.
 
-A path starts at a binder, takes finitely many steps, and has length one plus the number of downward steps. A binder **owns** any child met after zero or more horizontal steps. It may have no such child.
+A path starts at a binder, takes finitely many steps, and has length one plus the number of downward steps. Zero steps are allowed. A descendant spine is obtained by one or more selections of a child. All steps here refer to occurrences in a finite syntax tree, before any instantiation. A downward step may skip spines but crosses at least one such selection. A binder **owns** any child met after zero or more horizontal steps. It may have no such child.
 
 Write a word in a type by these rules.
 
@@ -51,7 +51,7 @@ Write a word in a type by these rules.
 2. A length $h$ witnessed at a binder on the current spine gives the word $[h]$.
 3. If this binder owns a child in which $w$ is written, one may write $w[h]$, appending $h$ to $w$.
 
-Both letter size and number of letters are bounded by the size of the type, since each counted descent or nesting goes to a proper subexpression. Hence there is a lexicographically greatest word. A proper extension is larger than its prefix.
+Both letter size and number of letters are bounded by the size of the type, since each counted descent or nesting goes to a proper subexpression. Hence there is a lexicographically greatest word. Compare finite lists at their first unequal entry. The larger number wins. If the common part exhausts one list, a proper extension wins over its prefix.
 
 **Example.** For $I=\forall X.X\to X$ the greatest word is $[1]$. In $Z(I)$ the outer binder owns $I\to A$, whose child is $I$. This gives $[1,1]$ although the two binders have no downward step between them. In $\forall X.(\forall Y.(X\to Y)\to Y)\to X$ the shared child $X\to Y$ gives a downward step and length two at $X$.
 
@@ -75,47 +75,90 @@ By [System F normalization](https://www.paultaylor.eu/stable/prot.pdf#page=126) 
 
 ## 4. Recording a pass
 
-We refine head evaluation to remember exactly how an argument travelled. This section specifies the record before any choice of colours.
+We now refine the head evaluation of §3. The record is fixed before we compare any colours. We give the details because the same polymorphic closure can be used with different arguments.
 
-Use closures with a saved term and type environment. A value is a free reference with its declaration, a code closure, or a **gate**. A gate at a written type $B$ of $V$ holds a value of type $B\sigma$ and presents it at $B\tau$. Here $\sigma,\tau$ give the inner and outer types for the free slots. Start with
+### 4.1 States and typing
 
-$$
- d\,(\operatorname{gate}_V(e\,p)).
-$$
+Use external names for probes and distinct bound variables in code. Work up to renaming. A machine type is built from these variables, arrows, universals and rigid symbols $\rho_i(a)$. The latter remembers the whole type $a$ supplied at reception $i$. It binds nothing. Its payload is closed with respect to code binders, although it may contain external names. It never changes. Expand by removing all reception wrappers recursively. Call a type *atomic at the end* if its expansion is an external name.
 
-The two initial environments are empty. Add a rigid type symbol $\rho_i(a)$ which remembers the type $a$ supplied at reception $i$. This symbol is atomic during substitution. Its payload is already instantiated, has no dangling bound variables and never changes. A gate slot numbered $i$ pairs $a$ and $\rho_i(a)$ in either order. **Expansion** removes all these symbols recursively, keeping the payloads. Expansion gives identical types on the two sides of a gate.
+Write $B\sigma$ for the instance of a written type $B$ in a type environment $\sigma$ giving machine types for its free variables. Under a binder, rename to avoid capture. A bound variable can be substituted inside an arrow or a universal, but not inside a reception. For example, instantiating $(\forall X.D)\sigma$ at $a$ gives $D(\sigma[X:=a])$. This follows by induction on $D$, since all images of $\sigma$ are closed with respect to code binders. In particular, if the payload itself is a universal, instantiating an ordinary copy of it leaves the saved universal unchanged.
 
-The pending stack contains term arguments, type arguments and casts. A down cast for $i$ takes $\rho_i(a)$ to $a$. An up cast does the reverse. The stack fits its input type if arrows consume correctly typed term arguments, universals consume type arguments by substitution, and a leading reception can take its matching down cast. Stopping, including any remaining sequence of up casts, is allowed only on a type expanding to an external name. Remember the exact result type after all frames, including the casts.
+A state has a head value $v$ of type $a$ and a stack $\pi$ that takes $a$ to a fixed final type $r$. The three forms of value are as follows.
 
-Ordinary application pushes its argument, in the current environment. An abstraction saves the popped argument in its body environment. Use the same actions for type application and abstraction, evaluating the type argument with the saved type environment. A variable fetch restores its actual saved value. These steps preserve typing and the final result type by substitution.
+* A free term reference has its declared type. There is one such declaration per name.
+* A closure $[M,\sigma,\gamma]$ of type $B\sigma$ has a typing of $M:B$ in the code context. Each captured term variable declared at $H$ has a saved value of type $H\sigma$ in $\gamma$. It suffices to retain the entries of the context. All saved values are finite trees, with sharing allowed.
+* A gate $G(B,\sigma,\tau,v)$ holds $v:B\sigma$ and presents it at $B\tau$. It has a fixed address at a written spine of $V$. It carries the slots of all enclosing binders on the way to that spine, including unused ones. Slot $i$ pairs $a_i$ and $\rho_i(a_i)$ in either order, where $a_i$ is the original received argument. Thus expansion gives equal types on the two sides.
 
-When a gate is demanded, traverse its **written** spine, replacing the corresponding prefix of the stack so it now fits the held value.
+The initial expression is $d\,(G(V,\varnothing,\varnothing,e\,p))$. Its two applications use ordinary closures with their named values as environment entries. The gate has no slots and is the only gate initially.
 
-* At a universal with argument $a$, allocate the next reception number $i$. Replace the argument by $\rho_i(a)$ and extend the inner and outer environments with $\rho_i(a)$ and $a$, respectively.
-* At an arrow with domain $H$, wrap its term argument in a new gate at $H$ with the two current environments reversed. It holds the argument at $H\tau$ and presents it at $H\sigma$.
-* At the terminal slot, keep the tail if the types agree. For the pair $(\rho_i(a),a)$ prepend a down cast. For $(a,\rho_i(a))$ cancel a leading down cast for $i$ if present. Otherwise prepend an up cast.
+Write $a\xrightarrow{\pi}r$ for a fitting stack, with its first frame on the left. These are all the rules.
 
-These cases exhaust a fitting stack. In the last case without cancellation, the remaining tail could only be a final sequence of up casts at an expanded name. The rule changes the input as required and gives exactly the same annotated result. Induction on the written spine proves the claim for the whole replacement. In particular a down cast can precede further applications. We do not discard those frames.
+1. From $b\xrightarrow{\pi}r$ and $v:a$ obtain $(a\to b)\xrightarrow{v::\pi}r$.
+2. From $D[a/X]\xrightarrow{\pi}r$ obtain $(\forall X.D)\xrightarrow{[a]::\pi}r$.
+3. From $a\xrightarrow{\pi}r$ obtain $\rho_i(a)\xrightarrow{\downarrow_i::\pi}r$.
+4. On an input atomic at the end, allow a finite list consisting just of up casts, including the empty list. Apply $\uparrow_i$ by wrapping the current type in $\rho_i$. The resulting type is $r$.
 
-Erasing gates and casts, expanding types and substituting the saved environments yields ordinary head evaluation. Each abstraction step contracts a β-redex there. Between such steps the machine follows a finite path through the current closure. It enters the function of an application, opens a gate to its held value, or looks up an older saved value. Newly made argument gates sit on the stack, never on that head path. Closure environments are finite and acyclic. Thus §3 gives a finite pass. Fitting excludes a stuck abstraction.
+Rule 4 occurs only at the end. Rule 3 may be used before either ordinary application rule. All operands have no unbound code variables. On reachable stacks an up cast wraps the particular payload of the indicated reception, as follows from its only introduction below.
 
-On reaching the required reference, its declaration is the one it received on introduction. The programs are closed, fetching and copying preserve declarations, and the probes were fresh. The stack starts with exactly the written applications of that declaration, by fitting and §3. After this prefix only casts remain. At any term position the held argument has the indicated domain type with the **reference** environment extended by the actual returned type arguments up to that point. Its comparison probe has that same domain with the **starting** environment extended by the plain fresh names. These become the starting and reference environments for the child. Thus the old slot pairs swap sides. Each newly inherited pair consists of a returned type and its plain name. Both entries expand to that name.
+### 4.2 Preservation and termination
 
-Record all these children from this one terminal stack. Recurse on proper subexpressions of $U$. Give each demand a fresh stamp, each emitted gate a fresh birth number, and each reception a fresh number, in order along a branch. A copy keeps its birth number, slots and saved environments. A further demand gets its own stamp. Different branches may reuse numbers past their split. We compare only histories on one branch or their common prefix.
+Ordinary moves are the following, with code environments unchanged unless displayed. The lookup and push rules hold also for code representing the initial applications.
 
-For each binder $x$ on a pass write $L_x$ for the list of reception numbers on the outside of its returned type argument, down to the bare name. Every member comes from that pass. Indeed the name was new at entry and a reception freezes its payload when made. Reading a type expression can give a bare name after expansion only by looking up a variable. An arrow or universal never contributes such a bare operand. The outer list is strictly decreasing in reception order. Below this pass each used slot of $x$ therefore carries the same pair of lists $L_x$ and the empty list, possibly exchanged.
+| Head code | Required top | New head | Stack action |
+| --- | --- | --- | --- |
+| $x$ | any | $\gamma(x)$ | unchanged |
+| $M\,N$ | any | $M$ | push $[N,\sigma,\gamma]$ |
+| $M[H]$ | any | $M$ | push $[H\sigma]$ |
+| $\lambda x:H.M$ | $v$ | $M$ with $\gamma[x:=v]$ | pop |
+| $\Lambda X.M$ | $[a]$ | $M$ with $\sigma[X:=a]$ | pop |
+
+For lookup the stored typing is exactly the one required. For a push, the typing of the function and its argument gives rule 1 or 2 with the old stack as premise. For a pop, an arrow or universal can only fit by rule 1 or 2 respectively. In the first case its premise supplies the new binding and tail typing. In the second case use the substitution identity of §4.1. The saved term context is unaffected since $X$ is fresh for it. Thus each move keeps $r$.
+
+**Gate replacement lemma.** If $B\tau\xrightarrow{\pi} r$, a demand for $G(B,\sigma,\tau,v)$ can continue with head $v$ and a stack $\pi'$ satisfying $B\sigma\xrightarrow{\pi'} r$. The replacement is determined by the stack, the saved environments and the next fresh numbers.
+
+Prove this by structural induction on the written $B$.
+
+* At $\forall X.D$ the first frame must be $[a]$. Allocate the next $i$, set $a_i=a$, and replace this frame by $[\rho_i(a)]$. Apply induction to $D$ on the tail with the environments extended by $X:=\rho_i(a)$ and $X:=a$, respectively. They satisfy the pair condition by construction. Rule 2 reattaches the desired frame.
+* At $H\to D$ the first frame must be an argument $v':H\tau$. Emit the gate $G(H,\tau,\sigma,v')$ at the corresponding child address. It has type $H\sigma$ by the reversed pairs. Apply induction at $D$ to the tail and reattach this argument by rule 1.
+* At a variable, let the inner and outer assignments be $u,w$. Identical assignments need no change. If $u=\rho_i(w)$, prepend $\downarrow_i$ by rule 3. If $w=\rho_i(u)$, a fitting stack has either rule 3 first, in which case remove its matching down cast, or rule 4. In the latter case $u$ is atomic at the end too, so prepend $\uparrow_i$ by rule 4. In all cases the final type is exactly $r$. The replacement stops here regardless of the structure of the argument stored in the slot.
+
+Only the first two cases make new receptions or gates. Only the last case changes the tail beyond the written spine. This proves the lemma, including a tail with further eliminations after cancellation.
+
+To compare with §3, substitute the saved environments in the closures, expand all types, erase gates and casts, and apply the ordinary frames to the head in order. Lookup and pushes leave this ordinary term unchanged. Each pop is one head β step by the substitution identities. Gate replacement is the identity after projection, by the same three cases. References project to the original free variables. Consequently the projected state always has the required code equality.
+
+There is no infinite administrative computation between pops. Unfold any finite sharing in the current head closure, counting its code including subterms and all its saved values. A push goes to strictly smaller head code with the same environment. A lookup selects a strict subtree of the closure. Opening a gate goes to its held value, and the finitely many gates emitted are placed only on stack arguments. Thus the head size decreases in each such step. There are finitely many pops by β normalization of the projected typed term. A non-reference head always has a move by the typing rules. We therefore reach a reference. This is the neutral head to which §3 applies.
+
+### 4.3 One terminal stack
+
+A pass has a starting value of type $B\sigma$ and required reference of type $B\tau$, now for a written type $B$ of **the source $U$**. At each free slot the two assignments expand to the same external name. This holds initially since $U$ is closed. Enter with the probes of §3 at the types given by $\sigma$. This stack fits by rules 1, 2 and the empty case of 4. Its final type is the starting tip. The accessible references in the head and stack are initially just the original $p$ and probes so far. No later operation invents a reference. Lookup selects one, push keeps the same saved references, pop stores a previously available argument, and a new gate only wraps an argument. At the next pass we add fresh probes. This proves the assertion about declarations by induction, even for a value fetched several times.
+
+After erasing casts, §3 gives the required reference and the exact projected argument sequence. We need more than this erasure. **At this reference only**, the stack begins with a literal, cast-free prefix for all its written applications. Induct on the remaining written type starting at $B\tau$. At an arrow, the outer constructor is an arrow, so only rule 1 can apply. Read that very argument and continue at the codomain. At a universal only rule 2 can apply. Extend the environment by the actual annotated type operand, whose expansion is the named probe by §3. Continue at the written body. On reaching a variable the projected sequence is exhausted. Only casts remain. This proves the prefix statement without excluding casts before ordinary frames in intermediate states.
+
+For each term position with written domain $H$, take the actual argument $v'$ from that prefix. Its type is $H\tau'$ by rule 1, where $\tau'$ extends the reference environment by the actual preceding type operands. The corresponding comparison probe was supplied at $H\sigma'$, where $\sigma'$ extends the starting environment by the plain preceding names. These agree after expansion. The projection of $v'$ has code convertible to that probe by §3. Thus the child pass has precisely the required hypotheses, with environments $(\tau',\sigma')$. Old slot pairs exchange sides. Each newly inherited pair consists of a returned type and a plain name.
+
+Record one child for every term frame of the same prefix before testing any colours. The induction is finite since $H$ is a proper subexpression of $B$. Each child inherits the history and next counters at the end of the parent pass. Give each gate demand a fresh stamp, every newly emitted gate its own birth number and every reception its own number, all in increasing order along a branch. Copies keep their birth number, slots and environments. A further demand gets a new stamp. After a split the two branches may use identical numbers independently.
+
+### 4.4 Which numbers can return?
+
+When a type argument expanding to the name for $x$ returns in the prefix, let $L_x$ be the list of reception numbers on its outside, ending just before the bare name. It is the annotated operand that yields the list. Its expansion is the single name.
+
+At any stage every external name in accessible types has already been introduced. This includes the insides of all payloads. At the initial state there are none. The only new names come from the probes. A code read uses the stored type bindings, and term closures either keep their bindings or store the actual argument. Instantiating a universal combines the names of its body and the supplied type and cannot invent another. A gate operation can freeze a type already available, restore a payload or reuse the environments. Each preserves the assertion, as does selecting a child. Also every number inside a frozen payload is earlier than the enclosing number, since each new number freezes an existing operand and the other rules introduce no new reception numbers. An up cast reuses its own payload.
+
+It follows that $L_x$ is strictly decreasing and every member was allocated during this pass. A reception made before the pass could not contain the new name, and its payload is never edited. At any later step down the source type, the pair of lists at the inherited slot of $x$ stays $L_x$ and the empty list, possibly swapped.
 
 **A pass with a real cast.** Take $U=V=I=\forall X.X\to X$, both maps identities. Supply the fresh type $A$ and term $u:A$. Ordinary β steps leave the initial gate holding $p$. It receives $A$ at number $i$ and passes $\rho_i(A)$ to $p$. The term argument becomes a gate at $X$ holding $u:A$ and presenting it at $\rho_i(A)$. After these two arguments the stack has a down cast for $i$. The head is $p$ and the returned list is $[i]$. In the child pass the argument gate must return $u$. Its written type is just $X$. It creates no new reception and puts an up cast for $i$ on the empty stack. Thus we observe the very same $u$ with the required result type $\rho_i(A)$. The root and child each cross one gate, although only the root allocates a number.
 
 ## 5. A graph of receptions
 
-At a fixed point on a branch, take all receptions so far as vertices. Include the initial gate and every gate emitted so far, even unused ones. For each such gate join every pair of numbers on slots **free in its written type**, including occurrences inside domains. For a cutoff $K$ we may restrict to the induced graph on numbers $i\ge K$. Use a bit on each retained vertex, constant along edges. The root of a component is its least number.
+At a fixed point on a branch, take all receptions so far as vertices. Include the initial gate and every gate emitted so far, even unused ones. For each such gate join every pair of numbers on slots **whose variables occur free in its written type**, including occurrences inside domains. For a cutoff $K$ we may restrict to the induced graph on numbers $i\ge K$. Use a bit on each retained vertex, constant along edges. The root of a component is its least number.
 
-The gate at the head always belongs to this stock. This follows by induction on the run, including gates in all saved values and pending arguments. An ordinary step can only move or copy them. A gate step emits exactly the gates in §4. Selecting a term argument preserves the assertion.
+**Which operation could add an edge?** Let $P$ be the set of gate births already recorded, identified with their fixed written types, addresses and slot vectors. Say a value is covered by $P$ if it is a reference, a closure whose saved values are covered, or a gate whose birth is in $P$ and whose held value is covered. Require this of the head and each pending term argument. No type annotation is inspected by this definition.
 
-No extra edge comes from an expression supplied as a type argument. For example, with $A=\forall Z.(X\to Y)\to Z$, $k:A$ and $h:X\to Y$, the term $((\mathrm{id}[A]\,k)[C])\,h$ can use two older choices together in private code. At a gate written as a variable, §4 performs just the terminal cast operation, even when the payload expands to $A$. Later code can instantiate the compound and supply $h$. This adds no written domain. If $X\to Y$ really is emitted as a written child and both slots are old, both already occur freely in the entering gate.
+Initially take just the root birth. Each reference probe is covered. The two pushing rules make closures only with an existing saved environment, or push a type. The term pop adds the covered top argument to a covered environment. The type pop does not change the term environment. Lookup selects a covered binding. At a gate, its held value was already covered. The replacement lemma wraps covered arguments exactly at the written domains, with their indicated slot vectors. Enlarge $P$ by those births. Neither a cast nor a received type contains a term that could add a gate. Thus coverage holds after each move, and also after selecting any argument for a child. This induction proves that every future demand is for the initial gate or for a specific prior emission. A copy is never registered as an emission.
 
-Here are the graph properties used below.
+**Private type arguments.** In particular a gate at a written variable can only change the cast tail. No sequence consisting of ordinary moves and such demands can enlarge $P$ or allocate a reception. This follows immediately by induction on that sequence, even if a type argument contains a universal with a function domain. The next possible change to $P$ requires an already covered gate with an arrow on its written spine, not an arrow found by expanding a slot.
+
+For example, let $A=\forall Z.(X\to Y)\to Z$, $k:A$ and $h:X\to Y$. The term $((\mathrm{id}[A]\,k)[C])\,h$ can use two older choices together in private code. The applications push $h$, then $C$, then $k$, then $A$. Type and term pops in the identity followed by lookup expose $k$ with $[C],h$ still pending. For an intervening pair of opposite variable gates on $k$, the outside gate can put a down cast before $[C]$ and the inside gate cancels it. There is no emission for $X\to Y$. Even if $k$ or $h$ has other saved gates inside it, all of them had prior births. If one later opens, the written type at **that birth** determines its emissions. Section 6.2 checks why the private applications themselves preserve the comparison, including both occurrences in $X\to Y$.
 
 **Persistence.** When a demand emits a child, each inherited slot free in the child was free in the entering gate. Indeed it is not bound by any intervening universal. Every other free slot there is from the new receptions of this demand. Thus any two retained older neighbours of the new block already occur together in the entering gate. Any old colouring extends by giving all new receptions that common bit, or any bit if there is no retained incident slot. Old components cannot merge, since the indicator bit of each old component extends. This works at every fixed earlier cutoff $K$.
 
@@ -135,65 +178,137 @@ All sums in this section are modulo two, written $\oplus$. Put $F(a)$ equal to t
 
 At entry colour the entire graph as in §5. Give each gate the bit on its free slots, choosing either bit if none are free. **From this point on**, give every new reception and every emitted gate the bit of the gate demanded. By persistence these are legal colours. Let $C$ be the sum of the bits of all demands in this pass, counting repeated demands.
 
-Assign the starting value a side $q$, either bit. Code and its saved environments are on the same side. A gate of bit $b$ has its held value on the opposite side if $b=1$, that is, on side $q\oplus b$ when the gate is at $q$. Interpret the stack starting at the head side. Ordinary frames stay on that side. Each cast for $i$ changes side by the bit of $i$.
+Assign the starting value a side $q$, either bit. Inside a code closure put all saved bindings on the side of the closure. Inside a gate of bit $b$ change the side by $b$. Thus the side of an occurrence can be found by descending to it from the value. Read the stack starting at the head side. Term and type frames have the side reached so far. Each cast for $i$ changes that side for the tail by the bit of $i$.
 
-During the pass, track the side of every new term probe and, for a type operand $a$ expanding to a new name, track
-$\text{side}\oplus F(a)$. These quantities remain equal to the entry side $q$ wherever the probes are copied. Also the side beyond the stack stays $q$. To see this, check the steps.
+Here is the induction for an arbitrary pass. Place constraints on any chosen reference names by prescribing one allowed side per name. For a type operand $a$ expanding to a chosen external name, similarly prescribe the value of
+$\text{side}\oplus F(a)$. Require these tests at all accessible reference leaves and at type bindings of code and type frames, throughout the head and stack. They test only a bare name after full expansion. One can impose no conditions on old names. Place all new probes on the starting side $q$. In particular all fresh type names have prescribed value $q$, since the entering arguments have no wrappers. The side after the entering stack is $q$.
 
-* Ordinary pushes, pops and fetches use the same side for the data they move. A type expression yielding a bare name after expansion reads a saved variable. No assertion about the inside of a compound is needed.
-* Opening a gate of bit $b$ changes the head side by $b$. On an arrow the new argument gate changes it back at the held argument. At a universal the extra reception contributes precisely $b$.
-* At the terminal slot its reception has bit $b$. The insertion or removal of its cast restores the previous side on the remaining stack. This includes applications following that cast.
+**Induction invariant.** If the head side before a move is $s$, keep it for an ordinary move and replace it by $s\oplus b$ for a demand of bit $b$. All prescriptions still hold and the side beyond the whole stack stays fixed.
 
-Hence the reference is reached on side $q\oplus C$. The written prefix has no casts, so **every new list has sum $C$**. Across the final cast tail the side plus $F$ of the current type is invariant. The exact annotated result is the starting tip and the side after the tail is $q$. Thus the two tips before and after the tail differ in $F$ by $C$.
+* For a term application the pushed closure uses the very same bindings at the same side. For a type application the only type expression expanding to a single name is a variable. Its binding already passed the test. A push therefore preserves all prescriptions and leaves the side of the old tail unchanged. A pop stores an argument tested at the head side, giving the extension required by the closure test. Lookup restores exactly the value tested under the closure, including every nested gate.
+* At a demand the held value was already tested at $s\oplus b$. Induct along the written spine to restore the stack prescriptions. At an arrow the argument was tested at $s$ and the replacement gate has bit $b$. Its contents are tested at $(s\oplus b)\oplus b=s$. At a universal the expansion of the operand is unchanged, and $F(\rho_i(a))=b\oplus F(a)$, so its prescribed value is unchanged too. These frames have no effect on the side of the remaining prefix.
+* At the terminal slot the two instances are related by the reception for that slot. Its bit is $b$. For an inherited slot this follows because the slot occurs freely in the entering gate. A local slot has its bit by the rule for this demand. Thus an inserted cast restores $s$ on the old tail, and on cancelling a down cast the remaining tail was already read at $s\oplus b$. The equal-pair fallback of §4.2 is unnecessary here. All variables in a reached written type are accounted for by inherited slots or local binders, and a finite type is never equal to a wrapper about itself. In particular a gate with no free slots must end at a local binder. The argument works even if its bit was chosen independently.
 
-A selected term argument starts its child pass on side $q\oplus C$. The reference it must return is the corresponding probe introduced on side $q$. This name was fresh, so every accessible copy has that side, and the same step check preserves it. Consequently the child change is again $C$. The same holds below any number of intervening domains. Every free slot occurrence of the starting type is a tip, either here or in a descendant. Its pair merely swaps under descent and its earlier bits stay fixed. We conclude that **each used inherited pair has difference $C$**. In particular, even one odd inherited pair forces all later changes on that branch to be one.
+This proves the invariant by induction on the steps, since later assignments of bits to fresh numbers leave all earlier tests unchanged. The required reference is reached on side $q\oplus C$. By §4.3 no cast precedes any frame of its written prefix. The prescription on each new type name therefore gives
+$(q\oplus C)\oplus F(L_x)=q$, that is, **every new list has sum $C$**.
 
-Start at the very root with all bits one. The only source of the required $p$ is inside the initial gate, on side $q\oplus1$. Hence $C=1$ here and everywhere below. Every list $L_x$ has odd length.
+Across the subsequent cast tail the current side plus $F$ of the current type is invariant. A down cast removes the outer bit and changes the side by exactly that bit. An up cast adds it and makes the same change. At the end the side is $q$ by the invariant and the exact final type is the starting tip by §4.2. Hence the reference tip computed with the actual argument frames and the starting tip differ in $F$ by $C$.
+
+**Inheritance down the tree.** Pick any term frame. Its argument has side $q\oplus C$ in that prefix. Every accessible occurrence of its prescribed probe has side $q$. Keep just this prescription on the old references, add the next probes and apply the invariant at the child. That probe must be returned, so $(q\oplus C)\oplus C_{\rm child}=q$. Thus $C_{\rm child}=C$. The same reasoning is available independently at every further child. Now prove by induction on the written type that every used inherited slot pair has difference $C$. At the tip use the cast calculation. For an occurrence in a domain use the induction hypothesis there, the equality of the changes just proved, and the fact that old pairs are swapped with earlier bits unchanged. Each occurrence is of one of these two kinds. In particular even one odd inherited pair forces $C=1$ and hence forces every later change on that branch to be one.
+
+Start at the very root with all gate and reception bits one. Prescribe side $q\oplus1$ for $p$. Both maps are closed. The only accessible occurrence of $p$ lies in the argument of $e$ inside the root gate. The prescription is therefore true initially. Since §3 forces that reference to be returned, $q\oplus C=q\oplus1$. This proves $C=1$ at the root, and inheritance proves it below. Every list $L_x$ has odd length, even at vacuous universals.
 
 ### 6.2 Only receptions since an earlier pass
 
 At the start of an earlier pass record the next external name $l$ and the next reception $K$. At entry to any descendant pass colour the graph restricted to $i\ge K$ in any permitted way, assigning zero to omitted numbers. We claim that **all free slots of this descendant whose names are at least $l$ have the same parity difference** between their two entries. The cut is a real pass boundary. We make no claim for an arbitrary deletion.
 
-A reception from before the cut contains no name at least $l$, even within a compound. At creation its whole operand was built from saved types and probes then available. Its bound variables are internal and substitution never changes its payload. Induction on pushes, pops, fetches and gate replacements preserves this age bound through copies. Likewise, if $j$ is the next name at the descendant, all external names in its saved data are below $j$.
+We cannot just repeat §6.1. A terminal slot might have been omitted. Instead we give the recorded states a second typing. Its marks are data in a proof about types, not new equalities in System F.
 
-Give the starting value a second typing. Represent a type at side $q$ by expanding all receptions, changing side by the reception bit on entering each payload. In every arrow and universal continue recursively. Leave bound variables alone. Mark each external name at least $l$ with the side reached there. Start at side zero. In code use the same side for every saved binding, and at a gate change side by the common bit of the retained free slots, choosing zero if there are none. A retained slot gives identical images at the two sides because the extra reception cancels the side change. In an omitted slot no name can be marked, so the images there also agree. Thus the gate is transparent in the second typing. A saved reference occurrence gets the image of its declaration at its own side. Different occurrences need not initially have the same side.
+**Ages of saved operands.** At the earlier cut every allocated reception has both endpoints free of external names at least $l$, by §4.4. Keep the assertion about receptions $i<K$ as the history grows. A push or pop can build a new application or a new binding but does not edit any saved pair. On lookup the value and every nested pair are copied intact. On gate replacement, a new pair is numbered at least $K$ and each reversed or inherited pair is an old pair in one of its two orders. Cast operations do not rewrite a pair. Selection just takes a value from a stack. Thus the assertion holds at the descendant, throughout the interiors of the payloads, including under universal binders.
 
-Now propagate this second typing along the **actual** pass and its descendants. Keep the following rule for type arguments and type environments. If the actual operand expands to a bare name $y\ge j$, its second type must be that very name, unmarked. This holds initially by the bound on saved data. At each new probe use its plain type name, or for a term probe its domain in the second typing with the preceding plain names. Give that term probe a single second declaration. The threshold $j$ here stays fixed throughout this propagation.
+For example an old $\rho_i(\forall X.D)$ can later be unwrapped and the exposed universal used at a new name $y$. The result $D[y/X]$ may contain $y$. The stored pair remains $\rho_i(\forall X.D),\forall X.D$. No rule changes it to a pair with $D[y/X]$ inside. If the latter type is itself received it gets a new number.
 
-Ordinary steps preserve the rule and the second typing by substitution. Reading a raw type can give such a bare name only at a variable. At any further gate step keep the second type argument when adding a reception, keep the second term argument type through the new gate, and ignore casts. Wrapping does not change the expanded operand. This proves by induction that the whole stack, including any later applications, still types to the same second result. No second evaluation or colouring of future demands is required.
+**Initial second typing.** Let $j$ be the next name at the descendant, so $l\le j$. Mark an external name $y\ge l$ by its current bit. Leave earlier names and bound variables unchanged. The image $M_q(a)$ at bit $q$ preserves arrows and universals, acting recursively at $q$. At a reception put
+$$
+ M_q(\rho_i(a))=M_{q\oplus b_i}(a),
+$$
+where $b_i$ is the colour of $i$. Mark zero means leave the name plain. On a type containing only names below $l$ this image is just expansion at either bit, by structural induction. For a written type $H$ the image of $H\sigma$ is $H$ instantiated with the images of its free slots. This follows by induction on $H$, since images of bound variables are unchanged.
 
-The required reference now has **one** second declaration in the selected head occurrence, the image of its real declaration at some bit $b$. Read the entire returned spine at this declaration. All returned type operands are the literal unmarked names by §3 and the rule at $j$. The two second tips are therefore equal. Each selected term argument has the second domain from this same returned declaration. Its required reference has the second domain from the initial declaration, since that probe came only from its specified fresh frame. Repeating the argument on this child exchanges the two second domains. Induction on the written type gives equality at every free slot, since such an occurrence is either the tip or in one of the domains. In particular the single $b$ was chosen before branching. For a slot expanding to a name at least $l$, equality of marks says exactly $0\oplus F(a)=b\oplus F(a')$ for its two entries. This proves the claim.
+Start the value on side zero. Give code and its saved bindings the same bit. At a gate use the common bit $c$ of its retained free slots, choosing zero if there are none. Go from side $q$ outside to side $q\oplus c$ inside. For a retained free slot, the two images agree because one side has the extra reception of bit $c$. For an omitted free slot the age assertion gives the same expansion on both sides, even for a compound. These are all the free slots. Thus
+$$
+ M_{q\oplus c}(H\sigma)=M_q(H\tau).
+$$
+This is an equality of entire types. By induction on the finite value, a reference occurrence may take the image of its actual declaration at its own side, code typechecks in the pointwise images of its environments, and a gate has exactly the same second type as its held value. Different old occurrences with one name need not initially have identical images. We record the allowed triples (reference name, real type, second type) at the leaves. Every such name is below $j$.
+
+**Transport through future steps.** Keep $j$ fixed from now on. For a real type binding or type operand $a$ and second one $\bar a$, require
+$$
+ \operatorname{expand}(a)=y,\quad y\ge j
+ \quad\Longrightarrow\quad \bar a=y\ \text{plain}.
+$$
+Here the left side is the whole type being a single name after expansion. The condition holds initially since the saved bindings predate $j$. No condition of this form is imposed on the interior of a compound.
+
+In the second typing an old reference may use any of its allowed triples. A closure must have the original code typing instantiated with its second type bindings, and all saved term bindings must have the corresponding types. Each gate must be transparent. A second stack applies the same term frames with their second typings, uses type operands satisfying the displayed condition, and ignores both casts. Require a fixed second result type. On entry at each pass, give all new type probes plain names. For each fresh term probe add just one allowed triple, using the real declaration from its supplied frame and the second domain after the preceding plain type probes. The input stack now fits the second starting type and ends at its second tip.
+
+Here are all preservation cases on this same recorded pass.
+
+1. Lookup returns the stored second value. Pushing a term closure uses the second environment already typing that code. A term pop saves the second argument supplied by the arrow rule.
+2. A type push reads the expression in the two environments. If its real expansion is a bare name, the expression was a variable, so the condition on its binding gives the required literal name. A type pop adds this tested pair to the type bindings and uses the substitution identity of §4.1 for the second types. It leaves the second term bindings well typed by the same freshness rule.
+3. At a gate use the second type of its held value, already equal to the presented one. Induct on the real replacement. At an arrow the wrapped argument keeps its second type, which gives transparency of the fresh gate by definition. At a universal keep the very same second operand when the real one acquires a reception. Expansion is unchanged so the condition is preserved. Continue on the tail with the same second result of instantiation. At a variable either insertion or cancellation of a cast is invisible, leaving the whole remaining second stack valid.
+
+In particular these steps do **not** require reapplying the initial image construction to a later state. For the example of §5, at an old polymorphic binding the assigned image of $A$ contains the respective images of $X,Y$ throughout $X\to Y$. They need not have equal marks. The type application of the identity uses this one second argument for both its domain and codomain. The saved argument $k$ must have precisely that second type, as supplied by the typed application. On return it keeps it. Instantiation at $C$ leaves the second domain for $h$ unchanged. A pair of variable gates through which it travelled had no effect on any of these second frames. With arbitrary instantiations, the type pop substitutes the chosen second operand for the bound variable throughout the exposed body. There is no need to assign a single colour to all the older names inside that operand. This proves the needed preservation even for later uses of a hidden compound.
+
+**One declaration for all children.** We spell out the induction that recovers equality at the free slots. At a pass assume the starting value has a second type of the form $B\alpha$, with its free slots plain or marked external names. Assume all allowed reference names so far are below the current fresh-name counter. The new probes have the unique triples just specified. The second typing of the terminal reference supplies a single allowed triple with that name and its actual declaration. It must be an earlier triple since its name predates the probes. Denote its second declaration by $H$. We claim that for **every** expression $H=B\beta$ with external names in its slots, $\alpha$ and $\beta$ agree on all free slots used in $B$.
+
+Fix this expression once for the whole prefix. By §4.3 the actual returned type operands expand to the fresh names. Their second operands are those same plain names by the condition at $j$. Reading the prefix from $B\beta$ therefore yields the second tip of $B\beta$ and the second domain of every argument. The cast tail is invisible. The fixed second final result is the second tip of $B\alpha$, so the tips agree.
+
+For each written domain $D$, the actual term argument has second type $D\beta'$ with $\beta$ extended by the preceding plain names. The required reference for this child is exactly the corresponding term probe supplied by the parent. Apply induction on the proper subexpression $D$ with the enlarged set of allowed triples. All names in it are below the child's next counter. At this child the triple selected for the required reference can only be that unique probe triple. Its second declaration is $D\alpha'$ with the same preceding names. Thus $\beta'$ and $\alpha'$ agree on every used slot of $D$. Taking the tip and all these domains exhausts the occurrences free in $B$. This proves the claim. No new choice of $H$ was made for any of the domains.
+
+At the particular descendant where we started the second typing, $\alpha$ is the image of the starting environment at zero. The selected earlier triple comes from an occurrence of the required reference whose actual declaration has the reference environment. Its second type is the image of that entire declaration at some one bit $b$. Take that image for $B\beta$. For each slot with common expanded name $y\ge l$ and entries $a,a'$, equality of the two marks now reads
+$$
+ 0\oplus F(a)=b\oplus F(a').
+$$
+Thus every such difference is $b$ as claimed.
 
 ## 7. Transferring a length
 
-Say a component is **odd for $x$** if its indicator sums to one on $L_x$. Whenever a colouring sums to one on a list, at least one component coloured one is odd on that list. This follows by partitioning the summands, counting multiplicity.
+At a history ending with the pass of $x$ define
+$$
+  m_A(x)=\bigoplus_{i\text{ in }L_x} [i\in A].
+$$
+The bracket is the indicator bit, counting occurrences. A component $A$ is **odd for $x$** when $m_A(x)=1$. Whenever a colouring sums to one on a list of retained vertices, some whole component of bit one is odd on that list. This follows by partitioning the finite sum over components.
 
-First use the graph at the end of the pass of $x$, restricted to receptions since its start. If a component there is odd for $x$, its projected root witnesses a length at least as great as any given path length at $x$. Induct on the path in §2.
+**Length lemma.** Take the graph at the end of the pass of $x$, restricted to receptions since its start. For every component odd for $x$, its projected root witnesses a length at least as great as any given path length at $x$.
 
-* For a path of length one with no steps, the root projects to a binder.
-* For a horizontal step from $x$ to $y$, enter the common child. Its history is the history at the end of the parent pass. Apply §6.2 with the parent start as cut and this component as the colour-one set. The two inherited differences are the sums on $L_x,L_y$. Thus the same component is odd for $y$. Apply induction to the remaining path.
-* For a downward step to $y$, follow the indicated sequence of children to the pass of $y$. Keep the old cutoff and use the component of the same root as the history grows. Its indicator on earlier vertices is unchanged by persistence. The slot for $x$ continues to have odd difference, since descent just exchanges its entries. Now enter the common child at $y$ and use §6.2 at the old cut. It makes the component odd on $L_y$.
+Induct on the specified finite path of §2, for arbitrary pass and odd component. The induction parameter is the number of steps including horizontal steps, not just the length that the path witnesses.
 
-  Raise the cutoff to the start of the pass of $y$. Every member of $L_y$ survives. Each new component lies wholly in an old one, so at least one inside the chosen component is odd on $L_y$. Its root has strictly later stamp than the old root, since they are in different passes. In the graph with the old cutoff, §5 supplies a projected path from the old to the new root with at least one downward step. Prepend it to the path given by induction at the new root. This pays for the downward step from $x$ to $y$.
+* With no steps, the root projects to a binder and witnesses one.
+* For a horizontal step from $x$ to $y$, enter the common child. Its initial history is exactly the one at the end of the parent pass. Apply §6.2 with the parent start as cut and this component as the colour-one set. Both names were introduced by the parent pass, and the two inherited differences are $m_A(x),m_A(y)$ by §4.4. Thus the same component is odd for $y$ at the same parent stop. Apply induction to the remaining path, keeping this root.
+* For a downward step to $y$, follow the indicated sequence of children to the pass of $y$. Retain the cutoff at the start of the $x$ pass. In each growing graph take the component of the same root. Its restriction to the earlier vertices is exactly the earlier component by persistence. All the old list entries have unchanged indicator bits. The slot for $x$ retains its odd difference, since descent just exchanges the two entries. At the end of the $y$ pass enter the common child specified by this step. Both variables are used there and their names occur since the old cutoff. By §6.2 the current component of the old root, say $A'$, has $m_{A'}(y)=1$.
 
-Consequently, if a component of the **full** graph at the end of the pass is odd for $x$, its projected root has a length at least the given length at $x$, **strictly greater if the root predates the pass**. Indeed refine the full graph to the current pass as above, find an odd component and prepend the projected path. When the root predates this pass at least one downward step is forced.
+  At the same history raise the cutoff to the start of the pass of $y$. All members of $L_y$ survive by §4.4. Every component of the new induced graph lies wholly in a component of the old graph. Partition $A'$ intersected with the new vertices into these components. The sum of their counts on $L_y$ equals $m_{A'}(y)$, so at least one of them, say $B$, is odd for $y$. Its least vertex has strictly later stamp than the old root because they were made in different passes. Both belong to $A'$ in the graph with the old cutoff. The root of $A'$ is still the original root. Thus §5 gives a path of projected binders from that root to the root of $B$ with at least one downward step. Prepend this path to the one given by induction at $y$ using $B$. The resulting length adds at least one to the induction bound, as required.
+
+There is a useful **full graph** version. Use any component of the full graph at the end of the pass that is odd for $x$. Refine the cutoff to the beginning of this pass. The same partition argument finds an odd component of the restricted graph, since the entire list belongs to this pass. Use the length lemma there and prepend the directed projection from the full root to the restricted root. This gives at least the required length, **strictly more if the full root predates this pass**.
 
 ## 8. Keeping the letters nested
 
-We choose target binders from the outside in. Before the first choice any number of source spines can be skipped. At the first letter, use the all-one test to choose a full component odd for the source binder. Its root projects somewhere in $V$ and §7 transfers the length.
+We select binders in $V$ from the outside in, then compare lengths from the inside out. At the top there is no parent to respect. Skip any intervening source spines and at the first selected binder $x$ choose a component of the full graph odd for $x$, possible by §6.1. Its root projects somewhere in $V$. Section 7 transfers the length.
 
-Suppose we have made such a choice for $x$ with projected root $X$. To continue in an owned child of $x$, use the indicator of that full component on the history just after this pass. Every horizontal step witnessing ownership preserves oddness by §6.2 with the initial cutoff. Thus one used pair at the chosen child has odd difference.
+### 8.1 Why copies cannot escape the chosen location
 
-Give the current gates bit one exactly when they meet this component. A gate with no free slots gets zero. From here extend the colouring by §6.1. Its change is forced to be one at this child and throughout the descent, including skipped spines. All current gates of bit one lie in or below children owned by $X$, by §5. Every new reception and gate of bit one therefore lies there too, by induction on demands. Copied gates retain their bit and location.
+Suppose we have made such a choice for $x$ with component $A$, root $r$ and projected binder $X$. Write $N$ for the next reception number just after this pass. We wish to continue in a source child owned by $x$. Take the indicator of $A$ on all numbers below $N$. Every horizontal step witnessing ownership preserves oddness by §6.2 with the initial cutoff. Thus one used pair at this child has odd difference.
 
-At the next selected binder its list sums to one. Choose a full component of bit one odd on that list. If its root was already present when the previous choice was made, it belongs to that same old component. The old root is still least by persistence. We have selected $X$ again, but it predates this new pass and §7 gives a strict gain. Otherwise the new projected root is within a child owned by $X$. Thus **either nesting is available or the new letter strictly increases**.
+Call a spine *inside $X$* if it is the spine of a child owned by $X$ or is below such a child. At the cut $N$ only, give the gates bit one exactly when they have a free slot in $A$. Give gates without free slots zero. Extend from here by §6.1. The odd difference forces change one at this child and on any subsequent descent. Keep three assertions along this branch.
 
-For clarity, the exact induction on a word $w$ with target parent $X$ gives one of two conclusions.
+1. Below $N$ the bits are still the indicator of $A$, and $r$ is still the least vertex of its full component.
+2. Every gate of bit one in the stock of births has its address inside $X$.
+3. Every reception of bit one numbered at least $N$ projects to a binder inside $X$.
 
-1. For every length $h$ witnessed at $X$, its spine type admits $w[h]$.
-2. That type admits a word at least as large as $w$ followed by *any* further suffix.
+At the cut the first assertion is by choice, the second follows from the final location argument of §5, and the third has no instances. For a single ordinary step, including a lookup of a closure with hidden gates, the coverage proof in §5 gives only existing births, with unchanged addresses and bits. Selection of a child and adding new probes likewise add no gates or receptions.
 
-The empty word has the first property. Passing through an intervening domain preserves the conditions above. For a letter of length $n$ at the end of $w$, select a root $Y$ with length $m\ge n$ as above. Recurse on the inner word with parent $Y$, using the empty case for a single letter. A win against every suffix already suffices, since the type of $Y$ is within the type of $X$ or is that type itself. Otherwise append $m$. If $m>n$, this word beats every continuation of $w$ at their first different letter. If $m=n$, nesting is available, so the exact word can be followed by any length at $X$. At the top there is no parent to accommodate, and either conclusion after the first selection gives a word in $V$ at least as large as the source word. This proves the transfer lemma and hence the closed case of §1.
+For a demand, old bits do not change. The old component persists and cannot acquire a smaller vertex, since distinct old components cannot merge and all new numbers are at least $N$. If the demanded gate has bit zero, every new gate and reception has bit zero. Otherwise the demanded gate is inside $X$ by assertion 2 and coverage. Every new reception is projected on this very spine and every new gate lies one written child below it. These positions are still inside $X$. This proves all three assertions by induction. In particular an emitted gate that no longer uses **any** old slot still lies at that child address. We never recompute its bit by testing its current incidence. A copy preserves that birth. Also a bit-one gate wrapping a term argument does not transfer its bit to unrelated gates already inside the argument. Those gates keep their own bits.
+
+At the next selected binder its list sums to one. Choose a full component of bit one odd on that list and let $r'$ be its root. If $r'<N$, it has bit one by constancy on the component. By assertion 1 it belonged to $A$ already at the cut. Its current component is therefore the one rooted at $r$, so $r'=r$. This root predates the new pass. By §7 the new projected length is strictly larger than the length required **at this new letter**. If $r'\ge N$, assertion 3 places its binder inside $X$. Thus either nesting is available or the new letter strictly increases. For a still deeper selection we may start afresh at this new root. We have already established its location relative to the preceding one.
+
+### 8.2 Comparing words
+
+Write $w\cdot v$ for concatenation. In the presence of a chosen target parent $X$, assume that the source pass is at an owned child as above, or that we have continued through intervening domains keeping assertions 1–3 and change one. Prove by induction on the rules for writing $w$ in §2 that one of the following holds.
+
+* For every length $h$ witnessed at $X$, its spine type admits $w\cdot[h]$.
+* There is a word $v$ in that type with $w\cdot t\le v$ for **every** suffix $t$.
+
+Without a parent the conclusion is just a word in $V$ at least as large as $w$.
+
+For the empty word use a single letter at the parent, or the empty word at the top. If the writing rule takes a word from a child without adding a letter, enter that child. With a parent use §6.1 and §8.1 to carry the assertions. Without a parent the all-one test still holds. In either case use induction on the child word.
+
+The remaining two rules write $w=u\cdot[n]$ at a binder $x$, with $u$ empty for a single letter. Choose a component as above, let $Y$ be the projection of its root, and take $m\ge n$ witnessed at $Y$ by §7. If $u$ is written in an owned child of $x$, initialize §8.1 for this new choice and apply induction to $u$ with parent $Y$. For a single letter use the empty-word conclusion directly.
+
+If the induction gives a word dominating $u$ followed by any suffix, use the suffix $[n]\cdot t$ for each $t$. This same word works for $w$. It lies in the parent type since $Y$ is either inside the parent or is the parent itself. At the top it lies in $V$. Otherwise the first conclusion gives $u\cdot[m]$ at $Y$. When $m>n$ we have
+$$
+ u\cdot[n]\cdot t < u\cdot[m]
+$$
+for every $t$, by the first differing letter. This gives the second conclusion, even upon reuse of a parent. When $m=n$ we have $w$ itself at $Y$. If there is a parent, reuse is impossible by the strict comparison of §8.1. Hence $w$ is in or below an owned child and we may append any witnessed parent length. At the top, $w$ is already available in $V$.
+
+This covers all rules, proving the transfer lemma. Section 2 now excludes the required inverse for closed maps.
 
 **Direction check.** Both $I$ and $Z(I)$ have closed inhabitants. Write $s(x)=\Lambda A.\lambda k:I\to A.\,k\,x$ and $t(p)=p[I]\,\mathrm{id}_I$. Then $t(s(x))=_{\beta}x$ for an open $x:I$. The opposite equation $s(t(p))=_{\beta\eta}p$ fails since the word $[1,1]$ would have to transfer to $I$. This is why the direction in §1 matters.
 
@@ -213,6 +328,8 @@ Finally instantiate all ambient type variables with $O$. Replace each ordinary p
 ## 10. Scope and checks
 
 The argument excludes the necessary instance in §1 for any proposed compositional definition. It leaves open the question restricted to strictly positive bodies. For example the [reader construction](../research/claims/C048.md) for $\forall B.B\to S$ recovers the input. That is only one of the tests for recursion. We use no isomorphism conjecture, parametric equation, observational equality or finite bound on the programs.
+
+**Why this instance suffices.** A definition working for every allowed recursive type must translate the type in §1 and its constants. The body Z is made entirely of variables, arrows and a universal. Preserving the System F fragment and substitution makes its instance at the translated carrier literally Z(S), up to renaming. Preserving the computation on open terms now yields the equation of §1. No assumptions about the interpretation of other fixed points, or a converse construction from a local inverse, are needed.
 
 For the original distinctions see [TLCA 17](https://tlca.di.unito.it/opltlca/problem17.pdf), [problem 21](https://tlca.di.unito.it/opltlca/opltlcasu28.html), [Spławski and Urzyczyn, §§1, 2.5 and 5–6](https://doi.org/10.1145/317636.317789) and [Régnier and Urzyczyn, §§1 and 5](https://arxiv.org/pdf/cs/0212005). The [source record](../research/problem.md) and [bibliography](../sources/word-transfer.md) distinguish these results from the present argument.
 
