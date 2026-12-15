@@ -202,6 +202,47 @@ def candidates():
         print('PASS', trials, 'handler cases, pointed', pointed, 'failures', failures)
 
 
+def observations():
+    # Direct graph on the continuation tokens. Each token is a nonempty
+    # finite family of mutually incompatible demands. Compare the observer
+    # with independently formed evaluation cliques, including the empty web.
+    def subsets(xs):
+        return [frozenset(c) for n in range(len(xs)+1) for c in combinations(xs, n)]
+
+    total = tests = 0
+    for n in range(4):
+        for edges in graphs(n):
+            points = [s for s in subsets(range(n)) if all(p in edges for p in permutations(s, 2))]
+            compatible = {(p, q) for p, q in product(points, repeat=2) if p | q in points}
+            tokens = [s for s in subsets(points) if s and
+                      all(pair not in compatible for pair in combinations(s, 2))]
+            # Same result token forces conflict in the demands. Distinct
+            # incoherent results then also have a conflicting pair.
+            ok = {(s, t) for s, t in combinations(tokens, 2)
+                  if any(p != q and (p, q) in compatible for p, q in product(s, t))}
+            values = [s for s in subsets(tokens) if all((x, y) in ok or (y, x) in ok
+                       for x, y in combinations(s, 2))]
+            obs = {v: frozenset(t for t in tokens if any(s <= t for s in v)) for v in values}
+            require(len(set(obs.values())) == len(values), 'observer collision')
+            eta = {a: frozenset(frozenset([p]) for p in points if p <= a) for a in points}
+            direct = {a: frozenset(t for t in tokens if any(p <= a for p in t)) for a in points}
+            require(all(obs[eta[a]] == direct[a] for a in points), 'eta disagrees with observer')
+            for candidate in subsets(points):
+                pointed = frozenset() in candidate
+                if candidate and not pointed:
+                    continue  # one unrestricted answer test per graph
+                xs = candidate if pointed else points
+                allowed = {direct[a] for a in xs}
+                expected = {eta[a] for a in xs}
+                if pointed:
+                    allowed.add(frozenset())
+                    expected.add(frozenset())
+                require({v for v in values if obs[v] in allowed} == expected, 'wrong preimage')
+                tests += 1
+            total += len(values)
+    print('PASS', total, 'continuation cliques and', tests, 'answer tests')
+
+
 def pointed_example():
     # A trace at a complete three-vertex web. One outer singleton input
     # (empty demand, x) and one inner singleton input x for each vertex x.
@@ -223,4 +264,5 @@ if __name__ == '__main__':
     ports()
     diagrams()
     candidates()
+    observations()
     pointed_example()

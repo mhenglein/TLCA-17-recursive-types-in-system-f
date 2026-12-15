@@ -11,7 +11,7 @@ the empty one. Our construction uses graph coding and an external fixed point.
 A second, pointed test below rules out this particular decoder as
 the denotation of a closed System F term.
 
-## Can finite webs bound the carrier?
+## Can a finite type bound the web?
 
 Use [Taylor §§3–4](https://www.paultaylor.eu/stable/semsf.pdf#page=4).
 A web is a reflexive undirected graph. A value is a clique. A token
@@ -51,10 +51,11 @@ Write e=d₀. Each construction is injective.
 On distinct tokens bar reverses coherence. Two packs are coherent
 exactly when the union is a clique. Pairs use componentwise coherence.
 All three facts follow by the arrow test, including equal inputs.
-Write !X for the **host type** of pack, using only its indicated tokens.
+Write !X = (X→N)→N, using only the indicated tokens for packs.
 
-Take D = !(N→N). Finite partial maps on the naturals give tokens by
-packing the assignments ({dᵢ},dⱼ). Two packs are coherent precisely
+Take D = !(N→N) = ((N→N)→N)→N. Partial maps with finite domain
+on the naturals give tokens by packing the assignments ({dᵢ},dⱼ).
+Two packs are coherent precisely
 when the maps agree on common inputs. For any countable web, enumerate
 its vertices. At vertex i set entry i to 0 and set entry j to 1 for
 each earlier incompatible j. This is an induced embedding. Direct image
@@ -71,8 +72,9 @@ These raw maps need not be total. Put
     G(f) p [Y] s = p[Y] (ΛZ.λj.s[Z] (f ∘ j))
     T = G(D)         C = G(u) : G(T)→T         L = G(v) : T→G(T).
 
-Now L(C p) = p by both η laws. At the entire polymorphic recursor
-type take the least fixed point R of the following semantic function.
+Expanding L(C p)[Y] s gives p[Y] (ΛZ.λj.s[Z] (v ∘ u ∘ j)).
+Since vu=id, both η laws give L(C p)=p. At the entire polymorphic
+recursor type take the least fixed point R of the semantic function
 
     H(r) = ΛY.λk t.k[T] id (r[Y] k) (L t).
 
@@ -84,44 +86,79 @@ is fixed. Hence R[Y] k (C p) = k[T] id (R[Y] k) p for arbitrary k,p
 at every Y. This uses the order on traces, without assuming that
 pointwise inclusion of functions implies trace inclusion.
 
+## Exact test at G
+
 Use [Taylor §6](https://www.paultaylor.eu/stable/semsf.pdf#page=12)
-for unary totality. More generally take tuples of spaces with any
-positive finite arity. A variable carries any relation on the tuple of
-clique sets. An arrow sends related inputs to related outputs, and ∀
-requires this at all tuples of spaces and all relations on them.
+for unary totality. More generally, at any positive finite arity a
+variable carries a relation Q on tuples of cliques. Arrows preserve
+related inputs. At ∀ use **all** tuples of spaces with the following
+choices throughout the type.
 
-For a related tuple of handlers s : ∀Z.(Z→A)→Y choose the empty
-relation at any tuple of Z spaces. **Every** tuple of maps j:Z→A is
-then related. Thus s[Z] j must be related for every j, independently
-of the relation at A. This condition also suffices. Consequently the
-relation at G(A) ignores the relation assigned to A, with its underlying
-spaces fixed. Also G(f) preserves relatedness for *any* tuple of raw
-stable f, since precomposing the handler as displayed still accepts
-every j. This proves the tests for C and L.
+* Unrestricted allows every relation, including the empty one.
+* Pointed requires each relation to contain the tuple of empty cliques
+  ⊥. Arrow and universal interpretations then contain ⊥ by induction.
 
-For related k,t, instantiate k at T with the empty relation. The
-identity and R[Y] k satisfy the two arrow arguments vacuously.
-L t is related at G(T) even with the new empty relation at T.
-The fixed point equation gives related outputs. This proves the test
-for R without assuming R related, or closing the relations under limits.
+The typing induction works separately for each interpretation. In
+particular each permits its own interpreted types at instantiation.
+Removing a choice inside an arrow domain can strengthen the outer
+test. The two interpretations need not agree.
 
-## An actual failure with pointed candidates
+Write η(a)[Y] s = s[O] (λ_:O.a), where O=∀X.X. At G(A) the exact
+relations are as follows, with η applied componentwise.
 
-Now restrict unary candidates to sets of cliques containing ⊥, the empty
-clique. Arrow and universal interpretations contain ⊥ by induction, so
-the usual typing induction still applies. At instantiation the operand's
-candidate qualifies. A closed System F decoder must pass this test too.
+    unrestricted   {η(a) | a any tuple of cliques of A}
+    pointed        {⊥} ∪ {η(a) | a ∈ Q}.
 
-For a fixed space A write A also for its chosen pointed candidate and set
+First, every web handler s:∀Z.(Z→A)→Y is uniquely f:A→Y acting by
+s[Z] j = f (j ⊥). Otherwise a handler token would have nonempty
+Z-support. Put two disjoint copies of the support side by side with
+no cross edges. The two finite demands on Z→A are compatible.
+Entries requiring nonempty Z input on both sides cannot conflict.
+Entries requiring none on one side are covered by coherence within
+the other copy. The demands differ but the output token agrees,
+contrary to the arrow rule. With empty support, each inner entry
+is (∅,a) and the outer trace is exactly that of f. This identification
+also commutes with embeddings of A and Y.
 
-    η_A(a)[Y] s = s[O] (λ_:O.a),            O = ∀X.X.
+Thus G(A) has the web of ∀Y.(A→Y)→Y. Its tokens are nonempty finite
+families S of pairwise incompatible finite A-cliques, as in
+[Taylor §5.1](https://www.paultaylor.eu/stable/semsf.pdf#page=9).
+Indeed a token outputting y must require some (P,y). Otherwise
+disjoint copies with every cross edge except between the two y's
+conflict. No other output label can occur in its requirements. Identify
+the two y's, separate the rest and add every remaining cross edge.
+The demands would be distinct and compatible. Conversely requiring
+(P,y) for P in such an S passes the two-copy test, using any common
+P when the two output images conflict. Two strictly nested families
+cannot belong to a clique, as seen at a common y.
 
-Then η_A(a) passes G(A) iff a passes A. Forward, take Y=A and the
-uniform handler s[Z] j = j ⊥. It passes since every candidate contains
-⊥. This is evaluation at the uniformly empty clique. Backward, use the
-constant function at any permitted choice for O.
+One observation distinguishes all cliques. Use the complete answer
+web with a vertex for each family S, and f with trace (P,S) for P ∈ S.
+This is a clique by incompatibility within S. For a value t at G(A)
+the observation t[Y] s contains S exactly when some member of t is
+a subset of S. Its minimal elements recover t. Observing η(a) gives
+f(a).
 
-There is a bad clique in N. On singleton support {x} take the token
+In the unrestricted case, take the answer relation of all tuples f(a).
+This makes the handlers related. Hence the observations must belong
+to that relation, proving necessity by injectivity. Conversely,
+a related handler accepts any constant tuple by taking the empty
+relation at O. In the pointed case take instead the bottom tuple
+and f-images of Q. The handlers qualify since every related tuple
+of j sends ⊥ into Q. The same observation argument gives necessity,
+and related constants plus ⊥ give sufficiency.
+
+## Why the same maps pass one test and fail the other
+
+Unrestricted G ignores the assigned relation at A. Since G(f) sends
+η(a) to η(f a) even for raw f, C and L preserve all these relations.
+For related k,t instantiate k at T with the empty relation. The
+identity and R[Y] k qualify vacuously and L t is still related at G(T).
+The fixed point equation proves relatedness of R without assuming it
+or requiring limit closure.
+
+Now use pointed unary candidates. There is a bad clique in N. On
+singleton support {x} take the token
 
     ({(∅,x)},({x},x)),       giving ν[X] f z = z ∩ (f ⊥).
 
@@ -142,6 +179,18 @@ fails G(T). This refutes this decoder for every embedding using the
 displayed packing. Pointed and unrestricted quantification give different
 input tests under arrows. Passing the latter does not imply passing both.
 
+**Test for every carrier.** For any actual solution c,d of the
+[one-map equation](global-one-map.md) at any closed V put
+
+    w a = c[O] (λ_:O.a)       h t = (d t)[V] (ΛZ.λj.j ⊥).
+
+Then h(w a)=a on every clique. Both maps preserve the pointed relations,
+since the uniformly empty argument is related. Moreover w sends **all**
+tuples of cliques into the unrestricted relations at V. Indeed O has
+empty unrestricted relation by instantiating at the empty relation,
+so arbitrary constant functions qualify. Thus the image must contain a copy of the
+whole clique space via stable maps. No tokenwise inclusion is assumed.
+
 ## Does requiring uniformity in a free type fix the web test?
 
 Even before totality, there is a stronger control. For one free type A
@@ -158,25 +207,35 @@ The c labels are distinct and mutually coherent. For data x:X define
     δ(z) = bar(({z},z))
     a = pair(cᵣ,x)      b = ({lᵣ},δ(a))      h(r,x) = ({b},a).
 
-The identity tokens ({z},z) are mutually coherent, so δ has discrete
-range. Distinct b tokens are coherent exactly at opposite sides of one
-index. Hence h tokens test x∼x′ only across those sides and are coherent
-otherwise. Dropping cᵣ from the output a would reject identical data
-when the two inputs b differ. Write field(S) for the pack of h tokens
-on a finite set of labelled entries passing all these comparisons.
-The type of field depends only on X.
+Identity tokens are mutually coherent, so δ has discrete range.
+Distinct b tokens are coherent exactly on opposite sides of one index.
+Thus h tests x∼x′ across those sides and is coherent otherwise.
+Dropping cᵣ from the output a would reject identical data at different
+inputs b. Write field(S) for the pack of h tokens on any finite set of
+entries passing these comparisons. Using right-associated pairs, the
+finite type of the whole code is U(A) below. All abbreviations expand
+to arrows and N.
+
+    X×Y = (X→Y→N)→N      J = N→N      V = J×X       Δ(X) = (X→X)→N
+    Field(X) = !((J→Δ(V))→V)
+    Data(A) = !A × !Δ(A) × !((J×A)→N) × !((J×Δ(A))→N)
+    U(A) = Field(Field(Data(A))→N).
 
 **Finite diagrams.** Enumerate the shapes i of F, each a token over
 its minimal finite A support up to renaming. There are countably many
 by the web clauses. A token in F(A) has a shape i and a tuple x of
 distinct vertices presenting that support in A. Keep all presentations
 of this token, including those related by automorphisms. Shapes have
-finite arities. These support facts follow by induction. At an arrow
-take the union of the supports. At a universal the bound support is
-finite and its renamings leave the free support untouched. Passing to
-an induced subgraph containing the free support preserves and reflects
-the universal test since the inner embeddings preserve and reflect
-coherence. This also gives uniqueness of the shape.
+finite arities. To check support, induct with all free variables.
+At a variable take the vertex itself, at an arrow take the union over
+the finite demand and output. For ∀Z take the free supports of a
+representative. Renaming Z leaves them unchanged. Restriction to any
+induced subweb containing them preserves the minimal Z support and the
+two-copy test by induction on the body. Conversely every token from a
+subweb uses only vertices there. Two representatives of the same token
+differ only by a Z-isomorphism, which still identifies the restrictions.
+Thus the least free support and the token restricted to it are unique.
+Its presentations differ by the finite group preserving that token.
 
 For fixed shapes i,j the table of equalities and adjacencies between
 x and y determines coherence. It describes their union up to isomorphism,
@@ -211,8 +270,7 @@ succeed by reflexivity of the source token. Comparing two encodings
 rejects exactly a forbidden table between them, including at equal
 shapes. The left entries recover the shape and all presentations, so
 the map is injective. Nothing uses names of ambient vertices. Embeddings
-just rename those actually used. The finite host U(A) uses these two
-field layers and the four fixed comparison types, independent of F.
+just rename those actually used. The host U(A) is independent of F.
 
 Direct and inverse images are uniform. Restricting the result to a
 smaller web commutes with each operation because the code uses exactly
@@ -228,8 +286,9 @@ Run [coherence.py](../experiments/global-feedback/coherence.py) with
 label cases (144 failures without distinct output labels), 119 forbidden
 tables for five shapes, 19,761 comparisons and 132,545 renamings. The
 finite handler test has no failures in 4,096 unrestricted cases and
-three in 256 pointed cases. The script checks ν separately on the three
-vertices. These finite checks do not prove the infinite claims.
+three in 256 pointed cases. It also checks ν on the three vertices
+and the observer on 878 cliques with 307 answer tests. These finite
+checks do not prove the infinite claims.
 
 This rules out a web obstruction of the stated kind, even with the
 unrestricted relational tests at G. [Open conversion](../research/problem.md)
