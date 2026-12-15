@@ -1,6 +1,14 @@
 # TLCA 17 · Recursive types in System F
 
-**Can System F define Mendler’s recursive types with βη conversion?** The [general question](https://tlca.di.unito.it/opltlca/problem17.pdf) remains open. We need a construction for every positive body or a proof excluding every representation for one body.
+**Can System F define Mendler’s recursive types with βη conversion?** The [cut argument](notes/global-column-cuts.md) and an [independent reconstruction](notes/global-frontier-review.md) give a negative answer under the [open βη interpretation](research/problem.md). This mathematical argument is available for wider review.
+
+For the positive body `Z(X) = ∀A.(X → A) → A`, the full recursion law would let us encode any input of type `Z(S)` in a finite System F type `S` and recover it exactly, even at a free variable. The proof assigns a finite sequence of integers to each type. Such a recovery cannot decrease the sequence from input to carrier, yet the sequence for `Z(S)` strictly exceeds that for `S` for every finite carrier.
+
+[Mendler’s positivity rule](sources/mendler.md) permits the two arrow domains above X. The [local verification](notes/global-local-views.md#exact-source-boundary) also gives an inhabited example. The individual reader `∀B.B → X` remains open.
+
+**Verification.** Lean checks [supporting lemmas](notes/global-column-cuts.md#what-lean-checked) and [typing and replacement under explicit hypotheses](notes/global-local-views.md#what-was-checked-in-lean). The general argument has no end-to-end Lean certificate. In particular, the passage from arbitrary programs to the two conservation arguments still relies on the written proof. [Review discussion](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) · [Original question](https://tlca.di.unito.it/opltlca/problem17.pdf)
+
+## Earlier results and papers
 
 [One positive body excludes all retracts of finite package towers over M](research/claims/C151.md). [One finite type passes every depth test](research/claims/C152.md). [One typed pair carries the tests at all depths](research/claims/C153.md), yet no closed decoder can recover an arbitrary input from this constructor.
 
@@ -70,13 +78,13 @@ The proposed retraction test has a positive answer. Two closed constructions dis
 - **[The same six inputs must work across all later choices](notes/fixed-prefix.md)** for each test. This rules out replies that use the handler only inside arguments to calls headed by the input. [Lean proof](formal/FrontierResearch/FixedPrefix/Forced.lean) · [Two examples and scope](research/claims/C077.md).
 - **[One choice must now work for every lower handler](notes/paired-probes.md)**, including bottom. The child can be required to return bottom at every legal tag. This rules out [more uses of the handler](research/claims/C078.md) in the fixed constructor. [Lean proof](formal/FrontierResearch/PairedProbes/Forced.lean) · [Worked example](formal/FrontierResearch/PairedProbes/Control.lean).
 - **[The child itself can be fixed to bottom](notes/bottom-child.md)** while retaining all earlier choices. This [rules out](research/claims/C079.md) replies where every use of h is inside an argument to the child or input, even at locally bound types. [Lean proof](formal/FrontierResearch/BottomChild/Forced.lean) · [Why the extra test matters](formal/FrontierResearch/BottomChild/Control.lean).
-- The step must receive the identity map, the original input **and the same recursive call**. We still need one uniform construction for every positive body, or an obstruction for every representation of one body. See [the gap](STATE.md#remaining-gap) and [parallel work](reviews/parallel-integration.md).
+- The step must receive the identity map, the original input **and the same recursive call**. See the [current review](STATE.md#current-review) and [earlier parallel work](reviews/parallel-integration.md).
 
 [Urzyczyn’s 1999 question](research/problem.md) concerns the recursive rule of [Mendler](sources/mendler.md). [Geuvers and Spławski’s inductive encoding](https://tlca.di.unito.it/opltlca/problem17.pdf) and [Spławski and Urzyczyn’s β-only impossibility result for Fold and Unfold](sources/icfp99.md) leave the βη question open. [Theorem 40](output/pdf/one-test.pdf#page=80) excludes a class of carriers with [safe negative binders](research/claims/C031.md) and [selectors of any arity](research/claims/C045.md). [Theorem 41](output/pdf/one-test.pdf#page=82) concerns [one word carrier](research/claims/C044.md) and has [partial Lean coverage](results/direct.md).
 
 [Source question](research/problem.md) · [Claim index](research/INDEX.md) · [Sources](sources/README.md) · [Earlier results](docs/results.md)
 
-## Check the result
+## Check the earlier formal results
 
 From a clean checkout with Lean 4.33.1, Git and Python 3.11 or later, run `LEAN_NUM_THREADS=1 ./formal/check.sh`. It checks the [axiom inventory](formal/audit.json) and replays the proof in the kernel. See the [Lean guide](formal/README.md) and [current verification record](results/recursive-call.md).
 

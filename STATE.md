@@ -7,6 +7,10 @@
 - **YES** requires a uniform compositional translation of types + `Fold`/`Unfold` (or Mendler recursor) satisfying all open `beta-eta` equations.
 - **NO** requires a single strictly positive body `sigma` (e.g. `H`) with a **global** proof ruling out *all* System F representations (arbitrary finite types and closed terms).
 
+## Current review
+
+15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117). The [cut proof](notes/global-column-cuts.md) and [independent reconstruction](notes/global-frontier-review.md) exclude a retraction of Z(S) into any finite S under the open βη interpretation. Z(X) = ∀A.(X→A)→A is positive by [Mendler’s rule](sources/mendler.md). The negative answer is an ordinary mathematical argument under review. [Focused Lean checks](notes/global-local-views.md) cover the local implications. Extracting both traversals with shared binding addresses from arbitrary programs remains a certification task. The reader P alone remains open. Keep exploration mode and existing claims in place.
+
 ## Global routes & load-bearing bottlenecks
 
 1. **Route A (NO — Global semantic / parametricity / model obstruction):**
