@@ -2,7 +2,7 @@
 
 15 December 2026 · 17-RETURN-R2 · [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7721729269) · draft ordinary argument based on c0528d5.
 
-**Update on repeated activations.** [The continuation](#continuation--can-a-binder-serve-itself-and-its-ancestor) shows conditionally that **any** closed one-map solution yields closed full G programs at a possibly new type where the same inner binder supplies both itself and the outermost result binder. It uses all the open arguments. The smaller-payload examples below do not give the assumed solution.
+**Update on repeated activations.** [Direct repetition](#a-restriction-on-recurrent-transfers) is impossible when an input mentions both the leading and local type and the sole transfer of the local type is back to its own binder. [With a return](#joint-use-with-a-leading-binder), any closed one-map solution would give closed full G programs on a new carrier where the same binder serves both roles, even carrying the two open callbacks and their shared input. The construction is conditional. The earlier [power argument](#continuation--can-a-binder-serve-itself-and-its-ancestor) and the smaller-payload examples do not give the assumed solution.
 
 ## Test and scope
 
@@ -534,3 +534,190 @@ The result is z[A] (λw.h (ΛB.λf.w[B] (f ∘ v ∘ u))), hence z[A] h on a fre
     v_A (z[Q(A)] (λw.u_A (h (ΛB.λf.v_A (w[Q(B)] (u_B ∘ f ∘ v_A)))))).
 
 This requires no equation on the free u,v. Resetting just the earlier P projection loses this answer. Both programs of the original split were checked at empty context. There were 12 comparisons, 546 cached contractions. Both scripts use the earlier checker and its 20,000 contraction bound. Run from the repository root with python3.12 -B followed by the script path. No search or random seed.
+
+## Joint use with a leading binder
+
+**Stronger theorem, ordinary draft.** Suppose (5) has any finite closed solution. Then there is a finite closed solution of the full G equation with all the following properties together.
+
+* There is a leading result binder a and a positive inner binder b. The input at b includes an arbitrary function **from b to a**.
+* In the open comparison at the first map, both a and b go first through the same public position b. Two activations are required. The leading callback goes through the first. The two term inputs of the inner spine each go through both, including a second use of the **earlier** activation after the fresh inner variable exists.
+* The same programs give the open one-map test at **unchanged** X with the same joint transport on the result of j. No choice of closed test inputs is needed.
+
+Conversely these properties include a full G solution, hence give (5). They impose no further condition on **existence**. This strengthens the [power construction](#continuation--can-a-binder-serve-itself-and-its-ancestor) in a different way. It uses a new carrier and deliberately inserts a return through another binder. It makes no claim about a smallest carrier. Below, a [separate exclusion](#a-restriction-on-recurrent-transfers) shows why the return matters. The question of existence remains open.
+
+### Two transfers through one call
+
+Use fresh local notation. For type parameters H,K,P,W define the following abbreviation for three **curried arguments**, with no tuple equation.
+
+    E(B) = (B→H), (K→P→B), ((B→B)→W)
+    L(B,D) = ∀H K P W Z. E(B) → (E(D) → Z) → Z
+    N(B,R) = ∀D.(B→D)→(D→B)→L(B,D)→R
+    V(B) = ∀R.N(B,R)→R
+    Q(A) = ∀B.(B→A)→V(B)
+    S(U) = ∀A.(Q(A)→U→A)→A.
+
+Write a for A, b for B and d for D in this **outer** copy of Q. In particular a and b have positive sign and d has negative sign in S(U). Take I and its inhabitant t₀ as above. Write const x for the constant function with value x. Define
+
+    l₀[B][H,K,P,W,Z] f g w k = k f g w
+    q₀[A][B] f [R] h = h[B] id id (l₀[B]).
+
+The term q₀[A] has type Q(A). At q:Q(Y), y:Y put δ[B]=q[B] (const y). When q=q₀[Y] the package δ[B] offers B and two identities. When **only b** is marked in the passage of q₀ to q, it offers D=F(B), i:B→D, r:D→B and the following l:L(B,D).
+
+    l[H,K,P,W,Z] f g w k
+      = k (f ∘ r) (λx p.i (g x p)) (λm:D→D.w (r ∘ m ∘ i)).     (12)
+
+This follows by substituting into the structural transport at Q. In particular the ignored f of q₀ is unnecessary. The functions passed to l can carry the actual fresh arguments. If d alone is marked instead the same formula holds. Marking both gives first the b change, then the d change at that new type. The formulas compose by substitution. Thus one can use distinct opaque marks and read the order. No inverse law i ∘ r = id is required.
+
+Here and below write “open δ[B] as D,i,r,l in u” for δ[B][T] (ΛD.λi r l.u), where T is the indicated result type **outside** the scope of D. To use l, write “pass (f,g,w) to l as (f',g',w') in u” for the displayed application in (12) with continuation λf' g' w'. These abbreviations always denote ordinary System F terms.
+
+Let P(i,r):V(D)→V(B) be structural transport to B. Explicitly
+
+    P(i,r) v [R] h = v[R] (ΛX.λm n l.h[X] (m ∘ i) (r ∘ n) l')
+    l'[H,K,P,W,Z] f g w k
+      = l[H,K,P,W,Z] (f ∘ r) (λx p.i (g x p)) (λs.w (r ∘ s ∘ i)) k.
+
+Here m:D→X, n:X→D and l:L(D,X). In particular P(id,id) is identity even on a free package, by both η rules.
+
+### How the fresh arguments travel
+
+For z:S(U) define Jδ z at arbitrary A,k:Q(A)→U→A as follows. Both outer continuations have result A.
+
+1. Open δ[A] as C,iₐ,rₐ,lₐ.
+2. At H=A, K=Q(A), P=U, W=I pass (id, k, const t₀) to lₐ as (_, k', _).
+3. Return rₐ (z[C] (λq:Q(C).λu:U.k' (move q) u)).
+
+Here move q : Q(A). At arbitrary B, f:B→A, R, h:N(B,R) do the following. All continuations in this list have result R. Set W=N(B,R).
+
+1. Open δ[B] as D,i,r,l.
+2. At H=A,K=B,P=I pass (f, λx p.x, const h) to l as (f', _, w').
+3. **Reuse lₐ**, now at H=A,K=D,P=I. Pass (id, λx p.f' x, const (w' id)) as (_, g'', w'').
+4. Return P(i,r) (q[D] (λx.g'' x t₀)) [R] (w'' id).
+
+The ignored variables have their full types. In particular the second occurrence of lₐ uses a parameter D unavailable at the first use. All the extra binders can be chosen away from all substitutions.
+
+By (12), k' x u = iₐ (k x u), f'=f ∘ r, g'' x t₀=iₐ (f (r x)) and w'' id=h. Thus Jδ z is precisely the structural expansion at a and b together. In the unmarked case it is z. With one mark at the public b, write J for the expansion with one mark each at a and b. Then Jδ=J. This is an equation at entirely free z,A,k,B,f,R,h. It changes even the type operands. It is stronger than testing the composite on constructed callbacks.
+
+One unconditional example is the split S(U) into S(S(U)) for **any** U. Send z to ΛY.λk.k (q₀[Y]) z. Decode t by t[S(U)] (λq z.Jδ z) with δ[B]=q[B] (const z). In the unmarked comparison the answer is z. Marking the b **outside the stored S(U)** gives J z. There is a second copy of S(U) in this example. It alone does not give (5).
+
+### Closing the full equation under (5)
+
+Use K and G from the original step and one raw extra argument as in [the one-map translation](global-one-map.md#carry-an-extra-argument-through-1). Its type is
+
+    M(X) = ∀Y.K(S(X),Y)→Y→Y                   nil[Y] g y = y.
+
+No translated T occurs inside this template. Put U=Tᵐ, S=S(U). The translated equation gives closed e and d with
+
+    e : ∀X.M(X)→(X→U)→U
+    d : U→∀Y.(∀X.M(X)→(X→U)→Y)→Y
+    d (e[X] m j)[Y] h = h[X] m j.                                (13)
+
+Indeed supply nil at the decoder's translated answer binder. The extra argument at X stays free. Equation (13) may then be specialized. It is the only hypothesis used below. Write pull(g,v)[Z] j = g[Z] (v ∘ j) for the step action from (11). Define
+
+    promote(j) w [A] k = w[A] (λq x.k q (j x))
+    seed(g) = g[O] (λo:O.o[S]) (λo:O.o[Y]) (pack[O] id)
+    R[Y] g t = t[Y] (λq:Q(Y).λv:U.d v[Y]
+        (ΛX.λm j.m[Y] (pull(g,Jδ ∘ promote(j))) (seed(g))))
+        where δ[B]=q[B] (const (seed(g)))
+    m(p)[Y] g y = g[S] id (R[Y] g) p
+    C p [A] k = k (q₀[A]) (e[U] (m(p)) id).
+
+Here j:X→U and promote(j):S(X)→S. Define R before m and C. Since promote(id) is identity by βη, applying (13) once gives
+
+    R[Y] g (H_b (C p)) = g[S] J (R[Y] (pull(g,J))) p.                (14)
+
+H_b denotes the single marked expansion at the outer b of S. In the unmarked case drop H_b and take J=id. Thus pull(g,J)=g and this is the full G equation with independent Y,g,p. In particular the unmarked recursive call uses **the very R defined here**. For the one-map comparison use C (pack[X] j) and the decoder from [necessity](global-one-map.md#necessity). The resulting marked answer at independent Y,s is
+
+    s[X] (J ∘ j).                                                (15)
+
+The step in that decoder ignores the recursive argument and maps the package by its first map. This explains the unchanged X. Nothing was assumed about j or its range.
+
+### Which parts are actual activations?
+
+The only marked position on the left is b in the outer Q. In (14) and (15) the K-argument supplied by the decoder to the method is built **on the decoder side**. Its first map is postcomposed there by Jδ. Thus the following order can be used even with the whole older interface still present. First expose the handler, leaving the given q as a free parameter of the decoder continuation until needed. Equation (13) is open in that continuation. At the free g the first map starts with Jδ on the decoder side. In the derived test the same postcomposition is applied to j. More explicitly, in the defining occurrence of g in pull(g,Jδ ∘ promote(j)) the first argument starts with Jδ, irrespective of the supplied map. Occurrences in seed have operand O and cannot give the required head at S. The decoder step for (15) uses the supplied first map outside the map of the package. This argument does not require erasing a passage of Jδ through a private type.
+
+At a fresh input to this first map, first open the A,k spine. Before looking at z, δ[A] calls q at that very variable. With the cut expanded, q is the crossing of q₀ at Q. The operand at b is A. The continuation at d is immediately given this same type back, now twice tagged in the two-side calculation. The R of the package takes the chosen continuation result type and its paired operations cancel. The input k runs through lₐ before z is used. At the recovered k the first argument starts with move, applied to the supplied q of type Q(C). Open its spine at B,f,R,h. Before using that q, δ[B] makes a **new** call to the original method, with B as the operand at b. Its d again gives back this choice. The surviving f and h enter l on that second call, then lₐ of the original call. They do so as terms, not just as incidental names in types. For f the two slots used have forms B→H and K→P→B. For h the slots have form (B→B)→W, with the literal public B and with W specialized at N(B,R) of this external test.
+
+In the unmarked reductions these transfers leave arbitrary k,f,h unchanged. With positions distinguished, the two transfer lists for a and b both start with **b,d**. The later letters need not be the same. For the unconditional example they are respectively the a and b of the stored copy. In the conditional case there can be further transfers through U. Erasing the decorations and wrappers gives the ordinary law. This is a claim about this traversal, without a demand that η shortening retain the extra calls as literal subexpressions.
+
+Critically, the common prefix contains opposite directions. A proof that simply follows the first label in each list, even checking that the terms actually return through the two chosen activations, would count these uses as a recurrence. The hypothesis (5) cannot be discharged by this construction. The copy used to complete the transport is supplied by (13).
+
+## A restriction on recurrent transfers
+
+Here is a syntactic exclusion. It separates the direct use from a use followed by a return, including when the **term** actually takes both passages. In (5) assume a finite closed T and the full open identity, allowing o as before. Take the isolated call. If a leading variable A and a local variable B occur free in the same term domain of B's spine, **B cannot be its own sole transfer**. The restriction below applies to much longer paths. It uses no assumption about the rank or the size of any private instantiation.
+
+Compare the [signed component calculation](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/c3395cc7ec2cf9761dc975e66e2be12879961824/notes/global-pass-parents.md#counting-from-the-two-ends). The argument here uses the *order* of the transfers and only the argument expressions remaining at neutral heads. It also extracts actual open retractions on the route of an individual term. We give details since it would be wrong simply to use the term's route for its type.
+
+### A calculation with new names on each opening
+
+Use the two sides of (9), with the following delayed implementation of their expansion. Call the copy of T between the two programs public. Its result spine lists the universals and arrow inputs up to the terminal variable. Each arrow input is a child with its own spine, and so on. A pass opens one spine at **fresh exterior** type and term variables and exposes the required opposite head, without yet normalizing the arguments at that head. Start on the returned map in (5), giving it an independent input before opening T. Continue into any one of the arguments at that head, and repeat. For other splits the same calculation starts at the outside identity. At each pass the two versions of the exterior domain have opposite sides. At a child these sides exchange.
+
+Keep a delayed conversion of a public domain as a single typed operation called a gate. It contains the expression being converted and the earlier choices in force at this occurrence of the domain. Write each such operation fully applied. At the start use the conversion of the whole public type. On demanding it, or a subsequent gate, proceed down its spine.
+
+* At a type input U, allocate a **new** opaque type name t with assignment U, and pass t to the other side. The body on one side uses U, the other t. This is q(U) from (8) with a new symbol at this visit.
+* At a term input pass the actual expression to the other side with a delayed gate at the literal public domain, using just the preceding assignments. A copied gate retains these assignments. Later demands of the copy get separate new names at any universals **inside** its domain.
+* At the terminal do the indicated u or v, with the name from that actual binding. Resume a private suffix after v(u t') by the same rule (8). No equality between distinct opaque names is possible here.
+
+For precision, one can treat each waiting gate as a fresh constant of type W₁→W₂ for the two instances of its public domain. Opening it with the pending spine makes the same term and type applications as the expansion. New type names introduced here are local to that expansion. Its outside type does not mention them. At a universal the receiving argument is already given before the fresh symbol is needed. This proves subject reduction of the implementation by the arrow and universal rules, retaining old names under substitution. Ordinary β steps need no change. Even a private compound received back after many other assignments resumes at its **own** type. The v waiting to open it requires its own name as input. At an unmatched u of the final answer the type underneath still erases to a bare exterior atom.
+
+Equivalently, expand a gate only when it is on the head path. A demanded public arrow or universal has its next elimination because the goal of the head calculation is atomic. When waiting for a u the goal is the opaque name. At a surviving external head there is no pending private suffix by the ordinary η comparison. This is the [bare-operand argument](#why-no-compound-survives) applied up to that head. It uses only the disjointness and injectivity of the labels, so freshening them at uses is allowed. Erasing the gates, the new names back to their assignments and the operations gives ordinary weak head calculation, up to identity expansions. There are finitely many head steps. Between ordinary contractions each gate demand handles a finite prefix and on a bare transfer one can follow only earlier delayed arguments. Alternatively expand all current gates as in (8). A demand at a compound then contracts the expansion's first β redex. Atoms merely expose the already indicated operations.
+
+In particular the still delayed conversions **inside an argument** of a surviving head are all gates at term inputs. The other part of a conversion was on the head path, never passed as an argument. Each gated expression is in the outer context of its creation. It cannot refer to a still bound local variable over its current occurrence, since the traversal did not reduce under an unapplied binder. This remains so on copying by capture-avoiding substitution. No corresponding assertion about arbitrary subterms is needed.
+
+For a fresh exterior variable X, the type operand at the opposite head is a chain of new names on X. List the actual openings along it from X outwards as Pₓ. As in (9) this has odd length. The same two endpoints occur at every free occurrence of X in later exterior domains. This follows by induction on descent into children, which exchanges the two declarations. The whole chain was created during X's own pass. In particular no public leading opening is on such a chain in (5), since Ω has already supplied the public leading spine.
+
+### Retyping one surviving argument
+
+Let t be one term argument at a required head and f the independent input it must recover. Erasing the bookkeeping, t =βη f. Give every occurrence of an exterior term variable a distinct copy of the same type. Its short normal form is a single copy of f. Indeed merging free names creates no β or η redex. The contributing occurrence is thus well defined even if later reduction copies a subterm. Use ordinary syntax trees here, duplicating stored arguments when substituted.
+
+Cut t at each **occurrence** of a delayed gate. This gives a tree of regions. The path from the root region to the region of the contributing f is denoted by P_f. Each of its edges is a surviving term gate. For each exterior name X in the domain of f make the following second tree.
+
+* Its root is X. For each new opaque name tᵢ with assignment Uᵢ add one vertex for each occurrence of X in the **erasure** of Uᵢ, distinguished by its address within that erased type. Join it by an edge labelled i to the vertex giving that occurrence in Uᵢ. This parent is either X itself or the corresponding position of an older opaque name. Thus a private type with two X's can give two new vertices even if both have the same parent.
+* Inside a region read an occurrence of X at its bare vertex if ordinary, otherwise at its position in the outermost opaque name. For example at the erased arrow inside an opaque name we use the corresponding two positions, not two independent interpretations of ordinary X in the same region.
+
+Make a graph of pairs (region, vertex). At a gate from one region to another, take **each free public slot** i of its literal domain and each occurrence of X in the erasure of its actual choice Uᵢ. Join the matching pair on the tᵢ side to the parent pair on the Uᵢ side. This edge thus projects to the particular gate and the particular transfer i. Internal bound variables of the domain are untouched. Do this for all X under consideration, with disjoint vertex sets.
+
+**Path claim.** For each X free in the recovered domain there is a walk in this graph from its endpoint at the required argument in the root region to its endpoint at the declaration of f in the contributing region.
+
+To prove this, give each connected component a separate fresh type variable. In each region replace plain X by the variable at its vertex and each opaque name by its erased type with its indicated new variables, one per position as prescribed. The latter is one uniform substitution for this name throughout the region. It is legitimate even through nested universals, since the name was assigned only over exterior variables. Retype each exterior term copy by the same substitution. Inside the region ordinary typing is preserved. At every gate the two instantiated domains now coincide up to α. This is exactly what the graph edges impose, also for a compound assignment. Erase the gate. The gated expression has no dependency on enclosing local binders, as checked above. By induction this gives a single typed expression at the new root type. Merging the names gives back the earlier erasure, and hence the normal form is the same contributing copy of f. Its type must agree with the new root type position by position. This proves the claim.
+
+There is a second consequence. For **each gate on P_f**, the freshly retyped domain of f retracts into that retyped gate type, in the context of the other copies. Use the gated subexpression abstracted over the contributing copy as inclusion. Replace this occurrence of the entire gated expression in the root term by a new argument to get the projection. The composite on a free input gives that input, by the separation of copies. Other exterior terms can be replaced by defaults with o if desired. In particular every gate on P_f has to carry every free type of f through a position connected as above. The walk may need other gates **off** P_f to witness that connection.
+
+### An ordered condition
+
+Fix a finite branch and a suffix of its passes. Retain as vertices the public type openings in that suffix. At each gate still present in any term argument exposed on the branch join all these vertices whose slots occur free in the gate's literal domain with these assignments. Take connected components, including singletons. A gate with such a vertex belongs to its component. Earlier bindings are fixed. One can even omit vertices whose erased assignments mention none of the exterior names introduced in this suffix. The argument below also works without the omission.
+
+Write the component letters of a transfer chain in order and delete adjacent equal letters in pairs until none remain. The result is unique. Disjoint deletions commute and an overlap of three equal letters leaves the same single letter. Read the transfer from the decoder end to the encoder end throughout, reversing the actual list when needed.
+
+**If two exterior variables introduced in the suffix occur free in the same term domain at an exposed spine, their reduced words agree.** Indeed use the graph walk above for each. One projection is a walk in the region tree. Deleting consecutive reversals gives exactly P_f. The other is a walk in the type tree. Its reduced path is exactly the chain between the two endpoints for X. For these X no edge on the walk can involve a type assignment earlier than X, by freshness. On each step the two projected letters are in the very same component. A reversal deletes equal letters. Thus both projected paths give the same reduced word. Reorienting both together when necessary proves the assertion. The graph uses only surviving arguments, but later gates can unite its components. Any such identification preserves the equality after reducing again.
+
+Signed counts also agree, since adjacent deletions cancel an odd and an even position. The ordered condition retains more information. For example the words abcabcx and x have identical alternating counts for every letter but distinct reduced forms. This is a comparison of tests on words, not an assertion that those words come from a split.
+
+### Which transfers cannot recur?
+
+Use the [group graph](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/c3395cc7ec2cf9761dc975e66e2be12879961824/notes/global-dependence.md#a-finite-graph-of-choices). At each spine group nonvacuous local type slots by co-occurrence free in a single child, with transitive closure. A group G has an edge to a group H below it when a member of G occurs free in a child mentioning a member of H at H's spine. Write h(H) for the maximum number of groups on a path ending there, including H. Write h₀(H) for the same maximum avoiding all leading groups, zero at a leading group.
+
+Fix a longest path G₁,…,Gₖ ending at the group of B. Follow the exterior branch to that spine. Take successive suffixes starting with the pass of each Gᵢ. For a fixed suffix all members of the remaining groups have the same reduced word by the preceding condition, using the child witnessing each link. Start with P_B in the **last** suffix. Reduce it. Project the remaining letters to the larger components of the preceding suffix, reduce again and repeat to the first suffix. Keep track of the actual transfer supplying each surviving letter. No transfer of P_B drops out of the vertex set on these enlargements. Each reduction has odd length before and after, so at least one transfer survives throughout.
+
+For **every** such surviving transfer, at a public group H, one has
+
+    h₀(H) ≥ k = h(group of B).                                    (16)
+
+Here is the ancestry detail. Each public spine activation supplies its slots in one head visit. A gate below it keeps its exact ancestor assignments. All vertices joined by one gate are therefore on one branch of this public activation tree. A connected component has a shallowest activation, and all the participating slots there are in a single group. That group reaches the group of every vertex of the component, equality allowed. Indeed an edge of incidence joins comparable positions in one branch. At equal depth the variables lie in the same child. At different depths the earlier one is free in a child mentioning the later one. For a step back up towards the shallowest activation along such a link, consider the path already obtained down to the deeper vertex. At an intermediate spine the new variable occurs in the child leading downwards. If the path already visits that spine its group is the same by the common child. Otherwise the edge of the path skipping this spine has its source variable free in that very child, giving an edge into the new group. This proves the reachability by induction, including when different links use different gates. A singleton participating transfer is at a nonvacuous binder by the terminal comparison in (9).
+
+For each suffix take the component containing the specified surviving transfer. These components nest. Its letter occurs in the reduced word for Gᵢ, so some transfer of Gᵢ is in the component. Its shallowest activation therefore belongs to the pass of Gᵢ, since an ancestor is chosen no later and this suffix starts there. Successive shallowest activations strictly descend, as their pass times strictly increase. The reachability just proved gives a group path of at least k positions ending at or reaching H. None is leading. This proves (16). It holds for **any** choices of the adjacent cancellations made in this order of suffixes.
+
+If A is leading and occurs in a child mentioning a member of B's group, **every** path to that group avoiding the leading spine can be extended at its beginning by A's group. In fact at the first group the child leading to B contains A and some variable of that first group. For a one-group path use the stipulated child itself. Thus h(group of B) is strictly greater than h₀ there. This proves the exclusion, even for any surviving letter back to that group. More generally, selecting surviving transfers by (16) gives a nondecreasing h₀ along all selected edges, with a strict increase at each such joint use. No selected cycle can include it.
+
+In the joint example the public b,d of each call are joined, for instance by the B→D input at d. For the two-transfer cancellation one can also use the surviving gates alone. The triple carrying a leading function uses B in its input gate and D in its output gate, joined by the shared parameter K of that call. For f the corresponding common parameter is H or K. The callback uses W. The two initial letters can therefore cancel. The separate stored copy completes the path in the concrete split. In (14) the part inside U must still do that work. A detached inner group may have h=h₀, and (16) does not exclude a cycle through it.
+
+### Checks for joint use and the ordered condition
+
+[paths.py](../experiments/overnight-return-r2/paths.py) opens gates with fresh type names on each demand. It splits free term occurrences, builds the region graph, type checks the recolored expressions and checks both projections of every indicated walk. For each gate on the actual term route it constructs inclusion and projection and checks the composite at a fresh input. The six runs use the two earlier dependent examples, the ordinary and translated readers, the identity, and the [three-transfer split](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/c3395cc7ec2cf9761dc975e66e2be12879961824/notes/global-pass-parents.md#controls-and-checks). Together they give 68 gate retractions and 102 paths. In the last example all four term arguments actually cross three times. Some of the other walks require gates outside the term route.
+
+[joint.py](../experiments/overnight-return-r2/joint.py) checks the unconditional split at U=I. The two lists have the indicated first two positions followed by distinct positions in the stored copy. Their first two letters reduce together and the third is in a separate component. This is checked on the actual arguments. It checks the surviving k through three gates and f,h each through five, inspecting the literal free slots of those gates and the identities of the corresponding activations. Including the smaller arguments in the same calculation it checks 47 gate retractions and 65 paths. Both scripts also check the ordered condition on suffixes, with 273 and 716 comparisons respectively, including repeated comparisons at longer prefixes. Further tests put the mark at b, at d and at both, and drop each required mark in turn.
+
+Two tests of (14) and (15) are deliberately different. First replace the storage type by the actual package ∀Y.(∀X.M(X)→(X→I)→Y)→Y. The constructor and observer then have **different carriers** and the recursive function at the smaller carrier is free. Second use one carrier, arbitrary abstract e,d at the types in (13), and the actual observer as recursive function. Expose exactly one instance of (13), verify both sides have the same type, replace this instance by the hypothesis and compare by ordinary βη. This is a **conditional check**, no extra rule in the normalizer. Both tests retain free g,p or X,Y,j,s. The marked checks reject leaving either the first argument or the recursive parameter unchanged.
+
+Run each file separately with python3.12 -B as above. On 3.12.5 with an 18 CPU-second ceiling, 1,000 head iterations per pass, pass depth below 14 for the trace checks and the earlier 20,000 contraction limit, paths.py used 985 cached contractions. joint.py gave 49 comparisons in 5,515 cached contractions. No search, random seed, Lean proof or independent verification of the general arguments. A mark at a free type parameter now leaves it unchanged in power.py, needed for the abstract carrier test. The earlier closed examples still use the same rules.
+
+**Limit.** The direct repetition is excluded under (16). Repetition through a return, even with the shared fresh input and both term routes, is as hard to exclude generally as (5) itself. An essential remaining case is a selected cycle whose groups have no such common child with a leading variable. The next test is whether those groups can supply their own open inputs *while* serving earlier arguments through the impredicative types chosen there.

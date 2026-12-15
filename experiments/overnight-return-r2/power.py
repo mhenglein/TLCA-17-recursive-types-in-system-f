@@ -68,6 +68,8 @@ def mark(ty, t, counts, env=None, direction=True):
             bound = sf.sub(bound, i, x if original == direction else y)
         return lam(bound, lambda u: mark(dst, call(t, mark(arg, u, counts, env, not direction)),
                                          counts, env, direction))
+    if ty[1] not in env:
+        return t  # Unchanged free type parameter.
     original, _, _, n = env[ty[1]]
     for _ in range(n):
         t = call(t, point) if original == direction else const(domain, t)
