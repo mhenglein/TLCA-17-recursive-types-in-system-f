@@ -2,7 +2,7 @@
 
 **Can System F define Mendler’s recursive types by βη conversion?** Our [argument for review](notes/direct-word-proof.md) gives a negative answer under the [fragment-preserving interpretation](sources/word-transfer.md). It uses one positive body, `Z(X) = ∀A.(X → A) → A`. The recursor would have to recover every input of type `Z(S)` through some finite type `S`, including a free variable.
 
-**What changed.** A finite word attached to a type cannot decrease under this recovery. Yet `Z(S)` extends the greatest word of `S` by one letter. For `I = ∀X.X → X`, the greatest word is `[1]` and `Z(I)` admits `[1,1]`. The [direct stack proof](notes/direct-word-proof.md#4-recording-a-pass) handles copied arguments. The [Lean test](experiments/trace-replay-117/standalone/Printed.md) now derives the comparison from the two typings and open βη conversion. [Exact claim](research/claims/C154.md) · [Review](reviews/word-transfer.md) · [Verification](results/word-transfer.md)
+**What changed.** A finite word attached to a type cannot decrease under this recovery. Yet `Z(S)` extends the greatest word of `S` by one letter. For `I = ∀X.X → X`, the greatest word is `[1]` and `Z(I)` admits `[1,1]`. The [direct stack proof](notes/direct-word-proof.md#4-recording-a-pass) handles copied arguments. The [Lean proof](proof/Printed.lean#L9-L27) now derives the comparison from the two typings and open βη conversion. [Exact claim](research/claims/C154.md) · [Review](reviews/word-transfer.md) · [Verification](results/word-transfer.md)
 
 [Urzyczyn’s question](https://tlca.di.unito.it/opltlca/problem17.pdf) distinguishes Geuvers and Spławski’s inductive encoding from [Mendler’s 1987 recursor](sources/mendler.md). [Spławski and Urzyczyn](sources/icfp99.md) proved the β-only fold and unfold obstruction. Their βη question needs another argument. The two arrow domains in Z imply positivity. The stricter reader `∀B.B → X` admits [input recovery](research/claims/C048.md). Its full recursion law across arbitrary carriers remains open here.
 
@@ -11,10 +11,10 @@
 With Python 3.12 and Lean 4.33.1 including `leanchecker`, run this from the repository root.
 
 ```sh
-python3.12 -B experiments/trace-replay-117/standalone/assemble.py
+python3.12 -B proof/verify.py
 ```
 
-[Standalone sources and instructions](experiments/trace-replay-117/standalone/README.md) · [Finite contexts](experiments/trace-replay-117/standalone/OpenTarget.md) · [Axiom audit](experiments/trace-replay-117/standalone/axioms.txt) · [Discussion](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117)
+[Standalone sources and instructions](proof/README.md) · [Finite contexts](proof/OpenTarget.lean) · [Axiom audit](proof/axioms.txt) · [Discussion](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117)
 
 **Status.** The [current proof](notes/direct-word-proof.md) is a research note under review. The [earlier conditional draft](experiments/trace-replay-117/paper/TLCA17.pdf) predates the direct proof. The [publication restriction has been lifted](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/107#issuecomment-7749023409).
 

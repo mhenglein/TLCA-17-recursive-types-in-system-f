@@ -5,10 +5,14 @@
 The proof test is separate from the large default library. From a clean tree with Python 3.12 and the pinned [Lean toolchain](../formal/lean-toolchain), run
 
 ```sh
-python3.12 -B experiments/trace-replay-117/standalone/assemble.py
+python3.12 -B proof/verify.py
 ```
 
-For a portable source directory instead, add `--extract`. The checker prints a new temporary directory containing just the sources and verification inputs. Take it to a machine with Lean 4.33.1 including `leanchecker` and run `python3.12 -B verify.py` there. No Lake projects, Mathlib, Git history, GitHub CLI or network lookups are used in the portable check. [Read the hypotheses](../experiments/trace-replay-117/standalone/Printed.md) and [specifications](../experiments/trace-replay-117/standalone/OpenTarget.md). The [audit](../experiments/trace-replay-117/standalone/Audit.md) prints them in the checker output.
+To check just the [portable proof](../proof/README.md), copy `proof/` to a machine with Lean 4.33.1 including `leanchecker` and run `python3.12 -B verify.py` there. No Lake projects, Mathlib, Git history, GitHub CLI or network lookups are used in the portable check. [Read the hypotheses](../proof/Printed.lean) and [specifications](../proof/OpenTarget.lean). The [audit](../proof/Audit.lean) prints them in the checker output.
+
+The 40 Lean files, verification script, source manifest, exact axiom lists and toolchain pin match the [original export](../experiments/trace-replay-117/standalone/README.md) byte for byte. The export can be reconstructed with `python3.12 -B experiments/trace-replay-117/standalone/assemble.py --extract`. The direct check reads only the files in `proof/`.
+
+**Standalone copy check.** PASS on 15 December 2026. Exported just `proof/` from the Git index into an empty directory. All 45 files other than the reading guide matched the original export, including the license. Recompiled all 40 modules there with warnings as errors. The 85 exact axiom lists and fresh kernel replay passed. The resulting `Audit.log` matched the digest below. This was separate from the generic project checks.
 
 ## Direct test at daf09667dff0e3d6b67a2ea38f0f6a285228c09c
 
