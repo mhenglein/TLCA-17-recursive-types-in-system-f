@@ -1311,3 +1311,122 @@ To expose this field recover b by l after unwrap. Apply d to b with the handler 
 * [stored.py](../experiments/overnight-return-r2/stored.py) tests the packet split of (34) with two hidden variables, an intervening term slot, a mixed map returning O, a repeated argument and an extra empty branch. Resetting the chosen map fails. For (37) the real layers of section.py have unequal types. Here the smaller code is the translation of the identity type I, with a split from I whose converse fails on a free code. A free φ:I→G(V) supplies the payload from that I, and the recursive family on V is free. The finite section can depend on φ. This checks (37) at arbitrary code and outer method, the section identity and its dependence on the stored copy. Resetting that copy keeps the step and breaks the new projection. The run gave 13 comparisons and 1,370 cached contractions.
 
 Use `python3.12 -B` on each script separately, with the previous limits. These are tests of open conversions and origin arguments on particular terms. They do not instantiate the equal-carrier hypothesis or decide what all P,I at (26) can do.
+
+## Can a smaller projection use the recursive method alone?
+
+15 December 2026 · continuation of the [section test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7736678259). In this section ≤ still denotes a retraction verified on an arbitrary free value. The following is an ordinary syntactic argument. It concerns preservation of **free packet** outputs.
+
+**Method obstruction.** Let V=W(U) for any finite closed inhabited U. Put
+
+    K(V,Y)=∀Z.(Z→V)→(Z→Y)→G(Z)→Y
+    M(V)=∀Y.K(V,Y)→Y→Y
+    m(a)[Y] h y = h[V] id (r[Y] h) a                                (38)
+
+where r:∀Y.K(V,Y)→V→Y is any closed term and a:G(V) is free. For every finite closed S and closed P:M(V)→S, I:S→M(V),
+
+    P ∘ I=id_S   and   I(P(m(a)))=m(a)      imply     |S|≥|G(V)|=|V|+8.   (39)
+
+No recursive law for r is needed. The type argument V and the identity at that argument are essential in the proof. It is insufficient that the original decoder can recover each m(a) through S. The first equality in (39) tests **all** s:S.
+
+### Four facts about open identities
+
+1. **Separate inputs.** In an open conversion to a variable, replace different occurrences of a free variable in the input by independent copies of the same type. If identifying them recovers the conversion, the new short normal form must already be the required variable or one of its copies. This works for simultaneous substitutions. It follows by preservation of short forms under identification of free names. In particular a decoder of a tuple on a free variable must recover that variable from one particular component, even when the other components use other copies. This argument allows the components to mention older parameters.
+
+2. **Type size under isomorphism.** In a common context even with extra parameters, mutually inverse maps on fresh inputs give equal type sizes. Here is a proof also for finite tuples of inputs, with no tuple type needed. In long forms each output component of each map must have an input head. Any other head persists in one composite and contradicts the required fresh input. The two assignments of heads are inverse since the head of a long neutral remains the same under further eliminations. This pairs components. For each pair, compare the two lists of type operands at the paired heads. In both orders their substitution gives the fresh leading type slots, so these substitutions are inverse permutations. A compound or an older variable could not give a fresh slot. In particular there can be no further eliminations after the leading slots at either head. The leading term slots on the two sides now have inverse tuple maps. Indeed the term operands at the two heads give these maps by the two identity tests, after identifying the paired type slots. Fix one tuple of original inputs free as parameters and the other at its image. This gives **both** tests in the same context, since taking the image back gives the first tuple. Induct on total type size in the two lists, separately at each pair of heads. Passing to leading term domains strictly decreases it. Equal counts of leading arrows and universals, equal total sizes of their term domains and one terminal atom give equal sizes of the paired types. This proves the fact including the empty tuple.
+
+3. **A fresh source of a map.** In a context independent of Z, add fresh Z and f:Z→V. If b:Z→V becomes id at Z:=V,f:=id then b=f already. Open b at a fresh x:Z and the fresh leading slots of V. In a long normal form every f has a first argument of atomic type Z. Substitution of id deletes just these applications. Each such argument remains neutral, by induction from its head, since only f is replaced and it always takes a neutral first argument. Consequently no other head or type operand on a surviving spine is lost to β. Compare at the η expansion of x:V after the substitution. Before substitution the head at the result must be f. Indeed x cannot yield the fresh result of V while x:Z, and any other unchanged head differs. The first input to f must itself be x. Another f-headed spine there would have to go from the closed V to Z, retaining a type operand containing Z. This becomes compound at V, impossible among the bare η operands of x. The remaining type operands and all arguments must already be the fresh ones. In the recursive variable comparisons all fresh declarations are Z-free. A head f could only expose x or a head with a surviving operand containing Z, neither of which gives the required fresh argument. This proves the assertion by both η laws. In particular the assertion permits arbitrary higher-order uses of f in b.
+
+4. **Two impossible channels.** A free function V→V cannot be recovered through V→Y at fresh Y. Apply the recovered function to v:V and open at fresh A,k. The head at A before substituting the encoder would have to be the supplied channel, which ends at Y, impossible. This argument allows fixed extra parameters.
+
+   Also V→V cannot be recovered through G(V) by closed maps. In the identity on f:V→V isolate one demand of the encoder as in (24), at output f v[A] k. Use fresh copies of f and close the others at id. This gives an encoder e and a list [M] H τ with only v,A,k free. The head of e f[Y] h is f or h. With head f its leading term operand b:V must specialize to v. The following type operand of f must specialize to A, so it is Y and M=A. At fresh Y,h the argument b still equals v by the ordinary comparison in (24), since h ends at Y and v has closed type. But b had no v. With head h, normalize H[Z] j · τ on fresh Z,j:Z→V. The head cannot be j. A term at Z here would give a closed O by setting Z=O, j to elimination, A to the polymorphic identity type, k constant at its point and v to a closed point. Any other head persists on supplying the two actual operands. It cannot be f, which could only come from j. This proves the second exclusion. It also applies with extra parameters which can all be closed simultaneously. It is specific to the source V→V. It would be false for all sources.
+
+### A section starting at the step
+
+Let Q a=P(m(a)). These terms distinguish independent a by the free h in (38). A closed point s₀:S is available by taking Q at an empty packet, written
+
+    0_D = pack[O] (λo:O.o[D]) : G(D).
+
+Inspect I s[Y] h y at fresh s,Y,h,y. A head y is impossible by (38). First suppose the head is h. The type operand is already V, since replacing s by Q a cannot change a type. Write the term operands as F(s,Y,h,y), R(s,Y,h,y), B(s,Y,h,y). At s=Q a they become id, r[Y] h and a.
+
+Isolate one demanded I s in P(I s) · Σ = s · Σ with Σ the fresh slots of S. Its list is [M] H b τ. Give the inputs s in F,R,B separate copies. The head s · Σ must come from B. Otherwise specializing the selected copy to Q a and the others to s₀ would recover Q a independently of a. Now hold the other two copies fixed. In the resulting comparison, inside B alone restore independent Y,h,y in place of M,H,b. The separation in (27) applies. Both h and y end at Y, and if M is a bare slot it is the terminal slot of Σ because τ takes M to that result. Thus the comparison still returns s · Σ. Close Y,h,y at the polymorphic identity type and constant terms. This gives B₀:S→G(V) and a left inverse L from the remaining context. But B₀(Q a)=a too. Thus L=Q and S is isomorphic to G(V), larger than V by fact 2.
+
+### A section starting at its input
+
+Otherwise I s[Y] h y has head s. The head proof of (28) applies, replacing the outer callback by h,y. There is just one leading type slot Y in S. All its term slots zⱼ:Dⱼ(Y) end at Y, since each supplying Jⱼ must have head h or y on its own fresh slots. The slots therefore all follow Y. With vectors implicit, we can take
+
+    I s[Y] h y = s[Y] J(s,Y,h,y)
+    P t[Y] z   = t[Y] H y₀
+    J(s,Y,H,y₀) = z.                                               (40)
+
+Here H:K(V,Y), y₀:Y have only Y,z free. Indeed the first demand of t in P gives the surviving s immediately. Give other occurrences separate inputs in the identity test and close them at I s₀. The new projection still has P I=id, so it has the same Q because I Q=m.
+
+Consider H[Z] f g b at generic Z,f:Z→V,g:Z→Y,b:G(Z). Neither f nor g can head it. Even their first input is unavailable by closing Z=O, b=0_O, Y the identity type and all z constant. A head b would give head a in Q a[Y] z. This persists on passing J in place of z, contradicting head h in m(a). Thus H has head one of the z, say zᵢ. Write Δ for the slots of Dᵢ(Y). Then Jᵢ on Δ must start at h, since Q a supplied J has to give (38).
+
+In the test Jᵢ(s,Y,H,y₀) · Δ = zᵢ · Δ, the type operands at zᵢ come directly from H. They must become distinct fresh variables. H has only Y,Z available and Y is fixed. Hence either Δ has no type slot or it has exactly one. In the latter case H must supply Z there, and Jᵢ must give h that very fresh slot as its type argument. In the former case Jᵢ must give h the closed type V by testing (38). This accounts also for a type slot after some term slots.
+
+Write L(Z,f,g,b) for the vector of term operands at zᵢ in H. Write F(s,Z,d), R(s,Z,d), B(s,Z,d) for the three term arguments given to h in Jᵢ on the slots with term vector d, substituting H,y₀ for h,y after seeing these arguments. Use Z=V only if Δ has no type slot, and otherwise arbitrary Z. In this notation (40) gives
+
+    L(Z, F(s,Z,d), R(s,Z,d), B(s,Z,d)) = d.                        (41)
+
+Put ρ=r[Y] H and d(a)=L(V,id,ρ,a). Evaluating I(Q a) and then setting h=H,y=y₀, the slots supplied to Q a become z by (40). Comparing at the exposed h **before** specializing h gives
+
+    (F,R,B)(Q a,V,d(a)) = (id,ρ,a).                                (42)
+
+All equalities are at independent Y,z. In particular some component dⱼ(a) depends on a, since Q a[Y] z has head zᵢ with precisely these term operands and its type operands are fixed.
+
+### No hidden slot
+
+If Δ has no type slot, take such a j. In the j-th component of (41) separate the inputs (s,d) across F,R,B. Fact 1 says the answer is exactly the j-th field from one copy. It cannot be from F. Specialize that copy to (Q a,d(a)) and the others to (Q 0_V,d(0_V)). By (42) the output would be dⱼ(0_V), contradicting the choice of j. The same argument excludes R. Holding F and R fixed at the empty case now gives
+
+    dⱼ(B(s,V,d)) = dⱼ^{in},
+
+where the right side means the supplied j-th field of the arbitrary vector d. In B(Q a,V,d(a))=a give Q and each field its own a. The result must be the copy in field j by applying dⱼ and using its dependence on a. Close the others at 0_V. This makes dⱼ:G(V)→type(field j) an isomorphism, in the context Y,z. By fact 2 that field alone is larger than V.
+
+### One hidden slot
+
+Let Z denote this slot. Set s₀=Q 0_V and at arbitrary f:Z→V put
+
+    d*(f) = L(Z,f,ρ ∘ f,0_Z).
+
+By (42), F(s₀,Z,d*(f)) becomes id at Z=V,f=id. Fact 3 makes it f already. Give independent copies of f to both occurrences in every field d* of this identity. By fact 1 a single copy is returned. A copy through ρ ∘ f is impossible by fact 4 at Z=V. Thus the copy is the first map in one field j.
+
+Write D(Z,Y) for its type. In particular Z→V retracts through D(Z,Y), allowing Y,z and an arbitrary default f₀:Z→V for the other copies. Such a default exists since V has a closed point. Now specialize Z=V and choose default id. Let d⁰=d(0_V), let d⁰[j:=w] replace field j by w, and put
+
+    L₀(f)=Lⱼ(V,f,ρ,0_V)                   π(w)=F(s₀,V,d⁰[j:=w]).
+
+The separated identity says π(L₀(f))=f for free f:V→V. In (41) at s₀,V,d⁰[j:=w] separate the w inputs across F,R,B. The selected copy cannot be from R or B. Otherwise D(V,Y) and hence V→V would retract through V→Y or G(V). For the latter exclusion close Y at the identity type and each z at a constant. Thus the copy is from F. Set the two others to d⁰ⱼ. By (42) this gives L₀(π(w))=w.
+
+Consequently |D(V,Y)|=|V→V|=2|V|+1 by fact 2. Each free occurrence of Z adds |V|−1 nodes when replaced by V. Two occurrences would mean exactly three written nodes and D(Z,Y)=Z→Z. More occurrences already exceed 2|V|+1 since V=W(U). At **fresh** Z the retraction of Z→V through Z→Z is impossible. At x:Z and fresh V arguments the result is a fresh atom distinct from Z. A decoder on a formal Z→Z could never start there to yield the required free function head. Hence the written field has at least |V|+2 nodes. The surrounding ∀Y, its term argument and result, the inner ∀Z and the arrow and result at this field add at least six. This proves (39).
+
+### Sharpness and the other field
+
+**The hidden case costs at least |V|+18.** In this case (41) and (42) also hold at Z=V. Apply the no-hidden-slot argument to them there. At a field k whose dₖ(a) varies with a we obtain |Dₖ(V,Y)|=|G(V)|=|V|+8. It is a different field from j, whose size at V is 2|V|+1. Indeed |V|≥9 because a closed inhabited U has size at least four. With two free occurrences of Z the size at V would already be at least 2|V|+1. Thus |Dₖ(Z,Y)|≥9. This adds ten nodes including its arrow.
+
+Both bounds are attained.
+
+* Take S=G(V), I a=m(a). Take P t=t[G(V)] (ΛZ.λf g b.G(f) b) 0_V. Then P(I a)=a on a free packet. This also proves the required fixed-output equation.
+* For the hidden case take S=∀Y.(∀Z.(Z→V)→G(Z)→Y)→Y. For I s[Y] h y call s[Y] on the handler ΛZ.λf b.h[Z] f ((r[Y] h) ∘ f) b. For P t[Y] z call t[Y] on ΛZ.λf g b.z[Z] f b and the default z[O] (λo.o[V]) 0_O. Then P I returns each z on all its own open inputs, and I(P(m(a)))=m(a). This S has |V|+18 nodes.
+
+### Consequence and limit for the two returns
+
+In (26) take any A,k. Writing m_a as m(a) with r=R, the map
+
+    T_{A,k}(m) = E[V] n(A,k) m e
+
+has a left inverse on **all** m. At u:U call d u[M(V)] with the handler ΛX.λn m j.ΛY.λh y.m[Y] (pull(h,p ∘ j)) y. Call this inverse Dₘ. Then Dₘ(T_{A,k}(m))=m by (19) and p ∘ e=id_V. In particular a re-embedding of the first form (27) cannot simply take B(s,A,k)=T_{A,k}(b(s,A,k)). Indeed fix A at the identity type and k at the constant point. The proposed section gives maps P₀ ∘ T_{A,k} and b(−,A,k) satisfying both conditions of (39). The second condition follows by applying Dₘ to B(Q a,A,k)=T_{A,k}(m(a)).
+
+There is a more general obstruction. Suppose at even **one** fixed closed A,k the section B(s,A,k) is built by a fixed term from b(s):M(V) and finitely many other closed-type inputs wᵢ(s). Suppose b(Q a)=m(a) and all wᵢ(Q a) are independent of a. Here Q a=P(C a). Arbitrary binders internal to each input may be abstracted as part of its type. Give the inputs independent copies of s in P₀(B(s,A,k))=s. Fact 1 gives one selected input. It cannot be any wᵢ, by setting the selected copy to Q a. Freeze all other copies at Q 0_V. This gives a left inverse of b on free s and b(Q a)=m(a), exactly the forbidden (39) when S is smaller than V. In (37) the extra field **does** carry the payload. This explains why it avoids the obstruction.
+
+For arbitrary P,I fixing (26), composing them with this encoding and decoding need only give the identity on m(a). In particular P₀ ∘ T_{A,k} ∘ Dₘ ∘ B(−,A,k) fixes Q a in the first form. It need not be the identity on free s by the equations used here. A projection could use other parts of B in its identity test, even when their effect is hidden on Q a. This distinction is required for (39).
+
+### Checks on the method bound
+
+[method.py](../experiments/overnight-return-r2/method.py) checks both upper bounds on a concrete V with **free** r and free packet. At V=W³(I), with I the identity type, the node counts for V, G(V), the hidden construction and M(V) are respectively 19, 27, 37 and 43. Neither smaller projection fixes an arbitrary free method. The script also checks I≤G(V), in contrast to fact 4 for V→V.
+
+**Change only the first map.** Let v₀ be a closed point. For the recursive argument take λ_:V.seed(h), with seed as in (20). If the first map is constant v₀, the following 15-node type suffices.
+
+    S=∀Y.(∀Z.G(Z)→Y)→Y
+    P m[Y] z = m[Y] (ΛZ.λf g b.z[Z] b) (z[O] 0_O)
+    I s[Y] h y = s[Y] (ΛZ.λb.h[Z] (λ_:Z.v₀) (λ_:Z.seed(h)) b).
+
+Here P I=id on free s. The composite I P fixes the changed method on every free packet. Switching back to id_V while leaving the same recursive argument breaks the equation. The constant also fails the generic conclusion in fact 3. Running `python3.12 -B experiments/overnight-return-r2/method.py` gave 12 comparisons and 99 cached contractions with the previous limits. These controls do not assume an open recursion solution at W³(I).
