@@ -12,14 +12,12 @@ HERE = Path(__file__).resolve().parent
 VERSION = "4.33.1"
 
 
-def inputs():
-    modules = {}
-    closure = {}
-    for line in (HERE / "sources.sha256").read_text().splitlines():
+def read_manifest(folder, root, modules, closure):
+    for line in (folder / "sources.sha256").read_text().splitlines():
         digest, filename = line.split()
         if not re.fullmatch(r"[A-Z][A-Za-z0-9]*\.lean", filename):
             raise ValueError(filename)
-        data = (HERE / filename).read_bytes()
+        data = (folder / filename).read_bytes()
         if sha256(data).hexdigest() != digest:
             raise ValueError("SHA-256 mismatch for " + filename)
         name = filename[:-5]
@@ -31,17 +29,24 @@ def inputs():
             raise ValueError("Inspect declaration in " + name)
         modules[name] = data
         closure[name] = {name}.union(*(closure[d] for d in dependencies))
-    if list(modules)[-1] != "Audit" or (HERE / "lean-toolchain").read_text().strip() != "v" + VERSION:
-        raise ValueError("Expected the pinned toolchain and Audit as root")
-    if closure["Audit"] != modules.keys():
-        raise ValueError("Audit must import every module, directly or transitively")
+    if not modules or list(modules)[-1] != root or closure[root] != modules.keys():
+        raise ValueError(root + " must be last and import every preceding module")
+
+
+def inputs(guide=False):
+    if (HERE / "lean-toolchain").read_text().strip() != "v" + VERSION:
+        raise ValueError("Expected the pinned toolchain")
+    modules, closure = {}, {}
+    read_manifest(HERE, "Audit", modules, closure)
+    if guide:
+        read_manifest(HERE / "guide", "GuideAudit", modules, closure)
     return modules
 
 
-def audit(report, specifications):
+def audit(report, specifications, name="Audit"):
     rows = [s for s in report.splitlines() if s.startswith("'") and "axioms" in s]
     if not rows or rows != specifications.splitlines():
-        raise ValueError("Exact axiom audit failed. See Audit.log")
+        raise ValueError(f"Exact axiom audit failed. See {name}.log")
     for line in rows:
         if line.endswith("does not depend on any axioms"):
             continue
@@ -54,8 +59,9 @@ def audit(report, specifications):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hashes", action="store_true", help="check source files and stop")
+    parser.add_argument("--guide", action="store_true", help="also check the four earlier type families")
     args = parser.parse_args()
-    modules = inputs()
+    modules = inputs(args.guide)
     print(len(modules), "module hashes matched", flush=True)
     if args.hashes:
         return
@@ -78,15 +84,20 @@ def main():
         with log.open("w") as out:
             cmd = [lean, "-j1", "-DwarningAsError=true", "-o", name + ".olean", name + ".lean"]
             subprocess.run(cmd, cwd=work, stdout=out, stderr=subprocess.STDOUT, check=True, timeout=180)
-    report = (work / "Audit.log").read_text()
-    print(report, end="")
-    audit(report, (HERE / "axioms.txt").read_text())
-    cmd = [bin_dir / "leanchecker", "--fresh", "-v", "Audit"]
+    checks = {"Audit": HERE}
+    if args.guide:
+        checks["GuideAudit"] = HERE / "guide"
+    for name, folder in checks.items():
+        report = (work / f"{name}.log").read_text()
+        print(report, end="")
+        audit(report, (folder / "axioms.txt").read_text(), name)
+    root = next(reversed(checks))
+    cmd = [bin_dir / "leanchecker", "--fresh", "-v", root]
     with (work / "kernel.log").open("w") as out:
         subprocess.run(cmd, cwd=work, stdout=out, stderr=subprocess.STDOUT, check=True, timeout=900)
-    if "replaying Audit with --fresh" not in (work / "kernel.log").read_text().splitlines():
+    if f"replaying {root} with --fresh" not in (work / "kernel.log").read_text().splitlines():
         raise ValueError("No fresh kernel replay")
-    print("PASS. Audit and its imports replayed in a fresh kernel.")
+    print(f"PASS. {root} and its imports replayed in a fresh kernel.")
 
 
 if __name__ == "__main__":

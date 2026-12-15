@@ -562,6 +562,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
   - Owner: 17-AV
   - Next: Compare the reviewed article and open theorem with the source before integration.
 
+- [A155: Test literal occurrences under a domain met by a binder](../research/approaches/A155.md) (active)
+  - Owner: 17-AV
+  - Next: Check the revised guide against the earlier examples and public proof.
+
 ## Claims
 
 - [C001: A successful box yields a proper self-retraction](../research/claims/C001.md) (established)
@@ -1099,6 +1103,10 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 - [C154: No open recovery of a continuation through its argument type](../research/claims/C154.md) (supported)
   - Owner: 17-AV
   - Next: Finish the independent reading of the complete article and verify the public proof, paper and links.
+
+- [C155: A binder meeting a domain containing S precludes recovery through S](../research/claims/C155.md) (supported)
+  - Owner: 17-AV
+  - Next: Verify the guide and distinguish closed recovery from the full law for each body.
 
 ## Experiments
 

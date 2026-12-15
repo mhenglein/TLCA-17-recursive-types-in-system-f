@@ -6152,6 +6152,46 @@
       "reviews": [
         "reviews/word-transfer.md"
       ]
+    },
+    {
+      "id": "A155",
+      "title": "Test literal occurrences under a domain met by a binder",
+      "status": "active",
+      "path": "research/approaches/A155.md",
+      "owner": "17-AV",
+      "next_step": "Check the revised guide against the earlier examples and public proof.",
+      "depends_on": [
+        "A154"
+      ],
+      "evidence": [
+        "proof/guide/Subformula.lean",
+        "results/owned-child.md"
+      ],
+      "reviews": [
+        "reviews/owned-child.md"
+      ]
+    },
+    {
+      "id": "C155",
+      "title": "A binder meeting a domain containing S precludes recovery through S",
+      "status": "supported",
+      "path": "research/claims/C155.md",
+      "owner": "17-AV",
+      "next_step": "Verify the guide and distinguish closed recovery from the full law for each body.",
+      "depends_on": [
+        "A155",
+        "C154"
+      ],
+      "evidence": [
+        "proof/guide/Subformula.lean",
+        "proof/guide/GuideAudit.lean",
+        "proof/guide/axioms.txt",
+        "proof/guide/sources.sha256",
+        "results/owned-child.md"
+      ],
+      "reviews": [
+        "reviews/owned-child.md"
+      ]
     }
   ]
 }

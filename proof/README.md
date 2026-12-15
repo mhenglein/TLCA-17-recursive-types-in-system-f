@@ -10,6 +10,8 @@ python3.12 -B verify.py
 
 No Lake project, Git checkout, Mathlib or network access is needed with that toolchain installed. Compilation uses one thread and treats warnings as errors. The checker writes all outputs to a new temporary directory, compares [40 module hashes](sources.sha256) and [85 exact axiom lists](axioms.txt), and runs `leanchecker --fresh -v Audit`. Inspect the printed hypotheses in `Audit.log`. A check with `--hashes` alone skips Lean.
 
+For the four earlier H, F, N and D tests, run `python3.12 -B verify.py --guide`. This includes the core plus [Subformula](guide/Subformula.lean) and [GuideAudit](guide/GuideAudit.lean). The [two extra hashes](guide/sources.sha256) and [14 additional axiom lists](guide/axioms.txt) are separate. A single fresh replay from GuideAudit covers both sets. The supplementary result concerns closed maps and closed types with a free input.
+
 ## Read the statement first
 
 * [Printed.lean](Printed.lean#L9-L27) spells out `TLCA17.transfer` and `TLCA17.noMendler`. In the second statement, `var 0` is the free constructor input and `var 1` the step. The fresh result type independently has type index zero. The recursor and constructor precede these three variables. [RuleTyping.lean](RuleTyping.lean#L20-L46) checks both endpoints.
