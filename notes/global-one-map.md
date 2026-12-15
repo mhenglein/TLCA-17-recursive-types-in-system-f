@@ -14,13 +14,16 @@ Here X,Y are fresh and distinct, j:X→T and s:∀Z.(Z→T)→Y are free.
 The handler must get back the same type and map. Equation (1) is also
 necessary. The split in the [previous test](global-feedback.md#a-uniform-test-using-the-identity)
 is needed only on constructor outputs. Whether such c,d exist is open.
-This argument concerns the recursor presentation. It does not assume
-that translating nested types preserves the signs of free parameters.
+This is an equivalence of existence for the recursor presentation.
+The construction below uses the same T,c,d for every body and builds
+a new carrier V for each body. It needs no variance assumption on the
+free parameters of a translated nested type.
 
 ## Necessity
 
-G is positive by two domain crossings. Full recursion at μX.G(X)
-gives a constructor e:G(T)→T and a decoder d with d(e g) = g.
+G is [positive](../sources/icfp99.md#what-must-a-definition-supply)
+by two domain crossings. Full recursion at μX.G(X) gives a
+constructor e:G(T)→T and a decoder d with d(e g) = g.
 Use d = recursor[G(T)] step with
 
     ΛX.λj r q.ΛY.λs.q[Y] (ΛZ.λf:Z→X.s[Z] (j ∘ f)).
@@ -63,8 +66,9 @@ uses a fresh X.
 
 ## Sufficiency
 
-Let Φ(Z) be the recursively translated body, an arbitrary System F
-type with parameters. Define in this order, with fresh binders,
+First finish translating every inner fixed point. Let Φ(Z) be the
+resulting System F body, with its parameters. Keep Φ fixed while
+choosing M. Define in this order, with fresh binders,
 
     I(Y)    = ∀Z.(Z→Y)→Φ(Z)→Y
     S       = ∀Y.I(Y)→Y
@@ -106,8 +110,8 @@ full equation on free p,k,Y. The first projection of C p is never
 needed in this reduction.
 
 Translate μZ.σ by V with Φ the translation of σ, leaving the System F
-fragment intact. The recursion is on proper source subtypes. No operation
-analyzes Φ or needs its action on maps. Substitution into Φ commutes
+fragment intact. Each recursive translation takes a proper subexpression.
+No operation analyzes Φ or needs its action on maps. Substitution into Φ commutes
 with the displayed templates up to renaming, including inside M since it
 is inserted raw and T,c,d are closed. This gives type substitution by
 structural induction, including when an outer variable occurs under μ.
