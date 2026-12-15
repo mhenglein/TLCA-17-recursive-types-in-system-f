@@ -72,6 +72,75 @@ different first-leaf positions. The marked term converts to 2. Conversion
 to 1 is impossible. This checks the selector and the independent lookup.
 It does not posit a complete retraction with this term.
 
+## Type both comparisons on that lift
+
+[**fromEquation**](../experiments/colour-occurrence/EveryPass.md) has
+the following premises for arbitrary finite System F types `U,V`.
+
+* `V.ok 0`.
+* Closed typings `e : U → V` and `d : V → U`.
+* Raw open `d (e x) =βη x` at variable 0.
+
+The conclusion is a `Matched` tree. At every head a single numbered pass
+and [**SamePass**](../experiments/colour-occurrence/Both.md) witness
+supply the split key, source address, marked deck, history and log **before**
+the universal quantifier over comparisons. Every actual child pick takes
+its marked argument from that deck. The same statement starts afresh at
+each child. The statement is conditional on open inversion. It does not
+infer such maps at a particular carrier from an unproved recursion claim.
+
+* [Plans](../experiments/colour-occurrence/Plan.md) choose a starting
+  pass for the shortened comparison, or all prior passes for the binder
+  comparison. The graph uses only slots free in each written domain
+  at birth. It includes discarded gates and isolated choices. For any
+  retained seed, [samePart](../experiments/colour-occurrence/BridgeBits.md)
+  proves that the indicator for paths in this graph equals the lead's
+  `Shadow.part`. The theorem also works for every assignment constant
+  on these edges.
+* [Stock](../experiments/colour-occurrence/Stock.md) and
+  [CutDates](../experiments/colour-occurrence/CutDates.md) derive the
+  age bounds at a cut from the raw root and each selected child. All
+  actual fields of closures and saved operands are covered. In particular
+  an older reception contains only strictly earlier choices. Any reception
+  predating a shortened comparison has no varied name even under arrows,
+  private quantifiers or other receptions.
+* [Expand](../experiments/colour-occurrence/Expand.md) expands an old
+  reception by changing the colour **before** entering its payload.
+  At the cut [cutLinks](../experiments/colour-occurrence/Slots.md)
+  proves agreement at each free written slot in either orientation.
+  An old instance is always inert for a later transfer. A post-cut
+  reception changes just a bare fresh bit. A compound is copied in full.
+  The binder comparison keeps internal binder bits, old copies and the
+  bits of any fresh names inside the compound.
+* [Checking](../experiments/colour-occurrence/Checking.md) builds the
+  initial coloured typing from the actual `W`, birth history and old
+  fields. Code retains its `Has` derivation and the labelled value of
+  each captured use. A written binder accepts a bare fresh name only
+  at its own colour. [Tint](../experiments/colour-occurrence/Tint.md)
+  proves substitution and weakening through arbitrary nested quantifiers.
+  [Reduction](../experiments/colour-occurrence/Reduction.md) preserves
+  the typing through both β steps, matching conversions and cancellation.
+  The conversion at a compound is the identity. A matched pair at a
+  fresh atom cancels because the same choice controls both operations.
+* [Receive](../experiments/colour-occurrence/Receive.md) and
+  [Preserve](../experiments/colour-occurrence/Preserve.md) carry the
+  typing over the common pass. Every child reverses endpoints, records its
+  parent's demand and inherits its bit even when it has no free slot.
+  Copies of old gates keep their prior path. The gate's line of ancestry
+  and all supplied operands are checked in the common log.
+  [Path](../experiments/colour-occurrence/Path.md) proves that the entire
+  winning declaration and its colour use only information already at the cut.
+  The future assignment comes from `propagate` on the actual run. Extending
+  the history never changes that recorded declaration.
+
+[Controls](../experiments/colour-occurrence/BridgeBits.md) check a hidden
+choice under a private ∀, a compound containing both a transmitted fresh
+name and that older operand, and a bare name crossing twice. Dropping the
+age bound really can invalidate the omitted-slot equality. Giving a
+choice before cutoff 3 the later exterior name 4 when varying names from
+2 gives unequal copies. The age theorem excludes this assignment from the
+actual execution.
+
 ## Recheck
 
 From the checkout root, run
@@ -88,11 +157,10 @@ outside `propext`, `Classical.choice`, `Quot.sound`. It uses main
 from [4c3ac75](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/4c3ac757e4304b1c7bbaac51e7d38a501d714c2b) and
 [1ec5126](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/1ec51261c6d98ffa46577dc1bcd9deb24e4c0aa1). These are draft
 dependencies. The latter adapts the [0862f03](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/0862f0336386f347ae9c5d20019e35d0d2b99fb5)
-selector to the numbered packet. The two combined inputs have pinned SHA-256
-hashes. If those Git objects are absent the driver needs GitHub CLI read
+selector to the numbered packet. [c0d5ca9](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/c0d5ca9db0ef96788f09dfc5ae250a8a9170693b)
+supplies the birth graph and extension theorem. [d6e3fb3](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/d6e3fb383c47ae374f6f88163633b0169b9b962b)
+supplies the route and component definitions. The four combined inputs
+have pinned SHA-256 hashes. If those Git objects are absent the driver needs GitHub CLI read
 access. No changes to the formal library or its imports are needed.
 
-**Checkpoint.** Scoped Lean test through `Control` passed. Reconstructing the
-two colour interpretations with the older assignments inside private operands
-is the next test. Neither parity deduction is assumed. No global replay,
-independent review, integration or publication claim.
+**Checkpoint.** Local Lean checks through `BridgeBits` passed. The next check is to retain a single cut’s labels across several child passes and read off the exact transfer lists. No global replay, independent review, integration or publication claim.

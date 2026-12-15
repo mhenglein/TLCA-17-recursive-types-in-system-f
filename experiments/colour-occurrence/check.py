@@ -15,14 +15,18 @@ F = ROOT / "formal"
 MAIN = "8d16281293f59523da3f0012b9b4bb73c59ddb6a"
 NUMBERED = "4c3ac757e4304b1c7bbaac51e7d38a501d714c2b"
 CHOOSE = "1ec51261c6d98ffa46577dc1bcd9deb24e4c0aa1"
+FOREST = "c0d5ca9db0ef96788f09dfc5ae250a8a9170693b"
+ROUTES = "d6e3fb383c47ae374f6f88163633b0169b9b962b"
 PROJECT = "mhenglein/TLCA-17-recursive-types-in-system-f"
 LEAN = F / "lean-toolchain"
 PINS = {
     "BaseA": "454f6887008c0ce7d8f069a818f961652f50c12becfbaad61550c004bccdcc34",
     "BaseB": "9705c6e8e01eb1fb3ca013c9bcf0e6c2555ceea22fbc3a77714d56a278a07d14",
+    "BaseC": "792946b6f2394620c77d7ba6086f9bcbdee60b5811b2593297d34ee7e7b91e6c",
+    "BaseD": "07cd6772bf6d216113e1b848ffddb66c5132f4b0437e19cc818cce86aa068e69",
 }
 STAGES = """
-Use Mark Steps Aperture Trip Locate Track Winner Child Control
+Use Mark Steps Aperture Trip Locate Track Winner Child Control Tint Expand Slots Stock CutDates Checking Reduction Receive Preserve Plan Path Both EveryPass BridgeBits
 """.split()
 AXIOMS = """
 Trip.history
@@ -36,6 +40,22 @@ Picked.keeps
 Control.sameTag
 Control.later
 Control.wrongCopy
+taggedRead
+cutLinks
+Dated.child
+initial
+localStep
+turnStep
+openStep
+Trip.preserve
+closedComponent
+sameView
+both
+fromEquation
+samePart
+Control.hidden
+Control.impossibleAge
+Control.keepCompound
 """.split()
 
 
@@ -67,6 +87,10 @@ def mainline(name: str, *lines: int) -> str:
 
 def av(name: str, *lines: int) -> str:
     rev = CHOOSE if name == "Choose" else NUMBERED
+    if name in {"Origin", "Sides", "Forest"}:
+        rev = FOREST
+    if name in {"Routes", "Components"}:
+        rev = ROUTES
     return part(extract(source(rev, f"experiments/trace-replay-117/cert/{name}.md")), *lines)
 
 
@@ -85,7 +109,15 @@ def bases() -> dict[str, str]:
     b = "import BaseA\n" + combine(
         av("SupportSplit"), av("Closure"), av("Tied", 1, 79), av("Numbered"),
         av("NumberedTree", 1, 82), av("NumberedTree", 112, 143), av("Choose", 1, 333))
-    return {"BaseA": a, "BaseB": b}
+    # Use the historical graph and colour extension, excluding stack parity.
+    c = "import BaseB\n" + combine(
+        "open F17\n", av("Origin", 4, 29), "end Cut17\n", av("Sides", 3, 13),
+        "end Cut17.Numbered\n", av("Forest", 2, 324), av("Forest", 330, 387),
+        "end Cut17.Numbered\n")
+    # Literal list order and the universal component definition.
+    d = "import BaseC\n" + combine(
+        av("Routes", 2, 9), av("Components", 4, 18), "end Cut17.Numbered.Shadow\n")
+    return {"BaseA": a, "BaseB": b, "BaseC": c, "BaseD": d}
 
 
 def main() -> None:
