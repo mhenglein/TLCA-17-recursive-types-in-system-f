@@ -220,8 +220,8 @@ predicate, then force that situation if the left side were to fail.
 Write [keys] for the union of the private points of those keys.
 Inclusion between such unions is exactly inclusion of key sets.
 Use distinct keys throughout, with only countably many names needed.
-For each binary stream i form a candidate Dᵢ with these members for
-n in ℕ, plus the messages specified below.
+For each binary stream i let Dᵢ consist exactly of the following
+graphs for n in ℕ, the nine points and the messages specified below.
 
     ⊥,  Lₙ = [base,l,leftₙ],  Rₙ = [base,r,rightₙ]
     Cₗ = [base,l,capL,all leftₙ],   Cᵣ = [base,r,capR,all rightₙ]
@@ -294,6 +294,8 @@ forces j = i and test(H(fᵢ,gᵢ,k)). Expanding this test gives
     t ∈ gᵢ(eᵢ [t])    for each t in F, where
     eᵢ y = k[⊥] (λ_.M(fᵢ,gᵢ,v_y)) = k[⊥] (λ_.v_(fᵢ y)).
 
+The abstraction defining eᵢ is a closed graph by the finite support
+rules above. It uses only application, abstraction and fixed graphs.
 For y in Dᵢ, v_y passes V(Dᵢ), so M transports it to V(A) and k at ⊥
 gives eᵢ y in A. These simultaneous maps contradict the preceding
 argument. Thus choose i with L(k,zᵢ) passing. Since L(k,⊥) = ⊥,
