@@ -6109,14 +6109,16 @@
       "status": "active",
       "path": "research/approaches/A154.md",
       "owner": "17-AV",
-      "next_step": "Audit the end-to-end word argument against the source before any publication decision.",
+      "next_step": "Compare the reviewed article and open theorem with the source before integration.",
       "depends_on": [
         "A001"
       ],
       "evidence": [
         "notes/direct-word-proof.md",
         "notes/trace-replay-117.md",
-        "results/word-transfer.md"
+        "results/word-transfer.md",
+        "paper/word-transfer.tex",
+        "output/pdf/word-transfer.pdf"
       ],
       "reviews": [
         "reviews/word-transfer.md"
@@ -6128,19 +6130,23 @@
       "status": "supported",
       "path": "research/claims/C154.md",
       "owner": "17-AV",
-      "next_step": "Resolve independent reading objections and compare the exact result with the source convention.",
+      "next_step": "Finish the independent reading of the complete article and verify the public proof, paper and links.",
       "depends_on": [
         "A154"
       ],
       "evidence": [
-        "notes/direct-word-proof.md",
+        "paper/word-transfer.tex",
+        "output/pdf/word-transfer.pdf",
         "sources/word-transfer.md",
-        "experiments/trace-replay-117/standalone/Printed.md",
-        "experiments/trace-replay-117/standalone/OpenTarget.md",
-        "experiments/trace-replay-117/standalone/RuleTyping.md",
-        "experiments/trace-replay-117/standalone/assemble.py",
-        "experiments/trace-replay-117/standalone/Audit.md",
-        "experiments/trace-replay-117/standalone/axioms.txt",
+        "proof/Printed.lean",
+        "proof/OpenTarget.lean",
+        "proof/RuleTyping.lean",
+        "proof/Shadow.lean",
+        "proof/Descent.lean",
+        "proof/verify.py",
+        "proof/Audit.lean",
+        "proof/axioms.txt",
+        "proof/sources.sha256",
         "results/word-transfer.md"
       ],
       "reviews": [

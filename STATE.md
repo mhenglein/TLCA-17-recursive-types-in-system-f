@@ -9,9 +9,9 @@
 
 ## Current review
 
-15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117). 17-AV owns [A154](research/approaches/A154.md) and [C154](research/claims/C154.md). The [direct proof](notes/direct-word-proof.md) rules out Z(S) = ∀A.(S→A)→A retracting into S at any finite System F type, even with extra common parameters. Two domain crossings give [positivity](sources/word-transfer.md). The reader P alone still has a separate full recursion question.
+15 December 2026 · [Issue 117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117). 17-AV owns [A154](research/approaches/A154.md) and [C154](research/claims/C154.md). The [direct proof](output/pdf/word-transfer.pdf) rules out Z(S) = ∀A.(S→A)→A retracting into S at any finite System F type, even with extra common parameters. Two domain crossings give [positivity](sources/word-transfer.md). The reader P alone still has a separate full recursion question.
 
-The [standalone Lean test](experiments/trace-replay-117/standalone/README.md) now goes from both map typings and raw open βη conversion to the contradiction. It follows one stack through every child. It bypasses the historical chain premise. [Verification](results/word-transfer.md) · [Independent readings and remaining scope](reviews/word-transfer.md). The [cut proof](notes/global-column-cuts.md), [reconstruction](notes/global-frontier-review.md) and [local checks](notes/global-local-views.md) are earlier work. Respect existing path ownership.
+The [standalone Lean proof](proof/README.md) now goes from both map typings and raw open βη conversion to the contradiction. It follows one stack through every child. It bypasses the historical chain premise. [Verification](results/word-transfer.md) · [Independent readings and remaining scope](reviews/word-transfer.md). The [cut proof](notes/global-column-cuts.md), [reconstruction](notes/global-frontier-review.md) and [local checks](notes/global-local-views.md) are earlier work. Respect existing path ownership.
 
 ## Global routes & load-bearing bottlenecks
 

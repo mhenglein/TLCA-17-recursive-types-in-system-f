@@ -560,7 +560,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [A154: Track the same argument through a copied polymorphic value](../research/approaches/A154.md) (active)
   - Owner: 17-AV
-  - Next: Audit the end-to-end word argument against the source before any publication decision.
+  - Next: Compare the reviewed article and open theorem with the source before integration.
 
 ## Claims
 
@@ -1098,7 +1098,7 @@ Status describes recorded evidence, not an automated judgment of scientific trut
 
 - [C154: No open recovery of a continuation through its argument type](../research/claims/C154.md) (supported)
   - Owner: 17-AV
-  - Next: Resolve independent reading objections and compare the exact result with the source convention.
+  - Next: Finish the independent reading of the complete article and verify the public proof, paper and links.
 
 ## Experiments
 

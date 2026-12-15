@@ -46,3 +46,11 @@ The log digest identifies the run above. The source and exact dependency checks 
 * [Historical package](../experiments/trace-replay-117/README.md) retains the initial conditional argument and its inputs. Its attachment and earlier paper are records of review, not the current proof.
 
 The [issue record](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117) gives the verified GitHub revisions and later integration state. No result here depends on a finite search bound.
+
+## Article and proof sources
+
+The [proof revision](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/3c7a76bc3d51a38e2263021545618c7106e53242) was checked against a new single-branch GitHub clone. The whole `proof/` directory matched the isolated tested copy. All 2,197 GitHub blob IDs matched. The [separate check](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7749168056) records the distinction between repository reproduction and fresh kernel replay.
+
+[LaTeX](../paper/word-transfer.tex) · [PDF](../output/pdf/word-transfer.pdf) · [Build commands](../README.md#build-the-working-paper). The source is a standalone article. It includes the bibliography, all proofs and the linked Lean table. The earlier conditional PDF in the research packet is a historical review input.
+
+With Tectonic 0.17.0, one worker and the pinned epoch, a clean build produced 18 A4 pages with Latin Modern fonts. The original four-page argument is followed by the detailed proof. The 61 internal jumps resolved. All 24 repository file destinations matched their pinned public bytes. The 18 declaration links start on their intended definitions. Eleven other destinations returned HTTP 200. The [1999 DOI](https://doi.org/10.1145/317636.317789) redirected to ACM, which returned HTTP 403 here. [Crossref](https://api.crossref.org/works/10.1145/317636.317789) confirmed the authors, DOI and pages. The linked [manuscript](https://github.com/mietek/et-lang/blob/e43a5a8f8e4a242319d9dc3f3a62d19bbcb863cb/doc/pdf/splawski-1999.pdf) is accessible.
