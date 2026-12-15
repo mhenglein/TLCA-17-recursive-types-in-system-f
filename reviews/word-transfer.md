@@ -45,4 +45,4 @@ The following is the response for reassessment. The first opinion remains on rec
 
 ## Scope still separate
 
-The reference question restricted to strictly positive bodies, the reader recursor at an arbitrary carrier, and the stronger conditional interfaces of the original packet are outside C154. We retained the publication freeze and did not alter the approved question. No historical result was assumed merely because it was labelled complete.
+The reference question restricted to strictly positive bodies, the reader recursor at an arbitrary carrier, and the stronger conditional interfaces of the original packet are outside C154. The initial test respected the freeze. The [subsequent policy change](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/107#issuecomment-7749023409) permits publication. The approved question is unchanged. No historical result was assumed merely because it was labelled complete.

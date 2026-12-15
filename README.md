@@ -16,7 +16,7 @@ python3.12 -B experiments/trace-replay-117/standalone/assemble.py
 
 [Standalone sources and instructions](experiments/trace-replay-117/standalone/README.md) · [Finite contexts](experiments/trace-replay-117/standalone/OpenTarget.md) · [Axiom audit](experiments/trace-replay-117/standalone/axioms.txt) · [Discussion](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117)
 
-**Status.** The [current proof](notes/direct-word-proof.md) is a research note under review. The [earlier conditional draft](experiments/trace-replay-117/paper/TLCA17.pdf) predates the direct proof. Publication and the main Lean library remain frozen during exploration.
+**Status.** The [current proof](notes/direct-word-proof.md) is a research note under review. The [earlier conditional draft](experiments/trace-replay-117/paper/TLCA17.pdf) predates the direct proof. The [publication restriction has been lifted](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/107#issuecomment-7749023409).
 
 ## Earlier results and papers
 
