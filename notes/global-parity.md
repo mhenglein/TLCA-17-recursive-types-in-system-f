@@ -14,7 +14,9 @@ Only parts have been checked in Lean.
 ## Why this decides the general problem
 
 Write U ≤ V for finite closed System F types with e:U→V and d:V→U
-satisfying d(e p)=p by βη at a free p:U. Allow also o:∀X.X.
+satisfying d(e p)=p by βη at a fresh p:U absent from e and d.
+We allow the maps to use o:∀X.X. This covers any extra assumptions
+at closed types T by substituting o[T] for them.
 Take Z(T)=∀A.(T→A)→A. The two domain steps are positive under
 [Mendler's rule, pp. 26–28](https://nuprl-web.cs.cornell.edu/documents/Mendler/InductiveDefinition.pdf#page=40).
 For the type μX.Z(X), a definition at a finite carrier S supplies
@@ -24,7 +26,9 @@ a constructor e and the open equation
 
 Use B=Z(S) and the step
 `ΛX.λj:X→S.λr:X→B.λz:Z(X).ΛA.λf:S→A.z[A](λx:X.f(j x))`.
-Thus d=R[B] g gives Z(S) ≤ S by β and both η rules. Specialize any
+Then d=R[B] g gives Z(S) ≤ S. In fact d(e p) reduces by the law
+and β to `ΛA.λf:S→A.p[A](λx:S.f x)`. Two term η steps and one
+type η step give p, including on a variable. Specialize any
 extra free type parameters first to ∀X.X. This only needs the original
 System F fragment and this open instance. The strictly positive reader
 alone is a separate problem.
@@ -361,7 +365,15 @@ contractions and 20,000 steps per pass. Exhaustion is inconclusive.
   evaluator on the 18 [6f0fc5e inputs](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/6f0fc5eee2becfe4145c8df9087e90dc227a7442/experiments/overnight-return-r2/frontier_words.py)
   from controls, fixed and challenge. All 280 component tests and 204
   later lists passed. The counts include replays from different cuts.
-* [Exact Lean 4.33.1 input](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741029259)
+* [Lean 4.33.1 source test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741467016) using the
+  [existing specialization method](../formal/FrontierResearch/CarrierAmplification/Full.lean).
+  At every closed n, `Continuation.split` derives
+  `Embeds 0 (Z n) n c (decode n r)` from constructor and recursor
+  typing and `Algebra.Law n c r`. This uses the repository's raw
+  `Conv` with typing for the maps. Dependencies are propext,
+  Classical.choice and Quot.sound. The initial generic index for x
+  failed after specializing. Its annotation must be the lifted carrier.
+* [Exact Lean 4.33.1 gate input](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7741029259)
   via `lake env lean -j 1 --stdin` in formal/. For F17.Ty, BitGate.start
   checks initial compatibility for any history with uniform visible
   bits in either direction. BitGate.transport checks the entire written
