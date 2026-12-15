@@ -2,6 +2,8 @@
 
 15 December 2026 · 17-RETURN-R2 · [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7721729269) · draft ordinary argument based on c0528d5.
 
+**Open identity step.** [From raw open conversion to the contributing occurrence](#from-raw-open-conversion-to-the-contributing-occurrence) proves the head, exact mixed arity and selected leaf at every surviving argument. A scoped Lean test covers both η rules. Labelled gate replay and the full obstruction remain separate.
+
 **Current candidate.** [A syntactic argument against the full premise](#a-syntactic-argument-against-the-full-premise) proposes an obstruction for every finite carrier, using the group order of [17-ARBITRARY](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/b5e7f4dd3a402004fd724e2c9048f7ad7af813cd/notes/global-column-cuts.md) and a direct retyping of a single surviving argument. The [stress test of (67) and (68)](#stress-test-of-the-cut-and-height-steps) gives the exact scope of arbitrary cuts, a second proof of the later word and a one-pass restriction argument. It also handles [free carrier parameters](#finite-carriers-with-free-parameters) without changing the word. This is an ordinary draft for review. Earlier open and conditional conclusions below record the route to it.
 
 **Answer to the smaller-carrier test.** [Two meanings of projection](#two-meanings-of-projection) separates the questions. At W(U), an output-preserving idempotent through the strictly smaller U always follows from the full G law. Requiring a section on **every** open value of the smaller type changes the result. A [fixed 269-node carrier](#a-fixed-carrier-with-unbounded-minimum-size-for-proper-splits) has closed examples with both returns on a restricted input, with unbounded minimum sizes for such proper splits. These examples fail the full law. The unrestricted result for full solutions is conditional.
@@ -2341,4 +2343,127 @@ Python 3.12.5, one thread, fixed inputs, depth below 20, fewer than 1,000 head t
 
 The separate [η check](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7742525252) uses the repository's typing and conversion judgments. `R2Neutral.sameDeclaration` derives equality of the declaration and the type of the term, and raw conversion, from structural comparison data `Read`. Those data are the binder openings and matching neutral arguments in the ordinary induction above. Its combined input has SHA-256 `06243019fc56883c64eb8e2f88f519952f0e4282c0861231952ceaa636decad5` and uses `propext`, `Classical.choice` and `Quot.sound`. None formalizes the connection from raw System F to all those hypotheses.
 
-**Status.** The full claim remains an ordinary draft for independent review. I found no failure of (67) in the specified traversal or of (68) for finite carriers. An independent reconstruction should check the bridge from raw βη conversion to ordinary head arity and the contributing split occurrence. The frame lemma checks what happens given that arity. A failure of the bridge would affect both word tests.
+**Status.** The full claim remains an ordinary draft for independent review. I found no failure of (67) in the specified traversal or of (68) for finite carriers. An independent reconstruction should check the bridge from raw βη conversion to ordinary head arity and the contributing split occurrence. The frame lemma checks what happens given that arity. A failure of the bridge would affect both word tests. The [next section](#from-raw-open-conversion-to-the-contributing-occurrence) gives a direct proof and the checked inputs.
+
+## From raw open conversion to the contributing occurrence
+
+15 December 2026 · 17-RETURN-R2 · ordinary proof with a scoped Lean stdin check. This discharges the ordinary head and occurrence question at the end of the [cut audit](#stress-test-of-the-cut-and-height-steps). It replaces the use of guarded confluence and normalization for this step. The global obstruction remains a draft.
+
+### Statement and boundary
+
+Use [F17.Has and F17.Conv](../formal/FrontierResearch/SystemF.lean#L96-L126). The free term and type indices are independent. System F term equality below is raw βη, including both η rules. There is no typing requirement on intermediates in a conversion.
+
+Suppose Γ ⊢ m : T with n free type slots and m = f for a free term variable f. Pick j at least n and the length of Γ. Starting at j, allocate a new index at **each** successive → or ∀ along the result spine of T. Apply m to a fresh term variable at each arrow and to a literal fresh type variable at each universal. Substitute the latter in the remaining written type. Stop at the result variable. Use weak head β on this entire application, with no reductions in the pending arguments.
+
+**Head.** The run terminates at f with exactly one argument for each such step, in order, with every type operand the literal fresh variable, even at a vacuous binder. Each actual term argument on this **one** final stack converts to its corresponding fresh term variable. It has that variable's declared type. Repeat the statement at each such argument. All children share the parent's run.
+
+**Occurrence.** The following stronger reflection is useful for [(66)](#first-test-by-ordinary-substitution). Let x be a term *before* merging names. For any free type substitution τ, including impredicative compounds, and any map σ taking free term names to free term names, write x[τ,σ] for capture-avoiding simultaneous substitution.
+
+    Γ ⊢ x : T     x[τ,σ] = f
+    ⇒  ∃! i with x = i.  Moreover i occurs free, σ(i) = f and Γ(i) = T.    (69)
+
+The equalities x = i and x[τ,σ] = f use raw conversion. Γ(i) = T is syntactic type equality up to binder names. No injectivity or type agreement inside a fiber of σ is assumed. There is no extra typing premise on x[τ,σ]. In particular the identity merge proves Γ(f) = T in the head claim. Number the free occurrences separately before merging to get a unique contributing **leaf**, even when m repeats f or reduction copies a subterm.
+
+**Replay.** Let x = i be the marked answer and group its free names by any map ρ. Consider a second closure. Expand its saved environment by simultaneous substitution to get y. If the ordinary term erasure of y agrees up to pure βη with that of x[id,ρ], any head run ending at a reference returns ρ(i). This includes the reference of a completed FirstPass.Exec through public gates. It requires this starting correspondence and a run to a reference. The term-erased argument alone does not identify type operands.
+
+### Observing a neutral without assuming normalization
+
+Use the [finite observation model](../formal/FrontierResearch/Model.lean) and [two-environment interpretation](../formal/FrontierResearch/Tags/Meaning.lean). A value is a predicate on finite tokens, closed under weakening of observations. For a finite list D write H(D) for the observations entailed by D. Application tests a finite input and abstraction evaluates at the finite input of the token.
+
+    ap(F,x)(a)   iff  ∃ D, F(arr(D,a)) and every member of D is in x
+    abs(g)(a)    iff  g(H(dom a))(cod a)
+
+Both sorts of binder use abs and both applications use ap. Ignore term annotations. A type variable has its environment value and a compound type has the empty value. The only syntactic property needed here is that substituting inside a compound leaves it compound. The two β cases use the two substitution identities and finite dependence. Both η cases use weakening of the corresponding environment and abs(x ↦ ap(F,x)) = F for closed values. This is [soundness for raw conversion](../formal/FrontierResearch/Tags/Conversion.lean), including ill-typed detours.
+
+Extend the tokens with key(h,k) and see(i,a). Give both empty domain. Their codomains are key(h,k+1) and see(i+1,a). The finite dependence, closure and raw soundness proofs still go through unchanged. For any name h and list L of values, newest first, define
+
+    N(h,L)(ground)    = false
+    N(h,L)(key(g,k))  iff  g=h and k=length L
+    N(h,L)(see(i,a))  iff  a belongs to slot i of L (false out of range)
+    N(h,L)(arr(D,a))  iff  N(h,H(D)::L)(a).
+
+Then N(h,L) = abs(x ↦ N(h,x::L)). In the see case the index increment skips the newly prefixed value. After finitely many arr tokens a membership test needs at most one observation of the new value. This proves finite dependence and monotonicity in that argument. Closure follows by induction on entailment. In the arrow case domain coverage includes the old finite hull in the new one. Use monotonicity there and the induction hypothesis on codomains. Thus for any closed value x,
+
+    ap(N(h,L),x) = N(h,x::L).
+    N(h,L) = N(g,M)  ⇒  h=g and L=M.                                 (70)
+
+The first equality uses evaluation at a closed argument. For the second test key(h,length L), then every see(i,a). No N is empty. So already for two neutral spines raw equality forces the same head and total arity by assigning distinct N values to free heads. The two kinds of application use the same operation. Typing and fresh probes recover their sorts in the comparison here.
+
+A nonempty observation really forces a finite head computation. For a token a define the stacks it accepts. Every token accepts the empty stack. An arr(D,b) accepts a nonempty stack if its first argument realizes every token of D and its tail is accepted by b. The other tokens accept every stack. Type operands realize every token. A term closure realizes a when its machine stops on every stack accepted by a. This definition descends on the finite token, since the requested tokens and b are strictly smaller than arr(D,b). Equivalently test dom and cod at any nonempty stack, including for key and see. Entailment preserves realization by induction, with domain coverage reversing the input requirement.
+
+If the saved term environment realizes its assigned values, a code closure realizes every token in its interpretation. Induct on the code. A variable looks up the saved realizer. Either application uses its finite witnessing list and pushes its operand. At a matching term binder, the new argument realizes the hull of the domain by entailment. At a matching type binder there is no term obligation. An unmatched binder stops. Inducting next on closures starts this argument with references, which stop on every stack. In particular a variable value N(h,[]) applied to a stack of length k has key(h,k) by (70). Unwind the finitely many application witnesses along the stack to obtain stopping.
+
+Stopping need not mean reaching a reference. In the fully probed typed calculation the result is an atom. A λ or Λ with no matching next operation would violate typing. For the gated calculation [FirstPass.peel and advance](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7743072074) establish this same progress test before erasure. Thus there is a Hit. Each head step preserves the applied value by evaluation and substitution. Apply (70) at the reference. The head index is the required one and the final list of operand **values** equals the original one. Determinism of the tick function fixes the whole saved stack.
+
+### Why one marked name has the original type
+
+Here are the details that prevent circular use of the head claim. Prove (69) **without** first assuming that any copy has type T.
+
+Give old free type names the empty value and each old free term name i the value N(2σ(i),[]). Every type over the outside context, including every τ image, then has empty tag. Bound names use their own pushed values. By simultaneous substitution and raw soundness the value of x is N(2f,[]). Reserve distinct odd codes for freshly opened binders of both sorts.
+
+Use a more general comparison. The target is a head code h followed by a list S of bare, individually identifiable names. Their codes are unique among all current names, unlike the possibly merged head code. Suppose the typed term has value N(h,L) where L lists those bare values in reverse order. Recover a literal spine with the indicated operands, a term name of code h as head, and the original type. Obtain conversion to it.
+
+Count one node for every type variable, arrow and universal, independent of indices. Take bounds B for the sizes of declarations of all term names of code h and C for the sizes of declarations of all the term names in S. An empty class has bound zero. Use the measure
+
+    |current result type| + B + C.                                  (71)
+
+Expose just a weak head at the empty stack. The key observation proves stopping as above, and ordinary typing excludes a sort mismatch. The closure calculation reifies by simultaneous substitution. A lookup or push preserves the applied term, while a matched pop contracts one β step. Thus the exposed term retains its type and raw value. No evaluation of all arguments is needed.
+
+* At λa:A apply both values to a new name. Compare the body to the extended spine. Old names lift through the binder. Its new code is distinct from h. The result cost loses |A|+1 and C can grow by |A|. At ΛX open with a new type name. The result cost drops by one and the sizes of the old declarations do not change.
+* At a neutral, (70) matches the head and list. A type slot can only give a bare name of the right sort since a compound has empty tag. Proceed along the neutral prefix. Its current type has size at most B. Each type application uses just a variable and removes one universal. At an arrow application the operand has type of size strictly below B. Compare that operand to its bare target name, using head bound C and empty list bound zero. This strictly decreases (71). The recovered head is a term name, necessarily the indicated name by its unique code. This also rules out a type name in this position. The smaller comparisons need no prior equality of the two declarations being compared.
+* On return from λ the recovered body ends in application to precisely the new variable. The prefix is the lifted literal old spine. Invert typing, drop the unused assumption from the prefix and contract term η. On return from Λ the recovered body ends in application at the new X. Removing that type slot from the literal prefix recovers its old typing. Instantiation of the lifted universal at X followed by abstraction restores the universal, by capture-avoiding substitution. Now contract type η. Freshness holds on the **recovered prefix**. Hidden annotations of the unreduced term need not have been fresh.
+
+In the Lean test the induction produces [Read](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7742525252) on a typed term convertible to the starting term. The two return steps are exactly Read recovery. For S empty this proves the existence and declaration in (69). Two different answers would be separated by (70) under injective term codes. If i did not occur free, varying only its value would preserve the interpretation of x but change that of i. Hence the winning name occurs.
+
+### One stack at every depth
+
+For an ordinary open equality m = f the preceding proof gives Γ(f) = T. For the closed-map form (62) that declaration is already given. Interpret term references by even codes and exterior type names by distinct odd codes. At each Hit the saved head's declaration and stack typing force the order of operations. In the gated form, trace the reference through the saved environments using FirstPass.origin. Previously present references with the required number retain their declaration. All probes of this pass have larger numbers. No fresh introduction can therefore masquerade as this head.
+
+By (70) a type position must contain the actual fresh variable. It cannot contain any compound, an earlier variable or a different current probe. A term position has the fresh reference's value. Tracking this value and the declaration for the next head continues the induction. Descend on the size of the **written child** of the source type. The parent stack is fixed before any child is chosen. This gives [Visit and Recorded](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7744191455) from the two map typings and (62), with no Visit hypothesis.
+
+There are two further checks on this inference.
+
+1. To use (69) for a saved argument, run a second interpretation with all free type tags empty. The initial equality holds in this interpretation too. The same steps preserve the applied value. By (70) every chosen position has the required term value again in this interpretation. Any typed split x whose merge unpacks to that closure now meets the semantic premise of the proof of (69). This is Identifies. It works before assuming a raw answer for the child.
+2. Such statements must have actual typed inputs. Supply the probes in a context extended by one term and one type slot per operation, with unused slots padded. Reify the very same Hit. The applied starting and final expressions have the same type and are convertible by head β. The loose Apply relation permits arbitrary type operands. To strengthen it, evaluate both expressions with distinct values for **all** free names. The starting probes are literal. Equality with the required head on these probes and (70) force the final syntax at every type position to be exactly that variable. This is exactAfter. Typing inversion at every selected term position now gives an actual typed argument. Its type retains all constructors of the written child. The comparison with empty tags gives its raw answer and the equality of declarations. Repeat with that actual argument. In [Actual](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7744703124) each child comes from a Held proof at a position of the same final expression.
+
+The same deterministic Hit underlies the separate FirstPass.Recorded witness after erasure. This makes no claim of uniqueness of gate decorations.
+
+### Locating the contributing leaf and comparing replays
+
+Number variable leaves from zero in left-to-right order, counting even bound occurrences. With g = length Γ, give each leaf a row of g copies of the respective declarations. A free occurrence of i at leaf b receives k = i + g b, with the usual lifting inside binders. Leave bound indices alone. Typing is preserved since the row entry has the old type. The name map k ↦ k mod g restores the original term by induction through both binders. The free occurrence has i < g, so k determines its unique leaf b = k div g. If g is zero, a raw variable answer is impossible by the occurrence property. Thus a selected leaf always has g > 0.
+
+Apply (69) to this simultaneous split. The recovered copy occurs exactly once. By the head result the separately marked term actually returns that copy after probing. [select and actualLeaf](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7744883418) give this construction for any typed variable answer and at every node of Actual.
+
+Now erase all type syntax, including Λ and type application. Both type rules become literal equalities. Term β and η remain valid. Interpret the erased closure using N(i,[]) at reference i and retain only term arguments in the stack. The applied value is unchanged by every ordinary tick. A type step has no effect, a term pop uses ordinary evaluation, and a push only changes the presentation of the application. Reification gives the same value by the simultaneous substitution lemma for this erasure.
+
+If x answers i, the erasure of x[id,ρ] has value N(ρ(i),[]) by substitution. Thus at any replay as in the statement, (70) forces the final reference to be ρ(i). Gate jumps erase without a tick, so this applies to any completed FirstPass.Exec reaching a reference. In particular one can group occurrence numbers by region, identify all copies of an original variable, or leave all copies distinct. A second successful typing with the same marked erasure cannot select a different occurrence. This comparison is independent of how many previous labels were used. Matching erasures **after** forgetting the very distinction to be tested would only determine the merged name.
+
+### Stress tests and exact inputs
+
+The one-thread test uses Lean 4.33.1 through stdin. Its first question was whether both raw η rules allow the exact ordinary traversal without any assumption about typed intermediate terms. Its second question was whether merging names could hide the declaration or identity of the contributing occurrence. Both implications checked. The following controls are included in the final block.
+
+* For I=∀X.X→X, take p:I. Use ΛX.λy:X.(((λh:X→X.p)(λz:X.z))[X]) y. The annotation mentions X until the inner β step. The derivation uses both η rules. Further apply the polymorphic identity instantiated at I to this expression. The answer is p. Insert the reverse and forward β steps through (λh:I→I.p) p in the conversion. This detour has no type in that context. The ordinary traversal still follows. With no probes the initial Λ itself admits no Hit.
+* The two projections on p,p yield the same raw merged answer. Their separately marked answers are leaves 1 and 2, since the bound projection body occupies leaf 0. A second comparison uses (λy:B.s) q for s:A, q:B. Send both types to I and merge the free variables. The selected declaration before merging is A.
+* For f:∀B.A, the term ΛY.f[A] has the same type and the same term erasure as f. It fails the raw equation. Application to a fresh C would equate f[A] and f[C], separated by (70). This refutes replacing (69)'s premise by equality of term erasures. For the same reason a loose reification with unspecified operands did not suffice. The final test uses exactAfter. The first tree with nested existentials failed the inductive check. ActualSlot supplies the child witness in the mutual definition.
+
+The [input assembler](../experiments/overnight-return-r2/identity_input.py) uses support at [1e56538](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/tree/1e56538278a38a7f0febfc3c415af91aa089a82e/formal/FrontierResearch) and the linked public issue blocks. It checks the SHA-256 of each stage **before** emitting any source. The model changes are confined to the stdin input. SystemF.lean is unchanged. No imports need building. The stored blocks are exploratory inputs.
+
+```sh
+set -eo pipefail
+python3.12 -B experiments/overnight-return-r2/identity_input.py all |
+  (cd formal && ulimit -t 18 && LEAN_NUM_THREADS=1 lean -j 1 --stdin)
+```
+
+Python 3.12.5 and gh 2.92.0. I read back the public blocks, reconstructed the input with that command and checked all 21 printed axiom reports. They use only propext, Classical.choice and Quot.sound or a subset. The `all` input SHA-256 is `113261e134eec96f402bb17ecf9171414bba3b049784e6d966d884bc746fe786`. The line ranges below refer to that exact input.
+
+| Lines | Check |
+| --- | --- |
+| 96–127, 575–596 | Open typing, raw conversion and the soundness induction |
+| 1276–1318, 1391–1455, 1551–1848 | Mixed Shape, Visit and Recorded, (70), stopping and the two root conclusions |
+| 2082–2132, 2638–2650, 2864–3070 | Both η returns, typed weak head, (71) and split reflection |
+| 3074–3138, 3259–3308, 3396–3406 | Same marked answer, deterministic Hit, all picks and exact type operands |
+| 3589–3717 | Typed reconstruction from both map typings and (62), or any open variable equation |
+| 3719–4050 | Leaf allocation, mark recovery, comparison with a second completed run |
+| 4051–4164 | Positive and negative controls |
+
+**Scope for (66)–(68).** This supplies the ordinary variable, arity, type and occurrence facts in both cut arguments. To invoke (69) for (66) one must still show the proposed regional typing and that merging restores the specified residual. For the [second comparison](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/8d16281293f59523da3f0012b9b4bb73c59ddb6a/notes/global-parity.md#L268-L318) one must still establish the existence and initial correspondence of the projected execution and the history of its later probes. No equality of transfer lists or order bound follows from term erasure. The next test is to derive that correspondence for a copied inner gate whose earlier assignments are not retained. This check does not certify the global proof or settle TLCA #17.
