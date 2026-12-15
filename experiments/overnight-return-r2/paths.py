@@ -79,6 +79,9 @@ class Gate:
     ty: tuple
     env: dict
     side: int
+    lineage: tuple = ()
+    depth: int = 0
+    born: int = -1
 
     def view(self, side):
         result = self.ty
@@ -93,6 +96,9 @@ class Trace:
         self.name = name
         self.gates = {}
         self.tags = {}
+        self.locations = {}
+        self.matches = []
+        self.markers = {}
         self.fresh = set()
         self.counts = defaultdict(int)
         self.routes = []
@@ -101,20 +107,32 @@ class Trace:
         self.tests = []
         self.reduced = {}
 
+    def raw(self, t):
+        return t
+
+    def slot(self, key, arg):
+        return arg
+
     def seal(self, g, t):
         src = g.view(1 - g.side)
-        ensure(same(ty(t), src), "gate input")
+        ensure(same(ty(self.raw(t)), src), "gate input")
         k = free(arr(src, g.view(g.side)))
         self.gates[k] = g
         return call(k, t)
+
+    def matched(self, src, old_marks):
+        return src
 
     def head(self, t):
         pending = []
         for _ in range(1000):
             h, args = spine(sf.head(t))
             self.counts["heads"] += 1
+            if h in self.markers:
+                t = self.through(h, args, pending)
+                continue
             if h not in self.gates:
-                ensure(not any(xs for _, xs in pending), "pending private application")
+                ensure(not any(xs for _, xs, _, _ in pending), "pending private application")
                 return h, args
             g = self.gates[h]
             ensure(args and args[0][0] == "app", "whole gate")
@@ -126,22 +144,27 @@ class Trace:
                 if w[0] == "all":
                     ensure(op == "at", "type input")
                     tag = atom()
+                    x = self.slot(tag, x)
                     self.tags[tag] = (x, w[1])
+                    self.locations[tag] = g
                     env = {**env, w[1]: (side, x, tag)}
                     src = at(src, tag)
                 else:
                     ensure(op == "app", "term input")
-                    src = call(src, self.seal(Gate(w[1], env, 1-side), x))
+                    subgate = Gate(w[1], env, 1-side, g.lineage, g.depth+1, len(g.lineage))
+                    src = call(src, self.seal(subgate, x))
                 w = w[2]
             who, plain, tag = env[w[1]]
             if who == side:
-                ensure(same(ty(src), tag), "opaque result")
-                pending.append((tag, args))
+                ensure(same(ty(self.raw(src)), tag), "opaque result")
+                pending.append((tag, args, g, set()))
             else:
-                ensure(not args and same(ty(src), plain), "opaque argument")
+                ensure(not args and same(ty(self.raw(src)), plain), "opaque argument")
                 if pending:
-                    old, args = pending.pop()
+                    old, args, before, old_marks = pending.pop()
                     ensure(old == tag, "match activation, including copies")
+                    self.matches.append((tag, before, g))
+                    src = self.matched(src, old_marks)
                     self.counts["cancellations"] += 1
             t = put(src, args) if who != side else src
             # A private suffix is resumed only on an actual matched pair.
@@ -226,9 +249,11 @@ class Trace:
         head, got = self.head(t)
         ensure(head == var and len(got) == len(expected), "external head")
         self.counts["passes"] += 1
+        children = []
         for (op, arg), (mode, x) in zip(got, expected):
             ensure(op == mode, "slot kind")
             if op == "at":
+                arg = self.slot(x, arg)
                 ensure(x == self.plain(arg), "exact type argument")
                 chain = []
                 while arg in self.tags:
@@ -237,14 +262,18 @@ class Trace:
                 ensure(arg == x and len(chain) % 2, "odd chain on a fresh atom")
                 self.histories.append((x, tuple(reversed(chain))))
             else:
-                Residual(self, arg, x).check()
+                child = Residual(self, self.raw(arg), x)
+                child.check()
+                children.append(child)
         suffix = (set(self.tags) - previous, (-1)**depth,
                   self.histories[history_length:], self.tests[test_length:])
         branch = branch + (suffix,)
         self.ordered(branch)
-        for (op, arg), (_, x) in zip(got, expected):
-            if op == "app":
-                self.compare(arg, x, depth+1, branch)
+        self.visit(branch, children)
+
+    def visit(self, branch, children):
+        for child in children:
+            self.compare(child.t, child.var, len(branch), branch)
 
 
 class Residual:
@@ -289,6 +318,8 @@ class Residual:
 
     def copy(self, t, r, bound=frozenset()):
         k = t[0]
+        if k == "app" and t[1] in self.trace.markers:
+            return self.copy(t[2], r, bound)
         if k == "app" and t[1] in self.trace.gates:
             child = next(self.iterator)
             ensure(self.regions[child] == r and not (bound & sf.free(t[2])), "closed gate")
@@ -351,6 +382,7 @@ class Residual:
             cur = self.regions[cur]
         route.reverse()
         ensure(len(route) % 2, "different sides")
+        self.route = route
         self.trace.routes.append(tuple(route))
         self.trace.carries.append((self.trace.plain(ty(f)), [self.gates[x] for x in route]))
         self.trace.tests.append(({v for v, _ in self.trace.leaves(ty(f))},

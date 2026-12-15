@@ -2,7 +2,7 @@
 
 15 December 2026 · 17-RETURN-R2 · [#117](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7721729269) · draft ordinary argument based on c0528d5.
 
-**Update on repeated activations.** [Direct repetition](#a-restriction-on-recurrent-transfers) is impossible when an input mentions both the leading and local type and the sole transfer of the local type is back to its own binder. [With a return](#joint-use-with-a-leading-binder), any closed one-map solution would give closed full G programs on a new carrier where the same binder serves both roles, even carrying the two open callbacks and their shared input. The construction is conditional. The earlier [power argument](#continuation--can-a-binder-serve-itself-and-its-ancestor) and the smaller-payload examples do not give the assumed solution.
+**Update on repeated activations.** [Direct repetition](#a-restriction-on-recurrent-transfers) is impossible when an input mentions both the leading and local type and the sole transfer of the local type is back to its own binder. [With a return](#joint-use-with-a-leading-binder), any closed one-map solution would give closed full G programs on a new carrier where the same binder serves both roles, even carrying the two open callbacks and their shared input. The construction is conditional. Even a detached [deepest variable](#detached-descendants-and-actual-private-returns) needs an earlier return through an actual private universal. [One whole-carrier choice](#one-whole-carrier-choice-can-serve-arbitrarily-many-returns) can do this arbitrarily often on smaller payloads. The earlier [power argument](#continuation--can-a-binder-serve-itself-and-its-ancestor) and the smaller-payload examples do not give the assumed solution.
 
 ## Test and scope
 
@@ -721,3 +721,146 @@ Two tests of (14) and (15) are deliberately different. First replace the storage
 Run each file separately with python3.12 -B as above. On 3.12.5 with an 18 CPU-second ceiling, 1,000 head iterations per pass, pass depth below 14 for the trace checks and the earlier 20,000 contraction limit, paths.py used 985 cached contractions. joint.py gave 49 comparisons in 5,515 cached contractions. No search, random seed, Lean proof or independent verification of the general arguments. A mark at a free type parameter now leaves it unchanged in power.py, needed for the abstract carrier test. The earlier closed examples still use the same rules.
 
 **Limit.** The direct repetition is excluded under (16). Repetition through a return, even with the shared fresh input and both term routes, is as hard to exclude generally as (5) itself. An essential remaining case is a selected cycle whose groups have no such common child with a leading variable. The next test is whether those groups can supply their own open inputs *while* serving earlier arguments through the impredicative types chosen there.
+
+## Detached descendants and actual private returns
+
+15 December 2026 · [#117 follow-up](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7732001255) after [2eef562](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/2eef56250a1ec1429e26a719374ab7d7c30215b7). Ordinary draft. This part does **not** require a child mentioning two different variables. It asks what happens to a later binder inside the recovered term argument, even when the earlier name is absent there. Compare the [extra-argument test for future slots](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/blob/8ff04a0e813338017292a73119ac096d08e82ab5/notes/global-attachments.md#a-separate-type-at-each-crossing-even-on-repeated-use). Here the object held fixed is the actual argument **after** exposing the head. We need no expansion into separate public types for the different calls.
+
+**Result.** In (5) take any deepest universal Y of T. On the branch to that fresh operand there must be an actual matched return through a previously chosen type, and a universal of this private type must carry Y on its way to the required operand. A type merely containing ∀ in some unused field does not suffice. The same applies to a sole transfer of any inner binder back to its own position. There is also a quantitative version for full G. If the public spines of T have maximum depth m, arbitrary full solutions on T would entail, for every n≥1, a single fresh variable in the comparison for Gⁿ(T) into T using at least
+
+    2n / (2m−3)
+
+different matched pairs in this way, for m≥2. Depth counts arrow domains. At m≤1 the comparison is impossible. The lower bound counts matches, **not distinct type assignments**. The example below explains the difference.
+
+### Marking the actual use of a private type
+
+Use the same head traversal, with delayed gates. At a cancellation v(u z) at a public choice i, put a record of that pair on the result z at the actual type Uᵢ. These records are identity operations. They can be run on the traversal without changing the public events or the ordinary β steps. The following rules make the precise meaning of “uses a match” unambiguous.
+
+* A record at an arrow acts on the supplied argument in reverse and on the result forwards. At a universal it records passage of the type operand in reverse and continues on the body. Follow **only the written type at creation**. At occurrences of its bound variables stop, even when the subsequent substitution has a large type. Thus these operations are structural η expansions on demand. They act only when the indicated elimination is actually made.
+* An occurrence of an already assigned opaque name is different. Keep the record there until that value returns. More explicitly a waiting vᵢ, followed inward by any records at its opaque name and then a matching uᵢ, resumes at Uᵢ with the old records **inside** the new pair. Multiple successive records compose in order. Read backwards on a reversal. In particular a bare public copy of a previous opaque name need not destroy a record. At a still free atom no type application is possible.
+* For each fresh Y use just the provenance of the type operand at its required head. Ordinary substitutions of a bare variable keep its provenance. A public type transfer appends its own event. Traversal of a private recorded universal on a bare operand appends the records at that application to **this copy** of the operand. No compound can turn into a bare Y. Copies that do not supply the required operand contribute nothing. The public entries are exactly Pᵧ. Call a pair **used for Y** if present at least once among those private records.
+
+These instructions can equivalently store each record as a list of bracketed pairs. A pair has an incoming terminal, any intervening records and an outgoing terminal. Reversal reverses the list and exchanges the two ends recursively. Reaching a previously assigned name and then its matching pair enlarges the list at the private type. At that point the underlying type is exactly what that older name stood for, including the assignments in force then. Thus the records only reach universals in the **actual erasure** of the corresponding choice. Inserted type arguments are never themselves searched for quantifiers. A private change of head can copy records and can discard them.
+
+In more detail these added operations can be left at the head of an application until a slot is needed. At an arrow move a copy onto the unevaluated argument and one onto the result. At a universal move to the body with the same actual type application. At a waiting opaque name collect the operations until the matching u. Each step leaves the erasure of that application unchanged. No new ordinary continuation or free head has been added. The ordinary traversal is finite and a record pushed down a demanded type follows a finite original tree. Going through an opaque leaf either encounters an actual cancellation or ends at a bare atom. Older assignments are acyclic. This also describes how to keep the data without ever taking a β step inside an unrequested argument.
+
+### Stop at an earlier argument
+
+At an earlier exposed head choose the argument t recovering f that leads to Y. Stop just before opening this t. Use its region tree and P_f as [above](#retyping-one-surviving-argument). All later public openings along this continuation descend from occurrences of gates now in t. Indeed only a gate supplies new public gates. If it is copied, keep the pointer to this occurrence. The new exterior variables have no gates.
+
+Give the gate occurrences in t separate letters, with the following identifications. For a pair **used for Y**, if its choice was made before this stop and its match takes place afterwards, identify the two letters containing its terminals. In this statement the two terminals are exposed after the stop. There is no pending v over a required neutral. No other identifications are needed. Project the public list Pᵧ to these letters. Read in the direction from the root of t towards the contributing f, reversing the whole list for a variable introduced on the opposite end.
+
+**Projection lemma.** On deleting adjacent equal letters in pairs this projected list gives the reduced word of P_f. Furthermore each projected step joins the particular two reduced words of its gate's endpoints in the region tree. This holds even if Y is several arguments below f.
+
+### Proof by labeling universals
+
+Label each region by the reduced word from the root to it. Across a gate of letter g the word changes by appending g and reducing, in either direction. Give the ordinary syntax of each region this label. In particular every ∀ in its own ordinary types and every type introduction in its terms has this label. Labels of bound type variables used as **bare operands** start at their binders. A type elimination using a bare variable requires its label to be that of the eliminated universal. A compound operand has no such requirement. Each of its internal universals retains its own label.
+
+Here is the typing detail for this bookkeeping. In type comparisons retain labels at universals, including those in domains, and ignore the provenance labels of occurrences of a bare variable. The latter are kept on type applications. Inside an ordinary abstraction all bare applications of its bound type variable have the binder's label. On type β with a bare operand that label is supplied. With a compound, a bare application using this variable becomes a compound application and its old label is unnecessary. Type substitutions inside compounds retain the labels of the inserted syntax. A newly inserted universal is thus used with its own label. Ordinary term β preserves the rules. These claims follow by induction on syntax, renaming under both binders. Old exterior free type variables may be treated as constants. Free term occurrences in different regions have their own labeled declarations. Use distinct copies as in the proof for t. The gate boundaries run over expressions independent of any still bound intervening local variables.
+
+At a delayed gate the two sides of the literal public type are labeled by its two regions. At a public arrow use these labels exchanged for the argument. At a public universal a bare operand goes from the receiving region to the other, acquiring the new label at its new opaque name. From then on keep the chosen type **with its labels** on the supplying side and the opaque name on the other. Thus any choice made after the stop still has exactly one assigned type. All its terminal operations descend from this very gate, even after copies, with the original endpoints. On a public transfer in Pᵧ this is precisely the step along the edge labeled by the ancestor gate. In particular one cannot start the step at an unrelated region label.
+
+One must also justify private movements between previously different regions. For an **old** choice i, on the supplying side use the actual type Uᵢ as written with the label of the current region, and on the other side use its old opaque name with that region's label. For this purpose distinguish copies of each old opaque name by region label in type comparisons. All appearances in the same region agree. Operations still waiting at the stop start locally with equal endpoint labels. A subsequent match at i can connect different labels. It must **not** silently identify two versions of Uᵢ.
+
+More explicitly, allow a pending private record to change the labels of the two copies of its written type. Its data are a walk between those labels. Initially an old record already in t has the empty walk there. At a new match of an old choice, the u terminal goes from the supplying region to the opaque region by its gate letter. Each intervening record at the opaque name joins the next labels. The v terminal returns from the opaque region to the supplying one by its gate letter. The composition is a walk between the two supplying labels. Give the resulting private record at Uᵢ this walk. It converts exactly the two labeled copies of Uᵢ, including any older opaque names. A match at a choice **made after the stop** needs no label change. Its two ends belong to the same gate occurrence at the stop, and any records passing through its name can only come from choices made later still. An earlier written record stops when a later type is substituted at a bound variable. Thus records on such a new name cannot contain a change from an old choice. This last observation also follows inductively at each match, since a record at an assigned name can only have been created with that name already in scope.
+
+These walks respect typing. At an arrow use the reversed walk on the argument. At a universal the type application is made on both sides with the identical raw operand. A bare operand changes its provenance label by the reverse walk. A compound keeps its internal labels on both sides. After substitution the operation on the body still converts the two copies on the written part, and the newly inserted pieces already agree. At an old opaque name the walk stays pending as above. At other variable leaves the two types coincide. This verifies the rules also for several successive copied records. It is a labeling of the given traversal, with no new equation between type expressions.
+
+On the provenance of Y each private movement has **empty reduced word**. Its nonempty parts come from pairs matched after the stop at choices made before it. Every such pair in the movement is used for Y by definition. The two ends have the same letter under the specified identifications. Starting with the innermost pair cancels the entire walk. This argument ignores an application which receives Y and discards it. The same conclusion would not follow from giving arbitrary labels to transfers and treating all private substitutions as movements of length zero from the outset.
+
+Finally, the argument t starts at the root label and the surviving f has its own region label. All universals in their two exterior domain types at this point are ordinary ones. The old exterior parameters erase to bare atoms and contribute no universal. Their corresponding child domains exchange roles at each pass. The same induction as in (9) gives these two endpoint labels for **every** subsequent exterior type slot, in the appropriate order. Splitting the old free terms cannot change the selected copy of f, by merging. Thus following Y's bare substitutions moves between precisely these two labels. Private movements have just been accounted for. The public events alone give the stated walk and reduced word.
+
+### Charging a missed increase to a return
+
+Take any split of finite closed U into finite closed T and a binder Y in U at depth d. Use the branch of d term arguments leading to it. Put a stop as above at each. Distinguish the creation of a gate when its argument was supplied from its later copies. The occurrence in a subsequent stop has a unique ancestor at every preceding stop. In particular every gate on the actual P_f was supplied **during that pass**. The term f was fresh then and a previously supplied argument could not contain it. Copying into a context with new binders cannot put f inside an old closed-over gate.
+
+Reduce Pᵧ projected at the last stop, keeping the actual transfers for the remaining letters. Then project these to the preceding stop and reduce again, continuing backwards. For this calculation keep one fixed direction throughout, reversing the comparison with P_f when required. An identification at the later stop projects to either the same gate or an identification at the earlier stop. Indeed the pair used for Y is fixed on the original traversal. If its choice was made between stops both terminals descend from the earlier gate of that choice. If made before both stops the same pair identifies the two earlier letters. Thus the successive reductions give the required reduced word at each stop. Its length is odd. Pick any transfer e left at the end. The bounds below are for this surviving transfer. No depth claim is made for an arbitrarily chosen letter that was canceled.
+
+At each stop the ancestor of e is in the same class as a gate on P_f. If that ancestor was supplied during the current pass there has been a strict increase in public depth from the preceding stop, or depth at least one at the first stop. Otherwise call this a missed increase. Along the links in its class some used match connects a gate supplied in this pass to one supplied earlier. The type choice at this match predates even the current pass, since it is retained by the old gate. If there are M missed increases, then
+
+    depth(e) ≥ d − M.                                             (17)
+
+For a matched pair p let r be the public depth of its assigning spine and u,v the depths of its two terminal visits. Put
+
+    c(p) = u+v−2r−2    if both u,v > r,    and 0 otherwise.
+
+It can account for at most c(p) missed increases. Indeed the first child gates of the assigning spine were already supplied in that same visit, before any pass for which this pair connects an old gate to a new one. Both terminals have to be below that spine. On their actual two paths there are at most u−r−1 and v−r−1 further gate births. A birth belongs to only one pass. This bounds the number of charges even when one matched return has several copies. The two distances from the binder have opposite parity by (8), so c(p) ≤ max(0,2m−3). In particular
+
+    d ≤ depth(e) + sum c(p) over distinct pairs used for Y.        (18)
+
+For (5) include **one extra stop** at the argument of s recovering j. Take the branch down the result of that map. There is at least one level of public depth already at the first stop. The single initial T conversion has been opened by Ω. The argument t of s contains only gates on proper domains. This first stop needs no assertion about when j became available. The remaining d stops use fresh inputs as before. The right hand side of (18) must therefore cover d+1. If e is at the original depth, at least one of the later increases must be missed. In particular this applies to any deepest Y and to any sole transfer back to Y. At a leading Y a sole transfer back was already impossible.
+
+For a full G solution use the split G(T) into T given by necessity. Iterating the same pair with the action of G gives a split of Gⁿ(T) into T, by composition and both η laws. A binder of greatest universal depth d₀ in T is at depth d₀+2n in the source. Its e is at most d₀ deep, proving the stated bound. No auxiliary o or growing choice of body is needed. The leading answer variables of the n wrappers also have depths 0,2,…,2n−2. Applying (18) to each on this same branch gives a further sum of lower bounds on **incidences of pairs with variables**. One must not add these as distinct pairs without considering reuse.
+
+### Why the qualification is necessary
+
+Write Z(V)=∀A.(V→A)→A, F(A)=∀Y.Y→A and S=∀A.F(A)→A. Use
+
+    T = ∀P.(∀Y.Y→P)→Z(Z(P))
+    e p [P] u [R] h = p[R] (λz:S.h (ΛA.λv:P→A.z[A] (ΛY.λy.v (u[Y] y))))
+    d t [R] f = t[S] pack [R] (λw.f (ΛA.λk:F(A).w[A] (λp:S.p[A] k)))
+    pack[Y] y [A] k = k[Y] y.
+
+These give Z(S) into T on a **free** p. Indeed v (u[Y] y) becomes k[Y] y. The public Y transfer comes from the first argument u, already supplied before A. The fresh k travels through the separate argument v. The choice P=S is shared. Its actual return supplies Y to a private universal, connecting the two gates. The same pair accounts for two missed increases here. A uniform one-pair-per-level count would be wrong.
+
+[later.py](../experiments/overnight-return-r2/later.py) checks gate ancestry, the ordered reductions with real pair records, the endpoints of every step and the old and new gates at a missed increase. It puts a separate key on an occurrence of a bare type operand to track which private markings reach the required argument. Keys are erased before ordinary type checking. Two further variants pass through a second identity at a previously received opaque type. Both also open an additional quantified type. In one it never receives Y. In the other an actual application receives Y but ignores it before continuing by the supplying occurrence. Neither counts for that return. Nine cases, including the reader and joint tests, gave 86 comparisons with an earlier stop. Of these, 37 fail with all links removed. There were 2,042 cached contractions. These totals include repeated comparisons along a branch.
+
+## One whole-carrier choice can serve arbitrarily many returns
+
+This tests the remaining obstruction in (18). Even the demand for many returns for **one** later fresh variable is insufficient if the last payload is restricted. The following fixed closed programs give the open split Gⁿ(I) into one and the same T for every n. The initial public choice is always the whole T. The four maps and the choice P=T are fixed. The composite input types Gⁿ(I) grow with n. The difference from Gⁿ(T) is essential.
+
+    I = ∀C.C→C                Z(P) = ∀A.(P→A)→A
+    H(P) = ∀B.(B→Z(P))→P      T = ∀P.(I→P)→H(P)→Z(P).
+
+Let t₀=ΛC.λx:C.x of type I. Define e₀:I→T, c:G(T)→T and, given l:P→T, join_l:Z(P)→T by
+
+    e₀ i [R] b a [Y] k = k (b i)
+    c p [R] b a [Y] k = p[Y] (ΛB.λj:B→T.k (a[B] (λx.j x [R] b a)))
+    join_l w [R] b a [Y] k = w[Y] (λp:P.l p [R] b a [Y] k).
+
+For l:P→T and r:G(T)→P put
+
+    node(l,r)[B] f = r (pack[B] (λx.join_l (f x))) : P
+    J₀ t = join_id (t[T] e₀ (node(id,c))).
+
+Thus the first observation chooses exactly T. For a second observation use the Church triple W with fields I,T,G(T) and projections π₀,π₁,π₂. Take any fixed empty packet q₀=pack[O] (λx:O.x[T]). In order put
+
+    b i = ⟨i,e₀ i,q₀⟩
+    a = node(π₁, λq.⟨t₀,c q,q⟩)
+    w t = t[W] b a
+    J₁ t = join_{π₁} (w t)
+    d₀ t [Y] y = w (J₀ t) [Y] (λv.π₀ v [Y] y)
+    d t [Y] k = w (J₀ t) [Y] (λv.π₂ v [Y] k).
+
+Here d₀:T→I and d:T→G(T). No projection law on an arbitrary triple is needed. On free i,p one has for both j=0,1
+
+    Jⱼ (e₀ i) = e₀ i                      d₀ (e₀ i) = i
+    Jⱼ (c p) = c (G(Jⱼ) p)                d (c p) = G(J₁ ∘ J₀) p.
+
+Indeed in either rebuilding case the new packet at B has map x ↦ join_l (j x [P] b a), using the original j of p, so the map is exactly the chosen rebuilding applied after j. The projection π₁ of the constructed triple rebuilds with c, and π₂ gives the packet itself. At d use the equation for J₀ first, then that last projection. The leaf case uses just the displayed b or e₀.
+
+Set eₙ₊₁=c ∘ G(eₙ) and dₙ₊₁=G(dₙ) ∘ d. Induction by the equations and functoriality gives
+
+    J₀ ∘ eₙ = eₙ = J₁ ∘ eₙ                dₙ ∘ eₙ = id at Gⁿ(I).
+
+This uses just one initial choice P=T, even in the actual traversal. At n=0 the observer calls J₀ on its input. At a positive level d is called on that input and every other observation is inside the lifted maps. Expanding d exposes the same J₀. Its one public call is t[T] e₀ (node(id,c)). The second leading universal is supplied with the **fresh exterior answer**, including at zero. Every nonleading quantified choice on the branch to the last I is also bare. To see this, at a positive layer c calls the free outer packet at that answer and passes its received variable B to the public node. The type Z(P) in the next field is opened on the next exterior answer. The two returns through T and the triple forward this answer unchanged by the definitions of join and the observer. This repeats down the selected child. At zero the public leaf takes the arbitrary I, opened at the final C. Equivalently expand one level of d (c p) as above, leaving the argument of join unevaluated until the next exterior head. Only the original P can therefore contribute a quantified private return. Since d₀ here names an observer, write d* for the maximum universal depth in the target. It is two. In Gⁿ(I) the last C is at depth 2n. By (18) the number of used matches at this **one** choice is unbounded, regardless of the precise counts in the probes.
+
+At a free j:X→T, however, d (c (pack[X] j))[Y] s gives s[X] (J₁ ∘ J₀ ∘ j). At fresh inputs the neutral j x is first applied at T, whereas the open identity requires the fresh R. Thus even the necessary one-map identity fails. In fact **no constructor and recursor on this T** can work at G. In (16) the leading P and answer are in the same group. P reaches B by the child B→Z(P), and the inner answer of Z(P) by its domain P→A. The B in the former child is in a different input from P→A. There is no edge from B to that inner answer. The I binder is separate. Hence some group has h=2 and every off-leading group has h₀=1. This exclusion is specific to this carrier.
+
+### Independent choices of the stored type
+
+[levels.py](../experiments/overnight-return-r2/levels.py) also checks a finite variant. At a prescribed n use a Church tuple with fields Gⁱ(I) for 0≤i≤n as the initial P. Supply a leaf storing its input in field zero and fixed empty packets elsewhere. At w:Z(P) read zero by w[Y] (λp.π₀ p[Y] y) on fresh Y,y. Read i>0 by w[Y] (λp.πᵢ p[Y] k) on fresh Y,k. Use the node on f:B→Z(P) storing t₀ in field zero and pack[B] (λx.readᵢ (f x)) in field i+1. The matching decoder uses readₙ. Substitution into the displayed constructors proves this variant by induction as well. In an earlier test read₀ used w[I] π₀. It gave the right unmarked answer but introduced a second choice carrying C. The form above delays precisely that answer and uses the fresh Y.
+
+For the fixed construction at n=0,1,2,3 and the tuple at 0,1,2,3,4, the script tested the entire split at a free input and the routes for every exterior type. All observed contributing pairs belonged to the first public choice. All other public operands erased to fresh exterior variables, including on the side branches. The table is a finite measurement.
+
+| n | Depth of last C | Its public depth | Missed increases | Used pairs at C | Incidences over all variables |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 0 | 2 | 0 | 1 | 1 |
+| 1 | 2 | 2 | 1 | 2 | 3 |
+| 2 | 4 | 2 | 3 | 3 | 7 |
+| 3 | 6 | 2 | 5 | 4 | 13 |
+| 4, tuple only | 8 | 2 | 7 | 5 | 21 |
+
+The fixed program tests include the two rebuildings, the observation of arbitrary free p and the failure at free X,j,Y,s. The programs are type checked in empty contexts. The run gave 19 comparisons and 5,332 cached contractions. Run later.py and levels.py separately with python3.12 -B under the same limits as paths.py. All of this is draft evidence, with no kernel verification.
+
+**Remaining obstruction.** A selected recurrence now needs actual earlier returns carrying the later fresh operand. One type choice alone can pay arbitrarily often. The fixed programs do so by opening the final value at a prescribed type, and therefore fail on an arbitrary T. It remains to combine the need for returns with an independent obstruction to doing this at a terminal group of T itself, or to recover a completely free T by another construction. A count of activations, of used matches or of finite layer successes alone does not give that step.
