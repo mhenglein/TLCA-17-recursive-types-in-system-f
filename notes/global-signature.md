@@ -125,6 +125,14 @@ handler, j(g z) begins by packing a state and g z is neutral. The
 base projection r was essential. We next rule out **all** replacement
 programs at N and R₁.
 
+**Exploratory Lean check.** After [2df31f1](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/commit/2df31f19e9876cc80de57271b3f6fe99177a784b),
+`lake env lean --stdin` in `formal/` (Lean 4.33.1) checked the
+induction for every n,m on ordinary types and functions, assuming
+identity and composition of map, de = G(j), dj = G(j)d, ri = id
+and rj = r. `#print axioms Test.exactAt` reported only `Quot.sound`
+(function extensionality). This checks the abstract calculation.
+It does not formalize System F conversion or the obstruction below.
+
 ## A missing value at an admitted type
 
 Test G(E) ≤ T. Use [syntactic candidates](global-private.md#omit-one-literal-type)
