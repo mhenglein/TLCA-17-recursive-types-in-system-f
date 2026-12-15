@@ -141,6 +141,12 @@ conversion. Any remaining conversions surround the answer, never one
 of its arguments. No partial head computation was stored as an argument.
 See also the [independent arity test](https://github.com/mhenglein/TLCA-17-recursive-types-in-system-f/issues/117#issuecomment-7742328413).
 
+Fix one such typed traversal for all comparisons. Each child starts
+with the closure at its position in that one stack and the next
+unused numbers at the parent head. Numbers can be reused after two
+branches diverge. Use the choices from the fixed run throughout.
+No number is inferred from an expanded type.
+
 The fresh introducer and required head are on opposite sides. This
 holds first at p and exchanges at each child. For an exterior type
 variable X, follow its required operand back through the assignments
@@ -260,12 +266,14 @@ the same later fresh atom at the respective endpoint colors.
 
 ### Comparing the two executions
 
-Give each newly formed gate a number. Copying preserves the number,
-the written type and the earlier choices. A new opening allocates new
-choices and child numbers. Number the free term occurrences at the cut
-in the same way in both copies of the term, before forgetting the
-colors. Substitution can copy these names. Distinguishing the occurrences
-does not affect a β step.
+Number the root gate 0. At an opening use successive unused numbers
+for its child gates in spine order, separately from the choice numbers.
+This decorates the fixed run. A lookup restores a whole saved
+argument with its numbers. Expanding this lookup as a substitution
+therefore copies the numbers, written types and earlier choices.
+A new demand of either copy allocates fresh numbers. Distinguish
+the free term occurrences in the expanded argument at the cut,
+identically in both runs. These extra names do not affect a β step.
 
 Compare the two calculations by the following projection. Keep all
 gates, their written types and slots, both sorts of binder and application,
