@@ -195,3 +195,141 @@ These finite checks cover formulas, type syntax and the combinatorics of marking
 The [raw least predicate](menu-diagonal.md#what-raw-graphs-can-already-do) of C107 supports the very same argument for B. In this comparison take J(W) to be that least predicate instead of an interpretation of T. Its constructor and decoder preserve their tests and satisfy the open inverse on all closed graphs. Hence both injections, the signed prefix, the omission at a stationary menu and the antichain exclusion apply unchanged. The raw recursion equation is available at the unrestricted label O. This is **not** a System F typing judgment for those maps. The literal gap in C107 concerns that particular predicate, and does not exclude all encodings.
 
 Freeze the attempt to derive a contradiction just from the number of stages. The remaining question is whether a **finite typed implementation** of the open inverse can supply the distinctions used by the two branch tests on every input, including values outside any selected coding. The original problem remains open.
+
+## Can a finite type recognize the entire least predicate?
+
+**Ordinary result.** Yes, in the following precise sense. For every fixed positive body H₀(X) with no other free type variables, there is a finite closed System F type U and two raw graphs i,d₀, independent of the varying menus, such that on **all** closed graphs x
+
+    i(x) passes U   iff   x belongs to M
+    d₀(i(x)) = x.
+
+Here M is the [C107 least predicate](../formal/FrontierResearch/MenuDiagonal/Least.lean) for H₀ under the current policy. Keep a,d as in the formula interpretation and O unrestricted. For B above, no monotone map sending every passing U-value into M can recover even two particular passing inputs of i.
+
+### Construction
+
+Write c(t) = λs.s s t for the [raw constructor](../formal/FrontierResearch/MenuDiagonal/Raw.lean). The definition of M, restricted to closed graphs, is exactly
+
+    ∀Q at O. (∀t in G. H₀(Q,t) ⇒ Q(c(t))) ⇒ Q(x).
+
+Every candidate includes bottom. H₀(Q,t) means that t passes the given body with X assigned Q. Extend the formula interpretation by this one atom. Use the literal finite body with Q substituted for X avoiding capture, the graph t and the usual double negation. This works even for bodies with internal universals, whose menus stay unchanged. The assignment in a type test uses the chosen predicate alone. Expand implications using conjunction and negation. Let U be the resulting type, including the two outer universals, and i₀(x) its graph guarded at the legal codes a and then d.
+
+Choose legal codes u,v distinct from one another and from the code of a. Write w for their union. [Closure](../formal/FrontierResearch/Model.lean) is by single-token entailment, so this is again a closed graph. By the [private keys](../formal/FrontierResearch/Diagonal/Code.lean), w has both keys and lacks the key for a. No legal code has both. Define
+
+    i(x) r = i₀(x) r ∪ (x if r contains both keys, bottom otherwise)
+    d₀(z) = z w.
+
+The condition uses two positive tokens, so abstraction preserves finite support. The extra summand is invisible on every legal argument. At w the first summand is bottom and the second returns x. This proves both assertions without a type derivation for either graph.
+
+### What a decoder would have to preserve
+
+Write hi for the graph of all tokens. It returns hi on every argument. It passes A since a marked pair has a fixed header and cannot be hi. Every compiled formula after the two guards ends in A along the result spine, including the double negations on atoms. So hi passes that inner test. In i replace the payload after the two guards by hi and also replace the two-key payload by hi. The resulting single graph y passes U and bounds **all** i(x) by token inclusion, since the guards are unchanged and abstraction is monotone.
+
+In a Church sum with unrestricted answer label O the injections of bottom have no common passing upper bound. Indeed, test at O with candidate {bottom,u,v} and two constant handlers returning u and v respectively. Both handlers pass. An upper bound would have to return a member containing both incomparable codes. There is none.
+
+For H₀=B, take x₀=c(inl bottom) and x₁=c(inr bottom). They belong to M by closure. A common upper bound in M would be sent by the C107 raw decoder to a passing common upper bound of the two injections in B(M). This is impossible by the preceding test. A monotone decoder of the proposed i into M, correct just on x₀ and x₁, would produce exactly such a bound at y.
+
+This argument also applies directly to **any** proposed open split of B(T) into T. A passing common upper bound of the two encoded injections is impossible, since application of the typed decoder is monotone and its open equation holds on arbitrary graph inputs. More generally a split reflects existence of a passing upper bound of any family in the image. In particular, if the two outputs are bottom on every legal outer code except a, and at a are bottom on every legal second code except d, a bound in U can be formed even for arbitrary behavior off legal codes. Take their pointwise union and add the two-guard branch returning hi. At the guarded pair this returns hi and at the other legal pairs it returns bottom. Unions commute with application in the **function** position. This rules out the whole indicated support restriction.
+
+### Control on a type with an actual open inverse
+
+Let V be any fixed finite closed type with its label unrestricted. Put U′=∀Z.(V→Z)→Z. The typed maps
+
+    j x = ΛZ.λh:V→Z.h x
+    p z = z[V] (λt:V.t)
+
+satisfy p(j x) =β x on an open variable. Their graph interpretation preserves and reflects membership. A second graph j′ keeps j only at a, returning bottom at other legal labels, with the same invisible two-key return of x as above. Then j′ still preserves and reflects membership. If x fails V, the handler t ↦ pair(t,x) passes V→A but fails at x. Also d₀(j′(x))=x. Yet the one-guard version of y bounds its image inside U′. For V a Church sum this precludes any safe monotone inverse of j′ on the two injections. The genuine typed j on the very same U′ has no such passing bound on those inputs, by p. Thus this test distinguishes implementations and cannot be inferred from recognition alone.
+
+An independent readback checked the formula expansion, the unused two-key argument and the common-bound argument. It sharpened the inverse obstruction to the two displayed inputs. The support extension follows by pointwise union. The control uses a separate unrestricted label for the literal V, which is possible by choosing the auxiliary labels fresh.
+
+**Open gap.** Actual typed constructors can use many legal labels, as j illustrates. Does the recursive occurrence in B force loss of a required distinction at some legal tests for every finite T and every typed encoder? No such inference is established. The answer for arbitrary representations and the original full law remain open.
+
+## A safe inverse on a whole finite Church type
+
+A different choice of the **raw constructor** removes the common-bound failure. This is an ordinary semantic construction for every fixed positive D(X) with no other free variables. It gives a genuine retraction of a least predicate into a finite type. Its direction is important.
+
+    T = ∀Y.(D(Y)→Y)→Y
+    i maps M into T          d maps T into M
+    d(i(x)) = x              for all closed graphs x.
+
+M below is formed with a new constructor c, different from the self-application constructor of C107. Only O needs to be unrestricted. The maps are uniform in the policy. Nothing here supplies their System F typings.
+
+### A constructor with two readings
+
+Use [graph abstraction and application](../formal/FrontierResearch/Tags/Meaning.lean). Choose incomparable tokens k,l, for example different type keys. Let ↓ denote closure under entailment and let brackets mean a gate returning bottom unless the enclosed positive condition holds. Define
+
+    m s     = [l∈s] hi
+    c(p) s  = m s ∪ [k∈s] p
+    a(x)    = x (↓{k})
+    b(x)    = ↓{cod t | t∈x, t∉m, k∈↓(dom t)}.
+
+Here t ranges over tokens. The two exclusions used in this construction, membership outside m and later outside c(hi), are fixed tests of a token independent of all variable arguments. Both readings are continuous. The marker m is principal, generated by the arrow token with domain [l] and codomain ground, since ground entails every token. Hence m⊆x is itself a finite positive test.
+
+For every p, a(c(p))=b(c(p))=p. For b, all selected codomains belong to p and each v∈p is witnessed by the token with domain [k] and codomain v. In addition, m⊆x implies c(a(x))⊆x. Indeed x on any s containing k includes its result at ↓{k}, and the marker is already present. Apply graph η.
+
+### Extending a fold off the constructor image
+
+Write D(f) for the usual structural action on raw graphs. For each h take the least fixed point in r of the following operation, writing rₕ for the fixed point.
+
+    r(x) = [m⊆x] h(D(r)(a(x)))
+           ∪ (x ∩ h(D(r)(b(x))))
+           ∪ ↓(x ∖ c(hi)).
+
+All operations preserve finite dependence jointly in their varying arguments. In particular intersection uses both finite witnesses, and the variance action uses application and abstraction even for contravariant subexpressions. Iteration from the constantly bottom function and union over the natural numbers thus gives a continuous operation in h,x satisfying the equation. Equivalently, each token of the union is present at a finite stage, and each finite demand on the union is witnessed at one stage. All three summands are closed. This gives a raw graph by abstraction.
+
+Immediately rₕ(bottom)=bottom and
+
+    rₕ(c(p)) = h(D(rₕ)(p)).
+
+The first summand gives the whole right side, the second lies in it and the third is empty. The crucial additional fact is **r_c(x)=x for all x**, including those outside the image.
+
+For the upper inclusion each iterate at h=c lies below identity. The action is monotone in the supplied graph by positive token dependence and sends identity to identity by η. Thus when the marker is present the first summand lies in c(a(x))⊆x. The other two are always included.
+
+For the reverse inclusion use the following observation. If f preserves every token of size at most n on every input, so does the action of f for either polarity of a type of uniform variance. Induct on the type at fixed n, using the identity on independent pieces. For an arrow token t observed in a function, supply ↓(dom t) to the transformed function. The argument transformation retains all the required domain tokens. Monotonicity then gives cod t before the result transformation, which retains it too. For a universal the tag is passed unchanged and the result argument is the same. This induction works also for ground, whose codomain is ground. Use ordinary tree size with the size of every proper subtoken strictly smaller.
+
+Now induct on the size of t∈x. Outside c(hi) the third summand supplies it. Inside m the second supplies it since every c-value contains m. In the remaining case k∈↓(dom t), and cod t belongs to b(x). Here t cannot be ground. By induction and the observation, D(r_c)(b(x)) retains this strictly smaller codomain. Applying c restores t and the intersection with x keeps it. This finishes the proof. The two readings have separate roles. Requiring a whole marker everywhere would lose tokens of partial inputs, and using the larger reading in the first summand would not justify the upper inclusion.
+
+### Passage and the exact loss at the next step
+
+Form M by intersecting all candidates Q with c[D(Q)]⊆Q, as in C107. Positivity gives c[D(M)]⊆M. Set
+
+    i(x)[Y] h = rₕ(x)          d(z) = z[O] c.
+
+For any allowed answer Q and passing algebra h, the candidate M ∩ rₕ⁻¹(Q) contains bottom and is closed under c. For an input passing D of this smaller candidate use inclusion into M, the action taking it to D(Q) via rₕ, and the fold equation. Thus i maps M into T. At O choose M itself, giving passage of d on the **whole** T. The all-input inverse follows from r_c=id. In particular the projection e=i∘d is idempotent.
+
+Let K be the actual typed Church constructor
+
+    K(p)[Y] h = h(D(λx.x[Y] h)(p)).
+
+On all graphs, K(D(i)(p))=i(c(p)) by composition of the action and the fold equation. Also d(K(p))=c(D(d)(p)). The map a sends M into D(M) by the C107 restriction argument, using a(c(p))=p. Consequently the natural proposed decoder D(i)∘a∘d is safe on all T and returns **D(e)(p)** on K(p). The required return is p.
+
+In fact the obstruction persists for every decoder that factors through **all** legal observations z[Y] h of K(p), allowing arbitrary closed h. Take z₀=bottom and z₁ the nonempty graph returning hi just when the input contains two distinct type keys. Both pass T, since they return bottom at every legal code. They have the same observations, d sends both to bottom and e(z₁)=bottom. For each body below there are distinct passing inputs p₀,p₁ to K such that D(λx.x[Y] h) identifies them for every legal Y and every h.
+
+* For the readers P and Bool→X use the constant readers returning z₀ and z₁, with their respective arities. This tests exactly the bodies of [Joint](../research/claims/C097.md) and [Binary](../research/claims/C062.md). For each actual package N repeat the choice of z₀,z₁ at N. The actual make(p) at a legal answer Y distinguishes them even by the single raw handler q ↦ q[Y] id id (λr t.t (ΛX.λu p.p)). Indeed the iteration field receives the selector and supplies it with N, the recursive map and p, so the result is p itself. This uses the [Joint field](../formal/FrontierResearch/FiniteSpecialisation/Joint.lean) and [Binary field](../formal/FrontierResearch/SharedIteration/Example.lean) separately. The handler passes at a total answer candidate. Both packages also have their own typed open decoders. At the simple Church type for P, [C013](../research/claims/C013.md) already rules out **every** typed split.
+* For B take the two right injections into the H branch. Use the H input sending [A],s to s[O] (λx.zᵢ) bottom bottom. This passes by choosing the bottom-only predicate at O for the hidden variable. The two inputs differ by projecting both injections and using the graph handler returning the first map applied to bottom. The H action postcomposes exactly that map, giving the stated identification.
+
+The K outputs therefore agree at all those observations even as the input graphs differ. They are distinct raw outputs. At the union of the two codes whose keys define z₁, with the identity algebra as a raw argument, evaluation of the children gives bottom and hi respectively, distinguished by the same projections. A typed program can also pass an entire polymorphic value as an argument.
+
+### Testing the step with its actual first map
+
+In addition allow every candidate at the literal type label T. For a graph g define f by the least continuous fixed point
+
+    f(x)      = [m⊆x] g[T] id (f∘d) (D(i)(a(x)))
+    R[Y] g z  = f(d(z)).
+
+The same finite-dependence argument applies. **R passes the full recursor type** under these policies. Indeed fix an allowed answer predicate Y and passing step g. Put Q={x∈M | f(x)∈Y}. It contains bottom. For p passing D(Q), c(p) belongs to M. At tag T supply g with candidate i[Q], which contains bottom since i(bottom)=bottom. This is a subset of the passing T-values, so identity passes the first map. The recursive map f∘d takes i[Q] into Y by d∘i=id. The last argument D(i)(p) passes D(i[Q]) by the action. Thus c(p) belongs to Q. Leastness gives Q=M and hence passage on every passing z.
+
+The exact computation on arbitrary graph inputs is
+
+    R[Y] g (K(p)) = g[T] id (R[Y] g) (D(e)(p)).
+
+The only change on the right is the projected last argument. For either reader or B this fails the required law even with **passing inputs**. Use the unrestricted policy, answer D(T), the typed step sending X,j,u,p to D(j)(p), and p₁ above. The required result is p₁ and the computed result is p₀. Here e(z₀)=e(z₁)=bottom. This failure concerns this specific graph R. It does not exclude a different recursor.
+
+### Exact domain of the equation
+
+Under the unrestricted policy, for **every** positive D and each passing p, the required equation for this R holds for all passing steps and answers iff D(e)(p)=p. Sufficiency is the computation. Necessity uses precisely the typed step above. This characterizes a class of inputs, without changing the open problem's quantifiers.
+
+There is an exact description of the corresponding carrier fragment. Among passing values, K maps the fixed points of D(e) bijectively onto the **nonbottom** fixed points of e. Indeed e(K(p))=K(D(e)(p)) by the two computation rules for i and d. The proposed decoder is a left inverse on fixed inputs, and d(K(p)) contains the nonempty marker. Conversely M equals {bottom} ∪ c[D(M)]. The right side lies in M and hence is itself closed under c by positivity, so leastness gives equality. For any nonbottom passing z=e(z), d(z) must therefore equal c(q) with q passing D(M). Thus z=K(D(i)(q)), with D(i)(q) passing and fixed by D(e). This also covers constant bodies.
+
+Taking only those fixed carrier values as a **literal** interpretation of a finite closed type fails. The [C107 gap witness](../formal/FrontierResearch/MenuDiagonal/Gap.lean) returning hi on hi alone passes every closed finite type under the unrestricted policy. Every legal code is different from hi, so d and then e send that nonempty witness to bottom. The fixed values cannot be the entire interpretation of any such type. Re-encoding them or admitting extra values still requires an argument.
+
+An independent adversarial review checked compactness of the marker, the upper inclusion, the induction at ground, closure of the restricted candidate, the all-graph equation, the recursor restriction and the two iteration fields. These are ordinary proofs. The new result closes the gap between a membership test and a safe retraction **of M into T** for this choice of c. It leaves the reverse composite e, hence the original question, open. The next decisive issue is whether a typed representation can retain and recover the parts of arbitrary carrier arguments invisible to the algebra observations while still supporting the full step with its identity first map.
